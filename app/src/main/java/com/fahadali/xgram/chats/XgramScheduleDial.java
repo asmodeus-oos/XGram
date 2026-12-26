@@ -115,6 +115,62 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
     this.subtitleFace = m3 ? XgramExpressive.typeface(XgramExpressive.TS_BODY_M, false) : Fonts.getRobotoRegular();
   }
 
+  // In a tour of Know XGram the dial shows itself at work: drawn by hand into the page, never in a window, so without
+  // a finger of its own and without haptics
+
+  private @Nullable Runnable onRedraw;
+  private float scale = 1f;
+
+  /** Closed, {@code width} x {@code height} px large, with the button's centre at (x, y); all of it {@code scale} times its size. */
+  public void startDemo (int width, int height, float x, float y, float scale, Runnable onRedraw) {
+    this.onRedraw = onRedraw;
+    this.scale = scale;
+    this.selected = -1;
+    this.anchorX = x;
+    this.anchorY = y;
+    stopDemo();
+    open.setValue(0f);
+    lit.setValue(0f);
+    layout(0, 0, width, height);
+    place();
+  }
+
+  public void openDemo () {
+    open(anchorX, anchorY, false);
+  }
+
+  /** Points at a time, or with -1 at none. */
+  public void pointDemo (int index) {
+    select(index);
+  }
+
+  public void stopDemo () {
+    open.cancel();
+    thumb.cancel();
+    lit.cancel();
+  }
+
+  /** Where a finger is that points at {@code position} (in options), {@code radius} dp from the button's centre. */
+  public float demoX (float position, float radius) {
+    return xAt(angleAt(position), Screen.dpf(radius) * scale);
+  }
+
+  public float demoY (float position, float radius) {
+    return yAt(angleAt(position), Screen.dpf(radius) * scale);
+  }
+
+  public Option option (int index) {
+    return options[index];
+  }
+
+  @Override
+  public void invalidate () {
+    super.invalidate();
+    if (onRedraw != null) {
+      onRedraw.run();
+    }
+  }
+
   /** The button's centre on the screen, and whether the dial darkens what is behind it (nothing else has). */
   public void open (float screenX, float screenY, boolean scrim) {
     this.anchorX = screenX;
@@ -127,7 +183,7 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
       open.setValue(1f);
       invalidate();
     } else {
-      open.animateTo(1f);
+      open.setSpring(XgramExpressive.SPATIAL_DEFAULT).animateTo(1f);
     }
   }
 
@@ -204,7 +260,9 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
     final boolean first = selected == -1;
     selected = index;
     if (index != -1) {
-      XgramHaptics.tick(this);
+      if (onRedraw == null) {
+        XgramHaptics.tick(this);
+      }
       if (first && lit.getValue() < .05f || XgramMotion.reduce()) {
         thumb.setValue(index);
       } else {
@@ -326,6 +384,8 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
     if (scrim) {
       c.drawColor(alpha(0x66000000, visible));
     }
+    final int save = c.save();
+    c.scale(scale, scale, centerX, centerY);
     final int last = options.length - 1;
     final float step = SWEEP / last;
     final float radius = Screen.dp(RADIUS) * (.82f + .18f * progress), band = Screen.dp(BAND);
@@ -404,6 +464,7 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
     buttonIcon.draw(c);
 
     drawCard(c, radius + band / 2f, fade);
+    c.restoreToCount(save);
   }
 
   /** What the picked time is ("in 1 hour", "today at 20:49"), outside the ring at its middle, away from the finger. */
@@ -423,7 +484,8 @@ public final class XgramScheduleDial extends View implements RootFrameLayout.Mar
     final float edge = xAt(rtl ? 315f : 225f, outer) + (rtl ? gap : -gap), bottom = yAt(225f, outer);
     final float margin = Screen.dp(12f);
     float left = rtl ? edge : edge - width - padX * 2f;
-    left = Math.max(margin, Math.min(getWidth() - margin - width - padX * 2f, left));
+    final float start = centerX - centerX / scale, end = centerX + (getWidth() - centerX) / scale; // the view's sides, before the scale
+    left = Math.max(start + margin, Math.min(end - margin - width - padX * 2f, left));
     rect.set(left, bottom - height, left + width + padX * 2f, bottom);
     paint.setStyle(Paint.Style.FILL);
     paint.setColor(alpha(ringColor(), fade));

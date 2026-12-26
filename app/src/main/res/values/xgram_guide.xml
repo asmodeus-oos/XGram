@@ -70,6 +70,10 @@
   <string name="XgramGuideWrite">Write less, say more</string>
   <string name="XgramGuideWrite1">Ask the message box</string>
   <string name="XgramGuideWrite1Text">Type =12*7, 5 km in miles, 100 usd in eur or time in Tokyo. The answer shows above it, a tap uses it.</string>
+  <string name="XgramGuideWrite5">Schedule with a dial</string>
+  <string name="XgramGuideWrite5Text">Hold Send and slide to the side: a ring of times opens. Point at one and let go. Slide back onto the button and nothing is sent.</string>
+  <!-- The example message in that step's picture -->
+  <string name="XgramGuideDialMessage">Happy birthday!</string>
   <string name="XgramGuideWrite2">Take it back</string>
   <string name="XgramGuideWrite2Text">With Undo send a message waits a moment before it leaves. You choose how long.</string>
   <string name="XgramGuideWrite3">Sharper photos</string>

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
@@ -58,6 +59,7 @@ import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -133,6 +135,8 @@ private class Step(
   val expressiveOnly: Boolean = false,
   /** False: what it is about isn't there with the settings as they are. */
   val isThere: () -> Boolean = { true },
+  /** Its picture is the schedule dial at work ([GuideDialScene]) instead of a shape with the icon. */
+  val dial: Boolean = false,
   val show: ((XgramComposeHost) -> Unit)? = null
 )
 
@@ -174,6 +178,7 @@ private val TOURS = listOf(
   ),
   Tour("write", R.drawable.baseline_edit_24, R.string.XgramGuideWrite, XgramShapes.COOKIE_4,
     Step(R.drawable.baseline_keyboard_24, R.string.XgramGuideWrite1, R.string.XgramGuideWrite1Text, show = page(XgramPage.QUICK_RESULTS)),
+    Step(R.drawable.baseline_schedule_24, R.string.XgramGuideWrite5, R.string.XgramGuideWrite5Text, dial = true),
     Step(R.drawable.baseline_undo_24, R.string.XgramGuideWrite2, R.string.XgramGuideWrite2Text, show = row(XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramUndoSend)),
     Step(R.drawable.baseline_image_24, R.string.XgramGuideWrite3, R.string.XgramGuideWrite3Text, show = row(XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramPhotosHd)),
     Step(R.drawable.baseline_share_24, R.string.XgramGuideWrite4, R.string.XgramGuideWrite4Text)
@@ -397,7 +402,7 @@ fun GuideTourPage() {
       HorizontalPager(pager, Modifier.fillMaxSize().xgramNoSwipeBack(), key = { it }) { page ->
         StepText(steps[page], str(R.string.XgramGuideStep, page + 1, steps.size), art + 24.dp) { steps[page].show?.invoke(host) }
       }
-      StepArt(tour, steps, pager, Modifier.align(Alignment.TopCenter).padding(top = 12.dp).size(art))
+      StepArt(tour, steps, pager, min(art * 1.18f, maxWidth - 32.dp), Modifier.align(Alignment.TopCenter).padding(top = 12.dp).size(art))
     }
     Row(
       Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
@@ -445,7 +450,7 @@ private fun StepText(step: Step, place: String, top: Dp, onShow: () -> Unit) {
 private val STEP_SHAPES = arrayOf(XgramShapes.CLOVER_4, XgramShapes.COOKIE_7, XgramShapes.PUFFY_DIAMOND, XgramShapes.VERY_SUNNY)
 
 @Composable
-private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, modifier: Modifier) {
+private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, sceneWidth: Dp, modifier: Modifier) {
   val looks = steps.indices.map { look(it) }
   val shapes = remember(tour) { steps.indices.map { if (it == 0) tour.shape else STEP_SHAPES[(it - 1) % STEP_SHAPES.size] } }
   val morphs = remember(shapes) { shapes.zipWithNext { a, b -> Morph(a, b) } }
@@ -468,8 +473,9 @@ private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, modifier: 
       val angle = turn + at * 60f
       val x = size.width / 2f
       val y = size.height / 2f
-      val back = lerp(looks[from].container, looks[to].container, part)
-      val front = lerp(looks[from].shape, looks[to].shape, part)
+      val scene = (if (steps[from].dial) 1f - part else 0f) + (if (to != from && steps[to].dial) part else 0f) // the shapes make room for it
+      val back = lerp(looks[from].container, looks[to].container, part).copy(alpha = 1f - scene)
+      val front = lerp(looks[from].shape, looks[to].shape, part).copy(alpha = 1f - scene)
       if (morphs.isEmpty() || part == 0f) {
         c.draw(shapes[from], x, y, size.width * .96f, -angle, back)
         c.draw(shapes[from], x, y, size.width * .56f, angle, front)
@@ -479,6 +485,19 @@ private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, modifier: 
       }
     }
     steps.forEachIndexed { i, step ->
+      if (step.dial) {
+        val playing by remember(pager) { derivedStateOf { pager.settledPage == i } }
+        GuideDialScene(
+          playing, looks[i].container,
+          Modifier.requiredSize(sceneWidth, sceneWidth * .7f).graphicsLayer {
+            val away = abs(pager.position() - i).coerceAtMost(1f)
+            alpha = 1f - away
+            scaleX = 1f - .2f * away
+            scaleY = scaleX
+          }
+        )
+        return@forEachIndexed
+      }
       Icon(
         tgxIcon(step.icon), contentDescription = null, tint = looks[i].onShape,
         modifier = Modifier.size(64.dp).graphicsLayer {
