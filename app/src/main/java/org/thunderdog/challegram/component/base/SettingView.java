@@ -996,6 +996,8 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
       float y = pIconTop;
       // XGram M3E: icons sit in 40dp tonal circles, as on XGram's own settings pages (until these pages are Compose)
       final boolean xgramCircle = lastIconResource != 0 && overlay == null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+      // In a circle Telegram X's plain icon color is the usual one, and its red text color the error pair
+      final @PorterDuffColorId int iconColorId = !xgramCircle ? this.iconColorId : this.iconColorId == ColorId.icon ? ColorId.NONE : this.iconColorId == ColorId.textNegative ? ColorId.iconNegative : this.iconColorId;
       if (xgramCircle) {
         // A warning (the Notifications row when they can't work): the error pair, as on the Compose pages (TgxRowIcon)
         final boolean xgramWarning = iconColorId == ColorId.iconNegative;
@@ -1014,7 +1016,7 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
         c.rotate(MathUtils.fromTo(0, 90, iconRotated.getFloatValue()), cx, cy);
       }
       Drawables.draw(c, icon, x, y, lastIconResource == 0 ? Paints.getBitmapPaint() : xgramCircle && iconColorId == ColorId.iconNegative ? Paints.getPorterDuffPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_ERROR_CONTAINER)) :
-        iconColorId != 0 ? PorterDuffPaint.get(iconColorId, iconAlpha) : xgramCircle ? Paints.getPorterDuffPaint(xgramIconStyle != 0 ? com.fahadali.xgram.appearance.XgramSettingsHomeIcons.contentColor(xgramIconStyle) : com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER)) : Paints.getIconGrayPorterDuffPaint());
+        iconColorId != 0 ? PorterDuffPaint.get(iconColorId, iconAlpha) : xgramCircle ? Paints.getPorterDuffPaint(ColorUtils.alphaColor(iconAlpha, xgramIconStyle != 0 ? com.fahadali.xgram.appearance.XgramSettingsHomeIcons.contentColor(xgramIconStyle) : com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER))) : Paints.getIconGrayPorterDuffPaint());
       if (needRotateIcon) {
         c.restore();
       }

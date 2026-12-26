@@ -61,7 +61,7 @@ public class EmbeddableStickerView extends LinearLayout implements ThemeInvalida
     captionTextView.setTextSize(14);
     captionTextView.setMovementMethod(LinkMovementMethod.getInstance());
     captionTextView.setHighlightColor(Theme.textLinkHighlightColor());
-    addView(captionTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 16, 16, 8, 16, 8));
+    addView(captionTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 16, 8, 16, 8));
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: the caption in bodyMedium (20sp lines), centred, at most 320dp wide
       com.fahadali.xgram.appearance.XgramExpressive.applyText(captionTextView, com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_M, false);

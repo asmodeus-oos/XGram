@@ -1599,11 +1599,15 @@ public final class XgramExpressive {
    * segment every frame; outside a group it stays a plain rectangle in the theme's filling color.
    */
   public static void bindListRow (View rowView) {
-    if (!isEnabled()) {
-      return;
-    }
     Object tag = rowView.getTag();
-    if (!(tag instanceof ListItem) || !isRowType(((ListItem) tag).getViewType())) {
+    if (tag instanceof ListItem) {
+      bindListRow(rowView, (ListItem) tag);
+    }
+  }
+
+  /** A page may put something of its own on the row's tag (a link of the invite links): its item is told here. */
+  public static void bindListRow (View rowView, ListItem item) {
+    if (!isEnabled() || !isRowType(item.getViewType())) {
       return;
     }
     Drawable background = rowView.getBackground();

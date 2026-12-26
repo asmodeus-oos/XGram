@@ -1992,7 +1992,9 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
   @Override
   public void onBindViewHolder (SettingHolder holder, int position) {
     updateView(holder, position, holder.getItemViewType());
-    com.fahadali.xgram.appearance.XgramExpressive.bindListRow(holder.itemView);
+    if (position >= 0 && position < items.size()) {
+      com.fahadali.xgram.appearance.XgramExpressive.bindListRow(holder.itemView, items.get(position));
+    }
   }
 
   public void resetRecyclerScrollById (int id) {
