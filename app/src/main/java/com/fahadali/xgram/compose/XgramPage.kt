@@ -50,7 +50,7 @@ enum class XgramPage {
   MESSAGE_MENU, CHAT_ACTIONS, INPUT_BUTTONS, TRANSLATE_TARGET, WORD_FILTERS, HIDDEN_PEOPLE, WHATS_NEW,
   NAV_BAR, SEARCH, XDRIVE, HEADER_BUTTONS, ACTIVITY, LARGE_SCREENS, CHAT_MENU, STARS, PREMIUM, NAME_COLORS, QUICK_REPLIES, QUICK_REPLY, BUSINESS, BUSINESS_GREETING, BUSINESS_AWAY, BUSINESS_HOURS, BUSINESS_LOCATION, BUSINESS_INTRO, BUSINESS_LINKS, BUSINESS_BOT, VOICE_TO_TEXT, STORY_POST, MY_STICKER_PACKS, CHANNEL_REVENUE, FEED_INTERESTS, MESSAGE_BOX,
   SHARE_OPTIONS, XDRIVE_FOLDER, XDRIVE_ORGANIZE, XDRIVE_SETTINGS, CHECK_IN, KEYWORDS, LOCAL_TIME, XDRIVE_NOTE, QUICK_RESULTS,
-  ROW_MENU, PROFILE_MENU, ATTACH_TABS, GUIDE, GUIDE_TOUR, GUIDE_ALL;
+  ROW_MENU, PROFILE_MENU, ATTACH_TABS, GUIDE, GUIDE_TOUR, GUIDE_ALL, TEXT_ICONS;
 
   companion object {
     /** The page of an XgramSettingsController.SECTION_* (PRIVACY is the Ghost mode page). */
@@ -72,6 +72,7 @@ enum class XgramPage {
       XgramSettingsController.SECTION_XDRIVE -> XDRIVE_SETTINGS
       XgramSettingsController.SECTION_CHECK_IN -> CHECK_IN
       XgramSettingsController.SECTION_KEYWORDS -> KEYWORDS
+      XgramSettingsController.SECTION_TEXT_ICONS -> TEXT_ICONS
       else -> MAIN
     }
   }
@@ -142,6 +143,7 @@ internal fun XgramPageContent(page: XgramPage) {
     XgramPage.GUIDE -> com.fahadali.xgram.compose.pages.GuidePage()
     XgramPage.GUIDE_TOUR -> com.fahadali.xgram.compose.pages.GuideTourPage()
     XgramPage.GUIDE_ALL -> com.fahadali.xgram.compose.pages.GuideAllPage()
+    XgramPage.TEXT_ICONS -> com.fahadali.xgram.compose.pages.TextIconsPage()
   }
 }
 

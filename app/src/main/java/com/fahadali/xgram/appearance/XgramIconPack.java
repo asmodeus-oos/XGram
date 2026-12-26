@@ -147,6 +147,19 @@ public final class XgramIconPack {
     return map.size() == 0 ? res : map.get(res, res);
   }
 
+  /** {@code res} as {@code pack} draws it, whichever is in use: to show a pack before the app starts again with it. */
+  public static int iconIn (int pack, int res) {
+    final int[] table = table(pack);
+    if (table != null) {
+      for (int i = 0; i + 1 < table.length; i += 2) {
+        if (table[i] == res) {
+          return table[i + 1];
+        }
+      }
+    }
+    return res;
+  }
+
   private static synchronized SparseIntArray build () {
     boolean expressive = XgramExpressive.isEnabled();
     if (map != null && mapExpressive == expressive) {

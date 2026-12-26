@@ -61,11 +61,13 @@ import java.util.Locale;
  * the APK once and mapped once (Android 10+; on 8 and 9 each typeface maps the same file), so it is in memory once, and
  * no typeface is ever created while drawing. Read once per process: Telegram X keeps its paints and measured text for
  * the whole process, so a change restarts the app. Font variations need Android 8; older versions keep System.
+ * <p>
+ * And fonts of your own ({@link XgramOwnFonts}, {@link #OWN}): TTF and OTF files, which take the same way through here.
  */
 public final class XgramFonts {
   private XgramFonts () { }
 
-  public static final int FLEX = 0, ROUNDED = 1, SYSTEM = 2;
+  public static final int FLEX = 0, ROUNDED = 1, SYSTEM = 2, OWN = 3;
 
   public static final String ASSET_PATH = "fonts/googlesansflex.ttf";
 
@@ -76,6 +78,15 @@ public final class XgramFonts {
 
   public static boolean isGoogleSans (int font) {
     return font == FLEX || font == ROUNDED;
+  }
+
+  /** Drawn with typefaces of ours, Google Sans or a font of your own, not with Telegram X's or the phone's. */
+  public static boolean isOurs (int font) {
+    return isGoogleSans(font) || font == OWN;
+  }
+
+  private static @Nullable XgramOwnFonts.Family own () {
+    return XgramOwnFonts.find(XgramSettings.instance().appFontOwn());
   }
 
   private static volatile int current = -1;
@@ -91,6 +102,9 @@ public final class XgramFonts {
         font = current;
         if (font == -1) {
           font = isAvailable() ? XgramSettings.instance().appFont() : SYSTEM;
+          if (font == OWN && typeface(OWN, 400, false, 0f) == null) {
+            font = FLEX; // its files are gone or broken
+          }
           if (isGoogleSans(font) && typeface(font, 400, false, 0f) == null) {
             font = SYSTEM;
           }
@@ -107,6 +121,10 @@ public final class XgramFonts {
         return Lang.getString(R.string.XgramFontRounded);
       case SYSTEM:
         return Lang.getString(R.string.XgramFontSystem);
+      case OWN: {
+        final XgramOwnFonts.Family own = own();
+        return own != null ? own.name : Lang.getString(R.string.XgramFontFlex);
+      }
       default:
         return Lang.getString(R.string.XgramFontFlex);
     }
@@ -124,7 +142,7 @@ public final class XgramFonts {
   @Nullable
   public static Typeface typeface (int weight, boolean italic, float opsz) {
     int font = current();
-    return isGoogleSans(font) ? typeface(font, weight, italic, opsz) : null;
+    return isOurs(font) ? typeface(font, weight, italic, opsz) : null;
   }
 
   private static final SparseArray<Typeface> cache = new SparseArray<>();
@@ -136,10 +154,14 @@ public final class XgramFonts {
    */
   @Nullable
   public static synchronized Typeface typeface (int font, int weight, boolean italic, float opsz) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !isGoogleSans(font)) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !isOurs(font)) {
       return null;
     }
     weight = Math.max(1, Math.min(1000, weight));
+    if (font == OWN) {
+      final XgramOwnFonts.Family own = own();
+      return own != null ? XgramOwnFonts.typeface(own, weight, italic) : null;
+    }
     // Android 8 and 9 map the file once per typeface: the default optical size there keeps them to a few
     int opszTenths = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? Math.max(0, Math.min(1440, Math.round(opsz * 10f))) : 0;
     int key = ((font * 2 + (italic ? 1 : 0)) * 1001 + weight) * 1441 + opszTenths;
@@ -155,7 +177,7 @@ public final class XgramFonts {
   /** The regular typeface of {@code font}: Google Sans, or Telegram X's own with System (the pickers' previews). */
   @NonNull
   public static Typeface previewTypeface (int font) {
-    Typeface typeface = isGoogleSans(font) ? typeface(font, 400, false, 0f) : null;
+    Typeface typeface = isOurs(font) ? typeface(font, 400, false, 0f) : null;
     return typeface != null ? typeface : Fonts.getSystemRegular();
   }
 
@@ -212,6 +234,24 @@ public final class XgramFonts {
     return new Typeface.CustomFallbackBuilder(new android.graphics.fonts.FontFamily.Builder(font).build())
       .setStyle(new android.graphics.fonts.FontStyle(weight, slant))
       .build();
+  }
+
+  /** Google Sans Flex behind a font of your own, for the letters that one doesn't have. */
+  @RequiresApi(Build.VERSION_CODES.Q)
+  @Nullable
+  static android.graphics.fonts.FontFamily googleSansFamily (int weight, boolean italic) throws IOException {
+    final ByteBuffer buffer;
+    synchronized (XgramFonts.class) {
+      buffer = fontBuffer();
+    }
+    if (buffer == null) {
+      return null;
+    }
+    return new android.graphics.fonts.FontFamily.Builder(new android.graphics.fonts.Font.Builder(buffer)
+      .setFontVariationSettings("'wght' " + weight + (italic ? ", 'slnt' -10" : ""))
+      .setWeight(weight)
+      .setSlant(italic ? android.graphics.fonts.FontStyle.FONT_SLANT_ITALIC : android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)
+      .build()).build();
   }
 
   private static ByteBuffer buffer;
@@ -316,7 +356,7 @@ public final class XgramFonts {
 
   /** Whether Use system fonts changes anything seen: not while Google Sans is in use. */
   public static boolean systemFontsApply () {
-    return !isGoogleSans(current());
+    return !isOurs(current());
   }
 
   /**

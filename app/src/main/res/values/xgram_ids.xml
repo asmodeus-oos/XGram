@@ -89,6 +89,9 @@
   <item type="id" name="btn_xgramMediaCaption" />
   <item type="id" name="btn_xgramAboutSupport" />
   <item type="id" name="btn_xgramAboutGroup" />
+  <item type="id" name="btn_xgramTextIcons" />
+  <item type="id" name="btn_xgramFontAdd" />
+  <item type="id" name="btn_xgramFontRemove" />
   <item type="id" name="btn_xgramAllChatsLabel" />
   <item type="id" name="btn_xgramChatLook" />
   <item type="id" name="btn_xgramIconPack" />

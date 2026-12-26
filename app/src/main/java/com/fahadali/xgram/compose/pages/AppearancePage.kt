@@ -68,7 +68,6 @@ fun AppearancePage() {
     val settings = XgramSettings.instance()
     // Values from Telegram X, worked out once per build of the page, not while rows are drawn.
     val themeName = XgramComposeBridge.currentThemeName()
-    val emojiSetName = XgramComposeBridge.emojiSetName()
     val expressiveOn = XgramExpressive.isEnabled()
 
     expressive(host)
@@ -212,23 +211,14 @@ fun AppearancePage() {
       }
     }
 
-    header(R.string.XgramHeaderTextIcons)
-    group {
-      font(host)
-      systemFonts(host)
-      appSize(host)
-      iconPack(host)
-      emojiSet(host, emojiSetName)
-      appIcon(host)
-      notificationIcon(host)
-    }
-
     header(R.string.XgramHeaderMessagesAvatars)
     group {
       // The wallpaper and what messages look like, over a chat that shows it: one page (XgramChatStylePanel)
       link(R.id.btn_xgramChatLook, s(R.string.XgramChatStyle), s(R.string.XgramChatStyleSub)) {
         host.open(chatStyle(host.activity, host.tdlib, XgramChatStylePanel.WALLPAPER))
       }
+      // The font, the size, the icons: the same, over a piece of the app
+      link(R.id.btn_xgramTextIcons, s(R.string.XgramTextIcons), s(R.string.XgramTextIconsSub)) { host.openPage(XgramPage.TEXT_ICONS) }
       if (!expressiveOn) {
         switch(
           R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
@@ -263,17 +253,6 @@ fun AppearancePage() {
           }
         }
       }
-      if (expressiveOn) {
-        // A bot button's leading emoji as a Material icon: the icon slot is the same either way (XgramBotButtonLabel),
-        // so open chats only need a redraw
-        switch(
-          R.id.btn_xgramBotButtonIcons, s(R.string.XgramBotButtonIcons), s(R.string.XgramBotButtonIconsSub),
-          checked = settings.botButtonIcons()
-        ) {
-          settings.setBotButtonIcons(it)
-          XgramUi.invalidateAll(host.activity)
-        }
-      }
     }
 
     // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
@@ -306,138 +285,6 @@ private fun GroupScope.nightMode(host: XgramComposeHost, @StringRes title: Int) 
   val mode = s(XgramSettingDeps.autoNightModeName())
   value(R.id.btn_xgramAutoNightMode, s(title), if (title == R.string.XgramThemesNightMode) s(R.string.XgramThemesNightModeIs, mode) else mode) {
     host.open(SettingsThemeController(host.activity, host.tdlib))
-  }
-}
-
-private fun GroupScope.iconPack(host: XgramComposeHost) {
-  value(R.id.btn_xgramIconPack, s(R.string.XgramIconPack), s(XgramIconPack.name(XgramIconPack.current()))) {
-    host.open(XgramIconPacksController(host.activity, host.tdlib))
-  }
-}
-
-private fun GroupScope.appIcon(host: XgramComposeHost) {
-  value(R.id.btn_xgramAppIcon, s(R.string.XgramAppIcon), s(XgramAppIcons.current(host.activity).nameRes)) {
-    host.open(XgramAppIconsController(host.activity, host.tdlib))
-  }
-}
-
-/** XGram's X or Telegram X's original glyph in the status bar, apart from the app icon. New notifications use it. */
-private fun GroupScope.notificationIcon(host: XgramComposeHost) {
-  val settings = XgramSettings.instance()
-  val current = settings.notificationIcon()
-  val options = listOf(
-    s(R.string.XgramNotificationIconXgram) to XgramSettings.NOTIFICATION_ICON_XGRAM,
-    s(R.string.XgramNotificationIconTelegramX) to XgramSettings.NOTIFICATION_ICON_TELEGRAM_X
-  )
-  value(R.id.btn_xgramNotificationIcon, s(R.string.XgramNotificationIcon), options.first { it.second == current }.first) {
-    host.choose(
-      ChoiceSpec(
-        title = s(R.string.XgramNotificationIcon),
-        info = s(R.string.XgramNotificationIconInfo),
-        options = options,
-        selected = current
-      ) { icon ->
-        settings.setNotificationIcon(icon)
-      }
-    )
-  }
-}
-
-private fun GroupScope.emojiSet(host: XgramComposeHost, name: String) {
-  // Telegram X's emoji set picker (with XGram's System set); its only row, no longer on Stickers and emoji too.
-  value(R.id.btn_xgramEmojiSet, s(R.string.XgramEmoji), name) {
-    host.open(SettingsCloudEmojiController(host.activity, host.tdlib))
-  }
-}
-
-/**
- * App size (XgramAppSize): all of XGram smaller or bigger, confirmed, then the app restarts (Telegram X keeps measured
- * sizes for the whole process).
- */
-private fun GroupScope.appSize(host: XgramComposeHost) {
-  val saved = XgramSettings.instance().appSize()
-  value(R.id.btn_xgramAppSize, s(R.string.XgramAppSize), XgramAppSize.name(saved)) {
-    host.choose(
-      ChoiceSpec(
-        title = s(R.string.XgramAppSize),
-        info = s(R.string.XgramAppSizeInfo),
-        options = XgramAppSize.SIZES.map { XgramAppSize.name(it) to it },
-        selected = saved
-      ) { size ->
-        if (size != saved) {
-          host.confirm(
-            ConfirmSpec(
-              title = s(R.string.XgramAppSize),
-              text = s(R.string.XgramAppSizeRestartText, "$size%"),
-              confirm = s(R.string.AppUpdateRestart)
-            ) {
-              XgramSettings.instance().setAppSize(size)
-              val context = host.activity
-              org.thunderdog.challegram.tool.UI.post({ com.fahadali.xgram.XgramApp.restart(context) }, 300)
-            }
-          )
-        }
-      }
-    )
-  }
-}
-
-/**
- * The app font (XgramFonts, Android 8+): Google Sans Flex (the default), Google Sans Rounded or System, each option
- * with a preview line, both in its own font. A new font is confirmed, then the app restarts: Telegram X keeps its
- * paints and measured text for the whole process.
- */
-private fun GroupScope.font(host: XgramComposeHost) {
-  if (!XgramFonts.isAvailable()) {
-    return
-  }
-  val saved = XgramSettings.instance().appFont()
-  value(R.id.btn_xgramFont, s(R.string.XgramFont), XgramFonts.name(saved)) {
-    val fonts = listOf(XgramFonts.FLEX, XgramFonts.ROUNDED, XgramFonts.SYSTEM)
-    val preview = s(R.string.XgramFontPreview)
-    host.choose(
-      ChoiceSpec(
-        title = s(R.string.XgramFont),
-        info = s(R.string.XgramFontInfo),
-        options = fonts.map { XgramFonts.name(it) to it },
-        selected = saved,
-        subtitles = fonts.map { preview },
-        fonts = fonts.map { XgramFontFamilies.preview(it) }
-      ) { font ->
-        host.confirm(
-          ConfirmSpec(
-            title = s(R.string.XgramFont),
-            text = s(R.string.XgramFontRestartText, XgramFonts.name(font)),
-            confirm = s(R.string.AppUpdateRestart)
-          ) {
-            XgramFonts.apply(host.activity, font)
-          }
-        )
-      }
-    )
-  }
-}
-
-/**
- * Use system fonts, Telegram X's (it was in Advanced): Roboto or the phone's font, for Font: System only, so it is shown
- * only then. A change is confirmed, then the app restarts, as Font above.
- */
-private fun GroupScope.systemFonts(host: XgramComposeHost) {
-  if (!XgramFonts.systemFontsApply()) {
-    return
-  }
-  switch(R.id.btn_systemFonts, XgramR5Lists.label(R.string.UseSystemFonts), checked = Settings.instance().useSystemFonts()) { on ->
-    if (!XgramFonts.restoreSystemFonts()) {
-      host.confirm(
-        ConfirmSpec(
-          title = XgramR5Lists.label(R.string.UseSystemFonts),
-          text = XgramFonts.systemFontsWarning(host.controller, on).toString(),
-          confirm = s(R.string.AppUpdateRestart)
-        ) {
-          XgramFonts.applySystemFonts(host.activity, on)
-        }
-      )
-    }
   }
 }
 

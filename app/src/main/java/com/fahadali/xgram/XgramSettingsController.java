@@ -57,7 +57,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
-    SECTION_KEYWORDS = 18;
+    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +65,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_TEXT_ICONS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
@@ -78,6 +78,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
    */
   static int sectionParent (int section) {
     switch (section) {
+      case SECTION_TEXT_ICONS:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
       case SECTION_MESSAGE_BOX:
       case SECTION_VOICE_TO_TEXT:
@@ -227,6 +228,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_CHECK_IN: return R.string.XgramCheckInHeader;
       case SECTION_KEYWORDS: return R.string.XgramKeywords;
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
+      case SECTION_TEXT_ICONS: return R.string.XgramTextIcons;
       default: return R.string.XgramSettings;
     }
   }
@@ -251,6 +253,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_CHECK_IN: return R.drawable.baseline_location_on_24;
       case SECTION_KEYWORDS: return R.drawable.baseline_search_24;
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
+      case SECTION_TEXT_ICONS: return R.drawable.baseline_format_text_24;
       default: return R.drawable.baseline_settings_24;
     }
   }
@@ -908,6 +911,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     switch (section) {
       case SECTION_APPEARANCE: buildAppearance(items); break;
       case SECTION_LARGE_SCREENS: buildLargeScreens(items); break;
+      case SECTION_TEXT_ICONS: buildTextIcons(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
@@ -1113,29 +1117,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, link(R.id.btn_xgramThemes, R.string.XgramThemes), link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode));
     }
 
-    items.add(header(R.string.XgramHeaderTextIcons));
-    List<ListItem> text = new ArrayList<>();
-    if (com.fahadali.xgram.appearance.XgramFonts.isAvailable()) {
-      text.add(link(R.id.btn_xgramFont, R.string.XgramFont)); // the app font (Android 8+: font variations)
-    }
-    if (com.fahadali.xgram.appearance.XgramFonts.systemFontsApply()) {
-      text.add(tgxToggle(R.id.btn_systemFonts, R.string.UseSystemFonts)); // Telegram X's (it was in Advanced), for Font: System only
-    }
-    text.add(link(R.id.btn_xgramAppSize, R.string.XgramAppSize));
-    text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
-    text.add(link(R.id.btn_xgramEmojiSet, R.string.XgramEmoji));
-    text.add(link(R.id.btn_xgramAppIcon, R.string.XgramAppIcon));
-    text.add(link(R.id.btn_xgramNotificationIcon, R.string.XgramNotificationIcon));
-    addRows(items, text.toArray(new ListItem[0]));
-
     items.add(header(R.string.XgramHeaderMessagesAvatars));
     List<ListItem> chats = new ArrayList<>();
     chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatStyle, R.string.XgramChatStyleSub)); // the wallpaper too
-    if (expressive) {
-      // Bubbles, the avatars and the time are on Chat style, over a chat that shows them (XgramChatStylePanel).
-      // XGram M3E: a bot button's leading emoji as a Material icon (only Expressive design draws M3 bot buttons)
-      chats.add(toggle(R.id.btn_xgramBotButtonIcons, R.string.XgramBotButtonIcons, R.string.XgramBotButtonIconsSub));
-    } else {
+    chats.add(link(R.id.btn_xgramTextIcons, 0, R.string.XgramTextIcons, R.string.XgramTextIconsSub));
+    if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
       chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
       chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
       // How a message shows its time
@@ -1149,6 +1135,33 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items, link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary));
+  }
+
+  /**
+   * Appearance › Text and icons: the font, the size of everything, the icon pack, the emoji and XGram's own icons on the
+   * phone. Expressive design shows them on a piece of the app (compose.pages.TextIconsPage).
+   */
+  private void buildTextIcons (List<ListItem> items) {
+    List<ListItem> text = new ArrayList<>();
+    if (com.fahadali.xgram.appearance.XgramFonts.isAvailable()) {
+      text.add(link(R.id.btn_xgramFont, R.string.XgramFont)); // the app font (Android 8+: font variations)
+      if (com.fahadali.xgram.appearance.XgramOwnFonts.isAvailable()) {
+        text.add(link(R.id.btn_xgramFontAdd, R.string.XgramFontAdd)); // your own: it is in the list of fonts then
+      }
+    }
+    if (com.fahadali.xgram.appearance.XgramFonts.systemFontsApply()) {
+      text.add(tgxToggle(R.id.btn_systemFonts, R.string.UseSystemFonts)); // Telegram X's (it was in Advanced), for Font: System only
+    }
+    text.add(link(R.id.btn_xgramAppSize, R.string.XgramAppSize));
+    text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram M3E: a bot button's leading emoji as a Material icon (only Expressive design draws M3 bot buttons)
+      text.add(toggle(R.id.btn_xgramBotButtonIcons, R.string.XgramBotButtonIcons, R.string.XgramBotButtonIconsSub));
+    }
+    text.add(link(R.id.btn_xgramEmojiSet, R.string.XgramEmoji));
+    text.add(link(R.id.btn_xgramAppIcon, R.string.XgramAppIcon));
+    text.add(link(R.id.btn_xgramNotificationIcon, R.string.XgramNotificationIcon));
+    addRows(items, text.toArray(new ListItem[0]));
   }
 
   /** Appearance › Large screens and foldables: two panes, the navigation rail, the fold's postures, drag and drop. */
@@ -3175,6 +3188,17 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramLargeScreens) {
       navigateTo(section(context, tdlib, SECTION_LARGE_SCREENS));
+      return;
+    } else if (id == R.id.btn_xgramTextIcons) {
+      navigateTo(section(context, tdlib, SECTION_TEXT_ICONS));
+      return;
+    } else if (id == R.id.btn_xgramFontAdd) {
+      com.fahadali.xgram.appearance.XgramOwnFonts.pick(context, added -> {
+        if (!added.isEmpty() && !isDestroyed()) {
+          org.thunderdog.challegram.tool.UI.showToast(com.fahadali.xgram.appearance.XgramOwnFonts.addedText(added), android.widget.Toast.LENGTH_SHORT);
+          com.fahadali.xgram.appearance.XgramFonts.showPicker(this); // to pick it
+        }
+      });
       return;
     } else if (id == R.id.btn_xgramSectionPrivacy) {
       navigateTo(section(context, tdlib, SECTION_PRIVACY));

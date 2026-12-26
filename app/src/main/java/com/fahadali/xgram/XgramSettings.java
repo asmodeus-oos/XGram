@@ -2150,11 +2150,26 @@ public final class XgramSettings {
    */
   public int appFont () {
     int value = pmc().getInt(KEY_APP_FONT, com.fahadali.xgram.appearance.XgramFonts.FLEX);
-    return value == com.fahadali.xgram.appearance.XgramFonts.ROUNDED || value == com.fahadali.xgram.appearance.XgramFonts.SYSTEM ? value : com.fahadali.xgram.appearance.XgramFonts.FLEX;
+    return value == com.fahadali.xgram.appearance.XgramFonts.ROUNDED || value == com.fahadali.xgram.appearance.XgramFonts.SYSTEM || value == com.fahadali.xgram.appearance.XgramFonts.OWN ? value : com.fahadali.xgram.appearance.XgramFonts.FLEX;
   }
 
   public void setAppFont (int value) {
     putInt(KEY_APP_FONT, value);
+  }
+
+  /** Which font of your own XgramFonts.OWN is (XgramOwnFonts.Family.id). */
+  public static final String KEY_APP_FONT_OWN = "xgram_app_font_own";
+
+  public @androidx.annotation.Nullable String appFontOwn () {
+    return pmc().getString(KEY_APP_FONT_OWN, null);
+  }
+
+  public void setAppFontOwn (@androidx.annotation.Nullable String id) {
+    if (id != null) {
+      pmc().putString(KEY_APP_FONT_OWN, id);
+    } else {
+      pmc().remove(KEY_APP_FONT_OWN);
+    }
   }
 
   /** Settings layout: Classic (Telegram X's list and the XGram settings page) instead of one list in groups. */

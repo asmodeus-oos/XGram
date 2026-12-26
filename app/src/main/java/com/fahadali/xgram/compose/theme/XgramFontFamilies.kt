@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.fahadali.xgram.appearance.XgramFonts
+import com.fahadali.xgram.appearance.XgramOwnFonts
 import kotlin.math.roundToInt
 
 /**
@@ -32,13 +33,13 @@ object XgramFontFamilies {
   private val families = HashMap<Int, FontFamily>()
 
   /**
-   * Google Sans [font] (XgramFonts.FLEX or ROUNDED) at optical size [opsz] (sp; 0 keeps the font's default), every
+   * Google Sans [font] (XgramFonts.FLEX or ROUNDED; OWN: a font of your own, the one in use) at optical size [opsz] (sp; 0 keeps the font's default), every
    * weight from 100 to 900 upright and italic, so Compose never fakes bold or italic; null for System.
    */
   @JvmStatic
   @Synchronized
   fun family(font: Int, opsz: Float): FontFamily? {
-    if (!XgramFonts.isGoogleSans(font)) {
+    if (!XgramFonts.isOurs(font)) {
       return null
     }
     val key = font * 10000 + (opsz * 10f).roundToInt()
@@ -56,12 +57,15 @@ object XgramFontFamilies {
   @JvmStatic
   fun preview(font: Int): FontFamily = family(font, 0f) ?: FontFamily(XgramFonts.previewTypeface(font))
 
+  /** A font of your own before it is in use (Appearance > Text and icons). */
+  fun own(family: XgramOwnFonts.Family): FontFamily = FontFamily(intArrayOf(400, 500, 700).map { OwnFont(family, FontWeight(it)) })
+
   /** The default type scale in the font in use ([XgramFonts.current]): every style, the emphasized ones too. */
   @JvmStatic
   fun typography(): Typography {
     val t = Typography()
     val font = XgramFonts.current()
-    if (!XgramFonts.isGoogleSans(font)) {
+    if (!XgramFonts.isOurs(font)) {
       return t
     }
     fun TextStyle.inFont() = copy(fontFamily = family(font, if (fontSize.isSp) fontSize.value else 0f))
@@ -116,6 +120,23 @@ private class AppFont(
   override fun hashCode(): Int = ((font * 31 + opsz.hashCode()) * 31 + weight.hashCode()) * 31 + style.hashCode()
 
   override fun toString(): String = "AppFont(font=$font, opsz=$opsz, weight=$weight, style=$style)"
+}
+
+private class OwnFont(val family: XgramOwnFonts.Family, override val weight: FontWeight) :
+  AndroidFont(FontLoadingStrategy.Blocking, OwnFontLoader, FontVariation.Settings()) {
+  override val style: FontStyle = FontStyle.Normal
+
+  override fun equals(other: Any?): Boolean = other is OwnFont && other.family === family && other.weight == weight
+
+  override fun hashCode(): Int = family.id.hashCode() * 31 + weight.hashCode()
+}
+
+private object OwnFontLoader : AndroidFont.TypefaceLoader {
+  override fun loadBlocking(context: Context, font: AndroidFont): android.graphics.Typeface? =
+    XgramOwnFonts.typeface((font as OwnFont).family, font.weight.weight, false)
+
+  override suspend fun awaitLoad(context: Context, font: AndroidFont): android.graphics.Typeface =
+    loadBlocking(context, font) ?: android.graphics.Typeface.DEFAULT
 }
 
 private object AppFontLoader : AndroidFont.TypefaceLoader {

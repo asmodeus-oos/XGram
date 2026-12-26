@@ -14,6 +14,22 @@
   <string name="XgramFontSystem">System</string>
   <!-- A preview line drawn in each font: a short sentence with many different letters of your language -->
   <string name="XgramFontPreview">The quick brown fox jumps over the lazy dog</string>
+  <!-- Appearance > Text and icons (TextIconsPage) -->
+  <string name="XgramTextIcons">Text and icons</string>
+  <string name="XgramTextIconsSub">Font, size, icon pack, emoji, app icon</string>
+  <string name="XgramTextIconsApply">Restart to apply</string>
+  <string name="XgramTextIconsPhone">On your phone</string>
+  <string name="XgramTextIconsPreview">Preview</string>
+  <string name="XgramTextIconsName1">Emma</string>
+  <string name="XgramTextIconsText1">Dinner at eight? I booked a table</string>
+  <string name="XgramTextIconsName2">Weekend plans</string>
+  <string name="XgramTextIconsText2">Leo: The lake it is, then</string>
+  <!-- Fonts of your own (XgramOwnFonts) -->
+  <string name="XgramFontRemove">Remove %1$s</string>
+  <string name="XgramFontAdd">Add a font</string>
+  <string name="XgramFontAdded">Added %1$s</string>
+  <string name="XgramFontAddNone">No font in there that XGram can use. TTF and OTF files work, also inside a ZIP.</string>
+  <string name="XgramFontAddNoPicker">Your phone has no app to pick files with</string>
   <string name="XgramFontInfo">XGram restarts to apply a new font. Letters Google Sans doesn\'t have, such as Cyrillic, Greek or Arabic, use the system font.</string>
   <!-- Confirmation after picking a font; %1$s is the font's name -->
   <string name="XgramFontRestartText">XGram restarts to use %1$s.</string>

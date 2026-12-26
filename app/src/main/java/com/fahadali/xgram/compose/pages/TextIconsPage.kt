@@ -1,0 +1,509 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.pages
+
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.widget.Toast
+import androidx.annotation.DrawableRes
+import androidx.core.content.ContextCompat
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.graphics.drawable.toBitmap
+import com.fahadali.xgram.XgramApp
+import com.fahadali.xgram.XgramComposeBridge
+import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.XgramUi
+import com.fahadali.xgram.appearance.XgramAppSize
+import com.fahadali.xgram.appearance.XgramAvatarShapes
+import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramFonts
+import com.fahadali.xgram.appearance.XgramIconPack
+import com.fahadali.xgram.appearance.XgramOwnFonts
+import com.fahadali.xgram.appearance.XgramR5Lists
+import com.fahadali.xgram.appicons.XgramAppIcons
+import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.theme.XgramFontFamilies
+import com.fahadali.xgram.compose.ui.SettingsPage
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.str
+import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
+import org.thunderdog.challegram.R
+import org.thunderdog.challegram.tool.UI
+import org.thunderdog.challegram.ui.SettingsCloudEmojiController
+import org.thunderdog.challegram.unsorted.Settings
+
+/**
+ * What the app is drawn with from the next start on: the font, its size and the icon pack are read once per process, so
+ * each asked for a restart of its own. Here they are picked together, over a piece of the app that shows them, and one
+ * restart applies all of it. Nothing is saved before.
+ */
+private class Picks {
+  private val settings = XgramSettings.instance()
+
+  var font by mutableIntStateOf(settings.appFont())
+  var ownFont by mutableStateOf(settings.appFontOwn())
+  var systemFonts by mutableStateOf(Settings.instance().useSystemFonts())
+  var size by mutableIntStateOf(settings.appSize())
+  var icons by mutableIntStateOf(XgramIconPack.current())
+
+  private val hasNewFont: Boolean
+    get() = font != settings.appFont() || font == XgramFonts.OWN && ownFont != settings.appFontOwn() || font == XgramFonts.SYSTEM && systemFonts != Settings.instance().useSystemFonts()
+
+  val isNew: Boolean
+    get() = hasNewFont || size != settings.appSize() || icons != XgramIconPack.current()
+
+  fun apply(host: XgramComposeHost) {
+    if (hasNewFont) {
+      settings.setAppFontOwn(if (font == XgramFonts.OWN) ownFont else null)
+      settings.setAppFont(font)
+      if (font == XgramFonts.SYSTEM) Settings.instance().setUseSystemFonts(systemFonts)
+    }
+    if (size != settings.appSize()) settings.setAppSize(size)
+    if (icons != XgramIconPack.current()) XgramIconPack.set(icons)
+    val context = host.activity
+    UI.post({ XgramApp.restart(context) }, 300)
+  }
+}
+
+/**
+ * Appearance > Text and icons: the font (also one of your own), the size of everything, the icon pack, the emoji, and
+ * XGram's own icons on the phone, under a piece of the app that shows what is picked.
+ */
+@Composable
+fun TextIconsPage() {
+  val host = LocalXgramHost.current
+  val picks = remember { Picks() }
+  SettingsPage(title = str(R.string.XgramTextIcons), overlay = { Apply(picks, host) }) {
+    val settings = XgramSettings.instance()
+    item("preview") { Preview(picks) }
+
+    group("font") {
+      if (XgramFonts.isAvailable()) {
+        custom("font", R.id.btn_xgramFont) { FontRow(it, picks, host) }
+        val own = if (picks.font == XgramFonts.OWN) XgramOwnFonts.find(picks.ownFont) else null
+        if (own != null && XgramOwnFonts.canRemove(own)) {
+          action(R.id.btn_xgramFontRemove, s(R.string.XgramFontRemove, own.name), icon = R.drawable.baseline_delete_24) {
+            XgramOwnFonts.remove(own)
+            picks.font = settings.appFont()
+            picks.ownFont = settings.appFontOwn()
+          }
+        }
+      }
+      if (picks.font == XgramFonts.SYSTEM) {
+        // Telegram X's own Roboto, or the font set on the phone
+        switch(R.id.btn_systemFonts, XgramR5Lists.label(R.string.UseSystemFonts), checked = picks.systemFonts) { picks.systemFonts = it }
+      }
+      val sizes = XgramAppSize.SIZES
+      slider(R.id.btn_xgramAppSize, s(R.string.XgramAppSize), sizes.map { XgramAppSize.name(it) }, sizes.indexOf(picks.size).coerceAtLeast(0)) { picks.size = sizes[it] }
+    }
+
+    group("icons") {
+      custom("pack", R.id.btn_xgramIconPack) { PackRow(it, picks) }
+      if (XgramExpressive.isEnabled()) {
+        // A bot button's leading emoji as a Material icon: the icon slot is the same either way (XgramBotButtonLabel),
+        // so open chats only need a redraw
+        switch(R.id.btn_xgramBotButtonIcons, s(R.string.XgramBotButtonIcons), s(R.string.XgramBotButtonIconsSub), checked = settings.botButtonIcons()) {
+          settings.setBotButtonIcons(it)
+          XgramUi.invalidateAll(host.activity)
+        }
+      }
+      // Telegram X's emoji set picker (with XGram's System set)
+      value(R.id.btn_xgramEmojiSet, s(R.string.XgramEmoji), XgramComposeBridge.emojiSetName()) {
+        host.open(SettingsCloudEmojiController(host.activity, host.tdlib))
+      }
+    }
+
+    header(R.string.XgramTextIconsPhone)
+    group("phone") {
+      custom("appIcon", R.id.btn_xgramAppIcon) { AppIconRow(it, host) }
+      // In the status bar, apart from the app icon. New notifications use it
+      buttons(
+        R.id.btn_xgramNotificationIcon, s(R.string.XgramNotificationIcon),
+        listOf(
+          s(R.string.XgramNotificationIconXgram) to XgramSettings.NOTIFICATION_ICON_XGRAM,
+          s(R.string.XgramNotificationIconTelegramX) to XgramSettings.NOTIFICATION_ICON_TELEGRAM_X
+        ),
+        selected = settings.notificationIcon()
+      ) { settings.setNotificationIcon(it) }
+    }
+    description(R.string.XgramNotificationIconInfo)
+    if (picks.isNew) {
+      item("room") { Spacer(Modifier.height(72.dp)) } // the last row isn't under the button
+    }
+  }
+}
+
+/** Comes once something is picked that needs the app to start again. */
+@Composable
+private fun Apply(picks: Picks, host: XgramComposeHost) {
+  val motion = MaterialTheme.motionScheme
+  Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+    AnimatedVisibility(
+      picks.isNew,
+      modifier = Modifier.padding(bottom = 16.dp + with(LocalDensity.current) { host.bottomInset.toDp() }),
+      enter = scaleIn(motion.defaultSpatialSpec(), initialScale = .6f) + fadeIn(motion.fastEffectsSpec()),
+      exit = scaleOut(motion.fastEffectsSpec(), targetScale = .8f) + fadeOut(motion.fastEffectsSpec())
+    ) {
+      var isApplied by remember { mutableStateOf(false) }
+      ExtendedFloatingActionButton(
+        onClick = {
+          if (!isApplied) {
+            isApplied = true
+            picks.apply(host)
+          }
+        },
+        icon = { Icon(tgxIcon(R.drawable.baseline_replay_24), contentDescription = null) },
+        text = { Text(s(R.string.XgramTextIconsApply)) }
+      )
+    }
+  }
+}
+
+// The piece of the app
+
+private const val PREVIEW_HEIGHT = 252f
+
+/** The family a picked font is previewed in. */
+@Composable
+private fun familyOf(font: Int, own: String?): FontFamily = remember(font, own) {
+  (if (font == XgramFonts.OWN) XgramOwnFonts.find(own)?.let { XgramFontFamilies.own(it) } else null) ?: XgramFontFamilies.preview(font)
+}
+
+@Composable
+private fun Preview(picks: Picks) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val density = LocalDensity.current
+  // This page is drawn at the size in use: the piece is as much larger or smaller as the app will be
+  val scale by animateFloatAsState(picks.size / 100f / XgramAppSize.scale(), motion.defaultSpatialSpec(), label = "xgramPreviewSize")
+  val family = familyOf(picks.font, picks.ownFont)
+  val pack = picks.icons
+  Box(
+    Modifier
+      .fillMaxWidth()
+      .padding(bottom = 8.dp)
+      .height(PREVIEW_HEIGHT.dp)
+      .clip(RoundedCornerShape(28.dp))
+      .background(scheme.surface)
+      .clipToBounds()
+      .clearAndSetSemantics { contentDescription = s(R.string.XgramTextIconsPreview) }
+  ) {
+    CompositionLocalProvider(LocalDensity provides Density(density.density * scale.coerceIn(.5f, 2f), density.fontScale)) {
+      Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+          PackIcon(pack, R.drawable.xgram_menu_24, scheme.onSurface)
+          Text(s(R.string.Chats), color = scheme.onSurface, style = TextStyle(fontFamily = family, fontSize = 22.sp, lineHeight = 28.sp), maxLines = 1, modifier = Modifier.weight(1f).padding(horizontal = 16.dp))
+          PackIcon(pack, R.drawable.baseline_search_24, scheme.onSurface)
+        }
+        PreviewChat(1, family, R.string.XgramTextIconsName1, R.string.XgramTextIconsText1, "9:41") {
+          Box(Modifier.size(22.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+            Text("2", color = scheme.onPrimary, style = TextStyle(fontFamily = family, fontSize = 12.sp, fontWeight = FontWeight.Medium), maxLines = 1)
+          }
+        }
+        PreviewChat(2, family, R.string.XgramTextIconsName2, R.string.XgramTextIconsText2, "8:05") {
+          PackIcon(pack, R.drawable.baseline_notifications_off_24, scheme.onSurfaceVariant, 18.dp)
+        }
+      }
+    }
+    CompositionLocalProvider(LocalDensity provides Density(density.density * scale.coerceIn(.5f, 2f), density.fontScale)) {
+      Row(
+        Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp).background(scheme.surfaceContainerHigh, CircleShape).padding(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically
+      ) {
+        Row(
+          Modifier.height(38.dp).background(scheme.secondaryContainer, CircleShape).padding(horizontal = 14.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          PackIcon(pack, R.drawable.baseline_chat_bubble_24, scheme.onSecondaryContainer)
+          Text(s(R.string.Chats), color = scheme.onSecondaryContainer, style = TextStyle(fontFamily = family, fontSize = 14.sp, fontWeight = FontWeight.Medium), maxLines = 1)
+        }
+        intArrayOf(R.drawable.outline_notifications_24, R.drawable.baseline_settings_24, R.drawable.baseline_person_24).forEach {
+          Box(Modifier.size(44.dp, 38.dp), contentAlignment = Alignment.Center) { PackIcon(pack, it, scheme.onSurfaceVariant) }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun PackIcon(pack: Int, @DrawableRes icon: Int, tint: Color, size: Dp = 24.dp) {
+  val res = remember(pack, icon) { XgramIconPack.iconIn(pack, icon) }
+  Icon(painterResource(res), contentDescription = null, tint = tint, modifier = Modifier.size(size))
+}
+
+@Composable
+private fun PreviewChat(id: Int, family: FontFamily, name: Int, text: Int, time: String, end: @Composable () -> Unit) {
+  val scheme = MaterialTheme.colorScheme
+  Row(Modifier.fillMaxWidth().height(68.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+    val container = if (id == 1) scheme.primaryContainer else scheme.tertiaryContainer
+    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+      AvatarShape(id, container)
+      Text(s(name).take(1), color = if (id == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer, style = TextStyle(fontFamily = family, fontSize = 18.sp, fontWeight = FontWeight.Medium))
+    }
+    Column(Modifier.weight(1f).padding(start = 14.dp)) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(s(name), color = scheme.onSurface, style = TextStyle(fontFamily = family, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(time, color = scheme.onSurfaceVariant, style = TextStyle(fontFamily = family, fontSize = 12.sp), maxLines = 1)
+      }
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(s(text), color = scheme.onSurfaceVariant, style = TextStyle(fontFamily = family, fontSize = 15.sp, lineHeight = 20.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(end = 8.dp))
+        end()
+      }
+    }
+  }
+}
+
+/** An avatar in the shape that is set (Chat style > Avatars). */
+@Composable
+private fun AvatarShape(id: Int, color: Color) {
+  val path = remember { Path() }
+  val rect = remember { RectF() }
+  val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
+  val corners = XgramSettings.instance().avatarCorners()
+  Canvas(Modifier.fillMaxSize()) {
+    paint.color = color.toArgb()
+    drawIntoCanvas {
+      rect.set(0f, 0f, size.width, size.height)
+      if (corners == XgramAvatarShapes.EACH_ITS_OWN || XgramAvatarShapes.isShape(corners)) {
+        XgramAvatarShapes.build(XgramAvatarShapes.indexOf(corners, id.toLong()), rect, 1f, path)
+        it.nativeCanvas.drawPath(path, paint)
+      } else {
+        val radius = size.width / 2f * (if (corners < 0) 1f else corners / 100f)
+        it.nativeCanvas.drawRoundRect(rect, radius, radius, paint)
+      }
+    }
+  }
+}
+
+// Rows of tiles
+
+/** A title with what is picked, and tiles to pick from under it. */
+@Composable
+private fun TileRow(shapes: ListItemShapes, title: String, value: String, tiles: @Composable () -> Unit) {
+  Column(Modifier.fillMaxWidth().clip(shapes.shape).background(MaterialTheme.colorScheme.surfaceBright).padding(vertical = 14.dp)) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+      Text(title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+      Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+    }
+    tiles()
+  }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun Tile(isPicked: Boolean, name: String, role: Role = Role.RadioButton, onPick: () -> Unit, content: @Composable ColumnScope.(Color) -> Unit) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val source = remember { MutableInteractionSource() }
+  val pressed by source.collectIsPressedAsState()
+  val corner by animateDpAsState(if (pressed) 12.dp else if (isPicked) 28.dp else 18.dp, motion.fastSpatialSpec(), label = "xgramTileCorner")
+  val container by animateColorAsState(if (isPicked) scheme.primaryContainer else scheme.surfaceContainerHigh, motion.fastEffectsSpec(), label = "xgramTile")
+  val color by animateColorAsState(if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramTileContent")
+  val view = LocalView.current
+  Column(
+    Modifier
+      .width(92.dp)
+      .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+      .background(container)
+      .selectable(isPicked, source, ripple(), role = role) {
+        XgramHaptics.segmentTick(view)
+        onPick()
+      }
+      .padding(vertical = 12.dp),
+    horizontalAlignment = Alignment.CenterHorizontally
+  ) {
+    Box(Modifier.height(52.dp), contentAlignment = Alignment.Center) {
+      Column(horizontalAlignment = Alignment.CenterHorizontally) { content(color) }
+    }
+    Text(name, style = MaterialTheme.typography.labelMedium, color = color, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp))
+  }
+}
+
+@Composable
+private fun Tiles(first: Int, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+  LazyRow(
+    Modifier.fillMaxWidth().padding(top = 12.dp).xgramNoSwipeBack().selectableGroup(), rememberLazyListState((first - 1).coerceAtLeast(0)),
+    contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content
+  )
+}
+
+@Composable
+private fun FontRow(shapes: ListItemShapes, picks: Picks, host: XgramComposeHost) {
+  var version by remember { mutableIntStateOf(0) } // a font was added
+  val own = remember(version, picks.font, picks.ownFont) { XgramOwnFonts.all() }
+  val fonts = listOf(XgramFonts.FLEX, XgramFonts.ROUNDED, XgramFonts.SYSTEM)
+  val name = if (picks.font == XgramFonts.OWN) XgramOwnFonts.find(picks.ownFont)?.name ?: "" else XgramFonts.name(picks.font)
+  TileRow(shapes, s(R.string.XgramFont), name) {
+    val first = remember { if (picks.font == XgramFonts.OWN) fonts.size + own.indexOfFirst { it.id == picks.ownFont } else fonts.indexOf(picks.font) }
+    Tiles(first) {
+      items(fonts.size, key = { fonts[it] }) { i ->
+        Tile(picks.font == fonts[i], XgramFonts.name(fonts[i]), onPick = {
+          picks.font = fonts[i]
+          host.changed()
+        }) { Sample(familyOf(fonts[i], null), it) }
+      }
+      items(own.size, key = { own[it].id }) { i ->
+        Tile(picks.font == XgramFonts.OWN && picks.ownFont == own[i].id, own[i].name, onPick = {
+          picks.ownFont = own[i].id
+          picks.font = XgramFonts.OWN
+          host.changed()
+        }) { Sample(familyOf(XgramFonts.OWN, own[i].id), it) }
+      }
+      if (XgramOwnFonts.isAvailable()) {
+        item("add") {
+          Tile(false, s(R.string.XgramFontAdd), Role.Button, onPick = {
+            XgramOwnFonts.pick(host.activity) { added ->
+              version++
+              if (added.isNotEmpty()) {
+                picks.ownFont = added[0].id // shown right away
+                picks.font = XgramFonts.OWN
+                UI.showToast(XgramOwnFonts.addedText(added), Toast.LENGTH_SHORT)
+              }
+              host.changed()
+            }
+          }) { Icon(tgxIcon(R.drawable.baseline_add_24), contentDescription = null, tint = it, modifier = Modifier.size(28.dp)) }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Sample(family: FontFamily, color: Color) {
+  Text("Aa", color = color, style = TextStyle(fontFamily = family, fontSize = 30.sp, lineHeight = 36.sp), maxLines = 1)
+}
+
+@Composable
+private fun PackRow(shapes: ListItemShapes, picks: Picks) {
+  val packs = XgramIconPack.PACKS
+  TileRow(shapes, s(R.string.XgramIconPack), s(XgramIconPack.name(picks.icons))) {
+    Tiles(remember { packs.indexOf(picks.icons) }) {
+      items(packs.size, key = { packs[it] }) { i ->
+        Tile(picks.icons == packs[i], s(XgramIconPack.name(packs[i])), onPick = { picks.icons = packs[i] }) { color ->
+          PACK_SAMPLE.toList().chunked(2).forEach { pair ->
+            Row(Modifier.padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              pair.forEach { PackIcon(packs[i], it, color, 22.dp) }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+private val PACK_SAMPLE = intArrayOf(R.drawable.baseline_chat_bubble_24, R.drawable.baseline_settings_24, R.drawable.baseline_camera_alt_24, R.drawable.baseline_notifications_24)
+
+/** XGram's icon on the home screen: changed at once, no restart. */
+@Composable
+private fun AppIconRow(shapes: ListItemShapes, host: XgramComposeHost) {
+  val context = LocalContext.current
+  val icons = XgramAppIcons.ICONS
+  var current by remember { mutableStateOf(XgramAppIcons.current(host.activity)) }
+  val px = with(LocalDensity.current) { 48.dp.roundToPx() }
+  TileRow(shapes, s(R.string.XgramAppIcon), s(current.nameRes)) {
+    Tiles(remember { icons.indexOf(current) }) {
+      items(icons.size, key = { icons[it].id }) { i ->
+        val icon = icons[i]
+        Tile(current === icon, s(icon.nameRes), onPick = {
+          if (current !== icon) {
+            try {
+              XgramAppIcons.apply(host.activity, icon)
+              current = icon
+              UI.showToast(R.string.XgramAppIconChanged, Toast.LENGTH_LONG)
+            } catch (t: Throwable) {
+              UI.showToast(R.string.XgramAppIconFailed, Toast.LENGTH_SHORT)
+            }
+          }
+        }) {
+          val bitmap = remember(px) { ContextCompat.getDrawable(context, icon.iconRes)?.toBitmap(px, px)?.asImageBitmap() }
+          if (bitmap != null) {
+            Image(bitmap, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)))
+          }
+        }
+      }
+    }
+  }
+}
