@@ -3252,7 +3252,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramFontRemove) {
       final List<com.fahadali.xgram.appearance.XgramOwnFonts.Family> fonts = removableFonts();
-      final ViewController.Options.Builder b = new ViewController.Options.Builder().info(Lang.getString(R.string.XgramFontRemoveInfo));
+      final Options.Builder b = new Options.Builder().info(Lang.getString(R.string.XgramFontRemoveInfo));
       for (int i = 0; i < fonts.size(); i++) {
         b.item(new OptionItem(i, Lang.getString(R.string.XgramFontRemove, fonts.get(i).name), OptionColor.RED, R.drawable.baseline_delete_24));
       }
