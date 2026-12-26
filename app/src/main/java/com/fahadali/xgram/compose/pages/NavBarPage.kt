@@ -11,7 +11,6 @@
  */
 package com.fahadali.xgram.compose.pages
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -30,7 +29,6 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
-import org.thunderdog.challegram.tool.UI
 
 /**
  * Chat list > Navigation > Navigation bar (Expressive design): the floating navigation toolbar of narrow windows. A live
@@ -144,7 +142,8 @@ fun NavBarPage() {
         ),
         selected = profileMode
       ) { mode ->
-        setProfileMode(host, settings, mode)
+        XgramNavToolbar.setProfilePlace(mode)
+        updateToolbar(host)
       }
       // Up or down on the photo: the next or previous account, as in Google's apps (no photo with Your profile off)
       switch(
@@ -217,31 +216,6 @@ private fun setTabOn(host: XgramComposeHost, settings: XgramSettings, key: Strin
     return
   }
   settings.setNavTabOn(dest, on)
-  updateToolbar(host)
-}
-
-/** The photo as a tab while 6 tabs are on: the last of them (not Chats) makes room, and a toast says which. */
-private fun setProfileMode(host: XgramComposeHost, settings: XgramSettings, mode: Int) {
-  if (mode == settings.navProfile()) {
-    return
-  }
-  if (mode == XgramSettings.NAV_PROFILE_TAB && XgramNavToolbar.enabledTabCount() >= XgramNavToolbar.MAX_TABS) {
-    val last = XgramNavToolbar.orderedKeys().lastOrNull { key ->
-      val dest = XgramNavToolbar.destOf(key)
-      key != CHATS && key != PROFILE && dest >= 0 && (settings.navTabs() and (1 shl dest)) != 0 &&
-        (key != ACTIVITY || XgramActivity.isOn()) // a tab only while Activity is on
-    }
-    if (last != null) {
-      settings.setNavTabOn(XgramNavToolbar.destOf(last), false)
-      UI.showToast(s(R.string.XgramNavBarMadeRoom, XgramNavToolbar.tabTitle(last)), Toast.LENGTH_SHORT)
-    }
-  }
-  val leavingTab = settings.navProfile() == XgramSettings.NAV_PROFILE_TAB && mode != XgramSettings.NAV_PROFILE_TAB
-  settings.setNavProfile(mode)
-  if (leavingTab && XgramNavToolbar.enabledTabCount() < 2) {
-    // The profile was the only tab beside Chats: Settings takes its place (as the bar would), and the page shows it
-    settings.setNavTabOn(XgramNavToolbar.DEST_SETTINGS, true)
-  }
   updateToolbar(host)
 }
 

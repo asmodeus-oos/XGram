@@ -574,6 +574,35 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     return XgramExpressive.isEnabled() && XgramSettings.instance().navProfile() == XgramSettings.NAV_PROFILE_TAB;
   }
 
+  /**
+   * Where the photo goes ({@code XgramSettings.NAV_PROFILE_*}), for the bar's page and its own menu. As a tab of a full bar
+   * the last of the tabs (not Chats) makes room, and a toast says which.
+   */
+  public static void setProfilePlace (int mode) {
+    final XgramSettings settings = XgramSettings.instance();
+    final int before = settings.navProfile();
+    if (mode == before) {
+      return;
+    }
+    if (mode == XgramSettings.NAV_PROFILE_TAB && enabledTabCount() >= MAX_TABS) {
+      final List<String> keys = orderedKeys();
+      for (int i = keys.size() - 1; i >= 0; i--) {
+        final int dest = destOf(keys.get(i));
+        if (dest >= 0 && dest != DEST_CHATS && dest != DEST_PROFILE && (settings.navTabs() & (1 << dest)) != 0 &&
+          (dest != DEST_ACTIVITY || com.fahadali.xgram.activity.XgramActivity.isOn())) { // a tab only while Activity is on
+          settings.setNavTabOn(dest, false);
+          UI.showToast(Lang.getString(R.string.XgramNavBarMadeRoom, tabTitle(keys.get(i))), android.widget.Toast.LENGTH_SHORT);
+          break;
+        }
+      }
+    }
+    settings.setNavProfile(mode);
+    if (before == XgramSettings.NAV_PROFILE_TAB && enabledTabCount() < MIN_TABS) {
+      // The profile was the only tab beside Chats: Settings takes its place (as the bar would), and the page shows it
+      settings.setNavTabOn(DEST_SETTINGS, true);
+    }
+  }
+
   /** How many tabs the settings make (before the limit): Chats, the destinations that are on, the profile as a tab. */
   public static int enabledTabCount () {
     XgramSettings settings = XgramSettings.instance();

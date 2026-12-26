@@ -1544,6 +1544,30 @@ public class DrawerController extends ViewController<Void> implements
     return false;
   }
 
+  /** XGram: the photo at the top was tapped: your profile, as the photo in the bottom bar opens it. */
+  public void xgramOpenMyProfile () {
+    if (xgramOpenFromToolbar(com.fahadali.xgram.layout.XgramNavToolbar.DEST_PROFILE)) {
+      return;
+    }
+    final Tdlib tdlib = context.currentTdlib();
+    final long userId = tdlib.myUserId();
+    if (userId == 0) {
+      return;
+    }
+    final TdApi.Chat chat = tdlib.chat(tgx.td.ChatId.fromUserId(userId));
+    if (chat != null) {
+      final org.thunderdog.challegram.ui.ProfileController profile = new org.thunderdog.challegram.ui.ProfileController(context, tdlib);
+      profile.setArguments(new org.thunderdog.challegram.ui.ProfileController.Args(chat, null, false));
+      openController(profile);
+    } else { // Saved messages was never opened: its chat is made first
+      final ViewController<?> c = xgramOwner();
+      if (c != null) {
+        tdlib.ui().openPrivateProfile(c, userId, null);
+      }
+      close(0f, null);
+    }
+  }
+
   private void openSettings () {
     openController(new SettingsController(context, context.currentTdlib()));
   }

@@ -42,8 +42,8 @@ import java.util.List;
 import me.vkryl.core.lambda.RunnableBool;
 
 /**
- * XGram: holding Settings in the bottom bar opens the bar's own menu there: Arrange tabs, Glide, the colors and what
- * scrolling does to it. As every menu of the bar it opens under the finger, which slides on onto a row and lets go there
+ * XGram: holding Settings in the bottom bar opens the bar's own menu there: Arrange tabs, the photo in the bar or beside
+ * it, Glide, the colors and what scrolling does to it. As every menu of the bar it opens under the finger, which slides on onto a row and lets go there
  * ({@link XgramSlideMenu}). Arrange tabs turns the menu into its editor ({@link XgramMenuEditor}) above the bar, and the bar
  * shows every change at once. The same settings as Chat list › Navigation bar has; in the classic design the bar has only
  * its tabs to arrange.
@@ -71,6 +71,7 @@ final class XgramNavBarMenu {
     b.item(row(R.id.btn_xgramNavArrange, R.string.XgramNavArrange, R.drawable.baseline_drag_handle_24, false));
     if (XgramExpressive.isEnabled()) {
       b.item(ViewController.OptionItem.SEPARATOR);
+      b.item(row(R.id.btn_xgramNavBarProfile, R.string.XgramNavPhotoBeside, R.drawable.baseline_account_circle_24, settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON));
       b.item(row(R.id.btn_xgramNavGlide, R.string.XgramNavGlideHold, R.drawable.baseline_gesture_24, settings.navGlide()));
       b.item(row(R.id.btn_xgramNavBarStyle, R.string.XgramNavVibrant, R.drawable.baseline_palette_24, settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT));
       b.item(ViewController.OptionItem.SEPARATOR);
@@ -93,7 +94,10 @@ final class XgramNavBarMenu {
         XgramMenuEditor.open(bar, 0, false, XgramMenuEditor.DIM_NONE, tabs); // a sheet slides away, the editor comes out of the bar
         return true;
       }
-      if (id == R.id.btn_xgramNavGlide) {
+      if (id == R.id.btn_xgramNavBarProfile) {
+        // Out of the bar, or back into it (also when it was hidden: it comes back beside the bar)
+        XgramNavToolbar.setProfilePlace(settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON ? XgramSettings.NAV_PROFILE_TAB : XgramSettings.NAV_PROFILE_BUTTON);
+      } else if (id == R.id.btn_xgramNavGlide) {
         settings.setNavGlide(!settings.navGlide());
       } else if (id == R.id.btn_xgramNavBarStyle) {
         settings.setNavStyle(settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT ? XgramSettings.NAV_STYLE_STANDARD : XgramSettings.NAV_STYLE_VIBRANT);

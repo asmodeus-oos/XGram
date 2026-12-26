@@ -174,7 +174,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
 
   @Override
   public boolean needClickAt (View view, float x, float y) {
-    return y >= getMeasuredHeight() - Screen.dp(54f);
+    return y >= getMeasuredHeight() - Screen.dp(54f) || xgramIsPhoto(x, y);
   }
 
   @Override
@@ -182,7 +182,24 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
     if (y >= getMeasuredHeight() - Screen.dp(54f)) {
       ViewUtils.onClick(this);
       parent.setShowAccounts(expanderView.toggleExpanded());
+    } else if (xgramIsPhoto(x, y)) {
+      ViewUtils.onClick(this);
+      parent.xgramOpenMyProfile();
     }
+  }
+
+  /** XGram: a tap on the photo opens your profile, where the photo and the name are set. Without Expressive design it fills the header. */
+  private boolean xgramIsPhoto (float x, float y) {
+    final DisplayInfo info = displayInfoFuture != null ? displayInfoFuture : displayInfo;
+    if (info == null || y >= getMeasuredHeight() - Screen.dp(54f)) {
+      return false; // the name and the arrow: the accounts
+    }
+    if (info.avatar != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      return y >= HeaderView.getTopOffset();
+    }
+    final int radius = Screen.dp(32f), cy = avatarTop() + radius;
+    final int cx = Lang.rtl() ? getMeasuredWidth() - contentLeft() - radius : contentLeft() + radius;
+    return Math.abs(x - cx) <= radius && Math.abs(y - cy) <= radius;
   }
 
   private EmojiStatusHelper findActiveEmojiStatusHelper () {
