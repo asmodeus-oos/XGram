@@ -49,7 +49,7 @@ public final class XgramWhatsNew {
   private static final Entry[] NOW = {
     new Entry(R.drawable.baseline_settings_24, R.string.XgramWnSettings, R.string.XgramWnSettingsText, "SettingsHome", true),
     new Entry(R.drawable.baseline_image_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText, "x:look/wallpaper", false),
-    new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, false),
+    new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, true),
     new Entry(R.drawable.baseline_add_24, R.string.XgramWnPictures, R.string.XgramWnPicturesText, null, false),
     new Entry(R.drawable.baseline_layers_24, R.string.XgramWnFrosted, R.string.XgramWnFrostedText, "FrostedBars", true),
     new Entry(R.drawable.baseline_person_24, R.string.XgramWnShapes, R.string.XgramWnShapesText, "AvatarCorners", false),
@@ -71,8 +71,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_music_note_24, R.string.XgramWnSing, R.string.XgramWnSingText, null, false),
     new Entry(R.drawable.baseline_videocam_24, R.string.XgramWnFrame, R.string.XgramWnFrameText, null, false),
     new Entry(R.drawable.baseline_keyboard_24, R.string.XgramWnQuick, R.string.XgramWnQuickText, "@QUICK_RESULTS", false),
-    new Entry(R.drawable.baseline_link_24, R.string.XgramWnLinks, R.string.XgramWnLinksText, null, false),
-    new Entry(R.drawable.baseline_star_24, R.string.XgramWnHoliday, R.string.XgramWnHolidayText, "Holiday", false)
+    new Entry(R.drawable.baseline_link_24, R.string.XgramWnLinks, R.string.XgramWnLinksText, null, false)
   };
 
   /** This Stable's news; what only Expressive design has is left out with the classic one. */

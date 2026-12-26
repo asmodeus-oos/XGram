@@ -10,7 +10,7 @@
   <string name="XgramAllPrivacy2">Ghost mode per account</string>
   <string name="XgramAllPrivacy2Text">On for one account, off for the others</string>
   <string name="XgramAllPrivacy3">Answer and stay offline</string>
-  <string name="XgramAllPrivacy3Text">Your answer leaves a little later, and nobody sees you online</string>
+  <string name="XgramAllPrivacy3Text">Your text leaves about 20 seconds later, and nobody sees you online</string>
   <string name="XgramAllPrivacy4">Watch stories unseen</string>
   <string name="XgramAllPrivacy4Text">You don’t show up among the viewers</string>
   <string name="XgramAllPrivacy5">Ghost mode in Quick Settings</string>
@@ -25,18 +25,16 @@
   <string name="XgramAllPrivacy9Text">Their messages in groups are hidden too</string>
   <string name="XgramAllPrivacy10">No sponsored messages</string>
   <string name="XgramAllPrivacy10Text">No ads in channels</string>
-  <string name="XgramAllPrivacy11">Passkeys</string>
-  <string name="XgramAllPrivacy11Text">Log in with your fingerprint or face instead of a code</string>
-  <string name="XgramAllPrivacy12">Hide your phone number</string>
-  <string name="XgramAllPrivacy12Text">In Settings, the side menu and your profile</string>
-  <string name="XgramAllPrivacy13">Clean links</string>
-  <string name="XgramAllPrivacy13Text">What tracks you is cut out of a link</string>
-  <string name="XgramAllPrivacy14">Screenshots anywhere</string>
-  <string name="XgramAllPrivacy14Text">In protected chats too</string>
-  <string name="XgramAllPrivacy15">Save anything</string>
-  <string name="XgramAllPrivacy15Text">Photos, videos and text of protected chats too</string>
-  <string name="XgramAllPrivacy16">No reading along</string>
-  <string name="XgramAllPrivacy16Text">Android’s smart features can’t read your chats</string>
+  <string name="XgramAllPrivacy11">Hide your phone number</string>
+  <string name="XgramAllPrivacy11Text">In Settings, the side menu and your profile</string>
+  <string name="XgramAllPrivacy12">Clean links</string>
+  <string name="XgramAllPrivacy12Text">What tracks you is cut out of a link</string>
+  <string name="XgramAllPrivacy13">Screenshots anywhere</string>
+  <string name="XgramAllPrivacy13Text">In protected chats too</string>
+  <string name="XgramAllPrivacy14">Save anything</string>
+  <string name="XgramAllPrivacy14Text">Photos, videos and text of protected chats too</string>
+  <string name="XgramAllPrivacy15">No reading along</string>
+  <string name="XgramAllPrivacy15Text">Android’s smart features can’t read your chats</string>
 
   <string name="XgramAllLost">Nothing gets lost</string>
   <string name="XgramAllLost1">Deleted messages stay</string>
@@ -64,19 +62,19 @@
   <string name="XgramAllWrite1">Quick results</string>
   <string name="XgramAllWrite1Text">Type =12*7, 5 km in miles, 100 usd in eur or time in Tokyo</string>
   <string name="XgramAllWrite2">Undo send</string>
-  <string name="XgramAllWrite2Text">A message waits a moment before it leaves</string>
+  <string name="XgramAllWrite2Text">Text, files and music wait a moment before they leave</string>
   <string name="XgramAllWrite3">Schedule by dial</string>
   <string name="XgramAllWrite3Text">Hold Send, slide to the side and pick a time from the ring</string>
   <string name="XgramAllWrite4">Repeating messages</string>
-  <string name="XgramAllWrite4Text">A scheduled message can come back every day, week or month (Telegram Premium)</string>
+  <string name="XgramAllWrite4Text">Hold Send, schedule, Schedule repeating: every day, week or month (Telegram Premium)</string>
   <string name="XgramAllWrite5">Fix and rewrite</string>
-  <string name="XgramAllWrite5Text">Hold Send and let Telegram’s AI fix or rewrite your text</string>
+  <string name="XgramAllWrite5Text">Hold Send and let Telegram’s AI fix or rewrite your text. A few a day are free</string>
   <string name="XgramAllWrite6">Voice typing</string>
-  <string name="XgramAllWrite6Text">Talk, and your words become text (Telegram Premium)</string>
+  <string name="XgramAllWrite6Text">Hold the microphone and talk, and your words become text (Telegram Premium)</string>
   <string name="XgramAllWrite7">Tap to record</string>
   <string name="XgramAllWrite7Text">No more holding the microphone</string>
   <string name="XgramAllWrite8">Trim a voice message</string>
-  <string name="XgramAllWrite8Text">Cut its start or end before you send it</string>
+  <string name="XgramAllWrite8Text">Stop recording and drag the ends of the wave (Android 10 or newer)</string>
   <string name="XgramAllWrite9">Pictures in the message box</string>
   <string name="XgramAllWrite9Text">Add photos to a message, see it whole, then send it</string>
   <string name="XgramAllWrite10">Hold to send recent</string>
@@ -92,17 +90,17 @@
   <string name="XgramAllWrite15">Forward as another account</string>
   <string name="XgramAllWrite15Text">Tap your photo in the share sheet and pick the account</string>
   <string name="XgramAllWrite16">Reply in another chat</string>
-  <string name="XgramAllWrite16Text">Answer a message somewhere else, with the original in it</string>
+  <string name="XgramAllWrite16Text">A message’s menu, More, Reply in another chat</string>
 
   <string name="XgramAllMessages">Messages and menus</string>
   <string name="XgramAllMessages1">Hold, slide, let go</string>
-  <string name="XgramAllMessages1Text">A menu opens under your finger: slide onto an option and let go</string>
+  <string name="XgramAllMessages1Text">Hold a chat, a link or a tab. Its menu opens under your finger: slide onto an option</string>
   <string name="XgramAllMessages2">Menus your way</string>
   <string name="XgramAllMessages2Text">Hold an option in an open menu to move or hide it</string>
   <string name="XgramAllMessages3">Short menus</string>
   <string name="XgramAllMessages3Text">What you use most is at the top, the rest waits under More</string>
   <string name="XgramAllMessages4">Messages as a picture</string>
-  <string name="XgramAllMessages4Text">Share as image. Names and times can stay out of it</string>
+  <string name="XgramAllMessages4Text">A message’s menu, More, Share as image. Names and times can stay out of it</string>
   <string name="XgramAllMessages5">Swipe a message</string>
   <string name="XgramAllMessages5Text">Left or right: reply, react, save, copy and more</string>
   <string name="XgramAllMessages6">Double tap to react</string>
@@ -118,9 +116,9 @@
   <string name="XgramAllMessages11">Forward without the sender</string>
   <string name="XgramAllMessages11Text">Without the caption too, if you like</string>
   <string name="XgramAllMessages12">Summaries</string>
-  <string name="XgramAllMessages12Text">Long messages in a few lines, by Telegram’s AI</string>
+  <string name="XgramAllMessages12Text">Long messages in a few lines, by Telegram’s AI. A few a day are free</string>
   <string name="XgramAllMessages13">Find and delete</string>
-  <string name="XgramAllMessages13Text">A chat’s ⋮ menu. Finds messages by people or words and deletes them all</string>
+  <string name="XgramAllMessages13Text">A chat’s ⋮ menu. Finds messages by people or words and deletes them for everyone, where you may</string>
   <string name="XgramAllMessages14">Long posts</string>
   <string name="XgramAllMessages14Text">Headings, tables, quotes and buttons, right in the chat</string>
 
@@ -132,27 +130,25 @@
   <string name="XgramAllChats3">Swipe a chat left</string>
   <string name="XgramAllChats3Text">Archive, read, pin, mute or delete it</string>
   <string name="XgramAllChats4">Peek into a chat</string>
-  <string name="XgramAllChats4Text">Hold it. The preview stays open, so you can scroll it</string>
+  <string name="XgramAllChats4Text">Hold its photo. The preview stays open, so you can scroll it</string>
   <string name="XgramAllChats5">Start folder</string>
   <string name="XgramAllChats5Text">The folder XGram opens with</string>
   <string name="XgramAllChats6">Folders only</string>
   <string name="XgramAllChats6Text">All chats can go</string>
   <string name="XgramAllChats7">Folder icons and tags</string>
   <string name="XgramAllChats7Text">An icon for each folder, and its tag next to a chat (tags: Telegram Premium)</string>
-  <string name="XgramAllChats8">Archive as a folder</string>
-  <string name="XgramAllChats8Text">A tab instead of a row</string>
-  <string name="XgramAllChats9">Header buttons</string>
-  <string name="XgramAllChats9Text">Choose what sits at the top</string>
-  <string name="XgramAllChats10">Your bar at the bottom</string>
-  <string name="XgramAllChats10Text">Pick its tabs and their order. Hold Settings in it for its menu</string>
-  <string name="XgramAllChats11">Glide</string>
-  <string name="XgramAllChats11Text">Slide along the bar and the pages follow</string>
-  <string name="XgramAllChats12">Switch accounts</string>
-  <string name="XgramAllChats12Text">Swipe on your photo in the bar, or hold it and slide up</string>
-  <string name="XgramAllChats13">Side menu</string>
-  <string name="XgramAllChats13Text">Your options in your order</string>
-  <string name="XgramAllChats14">Your own names for people</string>
-  <string name="XgramAllChats14Text">Only you see them. Edit name in a profile</string>
+  <string name="XgramAllChats8">Header buttons</string>
+  <string name="XgramAllChats8Text">Choose what sits at the top</string>
+  <string name="XgramAllChats9">Your bar at the bottom</string>
+  <string name="XgramAllChats9Text">Pick its tabs and their order. Hold Settings in it for its menu</string>
+  <string name="XgramAllChats10">Glide</string>
+  <string name="XgramAllChats10Text">Slide along the bar and the pages follow</string>
+  <string name="XgramAllChats11">Switch accounts</string>
+  <string name="XgramAllChats11Text">Swipe on your photo in the bar, or hold it and slide up</string>
+  <string name="XgramAllChats12">Side menu</string>
+  <string name="XgramAllChats12Text">Your options in your order</string>
+  <string name="XgramAllChats13">Your own names for people</string>
+  <string name="XgramAllChats13Text">Only you see them. A chat’s ⋮ menu, Rename locally</string>
 
   <string name="XgramAllGroups">Groups and channels</string>
   <string name="XgramAllGroups1">Topics as tabs or a list</string>
@@ -162,25 +158,25 @@
   <string name="XgramAllGroups3">Many topics at once</string>
   <string name="XgramAllGroups3Text">Hold one, Select, then mute, close or delete them together</string>
   <string name="XgramAllGroups4">Communities</string>
-  <string name="XgramAllGroups4Text">Make one, add groups and channels, and choose who runs it</string>
+  <string name="XgramAllGroups4Text">Make one: Community on the edit page of a group or channel you own</string>
   <string name="XgramAllGroups5">News Feed</string>
-  <string name="XgramAllGroups5Text">Posts of your channels, or from all of Telegram by your interests</string>
+  <string name="XgramAllGroups5Text">Posts of your channels, or from all of Telegram by your interests (may need Telegram Premium)</string>
   <string name="XgramAllGroups6">Next channel</string>
   <string name="XgramAllGroups6Text">Pull up at the end of a channel for the next unread one</string>
   <string name="XgramAllGroups7">Quiet channels</string>
   <string name="XgramAllGroups7Text">Reactions under posts can go</string>
   <string name="XgramAllGroups8">Polls and checklists</string>
-  <string name="XgramAllGroups8Text">Quizzes and limits by country, right in the attach menu</string>
+  <string name="XgramAllGroups8Text">Quizzes, and limits by country in channels. Checklists need Telegram Premium</string>
   <string name="XgramAllGroups9">Join requests</string>
-  <string name="XgramAllGroups9Text">See who asks, and say yes or no to many at once</string>
+  <string name="XgramAllGroups9Text">See who asks, with their ID and the groups you share</string>
   <string name="XgramAllGroups10">\@all</string>
-  <string name="XgramAllGroups10Text">Write @all in a group to call everybody</string>
+  <string name="XgramAllGroups10Text">Write @all in a group. If you may pin there, everybody hears it, otherwise the 100 most active</string>
   <string name="XgramAllGroups11">Suggested posts</string>
   <string name="XgramAllGroups11Text">Approve or decline what readers suggest to your channel</string>
 
   <string name="XgramAllMedia">Photos, videos and camera</string>
   <string name="XgramAllMedia1">Photo editor</string>
-  <string name="XgramAllMedia1Text">Crop, colors, drawing, text and stickers on one card</string>
+  <string name="XgramAllMedia1Text">Crop, colors, drawing, text and stickers, with undo</string>
   <string name="XgramAllMedia2">Cut out</string>
   <string name="XgramAllMedia2Text">Magic wand and background eraser, in the photo editor</string>
   <string name="XgramAllMedia3">Blur and pixelate</string>
@@ -190,7 +186,7 @@
   <string name="XgramAllMedia5">A new camera</string>
   <string name="XgramAllMedia5Text">With zoom, night and HDR, where your phone has them</string>
   <string name="XgramAllMedia6">Videos in 4K</string>
-  <string name="XgramAllMedia6Text">And 60 frames a second</string>
+  <string name="XgramAllMedia6Text">And 60 frames a second, where your camera can</string>
   <string name="XgramAllMedia7">Post a story</string>
   <string name="XgramAllMedia7Text">From the side menu or the share sheet</string>
   <string name="XgramAllMedia8">That exact moment</string>
@@ -202,7 +198,7 @@
   <string name="XgramAllMedia11">Videos in the message</string>
   <string name="XgramAllMedia11Text">With a seek bar and a sound button</string>
   <string name="XgramAllMedia12">Files from anywhere</string>
-  <string name="XgramAllMedia12Text">A server (SFTP), Drive or OneDrive, in the attach menu’s Files</string>
+  <string name="XgramAllMedia12Text">A server (SFTP), Drive or OneDrive, in the attach menu’s File tab</string>
   <string name="XgramAllMedia13">Your attach menu</string>
   <string name="XgramAllMedia13Text">Hold a tab and drag it. The middle one opens first</string>
 
@@ -210,7 +206,7 @@
   <string name="XgramAllStickers1">Your own sticker packs</string>
   <string name="XgramAllStickers1Text">From your photos and cut-outs</string>
   <string name="XgramAllStickers2">Your face as an emoji</string>
-  <string name="XgramAllStickers2Text">Make emoji packs from pictures, too</string>
+  <string name="XgramAllStickers2Text">Make emoji packs from pictures. Sending them to others needs Telegram Premium</string>
   <string name="XgramAllStickers3">Stickers without their pack</string>
   <string name="XgramAllStickers3Text">Nobody sees where they are from</string>
   <string name="XgramAllStickers4">GIFs as stickers</string>
@@ -230,7 +226,7 @@
   <string name="XgramAllSound2">Sing along</string>
   <string name="XgramAllSound2Text">Lyrics translated, and how to pronounce them</string>
   <string name="XgramAllSound3">Voice to text</string>
-  <string name="XgramAllSound3Text">By Telegram, your phone or Gemini</string>
+  <string name="XgramAllSound3Text">By Telegram (a few free ones a week), your phone, or Gemini with your key</string>
   <string name="XgramAllSound4">Live captions</string>
   <string name="XgramAllSound4Text">A voice message’s words appear as they are said</string>
   <string name="XgramAllSound5">Music on your profile</string>
@@ -242,7 +238,7 @@
   <string name="XgramAllDrive1">Saved Messages as a drive</string>
   <string name="XgramAllDrive1Text">Your photos, files, notes and songs in folders</string>
   <string name="XgramAllDrive2">Sorted by AI</string>
-  <string name="XgramAllDrive2Text">Organize with AI suggests folders. Nothing moves until you say so</string>
+  <string name="XgramAllDrive2Text">Organize with AI suggests folders, on phones with Gemini Nano or with your own key</string>
   <string name="XgramAllDrive3">New things sort themselves</string>
   <string name="XgramAllDrive3Text">Receipts, code and places go straight into their folder</string>
   <string name="XgramAllDrive4">Passwords stay covered</string>
@@ -253,12 +249,12 @@
   <string name="XgramAllLanguage">Languages</string>
   <string name="XgramAllLanguage1">Chats in your language</string>
   <string name="XgramAllLanguage1Text">Messages are translated as they come</string>
-  <string name="XgramAllLanguage2">Five translators</string>
-  <string name="XgramAllLanguage2Text">Telegram, Google, Microsoft, DeepL or Gemini, or any other AI with your key</string>
+  <string name="XgramAllLanguage2">Seven translators</string>
+  <string name="XgramAllLanguage2Text">Telegram, Google, Microsoft or Yandex. DeepL, Gemini or another AI with your own key</string>
   <string name="XgramAllLanguage3">Languages you speak</string>
   <string name="XgramAllLanguage3Text">They stay as they are</string>
   <string name="XgramAllLanguage4">Where it shows</string>
-  <string name="XgramAllLanguage4Text">In the message, under it or in a window</string>
+  <string name="XgramAllLanguage4Text">In the message or in a window</string>
 
   <string name="XgramAllLook">Looks</string>
   <string name="XgramAllLook1">One color is enough</string>
@@ -292,7 +288,7 @@
   <string name="XgramAllLook15">Haptics</string>
   <string name="XgramAllLook15Text">Small ticks under your finger</string>
   <string name="XgramAllLook16">Holiday look</string>
-  <string name="XgramAllLook16Text">Snow, a hat and fireworks</string>
+  <string name="XgramAllLook16Text">Snow and a hat in December, fireworks in January</string>
 
   <string name="XgramAllWide">Large screens</string>
   <string name="XgramAllWide1">Two panes</string>
@@ -312,7 +308,7 @@
   <string name="XgramAllAlerts1">Activity</string>
   <string name="XgramAllAlerts1Text">Every mention, reply and reaction in one place</string>
   <string name="XgramAllAlerts2">Keyword alerts</string>
-  <string name="XgramAllAlerts2Text">Hear about your words, also in muted chats</string>
+  <string name="XgramAllAlerts2Text">Hear about your words in muted chats too, while XGram is running</string>
   <string name="XgramAllAlerts3">Check In</string>
   <string name="XgramAllAlerts3Text">A chat gets an alert if you don’t check in on time</string>
   <string name="XgramAllAlerts4">Without Google</string>
@@ -328,9 +324,9 @@
   <string name="XgramAllPlus2">Premium in one place</string>
   <string name="XgramAllPlus2Text">What it adds, and where it is in XGram</string>
   <string name="XgramAllPlus3">Paid photos and videos</string>
-  <string name="XgramAllPlus3Text">Set a price in Stars when you post them</string>
+  <string name="XgramAllPlus3Text">In channels that allow it: attach, hold Send, Set a price</string>
   <string name="XgramAllPlus4">Business tools</string>
-  <string name="XgramAllPlus4Text">Greeting and away message, quick replies, opening hours and chat links</string>
+  <string name="XgramAllPlus4Text">Greeting and away message, quick replies, opening hours and chat links (Telegram Premium)</string>
   <string name="XgramAllPlus5">Mini apps</string>
   <string name="XgramAllPlus5Text">With your location and fingerprint, if you allow it</string>
 

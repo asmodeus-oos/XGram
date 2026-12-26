@@ -12,7 +12,7 @@
   <string name="XgramWnPictures">Pictures in the message box</string>
   <string name="XgramWnPicturesText">Add them to your text, see the whole message, then send it.</string>
   <string name="XgramWnFrosted">Frosted bars</string>
-  <string name="XgramWnFrostedText">Your chats shine through bars, menus and the message box.</string>
+  <string name="XgramWnFrostedText">Your chats shine through bars, menus and the message box. Off at first.</string>
   <string name="XgramWnShapes">Photos in a shape</string>
   <string name="XgramWnShapesText">Cookies, clovers, hearts, or a different one for every chat.</string>
   <string name="XgramWnMenus">Shorter menus, your way</string>
@@ -20,7 +20,7 @@
   <string name="XgramWnHold">Hold, slide, let go</string>
   <string name="XgramWnHoldText">Menus, folders and times to schedule open under your finger. Slide onto one and let go.</string>
   <string name="XgramWnAttach">A new attach menu</string>
-  <string name="XgramWnAttachText">Swipe between its tabs. Polls and checklists are made right there.</string>
+  <string name="XgramWnAttachText">Swipe between its tabs. Polls are made right there, and checklists with Telegram Premium.</string>
   <string name="XgramWnFeed">Feed and Activity, redrawn</string>
   <string name="XgramWnFeedText">Bigger pictures, albums to swipe, and a color and a shape for what is new.</string>
   <string name="XgramWnTopics">Topics and communities</string>
@@ -36,7 +36,7 @@
   <string name="XgramWnPreviews">Photo previews</string>
   <string name="XgramWnPreviewsText">The chat list shows the last photo, video or GIF.</string>
   <string name="XgramWnFace">Your face as an emoji</string>
-  <string name="XgramWnFaceText">Make sticker and emoji packs from your own pictures.</string>
+  <string name="XgramWnFaceText">Make sticker and emoji packs from your own pictures. Sending emoji to others needs Telegram Premium.</string>
   <string name="XgramWnGrid">Photos as big as you like</string>
   <string name="XgramWnGridText">Two fingers on a grid of photos make its tiles bigger or smaller.</string>
   <string name="XgramWnSing">Sing along</string>
@@ -47,6 +47,4 @@
   <string name="XgramWnQuickText">Type =12*7, 100 usd in eur or time in Tokyo, and the answer is there.</string>
   <string name="XgramWnLinks">Links to settings</string>
   <string name="XgramWnLinksText">Hold a row in XGram’s settings to copy a link to it.</string>
-  <string name="XgramWnHoliday">Holiday look</string>
-  <string name="XgramWnHolidayText">Snow, a hat and fireworks.</string>
 </resources>

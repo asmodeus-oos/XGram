@@ -151,7 +151,7 @@ private val TOURS = listOf(
     Step(R.drawable.baseline_drag_handle_24, R.string.XgramGuideMenus2, R.string.XgramGuideMenus2Text) {
       if (XgramExpressive.isEnabled()) it.openPage(XgramPage.MESSAGE_MENU) else it.open(XgramMessageMenuController(it.activity, it.tdlib))
     },
-    Step(R.drawable.baseline_more_horiz_24, R.string.XgramGuideMenus3, R.string.XgramGuideMenus3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramShortMenus)),
+    Step(R.drawable.baseline_more_horiz_24, R.string.XgramGuideMenus3, R.string.XgramGuideMenus3Text, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramShortMenus)),
     Step(R.drawable.baseline_settings_24, R.string.XgramGuideMenus4, R.string.XgramGuideMenus4Text, show = page(XgramPage.NAV_BAR))
   ),
   Tour("ghost", R.drawable.baseline_ghost_24, R.string.XgramGuideGhost, XgramShapes.CLOVER_8,

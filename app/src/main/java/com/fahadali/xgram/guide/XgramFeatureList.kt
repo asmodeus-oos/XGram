@@ -15,6 +15,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.graphics.shapes.RoundedPolygon
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramFestive
 import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.chats.XgramBookmarksController
 import com.fahadali.xgram.chats.XgramDraftsController
@@ -36,13 +37,15 @@ object XgramFeatureList {
   class Feature(
     @DrawableRes val icon: Int, @StringRes val title: Int, @StringRes val text: Int, val target: String? = null,
     /** Only there with Expressive design, or only with the classic one. */
-    val expressiveOnly: Boolean = false, val classicOnly: Boolean = false
+    val expressiveOnly: Boolean = false, val classicOnly: Boolean = false,
+    /** False: not now. */
+    val isThere: () -> Boolean = { true }
   )
 
   class Group(val key: String, @DrawableRes val icon: Int, @StringRes val title: Int, val shape: RoundedPolygon, private val all: List<Feature>) {
     fun features(): List<Feature> {
       val expressive = XgramExpressive.isEnabled()
-      return all.filter { if (expressive) !it.classicOnly else !it.expressiveOnly }
+      return all.filter { (if (expressive) !it.classicOnly else !it.expressiveOnly) && it.isThere() }
     }
   }
 
@@ -85,12 +88,11 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_block_24, R.string.XgramAllPrivacy8, R.string.XgramAllPrivacy8Text, "HiddenPeople"),
       Feature(R.drawable.baseline_block_24, R.string.XgramAllPrivacy9, R.string.XgramAllPrivacy9Text, "HideBlocked"),
       Feature(R.drawable.baseline_close_24, R.string.XgramAllPrivacy10, R.string.XgramAllPrivacy10Text, "HideSponsored"),
-      Feature(R.drawable.baseline_vpn_key_24, R.string.XgramAllPrivacy11, R.string.XgramAllPrivacy11Text, "privacy/passkeys"),
-      Feature(R.drawable.baseline_eye_off_24, R.string.XgramAllPrivacy12, R.string.XgramAllPrivacy12Text, "privacy/hidePhone"),
-      Feature(R.drawable.baseline_link_24, R.string.XgramAllPrivacy13, R.string.XgramAllPrivacy13Text, "ui/cleanLinks"),
-      Feature(R.drawable.baseline_image_24, R.string.XgramAllPrivacy14, R.string.XgramAllPrivacy14Text, "privacy/allowScreenshots"),
-      Feature(R.drawable.baseline_file_download_24, R.string.XgramAllPrivacy15, R.string.XgramAllPrivacy15Text, "privacy/allowSaving"),
-      Feature(R.drawable.baseline_security_24, R.string.XgramAllPrivacy16, R.string.XgramAllPrivacy16Text, "privacy/contentCapture")
+      Feature(R.drawable.baseline_eye_off_24, R.string.XgramAllPrivacy11, R.string.XgramAllPrivacy11Text, "privacy/hidePhone"),
+      Feature(R.drawable.baseline_link_24, R.string.XgramAllPrivacy12, R.string.XgramAllPrivacy12Text, "ui/cleanLinks"),
+      Feature(R.drawable.baseline_image_24, R.string.XgramAllPrivacy13, R.string.XgramAllPrivacy13Text, "privacy/allowScreenshots"),
+      Feature(R.drawable.baseline_file_download_24, R.string.XgramAllPrivacy14, R.string.XgramAllPrivacy14Text, "privacy/allowSaving"),
+      Feature(R.drawable.baseline_security_24, R.string.XgramAllPrivacy15, R.string.XgramAllPrivacy15Text, "privacy/contentCapture")
     )),
     Group("lost", R.drawable.baseline_history_24, R.string.XgramAllLost, XgramShapes.FLOWER, listOf(
       Feature(R.drawable.baseline_delete_24, R.string.XgramAllLost1, R.string.XgramAllLost1Text, "HistorySaveDeleted"),
@@ -125,7 +127,7 @@ object XgramFeatureList {
     Group("messages", R.drawable.baseline_chat_bubble_24, R.string.XgramAllMessages, XgramShapes.COOKIE_9, listOf(
       Feature(R.drawable.baseline_gesture_24, R.string.XgramAllMessages1, R.string.XgramAllMessages1Text),
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllMessages2, R.string.XgramAllMessages2Text, "MessageMenu"),
-      Feature(R.drawable.baseline_more_horiz_24, R.string.XgramAllMessages3, R.string.XgramAllMessages3Text, "ShortMenus", expressiveOnly = true),
+      Feature(R.drawable.baseline_more_horiz_24, R.string.XgramAllMessages3, R.string.XgramAllMessages3Text, "ShortMenus"),
       Feature(R.drawable.baseline_share_24, R.string.XgramAllMessages4, R.string.XgramAllMessages4Text),
       Feature(R.drawable.baseline_reply_24, R.string.XgramAllMessages5, R.string.XgramAllMessages5Text, "SwipeLeft"),
       Feature(R.drawable.baseline_favorite_24, R.string.XgramAllMessages6, R.string.XgramAllMessages6Text, "DoubleTapReaction"),
@@ -146,19 +148,18 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_folder_24, R.string.XgramAllChats5, R.string.XgramAllChats5Text, "folders/startFolder"),
       Feature(R.drawable.baseline_folder_24, R.string.XgramAllChats6, R.string.XgramAllChats6Text, "folders/hideAllChats"),
       Feature(R.drawable.baseline_label_24, R.string.XgramAllChats7, R.string.XgramAllChats7Text),
-      Feature(R.drawable.baseline_archive_24, R.string.XgramAllChats8, R.string.XgramAllChats8Text, "folders/archiveAsFolder"),
-      Feature(R.drawable.baseline_tune_24, R.string.XgramAllChats9, R.string.XgramAllChats9Text, "HeaderButtons"),
-      Feature(R.drawable.baseline_view_list_24, R.string.XgramAllChats10, R.string.XgramAllChats10Text, "BottomNav"),
-      Feature(R.drawable.baseline_gesture_24, R.string.XgramAllChats11, R.string.XgramAllChats11Text, "x:navbar/glide", expressiveOnly = true),
-      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats12, R.string.XgramAllChats12Text, "x:navbar/accountSwipe", expressiveOnly = true),
-      Feature(R.drawable.xgram_menu_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text, "SideMenu"),
-      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats14, R.string.XgramAllChats14Text)
+      Feature(R.drawable.baseline_tune_24, R.string.XgramAllChats8, R.string.XgramAllChats8Text, "HeaderButtons"),
+      Feature(R.drawable.baseline_view_list_24, R.string.XgramAllChats9, R.string.XgramAllChats9Text, "BottomNav"),
+      Feature(R.drawable.baseline_gesture_24, R.string.XgramAllChats10, R.string.XgramAllChats10Text, "x:navbar/glide", expressiveOnly = true),
+      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats11, R.string.XgramAllChats11Text, "x:navbar/accountSwipe", expressiveOnly = true),
+      Feature(R.drawable.xgram_menu_24, R.string.XgramAllChats12, R.string.XgramAllChats12Text, "SideMenu"),
+      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text)
     )),
     Group("groups", R.drawable.baseline_forum_24, R.string.XgramAllGroups, XgramShapes.COOKIE_7, listOf(
       Feature(R.drawable.baseline_forum_24, R.string.XgramAllGroups1, R.string.XgramAllGroups1Text),
       Feature(R.drawable.baseline_identifier_24, R.string.XgramAllGroups2, R.string.XgramAllGroups2Text, "ShowPeerIds"),
       Feature(R.drawable.baseline_done_all_24, R.string.XgramAllGroups3, R.string.XgramAllGroups3Text),
-      Feature(R.drawable.baseline_group_24, R.string.XgramAllGroups4, R.string.XgramAllGroups4Text, "MergeCommunities"),
+      Feature(R.drawable.baseline_group_24, R.string.XgramAllGroups4, R.string.XgramAllGroups4Text),
       Feature(R.drawable.baseline_article_24, R.string.XgramAllGroups5, R.string.XgramAllGroups5Text, "@FEED"),
       Feature(R.drawable.baseline_keyboard_arrow_down_24, R.string.XgramAllGroups6, R.string.XgramAllGroups6Text, "PullToNext"),
       Feature(R.drawable.baseline_favorite_24, R.string.XgramAllGroups7, R.string.XgramAllGroups7Text, "R7ChannelReactions"),
@@ -221,7 +222,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "AvatarCorners"),
       Feature(R.drawable.baseline_settings_24, R.string.XgramAllLook6, R.string.XgramAllLook6Text, "SettingsHome", expressiveOnly = true),
       Feature(R.drawable.baseline_sync_24, R.string.XgramAllLook7, R.string.XgramAllLook7Text, "LoadingShapes", expressiveOnly = true),
-      Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "PureBlack"),
+      Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "PureBlack", expressiveOnly = true),
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook9, R.string.XgramAllLook9Text, "Themes", classicOnly = true),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook10, R.string.XgramAllLook10Text, "AppIcon"),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook11, R.string.XgramAllLook11Text, "IconPack"),
@@ -229,12 +230,12 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllLook13, R.string.XgramAllLook13Text, "AppSize"),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook14, R.string.XgramAllLook14Text, "@NAME_COLORS"),
       Feature(R.drawable.baseline_flash_on_24, R.string.XgramAllLook15, R.string.XgramAllLook15Text, "Haptics"),
-      Feature(R.drawable.baseline_star_24, R.string.XgramAllLook16, R.string.XgramAllLook16Text, "Holiday")
+      Feature(R.drawable.baseline_star_24, R.string.XgramAllLook16, R.string.XgramAllLook16Text, "Holiday", isThere = { XgramFestive.isSeason() })
     )),
     Group("wide", R.drawable.baseline_devices_other_24, R.string.XgramAllWide, XgramShapes.ARCH, listOf(
       Feature(R.drawable.baseline_devices_other_24, R.string.XgramAllWide1, R.string.XgramAllWide1Text, "TwoPane"),
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllWide2, R.string.XgramAllWide2Text, "PaneResizable"),
-      Feature(R.drawable.baseline_view_list_24, R.string.XgramAllWide3, R.string.XgramAllWide3Text, "NavRail"),
+      Feature(R.drawable.baseline_view_list_24, R.string.XgramAllWide3, R.string.XgramAllWide3Text, "NavRail", expressiveOnly = true),
       Feature(R.drawable.baseline_devices_other_24, R.string.XgramAllWide4, R.string.XgramAllWide4Text, "FoldTabletop,LargeScreens"),
       Feature(R.drawable.baseline_open_in_browser_24, R.string.XgramAllWide5, R.string.XgramAllWide5Text, "OpenBeside"),
       Feature(R.drawable.baseline_gesture_24, R.string.XgramAllWide6, R.string.XgramAllWide6Text, "DragDrop")
