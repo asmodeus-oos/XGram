@@ -33,7 +33,7 @@ import org.thunderdog.challegram.tool.Screen;
 /**
  * Material 3 Expressive list states, centred in the view: the loading indicator (contained: a 48dp primaryContainer
  * circle holding the 38dp indicator in onPrimaryContainer; plain: the indicator in primary) and the empty state (an
- * icon on a soft burst in primaryContainer, a titleLarge headline and a bodyMedium supporting line).
+ * icon on a shape of its own in primaryContainer, a titleLarge headline and a bodyMedium supporting line).
  */
 public final class XgramListStateView extends View {
   private static final int STATE_LOADING = 0, STATE_EMPTY = 1, STATE_NONE = 2;
@@ -44,6 +44,7 @@ public final class XgramListStateView extends View {
   private long startTime = -1;
 
   private @Nullable Drawable icon;
+  private androidx.graphics.shapes.RoundedPolygon iconShape = XgramShapes.SOFT_BURST;
   private @Nullable CharSequence title, text;
   private @Nullable StaticLayout titleLayout, textLayout;
   private int layoutWidth = -1;
@@ -145,6 +146,7 @@ public final class XgramListStateView extends View {
     final boolean sizeChanged = wrapContent && (!eq(this.title, title) || !eq(this.text, text));
     this.state = STATE_EMPTY;
     this.icon = iconRes != 0 ? Drawables.get(iconRes) : null;
+    this.iconShape = XgramShapes.forIcon(iconRes);
     this.title = title;
     this.text = text;
     this.layoutWidth = -1;
@@ -270,8 +272,10 @@ public final class XgramListStateView extends View {
     final float top = getPaddingTop() + Math.max(0, (height - total) / 2f);
     final float cx = width / 2f, cy = top + shapeSize / 2f;
 
-    XgramShapes.toPath(XgramShapes.SOFT_BURST, shape);
-    XgramShapes.fit(shape, cx, cy, shapeSize, 0f, matrix);
+    // It turns into place as it grows; the icon on it stays upright
+    final float turn = entering && !reduce ? -60f * (1f - springAt(XgramExpressive.SPATIAL_DEFAULT, t)) : 0f;
+    XgramShapes.toPath(iconShape, shape);
+    XgramShapes.fit(shape, cx, cy, shapeSize, turn, matrix);
     final boolean scaled = burstScale != 1f;
     if (scaled) {
       c.save();

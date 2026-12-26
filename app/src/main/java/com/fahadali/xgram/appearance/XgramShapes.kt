@@ -32,6 +32,7 @@ import android.graphics.Matrix
 import android.graphics.Path
 import android.graphics.RectF
 import android.util.Log
+import androidx.annotation.DrawableRes
 import androidx.graphics.shapes.CornerRounding
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
@@ -39,6 +40,7 @@ import androidx.graphics.shapes.circle
 import androidx.graphics.shapes.rectangle
 import androidx.graphics.shapes.star
 import androidx.graphics.shapes.transformed
+import org.thunderdog.challegram.unsorted.AppContext
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -317,6 +319,34 @@ object XgramShapes {
   }
 
   private val sequenceScale: Float by lazy { scaleFactor(sequence) }
+
+  // Empty pages: a shape that goes with what isn't there. By the icon's name, which the icon packs keep (xgd_search)
+
+  private val iconShapes = HashMap<Int, RoundedPolygon>()
+
+  @JvmStatic fun forIcon(@DrawableRes icon: Int): RoundedPolygon {
+    if (icon == 0) {
+      return SOFT_BURST
+    }
+    return iconShapes.getOrPut(icon) {
+      val name = try { AppContext.get().resources.getResourceEntryName(icon) } catch (_: Throwable) { "" }
+      fun about(vararg words: String) = words.any { name.contains(it) }
+      when {
+        about("search") -> COOKIE_9
+        about("forum", "chat", "message", "comment") -> CLOVER_4
+        about("group", "person", "contact", "people", "block") -> FLOWER
+        about("sticker", "emoticon", "emoji", "mood", "gif") -> PUFFY
+        about("image", "photo", "video", "camera", "movie") -> SUNNY
+        about("music", "audio", "mic", "headset") -> COOKIE_6
+        about("phone", "call") -> PENTAGON
+        about("key", "lock", "fingerprint", "security") -> GEM
+        about("star", "favorite", "bookmark") -> VERY_SUNNY
+        about("link", "file", "folder", "archive", "drive", "cloud") -> COOKIE_7
+        about("watch", "schedule", "history", "alarm", "bell", "notification") -> COOKIE_12
+        else -> SOFT_BURST
+      }
+    }
+  }
 
   /** SoftBurst, Cookie9Sided, Pentagon, Pill, Sunny, Cookie4Sided, Oval: the indeterminate loading sequence. */
   @JvmStatic fun loadingSequence(): Array<RoundedPolygon> = sequence

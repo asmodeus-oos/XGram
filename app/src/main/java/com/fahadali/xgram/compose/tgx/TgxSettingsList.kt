@@ -110,6 +110,7 @@ import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.DraggableSwitch
+import com.fahadali.xgram.compose.ui.EmptyShape
 import com.fahadali.xgram.compose.ui.SettingsDescription
 import com.fahadali.xgram.compose.ui.SettingsEmpty
 import com.fahadali.xgram.compose.ui.SettingsHeader
@@ -375,33 +376,17 @@ private fun TgxGroupRow(r: TgxSettingsRenderer, row: TgxRow, s: TgxRowSnap, shap
 
 /**
  * An empty state with an icon, as XgramListStateView draws it in the classic list: the icon (48dp, onPrimaryContainer)
- * on a 112dp soft burst in primaryContainer, the headline in titleLarge, the text in bodyMedium onSurfaceVariant,
+ * on a 112dp shape in primaryContainer ([EmptyShape]), the headline in titleLarge, the text in bodyMedium onSurfaceVariant,
  * centred and at most 320dp wide.
  */
 @Composable
 private fun TgxEmptyState(icon: Int, title: CharSequence?, text: CharSequence?) {
   val cs = MaterialTheme.colorScheme
-  val density = LocalDensity.current
-  val burst = remember(density) {
-    val sizePx = with(density) { 112.dp.toPx() }
-    val path = android.graphics.Path()
-    XgramShapes.toPath(XgramShapes.SOFT_BURST, path)
-    XgramShapes.fit(path, sizePx / 2f, sizePx / 2f, sizePx, 0f, android.graphics.Matrix())
-    path.asComposePath()
-  }
   Column(
     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
-    val container = cs.primaryContainer
-    Box(
-      modifier = Modifier.size(112.dp).drawBehind { drawPath(burst, container) },
-      contentAlignment = Alignment.Center
-    ) {
-      if (icon != 0) {
-        Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(48.dp), tint = cs.onPrimaryContainer)
-      }
-    }
+    EmptyShape(icon)
     if (!title.isNullOrEmpty()) {
       Spacer(Modifier.height(16.dp))
       Text(

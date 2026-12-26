@@ -15,6 +15,8 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
@@ -51,6 +53,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.asComposePath
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
@@ -61,6 +67,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.appearance.XgramMotion
+import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import kotlinx.coroutines.flow.first
@@ -381,10 +388,41 @@ fun SettingsEmpty(@DrawableRes icon: Int, text: String) {
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     if (icon != 0) {
-      Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(48.dp), tint = cs.onSurfaceVariant)
+      EmptyShape(icon)
       Spacer(Modifier.height(16.dp))
     }
     Text(text, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
+  }
+}
+
+/** The icon of an empty page (48dp) on one of Material's shapes that goes with it (112dp), which turns into place. */
+@Composable
+fun EmptyShape(@DrawableRes icon: Int) {
+  val cs = MaterialTheme.colorScheme
+  val density = LocalDensity.current
+  val container = cs.primaryContainer
+  val still = remember { XgramMotion.reduce() }
+  val there = remember { Animatable(if (still) 1f else 0f) }
+  LaunchedEffect(Unit) { there.animateTo(1f, spring(.7f, 380f)) }
+  val path = remember(icon, density) {
+    val size = with(density) { 112.dp.toPx() }
+    val path = android.graphics.Path()
+    XgramShapes.toPath(XgramShapes.forIcon(icon), path)
+    XgramShapes.fit(path, size / 2f, size / 2f, size, 0f, android.graphics.Matrix())
+    path.asComposePath()
+  }
+  Box(
+    modifier = Modifier.size(112.dp).graphicsLayer {
+      val scale = .8f + .2f * there.value
+      scaleX = scale
+      scaleY = scale
+      alpha = (there.value * 1.5f).coerceIn(0f, 1f)
+    }.drawBehind { rotate(-60f * (1f - there.value)) { drawPath(path, container) } },
+    contentAlignment = Alignment.Center
+  ) {
+    if (icon != 0) {
+      Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(48.dp), tint = cs.onPrimaryContainer)
+    }
   }
 }
 
