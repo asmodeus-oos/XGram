@@ -15,6 +15,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Rect
 import android.os.Build
+import android.view.View
 import android.view.ViewGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
@@ -23,7 +24,9 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import me.vkryl.android.widget.FrameLayoutFix
+import org.thunderdog.challegram.config.Config
 import org.thunderdog.challegram.navigation.HeaderView
+import org.thunderdog.challegram.tool.UI
 import org.thunderdog.challegram.tool.Views
 import org.thunderdog.challegram.widget.RootFrameLayout
 
@@ -69,12 +72,27 @@ class XgramComposeRoot(
 
   override fun onAttachedToWindow() {
     super.onAttachedToWindow()
+    makeRoomMyself()
     val root = Views.findAncestor(this, RootFrameLayout::class.java, true)
     rootFrame = root
     if (root != null) {
       root.addInsetsChangeListener(this)
       applyTopInset(root.topInset)
     }
+  }
+
+  /** A field on the page has the cursor, right before the keyboard comes. */
+  override fun requestChildFocus(child: View?, focused: View?) {
+    makeRoomMyself()
+    super.requestChildFocus(child, focused)
+  }
+
+  /**
+   * The page puts what belongs above the keyboard there itself. While the chat search is open, the
+   * window is in the mode in which Android pushes all of it up as well, also on a page opened from there: XDrive's message box went up twice, far above the keyboard.
+   */
+  private fun makeRoomMyself() {
+    UI.setSoftInputMode(UI.getContext(context), Config.DEFAULT_WINDOW_PARAMS)
   }
 
   override fun onDetachedFromWindow() {

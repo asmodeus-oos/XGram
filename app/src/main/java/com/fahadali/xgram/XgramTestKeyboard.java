@@ -98,6 +98,10 @@ public final class XgramTestKeyboard {
     final long asked = SystemClock.uptimeMillis();
     final StringBuilder log = new StringBuilder(opens ? "opens:" : "closes:");
     com.fahadali.xgram.appearance.XgramFrost.testReport(); // from here on
+    final android.app.Activity activity = org.thunderdog.challegram.tool.UI.getContext(root.getContext());
+    if (activity != null) { // 16: the page makes room by itself; 32, or 0 on a page with no list: Android pushes the window up too
+      log.append(" mode ").append(activity.getWindow().getAttributes().softInputMode & android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST).append(';');
+    }
     window.dispatchWindowInsetsAnimationPrepare(animation);
     height = opens ? full : 0;
     root.dispatchApplyWindowInsets(insets);
