@@ -371,11 +371,19 @@ internal object TgxSearchIndex {
     entry(s, "settings/folders", folders)
     entry(s, "settings/language", language)
     // Outbound rows: the result points at them, it never opens the chat or the page itself.
-    row(s, "settings/help", R.string.AskAQuestion, RowRef(R.id.btn_help), R.drawable.baseline_live_help_24, kw = kw(R.string.XgramSearchKwSupport))
-    row(s, "settings/faq", R.string.TelegramFAQ, RowRef(R.id.btn_faq), R.drawable.baseline_help_24, kw = kw(R.string.XgramSearchKwFaq))
-    row(s, "settings/policy", R.string.PrivacyPolicy, RowRef(R.id.btn_privacyPolicy), R.drawable.baseline_policy_24)
-    row(s, "settings/source", R.string.ViewSourceCode, RowRef(R.id.btn_sourceCode, data = { it == null }), R.drawable.baseline_code_24,
-      kw = kw(R.string.XgramSearchKwSource))
+    row(s, "settings/group", R.string.XgramAboutGroup, RowRef(R.id.btn_xgramAboutGroup), R.drawable.baseline_forum_24, kw = kw(R.string.XgramSearchKwSupport),
+      visible = { !XgramSettings.instance().classicSettingsLayout() })
+    // Rows of the page in the Classic settings layout; otherwise a tap on the version has them: the result points there
+    for (classic in booleanArrayOf(true, false)) {
+      val at = { id: Int -> RowRef(if (classic) id else R.id.btn_build) }
+      val here: (SearchEnv) -> Boolean = { XgramSettings.instance().classicSettingsLayout() == classic }
+      val end = if (classic) "" else "AtVersion"
+      row(s, "settings/help$end", R.string.AskAQuestion, at(R.id.btn_help), R.drawable.baseline_live_help_24, kw = kw(R.string.XgramSearchKwSupport), visible = here)
+      row(s, "settings/faq$end", R.string.TelegramFAQ, at(R.id.btn_faq), R.drawable.baseline_help_24, kw = kw(R.string.XgramSearchKwFaq), visible = here)
+      row(s, "settings/policy$end", R.string.PrivacyPolicy, at(R.id.btn_privacyPolicy), R.drawable.baseline_policy_24, visible = here)
+      row(s, "settings/source$end", R.string.ViewSourceCode, if (classic) RowRef(R.id.btn_sourceCode, data = { it == null }) else RowRef(R.id.btn_build),
+        R.drawable.baseline_code_24, kw = kw(R.string.XgramSearchKwSource), visible = here)
+    }
     row(s, "settings/copyReport", R.string.CopyReportData, RowRef(R.id.btn_copyDebug), R.drawable.baseline_bug_report_24,
       kw = kw(R.string.XgramSearchKwDebug), visible = { Config.SHOW_COPY_REPORT_DETAILS_IN_SETTINGS })
     row(s, "settings/version", R.string.XgramAboutVersion, RowRef(R.id.btn_build), R.drawable.baseline_info_24,

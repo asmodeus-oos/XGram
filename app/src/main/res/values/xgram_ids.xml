@@ -88,6 +88,7 @@
   <item type="id" name="btn_xgramConnectionStatusStart" />
   <item type="id" name="btn_xgramMediaCaption" />
   <item type="id" name="btn_xgramAboutSupport" />
+  <item type="id" name="btn_xgramAboutGroup" />
   <item type="id" name="btn_xgramAllChatsLabel" />
   <item type="id" name="btn_xgramChatLook" />
   <item type="id" name="btn_xgramIconPack" />

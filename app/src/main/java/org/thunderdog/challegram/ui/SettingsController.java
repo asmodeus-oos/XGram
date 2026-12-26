@@ -172,6 +172,9 @@ public class SettingsController extends ViewController<Void> implements
         return true;
       });
       return true;
+    } else if (viewId == R.id.btn_xgramAboutGroup) {
+      tdlib.ui().openUrl(this, "https://t.me/" + com.fahadali.xgram.update.XgramUpdates.STABLE_GROUP, new TdlibUi.UrlOpenParameters());
+      return true;
     } else if (viewId == R.id.btn_xgramAboutSupport) {
       tdlib.ui().openUrl(this, com.fahadali.xgram.compose.pages.MainPageKt.URL_SUPPORT, new TdlibUi.UrlOpenParameters().disableInstantView());
       return true;
@@ -323,37 +326,34 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAboutSupport, R.drawable.baseline_favorite_24, R.string.XgramAboutSupport));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAboutGroup, R.drawable.baseline_forum_24, R.string.XgramAboutGroup));
+      // Ask a question, the FAQ, the privacy policy and the source code: a tap on the version under it (showBuildOptions)
     }
-    // XGram: Telegram X's "Check for updates" and "Subscribe to beta" point to Telegram X's own releases.
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, BuildConfig.REMOTE_URL.contains("github.com") ? R.drawable.baseline_github_24 : R.drawable.baseline_code_24, R.string.ViewSourceCode));
     this.previousBuildInfo = Settings.instance().getPreviousBuildInformation();
-    if (this.previousBuildInfo != null) {
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCodeChanges, R.drawable.baseline_code_24, R.string.ViewSourceCodeChanges));
-    }
-    AppBuildInfo currentBuildInfo = Settings.instance().getCurrentBuildInformation();
-    if (!currentBuildInfo.getPullRequests().isEmpty()) {
-      for (PullRequest pullRequest : currentBuildInfo.getPullRequests()) {
-        String title = Lang.getString(R.string.PullRequestCommit, pullRequest.getId());
-        if (!pullRequest.getCommitAuthor().isEmpty()) {
-          title = Lang.getString(R.string.format_PRMadeBy, title, pullRequest.getCommitAuthor());
-        }
+    if (xgramBuiltClassic) {
+      // XGram: Telegram X's "Check for updates" and "Subscribe to beta" point to Telegram X's own releases.
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, BuildConfig.REMOTE_URL.contains("github.com") ? R.drawable.baseline_github_24 : R.drawable.baseline_code_24, R.string.ViewSourceCode));
+      if (this.previousBuildInfo != null) {
         items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, R.drawable.templarian_baseline_source_merge_24, title, false).setData(pullRequest));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCodeChanges, R.drawable.baseline_code_24, R.string.ViewSourceCodeChanges));
       }
-    }
-    if (Config.SHOW_COPY_REPORT_DETAILS_IN_SETTINGS) {
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_copyDebug, R.drawable.baseline_bug_report_24, R.string.CopyReportData));
+      AppBuildInfo currentBuildInfo = Settings.instance().getCurrentBuildInformation();
+      if (!currentBuildInfo.getPullRequests().isEmpty()) {
+        for (PullRequest pullRequest : currentBuildInfo.getPullRequests()) {
+          String title = Lang.getString(R.string.PullRequestCommit, pullRequest.getId());
+          if (!pullRequest.getCommitAuthor().isEmpty()) {
+            title = Lang.getString(R.string.format_PRMadeBy, title, pullRequest.getCommitAuthor());
+          }
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+          items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, R.drawable.templarian_baseline_source_merge_24, title, false).setData(pullRequest));
+        }
+      }
+      if (Config.SHOW_COPY_REPORT_DETAILS_IN_SETTINGS) {
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_copyDebug, R.drawable.baseline_bug_report_24, R.string.CopyReportData));
+      }
     }
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
@@ -1029,7 +1029,9 @@ public class SettingsController extends ViewController<Void> implements
         boolean hasError = false;
         boolean hasProblem = false;
         final int itemId = item.getId();
-        if (itemId == R.id.btn_xgramAppUpdates) {
+        if (itemId == R.id.btn_xgramAboutGroup) {
+          view.setData(R.string.XgramAboutGroupInfo); // XGram
+        } else if (itemId == R.id.btn_xgramAppUpdates) {
           view.setData(xgramUpdatesStatus()); // XGram
         } else if (itemId == R.id.btn_xgramMainGhost) {
           view.setData(com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled() ? R.string.XgramBusinessOn : R.string.XgramMainOff); // XGram
@@ -1739,60 +1741,11 @@ public class SettingsController extends ViewController<Void> implements
     } else if (viewId == R.id.btn_subscribeToBeta) {
       tdlib.ui().subscribeToBeta(this);
     } else if (viewId == R.id.btn_sourceCodeChanges) {// TODO provide an ability to view changes in PRs if they are present in both builds
-      AppBuildInfo appBuildInfo = Settings.instance().getCurrentBuildInformation();
-      tdlib.ui().openUrl(this, appBuildInfo.changesUrlFrom(previousBuildInfo), new TdlibUi.UrlOpenParameters().disableInstantView());
+      xgramShowSourceChanges();
     } else if (viewId == R.id.btn_tdlib) {
       viewSourceCode(SourceCodeType.TDLIB);
     } else if (viewId == R.id.btn_sourceCode) {
-      AppBuildInfo appBuildInfo = Settings.instance().getCurrentBuildInformation();
-      PullRequest specificPullRequest = (PullRequest) ((ListItem) v.getTag()).getData();
-      if (specificPullRequest != null) {
-        tdlib.ui().openUrl(this, specificPullRequest.getCommitUrl(), new TdlibUi.UrlOpenParameters().disableInstantView());
-      } else if (!appBuildInfo.getPullRequests().isEmpty() || appBuildInfo.getTdlibCommitFull() != null) {
-        Options.Builder b = new Options.Builder();
-        SpannableStringBuilder hint = new SpannableStringBuilder(Lang.getMarkdownString(this, R.string.OpenSourceGuide));
-        if (!appBuildInfo.getPullRequests().isEmpty()) {
-          hint.append("\n\n");
-          hint.append(Lang.pluralBold(R.string.PullRequestsInfo, appBuildInfo.getPullRequests().size()));
-        }
-        b.info(hint);
-        b.item(new OptionItem(R.id.btn_sourceCode, Lang.getCharSequence(R.string.format_commit, BuildConfig.PROJECT_NAME, appBuildInfo.getCommit()), OptionColor.NORMAL, R.drawable.baseline_logo_telegram_24));
-        if (appBuildInfo.getTdlibCommitFull() != null) {
-          b.item(new OptionItem(R.id.btn_tdlib, Lang.getCharSequence(R.string.format_commit, "TDLib " + Td.tdlibVersion(), Td.tdlibCommitHash()), OptionColor.NORMAL, R.drawable.baseline_tdlib_24));
-        }
-        b.item(new OptionItem(R.id.btn_openssl, Lang.getCharSequence(R.string.format_commit, "OpenSSL " + BuildConfig.OPENSSL_VERSION_FULL, BuildConfig.OPENSSL_COMMIT), OptionColor.NORMAL, R.drawable.baseline_lock_24));
-        b.item(new OptionItem(R.id.btn_tgcalls, Lang.getCharSequence(R.string.format_commit, "tgcalls", BuildConfig.TGCALLS_COMMIT), OptionColor.NORMAL, R.drawable.baseline_phone_in_talk_24));
-        b.item(new OptionItem(R.id.btn_webrtc, Lang.getCharSequence(R.string.format_commit, "WebRTC", BuildConfig.WEBRTC_COMMIT), OptionColor.NORMAL, R.drawable.baseline_webrtc_24));
-        b.item(new OptionItem(R.id.btn_ffmpeg, Lang.getCharSequence(R.string.format_commit, "FFmpeg", BuildConfig.FFMPEG_COMMIT), OptionColor.NORMAL, R.drawable.baseline_ffmpeg_24));
-        if (BuildConfig.WEBP_ENABLED && N.hasBuiltInWebpSupport()) {
-          b.item(new OptionItem(R.id.btn_webp, Lang.getCharSequence(R.string.format_commit, "WebP", BuildConfig.WEBP_COMMIT), OptionColor.NORMAL, R.drawable.dotvhs_baseline_webp_24));
-        }
-        int i = 0;
-        for (PullRequest pullRequest : appBuildInfo.getPullRequests()) {
-          b.item(new OptionItem(i++, Lang.getString(R.string.format_commit, Lang.getString(R.string.PullRequestCommit, pullRequest.getId()), pullRequest.getCommit()), OptionColor.NORMAL, R.drawable.templarian_baseline_source_merge_24));
-        }
-        showOptions(b.build(), (view, id) -> {
-          if (id == R.id.btn_sourceCode) {
-            viewSourceCode(SourceCodeType.TELEGRAM_X);
-          } else if (id == R.id.btn_tdlib) {
-            viewSourceCode(SourceCodeType.TDLIB);
-          } else if (id == R.id.btn_openssl) {
-            viewSourceCode(SourceCodeType.OPENSSL);
-          } else if (id == R.id.btn_webrtc) {
-            viewSourceCode(SourceCodeType.WEBRTC);
-          } else if (id == R.id.btn_ffmpeg) {
-            viewSourceCode(SourceCodeType.FFMPEG);
-          } else if (id == R.id.btn_webp) {
-            viewSourceCode(SourceCodeType.WEBP);
-          } else if (id == R.id.btn_tgcalls) {
-            viewSourceCode(SourceCodeType.TGCALLS);
-          } else if (id >= 0 && id < appBuildInfo.getPullRequests().size()) {
-            PullRequest pullRequest = appBuildInfo.getPullRequests().get(id);
-            tdlib.ui().openUrl(this, pullRequest.getCommitUrl(), new TdlibUi.UrlOpenParameters().disableInstantView());
-          }
-          return true;
-        });
-      }
+      xgramShowSourceCode((PullRequest) ((ListItem) v.getTag()).getData());
     } else if (viewId == R.id.btn_copyDebug) {
       copyReportDetails();
     } else if (viewId == R.id.btn_themeSettings) {
@@ -2004,64 +1957,120 @@ public class SettingsController extends ViewController<Void> implements
     tdlib.send(new TdApi.HideSuggestedAction(suggestedAction), tdlib.typedOkHandler());
   }
 
-  private void showBuildOptions (boolean allowDebug) {
-    final int size = allowDebug ? 7 : 5;
-    IntList ids = new IntList(size);
-    IntList icons = new IntList(size);
-    IntList colors = new IntList(size);
-    StringList strings = new StringList(size);
+  private void xgramShowSourceChanges () {
+    AppBuildInfo appBuildInfo = Settings.instance().getCurrentBuildInformation();
+    tdlib.ui().openUrl(this, appBuildInfo.changesUrlFrom(previousBuildInfo), new TdlibUi.UrlOpenParameters().disableInstantView());
+  }
 
-    ids.append(R.id.btn_copyText);
-    strings.append(R.string.CopyVersion);
-    icons.append(R.drawable.baseline_content_copy_24);
-    colors.append(OptionColor.NORMAL);
+  /** The code of this build, and of what it is made with; or of {@code specificPullRequest} in it. */
+  private void xgramShowSourceCode (@Nullable PullRequest specificPullRequest) {
+    AppBuildInfo appBuildInfo = Settings.instance().getCurrentBuildInformation();
+    if (specificPullRequest != null) {
+      tdlib.ui().openUrl(this, specificPullRequest.getCommitUrl(), new TdlibUi.UrlOpenParameters().disableInstantView());
+    } else if (!appBuildInfo.getPullRequests().isEmpty() || appBuildInfo.getTdlibCommitFull() != null) {
+      Options.Builder b = new Options.Builder();
+      SpannableStringBuilder hint = new SpannableStringBuilder(Lang.getMarkdownString(this, R.string.OpenSourceGuide));
+      if (!appBuildInfo.getPullRequests().isEmpty()) {
+        hint.append("\n\n");
+        hint.append(Lang.pluralBold(R.string.PullRequestsInfo, appBuildInfo.getPullRequests().size()));
+      }
+      b.info(hint);
+      b.item(new OptionItem(R.id.btn_sourceCode, Lang.getCharSequence(R.string.format_commit, BuildConfig.PROJECT_NAME, appBuildInfo.getCommit()), OptionColor.NORMAL, R.drawable.baseline_logo_telegram_24));
+      if (appBuildInfo.getTdlibCommitFull() != null) {
+        b.item(new OptionItem(R.id.btn_tdlib, Lang.getCharSequence(R.string.format_commit, "TDLib " + Td.tdlibVersion(), Td.tdlibCommitHash()), OptionColor.NORMAL, R.drawable.baseline_tdlib_24));
+      }
+      b.item(new OptionItem(R.id.btn_openssl, Lang.getCharSequence(R.string.format_commit, "OpenSSL " + BuildConfig.OPENSSL_VERSION_FULL, BuildConfig.OPENSSL_COMMIT), OptionColor.NORMAL, R.drawable.baseline_lock_24));
+      b.item(new OptionItem(R.id.btn_tgcalls, Lang.getCharSequence(R.string.format_commit, "tgcalls", BuildConfig.TGCALLS_COMMIT), OptionColor.NORMAL, R.drawable.baseline_phone_in_talk_24));
+      b.item(new OptionItem(R.id.btn_webrtc, Lang.getCharSequence(R.string.format_commit, "WebRTC", BuildConfig.WEBRTC_COMMIT), OptionColor.NORMAL, R.drawable.baseline_webrtc_24));
+      b.item(new OptionItem(R.id.btn_ffmpeg, Lang.getCharSequence(R.string.format_commit, "FFmpeg", BuildConfig.FFMPEG_COMMIT), OptionColor.NORMAL, R.drawable.baseline_ffmpeg_24));
+      if (BuildConfig.WEBP_ENABLED && N.hasBuiltInWebpSupport()) {
+        b.item(new OptionItem(R.id.btn_webp, Lang.getCharSequence(R.string.format_commit, "WebP", BuildConfig.WEBP_COMMIT), OptionColor.NORMAL, R.drawable.dotvhs_baseline_webp_24));
+      }
+      int i = 0;
+      for (PullRequest pullRequest : appBuildInfo.getPullRequests()) {
+        b.item(new OptionItem(i++, Lang.getString(R.string.format_commit, Lang.getString(R.string.PullRequestCommit, pullRequest.getId()), pullRequest.getCommit()), OptionColor.NORMAL, R.drawable.templarian_baseline_source_merge_24));
+      }
+      showOptions(b.build(), (view, id) -> {
+        if (id == R.id.btn_sourceCode) {
+          viewSourceCode(SourceCodeType.TELEGRAM_X);
+        } else if (id == R.id.btn_tdlib) {
+          viewSourceCode(SourceCodeType.TDLIB);
+        } else if (id == R.id.btn_openssl) {
+          viewSourceCode(SourceCodeType.OPENSSL);
+        } else if (id == R.id.btn_webrtc) {
+          viewSourceCode(SourceCodeType.WEBRTC);
+        } else if (id == R.id.btn_ffmpeg) {
+          viewSourceCode(SourceCodeType.FFMPEG);
+        } else if (id == R.id.btn_webp) {
+          viewSourceCode(SourceCodeType.WEBP);
+        } else if (id == R.id.btn_tgcalls) {
+          viewSourceCode(SourceCodeType.TGCALLS);
+        } else if (id >= 0 && id < appBuildInfo.getPullRequests().size()) {
+          PullRequest pullRequest = appBuildInfo.getPullRequests().get(id);
+          tdlib.ui().openUrl(this, pullRequest.getCommitUrl(), new TdlibUi.UrlOpenParameters().disableInstantView());
+        }
+        return true;
+      });
+    }
+  }
+
+  /**
+   * XGram: what a tap on the version opens. Everything about the app that isn't needed every day is here: help and the
+   * privacy policy, the source code, and for reports the version, its data and the logs.
+   */
+  private void showBuildOptions (boolean allowDebug) {
+    final Options.Builder options = new Options.Builder();
+    SpannableStringBuilder b = new SpannableStringBuilder();
+    b.append(Lang.getMarkdownStringSecure(this, R.string.AppSignature, com.fahadali.xgram.update.XgramVersion.withBuild()));
+    options.info(b);
+    if (!xgramBuiltClassic) { // in the Classic settings layout these are rows of the page
+      options.item(new OptionItem(R.id.btn_help, Lang.getString(R.string.AskAQuestion), OptionColor.NORMAL, R.drawable.baseline_live_help_24));
+      options.item(new OptionItem(R.id.btn_faq, Lang.getString(R.string.TelegramFAQ), OptionColor.NORMAL, R.drawable.baseline_help_24));
+      options.item(new OptionItem(R.id.btn_privacyPolicy, Lang.getString(R.string.PrivacyPolicy), OptionColor.NORMAL, R.drawable.baseline_policy_24));
+      options.item(OptionItem.SEPARATOR);
+      options.item(new OptionItem(R.id.btn_sourceCode, Lang.getString(R.string.ViewSourceCode), OptionColor.NORMAL, BuildConfig.REMOTE_URL.contains("github.com") ? R.drawable.baseline_github_24 : R.drawable.baseline_code_24));
+      if (previousBuildInfo != null) {
+        options.item(new OptionItem(R.id.btn_sourceCodeChanges, Lang.getString(R.string.ViewSourceCodeChanges), OptionColor.NORMAL, R.drawable.baseline_code_24));
+      }
+      options.item(OptionItem.SEPARATOR);
+    }
+    options.item(new OptionItem(R.id.btn_copyText, Lang.getString(R.string.CopyVersion), OptionColor.NORMAL, R.drawable.baseline_content_copy_24));
 
     if (!Config.SHOW_COPY_REPORT_DETAILS_IN_SETTINGS) {
-      ids.append(R.id.btn_copyDebug);
-      strings.append(R.string.CopyReportData);
-      icons.append(R.drawable.baseline_bug_report_24);
-      colors.append(OptionColor.NORMAL);
+      options.item(new OptionItem(R.id.btn_copyDebug, Lang.getString(R.string.CopyReportData), OptionColor.NORMAL, R.drawable.baseline_bug_report_24));
     }
 
     // XGram: Share logs for everyone, here where the group's #bugs note sends people (tap the version)
-    ids.append(R.id.btn_xgramLogsShare);
-    strings.append(R.string.XgramLogsShare);
-    icons.append(R.drawable.baseline_share_24);
-    colors.append(OptionColor.NORMAL);
+    options.item(new OptionItem(R.id.btn_xgramLogsShare, Lang.getString(R.string.XgramLogsShare), OptionColor.NORMAL, R.drawable.baseline_share_24));
 
     boolean notificationError = tdlib.context().getTokenState() == TdlibManager.TokenState.ERROR;
     if (allowDebug || notificationError) {
-      ids.append(R.id.btn_pushService);
-      strings.append(R.string.PushServices);
-      icons.append(notificationError ? R.drawable.baseline_sync_problem_24 : R.drawable.baseline_sync_24);
-      colors.append(notificationError ? OptionColor.RED : OptionColor.NORMAL);
+      options.item(new OptionItem(R.id.btn_pushService, Lang.getString(R.string.PushServices), notificationError ? OptionColor.RED : OptionColor.NORMAL, notificationError ? R.drawable.baseline_sync_problem_24 : R.drawable.baseline_sync_24));
     }
 
     if (allowDebug) {
-      ids.append(R.id.btn_tdlib);
-      strings.append(R.string.TdlibLogs);
-      icons.append(R.drawable.baseline_build_24);
-      colors.append(OptionColor.NORMAL);
+      options.item(new OptionItem(R.id.btn_tdlib, Lang.getString(R.string.TdlibLogs), OptionColor.NORMAL, R.drawable.baseline_build_24));
     }
 
     // XGram: the version page (Share logs, Record detailed logs, Testing Utilities) for everyone
-    ids.append(R.id.btn_build);
-    strings.append(R.string.AppLogs);
-    icons.append(R.drawable.baseline_build_24);
-    colors.append(OptionColor.NORMAL);
+    options.item(new OptionItem(R.id.btn_build, Lang.getString(R.string.AppLogs), OptionColor.NORMAL, R.drawable.baseline_build_24));
 
     if (allowDebug) {
-      ids.append(R.id.btn_experiment);
-      strings.append(R.string.ExperimentalSettings);
-      icons.append(R.drawable.templarian_baseline_flask_24);
-      colors.append(OptionColor.NORMAL);
+      options.item(new OptionItem(R.id.btn_experiment, Lang.getString(R.string.ExperimentalSettings), OptionColor.NORMAL, R.drawable.templarian_baseline_flask_24));
     }
 
-    SpannableStringBuilder b = new SpannableStringBuilder();
-    b.append(Lang.getMarkdownStringSecure(this, R.string.AppSignature, com.fahadali.xgram.update.XgramVersion.withBuild()));
-
-    showOptions(b, ids.get(), strings.get(), colors.get(), icons.get(), (itemView, id) -> {
-      if (id == R.id.btn_copyText) {
+    showOptions(options.build(), (itemView, id) -> {
+      if (id == R.id.btn_help) {
+        supportOpen = tdlib.ui().openSupport(this);
+      } else if (id == R.id.btn_faq) {
+        tdlib.ui().openFaq(this);
+      } else if (id == R.id.btn_privacyPolicy) {
+        tdlib.ui().openPrivacyPolicy(this);
+      } else if (id == R.id.btn_sourceCode) {
+        xgramShowSourceCode(null);
+      } else if (id == R.id.btn_sourceCodeChanges) {
+        xgramShowSourceChanges();
+      } else if (id == R.id.btn_copyText) {
         UI.copyText(Lang.getAppBuildAndVersion(tdlib), R.string.CopiedText);
       } else if (id == R.id.btn_copyDebug) {
         copyReportDetails();

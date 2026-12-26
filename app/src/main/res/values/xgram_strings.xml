@@ -479,6 +479,8 @@
   <string name="XgramDeleteForEveryone">Delete for everyone</string>
   <string name="XgramForwardWithoutAuthor">Forward without author</string>
   <string name="XgramAbout">About</string>
+  <string name="XgramAboutGroup">Join the XGram group</string>
+  <string name="XgramAboutGroupInfo">Get help and share your ideas</string>
   <string name="XgramAboutVersion">Version</string>
   <string name="XgramAboutBasedOn">Based on Telegram&#160;X</string>
   <string name="XgramAboutBasedOnInfo">Open source, GPLv3</string>
