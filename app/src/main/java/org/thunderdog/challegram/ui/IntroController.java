@@ -327,7 +327,7 @@ public class IntroController extends ViewController<Void> implements GLSurfaceVi
         String text = Lang.getString(languagePackInfo,
           R.string.email_LoginTooLong_text,
 
-          BuildConfig.VERSION_NAME,
+          com.fahadali.xgram.update.XgramVersion.full(), // XGram
           languagePackInfo.id,
           Lang.getDuration((int) (getTdlib().timeSinceFirstConnectionAttemptMs() / 1000l)) + " (" + networkTypeStr + ")",
           TdlibManager.getSystemLanguageCode(),

@@ -189,7 +189,7 @@ jobs:
           # GPLv3: each APK caption links to the source of its commit.
           XGRAM_SOURCE_URL: ${{ vars.XGRAM_SOURCE_URL || format('{0}/{1}', github.server_url, github.repository) }}
           XGRAM_BOT_STATE_FILE: telegram-state/telegram_state.json
-          VERSION: ${{ steps.collect.outputs.version_name }}
+          VERSION: ${{ steps.collect.outputs.version_build }}
           COMMIT: ${{ needs.plan.outputs.head }}
         run: |
           mkdir -p telegram-state
@@ -271,7 +271,7 @@ jobs:
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           XGRAM_BOT_API_URL: ${{ vars.XGRAM_BOT_API_URL }}
           XGRAM_SOURCE_URL: ${{ vars.XGRAM_SOURCE_URL || format('{0}/{1}', github.server_url, github.repository) }}
-          VERSION: ${{ steps.collect.outputs.version_name }}
+          VERSION: ${{ steps.collect.outputs.version_build }}
           COMMIT: ${{ needs.plan.outputs.head }}
         run: |
           bash scripts/ci/publish-telegram.sh --dir publish --version "$VERSION" --commit "$COMMIT" \

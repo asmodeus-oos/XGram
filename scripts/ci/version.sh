@@ -5,7 +5,8 @@
 #
 # version.app is Telegram X's version (version.properties); the XGram build is the number of commits since Telegram X
 # last changed it, counted along the first parent, so merging a new Telegram X version starts again at 0.
-# app/build.gradle.kts computes the same N for local builds and shows it as 0.29.1.1817.9 (Telegram X 1817, build 9).
+# app/build.gradle.kts computes the same N for local builds. People see version.xgram (0.30.0); N is in the version code and at the end
+# of the APK's name (XGram-0.30.0.1838.605-arm64-v8a.apk: Telegram X 1838, build 605).
 #
 # versionCode = N*1000 + 502 for arm64 and N*1000 + 501 for arm32 (app/build.gradle.kts adds SDK flavor * 100 + ABI
 # flavor, buildSrc Config.kt: Sdk.LATEST = 5, Abi.ARM64_V8A = 2, Abi.ARMEABI_V7A = 1), so:

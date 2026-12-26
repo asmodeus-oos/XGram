@@ -1181,7 +1181,7 @@ public class Lang {
   // Build no
 
   public static String getAppBuildAndVersion (@Nullable Tdlib tdlib) {
-    String msg = getString(R.string.AppNameAndVersion, BuildConfig.VERSION_NAME);
+    String msg = getString(R.string.AppNameAndVersion, com.fahadali.xgram.update.XgramVersion.full()) /* XGram: which build */;
     if (tdlib != null && tdlib.isEmulator()) {
       msg += " (emulator)";
     }

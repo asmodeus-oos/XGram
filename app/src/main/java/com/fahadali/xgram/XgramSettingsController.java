@@ -439,7 +439,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramUpdateInstalled) {
           // The build's own kind, from its post; the channel picked above is a separate setting.
           int kind = XgramUpdates.installedKind();
-          view.setData(kind == -1 ? BuildConfig.VERSION_NAME : Lang.getString(R.string.XgramUpdateInstalledValue, BuildConfig.VERSION_NAME, Lang.getString(XgramUpdates.kindName(kind))));
+          view.setData(kind == -1 ? com.fahadali.xgram.update.XgramVersion.withBuild() : Lang.getString(R.string.XgramUpdateInstalledValue, com.fahadali.xgram.update.XgramVersion.withBuild(), Lang.getString(XgramUpdates.kindName(kind))));
         } else if (id == R.id.btn_xgramUpdateCheck) {
           if (!(item.getData() instanceof XgramSettingsSearch.Entry)) { // a search result keeps its title
             bindUpdateCheck(view, isUpdate);
@@ -515,7 +515,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramLogsShare) {
           view.setData(R.string.XgramLogsShareInfo);
         } else if (id == R.id.btn_xgramAboutBasedOn) {
-          view.setData(R.string.XgramAboutBasedOnInfo);
+          view.setData(BuildConfig.TGX_VERSION_NAME + " · " + Lang.getString(R.string.XgramAboutBasedOnInfo));
         } else if (id == R.id.btn_xgramAboutSupport) {
           view.setData(R.string.XgramAboutSupportInfo);
         } else if (id == R.id.btn_xgramBubblesChats) {
@@ -1940,7 +1940,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           break;
       }
     }
-    return Lang.getString(R.string.XgramAboutVersionValue, BuildConfig.VERSION_NAME, Lang.getString(status));
+    return Lang.getString(R.string.XgramAboutVersionValue, com.fahadali.xgram.update.XgramVersion.name(), Lang.getString(status));
   }
 
   /** The "Check for updates" row follows the updater, as in Telegram X's own settings. */
@@ -3201,7 +3201,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       onUpdateCheckClick();
       return;
     } else if (id == R.id.btn_xgramUpdateInstalled) {
-      org.thunderdog.challegram.tool.UI.copyText(BuildConfig.VERSION_NAME, R.string.CopiedText);
+      org.thunderdog.challegram.tool.UI.copyText(com.fahadali.xgram.update.XgramVersion.withBuild(), R.string.CopiedText);
       return;
     } else if (id == R.id.btn_xgramAppIcon) {
       navigateTo(new com.fahadali.xgram.appicons.XgramAppIconsController(context, tdlib));

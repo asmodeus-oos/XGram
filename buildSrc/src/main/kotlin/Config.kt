@@ -91,6 +91,7 @@ data class ApplicationConfig(
 
   val applicationVersion: Int,
   val majorVersion: Int,
+  val xgramVersion: String, // XGram: version.xgram
 
   val isExperimentalBuild: Boolean,
   val isHuaweiBuild: Boolean,

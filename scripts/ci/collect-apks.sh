@@ -8,9 +8,9 @@
 #                                             (ARTIFACTS/<artifact name>/...) into DIR; outputs version_name
 #
 # APK locations (app/build.gradle.kts):
-#   arm64: app/build/outputs/apk/latestArm64/<type>/XGram-<versionName>-arm64-v8a[-debug].apk
-#   arm32: app/build/outputs/apk/latestArm32/<type>/XGram-<versionName>-armeabi-v7a[-debug].apk
-#   x64:   app/build/outputs/apk/latestX64/<type>/XGram-<versionName>-x86_64[-debug].apk
+#   arm64: app/build/outputs/apk/latestArm64/<type>/XGram-<versionName>.<Telegram X>.<build>-arm64-v8a[-debug].apk
+#   arm32: app/build/outputs/apk/latestArm32/<type>/XGram-<versionName>.<Telegram X>.<build>-armeabi-v7a[-debug].apk
+#   x64:   app/build/outputs/apk/latestX64/<type>/XGram-<versionName>.<Telegram X>.<build>-x86_64[-debug].apk
 set -euo pipefail
 # shellcheck source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"

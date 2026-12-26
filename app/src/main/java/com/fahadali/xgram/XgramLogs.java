@@ -338,7 +338,7 @@ public final class XgramLogs {
     }
     StringBuilder b = new StringBuilder(4096);
     if (header) {
-      b.append("=== XGram ").append(BuildConfig.VERSION_NAME).append(", process ").append(Process.myPid()).append(" ===\n");
+      b.append("=== XGram ").append(com.fahadali.xgram.update.XgramVersion.full()).append(", process ").append(Process.myPid()).append(" ===\n");
     }
     Date date = new Date();
     for (Line line : lines) {
@@ -742,7 +742,7 @@ public final class XgramLogs {
     try {
       head = summary(c); // main thread: the look and the panes are read where they are set
     } catch (Throwable t) {
-      head = "XGram " + BuildConfig.VERSION_NAME + "\n(the summary failed: " + t + ")\n";
+      head = "XGram " + com.fahadali.xgram.update.XgramVersion.full() + "\n(the summary failed: " + t + ")\n";
     }
     final String summary = head;
     UI.showToast(R.string.XgramLogsPreparing, Toast.LENGTH_SHORT);
@@ -883,7 +883,7 @@ public final class XgramLogs {
     if (uri == null) {
       return false;
     }
-    String subject = Lang.getString(R.string.XgramLogsShareSubject, BuildConfig.VERSION_NAME);
+    String subject = Lang.getString(R.string.XgramLogsShareSubject, com.fahadali.xgram.update.XgramVersion.withBuild());
     Intent send = new Intent(Intent.ACTION_SEND)
       .setType("application/zip")
       .putExtra(Intent.EXTRA_STREAM, uri)
@@ -910,7 +910,7 @@ public final class XgramLogs {
     b.append("Shared by the user from the app. XGram uploads nothing by itself.\n");
 
     b.append("\n[App]\n");
-    row(b, "Version", BuildConfig.VERSION_NAME);
+    row(b, "Version", com.fahadali.xgram.update.XgramVersion.full());
     row(b, "Build", buildKind());
     row(b, "Commit", BuildConfig.COMMIT);
     row(b, "Package", context.getPackageName());

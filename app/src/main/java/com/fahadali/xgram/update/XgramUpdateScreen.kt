@@ -666,7 +666,7 @@ private class UpdateModel(
     }
 
     fun sample(): UpdateModel = UpdateModel(
-      BuildConfig.VERSION_NAME, PREVIEW_SIZE, XgramUpdates.channel() != XgramUpdates.CHANNEL_CI,
+      XgramVersion.name(), PREVIEW_SIZE, XgramUpdates.channel() != XgramUpdates.CHANNEL_CI,
       XgramUpdateNotes.parse(s(R.string.XgramUpdPreviewSample)), null, null, null
     )
 
@@ -674,10 +674,10 @@ private class UpdateModel(
     fun welcome(found: XgramUpdates.Found?): UpdateModel {
       if (found == null) {
         val kind = XgramUpdates.installedKind()
-        return UpdateModel(BuildConfig.ORIGINAL_VERSION_NAME, 0L, kind == 1, XgramUpdateNotes.parse(null), null, null, null, kindKnown = kind != -1)
+        return UpdateModel(XgramVersion.name(), 0L, kind == 1, XgramUpdateNotes.parse(null), null, null, null, kindKnown = kind != -1)
       }
       return UpdateModel(
-        BuildConfig.ORIGINAL_VERSION_NAME, 0L, found.isStable, XgramUpdateNotes.parse(found.changelog), found.changelogPhoto, found.tdlib, found
+        XgramVersion.name(), 0L, found.isStable, XgramUpdateNotes.parse(found.changelog), found.changelogPhoto, found.tdlib, found
       )
     }
   }

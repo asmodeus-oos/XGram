@@ -766,9 +766,8 @@ CLEAN_ABIS = {"arm64-v8a": ("arm64", "For almost every phone"), "armeabi-v7a": (
 PUBLIC_GROUP = "XGramTD"
 
 def clean_name(version, abi):
-    """0.29.3.1838.387, arm64-v8a -> 'XGram 1838.387 arm64.apk' (no 'XGram-' at the start: see above)."""
-    short = ".".join(version.split(".")[-2:])
-    return "XGram %s %s.apk" % (short, CLEAN_ABIS.get(abi, (abi, ""))[0]) if abi else "XGram %s.apk" % short
+    """0.30.0, arm64-v8a -> 'XGram 0.30.0 arm64.apk' (no 'XGram-' at the start: see above)."""
+    return "XGram %s %s.apk" % (version, CLEAN_ABIS.get(abi, (abi, ""))[0]) if abi else "XGram %s.apk" % version
 
 def clean_captions(infos, version, commit, source_url, notes_link, kind="stable"):
     """A line under each file; the last one of the album also has the version and the links."""
@@ -1039,6 +1038,7 @@ def selftest(args=None, cfg=None, api=None):
     apk = {"name": "XGram-1.2.3.4-arm64-v8a.apk", "size": 2048, "sha256": "ab" * 32, "abi": "arm64-v8a"}
     ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "stable").startswith(
         "📦 <b>XGram 1.2.3.4</b> · Stable · arm64-v8a\n"), "stable caption label")
+    ok(clean_name("0.30.0", "arm64-v8a") == "XGram 0.30.0 arm64.apk", "short name in XGram News")
     ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci", True).endswith("\n\n#CI"), "tag of a CI build")
     ok("#" not in apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci"), "no tag unless asked")
     ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci").startswith(

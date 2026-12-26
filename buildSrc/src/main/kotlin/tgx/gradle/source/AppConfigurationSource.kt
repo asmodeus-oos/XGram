@@ -159,6 +159,8 @@ abstract class AppConfigurationSource : ValueSource<ApplicationConfig, AppConfig
       build = BuildVersions(version),
       majorVersion =
         version.getOrThrow("version.major").toInt(),
+      xgramVersion =
+        version.getOrThrow("version.xgram").also { require(it.matches(Regex("[0-9]+(\\.[0-9]+){1,3}"))) { "version.xgram: $it" } },
       nativeLibraryVersion =
         version.getProperty("version.jni"),
       leveldbVersion =

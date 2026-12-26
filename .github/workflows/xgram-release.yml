@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       release_name:
-        description: 'Name shown in the posts, e.g. 1.0.0 (empty = the app versionName, e.g. 0.29.1.1817.9)'
+        description: 'Name shown in the posts (empty = version.xgram of version.properties, e.g. 0.30.0)'
         type: string
         required: false
         default: ''

@@ -8,8 +8,9 @@
 
   build_info.py merge --in-dir ARTIFACTS --out-dir OUT [--github-output FILE]
       Merges ARTIFACTS/*/build-info.json (one per downloaded artifact) into OUT/build-info.json, copies the
-      APKs into OUT after checking their SHA-256, and prints/sets `version_name` (the versionName without the
-      ABI/debug suffix, e.g. 0.29.1.1817.9) and `apk_count`.
+      APKs into OUT after checking their SHA-256, and prints/sets `version_name` (the versionName without a
+      debug suffix, e.g. 0.30.0: a Stable's), `version_build` (with the build, 0.30.0 (1838.605): CI and test
+      builds, several of which have the same version) and `apk_count`.
 """
 import argparse
 import glob
@@ -38,8 +39,14 @@ def fail(message):
 
 
 def base_version(version_name):
-    # 0.29.1.1817.9-arm64-v8a-debug -> 0.29.1.1817.9 ; 0.29.1.1817.9-armeabi-v7a -> 0.29.1.1817.9
+    # 0.30.0-debug -> 0.30.0
     return version_name.split("-", 1)[0]
+
+
+def version_build(version, version_code):
+    # 0.30.0, 1838605502 -> 0.30.0 (1838.605): Telegram X's 1838, build 605, and the flavor (502 = arm64), which isn't told
+    build = int(version_code) // 1000
+    return "%s (%d.%d)" % (version, build // 1000, build % 1000)
 
 
 def flavor_rank(apk):
@@ -73,8 +80,8 @@ def cmd_make(args):
         src = os.path.join(args.apk_dir, name)
         if not name.endswith(".apk") or not os.path.isfile(src):
             fail("APK listed in output-metadata.json is missing: %s" % src)
-        # XGram-0.29.1.1817.9-armeabi-v7a.apk: the ABI Gradle put in the name must be the flavor's.
-        # (Gradle names the x64 one after its flavor: XGram-0.29.3.1838.404-x64.apk.)
+        # XGram-0.30.0.1838.605-armeabi-v7a.apk: the ABI Gradle put in the name must be the flavor's.
+        # (Gradle names the x64 one after its flavor: XGram-0.30.0.1838.605-x64.apk.)
         if "-" + abi not in name and "-" + args.flavor not in name:
             fail("%s is not an %s APK (flavor %s)" % (name, abi, args.flavor))
         dst = os.path.join(args.out_dir, name)
@@ -133,10 +140,11 @@ def cmd_merge(args):
         fail("APKs have different versions: %s" % ", ".join(versions))
     merged["apks"] = apks
     merged["version_name"] = versions[0]
+    merged["version_build"] = version_build(versions[0], apks[0]["versionCode"])
     with open(os.path.join(args.out_dir, "build-info.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, indent=2)
         f.write("\n")
-    outputs = {"version_name": versions[0], "apk_count": str(len(apks))}
+    outputs = {"version_name": versions[0], "version_build": merged["version_build"], "apk_count": str(len(apks))}
     if args.github_output:
         with open(args.github_output, "a", encoding="utf-8") as f:
             for key, value in outputs.items():

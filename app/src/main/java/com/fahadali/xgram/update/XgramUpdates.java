@@ -566,8 +566,9 @@ public final class XgramUpdates {
     }
 
     private Found newFound (TdApi.Message message, TdApi.MessageDocument content, ApkName name, String caption, String sha256, boolean isStable) {
-      Tdlib.UpdateFileInfo file = new Tdlib.UpdateFileInfo(content.document, name.versionCode, name.versionName, captionCommit(caption));
-      Found found = new Found(tdlib, file, message, name.versionName, name.versionCode, sha256, isStable);
+      String version = XgramVersion.shown(name.versionName, isStable);
+      Tdlib.UpdateFileInfo file = new Tdlib.UpdateFileInfo(content.document, name.versionCode, version, captionCommit(caption));
+      Found found = new Found(tdlib, file, message, version, name.versionCode, sha256, isStable);
       found.changelog = caption;
       found.isTest = !isStable && isTestCaption(caption);
       return found;
@@ -666,8 +667,9 @@ public final class XgramUpdates {
   }
 
   /**
-   * "XGram-0.29.1.1818.5-arm64-v8a.apk" (arm64), "XGram-0.29.1.1818.5-armeabi-v7a.apk" (arm32) or
-   * "XGram-0.29.1.1818.5.apk" (universal, no longer built by CI).
+   * "XGram-0.30.0.1838.605-arm64-v8a.apk" (arm64), "XGram-0.30.0.1838.605-armeabi-v7a.apk" (arm32) or
+   * "XGram-0.30.0.1838.605.apk" (universal, no longer built by CI). Up to 0.29.3 the version in front was Telegram X's; the
+   * last two numbers have always been the ones that count, so every installed version finds the newer ones.
    */
   static final class ApkName {
     final String versionName, abi;
@@ -723,7 +725,7 @@ public final class XgramUpdates {
     }
   }
 
-  /** 0.29.1.1818.5 → 1818 * 1000 + 5, the same number as BuildConfig.ORIGINAL_VERSION_CODE. */
+  /** 0.30.0.1838.605 → 1838 * 1000 + 605, the same number as BuildConfig.ORIGINAL_VERSION_CODE. */
   static int versionCode (String versionName) {
     int lastDot = versionName.lastIndexOf('.');
     if (lastDot <= 0) {

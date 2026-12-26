@@ -49,7 +49,7 @@ import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.update.XgramUpdateScreen
 import com.fahadali.xgram.update.XgramUpdates
-import org.thunderdog.challegram.BuildConfig
+import com.fahadali.xgram.update.XgramVersion
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.tool.Strings
@@ -203,12 +203,12 @@ fun UpdatesPage() {
       // The build's own kind, from its post; the channel picked above is a separate setting.
       val kind = XgramUpdates.installedKind()
       val installed = if (kind == -1) {
-        BuildConfig.VERSION_NAME
+        XgramVersion.withBuild()
       } else {
-        s(R.string.XgramUpdateInstalledValue, BuildConfig.VERSION_NAME, s(XgramUpdates.kindName(kind)))
+        s(R.string.XgramUpdateInstalledValue, XgramVersion.withBuild(), s(XgramUpdates.kindName(kind)))
       }
       value(R.id.btn_xgramUpdateInstalled, s(R.string.XgramUpdateInstalled), installed, icon = R.drawable.baseline_info_24) {
-        com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(BuildConfig.VERSION_NAME) // XGram M3E r6: the "Copied" snackbar
+        com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(XgramVersion.withBuild()) // XGram M3E r6: the "Copied" snackbar
       }
     }
 

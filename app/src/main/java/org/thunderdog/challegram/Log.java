@@ -640,7 +640,7 @@ public class Log {
               osArch,
 
               // Related to Application Build
-              BuildConfig.VERSION_NAME,
+              com.fahadali.xgram.update.XgramVersion.full(), // XGram
               BuildConfig.ORIGINAL_VERSION_CODE,
 
               // Related to Android version
@@ -692,7 +692,7 @@ public class Log {
     return String.format(
       Locale.US,
       "App: %s\nSDK: %d (%s)\nManufacturer: %s\nModel: %s\nBrand: %s\nDisplay: %s\nProduct: %s\nFingerprint: %s\nScreen: %dx%d (%f)\n",
-      BuildConfig.VERSION_NAME,
+      com.fahadali.xgram.update.XgramVersion.full(), // XGram
 
       Build.VERSION.SDK_INT,
       SdkVersion.getPrettyName(),

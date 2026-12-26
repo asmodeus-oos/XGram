@@ -176,7 +176,7 @@ public class SettingsBugController extends RecyclerViewController<SettingsBugCon
     }
     switch (section) {
       case Section.MAIN:
-        return BuildConfig.VERSION_NAME;
+        return com.fahadali.xgram.update.XgramVersion.withBuild(); // XGram
       case Section.UTILITIES:
         return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.TestMode);
       case Section.PUSH:

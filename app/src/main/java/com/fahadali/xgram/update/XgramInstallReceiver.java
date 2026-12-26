@@ -318,7 +318,7 @@ public final class XgramInstallReceiver extends BroadcastReceiver {
     try {
       final PendingIntent open = PendingIntent.getActivity(context, ID_DONE, launchIntent(context), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
       final NotificationCompat.Builder b = builder(context)
-        .setContentTitle(Lang.getString(R.string.XgramUpdSelfDoneTitle, BuildConfig.VERSION_NAME))
+        .setContentTitle(Lang.getString(R.string.XgramUpdSelfDoneTitle, XgramVersion.name()))
         .setContentText(Lang.getString(R.string.XgramUpdSelfDoneText))
         .setContentIntent(open)
         .setTimeoutAfter(DONE_TIMEOUT_MS);

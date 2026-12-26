@@ -132,7 +132,7 @@ fun MainPage() {
       value(R.id.btn_xgramLogsShare, s(R.string.XgramLogsShare), s(R.string.XgramLogsShareInfo), icon = R.drawable.baseline_share_24) {
         mainPageAction(host, R.id.btn_xgramLogsShare)
       }
-      value(R.id.btn_xgramAboutBasedOn, s(R.string.XgramAboutBasedOn), s(R.string.XgramAboutBasedOnInfo), icon = R.drawable.baseline_code_24) {
+      value(R.id.btn_xgramAboutBasedOn, s(R.string.XgramAboutBasedOn), "${org.thunderdog.challegram.BuildConfig.TGX_VERSION_NAME} · ${s(R.string.XgramAboutBasedOnInfo)}", icon = R.drawable.baseline_code_24) {
         mainPageAction(host, R.id.btn_xgramAboutBasedOn)
       }
       value(R.id.btn_xgramAboutSupport, s(R.string.XgramAboutSupport), s(R.string.XgramAboutSupportInfo), icon = R.drawable.baseline_favorite_24) {

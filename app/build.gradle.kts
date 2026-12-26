@@ -967,11 +967,13 @@ android {
         output.versionCode.set(modifiedVersionCode)
 
         baseVersionName = output.versionName.get()
-        // XGram: 0.29.1 + Telegram X's 1817 + XGram build 9 -> 0.29.1.1817.9
-        val modifiedVersionName = "$baseVersionName.${baseVersionCode / 1000}.${baseVersionCode % 1000}$flavorVersionNameSuffix"
-        output.versionName.set(modifiedVersionName)
+        // XGram: people see version.xgram alone. The APK's name goes on with Telegram X's 1838 and the XGram build,
+        // XGram-0.30.0.1838.605-arm64-v8a.apk: installed versions find an update by those last two numbers
+        // (XgramUpdates.ApkName), without them they would never see it.
+        output.versionName.set("${config.xgramVersion}${if (variant.debuggable) "-debug" else ""}")
 
-        fileName = "${config.outputFileNamePrefix}-${modifiedVersionName.replace(Regex("-universal(?=-|$)"), "")}"
+        val fileVersion = "${config.xgramVersion}.${baseVersionCode / 1000}.${baseVersionCode % 1000}$flavorVersionNameSuffix"
+        fileName = "${config.outputFileNamePrefix}-${fileVersion.replace(Regex("-universal(?=-|$)"), "")}"
         if (output is VariantOutputImpl) {
           output.outputFileName.set("$fileName.apk")
         }
@@ -1000,7 +1002,10 @@ android {
           "int", baseVersionCode, null
         ))
         put("ORIGINAL_VERSION_NAME", BuildConfigField(
-          "String", "\"$baseVersionName.${baseVersionCode / 1000}.${baseVersionCode % 1000}\"", null
+          "String", "\"${config.xgramVersion}.${baseVersionCode / 1000}.${baseVersionCode % 1000}\"", null
+        ))
+        put("TGX_VERSION_NAME", BuildConfigField( // XGram: the Telegram X version it is based on, 0.29.3.1838
+          "String", "\"$baseVersionName.${baseVersionCode / 1000}\"", null
         ))
 
         var openSslVersionFull = ""
