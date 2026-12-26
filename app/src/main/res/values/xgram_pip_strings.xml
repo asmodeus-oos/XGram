@@ -2,4 +2,6 @@
 <resources>
   <!-- XGram: picture-in-picture for video calls (com.fahadali.xgram.call.XgramCallPip) -->
   <string name="XgramPipEndCall">End call</string>
+  <string name="XgramPipCameraOff">Turn camera off</string>
+  <string name="XgramPipCameraOn">Turn camera on</string>
 </resources>

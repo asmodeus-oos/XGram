@@ -14,7 +14,10 @@ package com.fahadali.xgram.call;
 import android.app.PendingIntent;
 import android.app.PictureInPictureParams;
 import android.app.RemoteAction;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -27,10 +30,14 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
 
 import org.thunderdog.challegram.BaseActivity;
+import org.thunderdog.challegram.BuildConfig;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
@@ -39,7 +46,9 @@ import org.thunderdog.challegram.tool.Intents;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 /**
  * Picture-in-picture for video calls: leaving XGram from the call screen while there is video keeps the call in Android's
@@ -51,7 +60,18 @@ public final class XgramCallPip {
   public interface Host {
     /** The small window came or went: whether the camera may run is decided again. */
     void xgramOnPipModeChanged ();
+
+    // The small window's buttons
+
+    boolean xgramPipIsMuted ();
+    void xgramPipToggleMute ();
+    void xgramPipToggleCamera ();
   }
+
+  private static final String ACTION_MUTE = BuildConfig.APPLICATION_ID + ".xgram.PIP_MUTE", ACTION_CAMERA = BuildConfig.APPLICATION_ID + ".xgram.PIP_CAMERA";
+  private static final int REQUEST_MUTE = 21, REQUEST_CAMERA = 22;
+  /** Android 17 QPR2: a button that is there without a tap on the window. */
+  private static final int SDK_OVERLAY_ACTIONS = Build.VERSION_CODES_FULL.CINNAMON_BUN_2;
 
   private final BaseActivity activity;
 
@@ -69,6 +89,10 @@ public final class XgramCallPip {
   private @Nullable XgramVideoBackend surfaceBackend;
   private int feed;
   private int width, height;
+
+  private @Nullable BroadcastReceiver receiver;
+  /** What the window's buttons show now. */
+  private boolean shownMuted, shownCamera;
 
   public XgramCallPip (BaseActivity activity) {
     this.activity = activity;
@@ -104,6 +128,9 @@ public final class XgramCallPip {
       } else {
         this.video = video;
         bind();
+        if (shownMuted != owner.xgramPipIsMuted() || shownCamera != video.isCameraOn()) {
+          applyParams();
+        }
       }
       return;
     }
@@ -137,19 +164,97 @@ public final class XgramCallPip {
         b.setSourceRectHint(rect);
       }
     }
-    final Intent endIntent = new Intent();
-    Intents.secureIntent(endIntent, false);
-    endIntent.setAction(Intents.ACTION_END_CALL);
-    final PendingIntent end = TdlibNotificationUtils.newBroadcastIntent(Intents.REQUEST_CODE_CALL_END, endIntent, Intents.mutabilityFlags(false));
-    if (end != null) {
-      final String title = Lang.getString(R.string.XgramPipEndCall);
-      b.setActions(Collections.singletonList(new RemoteAction(Icon.createWithResource(activity, R.drawable.baseline_call_end_24), title, title, end)));
-    }
+    setButtons(b);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       b.setAutoEnterEnabled(armed);
       b.setSeamlessResizeEnabled(true);
     }
     return b.build();
+  }
+
+  /** Mute, camera, End call; the last one always, the others while there is room (a phone shows three). */
+  @RequiresApi(Build.VERSION_CODES.O)
+  private void setButtons (PictureInPictureParams.Builder b) {
+    shownMuted = owner != null && owner.xgramPipIsMuted();
+    shownCamera = video != null && video.isCameraOn();
+    final RemoteAction end = button(R.drawable.baseline_call_end_24, R.string.XgramPipEndCall, Intents.ACTION_END_CALL, Intents.REQUEST_CODE_CALL_END);
+    final int room = activity.getMaxNumPictureInPictureActions();
+    final ArrayList<RemoteAction> actions = new ArrayList<>(3);
+    RemoteAction mute = null;
+    if (owner != null && room >= 2) {
+      mute = button(shownMuted ? R.drawable.baseline_mic_off_24 : R.drawable.baseline_mic_24, shownMuted ? R.string.Unmute : R.string.Mute, ACTION_MUTE, REQUEST_MUTE);
+      if (mute != null) {
+        actions.add(mute);
+      }
+    }
+    // No permission can be asked for from in there
+    if (video != null && room >= 3 && XgramCallVideo.cameraGranted()) {
+      final RemoteAction camera = button(shownCamera ? R.drawable.baseline_videocam_24 : R.drawable.baseline_videocam_off_24, shownCamera ? R.string.XgramPipCameraOff : R.string.XgramPipCameraOn, ACTION_CAMERA, REQUEST_CAMERA);
+      if (camera != null) {
+        actions.add(camera);
+      }
+    }
+    if (end != null) {
+      actions.add(end);
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA && Build.VERSION.SDK_INT_FULL >= SDK_OVERLAY_ACTIONS) {
+      Newest.setButtons(b, actions, end, mute);
+    } else {
+      b.setActions(actions);
+    }
+  }
+
+  /** Android 17 QPR2: End call leads the window's menu, and Mute is on the video without opening that. */
+  @RequiresApi(Build.VERSION_CODES.BAKLAVA)
+  private static final class Newest {
+    static void setButtons (PictureInPictureParams.Builder b, List<RemoteAction> actions, @Nullable RemoteAction primary, @Nullable RemoteAction overlay) {
+      b.setActions(actions, primary);
+      b.setOverlayActions(overlay != null ? Collections.singletonList(overlay) : null, null);
+    }
+  }
+
+  @RequiresApi(Build.VERSION_CODES.O)
+  private @Nullable RemoteAction button (@DrawableRes int icon, @StringRes int titleRes, String action, int requestCode) {
+    final Intent intent = new Intent();
+    Intents.secureIntent(intent, false);
+    intent.setAction(action);
+    final PendingIntent click = TdlibNotificationUtils.newBroadcastIntent(requestCode, intent, Intents.mutabilityFlags(false));
+    if (click == null) {
+      return null;
+    }
+    final String title = Lang.getString(titleRes);
+    return new RemoteAction(Icon.createWithResource(activity, icon), title, title, click);
+  }
+
+  /** Mute and camera come back as broadcasts, only from this app, and only while the window is there. */
+  private void listen (boolean on) {
+    if (on == (receiver != null)) {
+      return;
+    }
+    if (!on) {
+      activity.unregisterReceiver(receiver);
+      receiver = null;
+      return;
+    }
+    receiver = new BroadcastReceiver() {
+      @Override
+      public void onReceive (Context context, Intent intent) {
+        if (!inPip || owner == null || intent.getAction() == null) {
+          return;
+        }
+        switch (intent.getAction()) {
+          case ACTION_MUTE:
+            owner.xgramPipToggleMute();
+            break;
+          case ACTION_CAMERA:
+            owner.xgramPipToggleCamera();
+            break;
+        }
+      }
+    };
+    final IntentFilter filter = new IntentFilter(ACTION_MUTE);
+    filter.addAction(ACTION_CAMERA);
+    ContextCompat.registerReceiver(activity, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
   }
 
   private void applyParams () {
@@ -183,12 +288,14 @@ public final class XgramCallPip {
       return;
     }
     this.inPip = inPip;
+    listen(inPip);
     final View root = activity.xgramRootView();
     if (inPip) {
       if (root != null) {
         root.setVisibility(View.GONE);
       }
       show();
+      applyParams(); // the buttons as they are now
     } else {
       hide();
       if (root != null) {
@@ -297,6 +404,7 @@ public final class XgramCallPip {
   }
 
   public void destroy () {
+    listen(false);
     hide();
     owner = null;
     video = null;

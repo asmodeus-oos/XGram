@@ -1807,6 +1807,37 @@ public class CallController extends ViewController<CallController.Arguments> imp
     xgramUpdateVisible();
   }
 
+  @Override
+  public boolean xgramPipIsMuted () {
+    return callSettings != null && callSettings.isMicMuted();
+  }
+
+  @Override
+  public void xgramPipToggleMute () {
+    if (isDestroyed() || TD.isFinished(call)) {
+      return;
+    }
+    if (callSettings == null) {
+      callSettings = new CallSettings(tdlib, call.id);
+    }
+    final boolean muted = !callSettings.isMicMuted();
+    if (xgramScreen != null) {
+      xgramScreen.setMuted(muted, false);
+    } else if (muteButtonView != null) {
+      muteButtonView.setIsActive(muted, false);
+    }
+    callSettings.setMicMuted(muted);
+    xgramUpdatePip();
+  }
+
+  @Override
+  public void xgramPipToggleCamera () {
+    if (!isDestroyed()) {
+      xgramOnVideoClick();
+      xgramUpdatePip();
+    }
+  }
+
   /** XGram: leaving the app from here while there is video keeps the call in Android's small window (XgramCallPip). */
   private void xgramUpdatePip () {
     final com.fahadali.xgram.call.XgramCallPip pip = context().xgramCallPip();
