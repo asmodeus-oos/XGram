@@ -93,7 +93,8 @@ public class EditChatFolderController extends EditBaseController<EditChatFolderC
   private static final int NO_CHAT_FOLDER_ID = 0;
   private static final int COLLAPSED_CHAT_COUNT = 3;
   private static final int MAX_CHAT_FOLDER_TITLE_LENGTH = 12;
-  private static final TdApi.ChatFolder EMPTY_CHAT_FOLDER = TD.newChatFolder();
+  // XGram: as a new one starts (Arguments): with other flags on the name, an untouched new folder asked to discard changes
+  private static final TdApi.ChatFolder EMPTY_CHAT_FOLDER = TD.newChatFolder(new TdApi.ChatFolderName(new TdApi.FormattedText("", new TdApi.TextEntity[0]), true));
   private static final ArrayList<ListItem> TEMP_ITEM_LIST = new ArrayList<>(0);
 
   public static class Arguments {
