@@ -462,7 +462,12 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
             receiver.setBounds(left, top, right, bottom);
             receiver.setRadius(cornerRadius);
             receiver.xgramSetShape(xgramShape);
+            // XGram: Avatars in the theme's colors, but not a photo that fills the header (without Expressive design)
+            final int xgramTinted = avatarFactor < 1f && com.fahadali.xgram.appearance.XgramAvatarTint.isOn() ? com.fahadali.xgram.appearance.XgramAvatarTint.begin(c, left, top, right, bottom, 1f - avatarFactor) : -1;
             receiver.draw(c);
+            if (xgramTinted != -1) {
+              c.restoreToCount(xgramTinted);
+            }
             receiver.restorePaintAlpha();
           } else {
             receiver.setRadius(0);
