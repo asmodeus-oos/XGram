@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -267,7 +268,7 @@ private fun LazyListScope.resultRows(
       onLongClickLabel = str(R.string.XgramSettingLinkCopy),
       shapes = ListItemDefaults.segmentedShapes(index = i, count = count),
       leadingContent = if (icon != 0) {
-        { RowIcon(icon, iconStyle) }
+        { Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) { RowIcon(icon, iconStyle) } } // as wide as a page's circle: the titles line up
       } else {
         null
       },
