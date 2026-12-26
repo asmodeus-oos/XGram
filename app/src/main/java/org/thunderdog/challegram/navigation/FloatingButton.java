@@ -103,6 +103,40 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
     setScaleY(minScale());
   }
 
+  // XGram M3E: the button of making a group or a channel sits where Material has it, 16dp from the bottom corner (above
+  // the keyboard). Settings' classic page keeps it on the app bar, where the header moves it.
+
+  private boolean xgramAtBottom;
+  private int xgramBottomInset;
+
+  /** For the screen whose button it is about to be. */
+  void xgramPlace (@Nullable ViewController<?> c) {
+    if (c != null && xgramAtBottom != (xgram && c.xgramButtonAtBottom())) {
+      xgramAtBottom = !xgramAtBottom;
+      Views.setGravity(this, xgramGravity());
+      xgramApplyBottomInset();
+      Views.updateLayoutParams(this);
+      xgramMove((1f - MathUtils.clamp(heightFactor)) * heightDiff);
+    }
+  }
+
+  boolean xgramIsAtBottom () {
+    return xgramAtBottom;
+  }
+
+  int xgramGravity () {
+    return (xgramAtBottom ? Gravity.BOTTOM : Gravity.TOP) | (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT);
+  }
+
+  private void xgramApplyBottomInset () {
+    Views.setBottomMargin(this, xgramAtBottom ? Screen.dp(16f) - Screen.dp(4f) + xgramBottomInset : 0);
+  }
+
+  /** With the app bar's height, {@code y}: only when it hangs there. */
+  private void xgramMove (float y) {
+    setTranslationY(xgramAtBottom ? 0f : y);
+  }
+
   private float minScale () {
     return xgram ? XGRAM_HIDDEN_SCALE : MIN_SCALE;
   }
@@ -142,12 +176,18 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
     if (rootView != null) {
       rootView.addInsetsChangeListener(this);
       applyTopInset(rootView.getTopInset());
+      xgramBottomInset = rootView.getSystemInsets().bottom;
+      xgramApplyBottomInset();
     }
   }
 
   @Override
   public void onInsetsChanged (RootFrameLayout viewGroup, Rect effectiveInsets, Rect effectiveInsetsWithoutIme, Rect systemInsets, Rect systemInsetsWithoutIme, boolean isUpdate) {
     applyTopInset(effectiveInsets.top);
+    if (xgram && xgramBottomInset != systemInsets.bottom) {
+      xgramBottomInset = systemInsets.bottom; // the keyboard's too
+      xgramApplyBottomInset();
+    }
   }
 
   @Override
@@ -253,7 +293,7 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
     toHeightFactor = heightFactor2;
     translateFully = translation;
     if (toHeightFactor == fromHeightFactor) {
-      setTranslationY((1f - heightFactor) * heightDiff);
+      xgramMove((1f - heightFactor) * heightDiff);
     } else {
       setHeightFactor(heightFactor, scaleFactor, animate);
     }
@@ -265,9 +305,9 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
       this.heightFactor = heightFactor;
       this.scaleFactor = scaleFactor;
       if (translateFully) {
-        setTranslationY((1f - heightFactor) * heightDiff - Size.getHeaderPortraitSize() * fromHeightFactor * (1f - heightFactor));
+        xgramMove((1f - heightFactor) * heightDiff - Size.getHeaderPortraitSize() * fromHeightFactor * (1f - heightFactor));
       } else if (animate || fromHeightFactor != toHeightFactor) {
-        setTranslationY((1f - heightFactor) * heightDiff);
+        xgramMove((1f - heightFactor) * heightDiff);
       }
       if (animate) {
         if (heightFactor == 0f) {
@@ -408,10 +448,11 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
 
   public void updatePosition (int height) {
     float heightFactor = (float) (height - Size.getHeaderPortraitSize()) / (float) Size.getMaximumHeaderSizeDifference();
-    setTranslationY((1f - heightFactor) * heightDiff);
+    xgramMove((1f - heightFactor) * heightDiff);
   }
 
   public void show (ViewController<?> c) {
+    xgramPlace(c);
     int icon = c.getFloatingButtonId();
     int height = c.getHeaderHeight();
     float heightFactor = (float) (height - Size.getHeaderPortraitSize()) / (float) Size.getMaximumHeaderSizeDifference();
@@ -420,7 +461,7 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
 
     setTouchEnabled(true);
     setIcons(0, icon);
-    setTranslationY((1f - heightFactor) * heightDiff);
+    xgramMove((1f - heightFactor) * heightDiff);
 
     if (xgram) {
       showFactor = 1f;

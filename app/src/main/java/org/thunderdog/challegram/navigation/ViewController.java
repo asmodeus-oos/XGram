@@ -1571,6 +1571,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
 
   }
 
+  /** XGram M3E: its floating button is at the bottom, over the end of the content, and doesn't hang from the app bar. */
+  public boolean xgramButtonAtBottom () {
+    return false;
+  }
+
   protected boolean useDropShadow () {
     return true;
   }

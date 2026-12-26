@@ -1772,7 +1772,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
       if (useFloatSwitch != 0) {
         floatSwitch.setHeightFactor(heightFactor, xgramFloatFactor(raptor), useFloatSwitch != 1);
-        if (translationMode == MODE_VERTICAL) {
+        if (translationMode == MODE_VERTICAL && !floatSwitch.xgramIsAtBottom()) {
           float changeFactor = translateForward ? getHeightFactor(fromHeight) : getHeightFactor(fromHeight + heightDiff);
           floatSwitch.setTranslationY(floatSwitch.getTranslationY() - (Size.getHeaderPortraitSize() * changeFactor) * (1f - heightFactor));
         }
@@ -2652,6 +2652,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       int floatingButtonId = item.getFloatingButtonId();
       if (floatingButtonId != 0) {
         FloatingButton button = navigation.getFloatingButton();
+        button.xgramPlace(item);
         button.setIcons(0, floatingButtonId);
         button.initHeightFactor(getHeightFactor(), 0f, 1f, false, false);
       } else if (XgramExpressive.isEnabled() && !item.inCustomMode()) {
@@ -3034,7 +3035,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
     if (leftFloatingButtonId != 0 && rightFloatingButtonId != 0) {
       useFloatSwitch = 2;
-    } else if ((leftFloatingButtonId != 0 && leftHeaderHeightFactor > 0f) || (rightFloatingButtonId != 0 && rightHeaderHeightFactor > 0f)) {
+    } else if ((leftFloatingButtonId != 0 && (leftHeaderHeightFactor > 0f || left.xgramButtonAtBottom())) || (rightFloatingButtonId != 0 && (rightHeaderHeightFactor > 0f || (right != null && right.xgramButtonAtBottom())))) {
       useFloatSwitch = 1;
     } else {
       useFloatSwitch = 0;
@@ -3046,13 +3047,16 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       int previewItemButtonId = forward ? rightFloatingButtonId : leftFloatingButtonId;
 
       baseHasFloat = useFloatSwitch == 1 && baseItemButtonId != 0;
+      // XGram: the screen whose button it is (a search or a selection has it from the same screen)
+      final ViewController<?> xgramOwner = right == null ? left : (previewItemButtonId != 0) == forward ? right : left;
 
       if (baseHasFloat && previewItemButtonId == 0 && xgramFloatHidden()) { // float button is hidden
         useFloatSwitch = 0;
-      } else if (!baseHasFloat && previewItemButtonId != 0 && !useHeightSwitch && heightFactor == 0f) {
+      } else if (!baseHasFloat && previewItemButtonId != 0 && !useHeightSwitch && heightFactor == 0f && !xgramOwner.xgramButtonAtBottom()) {
         useFloatSwitch = 0;
       } else {
         floatSwitch = navigation.getFloatingButton();
+        floatSwitch.xgramPlace(xgramOwner);
         floatSwitch.setIcons(baseItemButtonId, previewItemButtonId);
         floatSwitch.initHeightFactor(getHeightFactor(), previewItem == null ? 0f : getHeightFactor(previewItem.getHeaderHeight()), baseHasFloat ? 1f : 0f, useFloatSwitch != 1, previewItem != null && previewItem.usePopupMode());
       }

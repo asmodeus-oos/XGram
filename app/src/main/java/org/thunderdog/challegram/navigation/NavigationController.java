@@ -2506,7 +2506,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     boolean directionChanged = Lang.hasDirectionChanged(event, arg1);
 
     if (directionChanged) {
-      if (Views.setGravity(floatingButton, Gravity.TOP | (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT)))
+      if (Views.setGravity(floatingButton, floatingButton.xgramGravity()))
         Views.updateLayoutParams(floatingButton);
       checkShadowDirection();
     }

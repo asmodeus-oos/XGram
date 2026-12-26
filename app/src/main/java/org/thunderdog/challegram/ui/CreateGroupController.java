@@ -213,6 +213,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: the members as one segmented group under a "3 members" subheader
       recyclerView.addItemDecoration(new com.fahadali.xgram.appearance.XgramR5People.TileGroupDecoration(MemberViewHolder.TYPE_USER));
+      Views.applyBottomInset(recyclerView, Screen.dp(88f)); // the last member scrolls clear of the button at the bottom
     }
     recyclerView.setLayoutParams(params);
 
@@ -695,6 +696,11 @@ public class CreateGroupController extends ViewController<Void> implements EditH
   @Override
   protected int getHeaderHeight () {
     return xgram ? Size.getHeaderPortraitSize() : Size.getHeaderBigPortraitSize(false);
+  }
+
+  @Override
+  public boolean xgramButtonAtBottom () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
   }
 
   @Override

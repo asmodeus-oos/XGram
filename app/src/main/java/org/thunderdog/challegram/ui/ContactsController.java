@@ -283,7 +283,7 @@ public class ContactsController extends TelegramViewController<ContactsControlle
   @Override
   protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
     super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
-    Views.applyBottomInset(recyclerView, extraBottomInset);
+    Views.applyBottomInset(recyclerView, extraBottomInset + xgramButtonRoom());
     if (xgramNothingFound != null) {
       xgramNothingFound.setPadding(0, 0, 0, extraBottomInset);
     }
@@ -298,7 +298,7 @@ public class ContactsController extends TelegramViewController<ContactsControlle
 
     recyclerView = new SectionedRecyclerView(context);
     recyclerView.xgramEnableSectionGroups(); // XGram M3E: the letter sections as segmented groups
-    Views.applyBottomInset(recyclerView, extraBottomInset);
+    Views.applyBottomInset(recyclerView, extraBottomInset + xgramButtonRoom());
     recyclerView.setSectionedAdapter(adapter = new ContactsAdapter(recyclerView, this));
     recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
       @Override
@@ -321,9 +321,6 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     } else if (hasBubbles()) {
       headerCell = new BubbleHeaderView(context, tdlib, xgramBubbleLines());
       headerCell.setHint(bindLocaleChanger(mode == MODE_MULTI_PICK ? multiDelegate.provideMultiUserPickerHint() : R.string.XgramAddPeopleHint, headerCell.getInput(), true, false)); // XGram: a new group or a channel's subscribers, no message is sent to them
-      if (mode != MODE_MULTI_PICK) {
-        headerCell.xgramSetButtonBeside(); // XGram: the arrow covered the end of the field
-      }
       headerCell.setCallback(this);
       if (pickedBubbles != null && !pickedBubbles.isEmpty()) {
         headerCell.forceBubbles(pickedBubbles);
@@ -641,6 +638,16 @@ public class ContactsController extends TelegramViewController<ContactsControlle
   @Override
   protected int getBackButton () {
     return BackHeaderButton.TYPE_BACK;
+  }
+
+  /** XGram M3E: the last person scrolls clear of the arrow at the bottom. */
+  private int xgramButtonRoom () {
+    return xgramButtonAtBottom() && (mode == MODE_NEW_GROUP || mode == MODE_CHANNEL_MEMBERS) ? Screen.dp(88f) : 0;
+  }
+
+  @Override
+  public boolean xgramButtonAtBottom () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
   }
 
   @Override

@@ -117,6 +117,7 @@ public class CreateChannelController extends ViewController<String[]> implements
     };
     column.setOrientation(LinearLayout.VERTICAL);
     column.setGravity(Gravity.CENTER_HORIZONTAL);
+    column.setPadding(0, 0, 0, Screen.dp(88f)); // clear of the button at the bottom
     scrollView.addView(column, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
     org.thunderdog.challegram.widget.AvatarView avatarView = new org.thunderdog.challegram.widget.AvatarView(context);
@@ -350,6 +351,11 @@ public class CreateChannelController extends ViewController<String[]> implements
   @Override
   protected int getHeaderHeight () {
     return xgram ? Size.getHeaderPortraitSize() : Size.getHeaderBigPortraitSize(false);
+  }
+
+  @Override
+  public boolean xgramButtonAtBottom () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
   }
 
   @Override

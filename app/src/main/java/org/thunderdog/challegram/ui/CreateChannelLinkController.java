@@ -119,8 +119,7 @@ public class CreateChannelLinkController extends ViewController<CreateChannelLin
   private View xgramCreateView (Context context) {
     contentView = new LinearLayout(context);
     contentView.setOrientation(LinearLayout.VERTICAL);
-    // The Next button hangs 26dp below the app bar, over the first tile's corner otherwise
-    contentView.setPadding(0, Screen.dp(34f), 0, Screen.dp(24f));
+    contentView.setPadding(0, Screen.dp(8f), 0, Screen.dp(88f)); // clear of the Next button at the bottom
 
     publicRadio = addOption(context, R.id.btn_publicChannel, true, R.string.ChannelPublic, R.string.ChannelPublicInfo, 0);
     privateRadio = addOption(context, R.id.btn_privateChannel, false, R.string.ChannelPrivate, R.string.ChannelPrivateInfo, Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.LIST_GAP));
@@ -494,6 +493,11 @@ public class CreateChannelLinkController extends ViewController<CreateChannelLin
   @Override
   protected int getHeaderHeight () {
     return xgram ? Size.getHeaderPortraitSize() : Size.getHeaderBigPortraitSize(false);
+  }
+
+  @Override
+  public boolean xgramButtonAtBottom () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
   }
 
   @Override
