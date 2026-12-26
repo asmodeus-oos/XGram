@@ -8488,6 +8488,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       return;
     }
     com.fahadali.xgram.history.XgramHistory.onMessagesDeleted(this, update); // XGram: keep deleted messages
+    org.thunderdog.challegram.data.ContentPreview.xgramForgetAlbums(this, update.chatId); // XGram
 
     Arrays.sort(update.messageIds);
 

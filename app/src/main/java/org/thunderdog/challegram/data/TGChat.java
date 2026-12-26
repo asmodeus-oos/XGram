@@ -2154,7 +2154,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       // No need to check tdlib.chatRestrictionReason, because it's already handled above
       ContentPreview preview = com.fahadali.xgram.chats.XgramFilters.isHidden(tdlib, msg) ?
         new ContentPreview(ContentPreview.EMOJI_INFO, com.fahadali.xgram.chats.XgramFilters.isXDriveIndex(tdlib, msg) ? R.string.XgramXDriveIndexPreview : R.string.XgramHiddenMessage) : // XGram: message filters and shadow bans
-        ContentPreview.getChatListPreview(tdlib, msg.chatId, msg, false);
+        ContentPreview.xgramRowPreview(tdlib, msg.chatId, msg); // XGram: "2 files" at once
       setContentPreview(preview);
       visibleMessage = msg;
     } else {

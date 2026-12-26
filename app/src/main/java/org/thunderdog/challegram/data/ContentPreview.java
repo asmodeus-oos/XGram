@@ -218,6 +218,71 @@ public class ContentPreview {
     return getContentPreview(tdlib, chatId, message, true, true, checkChatRestrictions);
   }
 
+  // XGram: several photos or files sent together, as they were found last. A row of a list that is made again (a page one
+  // comes back to) knew only the last message at first and showed its caption for a frame, before it was "2 files" again
+
+  private static final int XGRAM_ALBUMS_MAX = 100;
+  private static final java.util.LinkedHashMap<String, Tdlib.Album> xgramAlbums = new java.util.LinkedHashMap<>(16, .75f, true) {
+    @Override
+    protected boolean removeEldestEntry (Entry<String, Tdlib.Album> eldest) {
+      return size() > XGRAM_ALBUMS_MAX;
+    }
+  };
+
+  private static String xgramAlbumKey (Tdlib tdlib, long chatId, long albumId) {
+    return tdlib.id() + "_" + chatId + "_" + albumId;
+  }
+
+  private static void xgramRememberAlbum (Tdlib tdlib, TdApi.Message message, Tdlib.Album album) {
+    if (message.mediaAlbumId != 0 && album.messages.size() > 1) {
+      synchronized (xgramAlbums) {
+        xgramAlbums.put(xgramAlbumKey(tdlib, message.chatId, message.mediaAlbumId), album);
+      }
+    }
+  }
+
+  /** Messages of a chat were deleted: what they belonged to is looked up anew. */
+  public static void xgramForgetAlbums (Tdlib tdlib, long chatId) {
+    final String prefix = xgramAlbumKey(tdlib, chatId, 0L);
+    synchronized (xgramAlbums) {
+      final java.util.Iterator<String> keys = xgramAlbums.keySet().iterator();
+      while (keys.hasNext()) {
+        if (keys.next().startsWith(prefix.substring(0, prefix.length() - 1))) {
+          keys.remove();
+        }
+      }
+    }
+  }
+
+  /** {@link #getChatListPreview} for a row of a list: photos or files sent together are shown as that at once, and looked up again behind it. */
+  @NonNull
+  public static ContentPreview xgramRowPreview (Tdlib tdlib, long chatId, TdApi.Message message) {
+    final ContentPreview single = getChatListPreview(tdlib, chatId, message, false);
+    if (message.mediaAlbumId == 0 || !single.isMediaGroup() || !single.hasRefresher()) {
+      return single;
+    }
+    final Tdlib.Album known;
+    synchronized (xgramAlbums) {
+      known = xgramAlbums.get(xgramAlbumKey(tdlib, message.chatId, message.mediaAlbumId));
+    }
+    if (known == null || known.messages.size() < 2 || known.messages.get(0).id != message.id) {
+      return single; // not known yet, or there is a newer one in it by now
+    }
+    final List<TdApi.Message> messages = new java.util.ArrayList<>(known.messages);
+    messages.set(0, message); // as it is now
+    final Tdlib.Album album = new Tdlib.Album(messages, known.mayHaveNewerItems, known.mayHaveOlderItems);
+    final ContentPreview row = getAlbumPreview(tdlib, message, album, true);
+    row.setRefresher((oldPreview, callback) -> single.refresher.runRefresher(oldPreview, (changedChatId, messageId, newPreview, old) -> {
+      final Tdlib.Album found = newPreview.getAlbum();
+      if (found != null && found.messages.size() < messages.size() && newPreview.hasRefresher()) {
+        newPreview.refresher.runRefresher(old, callback); // only a part of it is on the phone: no smaller number in between
+      } else {
+        callback.onContentPreviewChanged(changedChatId, messageId, newPreview, old);
+      }
+    }), true);
+    return row;
+  }
+
   @NonNull
   public static ContentPreview getNotificationPreview (Tdlib tdlib, long chatId, TdApi.Message message, boolean allowContent) {
     return getContentPreview(tdlib, chatId, message, allowContent, false, true);
@@ -895,6 +960,7 @@ public class ContentPreview {
     TdApi.FormattedText formattedCaption = captionMessage != null ? Td.textOrCaption(captionMessage.content) : null;
     ContentPreview preview = new ContentPreview(emoji, 0, Td.isEmpty(formattedCaption) ? new TdApi.FormattedText(Lang.plural(textRes, album.messages.size()), null) : formattedCaption, Td.isEmpty(formattedCaption));
     preview.album = album;
+    xgramRememberAlbum(tdlib, message, album); // XGram
     if (album.mayHaveMoreItems()) {
       preview.setRefresher((oldPreview, callback) ->
         tdlib.getAlbum(message, false, album, remoteAlbum -> {

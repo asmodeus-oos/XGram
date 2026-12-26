@@ -560,7 +560,7 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
       setPrefix();
       return;
     }
-    setContentPreview(ContentPreview.getChatListPreview(tdlib, chatId, msg, false));
+    setContentPreview(ContentPreview.xgramRowPreview(tdlib, chatId, msg));
   }
 
   private void setContentPreview (ContentPreview preview) {
