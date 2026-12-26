@@ -35,11 +35,13 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   // XGram: Activity first (com.fahadali.xgram.activity); an order saved before it existed keeps it there (no rank)
   public static final String[] KEYS = {"activity", "story", "contacts", "hub", "calls", "saved", "bookmarks", "later", "drafts", "feed", "saved_by_chat", "settings", "invite", "proxy", "help"};
   public static final int[] NAMES = {R.string.XgramActivity, R.string.XgramStoryPostItem, R.string.Contacts, R.string.XgramHub, R.string.Calls, R.string.SavedMessages, R.string.XgramBookmarks, R.string.XgramLater, R.string.XgramDrafts, R.string.XgramFeed, R.string.XgramSavedByChat, R.string.Settings, R.string.InviteFriends, R.string.Proxy, R.string.Help};
-  public static final String[] TOGGLE_KEYS = {"night", "expressive", "ghost", "holiday"};
-  public static final int[] TOGGLE_NAMES = {R.string.NightMode, R.string.XgramExpressive, R.string.XgramGhostMode, R.string.XgramHoliday};
+  public static final String[] TOGGLE_KEYS = {"night", "expressive", "frosted", "ghost", "holiday"};
+  public static final int[] TOGGLE_NAMES = {R.string.NightMode, R.string.XgramExpressive, R.string.XgramFrostedBars, R.string.XgramGhostMode, R.string.XgramHoliday};
   public static final String KEY_SETTINGS = "settings";
   /** The Expressive design switch: only on Android 13 or newer (XgramExpressive.isAvailable), like the option itself. */
   public static final String KEY_EXPRESSIVE = "expressive";
+  /** The Frosted bars switch (Appearance): Expressive design only. */
+  public static final String KEY_FROSTED = "frosted";
   /** The Holiday look switch (XgramFestive): only from 1 December to 7 January. */
   public static final String KEY_HOLIDAY = "holiday";
 
@@ -47,6 +49,9 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   public static boolean isAvailable (String key) {
     if (KEY_HOLIDAY.equals(key)) {
       return com.fahadali.xgram.appearance.XgramFestive.isSeason();
+    }
+    if (KEY_FROSTED.equals(key)) {
+      return com.fahadali.xgram.appearance.XgramFrost.isAvailable();
     }
     return !KEY_EXPRESSIVE.equals(key) || com.fahadali.xgram.appearance.XgramExpressive.isAvailable();
   }
@@ -101,6 +106,8 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       return "night";
     } else if (id == R.id.btn_xgramExpressive) {
       return KEY_EXPRESSIVE;
+    } else if (id == R.id.btn_xgramFrostedBars) {
+      return KEY_FROSTED;
     } else if (id == R.id.btn_xgramGhostMode) {
       return "ghost";
     } else if (id == R.id.btn_xgramHoliday) {
@@ -130,6 +137,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       case "help": return R.drawable.baseline_help_24;
       case "night": return R.drawable.baseline_brightness_2_24;
       case KEY_EXPRESSIVE: return R.drawable.baseline_palette_24;
+      case KEY_FROSTED: return R.drawable.baseline_layers_24;
       case "ghost": return R.drawable.baseline_ghost_24;
       case KEY_HOLIDAY: return R.drawable.baseline_party_popper_24;
       default: return 0;

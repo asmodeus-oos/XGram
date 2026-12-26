@@ -667,6 +667,12 @@ public class DrawerController extends ViewController<Void> implements
           xgramUpdateMenuItems();
         }
       });
+    } else if (com.fahadali.xgram.XgramSettings.KEY_FROSTED_BARS.equals(key)) { // here, in Appearance or on the Settings page
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          xgramUpdateFrostedToggle();
+        }
+      });
     }
   };
 
@@ -956,6 +962,9 @@ public class DrawerController extends ViewController<Void> implements
       // XGram: the Appearance switch, in both looks (Android 13+); turning it on or off restarts the app.
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramExpressive, R.drawable.baseline_palette_24, R.string.XgramExpressive, R.id.btn_xgramExpressive, com.fahadali.xgram.appearance.XgramExpressive.isEnabled()));
     }
+    if (com.fahadali.xgram.appearance.XgramFrost.isAvailable() && !xgram.drawerItemHidden(com.fahadali.xgram.XgramDrawerItemsController.KEY_FROSTED)) {
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramFrostedBars, R.drawable.baseline_layers_24, R.string.XgramFrostedBars, R.id.btn_xgramFrostedBars, xgram.frostedBars())); // XGram: as in Appearance
+    }
     if (!xgram.drawerItemHidden("ghost")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.string.XgramGhostMode, R.id.btn_xgramGhostMode, xgram.isAnyGhostEnabled())); // XGram
     }
@@ -1113,6 +1122,17 @@ public class DrawerController extends ViewController<Void> implements
     } else if (index != -1) {
       ListItem item = adapter.getItems().get(index);
       final boolean on = com.fahadali.xgram.appearance.XgramFestive.anyOn();
+      item.setSelected(on); // what a rebind shows
+      adapter.setToggled(item, on);
+    }
+  }
+
+  /** XGram: the Frosted bars switch follows the setting. */
+  private void xgramUpdateFrostedToggle () {
+    final int index = adapter != null ? adapter.indexOfViewById(R.id.btn_xgramFrostedBars) : -1;
+    if (index != -1) {
+      final ListItem item = adapter.getItems().get(index);
+      final boolean on = com.fahadali.xgram.XgramSettings.instance().frostedBars();
       item.setSelected(on); // what a rebind shows
       adapter.setToggled(item, on);
     }
@@ -1411,6 +1431,12 @@ public class DrawerController extends ViewController<Void> implements
       if (index != -1) {
         adapter.setToggled(adapter.getItems().get(index), enable);
       }
+    } else if (viewId == R.id.btn_xgramFrostedBars) {
+      // XGram: this menu itself, and the bars of the page under it, change at once (the switch follows the setting)
+      final boolean enable = !com.fahadali.xgram.XgramSettings.instance().frostedBars();
+      com.fahadali.xgram.XgramHaptics.toggle(v, enable); // the switch's haptic
+      com.fahadali.xgram.XgramSettings.instance().setFrostedBars(enable);
+      com.fahadali.xgram.XgramUi.invalidateAll(context);
     } else if (viewId == R.id.btn_xgramHoliday) {
       final ViewController<?> c = xgramOwner(); // the screen the menu is open over: the colors repaint through it
       if (c != null) {

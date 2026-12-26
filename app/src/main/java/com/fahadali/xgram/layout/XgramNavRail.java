@@ -1758,6 +1758,9 @@ public final class XgramNavRail {
       if (XgramExpressive.isAvailable() && !xgram.drawerItemHidden("expressive")) {
         toggles.add(new Entry("expressive", R.id.btn_xgramExpressive, R.drawable.baseline_palette_24, R.drawable.xgl_palette, R.string.XgramExpressive));
       }
+      if (com.fahadali.xgram.appearance.XgramFrost.isAvailable() && !xgram.drawerItemHidden("frosted")) {
+        toggles.add(new Entry("frosted", R.id.btn_xgramFrostedBars, R.drawable.baseline_layers_24, R.drawable.xgl_layers, R.string.XgramFrostedBars));
+      }
       if (!xgram.drawerItemHidden("ghost")) {
         toggles.add(new Entry("ghost", R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.drawable.xgl_ghost, R.string.XgramGhostMode));
       }
@@ -1780,6 +1783,7 @@ public final class XgramNavRail {
       }
       for (Entry entry : toggles) {
         boolean checked = entry.id == R.id.btn_night ? Theme.isDark() : entry.id == R.id.btn_xgramExpressive ? XgramExpressive.isEnabled() :
+          entry.id == R.id.btn_xgramFrostedBars ? xgram.frostedBars() :
           entry.id == R.id.btn_xgramHoliday ? com.fahadali.xgram.appearance.XgramFestive.anyOn() : xgram.isAnyGhostEnabled();
         list.addView(switchRow(context, entry, checked), params(match, Screen.dp(ROW_HEIGHT), 0, false));
       }
@@ -1881,6 +1885,12 @@ public final class XgramNavRail {
               XgramExpressive.setEnabled(c, !on);
               toggler.setRadioEnabled(!on, true);
             }, 0);
+          } else if (id == R.id.btn_xgramFrostedBars) {
+            final boolean enable = !XgramSettings.instance().frostedBars();
+            com.fahadali.xgram.XgramHaptics.toggle(v, enable); // the switch's haptic, as in the side menu
+            XgramSettings.instance().setFrostedBars(enable);
+            toggler.setRadioEnabled(enable, true);
+            com.fahadali.xgram.XgramUi.invalidateAll(XgramNavRail.this.context); // the bars around it change at once
           } else if (id == R.id.btn_xgramHoliday) {
             // The screen under the rail, as above: the colors repaint through it
             final NavigationController navigation = XgramNavRail.this.context.navigation();

@@ -3946,6 +3946,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           title = R.string.XgramExpressive;
           on = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
           break;
+        case "frosted":
+          id = R.id.btn_xgramFrostedBars;
+          title = R.string.XgramFrostedBars;
+          on = xgram.frostedBars();
+          break;
         case "ghost":
           id = R.id.btn_xgramGhostMode;
           title = R.string.XgramGhostMode;
@@ -4153,6 +4158,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
       settings.setGhostModeEnabled(!settings.isAnyGhostEnabled());
       com.fahadali.xgram.ghost.XgramGhost.applyOnlineState();
+    } else if (id == R.id.btn_xgramFrostedBars) {
+      com.fahadali.xgram.XgramSettings.instance().setFrostedBars(!com.fahadali.xgram.XgramSettings.instance().frostedBars()); // as the side menu's switch
+      com.fahadali.xgram.XgramUi.invalidateAll(context);
     } else if (id == R.id.btn_xgramHoliday) {
       com.fahadali.xgram.appearance.XgramFestive.setAll(this, !com.fahadali.xgram.appearance.XgramFestive.anyOn()); // Holiday look, as the side menu's switch
     } else if (id == R.id.btn_reportBug) {
