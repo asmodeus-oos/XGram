@@ -98,8 +98,9 @@ internal fun AvatarShapeStrip(onPick: (Int) -> Unit) {
       Text(s(R.string.XgramAvatarCorners), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
       Text(avatarShapeName(picked), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
     }
+    // Not on a settings page: xgramNoSwipeBack has no page to tell here (the chat keeps its back swipe off the controls itself)
     LazyRow(
-      Modifier.fillMaxWidth().padding(top = 8.dp).xgramNoSwipeBack().selectableGroup(), state,
+      Modifier.fillMaxWidth().padding(top = 8.dp).selectableGroup(), state,
       contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
       items(choices.size, key = { choices[it] }) { i ->

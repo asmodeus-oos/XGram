@@ -638,7 +638,8 @@ public class MessagesLoader implements Client.ResultHandler {
     canLoadTop = false;
     canLoadBottom = false;
     isLoading = true;
-    loadingMode = MODE_INITIAL;
+    // XGram: made again (Chat style: another emoji size, bubbles or not), they take the place of the ones that are there; they were added above them
+    loadingMode = manager.getAdapter() != null && manager.getAdapter().getMessageCount() > 0 ? MODE_REPEAT_INITIAL : MODE_INITIAL;
 
     Background.instance().post(() -> {
       List<TdApi.Message> messages = new ArrayList<>();
