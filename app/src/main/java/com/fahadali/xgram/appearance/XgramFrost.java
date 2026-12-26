@@ -857,6 +857,9 @@ public final class XgramFrost {
       }
       final RenderNode node = (RenderNode) this.node;
       if (!recorded || node == null || !node.hasDisplayList()) {
+        // The system drops the picture of a bar that is off the screen. One that comes back (the navigation bar after a scroll)
+        // is drawn solid here before it is in sight: said here, or the new picture wouldn't make it draw again and it stayed solid
+        recorded = false;
         // What is behind comes with the next frame. Not for one that is folded away or faded out: it is drawn too, and nothing
         // is recorded for it, so it asked again on every frame, and a chat with one never came to rest
         if (!nothingBehind && view.isShown() && isSeen()) {
