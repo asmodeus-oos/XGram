@@ -104,12 +104,17 @@ object SettingsLinks {
 
   /** Opens the setting [name] of a link over [from]. One this build doesn't have, or doesn't show now, is said so. */
   @JvmStatic
-  fun open(from: ViewController<*>, name: String) {
+  fun open(from: ViewController<*>, name: String) = openFirst(from, listOf(name))
+
+  /** [open] for the first of [names] that is there: a setting can depend on the phone, on the design or on another one. */
+  @JvmStatic
+  fun openFirst(from: ViewController<*>, names: List<String>) {
     if (from.isDestroyed) {
       return
     }
     val resources = from.context().resources
-    val entry = entries(from).firstOrNull { nameOf(resources, it).equals(name, ignoreCase = true) }
+    val entries = entries(from)
+    val entry = names.firstNotNullOfOrNull { name -> entries.firstOrNull { nameOf(resources, it).equals(name, ignoreCase = true) } }
     if (entry != null) {
       SettingsSearchOpen.open(from, entry, false)
     } else {

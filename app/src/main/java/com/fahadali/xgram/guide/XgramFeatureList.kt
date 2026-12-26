@@ -35,17 +35,20 @@ object XgramFeatureList {
   /** [target]: where a tap goes ([open]); null when the feature has no page, its text then says where it is. */
   class Feature(
     @DrawableRes val icon: Int, @StringRes val title: Int, @StringRes val text: Int, val target: String? = null,
-    /** Only there with Expressive design. */
-    val expressiveOnly: Boolean = false
+    /** Only there with Expressive design, or only with the classic one. */
+    val expressiveOnly: Boolean = false, val classicOnly: Boolean = false
   )
 
   class Group(val key: String, @DrawableRes val icon: Int, @StringRes val title: Int, val shape: RoundedPolygon, private val all: List<Feature>) {
-    fun features(): List<Feature> = if (XgramExpressive.isEnabled()) all else all.filter { !it.expressiveOnly }
+    fun features(): List<Feature> {
+      val expressive = XgramExpressive.isEnabled()
+      return all.filter { if (expressive) !it.classicOnly else !it.expressiveOnly }
+    }
   }
 
   /**
-   * [target]: the name a link to a setting has ([SettingsLinks]), whose row then lights up, or one of XGram's pages that
-   * are no setting, with an @.
+   * [target]: the name a link to a setting has ([SettingsLinks]), whose row then lights up (more than one, with commas: the
+   * first that is there now), or one of XGram's pages that are no setting, with an @.
    */
   @JvmStatic
   fun open(from: ViewController<*>, target: String) {
@@ -66,14 +69,14 @@ object XgramFeatureList {
       "@QUICK_RESULTS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.QUICK_RESULTS))
       "@STARS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.STARS))
       "@PREMIUM" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.PREMIUM))
-      else -> SettingsLinks.open(from, target)
+      else -> SettingsLinks.openFirst(from, target.split(','))
     }
   }
 
   val GROUPS = listOf(
     Group("privacy", R.drawable.baseline_ghost_24, R.string.XgramAllPrivacy, XgramShapes.CLOVER_8, listOf(
       Feature(R.drawable.baseline_ghost_24, R.string.XgramAllPrivacy1, R.string.XgramAllPrivacy1Text, "GhostMode"),
-      Feature(R.drawable.baseline_person_24, R.string.XgramAllPrivacy2, R.string.XgramAllPrivacy2Text, "GhostThisAccount"),
+      Feature(R.drawable.baseline_person_24, R.string.XgramAllPrivacy2, R.string.XgramAllPrivacy2Text, "GhostThisAccount,GhostMode"),
       Feature(R.drawable.baseline_watch_later_24, R.string.XgramAllPrivacy3, R.string.XgramAllPrivacy3Text, "GhostScheduleSend"),
       Feature(R.drawable.baseline_camera_alt_24, R.string.XgramAllPrivacy4, R.string.XgramAllPrivacy4Text, "GhostDontReadStories"),
       Feature(R.drawable.baseline_flash_on_24, R.string.XgramAllPrivacy5, R.string.XgramAllPrivacy5Text),
@@ -212,14 +215,14 @@ object XgramFeatureList {
     )),
     Group("look", R.drawable.baseline_palette_24, R.string.XgramAllLook, XgramShapes.SOFT_BURST, listOf(
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook1, R.string.XgramAllLook1Text, "ColorSource", expressiveOnly = true),
-      Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook2, R.string.XgramAllLook2Text, "MaterialYou"),
+      Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook2, R.string.XgramAllLook2Text, "MaterialYou,ColorSource"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllLook3, R.string.XgramAllLook3Text, "x:look/wallpaper"),
       Feature(R.drawable.baseline_layers_24, R.string.XgramAllLook4, R.string.XgramAllLook4Text, "FrostedBars", expressiveOnly = true),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "AvatarCorners"),
       Feature(R.drawable.baseline_settings_24, R.string.XgramAllLook6, R.string.XgramAllLook6Text, "SettingsHome", expressiveOnly = true),
       Feature(R.drawable.baseline_sync_24, R.string.XgramAllLook7, R.string.XgramAllLook7Text, "LoadingShapes", expressiveOnly = true),
       Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "PureBlack"),
-      Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook9, R.string.XgramAllLook9Text, "Themes"),
+      Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook9, R.string.XgramAllLook9Text, "Themes", classicOnly = true),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook10, R.string.XgramAllLook10Text, "AppIcon"),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook11, R.string.XgramAllLook11Text, "IconPack"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllLook12, R.string.XgramAllLook12Text, "Font"),
@@ -232,7 +235,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_devices_other_24, R.string.XgramAllWide1, R.string.XgramAllWide1Text, "TwoPane"),
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllWide2, R.string.XgramAllWide2Text, "PaneResizable"),
       Feature(R.drawable.baseline_view_list_24, R.string.XgramAllWide3, R.string.XgramAllWide3Text, "NavRail"),
-      Feature(R.drawable.baseline_devices_other_24, R.string.XgramAllWide4, R.string.XgramAllWide4Text, "FoldTabletop"),
+      Feature(R.drawable.baseline_devices_other_24, R.string.XgramAllWide4, R.string.XgramAllWide4Text, "FoldTabletop,LargeScreens"),
       Feature(R.drawable.baseline_open_in_browser_24, R.string.XgramAllWide5, R.string.XgramAllWide5Text, "OpenBeside"),
       Feature(R.drawable.baseline_gesture_24, R.string.XgramAllWide6, R.string.XgramAllWide6Text, "DragDrop")
     )),
