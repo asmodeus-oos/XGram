@@ -155,7 +155,15 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
     return Screen.dp(48f);
   }
 
+  private boolean xgramSolid;
+
+  /** Time and date wheels fade into the sheet's own color at their ends: no Frosted bars there. */
+  public void xgramSetSolid () {
+    this.xgramSolid = true;
+  }
+
   private class XgramSheetBackground extends Drawable {
+    private final com.fahadali.xgram.appearance.XgramFrost.Sheet glass = new com.fahadali.xgram.appearance.XgramFrost.Sheet(OptionsLayout.this, OptionsLayout.this);
     private final Path path = new Path();
     private final float[] radii = new float[8];
     private final RectF rect = new RectF();
@@ -177,7 +185,9 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
       // XGram M3E r5: a forced theme (camera, media viewer) draws the same sheet in that theme's scheme
       // (the wheel pickers fade their rows into this same colour: XgramM3Wheel.sheetColor)
       final int surfaceColor = com.fahadali.xgram.appearance.XgramM3Wheel.sheetColor(forcedTheme);
-      c.drawPath(path, Paints.fillingPaint(surfaceColor));
+      if (xgramSolid || forcedTheme != null || !glass.draw(c, path, rect, surfaceColor, 1f, rect.bottom, 0f)) {
+        c.drawPath(path, Paints.fillingPaint(surfaceColor));
+      }
 
       final int handleColor = XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramR5Sheets.role(XgramExpressive.ON_SURFACE_VARIANT, forcedTheme), .4f);
       final float handleWidth = Screen.dp(32f), handleHeight = Screen.dp(4f);

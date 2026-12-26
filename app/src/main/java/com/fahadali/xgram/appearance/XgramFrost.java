@@ -147,6 +147,81 @@ public final class XgramFrost {
     return on(activity) && !activity.xgramHasWindowPopup(false);
   }
 
+  /**
+   * A sheet with Frosted bars on opens among the page's own views, or there is nothing to see through it. Not over the
+   * keyboard: only a window of its own lies over that.
+   */
+  public static void openSheetInPage (@NonNull PopupLayout popup, @NonNull org.thunderdog.challegram.BaseActivity activity) {
+    if (!activity.isKeyboardVisible() && opensInPage(activity)) {
+      popup.setNeedRootInsets();
+    }
+  }
+
+  /**
+   * The background of a whole sheet, for the view that draws it: with Frosted bars on the page shines through it, and
+   * through its cards ({@link #onSheet}).
+   */
+  public static final class Sheet {
+    /** What is behind a sheet that rests is looked at this often: its blur covers much of the screen. */
+    private static final long CALM = 100L;
+
+    private final View cards;
+    private final @Nullable Panel panel;
+    private final RectF place = new RectF();
+    private @Nullable Paint footPaint;
+    private int footColor;
+    private float footBottom, footHeight;
+
+    /** {@code view} draws it; its cards are somewhere in {@code cards}. */
+    public Sheet (@NonNull View view, @NonNull View cards) {
+      this.cards = cards;
+      this.panel = isAvailable() ? new Panel(view).at(out -> {
+        out.set(place);
+        return !place.isEmpty();
+      }).calm(CALM) : null;
+    }
+
+    /**
+     * Draws {@code shape} ({@code bounds} around it). {@code share}: 1, and down to 0 where the sheet is a full page by
+     * now. Its last {@code foot} px are solid at {@code bottom}, where a solid bar goes on. False: the caller draws a
+     * solid one.
+     */
+    public boolean draw (@NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, float share, float bottom, float foot) {
+      place.set(bounds);
+      boolean glass = panel != null && share > 0f;
+      if (glass) {
+        panel.setSolid(1f - share);
+        glass = panel.draw(c, shape, bounds, color);
+      }
+      if (setSheet(cards, glass ? share : 0f)) {
+        invalidateCards(cards, 5);
+      }
+      if (glass && foot > 0f) {
+        if (footPaint == null || footColor != color || footBottom != bottom || footHeight != foot) {
+          footColor = color;
+          footBottom = bottom;
+          footHeight = foot;
+          if (footPaint == null) {
+            footPaint = new Paint();
+          }
+          footPaint.setShader(new android.graphics.LinearGradient(0f, bottom - foot, 0f, bottom, color & 0x00ffffff, color, Shader.TileMode.CLAMP));
+        }
+        c.drawRect(bounds.left, Math.max(bounds.top + Screen.dp(XgramExpressive.CORNER_XL), bottom - foot), bounds.right, bounds.bottom, footPaint);
+      }
+      return glass;
+    }
+
+    private static void invalidateCards (View view, int depth) {
+      view.invalidate();
+      if (depth > 0 && view instanceof ViewGroup) {
+        final ViewGroup group = (ViewGroup) view;
+        for (int i = 0; i < group.getChildCount(); i++) {
+          invalidateCards(group.getChildAt(i), depth - 1);
+        }
+      }
+    }
+  }
+
   private static void fadeContent (View v, float alpha) {
     if (v instanceof ViewGroup) {
       final ViewGroup group = (ViewGroup) v;

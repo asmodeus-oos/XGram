@@ -2388,7 +2388,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       }
     };
     if (xgramSheet) {
-      recyclerView.addItemDecoration(new XgramSettingsSheetDecoration()); // added before the adapter, so it draws under the row tiles
+      recyclerView.addItemDecoration(new XgramSettingsSheetDecoration(recyclerView, !b.disableFooter)); // added before the adapter, so it draws under the row tiles
     } else
     recyclerView.addItemDecoration(new BottomInsetFillingDecoration(ColorId.filling));
     settings.recyclerView = recyclerView;
@@ -2459,6 +2459,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     popupLayout.init(true);
     if (b.needRootInsets) {
       popupLayout.setNeedRootInsets();
+    } else {
+      com.fahadali.xgram.appearance.XgramFrost.openSheetInPage(popupLayout, context);
     }
     // popupLayout.addStatusBar();
     popupLayout.setDismissListener(b.dismissListener);
@@ -3068,6 +3070,9 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     popupLayout.init(true);
     popupLayout.setDismissOtherPopUps(!options.ignoreOtherPopUps);
     popupLayout.setNeedFullScreen(true);
+    if (forcedTheme == null) {
+      com.fahadali.xgram.appearance.XgramFrost.openSheetInPage(popupLayout, context);
+    }
 
     if (delegate != null) {
       popupLayout.setDisableCancelOnTouchDown(delegate.disableCancelOnTouchdown());
@@ -3265,6 +3270,14 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
   // 28dp top corners, the drag handle in the first 48dp) from its first item down; the rows sit on it as one inset group.
 
   private static final class XgramSettingsSheetDecoration extends RecyclerView.ItemDecoration {
+    private final com.fahadali.xgram.appearance.XgramFrost.Sheet glass;
+    private final boolean hasFooter;
+
+    XgramSettingsSheetDecoration (RecyclerView list, boolean hasFooter) {
+      this.glass = new com.fahadali.xgram.appearance.XgramFrost.Sheet(list, list);
+      this.hasFooter = hasFooter;
+    }
+
     private final android.graphics.Path path = new android.graphics.Path();
     private final android.graphics.RectF rect = new android.graphics.RectF();
     private final float[] radii = new float[8];
@@ -3302,7 +3315,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       radii[4] = radii[5] = radii[6] = radii[7] = 0f;
       path.rewind();
       path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
-      c.drawPath(path, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOW)));
+      final int surface = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOW);
+      // Frosted bars: see-through until it is a full page, and solid where the buttons' bar goes on
+      if (!glass.draw(c, path, rect, surface, cornerFactor, parent.getHeight(), hasFooter ? Screen.dp(72f) : 0f)) {
+        c.drawPath(path, Paints.fillingPaint(surface));
+      }
       if (hasTop && cornerFactor > 0f) {
         final float handleWidth = Screen.dp(32f), handleHeight = Screen.dp(4f);
         final float handleTop = top + (OptionsLayout.xgramHandleBandHeight() - handleHeight) / 2f;
@@ -3423,6 +3440,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     int totalHeight = 0;
 
     OptionsLayout optionsWrap = new OptionsLayout(context(), this, forcedTheme);
+    optionsWrap.xgramSetSolid();
     optionsWrap.xgramSetTitleStyle(xgramTitleTs);
     optionsWrap.setInfo(this, tdlib(), title, isTitle, maxLineCount);
     optionsWrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
