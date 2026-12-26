@@ -48,8 +48,9 @@ import org.thunderdog.challegram.widget.PopupLayout;
  * <p>
  * How: before each frame of the window, the views drawn before the bar are recorded into a RenderNode of the bar's own
  * size (and the blur's reach around it), the node is blurred, and the bar draws it cut to its shape. The views' own
- * display lists are reused, so a frame costs drawing that strip once more, and the blur. Nothing runs while the screen
- * rests. With the battery saver on the bars are solid.
+ * display lists are reused, so a frame costs drawing that strip once more, and the blur. Nobody can see small details under
+ * that much blur, so the strip is recorded at a quarter of its size ({@link #shrinkFor}): a sixteenth of the pixels to paint
+ * and to blur. Nothing runs while the screen rests. With the battery saver on the bars are solid.
  */
 public final class XgramFrost {
   private XgramFrost () { }
@@ -65,6 +66,38 @@ public final class XgramFrost {
   private static final float INVERSE_COAT = .9f;
   /** For a whole sheet: over a dark picture a light one with less was a grey fog, with dark lines between its cards. */
   private static final float SHEET_COAT = .64f, LIGHT_SHEET_COAT = .76f;
+
+  /** How Android turns a blur's radius into its spread (sigma), so that a smaller picture gets just the same blur. */
+  private static final float SIGMA_SCALE = .57735f;
+
+  private static float sigmaOf (float radius) {
+    return radius * SIGMA_SCALE + .5f;
+  }
+
+  /**
+   * How many times smaller what is behind a bar is recorded, for a blur of {@code radius}: as long as the blur still spreads
+   * over 4 pixels of the small picture, it can't be told from one of the full size. Hardly any blur (a menu that begins to
+   * open): full size.
+   */
+  private static int shrinkFor (float radius) {
+    final float sigma = sigmaOf(radius);
+    return radius < 1f ? 1 : sigma >= 16f ? 4 : sigma >= 8f ? 2 : 1;
+  }
+
+  private static RenderEffect blurOf (float radius, int shrink) {
+    final float r = shrink == 1 ? radius : (sigmaOf(radius) / shrink - .5f) / SIGMA_SCALE;
+    return RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP);
+  }
+
+  /** For testing ({@code xgram_test_keyboard}): how often glass was recorded, and how long that took. */
+  static long testRecords, testNanos;
+
+  /** What was recorded since the last time it was asked. */
+  public static String testReport () {
+    final String report = testRecords + " panes in " + testNanos / 1000L + " us";
+    testRecords = testNanos = 0L;
+    return report;
+  }
 
   public static boolean isAvailable () {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
@@ -354,6 +387,7 @@ public final class XgramFrost {
     /** The blurred one of the recording before, and where it lay ({@link #isLayered}). */
     private @Nullable Object last;
     private float lastLeft, lastTop;
+    private int lastShrink = 1;
     private @Nullable RenderEffect blur;
     private float blurPx;
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
@@ -791,13 +825,15 @@ public final class XgramFrost {
     /** The first {@code count} children of {@code parent}; {@code toView}: from its coordinates to the bar's view's. */
     @RequiresApi(Build.VERSION_CODES.S)
     private boolean record (@Nullable ViewGroup parent, int count, android.graphics.Matrix toView) {
+      final long started = System.nanoTime();
       if (blur == null || blurPx != Screen.dpf(BLUR_DP)) {
         blurPx = Screen.dpf(BLUR_DP);
-        blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
+        blur = blurOf(blurPx, shrinkFor(blurPx));
       }
       final RenderNode node = new RenderNode("XgramFrost");
       final float strength = blurPx * reveal;
-      node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
+      final int shrink = shrinkFor(strength);
+      node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : blurOf(strength, shrink));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
       recordedBox.set(box);
       if (place != null) {
@@ -809,10 +845,12 @@ public final class XgramFrost {
       recordedLeft = (float) Math.floor(recordedBox.left) - reach;
       recordedTop = (float) Math.floor(recordedBox.top) - reach;
       final int width = (int) Math.ceil(recordedBox.width()) + reach * 2 + 1, height = (int) Math.ceil(recordedBox.height()) + reach * 2 + 1;
-      node.setPosition(0, 0, width, height);
-      final RecordingCanvas canvas = node.beginRecording(width, height);
+      final int smallWidth = (width + shrink - 1) / shrink, smallHeight = (height + shrink - 1) / shrink;
+      node.setPosition(0, 0, smallWidth, smallHeight);
+      final RecordingCanvas canvas = node.beginRecording(smallWidth, smallHeight);
       try {
         canvas.drawColor(page()); // the page's own, where nothing is drawn: nothing below it shows through
+        canvas.scale(1f / shrink, 1f / shrink);
         canvas.translate(-recordedLeft, -recordedTop);
         canvas.concat(toView);
         if (behind != null) {
@@ -857,11 +895,16 @@ public final class XgramFrost {
       if (last != null && last.hasDisplayList() && isLayered()) {
         holder.save();
         holder.translate(lastLeft - recordedLeft, lastTop - recordedTop);
+        holder.scale(lastShrink, lastShrink);
         holder.drawRenderNode(last);
         holder.restore();
       }
+      holder.scale(shrink, shrink);
       holder.drawRenderNode(node); // the ones before it leave with their layers
       outer.endRecording();
+      testRecords++;
+      testNanos += System.nanoTime() - started;
+      lastShrink = shrink;
       this.last = node;
       lastLeft = recordedLeft;
       lastTop = recordedTop;

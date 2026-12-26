@@ -97,6 +97,7 @@ public final class XgramTestKeyboard {
     final WindowInsetsAnimation animation = new WindowInsetsAnimation(WindowInsets.Type.ime(), new PathInterpolator(.2f, 0f, 0f, 1f), DURATION);
     final long asked = SystemClock.uptimeMillis();
     final StringBuilder log = new StringBuilder(opens ? "opens:" : "closes:");
+    com.fahadali.xgram.appearance.XgramFrost.testReport(); // from here on
     window.dispatchWindowInsetsAnimationPrepare(animation);
     height = opens ? full : 0;
     root.dispatchApplyWindowInsets(insets);
@@ -135,7 +136,7 @@ public final class XgramTestKeyboard {
             }
             root.postDelayed(() -> {
               root.getViewTreeObserver().removeOnDrawListener(drawn);
-              android.util.Log.i("XgramKeyboard", log.toString());
+              android.util.Log.i("XgramKeyboard", log.append(" glass: ").append(com.fahadali.xgram.appearance.XgramFrost.testReport()).toString());
             }, 120L);
           }
         });
