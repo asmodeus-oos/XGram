@@ -924,6 +924,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       com.fahadali.xgram.chats.XgramChatTheme.showPicker(this, chat.id); // XGram: Telegram chat themes
       return;
     }
+    if (id == R.id.btn_changePhotoGallery) {
+      avatarPickerManager.showMenuForProfile(headerCell, false); // XGram: your own profile (showPrivateMore)
+      return;
+    }
     if (id == R.id.btn_xgramChatWallpaper && chat != null) {
       // XGram: the wallpaper screen, for this chat
       final MessagesController.Arguments args = new MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null);
@@ -1019,9 +1023,6 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           openEnabledReactions();
         } else if (id == R.id.more_btn_privacy) {
           openPrivacyExceptions();
-        } else if (id == R.id.btn_changePhotoGallery) {
-          avatarPickerManager.showMenuForProfile(headerCell, false); // XGram: your own
-          return;
         } else if (id == R.id.more_btn_share) {
           share(true);
           return;
