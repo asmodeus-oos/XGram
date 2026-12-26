@@ -23,82 +23,43 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import com.fahadali.xgram.XgramWhatsNewController
-import com.fahadali.xgram.appearance.XgramThemesController
-import com.fahadali.xgram.appicons.XgramAppIconsController
-import com.fahadali.xgram.chats.XgramBookmarksController
-import com.fahadali.xgram.chats.XgramSavedTopicsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
-import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.compose.ui.PageScope
 import com.fahadali.xgram.compose.ui.RowIcon
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
-import com.fahadali.xgram.history.XgramHistoryController
-import com.fahadali.xgram.later.XgramLaterController
+import com.fahadali.xgram.guide.XgramFeatureList
 import org.thunderdog.challegram.R
 
-/** What XGram adds to Telegram X: each row opens the feature (settings pages here, the rest as Telegram X pages). */
+/** What is new in this Stable and in the ones before it: each row opens the feature, or says where it is. */
 @Composable
 fun WhatsNewPage() {
   val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramWhatsNew)) {
     description(R.string.XgramWhatsNewIntro)
-    group {
-      for (entry in XgramWhatsNewController.ENTRIES) {
-        val title = s(entry.title)
-        val subtitle = s(entry.subtitle)
-        val key = entry.title.toString()
-        val action = entry.action
-        val icon = entry.icon()
-        if (action == XgramWhatsNewController.OPEN_NONE) {
-          // Nothing to open: the group's list item without a click target.
-          custom(key, R.id.btn_xgramWhatsNewItem) { shapes ->
-            WhatsNewInfoRow(icon, title, subtitle, shapes, key)
-          }
-        } else {
-          link(R.id.btn_xgramWhatsNewItem, title, subtitle, icon = icon, key = key) {
-            openEntry(host, action)
-          }
-        }
-      }
-    }
+    header(R.string.XgramWnNow)
+    entries(host, XgramWhatsNewController.now())
+    header(R.string.XgramWnBefore)
+    entries(host, XgramWhatsNewController.before())
     description(R.string.XgramWhatsNewOutro)
   }
 }
 
-/** The classic page's actions; settings pages open as Compose pages. */
-private fun openEntry(host: XgramComposeHost, action: Int) {
-  val activity = host.activity
-  val tdlib = host.tdlib
-  when (action) {
-    XgramWhatsNewController.OPEN_ACTIVITY -> com.fahadali.xgram.activity.XgramActivity.open(host.controller)
-    XgramWhatsNewController.OPEN_FEED -> host.open(com.fahadali.xgram.chats.XgramFeedController(activity, tdlib))
-    XgramWhatsNewController.OPEN_UNDO_SEND -> host.openPage(XgramPage.MESSAGE_BOX, R.id.btn_xgramUndoSend)
-    XgramWhatsNewController.OPEN_CHECK_IN -> host.openPage(XgramPage.ACTIVITY, R.id.btn_xgramCheckInTimer) // it starts from a chat's menu
-    XgramWhatsNewController.OPEN_LATER -> host.open(XgramLaterController(activity, tdlib))
-    XgramWhatsNewController.OPEN_SETTINGS -> host.open(com.fahadali.xgram.compose.XgramSettingsPages.main(host.activity, host.tdlib))
-    XgramWhatsNewController.OPEN_THEMES -> host.open(XgramThemesController(activity, tdlib))
-    XgramWhatsNewController.OPEN_GHOST -> host.openPage(XgramPage.PRIVACY) // the Ghost mode page
-    // Privacy and Security: passkeys, the phone number
-    XgramWhatsNewController.OPEN_PRIVACY -> host.open(org.thunderdog.challegram.ui.SettingsPrivacyController(activity, tdlib))
-    XgramWhatsNewController.OPEN_APPEARANCE -> host.openPage(XgramPage.APPEARANCE)
-    XgramWhatsNewController.OPEN_HISTORY -> host.open(XgramHistoryController(activity, tdlib))
-    XgramWhatsNewController.OPEN_BOOKMARKS -> host.open(XgramBookmarksController(activity, tdlib))
-    XgramWhatsNewController.OPEN_SAVED_BY_CHAT -> host.open(XgramSavedTopicsController(activity, tdlib))
-    XgramWhatsNewController.OPEN_ICONS -> host.open(XgramAppIconsController(activity, tdlib))
-    XgramWhatsNewController.OPEN_FILTERS -> host.openPage(XgramPage.FILTERS)
-    XgramWhatsNewController.OPEN_VOICE_TO_TEXT -> host.openPage(XgramPage.VOICE_TO_TEXT)
-    XgramWhatsNewController.OPEN_PROXY -> host.open(org.thunderdog.challegram.ui.SettingsProxyController(activity, tdlib))
-    XgramWhatsNewController.OPEN_HD_PHOTOS -> host.openPage(XgramPage.MESSAGE_BOX, R.id.btn_xgramPhotosHd)
-    XgramWhatsNewController.OPEN_TRANSLATION -> host.openPage(XgramPage.TRANSLATION)
-    XgramWhatsNewController.OPEN_NOTIFICATIONS -> host.open(org.thunderdog.challegram.ui.SettingsNotificationController(activity, tdlib))
-    XgramWhatsNewController.OPEN_STARS -> host.openPage(XgramPage.STARS)
-    XgramWhatsNewController.OPEN_STICKER_PACKS -> host.openPage(XgramPage.MY_STICKER_PACKS)
-    XgramWhatsNewController.OPEN_LARGE_SCREENS -> host.openPage(XgramPage.LARGE_SCREENS)
-    XgramWhatsNewController.OPEN_MESSAGE_MENU -> host.openPage(XgramPage.MESSAGE_MENU)
-    else -> Unit
+private fun PageScope.entries(host: XgramComposeHost, entries: List<XgramWhatsNewController.Entry>) = group {
+  for (entry in entries) {
+    val title = s(entry.title)
+    val subtitle = s(entry.subtitle)
+    val key = entry.title.toString()
+    val target = entry.target
+    if (target == null) {
+      // Nothing to open: the group's list item without a click target.
+      custom(key, R.id.btn_xgramWhatsNewItem) { shapes -> WhatsNewInfoRow(entry.icon, title, subtitle, shapes, key) }
+    } else {
+      link(R.id.btn_xgramWhatsNewItem, title, subtitle, icon = entry.icon, key = key) { XgramFeatureList.open(host.controller, target) }
+    }
   }
 }
 

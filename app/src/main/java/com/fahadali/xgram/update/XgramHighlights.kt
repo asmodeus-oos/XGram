@@ -15,7 +15,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.activity.XgramActivity
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.guide.XgramFeatureList
 import com.fahadali.xgram.later.XgramLaterController
 import org.thunderdog.challegram.BuildConfig
 import org.thunderdog.challegram.R
@@ -31,7 +33,12 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
   ACTIVITY(R.drawable.baseline_notifications_24, R.string.XgramActivity, R.string.XgramWelcomeActivityInfo),
   UNDO_SEND(R.drawable.baseline_undo_24, R.string.XgramUndoSend, R.string.XgramWelcomeUndoSendInfo),
   CHECK_IN(R.drawable.baseline_location_on_24, R.string.XgramCheckIn, R.string.XgramWelcomeCheckInInfo),
-  LATER(R.drawable.baseline_watch_later_24, R.string.XgramLater, R.string.XgramWelcomeLaterInfo);
+  LATER(R.drawable.baseline_watch_later_24, R.string.XgramLater, R.string.XgramWelcomeLaterInfo),
+  SETTINGS(R.drawable.baseline_settings_24, R.string.XgramWnSettings, R.string.XgramWnSettingsText),
+  CHAT_STYLE(R.drawable.baseline_palette_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText),
+  AVATAR_SHAPE(R.drawable.baseline_person_24, R.string.XgramWnShapes, R.string.XgramWnShapesText),
+  CHAT_SWIPE(R.drawable.baseline_archive_24, R.string.XgramWnSwipe, R.string.XgramWnSwipeText),
+  GUIDE(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText);
 
   /**
    * Try it, from [from]: Activity (its tab when the navigation bar has one; its switch in Activity and reminders while
@@ -53,6 +60,11 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       UNDO_SEND -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramUndoSend))
       CHECK_IN -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_CHECK_IN, R.id.btn_xgramCheckInTimer))
       LATER -> from.navigateTo(XgramLaterController(context, tdlib))
+      SETTINGS -> XgramFeatureList.open(from, "SettingsHome")
+      CHAT_STYLE -> XgramFeatureList.open(from, "ChatLook")
+      AVATAR_SHAPE -> XgramFeatureList.open(from, "AvatarCorners")
+      CHAT_SWIPE -> XgramFeatureList.open(from, "ChatSwipe")
+      GUIDE -> XgramFeatureList.open(from, "@GUIDE")
     }
   }
 
@@ -67,6 +79,8 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
         words.contains("undo") || words.contains("unsend") -> UNDO_SEND
         CHECK_IN_NAME.containsMatchIn(words) -> CHECK_IN
         words == "later" || words.startsWith("later ") -> LATER
+        words == "chat style" -> CHAT_STYLE
+        words == "know xgram" -> GUIDE
         else -> null
       }
     }
@@ -87,10 +101,11 @@ internal object XgramWelcome {
   private const val KEY_HIGHLIGHTS = "xgram_welcome_highlights"
 
   /** Raise when [BUILT_IN] changes, so the next update shows the new set once. */
-  private const val HIGHLIGHTS_VERSION = 1
+  private const val HIGHLIGHTS_VERSION = 2
 
-  /** Stable 0.29.1.1818's four big features, the welcome's carousel. */
-  val BUILT_IN = listOf(XgramFeature.ACTIVITY, XgramFeature.UNDO_SEND, XgramFeature.CHECK_IN, XgramFeature.LATER)
+  /** 0.30.0's highlights, the welcome's carousel: the first Settings page and its cards are Expressive design's. */
+  val BUILT_IN: List<XgramFeature>
+    get() = listOf(if (XgramExpressive.isEnabled()) XgramFeature.SETTINGS else XgramFeature.CHAT_SWIPE, XgramFeature.CHAT_STYLE, XgramFeature.AVATAR_SHAPE, XgramFeature.GUIDE)
 
   private val pmc
     get() = Settings.instance().pmc()

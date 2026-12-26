@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's new (Settings, About): com.fahadali.xgram.XgramWhatsNewController. A Stable's list: what was new goes down to the updates before. -->
+<resources>
+  <string name="XgramWnNow">New in 0.30.0</string>
+  <string name="XgramWnBefore">In the updates before</string>
+  <string name="XgramWnSettings">A new Settings page</string>
+  <string name="XgramWnSettingsText">Quick switches on top, as a list or as cards. Each page grows out of its card.</string>
+  <string name="XgramWnChatStyle">Chat style</string>
+  <string name="XgramWnChatStyleText">Wallpaper, text size, stickers, bubbles and avatars on one page, with a chat that shows every change.</string>
+  <string name="XgramWnEditor">A new photo editor</string>
+  <string name="XgramWnEditorText">Crop, colors, drawing, text, stickers and cut out, all in one place.</string>
+  <string name="XgramWnPictures">Pictures in the message box</string>
+  <string name="XgramWnPicturesText">Add them to your text, see the whole message, then send it.</string>
+  <string name="XgramWnFrosted">Frosted bars</string>
+  <string name="XgramWnFrostedText">Your chats shine through bars, menus and the message box.</string>
+  <string name="XgramWnShapes">Photos in a shape</string>
+  <string name="XgramWnShapesText">Cookies, clovers, hearts, or a different one for every chat.</string>
+  <string name="XgramWnMenus">Shorter menus, your way</string>
+  <string name="XgramWnMenusText">What you use most is at the top. Hold an option in an open menu to move or hide it.</string>
+  <string name="XgramWnHold">Hold, slide, let go</string>
+  <string name="XgramWnHoldText">Menus, folders and times to schedule open under your finger. Slide onto one and let go.</string>
+  <string name="XgramWnAttach">A new attach menu</string>
+  <string name="XgramWnAttachText">Swipe between its tabs. Polls and checklists are made right there.</string>
+  <string name="XgramWnFeed">Feed and Activity, redrawn</string>
+  <string name="XgramWnFeedText">Bigger pictures, albums to swipe, and a color and a shape for what is new.</string>
+  <string name="XgramWnTopics">Topics and communities</string>
+  <string name="XgramWnTopicsText">Pick many topics at once, see topics in bots too, and run communities of your own.</string>
+  <string name="XgramWnSwipe">Swipe a chat left</string>
+  <string name="XgramWnSwipeText">Archive, read, pin, mute or delete it. You choose which one.</string>
+  <string name="XgramWnLoading">Shapes that move</string>
+  <string name="XgramWnLoadingText">Light and dark open in one, and one turns while something loads.</string>
+  <string name="XgramWnStickers">Stickers without their pack</string>
+  <string name="XgramWnStickersText">And the time on a small sticker can fade away.</string>
+  <string name="XgramWnGuide">Know XGram</string>
+  <string name="XgramWnGuideText">Short tours, and a list of everything XGram can do.</string>
+  <string name="XgramWnPreviews">Photo previews</string>
+  <string name="XgramWnPreviewsText">The chat list shows the last photo, video or GIF.</string>
+  <string name="XgramWnFace">Your face as an emoji</string>
+  <string name="XgramWnFaceText">Make sticker and emoji packs from your own pictures.</string>
+  <string name="XgramWnGrid">Photos as big as you like</string>
+  <string name="XgramWnGridText">Two fingers on a grid of photos make its tiles bigger or smaller.</string>
+  <string name="XgramWnSing">Sing along</string>
+  <string name="XgramWnSingText">Lyrics in your language, and how to pronounce them.</string>
+  <string name="XgramWnFrame">That exact moment</string>
+  <string name="XgramWnFrameText">Stop a video, then ⋮: copy or save the frame.</string>
+  <string name="XgramWnQuick">Quick results</string>
+  <string name="XgramWnQuickText">Type =12*7, 100 usd in eur or time in Tokyo, and the answer is there.</string>
+  <string name="XgramWnLinks">Links to settings</string>
+  <string name="XgramWnLinksText">Hold a row in XGram’s settings to copy a link to it.</string>
+  <string name="XgramWnHoliday">Holiday look</string>
+  <string name="XgramWnHolidayText">Snow, a hat and fireworks.</string>
+</resources>

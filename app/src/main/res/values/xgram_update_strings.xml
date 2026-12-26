@@ -47,7 +47,7 @@
        (com.fahadali.xgram.update.XgramWelcome) -->
   <string name="XgramWelcomeTitle">Welcome to XGram %1$s</string>
   <!-- The four highlights built into the app (XgramWelcome.BUILT_IN) -->
-  <string name="XgramWelcomeIntro">Four big new features, made for XGram. Try one now.</string>
+  <string name="XgramWelcomeIntro">The biggest new things. Try one now.</string>
   <!-- A later version's welcome: the highlights and notes of its post -->
   <string name="XgramWelcomeIntroNotes">Here’s what’s new in this version.</string>
   <string name="XgramWelcomeTryIt">Try it</string>

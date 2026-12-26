@@ -48,6 +48,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -110,6 +111,7 @@ import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
+import com.fahadali.xgram.guide.XgramFeatureList
 import com.fahadali.xgram.later.XgramLaterController
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -120,8 +122,9 @@ import kotlin.math.abs
 import kotlin.math.floor
 
 /*
- * Settings › Know XGram: short tours of what isn't found by looking. The page has the tours, a tour has its steps, and a
- * step may have the place it is about: "Show me" opens it, with the row in question lit up. The same in both designs.
+ * Settings › Know XGram: short tours of what isn't found by looking, and under them everything XGram can do
+ * ([XgramFeatureList]), by subject. A tour has its steps, and a step may have the place it is about: "Show me" opens it,
+ * with the row in question lit up; so does a tap on a feature. The same in both designs.
  */
 
 private class Step(
@@ -186,9 +189,6 @@ private val TOURS = listOf(
   )
 )
 
-/** The first ones are the carousel's, the others rows under it. */
-private const val IN_CAROUSEL = 4
-
 /** The colors a tour or a step takes by its place. */
 private class Look(val container: Color, val content: Color, val shape: Color, val onShape: Color)
 
@@ -215,11 +215,16 @@ fun GuidePage() {
   val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramGuide)) {
     description(R.string.XgramGuideInfo)
-    item("tours") { TourCarousel(TOURS.take(IN_CAROUSEL)) { openTour(host, it) } }
-    header(R.string.XgramGuideMore)
+    item("tours") { TourCarousel(TOURS) { openTour(host, it) } }
+    header(R.string.XgramGuideAll)
     group {
-      TOURS.drop(IN_CAROUSEL).forEachIndexed { i, tour ->
-        custom(tour.key, R.id.btn_xgramGuideTour) { shapes -> TourRow(tour, look(i + 1), shapes) { openTour(host, tour) } }
+      XgramFeatureList.GROUPS.forEachIndexed { i, all ->
+        custom(all.key, R.id.btn_xgramGuideAll) { shapes ->
+          val count = all.features().size
+          ShapeRow(all.icon, s(all.title), s(R.string.XgramGuideFeatures, count), all.shape, look(i), shapes, settingsRowColors(R.id.btn_xgramGuideAll, all.key)) {
+            host.open(XgramComposeController.about(host.activity, host.tdlib, XgramPage.GUIDE_ALL, all.key))
+          }
+        }
       }
     }
     if (XgramExpressive.isEnabled()) { // the classic design's notices have no button to show the way with
@@ -311,21 +316,46 @@ private fun TourCard(tour: Tour, look: Look, modifier: Modifier, info: CarouselI
   }
 }
 
+/** A row whose icon sits on one of Material's shapes; without [onClick] it only tells. */
 @Composable
-private fun TourRow(tour: Tour, look: Look, shapes: ListItemShapes, onClick: () -> Unit) {
-  SegmentedListItem(
-    onClick = onClick,
-    shapes = shapes,
-    leadingContent = {
-      Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-        ShapeCanvas(Modifier.fillMaxSize()) { c -> c.draw(tour.shape, size.width / 2f, size.height / 2f, size.width, 0f, look.container) }
-        Icon(tgxIcon(tour.icon), contentDescription = null, tint = look.content, modifier = Modifier.size(22.dp))
+private fun ShapeRow(@DrawableRes icon: Int, title: String, text: String, shape: RoundedPolygon, look: Look, shapes: ListItemShapes, colors: ListItemColors, onClick: (() -> Unit)?) {
+  val leading: @Composable () -> Unit = {
+    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+      ShapeCanvas(Modifier.fillMaxSize()) { c -> c.draw(shape, size.width / 2f, size.height / 2f, size.width, 0f, look.container) }
+      Icon(tgxIcon(icon), contentDescription = null, tint = look.content, modifier = Modifier.size(22.dp))
+    }
+  }
+  if (onClick != null) {
+    SegmentedListItem(onClick = onClick, shapes = shapes, leadingContent = leading, supportingContent = { Text(text) }, colors = colors, content = { Text(title) })
+  } else {
+    SegmentedListItem(
+      shapes = shapes, modifier = Modifier.semantics(mergeDescendants = true) { }, leadingContent = leading,
+      supportingContent = { Text(text) }, colors = colors, content = { Text(title) }
+    )
+  }
+}
+
+// Everything XGram can do: one subject
+
+@Composable
+fun GuideAllPage() {
+  val host = LocalXgramHost.current
+  val index = remember { XgramFeatureList.GROUPS.indexOfFirst { it.key == host.data } }
+  val all = XgramFeatureList.GROUPS.getOrNull(index) ?: return
+  SettingsPage(title = s(all.title)) {
+    description(R.string.XgramGuideAllInfo)
+    group {
+      for (feature in all.features()) {
+        val key = feature.title.toString()
+        custom(key, R.id.btn_xgramGuideFeature) { shapes ->
+          ShapeRow(
+            feature.icon, s(feature.title), s(feature.text), all.shape, look(index), shapes, settingsRowColors(R.id.btn_xgramGuideFeature, key),
+            feature.target?.let { { XgramFeatureList.open(host.controller, it) } }
+          )
+        }
       }
-    },
-    supportingContent = { Text(stepCount(tour)) },
-    colors = settingsRowColors(R.id.btn_xgramGuideTour, tour.key),
-    content = { Text(s(tour.title)) }
-  )
+    }
+  }
 }
 
 // A tour

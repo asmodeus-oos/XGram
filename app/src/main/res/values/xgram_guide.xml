@@ -2,12 +2,13 @@
 <!-- Know XGram (Settings, About): com.fahadali.xgram.compose.pages.GuidePage. Say only what the app does. -->
 <resources>
   <item type="id" name="btn_xgramGuide" />
-  <item type="id" name="btn_xgramGuideTour" />
   <item type="id" name="btn_xgramTips" />
 
   <string name="XgramGuide">Know XGram</string>
-  <string name="XgramGuideInfo">Short tours of what XGram can do. Each step can take you right there.</string>
-  <string name="XgramGuideMore">More tours</string>
+  <string name="XgramGuideInfo">Short tours, and below them everything XGram can do. A tap takes you right there.</string>
+  <string name="XgramGuideAll">Everything XGram can do</string>
+  <string name="XgramGuideAllInfo">Most rows open the feature. The others say where it is.</string>
+  <string name="XgramGuideFeatures">%1$d features</string>
   <string name="XgramGuideShow">Show me</string>
   <string name="XgramGuideNext">Next</string>
   <string name="XgramGuideBack">Back</string>
@@ -24,7 +25,7 @@
   <string name="XgramGuideStep">Step %1$d of %2$d</string>
   <string name="XgramGuideStepsOne">1 step</string>
   <string name="XgramGuideSteps">%1$d steps</string>
-  <string name="XgramSearchKwGuide">guide|help|tour|tips|how to|learn|tutorial|know xgram</string>
+  <string name="XgramSearchKwGuide">guide|help|tour|tips|how to|learn|tutorial|know xgram|features|everything|what can</string>
 
   <string name="XgramGuideMenus">Hold, slide, let go</string>
   <string name="XgramGuideMenus1">One motion</string>
