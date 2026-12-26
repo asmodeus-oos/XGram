@@ -205,6 +205,8 @@
   <string name="XgramStyleBubbles">Bubbles</string>
   <string name="XgramStyleAvatars">Avatars</string>
   <string name="XgramStyleTime">Time</string>
+  <string name="XgramAvatarTint">Avatars in your theme\'s colors</string>
+  <string name="XgramAvatarTintSub">Like themed app icons on Android</string>
   <string name="XgramStyleInChats">In chats</string>
   <string name="XgramStyleInChannels">In channels</string>
   <string name="XgramStylePlainTimeInfo">Messages without bubbles show it at the end, with the views</string>

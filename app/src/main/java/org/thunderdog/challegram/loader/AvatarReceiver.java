@@ -1259,6 +1259,9 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     float displayRadius = getDisplayRadius();
     final android.graphics.Path xgramShape = xgramShape(displayRadius); // XGram
     float alpha = primaryReceiver().getPaintAlpha();
+    // XGram: Avatars in the theme's colors; a photo on its way to the whole screen gets its own back
+    final float xgramTint = com.fahadali.xgram.appearance.XgramAvatarTint.isOn() ? 1f - isFullScreen.getFloatValue() : 0f;
+    final int xgramTinted = xgramTint > 0f ? com.fahadali.xgram.appearance.XgramAvatarTint.begin(c, getLeft(), getTop(), getRight(), getBottom(), xgramTint) : -1;
     if (enabledReceivers != 0) {
       int startReceiverTypeIndex = 0;
       for (int i = RECEIVER_TYPE_COUNT - 1; i >= 0; i--) {
@@ -1313,6 +1316,10 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
       if (primaryContentAlpha < 1f) {
         drawPlaceholderDrawable(c, requestedPlaceholder.extraDrawableRes, avatarContentColorId, alpha * (1f - primaryContentAlpha) * .75f, true);
       }
+    }
+
+    if (xgramTinted != -1) {
+      c.restoreToCount(xgramTinted);
     }
 
     int contentCutOutColor = ColorUtils.alphaColor(alpha,

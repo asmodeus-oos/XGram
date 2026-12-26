@@ -69,6 +69,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSettingsHome -> intArrayOf(R.string.XgramSearchKwSettingsHome)
     R.id.btn_xgramLoadingShapes -> intArrayOf(R.string.XgramSearchKwLoadingShapes)
     R.id.btn_xgramAvatarCorners -> intArrayOf(R.string.XgramSearchKwAvatarShape)
+    R.id.btn_xgramAvatarTint -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwProfile)
     R.id.btn_xgramShortMenus, R.id.btn_xgramMessageMenuIcons, R.id.btn_xgramChatMenuIcons -> intArrayOf(R.string.XgramSearchKwShortMenus)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)
@@ -235,6 +236,7 @@ internal object XgramSearchIndex {
       item("bubblesChats", R.string.XgramBubblesChats, bubbles, XgramChatStylePanel.BUBBLES),
       item("bubblesChannels", R.string.XgramBubblesChannels, bubbles, XgramChatStylePanel.BUBBLES),
       item("avatarShape", R.string.XgramAvatarCorners, intArrayOf(R.string.XgramSearchKwAvatarShape), XgramChatStylePanel.AVATARS),
+      item("avatarTint", R.string.XgramAvatarTint, intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS),
       item("buttonShape", R.string.XgramChatFabsAvatarShape, intArrayOf(R.string.XgramSearchKwAvatarShape), XgramChatStylePanel.AVATARS),
       item("seconds", R.string.XgramShowSeconds, intArrayOf(), XgramChatStylePanel.TIME),
       item("hideMediaTime", R.string.XgramHideMediaTime, intArrayOf(), XgramChatStylePanel.TIME),

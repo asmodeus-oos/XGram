@@ -1838,6 +1838,23 @@ public final class XgramSettings {
     avatarShape = -1;
   }
 
+  /** Avatars in the theme's colors (XgramAvatarTint). Off at first. */
+  public static final String KEY_AVATAR_TINT = "xgram_avatar_tint";
+  private volatile int avatarTint = -1; // -1: not read yet
+
+  public boolean avatarTint () {
+    int value = avatarTint;
+    if (value == -1) {
+      avatarTint = value = pmc().getBoolean(KEY_AVATAR_TINT, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setAvatarTint (boolean value) {
+    avatarTint = value ? 1 : 0;
+    put(KEY_AVATAR_TINT, value);
+  }
+
   /** "Chat buttons match avatar shape" (Appearance, Expressive design): the chat's floating buttons take the avatars' shape. */
   public static final String KEY_CHAT_FABS_AVATAR_SHAPE = "xgram_chat_fabs_avatar_shape";
   private volatile int chatFabsAvatarShape = -1; // -1: not read yet

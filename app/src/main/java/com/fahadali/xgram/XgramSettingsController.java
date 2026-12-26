@@ -476,6 +476,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
         } else if (id == R.id.btn_xgramShortMenus) {
           view.getToggler().setRadioEnabled(settings.shortMenus(), isUpdate);
+        } else if (id == R.id.btn_xgramAvatarTint) {
+          view.getToggler().setRadioEnabled(settings.avatarTint(), isUpdate);
         } else if (id == R.id.btn_xgramFrostedBars) {
           view.getToggler().setRadioEnabled(settings.frostedBars(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
@@ -1117,6 +1119,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
       chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
       chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
+      chats.add(toggle(R.id.btn_xgramAvatarTint, R.string.XgramAvatarTint, R.string.XgramAvatarTintSub));
       addRows(items, chats.toArray(new ListItem[0]));
     }
 
@@ -2401,6 +2404,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramShortMenus) {
       settings.setShortMenus(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramAvatarTint) {
+      settings.setAvatarTint(adapter.toggleView(v));
+      XgramUi.invalidateAll(context);
       return;
     } else if (id == R.id.btn_xgramFrostedBars) {
       settings.setFrostedBars(adapter.toggleView(v));

@@ -46,7 +46,7 @@ public final class XgramBackup {
     // Pure black night mode (Appearance, with Expressive design)
     XgramSettings.KEY_PURE_BLACK,
     // Frosted bars, Hide the time on stickers and GIFs (Appearance)
-    XgramSettings.KEY_FROSTED_BARS, XgramSettings.KEY_HIDE_MEDIA_TIME,
+    XgramSettings.KEY_FROSTED_BARS, XgramSettings.KEY_AVATAR_TINT, XgramSettings.KEY_HIDE_MEDIA_TIME,
     // Icons at the top of a chat's menu (Chats and messages > Chat menu): on by default, so turning it off is kept too
     com.fahadali.xgram.chats.XgramChatMenu.KEY_ICONS,
     // Short menus (Appearance) and the icons at the top of a message's menu: on by default too

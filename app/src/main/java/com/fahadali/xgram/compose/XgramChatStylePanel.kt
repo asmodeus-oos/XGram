@@ -155,7 +155,7 @@ class XgramChatStylePanel(
     const val AVATARS = 3
     const val TIME = 4
 
-    private const val CARD = 232f
+    private const val CARD = 268f
     private const val BAR = 64f
     private const val GAP = 8f
   }
@@ -664,8 +664,13 @@ class XgramChatStylePanel(
           }
         }
       }
-      Box(Modifier.padding(horizontal = 20.dp)) {
-        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 48, { settings.chatFabsAvatarShape() }) {
+      Column(Modifier.padding(horizontal = 20.dp)) {
+        SwitchLine(R.string.XgramAvatarTint, 0, 44, { settings.avatarTint() }) {
+          settings.setAvatarTint(it)
+          host.onStyleChanged(false)
+          XgramUi.invalidateAll(context)
+        }
+        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 44, { settings.chatFabsAvatarShape() }) {
           settings.setChatFabsAvatarShape(it)
           XgramUi.invalidateAll(context)
         }
