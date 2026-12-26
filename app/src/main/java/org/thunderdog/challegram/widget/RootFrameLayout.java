@@ -171,7 +171,7 @@ public class RootFrameLayout extends FrameLayoutFix {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
       UI.setFullscreenIfNeeded(this);
       setOnApplyWindowInsetsListener((v, insets) -> {
-        processWindowInsets(insets, false);
+        processWindowInsets(com.fahadali.xgram.XgramTestKeyboard.apply(insets), false); // XGram: nothing changes unless it is being tested
         return insets.consumeSystemWindowInsets();
       });
     }
@@ -232,6 +232,12 @@ public class RootFrameLayout extends FrameLayoutFix {
         lastAction.cancel();
         lastAction = null;
       }
+      // XGram: from Android 11 on the keyboard and what makes room for it come in one layout pass, and the chat rides on the
+      // keyboard's animation from its first frame. Telegram X held back all drawing for 20 ms or more right there, on a busy
+      // phone a lot more, while the animation ran on: the keyboard and the chat hitched and then jumped
+      if (keyboardListener != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !com.fahadali.xgram.XgramTestKeyboard.holdsDrawing()) {
+        keyboardListener.onKeyboardStateChanged(isVisible);
+      } else
       if (keyboardListener != null) {
         ViewTreeObserver observer = getViewTreeObserver();
         observer.removeOnPreDrawListener(onPreDrawListener);
@@ -263,6 +269,11 @@ public class RootFrameLayout extends FrameLayoutFix {
         }
       }
     }
+  }
+
+  @Override
+  public boolean dispatchKeyEvent (android.view.KeyEvent event) {
+    return com.fahadali.xgram.XgramTestKeyboard.onKey(this, event) || super.dispatchKeyEvent(event);
   }
 
   @Override

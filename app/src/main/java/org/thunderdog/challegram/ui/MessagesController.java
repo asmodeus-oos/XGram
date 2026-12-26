@@ -10008,6 +10008,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     updateBottomBarStyle();
   }
 
+  private float xgramFieldReplyY;
+
   private void updateReplyView () {
     float y = -getReplyOffset();
     float offset = -getAttachedFilesOffset();
@@ -10033,9 +10035,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
         xgramPictures.applyPosition(y + keyboardOffset + xgramUndoOffset + (xgramUndoBar != null ? xgramUndoBar.visibleHeight() * barVisibility : 0f), barVisibility);
       }
     }
-    if (inputView != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      inputView.invalidate(); // XGram: the field's top corners follow the reply block
+    if (inputView != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (xgramImeOffset == 0f || xgramFieldReplyY != y)) {
+      inputView.invalidate(); // XGram: the field's top corners follow the reply block; a step of the keyboard only moves the field
     }
+    xgramFieldReplyY = y;
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
     checkScrollButtonOffsets();
     if (xgramImeOffset != 0f || xgramSearchRowAnimator != null || xgramIsPanelMoving()) {
@@ -13771,7 +13774,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   // corners, the overlays and the date strip (an invalidate). The rest (the side tabs laid out at their place, the
   // visible messages checked: the full onMessagesFrameChanged) runs once the bars rest, XGRAM_BARS_SETTLE_MS after their
   // last step (a single change too), or once the chat has focus when that is while it slides in.
-  private static final long XGRAM_BARS_SETTLE_MS = 48;
+  private static final long XGRAM_BARS_SETTLE_MS = 48, XGRAM_IME_SETTLE_MS = 600;
   private final Runnable xgramBarsSettled = this::xgramOnBarsSettled;
 
   private void xgramOnBarsMoved () {
@@ -13782,7 +13785,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (messagesView != null) {
       messagesView.invalidate();
       messagesView.removeCallbacks(xgramBarsSettled);
-      messagesView.postDelayed(xgramBarsSettled, XGRAM_BARS_SETTLE_MS);
+      // Riding on the keyboard the end comes by itself (updateReplyView): never in between, however slow the frames are
+      messagesView.postDelayed(xgramBarsSettled, xgramImeOffset != 0f && !xgramPanelSliding ? XGRAM_IME_SETTLE_MS : XGRAM_BARS_SETTLE_MS);
     }
   }
 
