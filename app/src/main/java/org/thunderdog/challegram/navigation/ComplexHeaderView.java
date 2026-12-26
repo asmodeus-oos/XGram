@@ -1447,7 +1447,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
       if (xgramSubIn < 1f && xgramOldSubtitle != null) {
         // XGram M3E: the outgoing subtitle fades out where it was
-        final float oldLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - xgramOldSubtitle.getWidth() * xgramSubtitleScale) / 2f, xgramS) : baseTextLeft + xgramBellDx;
+        final float oldLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - xgramOldSubtitle.getWidth() * xgramSubtitleScale) / 2f, xgramMoveF()) : baseTextLeft + xgramBellDx;
         xgramDrawOldSubtitle(c, oldLeft, baseSubtitleTop + dy, textAlpha * (1f - xgramSubIn) * xgramConnKeep, avatarExpandFactor, xgramCentered, xgramSubtitleScale);
       }
       if (trimmedSubtitle != null && xgramCentered) {

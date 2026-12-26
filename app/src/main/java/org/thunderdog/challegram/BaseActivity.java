@@ -3215,7 +3215,9 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
       PopupLayout window = windows.get(i);
       if (window.isBoundWindowShowing()) {
         if (byKeyPress && window.canHideKeyboard()) {
-          return commit || window.hideSoftwareKeyboard();
+          // XGram: true only when there was a keyboard to hide. With a field focused on the page behind a popup among the
+          // activity's views, Back did nothing at all up to Android 12
+          return window.hideSoftwareKeyboard();
         }
         if (byBackPress && window.performOnBackPressed(byHeaderBackPress, commit)) {
           return true;

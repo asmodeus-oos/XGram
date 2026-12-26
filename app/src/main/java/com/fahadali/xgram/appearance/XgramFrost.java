@@ -149,11 +149,11 @@ public final class XgramFrost {
 
   /**
    * A sheet with Frosted bars on opens among the page's own views, or there is nothing to see through it. Not over the
-   * keyboard: only a window of its own lies over that.
+   * keyboard or a round video in the corner: only a window of its own lies over those.
    */
   public static void openSheetInPage (@NonNull PopupLayout popup, @NonNull org.thunderdog.challegram.BaseActivity activity) {
-    if (!activity.isKeyboardVisible() && opensInPage(activity)) {
-      popup.setNeedRootInsets();
+    if (!activity.isKeyboardVisible() && activity.getRoundVideoController().getPipParentView() == null && opensInPage(activity)) {
+      popup.xgramSetSheetInRoot();
     }
   }
 

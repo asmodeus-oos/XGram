@@ -222,6 +222,14 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     return needRootInsets;
   }
 
+  private boolean xgramSheetInRoot;
+
+  /** XGram: a sheet among the activity's own views that behaves as in a window: no touch outside it reaches the page. */
+  public void xgramSetSheetInRoot () {
+    setNeedRootInsets();
+    this.xgramSheetInRoot = true;
+  }
+
   private boolean needFullScreen;
 
   public void setNeedFullScreen (boolean needFullScreen) {
@@ -1063,6 +1071,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
             xgramScrimPending = true;
           }
           return true;
+        }
+        if (xgramSheetInRoot && !isHidden && touchSectionProvider == null) {
+          return true; // still coming in, or one that doesn't close by a touch: the page behind it gets nothing
         }
         return !(touchSectionProvider == null || touchSectionProvider.shouldTouchOutside(e.getX(), e.getY()));
       }
