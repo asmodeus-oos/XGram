@@ -61,7 +61,7 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       CHECK_IN -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_CHECK_IN, R.id.btn_xgramCheckInTimer))
       LATER -> from.navigateTo(XgramLaterController(context, tdlib))
       SETTINGS -> XgramFeatureList.open(from, "SettingsHome")
-      CHAT_STYLE -> XgramFeatureList.open(from, "ChatLook")
+      CHAT_STYLE -> XgramFeatureList.open(from, "x:look/wallpaper")
       AVATAR_SHAPE -> XgramFeatureList.open(from, "AvatarCorners")
       CHAT_SWIPE -> XgramFeatureList.open(from, "ChatSwipe")
       GUIDE -> XgramFeatureList.open(from, "@GUIDE")

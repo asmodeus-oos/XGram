@@ -55,7 +55,7 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
 
   private static final Entry[] NOW = {
     new Entry(R.drawable.baseline_settings_24, R.string.XgramWnSettings, R.string.XgramWnSettingsText, "SettingsHome", true),
-    new Entry(R.drawable.baseline_image_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText, "ChatLook", false),
+    new Entry(R.drawable.baseline_image_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText, "x:look/wallpaper", false),
     new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, false),
     new Entry(R.drawable.baseline_add_24, R.string.XgramWnPictures, R.string.XgramWnPicturesText, null, false),
     new Entry(R.drawable.baseline_layers_24, R.string.XgramWnFrosted, R.string.XgramWnFrostedText, "FrostedBars", true),
@@ -67,7 +67,7 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
     new Entry(R.drawable.baseline_forum_24, R.string.XgramWnTopics, R.string.XgramWnTopicsText, null, false),
     new Entry(R.drawable.baseline_archive_24, R.string.XgramWnSwipe, R.string.XgramWnSwipeText, "ChatSwipe", false),
     new Entry(R.drawable.baseline_sync_24, R.string.XgramWnLoading, R.string.XgramWnLoadingText, "LoadingShapes", true),
-    new Entry(R.drawable.deproko_baseline_stickers_24, R.string.XgramWnStickers, R.string.XgramWnStickersText, "StickerNoPack", false),
+    new Entry(R.drawable.deproko_baseline_stickers_24, R.string.XgramWnStickers, R.string.XgramWnStickersText, "stickers/noPack", false),
     new Entry(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText, "@GUIDE", false)
   };
 
@@ -77,7 +77,7 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
     new Entry(R.drawable.baseline_grid_view_24, R.string.XgramWnGrid, R.string.XgramWnGridText, null, false),
     new Entry(R.drawable.baseline_music_note_24, R.string.XgramWnSing, R.string.XgramWnSingText, null, false),
     new Entry(R.drawable.baseline_videocam_24, R.string.XgramWnFrame, R.string.XgramWnFrameText, null, false),
-    new Entry(R.drawable.baseline_keyboard_24, R.string.XgramWnQuick, R.string.XgramWnQuickText, "QuickResults", false),
+    new Entry(R.drawable.baseline_keyboard_24, R.string.XgramWnQuick, R.string.XgramWnQuickText, "@QUICK_RESULTS", false),
     new Entry(R.drawable.baseline_link_24, R.string.XgramWnLinks, R.string.XgramWnLinksText, null, false),
     new Entry(R.drawable.baseline_star_24, R.string.XgramWnHoliday, R.string.XgramWnHolidayText, "Holiday", false)
   };
