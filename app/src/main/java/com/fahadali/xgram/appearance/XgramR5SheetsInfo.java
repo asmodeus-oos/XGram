@@ -164,6 +164,8 @@ public final class XgramR5SheetsInfo {
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .6f);
     return c.showPopup(title, true, Text.LINE_COUNT_UNLIMITED, (popupLayout, optionsLayout) -> {
       final Context context = optionsLayout.getContext();
+      XgramFrost.openSheetInPage(popupLayout, c.context());
+      optionsLayout.xgramSetSolid(false);
       final int width = XgramM3Sheets.sheetWidth(c.context().getControllerWidth(optionsLayout));
 
       LinearLayout list = new LinearLayout(context);
@@ -215,6 +217,8 @@ public final class XgramR5SheetsInfo {
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .6f);
     return c.showPopup(title, true, Text.LINE_COUNT_UNLIMITED, (popupLayout, optionsLayout) -> {
       final Context context = optionsLayout.getContext();
+      XgramFrost.openSheetInPage(popupLayout, c.context());
+      optionsLayout.xgramSetSolid(false);
       final int width = XgramM3Sheets.sheetWidth(c.context().getControllerWidth(optionsLayout));
 
       TextView textView = new NoScrollTextView(context);

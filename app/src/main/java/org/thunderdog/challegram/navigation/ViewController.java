@@ -3440,7 +3440,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     int totalHeight = 0;
 
     OptionsLayout optionsWrap = new OptionsLayout(context(), this, forcedTheme);
-    optionsWrap.xgramSetSolid();
+    optionsWrap.xgramSetSolid(true); // the wheels' sheets among them; one that isn't says so (XgramR5SheetsInfo)
     optionsWrap.xgramSetTitleStyle(xgramTitleTs);
     optionsWrap.setInfo(this, tdlib(), title, isTitle, maxLineCount);
     optionsWrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));

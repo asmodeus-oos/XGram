@@ -158,8 +158,8 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
   private boolean xgramSolid;
 
   /** Time and date wheels fade into the sheet's own color at their ends: no Frosted bars there. */
-  public void xgramSetSolid () {
-    this.xgramSolid = true;
+  public void xgramSetSolid (boolean solid) {
+    this.xgramSolid = solid;
   }
 
   private class XgramSheetBackground extends Drawable {
