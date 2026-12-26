@@ -62,7 +62,7 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       LATER -> from.navigateTo(XgramLaterController(context, tdlib))
       SETTINGS -> XgramFeatureList.open(from, "SettingsHome")
       CHAT_STYLE -> XgramFeatureList.open(from, "x:look/wallpaper")
-      AVATAR_SHAPE -> XgramFeatureList.open(from, "AvatarCorners")
+      AVATAR_SHAPE -> XgramFeatureList.open(from, "x:look/avatarShape,AvatarCorners")
       CHAT_SWIPE -> XgramFeatureList.open(from, "ChatSwipe")
       GUIDE -> XgramFeatureList.open(from, "@GUIDE")
     }

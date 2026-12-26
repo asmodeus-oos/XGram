@@ -1190,6 +1190,9 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   }
 
   public boolean useBubbles () {
+    if (controller().xgramInChatStyle()) {
+      return controller().xgramShowsBubbles(); // XGram: Chat style shows what its controls are about
+    }
     TdlibSettingsManager settings = controller().tdlib().settings();
     return (loader.isChannel() ? !settings.forcePlainModeInChannels() : settings.useBubbles()) || controller.inWallpaperMode();
   }

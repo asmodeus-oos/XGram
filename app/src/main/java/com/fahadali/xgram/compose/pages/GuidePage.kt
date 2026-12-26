@@ -102,10 +102,12 @@ import com.fahadali.xgram.appicons.XgramAppIconsController
 import com.fahadali.xgram.chats.XgramBookmarksController
 import com.fahadali.xgram.chats.XgramMessageMenuController
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.XgramChatStylePanel
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.compose.chatStyle
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.readVersions
 import com.fahadali.xgram.compose.ui.s
@@ -115,13 +117,13 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.guide.XgramFeatureList
 import com.fahadali.xgram.later.XgramLaterController
+import kotlin.math.abs
+import kotlin.math.floor
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.ui.SettingsFoldersController
-import kotlin.math.abs
-import kotlin.math.floor
 
 /*
  * Settings › Know XGram: short tours of what isn't found by looking, and under them everything XGram can do
@@ -168,7 +170,9 @@ private val TOURS = listOf(
     Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramColorSource)),
     Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, isThere = { !XgramSettings.instance().classicSettingsLayout() }, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramSettingsHome)),
     Step(R.drawable.baseline_sync_24, R.string.XgramGuideLook3, R.string.XgramGuideLook3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramLoadingShapes)),
-    Step(R.drawable.baseline_person_24, R.string.XgramGuideLook5, R.string.XgramGuideLook5Text, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramAvatarCorners)),
+    Step(R.drawable.baseline_person_24, R.string.XgramGuideLook5, R.string.XgramGuideLook5Text, show = {
+      if (XgramExpressive.isEnabled()) it.open(chatStyle(it.activity, it.tdlib, XgramChatStylePanel.AVATARS)) else it.open(XgramSettingsPages.open(it.activity, it.tdlib, XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramAvatarCorners))
+    }),
     Step(R.drawable.baseline_apps_24, R.string.XgramGuideLook4, R.string.XgramGuideLook4Text) { it.open(XgramAppIconsController(it.activity, it.tdlib)) }
   ),
   Tour("chats", R.drawable.baseline_archive_24, R.string.XgramGuideChats, XgramShapes.PENTAGON,

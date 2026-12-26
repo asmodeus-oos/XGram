@@ -23,6 +23,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -50,6 +51,8 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -84,9 +87,41 @@ internal fun AvatarShapeRow(shapes: ListItemShapes, onPick: (Int) -> Unit) {
   }
 }
 
+/** The same on Chat style's card, over a chat that shows it: the name of the picked one beside the title, small tiles without. */
+@Composable
+internal fun AvatarShapeStrip(onPick: (Int) -> Unit) {
+  val choices = remember { XgramAvatarShapes.withShapes(XgramSettings.AVATAR_CORNERS) }
+  var picked by remember { mutableIntStateOf(XgramSettings.instance().avatarCorners()) }
+  val state = rememberLazyListState(initialFirstVisibleItemIndex = (choices.indexOf(picked) - 2).coerceAtLeast(0))
+  Column(Modifier.fillMaxWidth()) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(s(R.string.XgramAvatarCorners), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+      Text(avatarShapeName(picked), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
+    LazyRow(
+      Modifier.fillMaxWidth().padding(top = 8.dp).xgramNoSwipeBack().selectableGroup(), state,
+      contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      items(choices.size, key = { choices[it] }) { i ->
+        AvatarShapeTile(choices[i], picked == choices[i], withName = false) {
+          picked = choices[i]
+          onPick(choices[i])
+        }
+      }
+    }
+  }
+}
+
+private fun avatarShapeName(corners: Int): String = when (corners) { // the ones that don't fit under a tile
+  -1 -> s(R.string.XgramAvatarTileTheme)
+  40 -> s(R.string.XgramAvatarTileSoft)
+  XgramAvatarShapes.EACH_ITS_OWN -> s(R.string.XgramAvatarTileMixed)
+  else -> XgramComposeBridge.avatarCornersName(corners)
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AvatarShapeTile(corners: Int, isPicked: Boolean, onPick: () -> Unit) {
+private fun AvatarShapeTile(corners: Int, isPicked: Boolean, withName: Boolean = true, onPick: () -> Unit) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val source = remember { MutableInteractionSource() }
@@ -100,14 +135,15 @@ private fun AvatarShapeTile(corners: Int, isPicked: Boolean, onPick: () -> Unit)
   val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
   Column(
     Modifier
-      .width(84.dp)
+      .width(if (withName) 84.dp else 68.dp)
       .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
       .background(container)
       .selectable(isPicked, source, ripple(), role = Role.RadioButton) {
         XgramHaptics.segmentTick(view)
         onPick()
       }
-      .padding(vertical = 12.dp),
+      .padding(vertical = if (withName) 12.dp else 10.dp)
+      .then(if (withName) Modifier else Modifier.semantics { contentDescription = avatarShapeName(corners) }),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Canvas(Modifier.size(44.dp)) {
@@ -136,13 +172,8 @@ private fun AvatarShapeTile(corners: Int, isPicked: Boolean, onPick: () -> Unit)
         }
       }
     }
-    Text(
-      when (corners) { // the ones that don't fit under a tile
-        -1 -> s(R.string.XgramAvatarTileTheme)
-        40 -> s(R.string.XgramAvatarTileSoft)
-        XgramAvatarShapes.EACH_ITS_OWN -> s(R.string.XgramAvatarTileMixed)
-        else -> XgramComposeBridge.avatarCornersName(corners)
-      }, style = MaterialTheme.typography.labelMedium,
+    if (withName) Text(
+      avatarShapeName(corners), style = MaterialTheme.typography.labelMedium,
       color = if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
       textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp, top = 6.dp, end = 4.dp)
     )

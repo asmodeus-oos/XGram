@@ -3556,6 +3556,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER && xgramWallpaperChatId() == 0;
   }
 
+  private boolean xgramPreviewPlain;
+
+  /** Chat style: its chat has bubbles now; plain messages while one of its controls is about those. */
+  public boolean xgramShowsBubbles () {
+    return !xgramPreviewPlain;
+  }
+
+  private void xgramShowBubbles (boolean bubbles) {
+    if (xgramPreviewPlain == bubbles) {
+      xgramPreviewPlain = !bubbles;
+      manager.loadPreview(); // made again: a message is laid out for one or the other
+      if (wallpaperView != null) {
+        wallpaperView.invalidate();
+      }
+      messagesView.invalidate();
+      updateShadowColor();
+      xgramPreviewToBottom();
+    }
+  }
+
   private void xgramOnStyleChanged (boolean reload) {
     manager.onUpdateTextSize();
     manager.rebuildLayouts();
@@ -3567,10 +3587,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void xgramMakeStylePanel (Context context) {
     xgramStyleWallpapers = new WallpaperAdapter(this, ThemeManager.instance().currentTheme(false).getId());
-    xgramStylePanel = new com.fahadali.xgram.compose.XgramChatStylePanel(context, new com.fahadali.xgram.compose.XgramChatStylePanel.Host() {
+    xgramPreviewPlain = xgramInChatStyle() && xgramStyleTool != com.fahadali.xgram.compose.XgramChatStylePanel.WALLPAPER && !tdlib.settings().useBubbles();
+    xgramStylePanel = new com.fahadali.xgram.compose.XgramChatStylePanel(context, tdlib, new com.fahadali.xgram.compose.XgramChatStylePanel.Host() {
       @Override
       public void onStyleChanged (boolean reload) {
         xgramOnStyleChanged(reload);
+      }
+
+      @Override
+      public void onPreviewBubbles (boolean bubbles) {
+        xgramShowBubbles(bubbles);
       }
 
       @Override

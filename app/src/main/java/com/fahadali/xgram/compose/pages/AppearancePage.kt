@@ -22,11 +22,11 @@ import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramAmoled
+import com.fahadali.xgram.appearance.XgramAppSize
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramFestive
-import com.fahadali.xgram.appearance.XgramFrost
-import com.fahadali.xgram.appearance.XgramAppSize
 import com.fahadali.xgram.appearance.XgramFonts
+import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramIconPacksController
 import com.fahadali.xgram.appearance.XgramMaterialYou
@@ -37,8 +37,10 @@ import com.fahadali.xgram.appicons.XgramAppIconsController
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.XgramChatStylePanel
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.compose.chatStyle
 import com.fahadali.xgram.compose.theme.XgramFontFamilies
 import com.fahadali.xgram.compose.ui.GroupScope
 import com.fahadali.xgram.compose.ui.PageScope
@@ -46,7 +48,6 @@ import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import org.thunderdog.challegram.R
-import org.thunderdog.challegram.ui.MessagesController
 import org.thunderdog.challegram.ui.SettingsCloudEmojiController
 import org.thunderdog.challegram.ui.SettingsThemeController
 import org.thunderdog.challegram.unsorted.Settings
@@ -226,52 +227,43 @@ fun AppearancePage() {
     group {
       // The wallpaper and what messages look like, over a chat that shows it: one page (XgramChatStylePanel)
       link(R.id.btn_xgramChatLook, s(R.string.XgramChatStyle), s(R.string.XgramChatStyleSub)) {
-        val c = MessagesController(host.activity, host.tdlib)
-        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
-        host.open(c)
+        host.open(chatStyle(host.activity, host.tdlib, XgramChatStylePanel.WALLPAPER))
       }
-      switch(
-        R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
-        checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
-      ) {
-        host.tdlib.settings().setChatStyle(
-          if (it) org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES else org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN
-        )
-      }
-      switch(
-        R.id.btn_xgramBubblesChannels, s(R.string.XgramBubblesChannels),
-        checked = !host.tdlib.settings().forcePlainModeInChannels()
-      ) {
-        host.tdlib.settings().setForcePlainModeInChannels(!it)
-      }
-      // How a message shows its time (they were on Chats and messages › Details)
-      switch(R.id.btn_xgramShowSeconds, s(R.string.XgramShowSeconds), s(R.string.XgramShowSecondsSub), checked = settings.showSeconds()) {
-        settings.setShowSeconds(it)
-      }
-      switch(R.id.btn_xgramHideMediaTime, s(R.string.XgramHideMediaTime), s(R.string.XgramHideMediaTimeSub), checked = settings.hideMediaTime()) {
-        settings.setHideMediaTime(it)
-        XgramUi.invalidateAll(host.activity)
-      }
-      switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
-        settings.setPlainTimeAtBottom(it)
-      }
-      custom("avatar_shape", R.id.btn_xgramAvatarCorners) { shapes ->
-        com.fahadali.xgram.compose.ui.AvatarShapeRow(shapes) {
-          settings.setAvatarCorners(it)
-          // Redraw every avatar on screen now (lists only redraw rows when scrolled otherwise).
-          XgramUi.invalidateAll(host.activity)
-        }
-      }
-      // The chat's floating buttons in the avatars' shape: only Expressive design draws them as M3 FABs. Open chats
-      // (the other pane) redraw now; their buttons take the shape before they draw (CircleButton.draw).
-      if (expressiveOn) {
+      if (!expressiveOn) {
         switch(
-          R.id.btn_xgramChatFabsAvatarShape, s(R.string.XgramChatFabsAvatarShape), s(R.string.XgramChatFabsAvatarShapeSub),
-          checked = settings.chatFabsAvatarShape()
+          R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
+          checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
         ) {
-          settings.setChatFabsAvatarShape(it)
+          host.tdlib.settings().setChatStyle(
+            if (it) org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES else org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN
+          )
+        }
+        switch(
+          R.id.btn_xgramBubblesChannels, s(R.string.XgramBubblesChannels),
+          checked = !host.tdlib.settings().forcePlainModeInChannels()
+        ) {
+          host.tdlib.settings().setForcePlainModeInChannels(!it)
+        }
+        // How a message shows its time (they were on Chats and messages › Details)
+        switch(R.id.btn_xgramShowSeconds, s(R.string.XgramShowSeconds), s(R.string.XgramShowSecondsSub), checked = settings.showSeconds()) {
+          settings.setShowSeconds(it)
+        }
+        switch(R.id.btn_xgramHideMediaTime, s(R.string.XgramHideMediaTime), s(R.string.XgramHideMediaTimeSub), checked = settings.hideMediaTime()) {
+          settings.setHideMediaTime(it)
           XgramUi.invalidateAll(host.activity)
         }
+        switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
+          settings.setPlainTimeAtBottom(it)
+        }
+        custom("avatar_shape", R.id.btn_xgramAvatarCorners) { shapes ->
+          com.fahadali.xgram.compose.ui.AvatarShapeRow(shapes) {
+            settings.setAvatarCorners(it)
+            // Redraw every avatar on screen now (lists only redraw rows when scrolled otherwise).
+            XgramUi.invalidateAll(host.activity)
+          }
+        }
+      }
+      if (expressiveOn) {
         // A bot button's leading emoji as a Material icon: the icon slot is the same either way (XgramBotButtonLabel),
         // so open chats only need a redraw
         switch(

@@ -134,7 +134,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllMessages7, R.string.XgramAllMessages7Text, "TextSelectDrag"),
       Feature(R.drawable.baseline_replay_24, R.string.XgramAllMessages8, R.string.XgramAllMessages8Text, "MessageMenu"),
       Feature(R.drawable.baseline_info_24, R.string.XgramAllMessages9, R.string.XgramAllMessages9Text, "TapTimeDetails"),
-      Feature(R.drawable.baseline_access_time_24, R.string.XgramAllMessages10, R.string.XgramAllMessages10Text, "ShowSeconds"),
+      Feature(R.drawable.baseline_access_time_24, R.string.XgramAllMessages10, R.string.XgramAllMessages10Text, "x:look/seconds,ShowSeconds"),
       Feature(R.drawable.baseline_forward_24, R.string.XgramAllMessages11, R.string.XgramAllMessages11Text, "ForwardSender"),
       Feature(R.drawable.baseline_auto_awesome_24, R.string.XgramAllMessages12, R.string.XgramAllMessages12Text, "AiTools"),
       Feature(R.drawable.baseline_delete_sweep_24, R.string.XgramAllMessages13, R.string.XgramAllMessages13Text),
@@ -191,7 +191,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_file_download_24, R.string.XgramAllStickers5, R.string.XgramAllStickers5Text),
       Feature(R.drawable.baseline_emoticon_outline_24, R.string.XgramAllStickers6, R.string.XgramAllStickers6Text, "EmojiSet"),
       Feature(R.drawable.baseline_gesture_24, R.string.XgramAllStickers7, R.string.XgramAllStickers7Text, "EmojiCategorySwipe"),
-      Feature(R.drawable.baseline_access_time_24, R.string.XgramAllStickers8, R.string.XgramAllStickers8Text, "HideMediaTime")
+      Feature(R.drawable.baseline_access_time_24, R.string.XgramAllStickers8, R.string.XgramAllStickers8Text, "x:look/hideMediaTime,HideMediaTime")
     )),
     Group("sound", R.drawable.baseline_music_note_24, R.string.XgramAllSound, XgramShapes.SUNNY, listOf(
       Feature(R.drawable.baseline_music_note_24, R.string.XgramAllSound1, R.string.XgramAllSound1Text, "ui/playerLyrics"),
@@ -219,7 +219,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook2, R.string.XgramAllLook2Text, "MaterialYou,ColorSource"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllLook3, R.string.XgramAllLook3Text, "x:look/wallpaper"),
       Feature(R.drawable.baseline_layers_24, R.string.XgramAllLook4, R.string.XgramAllLook4Text, "FrostedBars", expressiveOnly = true),
-      Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "AvatarCorners"),
+      Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "x:look/avatarShape,AvatarCorners"),
       Feature(R.drawable.baseline_settings_24, R.string.XgramAllLook6, R.string.XgramAllLook6Text, "SettingsHome", expressiveOnly = true),
       Feature(R.drawable.baseline_sync_24, R.string.XgramAllLook7, R.string.XgramAllLook7Text, "LoadingShapes", expressiveOnly = true),
       Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "PureBlack", expressiveOnly = true),

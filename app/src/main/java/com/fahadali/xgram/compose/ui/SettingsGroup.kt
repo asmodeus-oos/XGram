@@ -428,7 +428,7 @@ private fun InfoRow(
  * label doesn't fit a quarter of the row (the Fold's cover screen, large text): "Compact" was cut there.
  */
 @Composable
-private fun ConnectedButtons(modifier: Modifier, buttons: @Composable () -> Unit) {
+internal fun ConnectedButtons(modifier: Modifier, buttons: @Composable () -> Unit) {
   val space = ButtonGroupDefaults.ConnectedSpaceBetween
   Layout(buttons, modifier) { measurables, constraints ->
     val count = measurables.size

@@ -52,7 +52,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, true),
     new Entry(R.drawable.baseline_add_24, R.string.XgramWnPictures, R.string.XgramWnPicturesText, null, false),
     new Entry(R.drawable.baseline_layers_24, R.string.XgramWnFrosted, R.string.XgramWnFrostedText, "FrostedBars", true),
-    new Entry(R.drawable.baseline_person_24, R.string.XgramWnShapes, R.string.XgramWnShapesText, "AvatarCorners", false),
+    new Entry(R.drawable.baseline_person_24, R.string.XgramWnShapes, R.string.XgramWnShapesText, "x:look/avatarShape,AvatarCorners", false),
     new Entry(R.drawable.baseline_drag_handle_24, R.string.XgramWnMenus, R.string.XgramWnMenusText, "MessageMenu", false),
     new Entry(R.drawable.baseline_gesture_24, R.string.XgramWnHold, R.string.XgramWnHoldText, null, false),
     new Entry(R.drawable.baseline_poll_24, R.string.XgramWnAttach, R.string.XgramWnAttachText, "AttachTabs", false),

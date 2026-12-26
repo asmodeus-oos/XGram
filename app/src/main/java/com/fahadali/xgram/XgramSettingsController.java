@@ -1131,18 +1131,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderMessagesAvatars));
     List<ListItem> chats = new ArrayList<>();
     chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatStyle, R.string.XgramChatStyleSub)); // the wallpaper too
-    chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
-    chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
-    // How a message shows its time
-    chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
-    chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
-    chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
-    chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
     if (expressive) {
-      // XGram M3E: the chat's floating buttons in the avatars' shape (only Expressive design draws them as M3 FABs)
-      chats.add(toggle(R.id.btn_xgramChatFabsAvatarShape, R.string.XgramChatFabsAvatarShape, R.string.XgramChatFabsAvatarShapeSub));
+      // Bubbles, the avatars and the time are on Chat style, over a chat that shows them (XgramChatStylePanel).
       // XGram M3E: a bot button's leading emoji as a Material icon (only Expressive design draws M3 bot buttons)
       chats.add(toggle(R.id.btn_xgramBotButtonIcons, R.string.XgramBotButtonIcons, R.string.XgramBotButtonIconsSub));
+    } else {
+      chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
+      chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
+      // How a message shows its time
+      chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
+      chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
+      chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
+      chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
     }
     addRows(items, chats.toArray(new ListItem[0]));
 

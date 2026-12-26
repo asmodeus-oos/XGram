@@ -197,13 +197,17 @@
   <string name="XgramAllChatsLabel">Show All chats label</string>
   <!-- Appearance: the wallpaper and what messages look like, on one page over a chat -->
   <string name="XgramChatStyle">Chat style</string>
-  <string name="XgramChatStyleSub">Wallpaper, sizes, bubbles, avatars</string>
+  <string name="XgramChatStyleSub">Wallpaper, sizes, bubbles, avatars, time</string>
   <!-- Two messages in a row in the chat that shows the style -->
   <string name="XgramStyleDemoFirst">Did you change the wallpaper?</string>
   <string name="XgramStyleDemoSecond">Looks good!</string>
   <string name="XgramStyleSizes">Sizes</string>
   <string name="XgramStyleBubbles">Bubbles</string>
   <string name="XgramStyleAvatars">Avatars</string>
+  <string name="XgramStyleTime">Time</string>
+  <string name="XgramStyleInChats">In chats</string>
+  <string name="XgramStyleInChannels">In channels</string>
+  <string name="XgramStylePlainTimeInfo">Messages without bubbles show it at the end, with the views</string>
   <string name="XgramTextSize">Text size</string>
   <!-- Sizes: what each slider is for -->
   <string name="XgramStyleText">Text</string>

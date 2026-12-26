@@ -15,14 +15,15 @@ import com.fahadali.xgram.XgramSearchHit
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.appearance.XgramColorSource
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.compose.XgramComposeController
+import com.fahadali.xgram.compose.chatStyle
 import com.fahadali.xgram.compose.XgramChatStylePanel
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.navigation.ViewController
-import org.thunderdog.challegram.ui.MessagesController
 
 /**
  * The XGram part of the settings search. Its rows are read from XGram's own page lists when the index is built
@@ -210,11 +211,7 @@ internal object XgramSearchIndex {
     val pathParts = listOf(Lang.getString(R.string.XgramAppearance), Lang.getString(R.string.XgramChatStyle))
     val path = Lang.getString(R.string.XgramSettingsSearchPath, pathParts[0], pathParts[1])
     fun item(name: String, title: Int, words: IntArray, tool: Int): Item {
-      val open: (ViewController<*>) -> ViewController<*> = { from ->
-        val c = MessagesController(from.context(), from.tdlib())
-        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null).also { it.xgramStyleTool = tool })
-        c
-      }
+      val open: (ViewController<*>) -> ViewController<*> = { from -> chatStyle(from.context(), from.tdlib(), tool) }
       val text = Lang.getString(title)
       // The page's row on Appearance stands for them: without a page to open, a result points at it
       return Item(
@@ -234,6 +231,14 @@ internal object XgramSearchIndex {
       item("bubbleTail", R.string.XgramBubbleTail, bubbles, XgramChatStylePanel.BUBBLES),
       item("avatarAtLast", R.string.XgramAvatarAtLast, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS),
       item("avatarInline", R.string.XgramAvatarInline, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS)
+    ) + if (!XgramExpressive.isEnabled()) emptyList() else listOf( // in the classic look they are rows of Appearance
+      item("bubblesChats", R.string.XgramBubblesChats, bubbles, XgramChatStylePanel.BUBBLES),
+      item("bubblesChannels", R.string.XgramBubblesChannels, bubbles, XgramChatStylePanel.BUBBLES),
+      item("avatarShape", R.string.XgramAvatarCorners, intArrayOf(R.string.XgramSearchKwAvatarShape), XgramChatStylePanel.AVATARS),
+      item("buttonShape", R.string.XgramChatFabsAvatarShape, intArrayOf(R.string.XgramSearchKwAvatarShape), XgramChatStylePanel.AVATARS),
+      item("seconds", R.string.XgramShowSeconds, intArrayOf(), XgramChatStylePanel.TIME),
+      item("hideMediaTime", R.string.XgramHideMediaTime, intArrayOf(), XgramChatStylePanel.TIME),
+      item("timeAtBottom", R.string.XgramPlainTimeBottom, intArrayOf(), XgramChatStylePanel.TIME)
     )
   }
 }
