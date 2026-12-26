@@ -968,13 +968,22 @@ internal fun Modifier.pageSurface(shape: Shape, color: Color): Modifier {
   return this then EditorSurface(shape, color, 0f, if (XgramFrost.on(view.context)) view else null, view)
 }
 
-private data class EditorSurface(val shape: Shape, val color: Color, val coat: Float, val glass: View?, val view: View) : ModifierNodeElement<EditorSurfaceNode>() {
+/** On a page that is all Compose: over a part of the same view, which [behind] draws ([com.fahadali.xgram.compose.ui.FrostPage]). */
+@Composable
+internal fun Modifier.surfaceOver(behind: XgramFrost.Backdrop, shape: Shape, color: Color): Modifier {
+  val view = LocalView.current
+  return this then EditorSurface(shape, color, 0f, view, view, behind)
+}
+
+private data class EditorSurface(
+  val shape: Shape, val color: Color, val coat: Float, val glass: View?, val view: View, val behind: XgramFrost.Backdrop? = null
+) : ModifierNodeElement<EditorSurfaceNode>() {
   override fun create() = EditorSurfaceNode(this)
 
   override fun update(node: EditorSurfaceNode) {
     val before = node.spec
     node.spec = this
-    if (before.glass !== glass || before.view !== view || before.coat != coat) {
+    if (before.glass !== glass || before.view !== view || before.coat != coat || before.behind !== behind) {
       node.renew()
     }
   }
@@ -997,7 +1006,13 @@ private class EditorSurfaceNode(var spec: EditorSurface) : Modifier.Node(), Draw
     // Drawn again as soon as what is behind it is there, or lies elsewhere: Compose keeps its drawing otherwise
     panel = spec.glass?.let {
       val panel = XgramFrost.Panel(spec.view)
-      (if (it === spec.view) panel.asMenu() else panel.overMedia(it, spec.coat)).calm(60L).onRedraw { if (isAttached) invalidateDraw() }
+      val behind = spec.behind
+      if (behind != null) {
+        panel.behind(behind) // a list under the finger: looked at on every frame
+      } else {
+        (if (it === spec.view) panel.asMenu() else panel.overMedia(it, spec.coat)).calm(60L)
+      }
+      panel.onRedraw { if (isAttached) invalidateDraw() }
     }
   }
 

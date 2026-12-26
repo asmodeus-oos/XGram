@@ -54,8 +54,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -89,6 +89,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -113,7 +114,11 @@ import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.compose.ui.FrostPage
+import com.fahadali.xgram.compose.ui.frostSource
+import com.fahadali.xgram.compose.ui.frosted
 import com.fahadali.xgram.compose.ui.menuContainerColor
+import com.fahadali.xgram.compose.ui.rememberFrostPage
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
@@ -212,11 +217,12 @@ private fun XDriveScreen(folderId: String?) {
         rest // words go into the message box as usual
       }
     }
+    val frost = rememberFrostPage() // Frosted bars: what floats over the list lets it shine through
     Box(Modifier.fillMaxSize().then(receiver).onPlaced { state.root = it }) {
       Column(Modifier.fillMaxSize()) {
         TopBar(state, Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) })
         if (folderId == null) KindChips(state)
-        XDriveList(state, Modifier.weight(1f).fillMaxWidth().nestedScroll(hidesKeyboard))
+        XDriveList(state, Modifier.weight(1f).fillMaxWidth().nestedScroll(hidesKeyboard).frostSource(frost, cs.surfaceContainer))
       }
 
       // The message box, as a chat's: a note is written and saved right here
@@ -229,7 +235,7 @@ private fun XDriveScreen(folderId: String?) {
         enter = slideInVertically(motion.defaultSpatialSpec()) { it } + fadeIn(motion.defaultEffectsSpec()),
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it } + fadeOut(motion.defaultEffectsSpec())
       ) {
-        NoteBox(state, boxInset)
+        NoteBox(state, boxInset, frost)
       }
 
       // New: a note, photos and videos, files, a folder (into the folder shown); a scrim under it while open
@@ -248,7 +254,7 @@ private fun XDriveScreen(folderId: String?) {
         enter = slideInVertically(motion.defaultSpatialSpec()) { it * 2 } + fadeIn(motion.defaultEffectsSpec()),
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it * 2 } + fadeOut(motion.defaultEffectsSpec())
       ) {
-        SelectionToolbar(state)
+        SelectionToolbar(state, frost)
       }
 
       // Above the button or the toolbar, whichever is there
@@ -261,7 +267,7 @@ private fun XDriveScreen(folderId: String?) {
         enter = slideInVertically(motion.defaultSpatialSpec()) { it },
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it }
       ) {
-        DropDock(state, bottomInset)
+        DropDock(state, bottomInset, frost)
       }
       DragGhost(state)
 
@@ -485,7 +491,7 @@ private fun KindChips(state: XDriveState) {
  * that comes in at its end ([XDriveState.sendNote]). The list fades out under it.
  */
 @Composable
-private fun NoteBox(state: XDriveState, bottomInset: Dp) {
+private fun NoteBox(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
   val cs = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val motion = MaterialTheme.motionScheme
@@ -494,11 +500,15 @@ private fun NoteBox(state: XDriveState, bottomInset: Dp) {
   DisposableEffect(state) { onDispose { state.writing = false } }
   LaunchedEffect(state) { snapshotFlow { state.note.text.toString() }.collect { XDriveDrafts.put(state.tdlib, state.folderId, it) } }
   Box(
-    // Solid from the box's top (24dp down), whatever its height: what is under it showed beside it, next to the button
-    Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer), startY = 0f, endY = with(LocalDensity.current) { 24.dp.toPx() }))
+    // Solid from the box's top (24dp down), whatever its height: what is under it showed beside it, next to the button. With
+    // Frosted bars the list goes on under the box, as a chat does, and only fades a little towards the edge
+    Modifier.fillMaxWidth().background(
+      if (frost != null) Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer.copy(alpha = .7f)))
+      else Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer), startY = 0f, endY = with(LocalDensity.current) { 24.dp.toPx() })
+    )
       .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp + bottomInset)
   ) {
-    Row(Modifier.fillMaxWidth().background(cs.surfaceContainerHighest, RoundedCornerShape(28.dp)).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {
+    Row(Modifier.fillMaxWidth().frosted(frost, RoundedCornerShape(28.dp), cs.surfaceContainerHighest).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {
       BasicTextField(
         state = state.note,
         textStyle = type.bodyLarge.copy(color = cs.onSurface),
@@ -608,7 +618,7 @@ private fun NewMenu(state: XDriveState, modifier: Modifier) {
  * folder, show in the chat) by name in its menu.
  */
 @Composable
-private fun SelectionToolbar(state: XDriveState) {
+private fun SelectionToolbar(state: XDriveState, frost: FrostPage?) {
   val host = state.host
   val controller = host.controller
   // As it was while the toolbar slides away
@@ -619,7 +629,13 @@ private fun SelectionToolbar(state: XDriveState) {
   val hasWords = remember(list) { list.any { XDriveItems.wordsOf(it) != null } }
   val hasFiles = remember(list) { list.any { XDriveActions.canSaveToPhone(it) } }
   var menu by remember { mutableStateOf(false) }
-  HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()) {
+  val colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
+  HorizontalFloatingToolbar(
+    expanded = true,
+    colors = if (frost != null) FloatingToolbarDefaults.vibrantFloatingToolbarColors(toolbarContainerColor = Color.Transparent) else colors,
+    expandedShadowElevation = if (frost != null) 0.dp else FloatingToolbarDefaults.ContainerExpandedElevation,
+    modifier = if (frost != null) Modifier.frosted(frost, CircleShape, MaterialTheme.colorScheme.primaryContainer) else Modifier
+  ) {
     IconButton(onClick = { state.chooseFolderFor(list) }) {
       Icon(tgxIcon(R.drawable.baseline_folder_24), contentDescription = str(R.string.XgramXDriveMoveTo))
     }

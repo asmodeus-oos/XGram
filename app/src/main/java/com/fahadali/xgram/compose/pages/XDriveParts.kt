@@ -119,7 +119,9 @@ import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
+import com.fahadali.xgram.compose.ui.FrostPage
 import com.fahadali.xgram.compose.ui.SlideMenuRows
+import com.fahadali.xgram.compose.ui.frosted
 import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -643,7 +645,7 @@ private val DOCK_BELOW = 40.dp
  * that scroll sideways (by themselves while the finger rests near an edge).
  */
 @Composable
-internal fun DropDock(state: XDriveState, bottomInset: Dp) {
+internal fun DropDock(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
   val folders = state.folders
   // Kept as it was while the dock slides away: the drag has no items by then
   val inFolder = remember { state.drag.items.any { state.index.folderOf(it.id) != null } }
@@ -683,13 +685,13 @@ internal fun DropDock(state: XDriveState, bottomInset: Dp) {
   }
   Surface(
     shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    shadowElevation = 12.dp,
+    color = if (frost != null) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
+    shadowElevation = if (frost != null) 0.dp else 12.dp,
     // It reaches below the screen: its spring rises past its place, and no gap may open under it
     modifier = Modifier.fillMaxWidth().offset(y = DOCK_BELOW).onGloballyPositioned { c ->
       val root = state.root
       if (root != null && root.isAttached && c.isAttached) state.dockBounds = root.localBoundingBoxOf(c, clipBounds = false)
-    }
+    }.then(if (frost != null) Modifier.frosted(frost, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), MaterialTheme.colorScheme.surfaceContainerHigh) else Modifier)
   ) {
     Column(Modifier.padding(top = 18.dp, bottom = 18.dp + bottomInset + DOCK_BELOW)) {
       Text(str(R.string.XgramXDriveDropHere), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 20.dp, bottom = 12.dp))
