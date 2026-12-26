@@ -136,8 +136,8 @@ internal fun GuideDialScene(playing: Boolean, container: Color, modifier: Modifi
       contentAlignment = Alignment.CenterStart
     ) {
       val style = MaterialTheme.typography.bodyLarge
-      Text(message, style = style, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = 1f - sent.value.coerceIn(0f, 1f) })
-      Text(s(R.string.Message), style = style, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = sent.value.coerceIn(0f, 1f) })
+      Text(message, style = style, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = (1f - sent.value * 2f).coerceIn(0f, 1f) })
+      Text(s(R.string.Message), style = style, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = (sent.value * 2f - 1f).coerceIn(0f, 1f) })
     }
     Column(
       Modifier.align(Alignment.BottomEnd).padding(start = 32.dp, end = 14.dp, bottom = 24.dp + button)
@@ -148,8 +148,7 @@ internal fun GuideDialScene(playing: Boolean, container: Color, modifier: Modifi
           transformOrigin = TransformOrigin(if (rtl) 0f else 1f, 1f)
         }
         .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 6.dp, bottomStart = 20.dp)).background(cs.primary)
-        .padding(horizontal = 16.dp, vertical = 10.dp),
-      horizontalAlignment = Alignment.End
+        .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
       val time = remember(dial) { dial.option(PICKED) }
       Text(message, style = MaterialTheme.typography.titleMedium, color = cs.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)

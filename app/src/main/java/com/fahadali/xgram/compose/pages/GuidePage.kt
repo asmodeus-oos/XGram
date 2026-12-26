@@ -254,7 +254,7 @@ private fun TourCarousel(tours: List<Tour>, onOpen: (Tour) -> Unit) {
       modifier = Modifier.fillMaxWidth().height(232.dp),
       itemSpacing = 8.dp,
       minSmallItemWidth = 48.dp,
-      maxSmallItemWidth = 64.dp,
+      maxSmallItemWidth = NARROW,
       contentPadding = PaddingValues(horizontal = 16.dp)
     ) { index ->
       TourCard(tours[index], look(index), Modifier.maskClip(shape), carouselItemDrawInfo) { onOpen(tours[index]) }
@@ -273,6 +273,12 @@ private fun Modifier.bleed(side: Dp): Modifier = layout { measurable, constraint
 /** How far a card is open: 1 at its full width, 0 as the carousel's narrow edge. */
 private fun openness(info: CarouselItemDrawInfo): Float =
   if (info.maxSize <= info.minSize) 1f else ((info.size - info.minSize) / (info.maxSize - info.minSize)).coerceIn(0f, 1f)
+
+/** 1 while the card is a narrow edge ([NARROW] or less), 0 when it is open: its smallest size is only reached off the screen. */
+private fun narrowness(info: CarouselItemDrawInfo, narrow: Float): Float =
+  if (info.maxSize <= narrow) 0f else (1f - (info.size - narrow) / (info.maxSize - narrow)).coerceIn(0f, 1f)
+
+private val NARROW = 64.dp
 
 @Composable
 private fun TourCard(tour: Tour, look: Look, modifier: Modifier, info: CarouselItemDrawInfo, onClick: () -> Unit) {
@@ -301,7 +307,7 @@ private fun TourCard(tour: Tour, look: Look, modifier: Modifier, info: CarouselI
         .padding(start = 18.dp, top = 18.dp)
         .size(52.dp)
         .graphicsLayer {
-          val rest = 1f - openness(info)
+          val rest = narrowness(info, NARROW.toPx())
           translationX = (info.maskRect.center.x - 44.dp.toPx()) * rest
           scaleX = 1f - .3f * rest
           scaleY = scaleX
@@ -389,8 +395,8 @@ fun GuideTourPage() {
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-      IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack)) }
-      Text(s(tour.title), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp, end = 16.dp).semantics { heading() })
+      IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack), tint = cs.onSurface) }
+      Text(s(tour.title), style = MaterialTheme.typography.titleLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp, end = 16.dp).semantics { heading() })
     }
     LinearWavyProgressIndicator(
       progress = { (pager.position() + 1f) / steps.size },

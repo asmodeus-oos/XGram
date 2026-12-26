@@ -783,6 +783,15 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     return Math.max(0f, Math.min(1f, scaleFactor));
   }
 
+  /**
+   * How far the photo is on its way to the middle, and the texts to the side: later than the header grows. On straight
+   * lines the photo ran over the name half way. Now the name goes down beside it first, and is below it from there on.
+   */
+  private float xgramMoveF () {
+    final float t = (xgramS() - .26f) / .74f;
+    return t <= 0f ? 0f : (float) Math.pow(t, 1.25);
+  }
+
   private boolean xgramWide () {
     return xgramCentered() && xgramS() >= .5f;
   }
@@ -848,7 +857,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   private void layoutReceiver () {
     if (xgramCentered()) {
-      float s = xgramS();
+      float s = xgramMoveF();
       float collapsedRadius = Screen.dp(getBaseAvatarRadiusDp());
       float collapsedX = innerLeftMargin + Screen.dp(4f) + collapsedRadius;
       float collapsedY = currentHeaderOffset + HeaderView.getSize(false) / 2;
@@ -1318,11 +1327,12 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         // 6dp gap (its width is in additionalTextEndPadding, with a scam / fake mark's), the verify and mute icons
         float titleBlock = trimmedTitle != null ? (xgramTextWidth(trimmedTitle, xgramOtherTitle) + getTextOffsetLeft() + getTextOffsetRight() + additionalTextEndPadding +
           (emojiStatusHelper.needDrawEmojiStatus() ? Screen.dp(6f) : 0)) * textScaleFactor : 0f;
-        baseTextLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - titleBlock) / 2f, xgramS);
+        final float xgramMove = xgramMoveF();
+        baseTextLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - titleBlock) / 2f, xgramMove);
         baseTitleTop = MathUtils.fromTo(baseTitleTop, currentHeaderOffset + Screen.dp(168f), xgramS);
         xgramSubtitleScale = MathUtils.fromTo(1f, XGRAM_SUBTITLE_SCALE, xgramS);
         float subtitleWidth = trimmedSubtitle != null ? xgramTextWidth(trimmedSubtitle, xgramOtherSubtitle) * xgramSubtitleScale : 0f;
-        xgramSubtitleLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - subtitleWidth) / 2f, xgramS);
+        xgramSubtitleLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - subtitleWidth) / 2f, xgramMove);
         baseSubtitleTop = MathUtils.fromTo(baseSubtitleTop, currentHeaderOffset + Screen.dp(202f), xgramS);
       } else if (scaleFactor != 0f) {
         baseTextLeft += -Screen.dp(11f) * scaleFactor;
