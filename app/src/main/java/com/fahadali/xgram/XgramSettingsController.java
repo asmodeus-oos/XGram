@@ -1185,8 +1185,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (com.fahadali.xgram.appearance.XgramOwnFonts.isAvailable()) {
         if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // there, they are tiles in the row of fonts
           text.add(link(R.id.btn_xgramFontAdd, 0, R.string.XgramFontAdd, R.string.XgramFontAddSub)); // your own: it is in the list of fonts then
-          if (!removableFonts().isEmpty()) {
-            text.add(link(R.id.btn_xgramFontRemove, R.string.XgramFontRemoveOne));
+          final StringBuilder own = new StringBuilder();
+          for (com.fahadali.xgram.appearance.XgramOwnFonts.Family family : removableFonts()) {
+            own.append(own.length() > 0 ? Lang.getConcatSeparator() : "").append(family.name);
+          }
+          if (own.length() > 0) {
+            text.add(link(R.id.btn_xgramFontRemove, R.string.XgramFontRemoveOne).setStringValue(own.toString()));
           }
         }
       }
