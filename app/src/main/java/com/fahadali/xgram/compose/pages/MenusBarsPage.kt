@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -166,7 +167,7 @@ private fun MenuPreview(isCompact: Boolean, isShort: Boolean, isFrosted: Boolean
         if (compact) {
           Menu(
             isShort,
-            Modifier.padding(start = 28.dp, top = 84.dp).width(212.dp).glass(page, root, RoundedCornerShape(20.dp), isFrosted, scheme.surfaceContainer, .76f)
+            Modifier.padding(start = 28.dp, top = 46.dp).width(212.dp).glass(page, root, RoundedCornerShape(20.dp), isFrosted, scheme.surfaceContainer, .76f)
           )
         } else {
           Menu(
@@ -183,7 +184,7 @@ private fun MenuPreview(isCompact: Boolean, isShort: Boolean, isFrosted: Boolean
 private fun Chat() {
   val scheme = MaterialTheme.colorScheme
   Column(
-    Modifier.fillMaxSize().background(Brush.linearGradient(listOf(scheme.primaryContainer, scheme.tertiaryContainer, scheme.secondaryContainer))).padding(horizontal = 14.dp, vertical = 16.dp),
+    Modifier.fillMaxSize().background(Brush.linearGradient(listOf(lerp(scheme.primaryContainer, scheme.surface, .25f), lerp(scheme.secondaryContainer, scheme.surface, .35f), lerp(scheme.tertiaryContainer, scheme.surface, .45f)))).padding(horizontal = 14.dp, vertical = 16.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     Bubble(R.string.XgramTextIconsText1, isMine = false, Modifier)
@@ -218,7 +219,7 @@ private fun Menu(isShort: Boolean, modifier: Modifier) {
     }
     (if (isShort) listOf(PIN, MORE) else listOf(REPLY, COPY, FORWARD, PIN, DELETE)).forEach {
       val color = if (it.isRed) scheme.error else scheme.onSurface
-      Row(Modifier.fillMaxWidth().height(37.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      Row(Modifier.fillMaxWidth().height(35.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Icon(tgxIcon(it.icon), contentDescription = null, tint = if (it.isRed) scheme.error else scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         Text(s(it.name), style = MaterialTheme.typography.bodyMedium, color = color, maxLines = 1)
       }
