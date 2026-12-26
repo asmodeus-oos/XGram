@@ -3216,7 +3216,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.GUIDE)); // the same page in both designs
       return;
     } else if (id == R.id.btn_xgramWhatsNew) {
-      navigateTo(new XgramWhatsNewController(context, tdlib));
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW)); // the same page in both designs
       return;
     } else if (id == R.id.btn_xgramPremium) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.PREMIUM));

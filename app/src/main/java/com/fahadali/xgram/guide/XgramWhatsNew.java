@@ -9,37 +9,30 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.fahadali.xgram;
-
-import android.content.Context;
-import android.view.View;
+package com.fahadali.xgram.guide;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
-import com.fahadali.xgram.guide.XgramFeatureList;
+import com.fahadali.xgram.appearance.XgramExpressive;
 
 import org.thunderdog.challegram.R;
-import org.thunderdog.challegram.component.base.SettingView;
-import org.thunderdog.challegram.core.Lang;
-import org.thunderdog.challegram.telegram.Tdlib;
-import org.thunderdog.challegram.ui.ListItem;
-import org.thunderdog.challegram.ui.RecyclerViewController;
-import org.thunderdog.challegram.ui.SettingsAdapter;
-import org.thunderdog.challegram.v.CustomRecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What is new in this Stable and in the ones before it, most rows opening the feature (Settings → XGram → What's new).
- * Everything XGram can do is in Know XGram (XgramFeatureList). After an update the
- * welcome card shows the release's highlights instead (com.fahadali.xgram.update.XgramUpdateScreen.welcomeIfNeeded).
+ * Settings, About, What's new (WhatsNewPage, the same in both designs): what this Stable brings and what the ones before it
+ * brought, most rows opening the feature. Everything XGram can do is in Know XGram ({@link XgramFeatureList}). After an update
+ * the welcome card shows the highlights (com.fahadali.xgram.update.XgramUpdateScreen.welcomeIfNeeded). With each Stable
+ * {@link #NOW} moves down to {@link #BEFORE}, and the texts with it (xgram_whatsnew.xml).
  */
-public final class XgramWhatsNewController extends RecyclerViewController<Void> implements View.OnClickListener {
+public final class XgramWhatsNew {
+  private XgramWhatsNew () { }
+
   /** {@code target}: what a tap opens (XgramFeatureList.open), null when there is nothing to open. */
-  public static final class Entry { // XGram: public, for the Compose What's new page
+  public static final class Entry {
     public final int icon, title, subtitle;
     public final @Nullable String target;
     private final boolean expressiveOnly;
@@ -92,7 +85,7 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
   }
 
   private static List<Entry> shown (Entry[] entries) {
-    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final boolean expressive = XgramExpressive.isEnabled();
     final List<Entry> result = new ArrayList<>(entries.length);
     for (Entry entry : entries) {
       if (expressive || !entry.expressiveOnly) {
@@ -100,66 +93,5 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
       }
     }
     return result;
-  }
-
-  public XgramWhatsNewController (Context context, Tdlib tdlib) {
-    super(context, tdlib);
-  }
-
-  @Override
-  public int getId () {
-    return R.id.controller_xgramWhatsNew;
-  }
-
-  @Override
-  public CharSequence getName () {
-    return Lang.getString(R.string.XgramWhatsNew);
-  }
-
-  @Override
-  protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
-    SettingsAdapter adapter = new SettingsAdapter(this) {
-      @Override
-      protected void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {
-        Object data = item.getData();
-        if (data instanceof Entry) {
-          view.setData(Lang.getString(((Entry) data).subtitle));
-          view.setClickable(((Entry) data).target != null); // nothing to open: a tap shows nothing either
-        }
-      }
-    };
-    List<ListItem> items = new ArrayList<>();
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramWhatsNewIntro));
-    add(items, R.string.XgramWnNow, now());
-    add(items, R.string.XgramWnBefore, before());
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramWhatsNewOutro));
-    adapter.setItems(items, false);
-    recyclerView.setAdapter(adapter);
-  }
-
-  private static void add (List<ListItem> items, @StringRes int header, List<Entry> entries) {
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, header));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    boolean first = true;
-    for (Entry entry : entries) {
-      if (!first) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      }
-      first = false;
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramWhatsNewItem, entry.icon, entry.title).setData(entry));
-    }
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-  }
-
-  @Override
-  public void onClick (View v) {
-    Object tag = v.getTag();
-    if (tag instanceof ListItem && ((ListItem) tag).getData() instanceof Entry) {
-      final String target = ((Entry) ((ListItem) tag).getData()).target;
-      if (target != null) {
-        XgramFeatureList.open(this, target);
-      }
-    }
   }
 }

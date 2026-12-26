@@ -31,9 +31,14 @@ public final class XgramVersion {
     return withBuild(BuildConfig.ORIGINAL_VERSION_NAME);
   }
 
-  /** 0.30.0 (1838.605) latestArm64, for logs and reports. */
+  /** The line under Settings: a Stable is the only build with its version, any other one says which it is. */
+  public static String shown () {
+    return XgramUpdates.installedKind() == XgramUpdates.KIND_STABLE ? name() : withBuild();
+  }
+
+  /** 0.30.0 (1838.605) arm64, for logs and reports. */
   public static String full () {
-    return withBuild() + " " + BuildConfig.FLAVOR;
+    return withBuild() + " " + BuildConfig.FLAVOR.replace("latest", "").toLowerCase(java.util.Locale.US);
   }
 
   /** Of a build found in a channel, by the version in its file's name: a Stable is the only one with its version. */

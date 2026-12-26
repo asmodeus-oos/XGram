@@ -194,7 +194,7 @@
   <string name="XgramAllMedia7">Post a story</string>
   <string name="XgramAllMedia7Text">From the side menu or the share sheet</string>
   <string name="XgramAllMedia8">That exact moment</string>
-  <string name="XgramAllMedia8Text">Stop a video, then ⋮: copy or save the frame</string>
+  <string name="XgramAllMedia8Text">Stop a video, and its ⋮ menu copies or saves the frame</string>
   <string name="XgramAllMedia9">Photos as big as you like</string>
   <string name="XgramAllMedia9Text">Two fingers on a grid make its tiles bigger or smaller</string>
   <string name="XgramAllMedia10">Zoom in the chat</string>
@@ -216,7 +216,7 @@
   <string name="XgramAllStickers4">GIFs as stickers</string>
   <string name="XgramAllStickers4Text">Hold a GIF, then Send as sticker</string>
   <string name="XgramAllStickers5">Save a pack</string>
-  <string name="XgramAllStickers5Text">Open it, then ⋮: as a ZIP, or add it to WhatsApp</string>
+  <string name="XgramAllStickers5Text">Its ⋮ menu makes a ZIP, or adds it to WhatsApp</string>
   <string name="XgramAllStickers6">Emoji sets</string>
   <string name="XgramAllStickers6Text">Give every emoji another look</string>
   <string name="XgramAllStickers7">Swipe through emoji</string>

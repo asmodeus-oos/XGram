@@ -22,9 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
-import com.fahadali.xgram.XgramWhatsNewController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.ui.IconStyle
 import com.fahadali.xgram.compose.ui.PageScope
 import com.fahadali.xgram.compose.ui.RowIcon
 import com.fahadali.xgram.compose.ui.SettingsPage
@@ -32,6 +32,7 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.guide.XgramFeatureList
+import com.fahadali.xgram.guide.XgramWhatsNew
 import org.thunderdog.challegram.R
 
 /** What is new in this Stable and in the ones before it: each row opens the feature, or says where it is. */
@@ -41,14 +42,14 @@ fun WhatsNewPage() {
   SettingsPage(title = str(R.string.XgramWhatsNew)) {
     description(R.string.XgramWhatsNewIntro)
     header(R.string.XgramWnNow)
-    entries(host, XgramWhatsNewController.now())
+    entries(host, XgramWhatsNew.now())
     header(R.string.XgramWnBefore)
-    entries(host, XgramWhatsNewController.before())
+    entries(host, XgramWhatsNew.before())
     description(R.string.XgramWhatsNewOutro)
   }
 }
 
-private fun PageScope.entries(host: XgramComposeHost, entries: List<XgramWhatsNewController.Entry>) = group {
+private fun PageScope.entries(host: XgramComposeHost, entries: List<XgramWhatsNew.Entry>) = group {
   for (entry in entries) {
     val title = s(entry.title)
     val subtitle = s(entry.subtitle)
@@ -73,7 +74,7 @@ private fun WhatsNewInfoRow(@DrawableRes icon: Int, title: String, subtitle: Str
     shapes = shapes,
     modifier = Modifier.semantics(mergeDescendants = true) { },
     leadingContent = if (icon != 0) {
-      { RowIcon(icon) }
+      { RowIcon(icon, IconStyle.CIRCLE) }
     } else {
       null
     },

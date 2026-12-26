@@ -134,7 +134,7 @@ object XgramComposeBridge {
     when {
       category != XgramSettingsController.SECTION_MAIN -> from.navigateTo(XgramSettingsController.section(context, tdlib, category))
       hit.id == R.id.btn_xgramGuide -> from.navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.GUIDE)) // the same in both designs
-      hit.id == R.id.btn_xgramWhatsNew -> from.navigateTo(XgramWhatsNewController(context, tdlib))
+      hit.id == R.id.btn_xgramWhatsNew -> from.navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW))
       else -> from.navigateTo(XgramSettingsController.section(context, tdlib, XgramSettingsController.SECTION_MAIN, hit.id))
     }
   }

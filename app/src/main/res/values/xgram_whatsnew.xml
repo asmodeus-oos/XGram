@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What's new (Settings, About): com.fahadali.xgram.XgramWhatsNewController. A Stable's list: what was new goes down to the updates before. -->
+<!-- What's new (Settings, About): com.fahadali.xgram.guide.XgramWhatsNew. A Stable's list: what was new goes down to the updates before. -->
 <resources>
   <string name="XgramWnNow">New in 0.30.0</string>
   <string name="XgramWnBefore">In the updates before</string>
@@ -42,7 +42,7 @@
   <string name="XgramWnSing">Sing along</string>
   <string name="XgramWnSingText">Lyrics in your language, and how to pronounce them.</string>
   <string name="XgramWnFrame">That exact moment</string>
-  <string name="XgramWnFrameText">Stop a video, then ⋮: copy or save the frame.</string>
+  <string name="XgramWnFrameText">Stop a video, and its ⋮ menu copies or saves the frame.</string>
   <string name="XgramWnQuick">Quick results</string>
   <string name="XgramWnQuickText">Type =12*7, 100 usd in eur or time in Tokyo, and the answer is there.</string>
   <string name="XgramWnLinks">Links to settings</string>
