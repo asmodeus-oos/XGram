@@ -39,10 +39,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -61,6 +63,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
@@ -81,8 +84,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -123,8 +128,8 @@ import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.theme.TGBackground
 import org.thunderdog.challegram.theme.Theme
-import org.thunderdog.challegram.ui.MessagesController
 import org.thunderdog.challegram.theme.ThemeManager
+import org.thunderdog.challegram.ui.MessagesController
 import org.thunderdog.challegram.unsorted.Settings
 
 /**
@@ -156,6 +161,8 @@ class XgramChatStylePanel(
     const val TIME = 4
 
     private const val CARD = 268f
+    /** What is over and under the card: the bars, the toolbar, their gaps and a little of the chat. */
+    private const val AROUND = 250f
     private const val BAR = 64f
     private const val GAP = 8f
   }
@@ -244,12 +251,15 @@ class XgramChatStylePanel(
   @Composable
   private fun Card() {
     val shape = RoundedCornerShape(28.dp)
+    // On a low screen (a phone on its side) the card leaves room for the toolbar and some of the chat, and scrolls
+    val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val height = minOf(CARD.dp, maxOf(window - AROUND.dp, 120.dp))
     Surface(
       modifier = Modifier
         .padding(horizontal = 12.dp)
         .widthIn(max = 560.dp)
         .fillMaxWidth()
-        .height(CARD.dp)
+        .height(height)
         .pointerInput(Unit) { } // not to the chat under it
         .pageSurface(shape, menuContainerColor),
       shape = shape,
@@ -264,12 +274,14 @@ class XgramChatStylePanel(
         },
         label = "xgramStyleCard"
       ) { shown ->
-        when (shown) {
-          WALLPAPER -> Wallpapers()
-          SIZES -> Sizes()
-          BUBBLES -> Bubbles()
-          TIME -> Time()
-          else -> Avatars()
+        Box(if (height < CARD.dp) Modifier.verticalScroll(rememberScrollState()).height(CARD.dp) else Modifier.fillMaxSize()) {
+          when (shown) {
+            WALLPAPER -> Wallpapers()
+            SIZES -> Sizes()
+            BUBBLES -> Bubbles()
+            TIME -> Time()
+            else -> Avatars()
+          }
         }
       }
     }
@@ -616,7 +628,7 @@ class XgramChatStylePanel(
           Text(s(info), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
       }
-      Switch(checked = isOn, onCheckedChange = change, thumbContent = {
+      Switch(checked = isOn, onCheckedChange = null, thumbContent = { // the whole line is the switch
         Icon(tgxIcon(if (isOn) R.drawable.baseline_check_24 else R.drawable.baseline_close_24), contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize))
       })
     }
@@ -635,6 +647,7 @@ class XgramChatStylePanel(
         host.onStyleChanged(false)
         XgramUi.invalidateAll(context) // every other avatar on the screen (two panes)
       }
+      Text(s(R.string.XgramStyleAvatarsInfo), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 20.dp))
       ConnectedButtons(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         intArrayOf(AT_FIRST, AT_LAST, IN_BUBBLE).forEach {
           ToggleButton(
@@ -645,11 +658,13 @@ class XgramChatStylePanel(
                 XgramHaptics.segmentTick(view)
                 settings.setAvatarAtLastMessage(it == AT_LAST)
                 settings.setAvatarInline(it == IN_BUBBLE)
+                host.onPreviewBubbles(true) // only bubbles have a choice
                 host.onStyleChanged(false)
               }
             },
             modifier = Modifier.semantics { role = Role.RadioButton },
             contentPadding = PaddingValues(horizontal = 6.dp),
+            colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest), // the card has the other one's
             shapes = when (it) {
               AT_FIRST -> ButtonGroupDefaults.connectedLeadingButtonShapes()
               AT_LAST -> ButtonGroupDefaults.connectedMiddleButtonShapes()
@@ -665,12 +680,12 @@ class XgramChatStylePanel(
         }
       }
       Column(Modifier.padding(horizontal = 20.dp)) {
-        SwitchLine(R.string.XgramAvatarTint, 0, 44, { settings.avatarTint() }) {
+        SwitchLine(R.string.XgramAvatarTint, 0, 40, { settings.avatarTint() }) {
           settings.setAvatarTint(it)
           host.onStyleChanged(false)
           XgramUi.invalidateAll(context)
         }
-        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 44, { settings.chatFabsAvatarShape() }) {
+        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 40, { settings.chatFabsAvatarShape() }) {
           settings.setChatFabsAvatarShape(it)
           XgramUi.invalidateAll(context)
         }

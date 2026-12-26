@@ -229,7 +229,9 @@ public final class XgramBackup {
       }
       for (String prefix : INT_PREFIXES) {
         for (LevelDB.Entry entry : pmc().find(prefix)) {
-          if (!entry.key().startsWith("xgram_tabs_side_")) {
+          // A font of your own is a file, which isn't in the backup (and its name is no number)
+          final boolean isOwnFont = entry.key().equals(XgramSettings.KEY_APP_FONT_OWN) || entry.key().equals(XgramSettings.KEY_APP_FONT) && entry.asInt() == com.fahadali.xgram.appearance.XgramFonts.OWN;
+          if (!entry.key().startsWith("xgram_tabs_side_") && !isOwnFont) {
             ints.put(entry.key(), entry.asInt());
           }
         }

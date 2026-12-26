@@ -30,6 +30,7 @@
   <string name="XgramSearchKwReactions">reactions|quick reaction|heart|like</string>
   <string name="XgramSearchKwChat">chat|chats|bubbles|messages|appearance</string>
   <string name="XgramSearchKwWallpaper">wallpaper|background</string>
+  <string name="XgramSearchKwOwnFont">add a font|own font|custom font|import font|ttf|otf|zip</string>
   <string name="XgramSearchKwFont">font|text size|font size|bigger text|typeface</string>
   <string name="XgramSearchKwFolders">folders|tabs|filters|chat list</string>
   <string name="XgramSearchKwArchive">archive|archived</string>

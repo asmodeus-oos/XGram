@@ -45,6 +45,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
     R.id.btn_xgramSectionPrivacy -> intArrayOf(R.string.XgramSearchKwLastSeen) // the Ghost mode page
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
+    R.id.btn_xgramFontAdd -> intArrayOf(R.string.XgramSearchKwOwnFont)
     R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
     R.id.btn_xgramAppIcon -> intArrayOf(R.string.XgramSearchKwAppIcon, R.string.XgramSearchKwIcons)
     R.id.btn_xgramNotificationIcon -> intArrayOf(R.string.XgramSearchKwNotify, R.string.XgramSearchKwIcons)
@@ -85,7 +86,7 @@ internal object XgramSearchIndex {
     // Telegram X's Send with Enter: its row is XGram's now
     R.id.btn_xgramEnterToSend -> intArrayOf(R.string.XgramSearchKwKeyboard, R.string.SendByEnter)
     R.id.btn_xgramEmojiSet -> intArrayOf(R.string.XgramSearchKwEmoji, R.string.XgramSearchKwEmojiSet)
-    R.id.btn_xgramFont -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwAppFont)
+    R.id.btn_xgramFont -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwAppFont, R.string.XgramSearchKwOwnFont) // with Expressive design, Add a font is in its row
     R.id.btn_systemFonts, R.id.btn_xgramAppSize -> intArrayOf(R.string.XgramSearchKwFont)
     R.id.btn_xgramArchiveMode -> intArrayOf(R.string.XgramSearchKwArchive, R.string.XgramSearchKwArchivePull)
     // Telegram X's Archive settings, a row of Chat list › Archive now (its own rows: TgxSearchIndex)

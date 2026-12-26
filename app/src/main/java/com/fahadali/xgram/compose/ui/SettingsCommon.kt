@@ -181,7 +181,8 @@ fun DraggableSwitch(checked: Boolean, enabled: Boolean, onChange: ((Boolean) -> 
 class XgramHighlight(val id: Int, val key: String?) {
   val progress = Animatable(0f)
 
-  fun matches(id: Int, key: String?): Boolean = id != 0 && id == this.id && key == this.key
+  /** Without a key (a search result, a link) any row of that id: a row of tiles has a key of its own. */
+  fun matches(id: Int, key: String?): Boolean = id != 0 && id == this.id && (this.key == null || key == this.key)
 }
 
 val LocalXgramHighlight = staticCompositionLocalOf<XgramHighlight?> { null }

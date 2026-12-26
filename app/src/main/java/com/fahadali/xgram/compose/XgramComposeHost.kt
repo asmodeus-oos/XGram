@@ -149,6 +149,9 @@ class ConfirmSpec(
   val text: String,
   val confirm: String,
   val destructive: Boolean = false,
+  /** The other button, when it is more than Cancel. */
+  val other: String? = null,
+  val onOther: () -> Unit = {},
   val onConfirm: () -> Unit
 )
 

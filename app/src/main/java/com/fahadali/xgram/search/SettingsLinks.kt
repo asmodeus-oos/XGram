@@ -114,13 +114,22 @@ object SettingsLinks {
     }
     val resources = from.context().resources
     val entries = entries(from)
-    val entry = names.firstNotNullOfOrNull { name -> entries.firstOrNull { nameOf(resources, it).equals(name, ignoreCase = true) } }
+    val entry = (names + names.mapNotNull { MOVED[it.lowercase()] }).firstNotNullOfOrNull { name -> entries.firstOrNull { nameOf(resources, it).equals(name, ignoreCase = true) } }
     if (entry != null) {
       SettingsSearchOpen.open(from, entry, false)
     } else {
       UI.showToast(R.string.XgramSettingLinkUnknown, android.widget.Toast.LENGTH_LONG)
     }
   }
+
+  /** Links that were copied before these moved: to Chat style with Expressive design, and behind the version. */
+  private val MOVED = mapOf(
+    "bubbleschats" to "x:look/bubblesChats", "bubbleschannels" to "x:look/bubblesChannels", "avatarcorners" to "x:look/avatarShape",
+    "chatfabsavatarshape" to "x:look/buttonShape", "showseconds" to "x:look/seconds", "hidemediatime" to "x:look/hideMediaTime",
+    "plaintimebottom" to "x:look/timeAtBottom",
+    "settings/help" to "settings/helpAtVersion", "settings/faq" to "settings/faqAtVersion", "settings/policy" to "settings/policyAtVersion",
+    "settings/source" to "settings/sourceAtVersion"
+  )
 
   private fun entries(from: ViewController<*>): List<SearchEntry> = try {
     SettingsSearchEngine.build(from, SettingsSearch.ORIGIN_SETTINGS).entries

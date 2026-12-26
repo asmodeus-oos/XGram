@@ -219,7 +219,7 @@
   <string name="XgramStyleCorners">Corners</string>
   <string name="XgramStyleCornersBetween">Corners between messages in a row</string>
   <!-- Avatars -->
-  <string name="XgramStyleAvatarsInfo">Where the sender\'s avatar is in groups</string>
+  <string name="XgramStyleAvatarsInfo">Where they are in groups</string>
   <string name="XgramStyleAvatarFirst">First message</string>
   <string name="XgramStyleAvatarLast">Last message</string>
   <string name="XgramStyleAvatarInside">In the bubble</string>

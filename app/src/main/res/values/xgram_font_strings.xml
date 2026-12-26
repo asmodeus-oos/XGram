@@ -4,7 +4,7 @@
   <string name="XgramFont">Font</string>
   <!-- App size (com.fahadali.xgram.appearance.XgramAppSize): Appearance > App size -->
   <string name="XgramAppSize">App size</string>
-  <string name="XgramAppSizeInfo">Makes all of XGram smaller or bigger: text, icons and rows. Message text has its own size in Message style. XGram restarts to apply a new size.</string>
+  <string name="XgramAppSizeInfo">Makes all of XGram smaller or bigger: text, icons and rows. Message text has its own size in Chat style. XGram restarts to apply a new size.</string>
   <!-- %1$s is a size such as 90% -->
   <string name="XgramAppSizeRestartText">XGram restarts at %1$s.</string>
   <!-- %1$s is 100% -->
@@ -21,6 +21,11 @@
   <!-- Under a tile, where the whole name has no room -->
   <string name="XgramFontTileFlex">Flex</string>
   <string name="XgramFontTileRounded">Rounded</string>
+  <string name="XgramTextIconsFontInfo">Add TTF or OTF files, or a ZIP of them. Message text has its own size in Chat style.</string>
+  <string name="XgramTextIconsSizeInfo">Message text has its own size in Chat style.</string>
+  <string name="XgramTextIconsLeave">Keep what you picked?</string>
+  <string name="XgramTextIconsLeaveText">A new font, size or icon pack shows once XGram has restarted.</string>
+  <string name="XgramTextIconsDiscard">Discard</string>
   <string name="XgramTextIconsPhone">On your phone</string>
   <string name="XgramTextIconsPreview">Preview</string>
   <string name="XgramTextIconsName1">Emma</string>
@@ -30,6 +35,9 @@
   <!-- Fonts of your own (XgramOwnFonts) -->
   <string name="XgramFontRemove">Remove %1$s</string>
   <string name="XgramFontAdd">Add a font</string>
+  <string name="XgramFontAddSub">TTF or OTF files, or a ZIP of them</string>
+  <string name="XgramFontRemoveOne">Remove a font</string>
+  <string name="XgramFontRemoveInfo">Its files are deleted from XGram. You can add them again any time.</string>
   <string name="XgramFontAdded">Added %1$s</string>
   <string name="XgramFontAddNone">No font in there that XGram can use. TTF and OTF files work, also inside a ZIP.</string>
   <string name="XgramFontAddNoPicker">Your phone has no app to pick files with</string>

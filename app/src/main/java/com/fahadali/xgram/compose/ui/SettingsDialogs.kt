@@ -164,8 +164,11 @@ fun ConfirmDialog(spec: ConfirmSpec, onDismiss: () -> Unit) {
       }
     },
     dismissButton = {
-      TextButton(onClick = onDismiss) {
-        Text(str(R.string.Cancel))
+      TextButton(onClick = {
+        onDismiss()
+        spec.onOther()
+      }) {
+        Text(spec.other ?: str(R.string.Cancel))
       }
     },
     title = spec.title?.let { title -> { Text(title) } },

@@ -89,6 +89,8 @@ fun MenusBarsPage() {
   val isFrosted = XgramFrost.isAvailable() && settings.frostedBars()
   SettingsPage(title = str(R.string.XgramMenusBars), pinnedHeight = 300.dp, pinned = { MenuPreview(isCompact, isShort, isFrosted) }) {
     group("menus") {
+      // The buttons at the top of long menus, and More for what is rarely needed
+      switch(R.id.btn_xgramShortMenus, s(R.string.XgramShortMenus), s(R.string.XgramShortMenusSub), checked = isShort) { settings.setShortMenus(it) }
       // Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
       buttons(
         R.id.btn_xgramMenuStyle, s(R.string.XgramMenuStyle),
@@ -98,8 +100,6 @@ fun MenusBarsPage() {
         ),
         selected = settings.menuStyle()
       ) { settings.setMenuStyle(it) }
-      // The buttons at the top of long menus, and More for what is rarely needed
-      switch(R.id.btn_xgramShortMenus, s(R.string.XgramShortMenus), s(R.string.XgramShortMenusSub), checked = isShort) { settings.setShortMenus(it) }
     }
     description(R.string.XgramMenuStyleInfo)
     if (XgramFrost.isAvailable()) {

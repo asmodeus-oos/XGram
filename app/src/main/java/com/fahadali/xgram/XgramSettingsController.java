@@ -1141,6 +1141,26 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /** Your own fonts but the one in use. */
+  private static List<com.fahadali.xgram.appearance.XgramOwnFonts.Family> removableFonts () {
+    final List<com.fahadali.xgram.appearance.XgramOwnFonts.Family> fonts = com.fahadali.xgram.appearance.XgramOwnFonts.all();
+    for (int i = fonts.size() - 1; i >= 0; i--) {
+      if (!com.fahadali.xgram.appearance.XgramOwnFonts.canRemove(fonts.get(i))) {
+        fonts.remove(i);
+      }
+    }
+    return fonts;
+  }
+
+  /** Remove a font comes with the first one that was added, and goes with the last. */
+  private void rebuildTextIcons () {
+    if (adapter != null && !isDestroyed()) {
+      final List<ListItem> items = new ArrayList<>();
+      buildTextIcons(items);
+      adapter.setItems(items, false);
+    }
+  }
+
   /** Appearance › Menus and bars: how menus open. Expressive design shows it on a small chat (compose.pages.MenusBarsPage). */
   private void buildMenusBars (List<ListItem> items) {
     // Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
@@ -1163,7 +1183,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     if (com.fahadali.xgram.appearance.XgramFonts.isAvailable()) {
       text.add(link(R.id.btn_xgramFont, R.string.XgramFont)); // the app font (Android 8+: font variations)
       if (com.fahadali.xgram.appearance.XgramOwnFonts.isAvailable()) {
-        text.add(link(R.id.btn_xgramFontAdd, R.string.XgramFontAdd)); // your own: it is in the list of fonts then
+        if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // there, they are tiles in the row of fonts
+          text.add(link(R.id.btn_xgramFontAdd, 0, R.string.XgramFontAdd, R.string.XgramFontAddSub)); // your own: it is in the list of fonts then
+          if (!removableFonts().isEmpty()) {
+            text.add(link(R.id.btn_xgramFontRemove, R.string.XgramFontRemoveOne));
+          }
+        }
       }
     }
     if (com.fahadali.xgram.appearance.XgramFonts.systemFontsApply()) {
@@ -3220,8 +3245,23 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       com.fahadali.xgram.appearance.XgramOwnFonts.pick(context, added -> {
         if (!added.isEmpty() && !isDestroyed()) {
           org.thunderdog.challegram.tool.UI.showToast(com.fahadali.xgram.appearance.XgramOwnFonts.addedText(added), android.widget.Toast.LENGTH_SHORT);
+          rebuildTextIcons();
           com.fahadali.xgram.appearance.XgramFonts.showPicker(this); // to pick it
         }
+      });
+      return;
+    } else if (id == R.id.btn_xgramFontRemove) {
+      final List<com.fahadali.xgram.appearance.XgramOwnFonts.Family> fonts = removableFonts();
+      final ViewController.Options.Builder b = new ViewController.Options.Builder().info(Lang.getString(R.string.XgramFontRemoveInfo));
+      for (int i = 0; i < fonts.size(); i++) {
+        b.item(new OptionItem(i, Lang.getString(R.string.XgramFontRemove, fonts.get(i).name), OptionColor.RED, R.drawable.baseline_delete_24));
+      }
+      showOptions(b.build(), (itemView, index) -> {
+        if (index >= 0 && index < fonts.size()) {
+          com.fahadali.xgram.appearance.XgramOwnFonts.remove(fonts.get(index));
+          rebuildTextIcons();
+        }
+        return true;
       });
       return;
     } else if (id == R.id.btn_xgramSectionPrivacy) {

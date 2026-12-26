@@ -240,10 +240,7 @@ public final class XgramFonts {
   @RequiresApi(Build.VERSION_CODES.Q)
   @Nullable
   static android.graphics.fonts.FontFamily googleSansFamily (int weight, boolean italic) throws IOException {
-    final ByteBuffer buffer;
-    synchronized (XgramFonts.class) {
-      buffer = fontBuffer();
-    }
+    final ByteBuffer buffer = fontBuffer();
     if (buffer == null) {
       return null;
     }
@@ -264,6 +261,17 @@ public final class XgramFonts {
   @RequiresApi(Build.VERSION_CODES.Q)
   @Nullable
   private static ByteBuffer fontBuffer () {
+    // A lock of its own: XgramOwnFonts asks for this while it holds its own, and this class asks that one while it holds its
+    synchronized (bufferLock) {
+      return fontBufferLocked();
+    }
+  }
+
+  private static final Object bufferLock = new Object();
+
+  @RequiresApi(Build.VERSION_CODES.Q)
+  @Nullable
+  private static ByteBuffer fontBufferLocked () {
     if (bufferChecked) {
       return buffer;
     }
@@ -391,15 +399,35 @@ public final class XgramFonts {
    */
   public static void showPicker (@NonNull ViewController<?> c) {
     final int saved = XgramSettings.instance().appFont();
+    final java.util.List<XgramOwnFonts.Family> own = XgramOwnFonts.all();
+    final String savedOwn = saved == OWN ? XgramSettings.instance().appFontOwn() : null;
+    final java.util.List<ListItem> items = new java.util.ArrayList<>();
+    items.add(option(R.id.btn_xgramFontFlex, FLEX, saved));
+    items.add(option(R.id.btn_xgramFontRounded, ROUNDED, saved));
+    items.add(option(R.id.btn_xgramFontSystem, SYSTEM, saved));
+    for (int i = 0; i < own.size(); i++) { // your own (XgramOwnFonts)
+      final XgramOwnFonts.Family family = own.get(i);
+      final SpannableString name = new SpannableString(family.name);
+      final Typeface typeface = XgramOwnFonts.typeface(family, 400, false);
+      if (typeface != null) {
+        name.setSpan(new CustomTypefaceSpan(typeface, 0), 0, name.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+      items.add(new ListItem(ListItem.TYPE_RADIO_OPTION, FIRST_OWN_OPTION + i, 0, name, R.id.btn_xgramFont, family.id.equals(savedOwn)));
+    }
     c.showSettings(new SettingsWrapBuilder(R.id.btn_xgramFont)
       .addHeaderItem(Lang.getString(R.string.XgramFontInfo))
-      .setRawItems(new ListItem[] {
-        option(R.id.btn_xgramFontFlex, FLEX, saved),
-        option(R.id.btn_xgramFontRounded, ROUNDED, saved),
-        option(R.id.btn_xgramFontSystem, SYSTEM, saved)
-      })
+      .setRawItems(items.toArray(new ListItem[0]))
       .setIntDelegate((id, result) -> {
         final int picked = result.get(R.id.btn_xgramFont);
+        final int ownIndex = picked - FIRST_OWN_OPTION;
+        if (ownIndex >= 0 && ownIndex < own.size()) {
+          final String ownId = own.get(ownIndex).id;
+          if (!ownId.equals(savedOwn) && !c.isDestroyed()) {
+            XgramSettings.instance().setAppFontOwn(ownId);
+            apply(c.context(), OWN);
+          }
+          return;
+        }
         final int font = picked == R.id.btn_xgramFontRounded ? ROUNDED : picked == R.id.btn_xgramFontSystem ? SYSTEM : picked == R.id.btn_xgramFontFlex ? FLEX : saved;
         if (font != saved && !c.isDestroyed()) {
           apply(c.context(), font);
@@ -407,6 +435,9 @@ public final class XgramFonts {
       })
       .setAllowResize(false));
   }
+
+  /** Ids of the rows of your own fonts, far from those of resources. */
+  private static final int FIRST_OWN_OPTION = 1000;
 
   private static ListItem option (int id, int font, int saved) {
     SpannableString name = new SpannableString(name(font));

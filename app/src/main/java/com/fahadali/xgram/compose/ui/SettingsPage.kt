@@ -18,7 +18,9 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -59,11 +61,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
@@ -78,6 +81,8 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import kotlinx.coroutines.flow.first
 import org.thunderdog.challegram.R
 
+private val PINNED_ROOM = 450.dp
+
 /**
  * A settings page in the Android 16 Settings look: an M3E large flexible top app bar ([SettingsTopAppBar], medium
  * flexible with [large] false) that collapses on scroll (exitUntilCollapsed), its title gliding into the collapsed
@@ -91,7 +96,7 @@ import org.thunderdog.challegram.R
  * [overlay] is composed over the page, outside the list (the main page's full-screen search).
  *
  * [pinned] ([pinnedHeight] high) stays under the app bar while the rows go under it: a picture of what they change. On a low
- * screen it is the first item of the list.
+ * screen it is the first item of the list. [onBack]: what the back arrow does instead of leaving.
  */
 @Composable
 fun SettingsPage(
@@ -100,6 +105,7 @@ fun SettingsPage(
   large: Boolean = true,
   actions: @Composable RowScope.() -> Unit = {},
   overlay: @Composable () -> Unit = {},
+  onBack: (() -> Unit)? = null,
   pinnedHeight: Dp = 0.dp,
   pinned: (@Composable () -> Unit)? = null,
   content: PageScope.() -> Unit
@@ -107,7 +113,8 @@ fun SettingsPage(
   val host = LocalXgramHost.current
   val cs = MaterialTheme.colorScheme
   host.readVersions()
-  val isPinned = pinned != null && LocalConfiguration.current.screenHeightDp >= 700
+  // In the app's own dp (App size changes them): with the picture there has to be room for a few rows and the large title
+  val isPinned = pinned != null && with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } >= pinnedHeight + PINNED_ROOM
   val blocks = PageScope().apply {
     if (pinned != null && !isPinned) item("pinned") { Box(Modifier.padding(bottom = 8.dp)) { pinned() } }
     content()
@@ -154,7 +161,7 @@ fun SettingsPage(
         large = large,
         scrollBehavior = scrollBehavior,
         topInset = topInset,
-        navigationIcon = { BackButton(host) },
+        navigationIcon = { BackButton(host, onBack) },
         actions = actions,
         onBottom = host::reportAppBarBottom
       )
@@ -175,8 +182,10 @@ fun SettingsPage(
               }
               .widthIn(max = MaxPageWidth)
               .fillMaxWidth()
-              .background(cs.surfaceContainer)
-              .pointerInput(Unit) { detectTapGestures { } } // not to a row that is under it
+              // One piece with the app bar: its color as it collapses
+              .drawBehind { drawRect(lerp(cs.surfaceContainer, cs.surfaceContainerHigh, scrollBehavior.state.collapsedFraction)) }
+              .scrollable(listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
+              .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
               .padding(horizontal = 16.dp, vertical = 8.dp)
           ) { pinned() }
         }
@@ -250,9 +259,9 @@ val MaxPageWidth: Dp = 720.dp
 fun XgramComposeHost.readVersions(): Int = version + langVersion
 
 @Composable
-private fun BackButton(host: XgramComposeHost) {
+private fun BackButton(host: XgramComposeHost, onBack: (() -> Unit)? = null) {
   if (host.canGoBack) {
-    IconButton(onClick = { host.back() }) {
+    IconButton(onClick = { onBack?.invoke() ?: host.back() }) {
       Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack))
     }
   }
@@ -265,7 +274,7 @@ class PageBlock internal constructor(
   internal val rows: List<GroupRow>,
   val content: @Composable () -> Unit
 ) {
-  fun contains(id: Int, key: String?): Boolean = rows.any { it.id != 0 && it.id == id && it.key == key }
+  fun contains(id: Int, key: String?): Boolean = rows.any { it.id != 0 && it.id == id && (key == null || it.key == key) }
 
   companion object {
     const val TYPE_HEADER = 1
