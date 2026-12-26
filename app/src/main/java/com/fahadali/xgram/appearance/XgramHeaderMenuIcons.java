@@ -215,6 +215,8 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_help, R.drawable.baseline_help_24,
         R.id.btn_night, R.drawable.baseline_brightness_2_24,
         R.id.btn_xgramExpressive, R.drawable.baseline_palette_24,
+        R.id.btn_xgramFrostedBars, R.drawable.baseline_layers_24,
+        R.id.btn_changePhotoGallery, R.drawable.baseline_image_24,
         R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24,
         R.id.btn_xgramHoliday, R.drawable.baseline_party_popper_24,
         R.id.btn_reportBug, R.drawable.baseline_bug_report_24,

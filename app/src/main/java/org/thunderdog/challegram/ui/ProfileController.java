@@ -638,7 +638,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
 
     if (!isBot && user.id == myUserId && user.id != 0) {
       // XGram: Saved Messages has no ⋮ of its own, so its export starts here (chat export, like Telegram Desktop)
-      showMore(new int[]{R.id.more_btn_edit, R.id.btn_xgramExportChat}, new String[]{Lang.getString(R.string.EditName), Lang.getString(R.string.XgramExportChat)}, 0);
+      // The photo too, as on the Settings page: a tap on it in the side menu or the bar ends up here
+      showMore(new int[]{R.id.btn_changePhotoGallery, R.id.more_btn_edit, R.id.btn_xgramExportChat}, new String[]{Lang.getString(R.string.SetProfilePhoto), Lang.getString(R.string.EditName), Lang.getString(R.string.XgramExportChat)}, 0);
       return;
     }
 
@@ -1018,6 +1019,9 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           openEnabledReactions();
         } else if (id == R.id.more_btn_privacy) {
           openPrivacyExceptions();
+        } else if (id == R.id.btn_changePhotoGallery) {
+          avatarPickerManager.showMenuForProfile(headerCell, false); // XGram: your own
+          return;
         } else if (id == R.id.more_btn_share) {
           share(true);
           return;
@@ -5721,7 +5725,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
 
   @Override
   public void onActivityResult (int requestCode, int resultCode, Intent data) {
-    avatarPickerManager.handleActivityResult(requestCode, resultCode, data, AvatarPickerManager.MODE_CHAT, chat, null);
+    final boolean isMine = user != null && user.id != 0 && user.id == tdlib.myUserId(); // XGram: your own profile
+    avatarPickerManager.handleActivityResult(requestCode, resultCode, data, isMine ? AvatarPickerManager.MODE_PROFILE : AvatarPickerManager.MODE_CHAT, chat, null);
   }
 
   private void changeProfilePhoto () {
