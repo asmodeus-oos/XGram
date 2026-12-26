@@ -1395,7 +1395,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * picture and move as one. The pill and the photo are the same live views, so a badge or a selection that changes
    * meanwhile shows here too; the host itself waits at alpha 0 and is back in the frame the transition ends in.
    */
-  private final class Carried extends Drawable implements com.fahadali.xgram.appearance.XgramFrost.Host {
+  private final class Carried extends Drawable {
     final View screen;
     /** The host's place in the screen (px), without the slide of a scroll (translationY). */
     private float dx, dy;
@@ -1418,16 +1418,25 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       dy = host.getTop() - y - (navigationView != null ? navigationView.getTop() : 0);
     }
 
-    @Override
-    public ViewGroup page () {
-      return (ViewGroup) screen;
-    }
+    /** For the glass of the pill or of the photo beside it: what is behind it in this screen. */
+    com.fahadali.xgram.appearance.XgramFrost.Host behind (View part) {
+      return new com.fahadali.xgram.appearance.XgramFrost.Host() {
+        private final android.graphics.Matrix inverse = new android.graphics.Matrix();
 
-    @Override
-    public void locate (float[] out) {
-      locate();
-      out[0] = dx + pill.getLeft() + pill.getTranslationX();
-      out[1] = dy + host.getTranslationY() + pill.getTop() + pill.getTranslationY();
+        @Override
+        public ViewGroup page () {
+          return (ViewGroup) screen;
+        }
+
+        @Override
+        public void toView (android.graphics.Matrix out) {
+          locate();
+          out.setTranslate(-(dx + part.getLeft()), -(dy + host.getTranslationY() + part.getTop()));
+          if (part.getMatrix().invert(inverse)) { // the photo is smaller beside the shrunk bar
+            out.postConcat(inverse);
+          }
+        }
+      };
     }
 
     /** Where the host is in the window as drawn here: the screen may be on its way in. */
@@ -1470,7 +1479,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final Carried carried = new Carried(screen);
     carried.setBounds(0, 0, Math.max(1, screen.getWidth()), Math.max(1, screen.getHeight()));
     if (screen instanceof ViewGroup) {
-      pill.frost.setHost(carried); // before the bar is on the screen: it is blurred over this screen, not over itself
+      // Before the bar is on the screen: it is blurred over this screen, not over itself
+      pill.frost.setHost(carried.behind(pill));
+      profile.frost.setHost(carried.behind(profile));
     }
     screen.getOverlay().add(carried);
     this.carried = carried;
@@ -1482,6 +1493,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       this.carried = null;
       carried.screen.getOverlay().remove(carried);
       pill.frost.setHost(null); // after it is off the screen again
+      profile.frost.setHost(null);
     }
   }
 
@@ -5259,6 +5271,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     private final XgramAccountSwipe swipe;
     private final RectF rect = new RectF();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** See-through as the pill with Frosted bars on, over the page: the pill beside it isn't behind it. */
+    private final com.fahadali.xgram.appearance.XgramFrost.Panel frost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).under(host);
     /** Selected (colour, effects default), its shape (spatial fast) and the press (the corner, the photo's scale). */
     private final XgramExpressive.Spring select, shape, press;
     private boolean pressedState;
@@ -5413,12 +5427,17 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (glide) {
         rest = containerColor(); // the same surface as the pill
       }
-      final int fill = ColorUtils.fromToArgb(rest, selected, MathUtils.clamp(select.getValue()));
-      paint.setColor(fill);
+      final float selection = MathUtils.clamp(select.getValue());
+      final int fill = ColorUtils.fromToArgb(rest, selected, selection);
       float radius = corner();
       float slop = Screen.dpf(BUTTON_HIT_SLOP);
       rect.set(slop, slop, width - slop, height - slop);
-      c.drawRoundRect(rect, radius, radius, paint);
+      // Frosted bars: the glass, and the selection comes in on it as solid as the one in the pill
+      final boolean glass = !preview && frost.draw(c, rect, radius, rest);
+      if (!glass || selection > 0f) {
+        paint.setColor(glass ? XgramExpressive.withAlpha(selected, selection) : fill);
+        c.drawRoundRect(rect, radius, radius, paint);
+      }
       setStateShape(rect.left, rect.top, rect.right, rect.bottom, radius);
       drawState(c);
       float scale = 1f + (AVATAR_PRESSED_SCALE - 1f) * MathUtils.clamp(press.getValue());

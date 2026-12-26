@@ -244,8 +244,8 @@ public final class XgramFrost {
   /** A page the bar is drawn into for a while, by hand, while its own view waits elsewhere (XgramNavToolbar.Carried). */
   public interface Host {
     ViewGroup page ();
-    /** Where the bar's view is drawn in the page, px. */
-    void locate (float[] out);
+    /** From the page's coordinates to those of the bar's view, as it is drawn there. */
+    void toView (android.graphics.Matrix out);
   }
 
   /**
@@ -284,7 +284,6 @@ public final class XgramFrost {
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
     private final int[] viewAt = new int[2];
     private final android.graphics.Matrix pageToView = new android.graphics.Matrix(), screenToView = new android.graphics.Matrix();
-    private final float[] hostAt = new float[2];
     private float recordedLeft, recordedTop; // where the node lies in the view
     private boolean listening, recorded, nothingBehind;
     private @Nullable ViewTreeObserver observer;
@@ -392,6 +391,14 @@ public final class XgramFrost {
     public Panel overMedia (@NonNull View branch, float coat) {
       this.over = branch;
       this.overCoat = coat;
+      return this;
+    }
+
+    private @Nullable View under;
+
+    /** For a part next to others in {@code branch}: what is drawn before all of them lies behind it, not the ones beside it. */
+    public Panel under (@NonNull View branch) {
+      this.under = branch;
       return this;
     }
 
@@ -670,11 +677,10 @@ public final class XgramFrost {
       }
       if (host != null) {
         final ViewGroup page = host.page();
-        host.locate(hostAt);
-        pageToView.setTranslate(-hostAt[0], -hostAt[1]);
+        host.toView(pageToView);
         return page.getWidth() > 0 && record(page, page.getChildCount(), pageToView);
       }
-      View branch = over != null ? over : view;
+      View branch = over != null ? over : under != null ? under : view;
       // In a menu or a popup: what is behind the popup, not the popup's other parts
       for (ViewParent p = inside || over != null ? null : view.getParent(); p instanceof View; p = p.getParent()) {
         if (p instanceof PopupLayout) {
