@@ -769,13 +769,13 @@ def clean_name(version, abi):
     """0.30.0, arm64-v8a -> 'XGram 0.30.0 arm64.apk' (no 'XGram-' at the start: see above)."""
     return "XGram %s %s.apk" % (version, CLEAN_ABIS.get(abi, (abi, ""))[0]) if abi else "XGram %s.apk" % version
 
-def clean_captions(infos, version, commit, source_url, notes_link, kind="stable"):
+def clean_captions(infos, version, commit, source_url, notes_link, kind="stable", extra=None):
     """A line under each file; the last one of the album also has the version and the links."""
     captions = [CLEAN_ABIS.get(info["abi"], ("", ""))[1] for info in infos]
     links = ['<a href="%s">Everything that’s new</a>' % esc(notes_link)] if notes_link else []
     if source_url:
         links.append('<a href="%s">Source code</a>' % esc(source_url.rstrip("/") + ("/tree/" + commit if commit else "")))
-    tail = "\n".join(["📦 <b>XGram %s</b> · %s" % (esc(version), TAGS.get(kind, esc(kind)))] + ([" · ".join(links)] if links else []))
+    tail = "\n".join(["📦 <b>XGram %s</b> · %s" % (esc(version), TAGS.get(kind, esc(kind)))] + ([" · ".join(links)] if links else []) + ([extra] if extra else []))
     captions[-1] = (captions[-1] + "\n\n" if captions[-1] else "") + tail
     return captions
 
@@ -793,7 +793,7 @@ def cmd_publish_clean(args, cfg, api, target, kind):
     link = notes_link_of(args.state_file, args.version)
     if not link:
         log("warning: no post of %s in the publish record; no link to its notes" % args.version)
-    captions = clean_captions(infos, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), link, kind)
+    captions = clean_captions(infos, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), link, kind, getattr(args, "extra", None))
     for info, caption in zip(infos, captions):
         check_html(caption, CAPTION_LIMIT, info["name"] + " caption")
     if not api.send:
@@ -1129,6 +1129,7 @@ def build_parser():
                                                      "(default: ci when posting to the channel, stable elsewhere)"}),
         ("--tag", dict(flag, help="end each APK's caption with #Stable or #CI")),
         ("--clean", dict(flag, help="XGram News: only the files, short names and captions, a link to the notes")),
+        ("--extra", {"help": "with --clean: one more line at the end of the last caption (Telegram HTML)"}),
         ("--pin", dict(flag, help="pin the release post (the notes, or the first APK)")), ("--silent", flag))
     add("serve", cmd_serve, "answer /start /help /latest (long polling)",
         ("--once", dict(flag, help="handle one batch of updates, then exit")))
