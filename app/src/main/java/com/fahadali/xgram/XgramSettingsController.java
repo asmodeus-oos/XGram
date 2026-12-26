@@ -1047,24 +1047,20 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // One switch: Telegram X's own pages follow Expressive design (XgramSettings.composeTgxPages)
       addRows(items, toggle(R.id.btn_xgramExpressive, R.string.XgramExpressive, R.string.XgramExpressiveSub));
       items.add(description(expressive ? R.string.XgramExpressiveNote : R.string.XgramExpressiveNoteClassic));
-      if (expressive && !XgramSettings.instance().classicSettingsLayout()) {
-        addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
-        items.add(description(R.string.XgramSettingsHomeInfo));
-      }
     }
-    // Reduce motion: Telegram X's (it was in Advanced), above Haptic feedback, whose note is under the two
-    // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's check
     if (!com.fahadali.xgram.appearance.XgramExpressive.isAvailable()) {
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     }
+    // With Expressive design these show what they change on a picture of the app at their top
     addRows(items,
-      tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion),
-      toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
+      link(R.id.btn_xgramChatLook, R.drawable.baseline_image_24, R.string.XgramChatStyle, R.string.XgramChatStyleSub), // the wallpaper too
+      link(R.id.btn_xgramTextIcons, R.drawable.baseline_format_text_24, R.string.XgramTextIcons, R.string.XgramTextIconsSub),
+      link(R.id.btn_xgramMenusBars, R.drawable.baseline_layers_24, R.string.XgramMenusBars, expressive ? R.string.XgramMenusBarsSub : R.string.XgramMenusBarsSubClassic),
+      // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
+      link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary)
     );
-    items.add(description(R.string.XgramHapticsInfo));
-    if (expressive) {
-      addRows(items, link(R.id.btn_xgramLoadingShapes, R.string.XgramLoadingShapes)); // what loading and pull to refresh turn into
-      items.add(description(R.string.XgramLoadingShapesInfo));
+    if (com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
+      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // between two groups
     }
     // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors (themes without
     // Expressive design), which are listed only while any is on
@@ -1111,12 +1107,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, link(R.id.btn_xgramThemes, R.string.XgramThemes), link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode));
     }
 
-    items.add(header(R.string.XgramHeaderMessagesAvatars));
-    List<ListItem> chats = new ArrayList<>();
-    chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatStyle, R.string.XgramChatStyleSub)); // the wallpaper too
-    chats.add(link(R.id.btn_xgramTextIcons, 0, R.string.XgramTextIcons, R.string.XgramTextIconsSub));
-    chats.add(link(R.id.btn_xgramMenusBars, 0, R.string.XgramMenusBars, expressive ? R.string.XgramMenusBarsSub : R.string.XgramMenusBarsSubClassic));
     if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
+      items.add(header(R.string.XgramHeaderMessagesAvatars));
+      final List<ListItem> chats = new ArrayList<>();
       chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
       chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
       // How a message shows its time
@@ -1124,12 +1117,25 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
       chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
       chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
+      addRows(items, chats.toArray(new ListItem[0]));
     }
-    addRows(items, chats.toArray(new ListItem[0]));
 
-    // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
-    addRows(items, link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary));
+    items.add(header(R.string.XgramHeaderMotion));
+    // Reduce motion: Telegram X's (it was in Advanced), above Haptic feedback, whose note is under the two
+    // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's check
+    addRows(items,
+      tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion),
+      toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
+    );
+    items.add(description(R.string.XgramHapticsInfo));
+    if (expressive) {
+      addRows(items, link(R.id.btn_xgramLoadingShapes, R.string.XgramLoadingShapes)); // what loading and pull to refresh turn into
+      items.add(description(R.string.XgramLoadingShapesInfo));
+    }
+    if (expressive && !XgramSettings.instance().classicSettingsLayout()) {
+      addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
+      items.add(description(R.string.XgramSettingsHomeInfo));
+    }
   }
 
   /** Appearance › Menus and bars: how menus open. Expressive design shows it on a small chat (compose.pages.MenusBarsPage). */

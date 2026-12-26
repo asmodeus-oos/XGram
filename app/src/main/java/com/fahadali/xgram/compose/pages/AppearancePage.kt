@@ -53,9 +53,10 @@ import org.thunderdog.challegram.ui.SettingsThemeController
 import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Appearance: Expressive design (and Telegram X's pages in Compose), motion, haptics and menus, the colors, text and
- * icons, messages and avatars, then the page for large screens. Rows a look can't use are left out, not greyed: Colors
- * and Pure black are Expressive design's, Themes and Material You the classic look's.
+ * Appearance: Expressive design (and Telegram X's pages in Compose), the pages that show what they change (chats, text and
+ * icons, menus and bars) and the one for large screens, the holidays, the colors, then motion and the Settings page. Rows a
+ * look can't use are left out, not greyed: Colors and Pure black are Expressive design's, Themes and Material You the
+ * classic look's.
  */
 @Composable
 fun AppearancePage() {
@@ -72,25 +73,18 @@ fun AppearancePage() {
 
     expressive(host)
 
-    // Reduce motion: Telegram X's (it was in Advanced); the animations read it as they start. Above Haptic feedback, whose
-    // note is under the group.
-    // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's group.
-    // Saved before the row's own toggle haptic (SwitchRow), so turning it on is felt and turning it off isn't.
-    group {
-      switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().needReduceMotion()) {
-        Settings.instance().setReduceMotion(it)
-        XgramUi.invalidateAll(host.activity) // the chat list's snow next to this page starts or stops
+    // What these change shows on a picture of the app at their top; the last is for tablets and unfolded phones
+    group("looks") {
+      // The wallpaper and what messages look like, over a chat (XgramChatStylePanel)
+      link(R.id.btn_xgramChatLook, s(R.string.XgramChatStyle), s(R.string.XgramChatStyleSub), icon = R.drawable.baseline_image_24) {
+        host.open(chatStyle(host.activity, host.tdlib, XgramChatStylePanel.WALLPAPER))
       }
-      switch(R.id.btn_xgramHaptics, s(R.string.XgramHaptics), s(R.string.XgramHapticsSub), checked = settings.hapticFeedback()) {
-        settings.setHapticFeedback(it)
-      }
-    }
-    description(R.string.XgramHapticsInfo)
-    if (expressiveOn) {
-      group {
-        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { shapes -> com.fahadali.xgram.compose.ui.LoadingShapesRow(shapes) }
-      }
-      description(R.string.XgramLoadingShapesInfo)
+      link(R.id.btn_xgramTextIcons, s(R.string.XgramTextIcons), s(R.string.XgramTextIconsSub), icon = R.drawable.baseline_format_text_24) { host.openPage(XgramPage.TEXT_ICONS) }
+      link(
+        R.id.btn_xgramMenusBars, s(R.string.XgramMenusBars), s(if (XgramFrost.isAvailable()) R.string.XgramMenusBarsSub else R.string.XgramMenusBarsSubClassic),
+        icon = R.drawable.baseline_layers_24
+      ) { host.openPage(XgramPage.MENUS_BARS) }
+      link(R.id.btn_xgramLargeScreens, s(R.string.XgramLargeScreens), s(R.string.XgramLargeScreensSummary), icon = R.drawable.baseline_devices_other_24) { host.openPage(XgramPage.LARGE_SCREENS) }
     }
 
     // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors, which are
@@ -179,17 +173,9 @@ fun AppearancePage() {
       }
     }
 
-    header(R.string.XgramHeaderMessagesAvatars)
-    group {
-      // The wallpaper and what messages look like, over a chat that shows it: one page (XgramChatStylePanel)
-      link(R.id.btn_xgramChatLook, s(R.string.XgramChatStyle), s(R.string.XgramChatStyleSub)) {
-        host.open(chatStyle(host.activity, host.tdlib, XgramChatStylePanel.WALLPAPER))
-      }
-      // The font, the size, the icons: the same, over a piece of the app
-      link(R.id.btn_xgramTextIcons, s(R.string.XgramTextIcons), s(R.string.XgramTextIconsSub)) { host.openPage(XgramPage.TEXT_ICONS) }
-      // How menus open, and bars that let the page shine through: over a small chat
-      link(R.id.btn_xgramMenusBars, s(R.string.XgramMenusBars), s(if (XgramFrost.isAvailable()) R.string.XgramMenusBarsSub else R.string.XgramMenusBarsSubClassic)) { host.openPage(XgramPage.MENUS_BARS) }
-      if (!expressiveOn) {
+    if (!expressiveOn) { // with it, they are on Chat style, over a chat that shows them
+      header(R.string.XgramHeaderMessagesAvatars)
+      group {
         switch(
           R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
           checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
@@ -225,15 +211,29 @@ fun AppearancePage() {
       }
     }
 
-    // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
+    header(R.string.XgramHeaderMotion)
+    // Reduce motion: Telegram X's (it was in Advanced); the animations read it as they start. Above Haptic feedback, whose
+    // note is under the group.
+    // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's group.
+    // Saved before the row's own toggle haptic (SwitchRow), so turning it on is felt and turning it off isn't.
     group {
-      link(
-        R.id.btn_xgramLargeScreens, s(R.string.XgramLargeScreens), s(R.string.XgramLargeScreensSummary),
-        icon = R.drawable.baseline_devices_other_24
-      ) {
-        host.openPage(XgramPage.LARGE_SCREENS)
+      switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().needReduceMotion()) {
+        Settings.instance().setReduceMotion(it)
+        XgramUi.invalidateAll(host.activity) // the chat list's snow next to this page starts or stops
+      }
+      switch(R.id.btn_xgramHaptics, s(R.string.XgramHaptics), s(R.string.XgramHapticsSub), checked = settings.hapticFeedback()) {
+        settings.setHapticFeedback(it)
       }
     }
+    description(R.string.XgramHapticsInfo)
+    if (expressiveOn) {
+      group {
+        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { shapes -> com.fahadali.xgram.compose.ui.LoadingShapesRow(shapes) }
+      }
+      description(R.string.XgramLoadingShapesInfo)
+    }
+
+    settingsHome()
   }
   if (moreColors) {
     XgramMoreColorsDialog { moreColors = false }
@@ -281,6 +281,10 @@ private fun PageScope.expressive(host: XgramComposeHost) {
   }
   // Without it, Colors isn't on the page: the note says custom colors come with it
   description(if (XgramExpressive.isEnabled()) R.string.XgramExpressiveNote else R.string.XgramExpressiveNoteClassic)
+}
+
+/** How the main Settings page looks. */
+private fun PageScope.settingsHome() {
   if (XgramExpressive.isEnabled() && !XgramSettings.instance().classicSettingsLayout()) {
     // The main Settings page: its sections as a list or as cards (XgramSettingsHome)
     group {

@@ -745,8 +745,8 @@
   <string name="XgramHeaderSaving">Saving</string>
   <string name="XgramHeaderDisplay">Display</string>
   <string name="XgramHeaderLastSeen">Last seen</string>
-  <string name="XgramHeaderTextIcons">Text and icons</string>
   <string name="XgramHeaderMessagesAvatars">Messages and avatars</string>
+  <string name="XgramHeaderMotion">Motion and touch</string>
   <string name="XgramHeaderNavigation">Navigation</string>
   <string name="XgramHeaderView">View</string>
   <string name="XgramHeaderForwardDelete">Forwarding and deleting</string>

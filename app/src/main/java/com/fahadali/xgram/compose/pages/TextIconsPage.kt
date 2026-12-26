@@ -43,6 +43,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
@@ -58,6 +59,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -156,10 +158,8 @@ private class Picks {
 fun TextIconsPage() {
   val host = LocalXgramHost.current
   val picks = remember { Picks() }
-  SettingsPage(title = str(R.string.XgramTextIcons), overlay = { Apply(picks, host) }) {
+  SettingsPage(title = str(R.string.XgramTextIcons), overlay = { Apply(picks, host) }, pinnedHeight = PREVIEW_HEIGHT.dp, pinned = { Preview(picks) }) {
     val settings = XgramSettings.instance()
-    item("preview") { Preview(picks) }
-
     group("font") {
       if (XgramFonts.isAvailable()) {
         custom("font", R.id.btn_xgramFont) { FontRow(it, picks, host) }
@@ -264,7 +264,6 @@ private fun Preview(picks: Picks) {
   Box(
     Modifier
       .fillMaxWidth()
-      .padding(bottom = 8.dp)
       .height(PREVIEW_HEIGHT.dp)
       .clip(RoundedCornerShape(28.dp))
       .background(scheme.surface)
@@ -403,9 +402,9 @@ private fun Tile(isPicked: Boolean, name: String, role: Role = Role.RadioButton,
 }
 
 @Composable
-private fun Tiles(first: Int, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+private fun Tiles(first: Int, state: LazyListState = rememberLazyListState((first - 1).coerceAtLeast(0)), content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
   LazyRow(
-    Modifier.fillMaxWidth().padding(top = 12.dp).xgramNoSwipeBack().selectableGroup(), rememberLazyListState((first - 1).coerceAtLeast(0)),
+    Modifier.fillMaxWidth().padding(top = 12.dp).xgramNoSwipeBack().selectableGroup(), state,
     contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content
   )
 }
@@ -418,9 +417,15 @@ private fun FontRow(shapes: ListItemShapes, picks: Picks, host: XgramComposeHost
   val name = if (picks.font == XgramFonts.OWN) XgramOwnFonts.find(picks.ownFont)?.name ?: "" else XgramFonts.name(picks.font)
   TileRow(shapes, s(R.string.XgramFont), name) {
     val first = remember { if (picks.font == XgramFonts.OWN) fonts.size + own.indexOfFirst { it.id == picks.ownFont } else fonts.indexOf(picks.font) }
-    Tiles(first) {
+    val state = rememberLazyListState((first - 1).coerceAtLeast(0))
+    LaunchedEffect(version) {
+      val added = own.indexOfFirst { it.id == picks.ownFont }
+      if (version > 0 && added >= 0) state.animateScrollToItem((fonts.size + added - 1).coerceAtLeast(0)) // to the one that was added
+    }
+    Tiles(first, state) {
       items(fonts.size, key = { fonts[it] }) { i ->
-        Tile(picks.font == fonts[i], XgramFonts.name(fonts[i]), onPick = {
+        val name = if (fonts[i] == XgramFonts.FLEX) s(R.string.XgramFontTileFlex) else if (fonts[i] == XgramFonts.ROUNDED) s(R.string.XgramFontTileRounded) else XgramFonts.name(fonts[i])
+        Tile(picks.font == fonts[i], name, onPick = {
           picks.font = fonts[i]
           host.changed()
         }) { Sample(familyOf(fonts[i], null), it) }

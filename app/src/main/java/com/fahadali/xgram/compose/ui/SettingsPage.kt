@@ -17,9 +17,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -58,6 +60,9 @@ import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -84,6 +89,9 @@ import org.thunderdog.challegram.R
  * own in the list, so scrolling composes one row at a time.
  *
  * [overlay] is composed over the page, outside the list (the main page's full-screen search).
+ *
+ * [pinned] ([pinnedHeight] high) stays under the app bar while the rows go under it: a picture of what they change. On a low
+ * screen it is the first item of the list.
  */
 @Composable
 fun SettingsPage(
@@ -92,12 +100,18 @@ fun SettingsPage(
   large: Boolean = true,
   actions: @Composable RowScope.() -> Unit = {},
   overlay: @Composable () -> Unit = {},
+  pinnedHeight: Dp = 0.dp,
+  pinned: (@Composable () -> Unit)? = null,
   content: PageScope.() -> Unit
 ) {
   val host = LocalXgramHost.current
   val cs = MaterialTheme.colorScheme
   host.readVersions()
-  val blocks = PageScope().apply(content).blocks
+  val isPinned = pinned != null && LocalConfiguration.current.screenHeightDp >= 700
+  val blocks = PageScope().apply {
+    if (pinned != null && !isPinned) item("pinned") { Box(Modifier.padding(bottom = 8.dp)) { pinned() } }
+    content()
+  }.blocks
   val currentBlocks by rememberUpdatedState(blocks)
 
   // A quick settle: the bar never rests half collapsed after a fling.
@@ -147,11 +161,25 @@ fun SettingsPage(
     }
   ) { padding ->
     // Read only when the list is measured: the bar collapsing remeasures the list instead of recomposing it.
-    val contentPadding = remember(padding, host, density) { PagePadding(padding, host, density) }
+    val contentPadding = remember(padding, host, density, isPinned) { PagePadding(padding, host, density, if (isPinned) pinnedHeight + 8.dp else 0.dp) }
     CompositionLocalProvider(LocalXgramHighlight provides highlight) {
       Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // Rows that a switch above them brings or takes away fade and make room, as on Telegram X's pages (they popped)
         SettingsList(blocks, listState, contentPadding, animateItems = true)
+        if (pinned != null && isPinned) {
+          Box(
+            Modifier
+              .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints.copy(minHeight = 0))
+                layout(placeable.width, placeable.height) { placeable.place(0, padding.calculateTopPadding().roundToPx()) }
+              }
+              .widthIn(max = MaxPageWidth)
+              .fillMaxWidth()
+              .background(cs.surfaceContainer)
+              .pointerInput(Unit) { detectTapGestures { } } // not to a row that is under it
+              .padding(horizontal = 16.dp, vertical = 8.dp)
+          ) { pinned() }
+        }
         overlay()
       }
     }
@@ -203,13 +231,14 @@ fun SettingsList(
 private class PagePadding(
   private val scaffold: PaddingValues,
   private val host: XgramComposeHost,
-  private val density: Density
+  private val density: Density,
+  private val pinned: Dp
 ) : PaddingValues {
   override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = 16.dp
 
   override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = 16.dp
 
-  override fun calculateTopPadding(): Dp = scaffold.calculateTopPadding() + 8.dp
+  override fun calculateTopPadding(): Dp = scaffold.calculateTopPadding() + 8.dp + pinned
 
   override fun calculateBottomPadding(): Dp = 16.dp + with(density) { host.bottomInset.toDp() }
 }

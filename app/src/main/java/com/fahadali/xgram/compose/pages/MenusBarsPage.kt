@@ -81,12 +81,12 @@ import org.thunderdog.challegram.R
 @Composable
 fun MenusBarsPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramMenusBars)) {
-    val settings = XgramSettings.instance()
-    val isCompact = settings.menuStyle() == XgramSettings.MENU_STYLE_COMPACT
-    val isShort = settings.shortMenus()
-    val isFrosted = XgramFrost.isAvailable() && settings.frostedBars()
-    item("preview") { MenuPreview(isCompact, isShort, isFrosted) }
+  host.version // read: the picture follows every change on this page
+  val settings = XgramSettings.instance()
+  val isCompact = settings.menuStyle() == XgramSettings.MENU_STYLE_COMPACT
+  val isShort = settings.shortMenus()
+  val isFrosted = XgramFrost.isAvailable() && settings.frostedBars()
+  SettingsPage(title = str(R.string.XgramMenusBars), pinnedHeight = 300.dp, pinned = { MenuPreview(isCompact, isShort, isFrosted) }) {
     group("menus") {
       // Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
       buttons(
@@ -132,8 +132,7 @@ private fun MenuPreview(isCompact: Boolean, isShort: Boolean, isFrosted: Boolean
   Box(
     Modifier
       .fillMaxWidth()
-      .padding(bottom = 8.dp)
-      .height(316.dp)
+      .height(300.dp)
       .clip(RoundedCornerShape(28.dp))
       .onGloballyPositioned { root = it }
       .clearAndSetSemantics { contentDescription = s(R.string.XgramTextIconsPreview) }

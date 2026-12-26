@@ -208,7 +208,8 @@ public final class XgramOwnFonts {
     int bestScore = Integer.MAX_VALUE;
     for (Face face : family.faces) {
       // The slant counts more than the weight: an upright bold is no italic
-      final int score = Math.abs(face.nearest(weight) - weight) + (face.italic != italic ? 10000 : 0);
+      // Medium and bold are how the app stresses something (names, bold text): rather too bold than not at all
+      final int score = Math.abs(face.nearest(weight) - weight) + (face.italic != italic ? 10000 : 0) + (weight >= 500 && face.nearest(weight) < 500 ? 1000 : 0);
       if (score < bestScore) {
         bestScore = score;
         best = face;
@@ -218,6 +219,7 @@ public final class XgramOwnFonts {
       return null;
     }
     final int actual = best.nearest(weight);
+    final int style = weight >= 500 && actual < 500 ? Math.max(700, weight) : weight; // nothing bold in it: the system thickens it, but for bold only
     final Font.Builder font = new Font.Builder(new File(new File(dir(), family.id), best.file))
       .setTtcIndex(best.index)
       .setWeight(actual)
@@ -227,7 +229,7 @@ public final class XgramOwnFonts {
     }
     // The style that is asked for: the system slants and thickens what the font hasn't got
     final Typeface.CustomFallbackBuilder typeface = new Typeface.CustomFallbackBuilder(new FontFamily.Builder(font.build()).build())
-      .setStyle(new FontStyle(weight, italic ? FontStyle.FONT_SLANT_ITALIC : FontStyle.FONT_SLANT_UPRIGHT));
+      .setStyle(new FontStyle(style, italic ? FontStyle.FONT_SLANT_ITALIC : FontStyle.FONT_SLANT_UPRIGHT));
     final FontFamily missing = XgramFonts.googleSansFamily(weight, italic);
     if (missing != null) {
       typeface.addCustomFallback(missing);
