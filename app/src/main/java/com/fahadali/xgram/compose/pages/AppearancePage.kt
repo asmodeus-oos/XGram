@@ -127,28 +127,6 @@ fun AppearancePage() {
       }
     }
 
-    // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
-    group {
-      buttons(
-        R.id.btn_xgramMenuStyle, s(R.string.XgramMenuStyle),
-        listOf(
-          s(R.string.XgramMenuStyleSheets) to XgramSettings.MENU_STYLE_SHEETS,
-          s(R.string.XgramMenuStyleCompact) to XgramSettings.MENU_STYLE_COMPACT
-        ),
-        selected = settings.menuStyle()
-      ) {
-        settings.setMenuStyle(it)
-      }
-    }
-    description(R.string.XgramMenuStyleInfo)
-    // The buttons at the top of long menus, and More for what is rarely needed
-    group {
-      switch(R.id.btn_xgramShortMenus, s(R.string.XgramShortMenus), s(R.string.XgramShortMenusSub), checked = settings.shortMenus()) {
-        settings.setShortMenus(it)
-      }
-    }
-    description(R.string.XgramShortMenusInfo)
-
     header(R.string.XgramColors)
     if (expressiveOn) {
       // Expressive design's colors: the wallpaper's or a picked one (AppearanceColors.kt)
@@ -175,16 +153,6 @@ fun AppearancePage() {
         }
       }
       description(R.string.XgramThemeExpressiveInfo)
-      if (XgramFrost.isAvailable()) {
-        // The bars and menus of the page next to this one (two panes) change at once
-        group {
-          switch(R.id.btn_xgramFrostedBars, s(R.string.XgramFrostedBars), s(R.string.XgramFrostedBarsSub), checked = settings.frostedBars()) {
-            settings.setFrostedBars(it)
-            XgramUi.invalidateAll(host.activity)
-          }
-        }
-        description(R.string.XgramFrostedBarsInfo)
-      }
     } else if (XgramMaterialYou.isAvailable()) {
       group {
         themes(host, themeName)
@@ -219,6 +187,8 @@ fun AppearancePage() {
       }
       // The font, the size, the icons: the same, over a piece of the app
       link(R.id.btn_xgramTextIcons, s(R.string.XgramTextIcons), s(R.string.XgramTextIconsSub)) { host.openPage(XgramPage.TEXT_ICONS) }
+      // How menus open, and bars that let the page shine through: over a small chat
+      link(R.id.btn_xgramMenusBars, s(R.string.XgramMenusBars), s(if (XgramFrost.isAvailable()) R.string.XgramMenusBarsSub else R.string.XgramMenusBarsSubClassic)) { host.openPage(XgramPage.MENUS_BARS) }
       if (!expressiveOn) {
         switch(
           R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),

@@ -57,7 +57,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
-    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19;
+    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +65,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_TEXT_ICONS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
@@ -79,6 +79,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static int sectionParent (int section) {
     switch (section) {
       case SECTION_TEXT_ICONS:
+      case SECTION_MENUS_BARS:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
       case SECTION_MESSAGE_BOX:
       case SECTION_VOICE_TO_TEXT:
@@ -229,6 +230,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_KEYWORDS: return R.string.XgramKeywords;
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       case SECTION_TEXT_ICONS: return R.string.XgramTextIcons;
+      case SECTION_MENUS_BARS: return R.string.XgramMenusBars;
       default: return R.string.XgramSettings;
     }
   }
@@ -254,6 +256,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_KEYWORDS: return R.drawable.baseline_search_24;
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       case SECTION_TEXT_ICONS: return R.drawable.baseline_format_text_24;
+      case SECTION_MENUS_BARS: return R.drawable.baseline_layers_24;
       default: return R.drawable.baseline_settings_24;
     }
   }
@@ -912,6 +915,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_APPEARANCE: buildAppearance(items); break;
       case SECTION_LARGE_SCREENS: buildLargeScreens(items); break;
       case SECTION_TEXT_ICONS: buildTextIcons(items); break;
+      case SECTION_MENUS_BARS: buildMenusBars(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
@@ -1079,12 +1083,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
       }
     }
-    // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
-    addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
-    items.add(description(R.string.XgramMenuStyleInfo));
-    addRows(items, toggle(R.id.btn_xgramShortMenus, R.string.XgramShortMenus, R.string.XgramShortMenusSub));
-    items.add(description(R.string.XgramShortMenusInfo));
-
     items.add(header(R.string.XgramColors));
     if (expressive) {
       // Expressive design's colors: the wallpaper's or a picked one (XgramColorSource). The Compose page is the one shown
@@ -1100,10 +1098,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       addRows(items, night.toArray(new ListItem[0]));
       items.add(description(R.string.XgramThemeExpressiveInfo));
-      if (com.fahadali.xgram.appearance.XgramFrost.isAvailable()) { // Android 12+
-        addRows(items, toggle(R.id.btn_xgramFrostedBars, R.string.XgramFrostedBars, R.string.XgramFrostedBarsSub));
-        items.add(description(R.string.XgramFrostedBarsInfo));
-      }
     } else if (com.fahadali.xgram.appearance.XgramMaterialYou.isAvailable()) {
       // Android 12+: Material You's note goes right under it. Night mode: Auto night mode, on Telegram X's Themes page (every
       // color theme and the theme editor too, also opened from Themes), which has no row on the main Settings page now.
@@ -1121,6 +1115,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     List<ListItem> chats = new ArrayList<>();
     chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatStyle, R.string.XgramChatStyleSub)); // the wallpaper too
     chats.add(link(R.id.btn_xgramTextIcons, 0, R.string.XgramTextIcons, R.string.XgramTextIconsSub));
+    chats.add(link(R.id.btn_xgramMenusBars, 0, R.string.XgramMenusBars, expressive ? R.string.XgramMenusBarsSub : R.string.XgramMenusBarsSubClassic));
     if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
       chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
       chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
@@ -1135,6 +1130,19 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items, link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary));
+  }
+
+  /** Appearance › Menus and bars: how menus open. Expressive design shows it on a small chat (compose.pages.MenusBarsPage). */
+  private void buildMenusBars (List<ListItem> items) {
+    // Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
+    addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
+    items.add(description(R.string.XgramMenuStyleInfo));
+    addRows(items, toggle(R.id.btn_xgramShortMenus, R.string.XgramShortMenus, R.string.XgramShortMenusSub));
+    items.add(description(R.string.XgramShortMenusInfo));
+    if (com.fahadali.xgram.appearance.XgramFrost.isAvailable()) { // Expressive design, Android 12+
+      addRows(items, toggle(R.id.btn_xgramFrostedBars, R.string.XgramFrostedBars, R.string.XgramFrostedBarsSub));
+      items.add(description(R.string.XgramFrostedBarsInfo));
+    }
   }
 
   /**
@@ -3191,6 +3199,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramTextIcons) {
       navigateTo(section(context, tdlib, SECTION_TEXT_ICONS));
+      return;
+    } else if (id == R.id.btn_xgramMenusBars) {
+      navigateTo(section(context, tdlib, SECTION_MENUS_BARS));
       return;
     } else if (id == R.id.btn_xgramFontAdd) {
       com.fahadali.xgram.appearance.XgramOwnFonts.pick(context, added -> {

@@ -9,7 +9,14 @@
   <string name="XgramShortMenus">Short menus</string>
   <string name="XgramShortMenusSub">What you use most sits side by side at the top, the rest waits under More</string>
   <string name="XgramShortMenusInfo">For the menu of a message, the ⋮ menu of a chat and other long menus. With this off, they list every option.</string>
-  <string name="XgramShortMenusNeeded">Turn on Short menus in Appearance to use this</string>
+  <string name="XgramShortMenusNeeded">Turn on Short menus in Appearance › Menus and bars to use this</string>
+  <!-- Appearance > Menus and bars (MenusBarsPage) and its small chat -->
+  <string name="XgramMenusBars">Menus and bars</string>
+  <string name="XgramMenusBarsSub">Compact popups, short menus, frosted bars</string>
+  <string name="XgramMenusBarsSubClassic">Compact popups, short menus</string>
+  <string name="XgramMenusBarsText1">Perfect, see you there</string>
+  <string name="XgramMenusBarsText2">By the window?</string>
+  <string name="XgramMenusBarsText3">Always</string>
   <!-- Under an icon in a narrow button: as short as it can be -->
   <string name="XgramQuickMarkRead">Mark read</string>
   <string name="XgramQuickMarkUnread">Mark unread</string>
