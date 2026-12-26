@@ -3806,17 +3806,22 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     boolean hasPrehistory = tdlib.canToggleAllHistory(chat);
     if (hadPrehistory != hasPrehistory) {
       if (hasPrehistory) {
-        int recentIndex = baseAdapter.indexOfViewById(R.id.btn_recentActions);
+        int recentIndex = baseAdapter.indexOfViewById(R.id.btn_chatPermissions); // XGram: where buildEditCells has it, above the permissions
+        if (recentIndex == -1) {
+          recentIndex = baseAdapter.indexOfViewById(R.id.btn_recentActions);
+        }
         if (recentIndex == -1) {
           recentIndex = baseAdapter.indexOfViewById(R.id.belowRecentActions);
         }
         if (recentIndex == -1)
           throw new AssertionError();
         baseAdapter.getItems().add(recentIndex, new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        baseAdapter.getItems().add(recentIndex, new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_prehistoryMode, 0, R.string.ChatHistory));
+        baseAdapter.getItems().add(recentIndex, xgramEditIcon(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_prehistoryMode, 0, R.string.ChatHistory)));
         baseAdapter.notifyItemRangeInserted(recentIndex, 2);
       } else {
-        baseAdapter.removeRange(index - 1, 2);
+        // XGram: the first row of its card goes with the separator under it, not with the card's top (its rows had no card then)
+        final boolean isFirst = baseAdapter.getItems().get(index - 1).getViewType() != ListItem.TYPE_SEPARATOR_FULL;
+        baseAdapter.removeRange(isFirst ? index : index - 1, 2);
       }
       onItemsHeightProbablyChanged();
     } else if (hasPrehistory) {
