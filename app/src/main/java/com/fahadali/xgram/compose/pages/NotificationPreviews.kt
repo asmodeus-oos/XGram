@@ -156,9 +156,9 @@ internal fun NotificationBadgePreview() {
 @Composable
 private fun Counted(isOn: Boolean, text: String, count: Int, id: Int) {
   val scheme = MaterialTheme.colorScheme
-  val shown by animateFloatAsState(if (isOn) 1f else .4f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramCounted")
+  val shown by animateFloatAsState(if (isOn) 1f else .6f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramCounted")
   Row(Modifier.alpha(shown).from(id, CircleShape).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-    Box(Modifier.width(34.dp).background(if (isOn) scheme.primary else scheme.outline, CircleShape).padding(vertical = 2.dp), contentAlignment = Alignment.Center) { Text("$count", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1) }
+    Box(Modifier.width(34.dp).background(if (isOn) scheme.primary else scheme.outlineVariant, CircleShape).padding(vertical = 2.dp), contentAlignment = Alignment.Center) { Text("$count", style = MaterialTheme.typography.labelMedium, color = if (isOn) scheme.onPrimary else scheme.onSurface, maxLines = 1) }
     Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }

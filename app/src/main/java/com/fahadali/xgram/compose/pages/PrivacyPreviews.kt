@@ -220,10 +220,10 @@ internal fun SecretChatsPreview() {
       }
       val isIncognito = tgx.needsIncognitoMode()
       Row(
-        Modifier.fillMaxWidth().from(R.id.btn_incognitoMode, RoundedCornerShape(14.dp)).background(if (isIncognito) scheme.inverseSurface else scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp),
+        Modifier.fillMaxWidth().from(R.id.btn_incognitoMode, RoundedCornerShape(14.dp)).background(if (isIncognito) scheme.primaryContainer else scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
       ) {
-        val color = if (isIncognito) scheme.inverseOnSurface else scheme.onSurfaceVariant
+        val color = if (isIncognito) scheme.onPrimaryContainer else scheme.onSurfaceVariant
         Icon(tgxIcon(if (isIncognito) R.drawable.baseline_eye_off_24 else R.drawable.baseline_keyboard_24), contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
         Text(s(if (isIncognito) R.string.XgramPreviewKeyboardOff else R.string.XgramPreviewKeyboardOn), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
