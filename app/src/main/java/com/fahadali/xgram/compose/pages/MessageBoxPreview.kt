@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -91,23 +92,26 @@ internal fun MessageBoxPreview() {
   OnChange(settings.tapToRecord()) { isTyping = false }
   val delay = settings.undoSendSeconds()
   Picture(MESSAGE_BOX_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
-    Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom), horizontalAlignment = Alignment.End) {
-      Text(
-        s(R.string.XgramMenusBarsText2), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
-        modifier = Modifier.align(Alignment.Start).background(MaterialTheme.colorScheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 9.dp)
-      )
-      AnimatedContent(
-        sent, contentAlignment = Alignment.BottomEnd, label = "xgramSent",
-        transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .8f) + fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }
-      ) { it ->
-        settingsVersion()
-        when (it) {
-          Sent.LINK -> Link(!settings.noLinkPreviews())
-          Sent.PHOTO -> Media(0, if (settings.photosHd()) "HD" else null, R.id.btn_xgramPhotosHd)
-          Sent.VIDEO -> Media(if (settings.silentVideosAsGifs()) 0 else R.drawable.baseline_play_arrow_36_white, if (settings.silentVideosAsGifs()) "GIF" else "0:04", R.id.btn_xgramSilentVideoGif)
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
+      // The older messages leave at the top when there is less room, as in a chat; the message box keeps its size
+      Column(Modifier.weight(1f).fillMaxWidth().wrapContentHeight(Alignment.Bottom, unbounded = true), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
+        Text(
+          s(R.string.XgramMenusBarsText2), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
+          modifier = Modifier.align(Alignment.Start).background(MaterialTheme.colorScheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 9.dp)
+        )
+        AnimatedContent(
+          sent, contentAlignment = Alignment.BottomEnd, label = "xgramSent",
+          transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .8f) + fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }
+        ) { it ->
+          settingsVersion()
+          when (it) {
+            Sent.LINK -> Link(!settings.noLinkPreviews())
+            Sent.PHOTO -> Media(0, if (settings.photosHd()) "HD" else null, R.id.btn_xgramPhotosHd)
+            Sent.VIDEO -> Media(if (settings.silentVideosAsGifs()) 0 else R.drawable.baseline_play_arrow_36_white, if (settings.silentVideosAsGifs()) "GIF" else "0:04", R.id.btn_xgramSilentVideoGif)
+          }
         }
+        Appear(delay > 0 && settings.undoSendBubbles()) { Waiting() }
       }
-      Appear(delay > 0 && settings.undoSendBubbles()) { Waiting() }
       Appear(delay > 0) { UndoBar(delay) }
       Appear(isTyping && settings.wordEmoji(), Modifier.align(Alignment.Start).padding(start = 34.dp)) {
         Box(Modifier.from(R.id.btn_xgramWordEmoji, CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 14.dp, vertical = 5.dp)) {

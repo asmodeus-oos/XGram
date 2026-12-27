@@ -469,16 +469,16 @@ private fun Result(tried: Tried?) {
         Text(s(if (XgramSettings.instance().textSelectDrag()) R.string.XgramGesturesTryHold else R.string.XgramGesturesTry), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
       } else {
         Row(
-          (if (it.id != 0) Modifier.from(it.id, CircleShape) else Modifier.clip(CircleShape)).height(36.dp).background(scheme.inverseSurface).padding(start = 12.dp, end = 16.dp),
+          (if (it.id != 0) Modifier.from(it.id, CircleShape) else Modifier.clip(CircleShape)).height(36.dp).background(scheme.primaryContainer).padding(start = 12.dp, end = 16.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
           if (it.emoji != null) {
             Text(it.emoji, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
           } else {
-            Icon(tgxIcon(it.icon), contentDescription = null, tint = scheme.inverseOnSurface, modifier = Modifier.size(20.dp))
+            Icon(tgxIcon(it.icon), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
           }
-          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.inverseOnSurface.copy(alpha = .75f), maxLines = 1)
-          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.inverseOnSurface, maxLines = 1)
+          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer.copy(alpha = .75f), maxLines = 1)
+          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer, maxLines = 1)
         }
       }
     }

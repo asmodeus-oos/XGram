@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -58,7 +59,7 @@ internal fun HistoryPreview() {
   Picture(HISTORY_PREVIEW, s(R.string.XgramHistoryPreview)) {
     Column(Modifier.fillMaxSize()) {
       Bar()
-      Column(Modifier.weight(1f).fillMaxWidth().background(chatBrush()).padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
+      Column(Modifier.weight(1f).fillMaxWidth().background(chatBrush()).padding(horizontal = 12.dp).wrapContentHeight(unbounded = true), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         settingsVersion()
         Appear(XgramSettings.instance().historySaveDeleted()) { Deleted() }
         Edited()
