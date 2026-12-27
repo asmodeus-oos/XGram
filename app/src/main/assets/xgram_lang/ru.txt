@@ -558,6 +558,7 @@ XgramAuthorHidden	Автор скрыт
 XgramAutoNightMode	Ночной режим
 XgramAvatarArch	Арка
 XgramAvatarAtLast	Аватар у последнего сообщения
+XgramAvatarBlossom	Цветочек
 XgramAvatarBurst	Вспышка
 XgramAvatarClover	Клевер
 XgramAvatarCookie	Печенье
@@ -571,19 +572,23 @@ XgramAvatarFlower	Цветок
 XgramAvatarGem	Кристалл
 XgramAvatarGhost	Призрак
 XgramAvatarHeart	Сердце
+XgramAvatarHexagon	Шестиугольник
 XgramAvatarInline	Аватар рядом с именем, в блоке
 XgramAvatarMixed	У каждого своя
 XgramAvatarPentagon	Пятиугольник
 XgramAvatarPixels	Пиксели
+XgramAvatarRing	Кольцо
 XgramAvatarSearchMessages	Найти сообщения
 XgramAvatarSendMessage	Написать
 XgramAvatarSlanted	Наклон
+XgramAvatarSquircle	Как иконка
 XgramAvatarSun	Солнце
 XgramAvatarTileMixed	Разные
 XgramAvatarTileSoft	Мягкий квадрат
 XgramAvatarTileTheme	Из темы
 XgramAvatarTint	Аватары в цветах вашей темы
 XgramAvatarTintSub	Как тематические иконки приложений в Android
+XgramAvatarTwoCircles	Два круга
 XgramBackup	Резервная копия и сброс
 XgramBackupExportFailed	Не удалось создать файл копии
 XgramBackupImportConfirm	Импортировать настройки XGram из %1$s? Они заменят текущие настройки, и XGram перезапустится.
@@ -2261,16 +2266,22 @@ XgramLimitMessageWidth	Ограничить ширину сообщений
 XgramLimitMessageWidthSub	На широких экранах
 XgramLiveCaptions	Текст в реальном времени
 XgramLiveCaptionsSub	Когда играет голосовое сообщение, открывается его текст, и слова появляются по мере речи
+XgramLoadingBlossoms	Цветочки
 XgramLoadingCookies	Печенье
 XgramLoadingFlowers	Цветы
 XgramLoadingGeometry	Геометрия
 XgramLoadingGhosts	Призраки
 XgramLoadingHearts	Сердца
+XgramLoadingHexagons	Соты
 XgramLoadingMaterial	Material
+XgramLoadingOutlines	Контуры
+XgramLoadingPixels	Пиксели
 XgramLoadingShapes	Фигуры загрузки
 XgramLoadingShapesInfo	Их видно, пока что-то загружается или когда вы обновляете «Ленту» или «Активность», потянув вниз.
+XgramLoadingSquares	Квадраты
 XgramLoadingStars	Звёзды
 XgramLoadingSurprise	Сюрприз
+XgramLoadingTwoCircles	Два круга
 XgramLocalSpeechMic	Разрешите XGram использовать микрофон, чтобы распознавание речи на телефоне могло расшифровывать голос
 XgramLocalSpeechModel	Загружается речевая модель для вашего языка. Попробуйте ещё раз через минуту
 XgramLocalSpeechUnsupported	Этот телефон не может расшифровывать голос без Telegram Premium (нужен Android 13 или новее)
@@ -2377,6 +2388,8 @@ XgramMainOff	Выключено
 XgramMainPremium	Premium, звёзды и бизнес
 XgramMarkAllTopicsRead	Прочитать все темы
 XgramMarkTopicAsRead	Прочитать
+XgramMatchIconPack	Подстроиться под иконки
+XgramMatchIconPackSub	Фото профилей и анимация загрузки примут форму набора
 XgramMaterialYou	Material You
 XgramMaterialYouDay	Material You
 XgramMaterialYouExpressive	С дизайном Expressive включено всегда
@@ -4396,6 +4409,7 @@ XgramUpdateChannelTest	Тестовые сборки
 XgramUpdateChannelTestShort	Тест
 XgramUpdateCheckFailed	Не удалось проверить обновления: %1$s
 XgramUpdateCheckInfo	Если канал выбран, XGram проверяет обновления при запуске, не чаще раза в 6 часов. Каждый файл проверяется перед установкой.
+XgramUpdateCheckInfoTest	С каналом «Тест» XGram проверяет обновления, когда вы в него возвращаетесь, не чаще раза в 10 минут, через тот ваш аккаунт, который есть в тестовом канале. Каждый файл проверяется перед установкой.
 XgramUpdateClose	Закрыть
 XgramUpdateDownload	Загрузить
 XgramUpdateInstalled	Установленная версия

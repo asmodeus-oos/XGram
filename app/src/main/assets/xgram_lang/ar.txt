@@ -558,6 +558,7 @@ XgramAuthorHidden	كاتب مخفي
 XgramAutoNightMode	الوضع الليلي
 XgramAvatarArch	قوس
 XgramAvatarAtLast	الصورة الشخصية بجانب آخر رسالة
+XgramAvatarBlossom	زهرة خماسية
 XgramAvatarBurst	وهج
 XgramAvatarClover	برسيم
 XgramAvatarCookie	كعكة
@@ -571,19 +572,23 @@ XgramAvatarFlower	زهرة
 XgramAvatarGem	جوهرة
 XgramAvatarGhost	شبح
 XgramAvatarHeart	قلب
+XgramAvatarHexagon	سداسي
 XgramAvatarInline	الصورة الشخصية بجانب الاسم، داخل الفقاعة
 XgramAvatarMixed	لكلٍّ شكله
 XgramAvatarPentagon	خماسي
 XgramAvatarPixels	بكسلات
+XgramAvatarRing	حلقة
 XgramAvatarSearchMessages	البحث في الرسائل
 XgramAvatarSendMessage	إرسال رسالة
 XgramAvatarSlanted	مائل
+XgramAvatarSquircle	أيقونة تطبيق
 XgramAvatarSun	شمس
 XgramAvatarTileMixed	منوّع
 XgramAvatarTileSoft	مربع ناعم
 XgramAvatarTileTheme	شكل النمط
 XgramAvatarTint	الصور الشخصية بألوان نمطك
 XgramAvatarTintSub	كأيقونات التطبيقات الملونة بألوان النظام في Android
+XgramAvatarTwoCircles	دائرتان
 XgramBackup	النسخ الاحتياطي وإعادة الضبط
 XgramBackupExportFailed	تعذّر إنشاء ملف النسخة الاحتياطية
 XgramBackupImportConfirm	استيراد إعدادات XGram من %1$s؟ ستحل محل إعدادات XGram الحالية، ويُعاد تشغيل XGram.
@@ -2261,16 +2266,22 @@ XgramLimitMessageWidth	تقييد عرض الرسائل
 XgramLimitMessageWidthSub	على الشاشات العريضة
 XgramLiveCaptions	النص المباشر
 XgramLiveCaptionsSub	عند تشغيل رسالة صوتية، ينفتح نصها ويمتلئ كلمة كلمة مع نطقها
+XgramLoadingBlossoms	زهور خماسية
 XgramLoadingCookies	كعكات
 XgramLoadingFlowers	زهور
 XgramLoadingGeometry	أشكال هندسية
 XgramLoadingGhosts	أشباح
 XgramLoadingHearts	قلوب
+XgramLoadingHexagons	سداسيات
 XgramLoadingMaterial	Material
+XgramLoadingOutlines	خطوط
+XgramLoadingPixels	بكسلات
 XgramLoadingShapes	أشكال التحميل
 XgramLoadingShapesInfo	ما يظهر أثناء التحميل، وعند السحب للأسفل لتحديث الموجز أو النشاط.
+XgramLoadingSquares	مربعات
 XgramLoadingStars	نجوم
 XgramLoadingSurprise	مفاجأة
+XgramLoadingTwoCircles	دائرتان
 XgramLocalSpeechMic	يلزم السماح لـ XGram باستخدام الميكروفون ليتمكن التعرف على الكلام في الهاتف من تحويل الصوت إلى نص
 XgramLocalSpeechModel	جارٍ تنزيل نموذج الكلام للغتك. يرجى إعادة المحاولة بعد دقيقة
 XgramLocalSpeechUnsupported	لا يستطيع هذا الهاتف تحويل الصوت إلى نص دون Telegram Premium (يتطلب Android 13 أو أحدث)
@@ -2377,6 +2388,8 @@ XgramMainOff	معطّل
 XgramMainPremium	Premium والنجوم والأعمال
 XgramMarkAllTopicsRead	تعليم كل المواضيع كمقروءة
 XgramMarkTopicAsRead	تعليم كمقروء
+XgramMatchIconPack	مطابقة حزمة الأيقونات
+XgramMatchIconPackSub	تأخذ صور الملفات الشخصية وحركات التحميل شكل الحزمة
 XgramMaterialYou	Material You
 XgramMaterialYouDay	Material You
 XgramMaterialYouExpressive	مفعّل دائمًا مع التصميم التعبيري
@@ -4396,6 +4409,7 @@ XgramUpdateChannelTest	الإصدارات التجريبية
 XgramUpdateChannelTestShort	تجريبي
 XgramUpdateCheckFailed	تعذّر التحقق من التحديثات: %1$s
 XgramUpdateCheckInfo	عند اختيار قناة، يتحقق XGram عند بدء تشغيله، مرة كل 6 ساعات على الأكثر. ويُفحص كل ملف قبل تثبيته.
+XgramUpdateCheckInfoTest	مع قناة «تجريبي»، يتحقق XGram عند عودتك إليه، مرة كل 10 دقائق على الأكثر، بأي حساب من حساباتك موجود في القناة التجريبية. ويُفحص كل ملف قبل تثبيته.
 XgramUpdateClose	إغلاق
 XgramUpdateDownload	تنزيل
 XgramUpdateInstalled	الإصدار المثبّت
