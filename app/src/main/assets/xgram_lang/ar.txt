@@ -1,7 +1,7 @@
 XgramAbout	حول التطبيق
-XgramAboutBasedOn	مبني على Telegram X
+XgramAboutBasedOn	مبني على Telegram X
 XgramAboutBasedOnInfo	مفتوح المصدر، GPLv3
-XgramAboutCredits	يضيف XGram إلى Telegram X ميزات من AyuGram وNagramX وexteraGram، وهو مبني على TDLib. ولا علاقة له بشركة Telegram.
+XgramAboutCredits	يضيف XGram إلى Telegram X ميزات من AyuGram وNagramX وexteraGram، وهو مبني على TDLib. ولا علاقة له بشركة Telegram.
 XgramAboutGroup	الانضمام إلى مجموعة XGram
 XgramAboutGroupInfo	للحصول على المساعدة ومشاركة أفكارك
 XgramAboutSupport	دعم XGram
@@ -20,7 +20,7 @@ XgramAccountSwipePrevious	التبديل إلى الحساب السابق
 XgramAccountSwipeSub	للأعلى إلى الحساب التالي، وللأسفل إلى السابق
 XgramAccountSwipeTo	التبديل إلى %1$s
 XgramActivity	النشاط
-XgramActivityA11yUnread	%1$s، غير مقروء
+XgramActivityA11yUnread	‏%1$s، غير مقروء
 XgramActivityAll	الكل
 XgramActivityAllChats	كل المحادثات
 XgramActivityAllCleared	تم مسح النشاط
@@ -32,7 +32,7 @@ XgramActivityCatchingUp	جارٍ جلب ما فاتك · %1$d من %2$d {2|مح�
 XgramActivityCaughtUp	لا جديد، اطلعت على كل شيء
 XgramActivityChatHidden	تم إخفاء النشاط من %1$s
 XgramActivityChatItemsMany	%1$d {1|عنصر|عنصر|عنصر|عناصر|عنصرًا|عنصر}
-XgramActivityChatItemsNew	%1$s · %2$d جديد
+XgramActivityChatItemsNew	‏%1$s · %2$d جديد
 XgramActivityChatItemsOne	عنصر واحد
 XgramActivityChatNoItems	لا شيء هنا الآن
 XgramActivityChatShown	عاد ظهور النشاط من %1$s
@@ -112,8 +112,8 @@ XgramActivityNewPillOne	↑ 1 جديد
 XgramActivityNothingRead	لا عناصر مقروءة
 XgramActivityOff	النشاط معطّل
 XgramActivityOffline	في انتظار الشبكة
-XgramActivityOneAndOther	%1$s و%2$d آخر
-XgramActivityOneAndOthers	%1$s و%2$d {2|آخر|آخر|آخران|آخرون|آخرون|آخرون}
+XgramActivityOneAndOther	‏%1$s و%2$d آخر
+XgramActivityOneAndOthers	‏%1$s و%2$d {2|آخر|آخر|آخران|آخرون|آخرون|آخرون}
 XgramActivityOnlyThisChat	هذه المحادثة فقط
 XgramActivityOpen	فتح في المحادثة
 XgramActivityOpenChat	فتح المحادثة
@@ -134,9 +134,9 @@ XgramActivitySomeone	شخص ما
 XgramActivityThisWeek	هذا الأسبوع
 XgramActivityTryAgainIn	إعادة المحاولة بعد %1$s
 XgramActivityTurnOn	تفعيل
-XgramActivityTwo	%1$s و%2$s
-XgramActivityTwoAndOther	%1$s و%2$s و%3$d آخر
-XgramActivityTwoAndOthers	%1$s و%2$s و%3$d {3|آخر|آخر|آخران|آخرون|آخرون|آخرون}
+XgramActivityTwo	‏%1$s و%2$s
+XgramActivityTwoAndOther	‏%1$s و%2$s و%3$d آخر
+XgramActivityTwoAndOthers	‏%1$s و%2$s و%3$d {3|آخر|آخر|آخران|آخرون|آخرون|آخرون}
 XgramActivityUnhide	إظهار النشاط مجددًا
 XgramActivityUnread	غير المقروء
 XgramActivityUnreadOnly	غير المقروء فقط
@@ -153,7 +153,7 @@ XgramAddBotDoneMany	تمت الإضافة إلى %1$d {1|محادثة|محادث
 XgramAddBotDoneOne	تمت الإضافة إلى %1$s
 XgramAddBotEmpty	لا مجموعات أو قنوات يمكنك إضافة أعضاء أو مشرفين فيها.
 XgramAddBotEmptyChannels	لا يمكن لهذا البوت الانضمام إلى المجموعات. ولا قنوات يمكنك إضافة مشرفين فيها.
-XgramAddBotMemberOnly	%1$s: تمت الإضافة كعضو (لا يمكنك إضافة مشرفين هناك)
+XgramAddBotMemberOnly	‏%1$s: تمت الإضافة كعضو (لا يمكنك إضافة مشرفين هناك)
 XgramAddBotTitle	إضافة إلى مجموعة أو قناة
 XgramAddFilter	إضافة عامل تصفية
 XgramAddPeopleHint	إضافة أشخاص
@@ -198,7 +198,7 @@ XgramAllAlerts3Text	يصل تنبيه إلى محادثة إذا لم تؤكَّ
 XgramAllAlerts4	دون Google
 XgramAllAlerts4Text	عبر ntfy أو تطبيق UnifiedPush آخر
 XgramAllAlerts5	أيقونة الإشعارات
-XgramAllAlerts5Text	أيقونة XGram أو أيقونة Telegram X
+XgramAllAlerts5Text	أيقونة XGram أو أيقونة Telegram X
 XgramAllAlerts6	المكالمات
 XgramAllAlerts6Text	بملء الشاشة ومع الفيديو، وسؤال قبل الاتصال
 XgramAllChats	قائمة المحادثات والمجلدات
@@ -271,7 +271,7 @@ XgramAllLanguage	اللغات
 XgramAllLanguage1	المحادثات بلغتك
 XgramAllLanguage1Text	تُترجم الرسائل فور وصولها
 XgramAllLanguage2	سبع خدمات ترجمة
-XgramAllLanguage2Text	Telegram أو Google أو Microsoft أو Yandex. أو DeepL أو Gemini أو ذكاء اصطناعي آخر بمفتاحك الخاص
+XgramAllLanguage2Text	‏Telegram أو Google أو Microsoft أو Yandex. أو DeepL أو Gemini أو ذكاء اصطناعي آخر بمفتاحك الخاص
 XgramAllLanguage3	اللغات التي تتقنها
 XgramAllLanguage3Text	تبقى كما هي
 XgramAllLanguage4	مكان ظهور الترجمة
@@ -283,7 +283,7 @@ XgramAllLook10Text	نيون وريترو وبكسل وأوريغامي وغير�
 XgramAllLook11	حزم الأيقونات
 XgramAllLook11Text	شكل آخر لكل أيقونة داخل XGram
 XgramAllLook12	الخطوط
-XgramAllLook12Text	Google Sans، أو خط هاتفك
+XgramAllLook12Text	‏Google Sans، أو خط هاتفك
 XgramAllLook13	حجم التطبيق
 XgramAllLook13Text	كل شيء أصغر أو أكبر
 XgramAllLook14	لون الاسم والملف الشخصي
@@ -308,7 +308,7 @@ XgramAllLook7Text	زهور أو كعكات أو قلوب أو مفاجأة
 XgramAllLook8	أسود خالص
 XgramAllLook8Text	لشاشات OLED. والأزرق الليلي متاح أيضًا
 XgramAllLook9	حزمة أنماط
-XgramAllLook9Text	Nord وDracula وCatppuccin وSakura وغيرها، مع خلفيات
+XgramAllLook9Text	‏Nord وDracula وCatppuccin وSakura وغيرها، مع خلفيات
 XgramAllLost	لا شيء يضيع
 XgramAllLost1	الرسائل المحذوفة تبقى
 XgramAllLost10	تصدير محادثة
@@ -400,13 +400,13 @@ XgramAllMore5Text	في رسائلك المحفوظة، جاهزة لهاتفك �
 XgramAllMore6	التحديثات داخل التطبيق
 XgramAllMore6Text	المستقرة، مع عرض الجديد قبل التثبيت
 XgramAllMore7	العثور على أي إعداد
-XgramAllMore7Text	البحث في الإعدادات يعرفها كلها، وإعدادات Telegram X أيضًا
+XgramAllMore7Text	البحث في الإعدادات يعرفها كلها، وإعدادات Telegram X أيضًا
 XgramAllMore8	روابط إلى الإعدادات
 XgramAllMore8Text	بالضغط المطوّل على صف وإرسال رابطه. ويُفتح بنقرة
 XgramAllPlus	النجوم وPremium والأعمال
 XgramAllPlus1	النجوم والهدايا
 XgramAllPlus1Text	شراء النجوم، وعرض هداياك أو ترقيتها أو نقلها
-XgramAllPlus2	Premium في مكان واحد
+XgramAllPlus2	‏Premium في مكان واحد
 XgramAllPlus2Text	ما يضيفه، ومكانه في XGram
 XgramAllPlus3	صور وفيديوهات مدفوعة
 XgramAllPlus3Text	في القنوات التي تسمح بذلك: الإرفاق ثم الضغط المطوّل على زر الإرسال ثم «تحديد سعر»
@@ -529,7 +529,7 @@ XgramAppIcon	أيقونة التطبيق
 XgramAppIconChanged	تتغير أيقونة التطبيق خلال ثوانٍ. قد تلزم إضافتها إلى الشاشة الرئيسية مجددًا.
 XgramAppIconFailed	تعذّر تغيير أيقونة التطبيق
 XgramAppSize	حجم التطبيق
-XgramAppSizeDefault	%1$s (الافتراضي)
+XgramAppSizeDefault	‏%1$s (الافتراضي)
 XgramAppSizeInfo	يصغّر XGram كله أو يكبّره: النصوص والأيقونات والصفوف. ولنص الرسائل حجم خاص به في «شكل المحادثة». يُعاد تشغيل XGram لتطبيق الحجم الجديد.
 XgramAppSizeRestartText	يُعاد تشغيل XGram بحجم %1$s.
 XgramAppearance	المظهر
@@ -696,7 +696,7 @@ XgramBusinessBotShort	بوت يجيب في محادثاتك
 XgramBusinessClosed	مغلق
 XgramBusinessClosedOpensAt	مغلق، يفتح في %1$s
 XgramBusinessClosedOpensDay	مغلق، يفتح %1$s في %2$s
-XgramBusinessClosesAt	%1$s: وقت الإغلاق
+XgramBusinessClosesAt	‏%1$s: وقت الإغلاق
 XgramBusinessContacts	جهات الاتصال
 XgramBusinessDaysHeader	الأيام
 XgramBusinessExcludeChats	استثناء أشخاص
@@ -760,7 +760,7 @@ XgramBusinessOpen24	مفتوح 24 ساعة
 XgramBusinessOpenAllDay	مفتوح 24 ساعة
 XgramBusinessOpenMap	فتح في الخرائط
 XgramBusinessOpenUntil	مفتوح الآن، حتى %1$s
-XgramBusinessOpensAt	%1$s: وقت الفتح
+XgramBusinessOpensAt	‏%1$s: وقت الفتح
 XgramBusinessRecipients	المستلمون
 XgramBusinessRemove	إزالة
 XgramBusinessRemoveChat	إزالة
@@ -966,7 +966,7 @@ XgramCheckInPaid	الرسائل إلى %1$s مدفوعة بالنجوم، لذل
 XgramCheckInPaused	توقف تحديث الموقع مؤقتًا. يُستأنف عند فتح XGram.
 XgramCheckInPickerTitle	العودة بحلول
 XgramCheckInPinnedPlace	المكان المحدد
-XgramCheckInPreview	Check In والتنبيه الذي يمكنه إرساله
+XgramCheckInPreview	‏Check In والتنبيه الذي يمكنه إرساله
 XgramCheckInPromptDest	لم تصل إلى %1$s بعد. سيرسل الاطمئنان مع %2$s تنبيهًا في %3$s.
 XgramCheckInPromptText	سيرسل الاطمئنان مع %1$s تنبيهًا في %2$s.
 XgramCheckInRadius	نطاق الوصول
@@ -1170,7 +1170,7 @@ XgramComposeMoveDown	نقل للأسفل
 XgramComposeMoveUp	نقل للأعلى
 XgramComposeOpenClassic	فتح الصفحة الكلاسيكية
 XgramComposeStubInfo	لم تُصمَّم هذه الصفحة من جديد بعد. كل إعداداتها في الصفحة الكلاسيكية.
-XgramComposeTgx	مظهر جديد لصفحات Telegram X
+XgramComposeTgx	مظهر جديد لصفحات Telegram X
 XgramComposeTgxSub	الخصوصية والبيانات والإشعارات والأنماط
 XgramComposerSize	حجم مربع الكتابة
 XgramComposerSizeComfortable	مريح
@@ -1324,7 +1324,7 @@ XgramDoubleTapOwn	النقر المزدوج على رسالتك
 XgramDoubleTapReact	النقر المزدوج للتفاعل
 XgramDoubleTapReactSub	نقرتان على الرسالة للتفاعل معها؛ وعندها تُفتح القائمة بنقرة واحدة بعد لحظة
 XgramDoubleTapReaction	تفاعل النقر المزدوج
-XgramDoubleTapReactionCustom	%1$s، رمز تعبيري مخصص
+XgramDoubleTapReactionCustom	‏%1$s، رمز تعبيري مخصص
 XgramDoubleTapReactionCustomEmoji	رمز تعبيري مخصص
 XgramDoubleTapReactionInfo	النقر المزدوج على رسالة يرسل هذا التفاعل، والنقر المزدوج مرة أخرى يزيله. هو تفاعلك الافتراضي في Telegram، لذلك تستخدمه التطبيقات الرسمية على أجهزتك الأخرى أيضًا. وحيث لا تسمح به المحادثة، يُرسل تفاعلك السريع بدلًا منه.
 XgramDoubleTapReactionOff	يجب اختيار «تفاعل» للنقر المزدوج أولًا
@@ -1335,7 +1335,7 @@ XgramDownloadBoostInfo	يغيّر الملفات التي تُنزَّل أول�
 XgramDownloadBoostLow	منخفض: تُنزَّل الملفات التي نُقر عليها قبل التنزيلات التلقائية. ويُحمَّل الفيديو المفتوح مسبقًا بمقدار 20 ثانية (10 دون التعزيز).
 XgramDownloadBoostMax	أقصى: مثل العالي، ويُنزَّل الفيديو المفتوح كاملًا أثناء مشاهدته.
 XgramDownloadBoostMedium	متوسط: مثل المنخفض، وينتظر التنزيل التلقائي للفيديو والملفات والموسيقى صور المحادثات والصور الشخصية. ويُحمَّل الفيديو مسبقًا بمقدار 30 ثانية.
-XgramDownloadBoostOff	معطّل: تعمل التنزيلات كما في Telegram X.
+XgramDownloadBoostOff	معطّل: تعمل التنزيلات كما في Telegram X.
 XgramDownloadBoostSub	أولوية للتنزيلات الجارية
 XgramDrafts	المسودات والمجدولة
 XgramDraftsAlbum	ألبوم (%1$d)
@@ -1511,11 +1511,11 @@ XgramExportRunning	جارٍ تصدير %1$s
 XgramExportSavedDownloads	تم الحفظ في Download/XGram
 XgramExportSavedIn	تم الحفظ في %1$s
 XgramExportSearchPeople	اسم أو اسم مستخدم، أو حقل فارغ لعرض الأعضاء
-XgramExportSendersMore	%1$s و%2$d {2|آخر|آخر|آخران|آخرون|آخرون|آخرون}
+XgramExportSendersMore	‏%1$s و%2$d {2|آخر|آخر|آخران|آخرون|آخرون|آخرون}
 XgramExportSentBy	المرسل
 XgramExportSettings	تصدير الإعدادات
 XgramExportSettingsSub	حفظ ملف نسخة احتياطية ومشاركته
-XgramExportShareSubject	%1$s · تصدير المحادثة
+XgramExportShareSubject	‏%1$s · تصدير المحادثة
 XgramExportShowProgress	إظهار التقدم
 XgramExportSizeLimit	الحد الأقصى للحجم
 XgramExportStart	تصدير
@@ -1525,7 +1525,7 @@ XgramExportStoppedEarly	أوقف حد Android الزمني للعمل في ال�
 XgramExportTill	إلى تاريخ
 XgramExportWaitFlood	طلب Telegram الانتظار %1$s
 XgramExportWaitNetwork	في انتظار الشبكة
-XgramExportWriting	%1$s من %2$s {2|رسالة|رسالة|رسالة|رسائل|رسالة|رسالة}
+XgramExportWriting	‏%1$s من %2$s {2|رسالة|رسالة|رسالة|رسائل|رسالة|رسالة}
 XgramExpressive	التصميم التعبيري
 XgramExpressiveInfo	تتبع الألوان والأشكال والحركة والقوائم تصميم Material 3 Expressive. عند الإيقاف: المظهر الكلاسيكي. يُعاد تشغيل التطبيق لتطبيق التغيير.
 XgramExpressiveNote	يُعاد تشغيل التطبيق لتطبيقه.
@@ -1580,7 +1580,7 @@ XgramFeedSettings	إعدادات الموجز
 XgramFeedShowInChats	إظهار في قائمة المحادثات مجددًا
 XgramFeedShownInChats	عادت القناة إلى قائمة محادثاتك
 XgramFeedUnavailable	موجز الأخبار غير متاح لهذا الحساب بعد. ويستمر «أتابعها» في عرض قنواتك.
-XgramFeedViews	%1$s {1|مشاهدة|مشاهدة|مشاهدة|مشاهدات|مشاهدة|مشاهدة}
+XgramFeedViews	‏%1$s {1|مشاهدة|مشاهدة|مشاهدة|مشاهدات|مشاهدة|مشاهدة}
 XgramFeedWhatInterests	ما اهتماماتك؟
 XgramFileTooBig	حجم %1$s هو %2$s. يرسل Telegram ملفات حتى %3$s، لذلك لم يُرسل.
 XgramFileTooBigPremium	حجم %1$s هو %2$s. يرسل Telegram ملفات حتى %3$s، أو %4$s مع Premium، لذلك لم يُرسل.
@@ -1599,7 +1599,7 @@ XgramFilesGoToServerHint	مجلد أو ملف على الخادم، مثل /srv/
 XgramFilesLoading	جارٍ التحميل…
 XgramFilesOpening	جارٍ فتح %1$s…
 XgramFilesOtherApps	تطبيقات أخرى
-XgramFilesOtherAppsInfo	Drive وOneDrive وDropbox ومديرو الملفات…
+XgramFilesOtherAppsInfo	‏Drive وOneDrive وDropbox ومديرو الملفات…
 XgramFilesPinned	مجلد مثبّت
 XgramFilesUnpin	إزالة من هذه القائمة
 XgramFilesUp	رجوع
@@ -1616,7 +1616,7 @@ XgramFindDeleteConfirm	النتيجة: %1$s. حذفها لدى الجميع؟ ل
 XgramFindDeleteDelete	حذف %1$s
 XgramFindDeleteDeleting	جارٍ الحذف…
 XgramFindDeleteDone	تم حذف %1$s
-XgramFindDeleteDonePartly	%1$s. تعذّر حذف %2$s
+XgramFindDeleteDonePartly	‏%1$s. تعذّر حذف %2$s
 XgramFindDeleteFind	بحث
 XgramFindDeleteInfo	البحث عن رسائل أشخاص معينين أو رسائل فيها كلمات معينة، وحذفها كلها لدى الجميع. في المجموعات، يتطلب حذف رسائل الآخرين صلاحية حذف الرسائل.
 XgramFindDeleteNeedFilter	يجب اختيار أشخاص أو كتابة كلمات للبحث أولًا
@@ -1639,7 +1639,7 @@ XgramFolderChatNotAllowed	لا يمكن وضع هذه المحادثة في ذل
 XgramFolderError	تعذّر تغيير المجلد: %1$s
 XgramFolderFull	بلغ هذا المجلد أقصى عدد من المحادثات يسمح به Telegram (%1$d). يجب إزالة محادثة منه أولًا.
 XgramFolderFullPremium	بلغ هذا المجلد أقصى عدد من المحادثات يسمح به Telegram (%1$d). يجب إزالة محادثة منه أولًا، أو الاشتراك في Telegram Premium لحد أعلى.
-XgramFolderHiddenMark	%1$s (مخفي في XGram)
+XgramFolderHiddenMark	‏%1$s (مخفي في XGram)
 XgramFolderHide	إخفاء في XGram
 XgramFolderShow	إظهار في XGram
 XgramFolderTabAll	الكل
@@ -1672,7 +1672,7 @@ XgramFrostedBars	الأشرطة الزجاجية
 XgramFrostedBarsInfo	ميزة جديدة قيد التجربة. تصبح الأشرطة معتمة أثناء توفير الطاقة في هاتفك.
 XgramFrostedBarsSub	يلوح ما وراء الأشرطة والقوائم ومربع الكتابة من خلالها، مموّهًا
 XgramFullScreenCallsAllow	السماح بمكالمات ملء الشاشة
-XgramFullScreenCallsBadgeDescription	%1$s، لا يمكن للمكالمات أن ترن بملء الشاشة
+XgramFullScreenCallsBadgeDescription	‏%1$s، لا يمكن للمكالمات أن ترن بملء الشاشة
 XgramFullScreenCallsBannerAction	السماح
 XgramFullScreenCallsBannerHide	عدم الإظهار مجددًا
 XgramFullScreenCallsBannerText	المكالمات الواردة وXGram مغلق أو الشاشة مقفلة لا تعرض سوى إشعار صغير.
@@ -1789,7 +1789,7 @@ XgramGiftsMessageHint	رسالة (اختيارية)
 XgramGiftsNone	لا هدايا معروضة للبيع حاليًا
 XgramGiftsNoneReceived	لا هدايا لدى %1$s بعد
 XgramGiftsPick	اختيار هدية لـ %1$s
-XgramGiftsReceived	%1$s · %2$d {2|هدية|هدية|هدية|هدايا|هدية|هدية}
+XgramGiftsReceived	‏%1$s · %2$d {2|هدية|هدية|هدية|هدايا|هدية|هدية}
 XgramGiftsSend	إرسال هدية
 XgramGiftsSendButton	إرسال الهدية
 XgramGiftsSent	تم إرسال الهدية
@@ -1835,7 +1835,7 @@ XgramGuideLater2	العلامات المرجعية
 XgramGuideLater2Text	علامة على أي رسالة للعثور عليها مجددًا في قائمة واحدة.
 XgramGuideLater3	محذوفة وما زالت هنا
 XgramGuideLater3Text	يُبقي «السجل المحفوظ» الرسائل المحذوفة في المحادثة مع أيقونة سلة، وكل نسخة من الرسائل المعدّلة.
-XgramGuideLook	XGram على ذوقك
+XgramGuideLook	‏XGram على ذوقك
 XgramGuideLook1	لون واحد يكفي
 XgramGuideLook1Text	بضبط «مصدر الألوان» على «مخصص» واختيار لون وأسلوب، يولّد XGram كل الألوان الأخرى منه. أما «أحادي اللون» فلا يترك سوى الأسود والأبيض والرمادي.
 XgramGuideLook2	الإعدادات كبطاقات
@@ -2076,7 +2076,7 @@ XgramInboxFree	السماح بالكتابة مجانًا
 XgramInboxLoading	جارٍ التحميل…
 XgramInboxMerged	عرض الكل في محادثة واحدة
 XgramInboxMore	عرض المزيد
-XgramInboxNew	%1$s جديد
+XgramInboxNew	‏%1$s جديد
 XgramInboxRetry	تعذّر التحميل، النقر لإعادة المحاولة
 XgramInboxSubtitle	الرسائل إلى قناتك
 XgramInboxTo	إلى %1$s
@@ -2098,7 +2098,7 @@ XgramInputScheduled	الرسائل المجدولة
 XgramInputVoice	الرسائل الصوتية والمرئية
 XgramInvoice	فاتورة
 XgramJoinRequestApproveAlways	القبول وعدم السؤال مجددًا
-XgramJoinRequestCommon	%1$s {1|مجموعة مشتركة|مجموعة مشتركة|مجموعة مشتركة|مجموعات مشتركة|مجموعة مشتركة|مجموعة مشتركة}
+XgramJoinRequestCommon	‏%1$s {1|مجموعة مشتركة|مجموعة مشتركة|مجموعة مشتركة|مجموعات مشتركة|مجموعة مشتركة|مجموعة مشتركة}
 XgramJoinRequestConfirm	التأكيد قبل قبول طلبات الانضمام
 XgramJoinRequestConfirmInfo	عند الإيقاف: زر الإضافة في طلب الانضمام يقبله فورًا.
 XgramJoinRequestId	المعرّف %1$s
@@ -2132,7 +2132,7 @@ XgramKeywordsHint	كلمة أو عبارة
 XgramKeywordsInfo	لا يرسل Telegram رسائل المحادثات المكتومة إلا أثناء عمل XGram. وإن لم يكن يعمل، يصل التنبيه عند فتحه. المحادثات غير المكتومة ترسل إشعاراتها أصلًا، لذلك لا تُكرَّر. ولا تشمل التنبيهات المحادثات السرية والمخفية.
 XgramKeywordsNeedOn	يتطلب تفعيل تنبيهات الكلمات
 XgramKeywordsNotifHidden	رسالة فيها إحدى كلماتك
-XgramKeywordsNotifTitle	«%1$s» في %2$s
+XgramKeywordsNotifTitle	‏«%1$s» في %2$s
 XgramKeywordsPageSub	كلمات تنبّهك في المحادثات المكتومة أيضًا
 XgramKeywordsPreview	إشعارات فيها إحدى كلماتك
 XgramKeywordsRemove	إزالة الكلمة
@@ -2248,8 +2248,8 @@ XgramLaterRowHiddenHint	يمكن إعادة تفعيله في الإعدادات
 XgramLaterRowHide	إخفاء هذا الصف
 XgramLaterRowSetting	صف المحادثات المؤجلة
 XgramLaterRowSettingSub	عرض المحادثات المؤجلة كصف تحت الأرشيف
-XgramLaterRowSub	%1$s · التالي %2$s
-XgramLaterRowSubClassic	%1$s · التالي في %2$s
+XgramLaterRowSub	‏%1$s · التالي %2$s
+XgramLaterRowSubClassic	‏%1$s · التالي في %2$s
 XgramLaterRowUntilReply	حتى يصل رد
 XgramLaterRowWakeAll	إعادة الكل الآن
 XgramLaterSecDue	حان موعدها
@@ -2414,7 +2414,7 @@ XgramMainAdvanced	خيارات متقدمة
 XgramMainLanguage	اللغة والترجمة
 XgramMainNotifications	الإشعارات والأصوات
 XgramMainOff	معطّل
-XgramMainPremium	Premium والنجوم والأعمال
+XgramMainPremium	‏Premium والنجوم والأعمال
 XgramMarkAllTopicsRead	تعليم كل المواضيع كمقروءة
 XgramMarkTopicAsRead	تعليم كمقروء
 XgramMatchIconPack	مطابقة حزمة الأيقونات
@@ -2423,7 +2423,7 @@ XgramMaterialYou	Material You
 XgramMaterialYouDay	Material You
 XgramMaterialYouExpressive	مفعّل دائمًا مع التصميم التعبيري
 XgramMaterialYouInfo	يتبع النمطان النهاري والليلي ألوان خلفية هاتفك. وعند الإيقاف تعود أنماطك السابقة.
-XgramMaterialYouNight	Material You الليلي
+XgramMaterialYouNight	‏Material You الليلي
 XgramMaterialYouSub	ألوان من خلفية هاتفك
 XgramMaterialYouUnavailable	يتطلب Material You نظام Android 12 أو أحدث
 XgramMediaCaption	الوصف
@@ -2449,16 +2449,16 @@ XgramMenuHidden	المخفية
 XgramMenuHiddenWithMore	مخفي مع «المزيد»
 XgramMenuInMenu	في القائمة
 XgramMenuMoreKept	يظهر ما دامت هناك خيارات تحت «المزيد»
-XgramMenuNameHiddenWithMore	%1$s · مخفي مع «المزيد»
-XgramMenuNameMoreKept	%1$s · يظهر ما دامت تحته خيارات
-XgramMenuNameUnderMore	%1$s · تحت «المزيد»
+XgramMenuNameHiddenWithMore	‏%1$s · مخفي مع «المزيد»
+XgramMenuNameMoreKept	‏%1$s · يظهر ما دامت تحته خيارات
+XgramMenuNameUnderMore	‏%1$s · تحت «المزيد»
 XgramMenuPreview	القائمة كما تفتح الآن
 XgramMenuRestrict	تقييد العضو أو إزالته
 XgramMenuStyle	القوائم
 XgramMenuStyleCompact	قوائم منبثقة صغيرة
 XgramMenuStyleInfo	تُفتح القوائم المنبثقة الصغيرة بجانب ما نُقر عليه، كما في Telegram، وتفعّل «القائمة المنبثقة» في المحادثات والرسائل › قوائم المحادثة › قائمة الرسالة، ما لم تكن قد ضبطتها بنفسك. وتبقى رسائل التأكيد والقوائم المصحوبة بوصف لوحات.
 XgramMenuStyleSheets	لوحات
-XgramMenuTelegram	Telegram X
+XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	تحت «المزيد»
 XgramMenuXgram	XGram
 XgramMenusBars	القوائم والأشرطة
@@ -2574,7 +2574,7 @@ XgramNavBarStyleStandard	عادية
 XgramNavBarStyleVibrant	نابضة بالحياة
 XgramNavBarSub	في الأسفل على الهواتف والشاشة الخارجية. وتُبقي النوافذ العريضة شريط التنقل الجانبي.
 XgramNavBarTabs	التبويبات
-XgramNavBarWithPhoto	%1$s + صورتك
+XgramNavBarWithPhoto	‏%1$s + صورتك
 XgramNavExpand	توسيع التنقل
 XgramNavGlide	الانزلاق
 XgramNavGlideHold	الانزلاق بين التبويبات
@@ -2586,7 +2586,7 @@ XgramNavRailAccounts	الحسابات
 XgramNavRailAddAccount	إضافة حساب
 XgramNavRailCloseMenu	إغلاق قائمة التنقل
 XgramNavRailInviteFriends	دعوة الأصدقاء
-XgramNavRailMissed	%1$s، %2$s فائتة
+XgramNavRailMissed	‏%1$s، %2$s فائتة
 XgramNavRailNames	الأسماء تحت الأيقونات
 XgramNavRailNamesSub	في شريط التنقل الجانبي، حيث تتسع لها المساحة
 XgramNavRailNeedsExpressive	يتطلب التصميم التعبيري
@@ -2595,8 +2595,8 @@ XgramNavRailOpenMenu	فتح قائمة التنقل
 XgramNavRailOption	شريط التنقل الجانبي
 XgramNavRailOptionSub	بجانب قائمة المحادثات على الشاشات العريضة
 XgramNavRailSavedMessages	الرسائل المحفوظة
-XgramNavRailUnread	%1$s، %2$s غير مقروء
-XgramNavRailUnreadMuted	%1$s، غير مقروء في محادثات مكتومة
+XgramNavRailUnread	‏%1$s، %2$s غير مقروء
+XgramNavRailUnreadMuted	‏%1$s، غير مقروء في محادثات مكتومة
 XgramNavResetTabs	إعادة ضبط التبويبات
 XgramNavResetTabsAgain	النقر مجددًا لإعادة ضبط التبويبات
 XgramNavScrollCollapses	الطي أثناء التمرير
@@ -2657,7 +2657,7 @@ XgramNotifEvents	الأصوات والأحداث
 XgramNotifEventsPreview	ما يصدر صوتا أو ينبهك
 XgramNotificationIcon	أيقونة الإشعارات
 XgramNotificationIconInfo	تظهر في شريط الحالة عند وصول رسائل جديدة، وهي مستقلة عن أيقونة التطبيق.
-XgramNotificationIconTelegramX	Telegram X
+XgramNotificationIconTelegramX	Telegram X
 XgramNotificationIconXgram	XGram
 XgramNotificationsGuideCategoryLimit	تعذّر على **XGram** عرض بعض إشعارات هذا الحساب بسبب حد النظام لفئات الإشعارات.\n\nيرجى التأكد مما يلي:\n• تثبيت كل تحديثات النظام\n• تحديث XGram إلى آخر إصدار\n• عدم وجود قيود على الإشعارات في إعدادات النظام.\n\nإذا استمرت المشكلة، يرجى فتح الإعدادات والنقر على رقم الإصدار ثم «مشاركة السجلات» وإرسال الملف على الخاص إلى أحد مشرفي XGram (يمكن السؤال في Support في @XGramTD عمّن يُرسل إليه).
 XgramNotificationsGuideCategoryLimitErrorChat	تعذّر على **XGram** عرض بعض الإشعارات من %1$s بسبب حد النظام لفئات الإشعارات.\n\nيرجى التأكد مما يلي:\n• تثبيت كل تحديثات النظام\n• تحديث XGram إلى آخر إصدار\n• عدم وجود قيود على الإشعارات في إعدادات النظام.\n\nإذا استمرت المشكلة، يرجى فتح الإعدادات والنقر على رقم الإصدار ثم «مشاركة السجلات» وإرسال الملف على الخاص إلى أحد مشرفي XGram (يمكن السؤال في Support في @XGramTD عمّن يُرسل إليه).
@@ -2701,7 +2701,7 @@ XgramPaidReactionInfo	إرسال نجوم لدعم هذا المنشور. لا �
 XgramPaidReactionSend	إرسال %1$d ⭐
 XgramPaidSend	دفع ⭐ %1$d والإرسال
 XgramPaidSendNoAsk	الدفع وعدم السؤال مجددًا في هذه المحادثة
-XgramPaidStarsMany	%1$s {1|نجمة|نجمة|نجمة|نجوم|نجمة|نجمة}
+XgramPaidStarsMany	‏%1$s {1|نجمة|نجمة|نجمة|نجوم|نجمة|نجمة}
 XgramPaidStarsOne	نجمة واحدة
 XgramPaidUnlock	⭐ فتح مقابل %1$s
 XgramPaidUnlockConfirm	فتح هذا المنشور مقابل %1$s {1|نجمة|نجمة|نجمة|نجوم|نجمة|نجمة}؟
@@ -2714,7 +2714,7 @@ XgramPaneSplitEvenly	التقسيم بالتساوي
 XgramPaneSplitEvenlySub	نصف الشاشة لكل منهما، عند الطية
 XgramPartyHat	قبعة الحفلات
 XgramPartyHatSub	على صورتك، حتى 7 يناير
-XgramPeerIdJoined	%1$s، الانضمام نحو %2$s
+XgramPeerIdJoined	‏%1$s، الانضمام نحو %2$s
 XgramPeopleCount	%1$d {1|شخص|شخص|شخص|أشخاص|شخصًا|شخص}
 XgramPeopleCountOne	شخص واحد
 XgramPhoneHidden	مخفي
@@ -2762,7 +2762,7 @@ XgramPremiumBoostMoveAt	يمكن نقله في %1$s
 XgramPremiumBoostUntil	حتى %1$s
 XgramPremiumBoosts	تعزيزاتي
 XgramPremiumBoostsInfo	يمنحك Premium تعزيزات للقنوات والمجموعات. يتم التعزيز من الملف الشخصي للقناة أو المجموعة، ويمكن نقل التعزيز إلى محادثة أخرى بعد انتهاء مدة انتظاره.
-XgramPremiumBusiness	Telegram للأعمال
+XgramPremiumBusiness	‏Telegram للأعمال
 XgramPremiumBusinessInfo	الردود السريعة ورسالتا الترحيب والغياب وساعات العمل والموقع والمقدمة وروابط المحادثة وبوتات المحادثة
 XgramPremiumChats	المحادثات
 XgramPremiumEmojiStatus	حالة الرمز التعبيري
@@ -2779,8 +2779,8 @@ XgramPremiumFeatureAppIcons	أيقونات التطبيق
 XgramPremiumFeatureAppIconsWhere	أيقونات XGram الخاصة في «المظهر»، للجميع
 XgramPremiumFeatureBackgroundForBoth	خلفيات للطرفين
 XgramPremiumFeatureBackgroundForBothWhere	الملف الشخصي للشخص ← المزيد ← تعيين خلفية ← تعيين للطرفين
-XgramPremiumFeatureBusiness	Telegram للأعمال
-XgramPremiumFeatureBusinessWhere	«Telegram للأعمال» أعلاه
+XgramPremiumFeatureBusiness	‏Telegram للأعمال
+XgramPremiumFeatureBusinessWhere	‏«Telegram للأعمال» أعلاه
 XgramPremiumFeatureChatBoost	التعزيزات
 XgramPremiumFeatureChatBoostWhere	الملف الشخصي للقناة ← تعزيز
 XgramPremiumFeatureChecklists	قوائم المهام
@@ -2860,7 +2860,7 @@ XgramPremiumLimitStoryCaptionLength	طول وصف القصة
 XgramPremiumLimitStorySuggestedReactionAreaCount	التفاعلات على القصة
 XgramPremiumLimitSupergroupCount	المجموعات والقنوات التي يمكنك الانضمام إليها
 XgramPremiumLimitWeeklyPostedStoryCount	القصص أسبوعيًا
-XgramPremiumLimitYours	%1$s (المجاني: %2$s)
+XgramPremiumLimitYours	‏%1$s (المجاني: %2$s)
 XgramPremiumLimits	حدودك
 XgramPremiumLimitsInfo	يرفعها Telegram تلقائيًا لحسابات Premium.
 XgramPremiumMessageContacts	جهات الاتصال ومستخدمو Premium
@@ -2909,7 +2909,7 @@ XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
 XgramPreviewContacts	ترى جهات اتصالك
 XgramPreviewDeleted	لا تخبر ليو بعد
 XgramPreviewEarpiece	سماعة الأذن
-XgramPreviewFetched	XGram يتحقق بنفسه أيضا
+XgramPreviewFetched	‏XGram يتحقق بنفسه أيضا
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
@@ -3140,7 +3140,7 @@ XgramQuickReplyMessageHint	رسالة
 XgramQuickReplyMessageNumber	الرسالة %1$d من %2$d
 XgramQuickReplyMessageOptions	خيارات الرسالة
 XgramQuickReplyMessages	الرسائل
-XgramQuickReplyMore	%1$s، و%2$d أخرى
+XgramQuickReplyMore	‏%1$s، و%2$d أخرى
 XgramQuickReplyNameConfirm	التالي
 XgramQuickReplyNameHint	اختصار، مثل hello
 XgramQuickReplyNameInvalid	المسموح حتى 32 حرفًا أو رقمًا أو شرطة سفلية (_)، دون مسافات.
@@ -3311,7 +3311,7 @@ XgramR6B2QrTitle	مسح رمز QR
 XgramR6B2TopicColor	لون الموضوع
 XgramR6B2TopicsDone	تم
 XgramR6B2UpdateDownloaded	تم تنزيل تحديث XGram
-XgramR6B2UpdateReadyVersion	XGram %1$s جاهز للتثبيت
+XgramR6B2UpdateReadyVersion	‏XGram %1$s جاهز للتثبيت
 XgramR6B3BotButtonText	نص الزر
 XgramR6B3BotCallback	بيانات الاستدعاء
 XgramR6B3BotCallbackBase64	بيانات الاستدعاء (Base64)
@@ -3366,7 +3366,7 @@ XgramR6B6FolderLinkJoinInfo	اختيار المحادثات المراد الا�
 XgramR6B6FolderLinkNewChatsInfo	أُضيفت محادثات جديدة إلى هذا المجلد
 XgramR6B6FolderName	اسم المجلد
 XgramR6B6JoinChats	الانضمام إلى المحادثات
-XgramR6B6PingMs	%1$s م.ث
+XgramR6B6PingMs	‏%1$s م.ث
 XgramR6B6ProxyAvailable	متاح
 XgramR6B6ScAbortPassword	إلغاء إعداد التحقق بخطوتين
 XgramR6B6ScAddContact	إضافة جهة اتصال
@@ -3737,7 +3737,7 @@ XgramReplySelectQuote	تحديد اقتباس معيّن
 XgramResetOrder	إعادة ضبط الترتيب
 XgramResetSettings	إعادة ضبط إعدادات XGram
 XgramResetSettingsConfirm	إعادة كل إعدادات XGram إلى الافتراضي؟ تبقى محادثاتك وتسجيل دخولك والرسائل المحذوفة والمعدّلة التي احتفظ بها XGram. ويُعاد تشغيل التطبيق.
-XgramRetentionDays	%1$s {1|يوم|يوم|يوم|أيام|يومًا|يوم}
+XgramRetentionDays	‏%1$s {1|يوم|يوم|يوم|أيام|يومًا|يوم}
 XgramRetentionForever	للأبد
 XgramRevenue	الأرباح
 XgramRevenueAvailable	متاح للسحب
@@ -3941,7 +3941,7 @@ XgramSettingLinkUnknown	هذا الإعداد غير موجود في إصدار 
 XgramSettings	XGram
 XgramSettingsAccount	الحساب
 XgramSettingsClassic	تخطيط الإعدادات الكلاسيكي
-XgramSettingsClassicInfo	يعرض الإعدادات كما كانت: قائمة Telegram X، مع إعدادات XGram في صفحة خاصة بها.
+XgramSettingsClassicInfo	يعرض الإعدادات كما كانت: قائمة Telegram X، مع إعدادات XGram في صفحة خاصة بها.
 XgramSettingsCopied	تم نسخ الإعدادات
 XgramSettingsHome	صفحة الإعدادات
 XgramSettingsHomeCards	بطاقات
@@ -4030,7 +4030,7 @@ XgramSnow	الثلج
 XgramSnowInfo	يتوقف الثلج ما دام «تقليل الحركة» أو توفير البطارية في هاتفك مفعّلًا.
 XgramSnowSub	أعلى قائمة المحادثات والقائمة الجانبية. وألعاب نارية في 1 يناير
 XgramSpeechAuto	تلقائي
-XgramSpeechAutoInfo	Telegram أولًا. وعندما يتعذّر ذلك (دون Premium وبعد نفاد المرات المجانية)، يُستخدم Gemini إن أضفت مفتاحًا، وإلا فهذا الهاتف.
+XgramSpeechAutoInfo	‏Telegram أولًا. وعندما يتعذّر ذلك (دون Premium وبعد نفاد المرات المجانية)، يُستخدم Gemini إن أضفت مفتاحًا، وإلا فهذا الهاتف.
 XgramSpeechEngine	تحويل الصوت إلى نص عبر
 XgramSpeechGemini	Gemini
 XgramSpeechGeminiBadAnswer	إجابة تعذّر على XGram قراءتها
@@ -4223,13 +4223,13 @@ XgramSuggestedDeclined	تم رفض المنشور
 XgramSuggestedPost	قبول أو رفض (المنشورات المقترحة)
 XgramSummarize	تلخيص
 XgramSupportApps	تطبيقات أخرى من المطوّر
-XgramSupportAppsInfo	SamCSC Changer وSamKey على Google Play، والبقية على GitHub.
+XgramSupportAppsInfo	‏SamCSC Changer وSamKey على Google Play، والبقية على GitHub.
 XgramSupportAppsInfoGitHub	على GitHub.
 XgramSupportCscSub	تغيير منطقة هاتف سامسونج (CSC) عبر USB
 XgramSupportFontsSub	خطوطك الخاصة في One UI بلا روت
-XgramSupportInfo	XGram مجاني وبلا إعلانات. وهذا أكثر ما يساعده.
+XgramSupportInfo	‏XGram مجاني وبلا إعلانات. وهذا أكثر ما يساعده.
 XgramSupportKeySub	فك تشفير برامج سامسونج الرسمية
-XgramSupportLumoraSub	IPTV وStremio بقوائم التشغيل الخاصة بك
+XgramSupportLumoraSub	‏IPTV وStremio بقوائم التشغيل الخاصة بك
 XgramSupportNews	أخبار XGram
 XgramSupportNewsSub	الجديد في كل إصدار مستقر
 XgramSupportOneOsSub	نظام أندرويد آخر بجانب One UI (يحتاج إلى روت)
@@ -4303,7 +4303,7 @@ XgramTapToRecordInfo	النقر على الميكروفون يبدأ التسج�
 XgramTapToRecordNoButton	زر الصوت والفيديو مخفي
 XgramTapToRecordSub	النقر على الميكروفون للبدء
 XgramTapToVideo	النقر لتسجيل الفيديو. الضغط المطوّل للتبديل إلى الصوت.
-XgramTextDateFuture	%1$s في %2$s
+XgramTextDateFuture	‏%1$s في %2$s
 XgramTextDateTitle	العرض كتاريخ
 XgramTextDateToday	اليوم في %1$s
 XgramTextDateTomorrow	غدًا في %1$s
@@ -4324,7 +4324,7 @@ XgramTextIconsSizeInfo	لنص الرسائل حجم خاص به في «شكل ا
 XgramTextIconsSub	الخط والحجم والأيقونات وأشكال التحميل
 XgramTextIconsSubClassic	الخط والحجم والأيقونات والرموز وأيقونة التطبيق
 XgramTextIconsText1	العشاء في الثامنة؟ حجزت طاولة
-XgramTextIconsText2	Leo: إلى البحيرة إذن
+XgramTextIconsText2	‏Leo: إلى البحيرة إذن
 XgramTextSize	حجم النص
 XgramTgxFolderTabs	تبويبات المجلدات
 XgramTgxHideFoldersInfo	العين بجانب المجلد تخفي تبويبه وحده، على هذا الجهاز. لا تتغير مجلداتك.
@@ -4403,9 +4403,9 @@ XgramTrErrorLimit	طلبات كثيرة جدًا، يرجى المحاولة ل�
 XgramTrErrorNetwork	لا اتصال بالإنترنت
 XgramTrFallback	استخدام Telegram عند الفشل
 XgramTrFallbackSub	يترجم Telegram الرسالة بدلًا منها
-XgramTrFallbackTelegram	Telegram هو الخدمة المستخدمة أصلًا
-XgramTrFellBack	%1$s. ترجمها Telegram بدلًا من ذلك.
-XgramTrGemini	Gemini (بمفتاحك)
+XgramTrFallbackTelegram	‏Telegram هو الخدمة المستخدمة أصلًا
+XgramTrFellBack	‏%1$s. ترجمها Telegram بدلًا من ذلك.
+XgramTrGemini	‏Gemini (بمفتاحك)
 XgramTrGeminiInfo	يُرسل نص الرسالة إلى Gemini من Google بمفتاح API الخاص بك، وهو المفتاح نفسه المستخدم في «تحويل الصوت إلى نص». يحافظ الذكاء الاصطناعي على النبرة والعامية والسياق أفضل من خدمات الترجمة، لكنه أبطأ. يمكن الحصول على مفتاح مجاني من aistudio.google.com/apikey. نص عادي فقط. لا يُستخدم أبدًا في المحادثات السرية.
 XgramTrGoogle	ترجمة Google
 XgramTrKey	مفتاح API
@@ -4515,8 +4515,8 @@ XgramUpdBackground	المتابعة في الخلفية
 XgramUpdBadFile	لم يطابق الملف بصمة SHA-256 الخاصة به وتم حذفه.
 XgramUpdCancel	إلغاء
 XgramUpdCanceled	تم إلغاء التنزيل.
-XgramUpdChangesMany	%1$s {1|تغيير|تغيير|تغيير|تغييرات|تغييرًا|تغيير}
-XgramUpdChangesOne	%1$s تغيير
+XgramUpdChangesMany	‏%1$s {1|تغيير|تغيير|تغيير|تغييرات|تغييرًا|تغيير}
+XgramUpdChangesOne	‏%1$s تغيير
 XgramUpdCheckAgain	تحقق مجددًا
 XgramUpdCheckFailedReason	حدث خطأ (%1$s). يرجى إعادة المحاولة بعد لحظات.
 XgramUpdCheckFailedTitle	تعذّر التحقق من التحديثات
@@ -4524,7 +4524,7 @@ XgramUpdChecking	جارٍ فحص الملف…
 XgramUpdCheckingInfo	لا يُثبَّت إلا إذا طابقت بصمة SHA-256 ما في المنشور.
 XgramUpdDone	تم
 XgramUpdDownloadAgain	إعادة التنزيل
-XgramUpdDownloadedOf	%1$s من %2$s
+XgramUpdDownloadedOf	‏%1$s من %2$s
 XgramUpdDownloading	جارٍ التنزيل…
 XgramUpdInstallNow	التثبيت الآن
 XgramUpdLater	لاحقًا
@@ -4534,9 +4534,9 @@ XgramUpdNotStarted	لم يبدأ التنزيل. يرجى التحقق من ال
 XgramUpdPercentDownloaded	تم تنزيل %1$d%%
 XgramUpdPreview	معاينة شاشة التحديث
 XgramUpdPreviewDone	معاينة: لم يُثبَّت شيء
-XgramUpdPreviewSample	🌟 أبرز الميزات\n• النشاط: كل إشارة إليك وكل رد على رسائلك وتفاعل معها، في مكان واحد\n• التراجع عن الإرسال: تنتظر الرسالة بضع ثوانٍ بعد الإرسال، ليمكنك استرجاعها\n• الاطمئنان (من قائمة ⋮ في المحادثة): إذا لم يتم النقر على «أنا بخير» في الوقت المحدد، يرسل Telegram تنبيهًا إلى المحادثة\n• لاحقًا: تأجيل محادثة حتى وقت محدد أو حتى يصل رد\n\n✨ جديد\n• تحديث التطبيق (الإعدادات ← XGram ← التحديثات): الملاحظات والتنزيل والتثبيت في بطاقة واحدة\n• القائمة المنبثقة (قائمة الرسالة ← القائمة المنبثقة، معطّلة افتراضيًا): الضغط المطوّل يفتح قائمة بجانب الرسالة مباشرة\n• الملف الشخصي للبوت ← إضافة إلى مجموعة أو قناة: إضافته إلى عدة محادثات دفعة واحدة، كمشرف\n• Camera X (أدوات الاختبار، معطّلة افتراضيًا): أزرار العدسات والوضع الليلي والبورتريه وHDR\n\n🛠️ تحسينات\n• تنفتح المحادثات بسلاسة أكبر\n\n🐞 إصلاحات\n• كانت صفحات الإعدادات قد تتعطل أثناء التمرير السريع\n\nمبني على Telegram X 0.29.1.1818. هذه عيّنة: لم يُعثر على منشور.
+XgramUpdPreviewSample	🌟 أبرز الميزات\n• النشاط: كل إشارة إليك وكل رد على رسائلك وتفاعل معها، في مكان واحد\n• التراجع عن الإرسال: تنتظر الرسالة بضع ثوانٍ بعد الإرسال، ليمكنك استرجاعها\n• الاطمئنان (من قائمة ⋮ في المحادثة): إذا لم يتم النقر على «أنا بخير» في الوقت المحدد، يرسل Telegram تنبيهًا إلى المحادثة\n• لاحقًا: تأجيل محادثة حتى وقت محدد أو حتى يصل رد\n\n✨ جديد\n• تحديث التطبيق (الإعدادات ← XGram ← التحديثات): الملاحظات والتنزيل والتثبيت في بطاقة واحدة\n• القائمة المنبثقة (قائمة الرسالة ← القائمة المنبثقة، معطّلة افتراضيًا): الضغط المطوّل يفتح قائمة بجانب الرسالة مباشرة\n• الملف الشخصي للبوت ← إضافة إلى مجموعة أو قناة: إضافته إلى عدة محادثات دفعة واحدة، كمشرف\n‏• Camera X (أدوات الاختبار، معطّلة افتراضيًا): أزرار العدسات والوضع الليلي والبورتريه وHDR\n\n🛠️ تحسينات\n• تنفتح المحادثات بسلاسة أكبر\n\n🐞 إصلاحات\n• كانت صفحات الإعدادات قد تتعطل أثناء التمرير السريع\n\nمبني على Telegram X 0.29.1.1818. هذه عيّنة: لم يُعثر على منشور.
 XgramUpdPreviewTag	معاينة
-XgramUpdReady	XGram %1$s جاهز للتثبيت.
+XgramUpdReady	‏XGram %1$s جاهز للتثبيت.
 XgramUpdSeeAll	عرض كل التغييرات (%1$s)
 XgramUpdSeeLess	عرض أقل
 XgramUpdSelfChannel	تحديثات XGram
@@ -4600,7 +4600,7 @@ XgramUpdates	تحديثات التطبيق
 XgramUpdatesSummary	القناة والتنزيلات والإصدار
 XgramUploadChannel	إرسال الملفات
 XgramUploadFiles	%1$d {1|ملف|ملف|ملف|ملفات|ملفًا|ملف} · %2$s
-XgramUploadSizes	%1$s من %2$s
+XgramUploadSizes	‏%1$s من %2$s
 XgramUploadTitle	جارٍ إرسال الملفات…
 XgramVideoAllowCamera	السماح بالوصول إلى الكاميرا
 XgramVideoAllowCameraText	لتشغيل الفيديو يجب السماح لـ XGram باستخدام الكاميرا في الإعدادات.
@@ -4664,8 +4664,8 @@ XgramWaAddToWhatsApp	إضافة إلى WhatsApp
 XgramWaAdded	تمت الإضافة إلى WhatsApp
 XgramWaAddedParts	أُضيف إلى WhatsApp: %1$s من %2$s {2|حزمة|حزمة|حزمة|حزم|حزمة|حزمة}
 XgramWaAlreadyAdded	موجودة في WhatsApp بالفعل
-XgramWaAnimatedName	%1$s (متحركة)
-XgramWaAnimatedPartName	%1$s (متحركة %2$s/%3$s)
+XgramWaAnimatedName	‏%1$s (متحركة)
+XgramWaAnimatedPartName	‏%1$s (متحركة %2$s/%3$s)
 XgramWaBusy	يجري تجهيز حزمة أخرى لـ WhatsApp
 XgramWaChooseApp	إلى أي تطبيق WhatsApp تُضاف هذه الحزمة؟
 XgramWaFailed	تعذّر تجهيز الملصقات لـ WhatsApp: %1$s
@@ -4685,7 +4685,7 @@ XgramWaOpenFailed	تعذّر فتح WhatsApp. يرجى تحديث WhatsApp وإ�
 XgramWaPreparing	جارٍ تجهيز الملصقات لـ WhatsApp…
 XgramWaPreparingAnimated	يستغرق كل ملصق متحرك بضع ثوانٍ
 XgramWaPreparingCount	جارٍ التجهيز لـ WhatsApp: %1$s من %2$s
-XgramWaPreparingKinds	%1$s {1|حزمة|حزمة|حزمة|حزم|حزمة|حزمة}: الملصقات الثابتة منفصلة عن المتحركة
+XgramWaPreparingKinds	‏%1$s {1|حزمة|حزمة|حزمة|حزم|حزمة|حزمة}: الملصقات الثابتة منفصلة عن المتحركة
 XgramWaPreparingParts	مقسّمة إلى %1$s {1|حزمة|حزمة|حزمة|حزم|حزمة|حزمة} في كل منها حتى 30
 XgramWaPublisherHint	الناشر (يظهر تحت الاسم)
 XgramWaRejected	لم يقبل WhatsApp %1$s:\n%2$s
@@ -4741,8 +4741,8 @@ XgramWnGuide	دليل XGram
 XgramWnGuideText	جولات قصيرة، وقائمة بكل ما يستطيع XGram فعله.
 XgramWnHold	ضغط فسحب فإفلات
 XgramWnHoldText	تُفتح القوائم والمجلدات وأوقات الجدولة تحت إصبعك. يكفي السحب إلى أحدها ثم الإفلات.
-XgramWnLanguages	XGram بالروسية والعربية
-XgramWnLanguagesText	إعداداته وقوائمه وتلميحاته تتبع لغة التطبيق.
+XgramWnLanguages	‏XGram بلغتك
+XgramWnLanguagesText	إعداداته وقوائمه وتلميحاته بـ33 لغة. الأردية جديدة.
 XgramWnLinks	روابط إلى الإعدادات
 XgramWnLinksText	الضغط المطوّل على صف في إعدادات XGram لنسخ رابطه.
 XgramWnLive	إعدادات تراها
@@ -4794,7 +4794,7 @@ XgramXDriveAudio	الصوتيات
 XgramXDriveAutoSort	ترتيب الجديد في مجلدات
 XgramXDriveAutoSortSub	تذهب الإيصالات والأكواد والأماكن وغيرها من المواضيع الواضحة مباشرة إلى مجلداتها
 XgramXDriveBack	رجوع
-XgramXDriveByChat	XDrive حسب المحادثة
+XgramXDriveByChat	‏XDrive حسب المحادثة
 XgramXDriveChooseFolder	اختيار مجلد
 XgramXDriveClear	حذف كل ما في XDrive
 XgramXDriveClearConfirm	تأكيد مسح كل محتوى **XDrive**؟ لا يمكن التراجع عن هذا الإجراء.
@@ -4817,7 +4817,7 @@ XgramXDriveCloudKeyInfo	يبقى مفتاحك على هذا الهاتف، في 
 XgramXDriveCloudKeyInvalid	لا تحتوي المفاتيح إلا على حروف لاتينية وأرقام ورموز عادية: يرجى نسخه مجددًا
 XgramXDriveCloudModel	النموذج
 XgramXDriveCloudOpenAi	متوافق مع OpenAI
-XgramXDriveCloudOpenAiHelp	OpenAI أو OpenRouter أو Groq أو DeepSeek أو خادمك الخاص: عنوان URL الأساسي ومفتاحك واسم النموذج.
+XgramXDriveCloudOpenAiHelp	‏OpenAI أو OpenRouter أو Groq أو DeepSeek أو خادمك الخاص: عنوان URL الأساسي ومفتاحك واسم النموذج.
 XgramXDriveCloudRemove	إزالة المفتاح
 XgramXDriveCloudTitle	الذكاء الاصطناعي السحابي
 XgramXDriveCloudUrlInvalid	يجب كتابة العنوان كاملًا، مثل https://openrouter.ai/api/v1
@@ -4844,13 +4844,13 @@ XgramXDriveDropHere	الإفلات في مجلد
 XgramXDriveEmpty	لا شيء هنا بعد.
 XgramXDriveEngineChecking	جارٍ فحص هذا الهاتف…
 XgramXDriveEngineCloud	ذكاء اصطناعي سحابي (بمفتاحك)
-XgramXDriveEngineCloudInfo	Claude أو Gemini أو خدمة متوافقة مع OpenAI، بمفتاح API الخاص بك. يسأل XDrive قبل إرسال أي شيء.
-XgramXDriveEngineCloudSet	%1$s · %2$s. يسأل XDrive قبل إرسال أي شيء.
+XgramXDriveEngineCloudInfo	‏Claude أو Gemini أو خدمة متوافقة مع OpenAI، بمفتاح API الخاص بك. يسأل XDrive قبل إرسال أي شيء.
+XgramXDriveEngineCloudSet	‏%1$s · %2$s. يسأل XDrive قبل إرسال أي شيء.
 XgramXDriveEngineNano	ذكاء اصطناعي على الجهاز
-XgramXDriveEngineNanoDownload	Gemini Nano. ينزّله Android مرة واحدة (يُفضّل عبر Wi-Fi) ثم يبقى على الهاتف. خصوصية كاملة: لا شيء يغادره.
+XgramXDriveEngineNanoDownload	‏Gemini Nano. ينزّله Android مرة واحدة (يُفضّل عبر Wi-Fi) ثم يبقى على الهاتف. خصوصية كاملة: لا شيء يغادره.
 XgramXDriveEngineNanoName	Gemini Nano
 XgramXDriveEngineNanoNo	لا يتوفر Gemini Nano على هذا الهاتف.
-XgramXDriveEngineNanoReady	Gemini Nano على هذا الهاتف. خصوصية كاملة: لا شيء يغادره.
+XgramXDriveEngineNanoReady	‏Gemini Nano على هذا الهاتف. خصوصية كاملة: لا شيء يغادره.
 XgramXDriveEngineRules	القواعد السريعة
 XgramXDriveEngineRulesInfo	فورية: كلمات ومواقع وأنواع ملفات. وتحفظ الخصوصية أيضًا.
 XgramXDriveFewerFolders	عرض مجلدات أقل
@@ -4906,9 +4906,9 @@ XgramXDriveIconWeb	الويب
 XgramXDriveIconWork	عمل
 XgramXDriveIndexCaption	مجلدات XDrive: يحفظ XGram مجلداتك في هذا الملف. يرجى الإبقاء عليه.
 XgramXDriveIndexPreview	تم تحديث المجلدات
-XgramXDriveInfo	XDrive هو رسائلك المحفوظة بشكل منظّم: لا يتغير فيها شيء. تُحفظ المجلدات في ملف صغير واحد في محادثته (xdrive-folders.json) لتصل إلى أجهزتك الأخرى؛ وتعرضه تطبيقات Telegram الأخرى كملف.
-XgramXDriveItemsMany	%1$s {1|عنصر|عنصر|عنصر|عناصر|عنصرًا|عنصر}
-XgramXDriveItemsOne	%1$s عنصر
+XgramXDriveInfo	‏XDrive هو رسائلك المحفوظة بشكل منظّم: لا يتغير فيها شيء. تُحفظ المجلدات في ملف صغير واحد في محادثته (xdrive-folders.json) لتصل إلى أجهزتك الأخرى؛ وتعرضه تطبيقات Telegram الأخرى كملف.
+XgramXDriveItemsMany	‏%1$s {1|عنصر|عنصر|عنصر|عناصر|عنصرًا|عنصر}
+XgramXDriveItemsOne	‏%1$s عنصر
 XgramXDriveKeepsGoing	يمكنك مغادرة هذه الصفحة: يستمر العمل ما دام XGram مفتوحًا.
 XgramXDriveKindGif	GIF
 XgramXDriveKindPhoto	صورة
@@ -4927,7 +4927,7 @@ XgramXDriveNanoDownloading	جارٍ تنزيل Gemini Nano…
 XgramXDriveNanoDownloadingInfo	«على الجهاز» يعني أن Gemini Nano يعمل هنا على الهاتف، فلا يُرسل شيء من XDrive إلى أي مكان. ينزّل Android النموذج بنفسه مرة واحدة ثم يحتفظ به لكل التطبيقات. يمكنك الترتيب الآن بالقواعد السريعة واستخدام Gemini Nano في المرة القادمة.
 XgramXDriveNanoDownloadingSize	جارٍ تنزيل Gemini Nano: %1$s من %2$s
 XgramXDriveNanoStarting	جارٍ تشغيل Gemini Nano…
-XgramXDriveNanoUnavailable	Gemini Nano غير جاهز على هذا الهاتف بعد، لذلك رتّبت القواعد السريعة XDrive.
+XgramXDriveNanoUnavailable	‏Gemini Nano غير جاهز على هذا الهاتف بعد، لذلك رتّبت القواعد السريعة XDrive.
 XgramXDriveNavSub	يفتح مساحة تخزينك
 XgramXDriveNeedsOn	يتطلب تفعيل XDrive
 XgramXDriveNew	جديد
@@ -4973,7 +4973,7 @@ XgramXDriveReviewApply	وضع %1$s في المجلدات
 XgramXDriveReviewExisting	تذهب إلى مجلدك الحالي
 XgramXDriveReviewInfo	النقر على الاسم لتغييره، وإيقاف ما لا يلزم، وفتح المجلد لاستبعاد عناصر منه.
 XgramXDriveReviewLeft	تبقى في مكانها خارج المجلدات: %1$s.
-XgramXDriveReviewTitle	%1$s لـ %2$s
+XgramXDriveReviewTitle	‏%1$s لـ %2$s
 XgramXDriveSaveChange	تغيير
 XgramXDriveSaveFailed	تعذّر حفظ المجلدات: %1$s
 XgramXDriveSaveFolder	اختيار المجلد
@@ -5023,7 +5023,7 @@ XgramXDriveUndo	تراجع
 XgramXDriveUploadFailed	تعذّر رفع «%1$s»
 XgramXDriveUploadFiles	رفع ملفات
 XgramXDriveUploadMedia	الصور والفيديو
-XgramXDriveUploadOf	%1$s من %2$s
+XgramXDriveUploadOf	‏%1$s من %2$s
 XgramXDriveUploadRemove	إزالة
 XgramXDriveUploadStop	إيقاف الرفع
 XgramXDriveUploadWaiting	في انتظار الرفع
@@ -5050,7 +5050,7 @@ xgram_login_EmailNotAllowed	لا يمكن استخدام هذا البريد ل�
 xgram_login_EmailSupport	مراسلة دعم Telegram بالبريد
 xgram_login_NextCodeCall	استلام الرمز بمكالمة هاتفية
 xgram_login_NextCodeFragment	استلام الرمز على Fragment
-xgram_login_NextCodeIn	%1$s بعد %2$s
+xgram_login_NextCodeIn	‏%1$s بعد %2$s
 xgram_login_NextCodeMissedCall	استلام الرمز بمكالمة فائتة
 xgram_login_NextCodeOther	استلام الرمز بطريقة أخرى
 xgram_login_NextCodeSms	استلام الرمز عبر SMS

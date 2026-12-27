@@ -1,7 +1,7 @@
 XgramAbout	О приложении
-XgramAboutBasedOn	На основе Telegram X
+XgramAboutBasedOn	На основе Telegram X
 XgramAboutBasedOnInfo	Открытый исходный код, GPLv3
-XgramAboutCredits	XGram добавляет в Telegram X функции AyuGram, NagramX и exteraGram и работает на TDLib. Не связан с Telegram.
+XgramAboutCredits	XGram добавляет в Telegram X функции AyuGram, NagramX и exteraGram и работает на TDLib. Не связан с Telegram.
 XgramAboutGroup	Вступить в группу XGram
 XgramAboutGroupInfo	Помощь и ваши идеи
 XgramAboutSupport	Поддержать XGram
@@ -198,7 +198,7 @@ XgramAllAlerts3Text	Чат получит сигнал, если вы вовре
 XgramAllAlerts4	Без Google
 XgramAllAlerts4Text	Через ntfy или другое приложение UnifiedPush
 XgramAllAlerts5	Иконка уведомлений
-XgramAllAlerts5Text	Как у XGram или как у Telegram X
+XgramAllAlerts5Text	Как у XGram или как у Telegram X
 XgramAllAlerts6	Звонки
 XgramAllAlerts6Text	На весь экран, с видео и с вопросом перед звонком
 XgramAllChats	Список чатов и папки
@@ -400,7 +400,7 @@ XgramAllMore5Text	В вашем Избранном, готова к новому
 XgramAllMore6	Обновления в приложении
 XgramAllMore6Text	Стабильные, со списком нового до установки
 XgramAllMore7	Найти любую настройку
-XgramAllMore7Text	Поиск в настройках знает их все, и настройки Telegram X тоже
+XgramAllMore7Text	Поиск в настройках знает их все, и настройки Telegram X тоже
 XgramAllMore8	Ссылки на настройки
 XgramAllMore8Text	Удерживайте строку и отправьте ссылку на неё. По нажатию она откроется
 XgramAllPlus	Звёзды, Premium и бизнес
@@ -1170,7 +1170,7 @@ XgramComposeMoveDown	Переместить вниз
 XgramComposeMoveUp	Переместить вверх
 XgramComposeOpenClassic	Открыть классическую страницу
 XgramComposeStubInfo	Эта страница ещё не переделана. Все её настройки есть на классической странице.
-XgramComposeTgx	Новый вид страниц Telegram X
+XgramComposeTgx	Новый вид страниц Telegram X
 XgramComposeTgxSub	Конфиденциальность, данные, уведомления, темы
 XgramComposerSize	Размер поля ввода
 XgramComposerSizeComfortable	Удобное
@@ -1335,7 +1335,7 @@ XgramDownloadBoostInfo	Меняет, какие файлы загружаютс�
 XgramDownloadBoostLow	Низкая: файлы, которые вы решили загрузить, идут раньше автозагрузки. Открытое видео подгружается на 20 секунд вперёд (без ускорения на 10).
 XgramDownloadBoostMax	Максимальная: как «Высокая», а открытое видео загружается целиком, пока вы смотрите.
 XgramDownloadBoostMedium	Средняя: как «Низкая», а автозагрузка видео, файлов и музыки ждёт фото из чатов и аватары. Видео подгружается на 30 секунд вперёд.
-XgramDownloadBoostOff	Выключено: загрузка работает как в Telegram X.
+XgramDownloadBoostOff	Выключено: загрузка работает как в Telegram X.
 XgramDownloadBoostSub	Сначала то, что вы загружаете сами
 XgramDrafts	Черновики и отложенные
 XgramDraftsAlbum	Альбом: %1$d
@@ -2458,7 +2458,7 @@ XgramMenuStyle	Меню
 XgramMenuStyleCompact	Компактные всплывающие
 XgramMenuStyleInfo	Компактные меню открываются рядом с местом нажатия, как в Telegram, и включают «Всплывающее меню» в разделе Чаты и сообщения › Меню в чатах › Меню сообщения, если вы не выбрали его сами. Подтверждения и меню с описанием остаются шторками.
 XgramMenuStyleSheets	Шторки
-XgramMenuTelegram	Telegram X
+XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	Под «Ещё»
 XgramMenuXgram	XGram
 XgramMenusBars	Меню и панели
@@ -2657,7 +2657,7 @@ XgramNotifEvents	Звуки и события
 XgramNotifEventsPreview	Что издаёт звук или уведомляет вас
 XgramNotificationIcon	Иконка уведомлений
 XgramNotificationIconInfo	Видна в строке состояния при новых сообщениях и не зависит от иконки приложения.
-XgramNotificationIconTelegramX	Telegram X
+XgramNotificationIconTelegramX	Telegram X
 XgramNotificationIconXgram	XGram
 XgramNotificationsGuideCategoryLimit	**XGram** не удалось показать некоторые уведомления этого аккаунта из-за системного ограничения на число типов уведомлений.\n\nПроверьте, что:\n• установлены все обновления системы\n• установлена последняя версия XGram\n• в настройках системы нет ограничений на уведомления.\n\nЕсли это повторяется, откройте настройки, нажмите на версию, затем «Поделиться логами» и отправьте файл лично администратору XGram (кому именно, спросите в теме «Support» в @XGramTD).
 XgramNotificationsGuideCategoryLimitErrorChat	**XGram** не удалось показать некоторые уведомления из чата %1$s из-за системного ограничения на число типов уведомлений.\n\nПроверьте, что:\n• установлены все обновления системы\n• установлена последняя версия XGram\n• в настройках системы нет ограничений на уведомления.\n\nЕсли это повторяется, откройте настройки, нажмите на версию, затем «Поделиться логами» и отправьте файл лично администратору XGram (кому именно, спросите в теме «Support» в @XGramTD).
@@ -3941,7 +3941,7 @@ XgramSettingLinkUnknown	Этой настройки нет в вашей вер�
 XgramSettings	XGram
 XgramSettingsAccount	Аккаунт
 XgramSettingsClassic	Классический вид настроек
-XgramSettingsClassicInfo	Показывает настройки как раньше: список из Telegram X, а настройки самого XGram на отдельной странице.
+XgramSettingsClassicInfo	Показывает настройки как раньше: список из Telegram X, а настройки самого XGram на отдельной странице.
 XgramSettingsCopied	Настройки скопированы
 XgramSettingsHome	Страница настроек
 XgramSettingsHomeCards	Карточки
@@ -4741,8 +4741,8 @@ XgramWnGuide	Знакомство с XGram
 XgramWnGuideText	Короткие экскурсии и список всего, что умеет XGram.
 XgramWnHold	Удерживайте, ведите, отпустите
 XgramWnHoldText	Меню, папки и время для отправки открываются под пальцем. Ведите его на нужное и отпустите.
-XgramWnLanguages	XGram на русском и арабском
-XgramWnLanguagesText	Его настройки, меню и подсказки на языке приложения.
+XgramWnLanguages	XGram на вашем языке
+XgramWnLanguagesText	Его собственные настройки, меню и подсказки на 33 языках. Урду — новый.
 XgramWnLinks	Ссылки на настройки
 XgramWnLinksText	Удерживайте строку в настройках XGram, чтобы скопировать ссылку на неё.
 XgramWnLive	Настройки, которые видно

@@ -682,6 +682,12 @@ abstract class TGMessageServiceImpl extends TGMessage {
       }
       return FormattedText.valueOf(controller(), formattedText, openParameters());
     }
+
+    @Override
+    @NonNull
+    public String toString () {
+      return text; // XGram: the word after a number takes its form from it (XgramTranslations.withForms)
+    }
   }
 
   protected final class BoldArgument extends TextEntityArgument {

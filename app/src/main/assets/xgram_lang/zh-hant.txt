@@ -1,0 +1,5124 @@
+XgramAbout	關於
+XgramAboutBasedOn	以 Telegram X 為基礎
+XgramAboutBasedOnInfo	開放原始碼，GPLv3
+XgramAboutCredits	XGram 將 AyuGram、NagramX 和 exteraGram 的功能加入 Telegram X，並以 TDLib 建構。與 Telegram 沒有關聯。
+XgramAboutGroup	加入 XGram 群組
+XgramAboutGroupInfo	取得協助並分享您的想法
+XgramAboutSupport	支持 XGram
+XgramAboutSupportInfo	加星號、分享、協助翻譯
+XgramAboutUpToDate	已是最新版本
+XgramAboutUpdateAvailable	有可用的更新
+XgramAboutUpdateChecking	正在檢查…
+XgramAboutUpdateReady	可以安裝了
+XgramAboutUpdatesOff	更新已關閉
+XgramAboutVersion	版本
+XgramAccountSwipe	滑動大頭貼切換帳號
+XgramAccountSwipeDone	已切換至 %1$s
+XgramAccountSwipeNext	切換到下一個帳號
+XgramAccountSwipeOff	需要您的大頭貼：「您的個人檔案」已關閉
+XgramAccountSwipePrevious	切換到上一個帳號
+XgramAccountSwipeSub	向上滑到下一個帳號，向下滑到上一個
+XgramAccountSwipeTo	切換至 %1$s
+XgramActivity	互動
+XgramActivityA11yUnread	%1$s，未讀
+XgramActivityAll	全部
+XgramActivityAllChats	所有對話
+XgramActivityAllCleared	已清除互動
+XgramActivityAllTitle	所有互動
+XgramActivityBadge	未讀數字
+XgramActivityBadgeInfo	在導覽列、側邊選單和頂端的「互動」上顯示數量
+XgramActivityBarOff	關閉
+XgramActivityCatchingUp	正在補齊互動 · %1$d / %2$d 個對話
+XgramActivityCaughtUp	全部看完了
+XgramActivityChatHidden	已隱藏 %1$s 的互動
+XgramActivityChatItemsMany	%1$d 則
+XgramActivityChatItemsNew	%1$s · %2$d 則新的
+XgramActivityChatItemsOne	1 則
+XgramActivityChatNoItems	目前沒有內容
+XgramActivityChatShown	已重新顯示 %1$s 的互動
+XgramActivityChatUnavailable	無法使用此對話
+XgramActivityChats	對話
+XgramActivityChatsEmpty	還沒有任何對話有互動
+XgramActivityChatsHeader	有互動的對話
+XgramActivityChatsHint	長按對話即可永久隱藏它的互動。
+XgramActivityChatsTitle	顯示這些對話的互動
+XgramActivityChooseChats	選擇對話
+XgramActivityClear	清除
+XgramActivityClearAll	清除互動
+XgramActivityClearAllButton	清除
+XgramActivityClearAllConfirm	要清除互動嗎？
+XgramActivityClearAllInfo	移除保存在這部裝置上的列表。訊息仍會留在各自的對話中。
+XgramActivityClearRead	清除已讀項目
+XgramActivityCleared	已清除
+XgramActivityClearedMany	已清除 %1$d 則
+XgramActivityClearedOne	已清除 1 則
+XgramActivityCouldNotUpdate	無法更新
+XgramActivityDebugFlood	模擬 Telegram 等待（2 分鐘）
+XgramActivityDebugThrow	模擬收集器錯誤
+XgramActivityDebugThrowInfo	每次更新時互動都會失敗，但對話應該仍會更新。
+XgramActivityDeleted	已刪除的訊息
+XgramActivityEarlier	更早
+XgramActivityEmpty	還沒有互動
+XgramActivityEmptyMentions	沒有提及
+XgramActivityEmptyReactions	沒有表情回應
+XgramActivityEmptyReplies	沒有回覆
+XgramActivityEmptyText	所有群組中對您的提及、回覆與表情回應，都會顯示在這裡。
+XgramActivityGhostNote	幽靈模式已開啟。從這裡開啟互動不會送出已讀回條。
+XgramActivityHeader	在對話列表頂端
+XgramActivityHeaderInfo	導覽列沒有「互動」時，在對話列表上方顯示鈴鐺
+XgramActivityHiddenChats	排除的對話
+XgramActivityHiddenCountMany	%1$d 個對話
+XgramActivityHiddenCountOne	1 個對話
+XgramActivityHiddenEmpty	沒有排除的對話
+XgramActivityHideChat	隱藏 %1$s 的互動
+XgramActivityIncludeDiscussion	頻道留言
+XgramActivityIncludeDiscussionInfo	您在頻道貼文下留言所收到的回覆，以及「回覆」對話
+XgramActivityIncludeMuted	已靜音的對話
+XgramActivityIncludeMutedInfo	也包括您設為靜音的對話。仍會通知您的提及一律顯示。
+XgramActivityIncludeReactions	表情回應
+XgramActivityIncludeReactionsInfo	別人對您訊息的表情回應，也包括私人對話
+XgramActivityLocalNote	互動只保存在這部裝置上，不會包含在備份中。
+XgramActivityLookBack	尋找較早的提及
+XgramActivityLookBackInfo	只執行一次：在您最活躍的 30 個群組中尋找最近一個月的提及，每分鐘處理幾個對話
+XgramActivityMarkAllButton	標示為已讀
+XgramActivityMarkAllConfirm	要全部標示為已讀嗎？
+XgramActivityMarkAllMentions	將所有提及標示為已讀
+XgramActivityMarkAllMixedMany	其中 %1$d 個處於幽靈模式，只會在這部裝置上標示為已讀。
+XgramActivityMarkAllMixedOne	其中 1 個處於幽靈模式，只會在這部裝置上標示為已讀。
+XgramActivityMarkAllReactions	將所有表情回應標示為已讀
+XgramActivityMarkAllRead	全部標示為已讀
+XgramActivityMarkAllReplies	將所有回覆標示為已讀
+XgramActivityMarkAllTextMany	%1$d 個對話中的提及、回覆與表情回應會在您所有的裝置上標示為已讀。
+XgramActivityMarkAllTextOne	1 個對話中的提及、回覆與表情回應會在您所有的裝置上標示為已讀。
+XgramActivityMarkAllTogether	Telegram 會將提及和回覆一起標示為已讀。
+XgramActivityMarkLeftMany	還有 %1$d 個對話未讀。再點一下即可標示。
+XgramActivityMarkLeftOne	還有 1 個對話未讀。再點一下即可標示。
+XgramActivityMarkPartialMany	Telegram 要求稍候。伺服器上還有 %1$d 個對話未讀。
+XgramActivityMarkPartialOne	Telegram 要求稍候。伺服器上還有 1 個對話未讀。
+XgramActivityMarkRead	標示為已讀
+XgramActivityMarkUnread	標示為未讀
+XgramActivityMarked	已標示為已讀
+XgramActivityMarking	正在標示 %1$d 個對話…
+XgramActivityMentioned	提及了您：%1$s
+XgramActivityMentions	提及
+XgramActivityMessageDeleted	這則訊息已刪除
+XgramActivityNavBar	在導覽列
+XgramActivityNavBarInfo	在「導覽列」頁面可和其他分頁一起開啟它的分頁；側邊選單有「互動」時，側邊導覽列也會有。對話列表上方的鈴鐺在「對話列表 › 頂端按鈕」中設定。
+XgramActivityNavBarTab	一個分頁
+XgramActivityNeedsOn	請先開啟「互動」
+XgramActivityNew	互動，%1$d 則新的
+XgramActivityNewPillMany	↑ %1$d 則新的
+XgramActivityNewPillOne	↑ 1 則新的
+XgramActivityNothingRead	沒有已讀項目
+XgramActivityOff	互動已關閉
+XgramActivityOffline	正在等待網路
+XgramActivityOneAndOther	%1$s 和另外 %2$d 人
+XgramActivityOneAndOthers	%1$s 和另外 %2$d 人
+XgramActivityOnlyThisChat	只看這個對話
+XgramActivityOpen	在對話中開啟
+XgramActivityOpenChat	開啟對話
+XgramActivityPaused	Telegram 要求稍候，將在 %1$s後繼續。
+XgramActivityPreview	依您的選擇顯示的互動頁面
+XgramActivityReacted	對您的訊息回應了 %1$s
+XgramActivityReactions	表情回應
+XgramActivityReadLocally	只在這部裝置上標示為已讀（幽靈模式）
+XgramActivityReplied	回覆：%1$s
+XgramActivityReplies	回覆
+XgramActivitySection	互動與提醒
+XgramActivitySectionSummary	提及、回覆、已延後的對話
+XgramActivitySettings	互動設定
+XgramActivityShow	顯示互動
+XgramActivityShowAllChats	顯示所有對話
+XgramActivityShowInfo	提及、回覆與表情回應集中在一處
+XgramActivitySomeone	某人
+XgramActivityThisWeek	本週
+XgramActivityTryAgainIn	請在 %1$s後再試
+XgramActivityTurnOn	開啟
+XgramActivityTwo	%1$s 和 %2$s
+XgramActivityTwoAndOther	%1$s、%2$s 和另外 %3$d 人
+XgramActivityTwoAndOthers	%1$s、%2$s 和另外 %3$d 人
+XgramActivityUnhide	重新顯示互動
+XgramActivityUnread	未讀
+XgramActivityUnreadOnly	只看未讀
+XgramActivityUpdated	已更新
+XgramActivityUpdating	正在更新
+XgramActivityWhereInfo	在「導覽列」頁面可和其他分頁一起開啟它的分頁。對話列表上方的鈴鐺在「對話列表 › 頂端按鈕」中設定。
+XgramActivityYou	您：%1$s
+XgramAddBotAllRights	所有管理員權限
+XgramAddBotAllRightsInfo	您可以授予的所有權限。關閉時：機器人要求的權限
+XgramAddBotAsAdmin	以管理員身分加入
+XgramAddBotAsAdminInfo	群組也適用。頻道一律會以管理員身分加入機器人
+XgramAddBotChats	群組與頻道
+XgramAddBotDoneMany	已加入 %1$d 個對話
+XgramAddBotDoneOne	已加入 %1$s
+XgramAddBotEmpty	沒有您可以新增成員或管理員的群組或頻道。
+XgramAddBotEmptyChannels	這個機器人無法加入群組，也沒有您可以新增管理員的頻道。
+XgramAddBotMemberOnly	%1$s：以成員身分加入（您無法在那裡新增管理員）
+XgramAddBotTitle	加入群組或頻道
+XgramAddFilter	新增過濾器
+XgramAddPeopleHint	新增使用者
+XgramAddedToCommunity	已加入社群
+XgramAddedToCommunityNamed	已加入 %1$s 社群
+XgramAiAlwaysFailed	無法改寫，因此已照原文傳送
+XgramAiAlwaysOff	停止在這個對話中改寫
+XgramAiAlwaysOn	在這個對話中一律使用這種風格
+XgramAiAlwaysStarted	您在這裡傳送的訊息會先以「%1$s」風格改寫
+XgramAiAlwaysStopped	這裡的訊息會恢復照您寫的內容傳送
+XgramAiChooseStyle	選擇風格
+XgramAiEditor	AI 編輯器
+XgramAiEditorInfo	使用 Telegram AI 校正、改寫或翻譯您輸入的內容。在您按下傳送前，不會送出任何內容。
+XgramAiEmojify	加入表情符號
+XgramAiEmptyText	請先輸入訊息
+XgramAiFix	校正錯字與文法
+XgramAiFixTitle	校正後的文字
+XgramAiLimitPremium	已達每日 AI 使用上限，請稍後再試。
+XgramAiLimitText	您已用完今天的免費 AI 文字修改次數。請明天再試，或訂閱 **Telegram Premium** 以大幅提高上限。
+XgramAiLimitTitle	已達每日上限
+XgramAiNothingToFix	沒有發現錯誤
+XgramAiStyle	以特定風格改寫
+XgramAiSummarizing	正在產生摘要…
+XgramAiSummaryLimitText	您已用完今天的免費 AI 摘要次數。請明天再試，或訂閱 **Telegram Premium** 以無限次使用摘要。
+XgramAiSummaryTitle	AI 摘要
+XgramAiSummaryTitleIn	AI 摘要，%1$s
+XgramAiTools	Telegram AI 工具
+XgramAiToolsInfo	「摘要」會出現在訊息選單中；長按傳送按鈕可校正或改寫您的文字。私密對話無法使用。
+XgramAiToolsSub	摘要、校正、改寫
+XgramAiTranslate	翻譯成…
+XgramAiTranslatedTo	已翻譯成%1$s
+XgramAiWorking	正在處理您的文字…
+XgramAlbumPreview	預覽並重新排序
+XgramAlbumRemove	從相簿中移除
+XgramAllAlerts	通知
+XgramAllAlerts1	互動
+XgramAllAlerts1Text	所有提及、回覆和表情回應集中在一處
+XgramAllAlerts2	關鍵字提醒
+XgramAllAlerts2Text	XGram 執行時，已靜音對話中出現您的關鍵字也會通知
+XgramAllAlerts3	報平安
+XgramAllAlerts3Text	如果您沒有準時報平安，對方會收到警示
+XgramAllAlerts4	不靠 Google
+XgramAllAlerts4Text	透過 ntfy 或其他 UnifiedPush 應用程式
+XgramAllAlerts5	通知圖示
+XgramAllAlerts5Text	XGram 或 Telegram X 的圖示
+XgramAllAlerts6	通話
+XgramAllAlerts6Text	全螢幕、支援視訊，撥打前會先詢問
+XgramAllChats	對話列表與資料夾
+XgramAllChats1	相片預覽
+XgramAllChats10	滑動切換
+XgramAllChats10Text	沿著導覽列滑動，頁面就會跟著移動
+XgramAllChats11	切換帳號
+XgramAllChats11Text	在導覽列的大頭貼上滑動，或長按後向上滑
+XgramAllChats12	側邊選單
+XgramAllChats12Text	您的選項，您的順序
+XgramAllChats13	為他人取自己的名稱
+XgramAllChats13Text	只有您看得到。在對話的 ⋮ 選單中選擇「在本機重新命名」
+XgramAllChats1Text	開啟對話前就能看到最後一張相片、影片或 GIF
+XgramAllChats2	一行、兩行或三行
+XgramAllChats2Text	一行可以在螢幕上容納最多對話
+XgramAllChats3	向左滑動對話
+XgramAllChats3Text	封存、標示為已讀、置頂、靜音或刪除
+XgramAllChats4	偷看對話
+XgramAllChats4Text	長按大頭貼。預覽會保持開啟，方便您捲動查看
+XgramAllChats5	起始資料夾
+XgramAllChats5Text	開啟 XGram 時顯示的資料夾
+XgramAllChats6	只留資料夾
+XgramAllChats6Text	「所有對話」可以隱藏
+XgramAllChats7	資料夾圖示與標籤
+XgramAllChats7Text	每個資料夾一個圖示，對話旁顯示標籤（標籤：Telegram Premium）
+XgramAllChats8	頂端按鈕
+XgramAllChats8Text	選擇頂端要放什麼
+XgramAllChats9	底部的導覽列
+XgramAllChats9Text	選擇分頁和順序。長按其中的「設定」可開啟它的選單
+XgramAllChatsLabel	顯示「所有對話」文字
+XgramAllChatsLabelHidden	「所有對話」已隱藏
+XgramAllChatsLabelIcons	資料夾分頁只顯示圖示
+XgramAllChatsLabelNoTabs	資料夾分頁已隱藏
+XgramAllChatsLabelSub	取代圖示
+XgramAllDrive	XDrive
+XgramAllDrive1	把「儲存的訊息」當雲端硬碟
+XgramAllDrive1Text	將您的相片、檔案、筆記和歌曲放進資料夾
+XgramAllDrive2	由 AI 分類
+XgramAllDrive2Text	「用 AI 整理」會建議資料夾，適用於支援 Gemini Nano 的手機，或使用您自己的金鑰
+XgramAllDrive3	新項目自動分類
+XgramAllDrive3Text	收據、程式碼和地點會直接放進對應的資料夾
+XgramAllDrive4	遮住密碼
+XgramAllDrive4Text	看起來像登入資訊的筆記，不會在列表中顯示文字
+XgramAllDrive5	播放您的音樂
+XgramAllDrive5Text	點一首歌，其他歌曲會接著播放
+XgramAllGroups	群組與頻道
+XgramAllGroups1	話題以分頁或列表顯示
+XgramAllGroups10	@all
+XgramAllGroups10Text	在群組中輸入 @all。如果您有置頂權限，所有人都會收到通知，否則是最活躍的 100 人
+XgramAllGroups11	建議的貼文
+XgramAllGroups11Text	核准或拒絕讀者向您頻道建議的內容
+XgramAllGroups1Text	在頂端或側邊。有話題的機器人也適用
+XgramAllGroups2	ID 與日期
+XgramAllGroups2Text	帳號建立的時間（估計），以及對方加入的時間
+XgramAllGroups3	一次處理多個話題
+XgramAllGroups3Text	長按其中一個並選擇「選取」，再一起靜音、關閉或刪除
+XgramAllGroups4	社群
+XgramAllGroups4Text	建立社群：在您擁有的群組或頻道的編輯頁面中選擇「社群」
+XgramAllGroups5	動態消息
+XgramAllGroups5Text	您頻道的貼文，或依您的興趣從整個 Telegram 推薦（可能需要 Telegram Premium）
+XgramAllGroups6	下一個頻道
+XgramAllGroups6Text	在頻道底部上拉，前往下一個未讀頻道
+XgramAllGroups7	清靜的頻道
+XgramAllGroups7Text	可以隱藏貼文下的表情回應
+XgramAllGroups8	投票與待辦清單
+XgramAllGroups8Text	測驗，以及頻道中依國家限制的投票。待辦清單需要 Telegram Premium
+XgramAllGroups9	加入請求
+XgramAllGroups9Text	查看是誰提出請求，包括對方的 ID 和共同群組
+XgramAllLanguage	語言
+XgramAllLanguage1	用您的語言聊天
+XgramAllLanguage1Text	訊息一收到就會翻譯
+XgramAllLanguage2	七種翻譯服務
+XgramAllLanguage2Text	Telegram、Google、Microsoft 或 Yandex；也可以用自己的金鑰使用 DeepL、Gemini 或其他 AI
+XgramAllLanguage3	您會的語言
+XgramAllLanguage3Text	這些語言會保持原樣
+XgramAllLanguage4	顯示的位置
+XgramAllLanguage4Text	在訊息中或在視窗中
+XgramAllLook	外觀
+XgramAllLook1	一種顏色就夠了
+XgramAllLook10	應用程式圖示
+XgramAllLook10Text	霓虹、復古、像素、摺紙等等
+XgramAllLook11	圖示包
+XgramAllLook11Text	讓 XGram 裡的所有圖示換個樣子
+XgramAllLook12	字型
+XgramAllLook12Text	Google Sans，或手機自己的字型
+XgramAllLook13	介面大小
+XgramAllLook13Text	讓所有內容變小或變大
+XgramAllLook14	名稱與個人檔案顏色
+XgramAllLook14Text	您專屬的顏色，別人也看得到（部分需要 Telegram Premium）
+XgramAllLook15	觸覺回饋
+XgramAllLook15Text	手指下的輕微震動
+XgramAllLook16	節慶外觀
+XgramAllLook16Text	十二月有雪花和帽子，一月有煙火
+XgramAllLook1Text	選一種顏色，XGram 就會產生其他所有顏色
+XgramAllLook2	Material You
+XgramAllLook2Text	從桌布取色
+XgramAllLook3	對話樣式
+XgramAllLook3Text	背景、大小、氣泡和大頭貼都在同一頁
+XgramAllLook4	毛玻璃效果
+XgramAllLook4Text	您的對話會透過工具列和選單隱約顯現
+XgramAllLook5	有造型的大頭貼
+XgramAllLook5Text	餅乾、四葉草、愛心，或每個對話都不一樣
+XgramAllLook6	卡片式設定
+XgramAllLook6Text	也可以用列表顯示，頂端都有快速開關
+XgramAllLook7	載入圖形
+XgramAllLook7Text	花朵、餅乾、愛心，或來點驚喜
+XgramAllLook8	純黑
+XgramAllLook8Text	適合 OLED 螢幕，也有夜藍可選
+XgramAllLook9	主題包
+XgramAllLook9Text	Nord、Dracula、Catppuccin、Sakura 等等，並附有背景
+XgramAllLost	什麼都不會遺失
+XgramAllLost1	保留已刪除的訊息
+XgramAllLost10	匯出對話
+XgramAllLost10Text	在對話的 ⋮ 選單中。與 Telegram Desktop 相同：可閱讀的頁面，並附上相片和檔案
+XgramAllLost1Text	留在對話中並附上垃圾桶圖示，相片和影片也是
+XgramAllLost2	每一次編輯的版本
+XgramAllLost2Text	查看訊息先前的內容
+XgramAllLost3	限看一次的媒體
+XgramAllLost3Text	開啟時會將副本存到圖庫
+XgramAllLost4	隱藏了也能看上次上線
+XgramAllLost4Text	XGram 最後一次看到對方上線的時間
+XgramAllLost5	書籤
+XgramAllLost5Text	將任何訊息加入書籤，在同一個列表中找回
+XgramAllLost6	提醒我
+XgramAllLost6Text	長按訊息，選擇何時再提醒您
+XgramAllLost7	延後對話
+XgramAllLost7Text	它會在專屬的一列中等待，時間到了再回來
+XgramAllLost8	草稿與排程
+XgramAllLost8Text	所有對話中您寫到一半或已排程的內容
+XgramAllLost9	依對話分類的儲存訊息
+XgramAllLost9Text	依訊息來源的對話分類
+XgramAllMedia	相片、影片與相機
+XgramAllMedia1	相片編輯器
+XgramAllMedia10	在對話中縮放
+XgramAllMedia10Text	用兩指縮放相片，不必開啟
+XgramAllMedia11	訊息中的影片
+XgramAllMedia11Text	附有進度列和聲音按鈕
+XgramAllMedia12	各處的檔案
+XgramAllMedia12Text	伺服器（SFTP）、Drive 或 OneDrive，在附件選單的「檔案」分頁中
+XgramAllMedia13	您的附件選單
+XgramAllMedia13Text	長按分頁並拖曳。中間的分頁會最先開啟
+XgramAllMedia1Text	裁切、色彩、繪圖、文字和貼圖，並可復原
+XgramAllMedia2	去背
+XgramAllMedia2Text	相片編輯器中的魔術棒和背景橡皮擦
+XgramAllMedia3	模糊與馬賽克
+XgramAllMedia3Text	用來遮住臉孔和號碼，在相片編輯器中
+XgramAllMedia4	HD 相片
+XgramAllMedia4Text	最高 2560 px，而非 1280
+XgramAllMedia5	全新相機
+XgramAllMedia5Text	支援變焦、夜拍和 HDR（視手機而定）
+XgramAllMedia6	4K 影片
+XgramAllMedia6Text	以及每秒 60 格（相機支援時）
+XgramAllMedia7	發布限時動態
+XgramAllMedia7Text	從側邊選單或分享面板
+XgramAllMedia8	就是那一刻
+XgramAllMedia8Text	暫停影片，在它的 ⋮ 選單中複製或儲存畫面
+XgramAllMedia9	相片大小隨您調整
+XgramAllMedia9Text	在相片格狀檢視中用兩指縮放，讓縮圖變大或變小
+XgramAllMessages	訊息與選單
+XgramAllMessages1	長按、滑動、放開
+XgramAllMessages10	秒數
+XgramAllMessages10Text	顯示在訊息時間中
+XgramAllMessages11	不附傳送者轉傳
+XgramAllMessages11Text	也可以不附說明文字
+XgramAllMessages12	摘要
+XgramAllMessages12Text	由 Telegram 的 AI 將長訊息濃縮成幾行。每天有幾次免費額度
+XgramAllMessages13	尋找並刪除
+XgramAllMessages13Text	在對話的 ⋮ 選單中。依使用者或字詞尋找訊息，並在您有權限時為所有人刪除
+XgramAllMessages14	長篇貼文
+XgramAllMessages14Text	標題、表格、引言和按鈕，直接顯示在對話中
+XgramAllMessages1Text	長按對話、連結或分頁，選單就會在您的手指下開啟：滑到要用的選項上
+XgramAllMessages2	選單由您安排
+XgramAllMessages2Text	在開啟的選單中長按選項，即可移動或隱藏
+XgramAllMessages3	精簡選單
+XgramAllMessages3Text	最常用的在頂端，其餘收在「更多」中
+XgramAllMessages4	將訊息變成圖片
+XgramAllMessages4Text	在訊息選單中選擇「更多」，再選「以圖片分享」。可以不顯示名稱和時間
+XgramAllMessages5	滑動訊息
+XgramAllMessages5Text	向左或向右：回覆、表情回應、儲存、複製等等
+XgramAllMessages6	點兩下送出表情回應
+XgramAllMessages6Text	使用您選擇的表情回應
+XgramAllMessages7	拖曳選取文字
+XgramAllMessages7Text	直接在對話中長按一個字並拖曳
+XgramAllMessages8	訊息工具
+XgramAllMessages8Text	重複、私下回覆、儲存、複製相片等等
+XgramAllMessages9	詳細資訊
+XgramAllMessages9Text	點訊息的時間，查看日期和 ID
+XgramAllMore	連線與備份
+XgramAllMore1	下載加速
+XgramAllMore1Text	您開啟的內容優先下載
+XgramAllMore2	最快的代理伺服器
+XgramAllMore2Text	逐一檢查，選用最快的一個
+XgramAllMore3	代理伺服器列表
+XgramAllMore3Text	一個連結就能加入許多代理伺服器並保持更新，也支援網頁代理
+XgramAllMore4	自動關閉代理伺服器
+XgramAllMore4Text	使用 VPN、Wi-Fi 或行動數據時
+XgramAllMore5	設定備份
+XgramAllMore5Text	存在「儲存的訊息」中，換新手機時就能使用
+XgramAllMore6	應用程式內更新
+XgramAllMore6Text	穩定版，安裝前可先查看新功能
+XgramAllMore7	找到任何設定
+XgramAllMore7Text	設定中的搜尋涵蓋所有項目，包括 Telegram X 的設定
+XgramAllMore8	設定的連結
+XgramAllMore8Text	長按任一列並傳送它的連結，點一下即可開啟
+XgramAllPlus	星星、Premium 與 Business
+XgramAllPlus1	星星與禮物
+XgramAllPlus1Text	購買星星，展示、升級或轉送您的禮物
+XgramAllPlus2	Premium 功能總覽
+XgramAllPlus2Text	它增加了什麼，以及在 XGram 的哪裡
+XgramAllPlus3	付費相片與影片
+XgramAllPlus3Text	在允許的頻道中：加入附件，長按傳送按鈕，選擇「設定價格」
+XgramAllPlus4	商務工具
+XgramAllPlus4Text	問候與離開訊息、快速回覆、營業時間和對話連結（Telegram Premium）
+XgramAllPlus5	迷你應用程式
+XgramAllPlus5Text	經您允許後可使用您的位置和指紋
+XgramAllPrivacy	幽靈模式與隱私
+XgramAllPrivacy1	幽靈模式
+XgramAllPrivacy10	沒有贊助訊息
+XgramAllPrivacy10Text	頻道中沒有廣告
+XgramAllPrivacy11	隱藏您的電話號碼
+XgramAllPrivacy11Text	在設定、側邊選單和您的個人檔案中
+XgramAllPrivacy12	乾淨連結
+XgramAllPrivacy12Text	移除連結中追蹤您的部分
+XgramAllPrivacy13	隨處都能截圖
+XgramAllPrivacy13Text	受保護的對話也可以
+XgramAllPrivacy14	什麼都能儲存
+XgramAllPrivacy14Text	受保護對話的相片、影片和文字也可以
+XgramAllPrivacy15	不讓系統偷看
+XgramAllPrivacy15Text	Android 的智慧功能無法讀取您的對話
+XgramAllPrivacy1Text	閱讀、輸入和上線都不會被看見
+XgramAllPrivacy2	各帳號的幽靈模式
+XgramAllPrivacy2Text	可以只在一個帳號開啟，其他帳號關閉
+XgramAllPrivacy3	回覆時保持離線
+XgramAllPrivacy3Text	訊息約 20 秒後送出，沒有人會看到您上線
+XgramAllPrivacy4	悄悄看限時動態
+XgramAllPrivacy4Text	您不會出現在觀看者名單中
+XgramAllPrivacy5	快速設定中的幽靈模式
+XgramAllPrivacy5Text	將 XGram 的方塊加入手機的快速設定，在那裡直接切換
+XgramAllPrivacy6	隱藏的對話
+XgramAllPrivacy6Text	以密碼保護。在對話列表頂端下拉兩次即可開啟
+XgramAllPrivacy7	字詞過濾
+XgramAllPrivacy7Text	包含您所選字詞的訊息會隱藏
+XgramAllPrivacy8	隱藏的使用者
+XgramAllPrivacy8Text	您不會看到他們在群組中寫的內容，他們也不會知道
+XgramAllPrivacy9	已封鎖的使用者
+XgramAllPrivacy9Text	他們在群組中的訊息也會隱藏
+XgramAllShown	全部顯示
+XgramAllSound	音樂與語音
+XgramAllSound1	歌詞
+XgramAllSound1Text	在播放器中隨歌曲同步顯示
+XgramAllSound2	跟著唱
+XgramAllSound2Text	歌詞翻譯，以及發音方式
+XgramAllSound3	語音轉文字
+XgramAllSound3Text	由 Telegram（每週有幾次免費額度）、您的手機，或使用您金鑰的 Gemini 處理
+XgramAllSound4	即時字幕
+XgramAllSound4Text	語音訊息播放到哪裡，文字就顯示到哪裡
+XgramAllSound5	個人檔案音樂
+XgramAllSound5Text	加入歌曲，也可以播放別人的歌曲
+XgramAllSound6	完整儲存歌曲
+XgramAllSound6Text	附上演出者和歌名，讓您的音樂應用程式能夠辨識
+XgramAllStickers	貼圖與表情符號
+XgramAllStickers1	自己的貼圖包
+XgramAllStickers1Text	用您的相片和去背圖片製作
+XgramAllStickers2	把臉變成表情符號
+XgramAllStickers2Text	用圖片製作表情符號包。傳送給他人需要 Telegram Premium
+XgramAllStickers3	不顯示來源的貼圖
+XgramAllStickers3Text	沒有人看得到貼圖來自哪裡
+XgramAllStickers4	GIF 變貼圖
+XgramAllStickers4Text	長按 GIF，再選「以貼圖傳送」
+XgramAllStickers5	儲存貼圖包
+XgramAllStickers5Text	在它的 ⋮ 選單中可存成 ZIP，或加入 WhatsApp
+XgramAllStickers6	表情符號樣式
+XgramAllStickers6Text	讓所有表情符號換個樣子
+XgramAllStickers7	滑動瀏覽表情符號
+XgramAllStickers7Text	向左或向右滑到下一個類別
+XgramAllStickers8	不顯示時間的貼圖
+XgramAllStickers8Text	時間會在兩秒後淡出
+XgramAllThemes	所有主題和主題編輯器
+XgramAllWide	大螢幕
+XgramAllWide1	雙欄
+XgramAllWide1Text	左邊是對話列表，右邊是開啟的對話
+XgramAllWide2	自訂寬度
+XgramAllWide2Text	拖曳兩欄之間的控點
+XgramAllWide3	側邊導覽列
+XgramAllWide3Text	導覽列會移到側邊
+XgramAllWide4	半開使用
+XgramAllWide4Text	用於影片、通話和相機
+XgramAllWide5	並排開啟連結
+XgramAllWide5Text	以分割畫面顯示在對話旁邊
+XgramAllWide6	拖放
+XgramAllWide6Text	在 XGram 和其他應用程式之間拖放相片、檔案和文字
+XgramAllWrite	撰寫與傳送
+XgramAllWrite1	快速結果
+XgramAllWrite10	長按傳送最近項目
+XgramAllWrite10Text	長按附件或表情符號按鈕，再滑到最近的相片或貼圖上
+XgramAllWrite11	程式碼區塊
+XgramAllWrite11Text	附有語言名稱和顏色。長訊息可以改以檔案傳送
+XgramAllWrite12	字詞的表情符號
+XgramAllWrite12Text	輸入「愛」，點一下就能用上它的表情符號
+XgramAllWrite13	您的輸入框
+XgramAllWrite13Text	大小和按鈕都由您決定
+XgramAllWrite14	真正有用的預覽
+XgramAllWrite14Text	X、Instagram、TikTok 和 Reddit 的連結會顯示裡面的內容
+XgramAllWrite15	以其他帳號轉傳
+XgramAllWrite15Text	在分享面板中點您的大頭貼，再選擇帳號
+XgramAllWrite16	在其他對話中回覆
+XgramAllWrite16Text	在訊息選單中選擇「更多」，再選「在其他對話中回覆」
+XgramAllWrite1Text	輸入 =12*7、5 km in miles、100 usd in eur 或 time in Tokyo
+XgramAllWrite2	取消傳送
+XgramAllWrite2Text	文字、檔案和音樂會先等一下再送出
+XgramAllWrite3	轉盤排程
+XgramAllWrite3Text	長按傳送按鈕，往旁邊滑動，再從圓環上選擇時間
+XgramAllWrite4	重複訊息
+XgramAllWrite4Text	長按傳送按鈕，選擇排程，再選「重複排程」：每天、每週或每月（Telegram Premium）
+XgramAllWrite5	校正與改寫
+XgramAllWrite5Text	長按傳送按鈕，讓 Telegram 的 AI 校正或改寫您的文字。每天有幾次免費額度
+XgramAllWrite6	語音輸入
+XgramAllWrite6Text	長按麥克風說話，就會轉為文字（Telegram Premium）
+XgramAllWrite7	點一下即可錄製
+XgramAllWrite7Text	不必再一直按著麥克風
+XgramAllWrite8	修剪語音訊息
+XgramAllWrite8Text	停止錄音，再拖曳波形的兩端（Android 10 以上版本）
+XgramAllWrite9	輸入框中的圖片
+XgramAllWrite9Text	將相片加入訊息，看過完整樣子再傳送
+XgramAllowScreenshots	允許螢幕截圖
+XgramAllowScreenshotsSub	在受保護的對話中
+XgramAppIcon	應用程式圖示
+XgramAppIconChanged	應用程式圖示會在幾秒後變更。您可能需要重新將它加到主畫面。
+XgramAppIconFailed	無法變更應用程式圖示
+XgramAppSize	介面大小
+XgramAppSizeDefault	%1$s（預設）
+XgramAppSizeInfo	讓整個 XGram 變小或變大：文字、圖示和列表。訊息文字的大小在「對話樣式」中另外設定。XGram 會重新啟動以套用新的大小。
+XgramAppSizeRestartText	XGram 會以 %1$s 重新啟動。
+XgramAppearance	外觀
+XgramAppearanceSummary	Expressive 設計、色彩、字型、圖示
+XgramArchiveHeader	封存
+XgramArchiveHidden	隱藏
+XgramArchiveHiddenSub	這個帳號：下拉對話列表即可顯示
+XgramArchiveHiddenValue	隱藏（下拉顯示）
+XgramArchiveMode	對話列表中的封存對話
+XgramArchiveModeInfo	套用於這個帳號。隱藏時，從頂端下拉對話列表，看到「放開以顯示封存的對話」時放開即可。
+XgramArchivePinned	置頂
+XgramArchivePinnedSub	這個帳號：顯示在對話列表第一列
+XgramArchivePreview	留在封存或移回的對話
+XgramArchivePullDown	下拉顯示封存的對話
+XgramArchivePullRelease	放開以顯示封存的對話
+XgramArrangeDown	下移
+XgramArrangeReset	重設
+XgramArrangeUp	上移
+XgramArticle	文章
+XgramArticleHint	撰寫長訊息：標題、清單、引言、程式碼、表格…
+XgramArticleOpen	以文章撰寫
+XgramAttachBotAdd	要將 %1$s 加入附件選單嗎？
+XgramAttachBotAddButton	加入並開啟
+XgramAttachBotAddWrite	要將 %1$s 加入附件選單嗎？它也會獲准傳送訊息給您。
+XgramAttachTabs	附件選單分頁
+XgramAttachTabsInfo	附件選單底部分頁的順序。也可以在附件選單中長按分頁，把它拖到別的位置。選單開啟時會顯示中間的分頁。
+XgramAttachTabsPreview	分頁依您的順序排列的附件選單
+XgramAuthorHidden	隱藏身分的作者
+XgramAutoNightMode	夜間模式
+XgramAvatarArch	拱門
+XgramAvatarAtLast	大頭貼在最後一則訊息旁
+XgramAvatarBlossom	綻放
+XgramAvatarBurst	星芒
+XgramAvatarClover	四葉草
+XgramAvatarCookie	餅乾
+XgramAvatarCorners	大頭貼形狀
+XgramAvatarCornersCircle	圓形
+XgramAvatarCornersRounded	圓角
+XgramAvatarCornersSquare	方形
+XgramAvatarCornersSquircle	圓角方形
+XgramAvatarCornersTheme	主題預設
+XgramAvatarFlower	花朵
+XgramAvatarGem	寶石
+XgramAvatarGhost	幽靈
+XgramAvatarHeart	愛心
+XgramAvatarHexagon	六邊形
+XgramAvatarInline	大頭貼在氣泡中的名稱旁
+XgramAvatarMixed	各不相同
+XgramAvatarPentagon	五邊形
+XgramAvatarPixels	像素
+XgramAvatarRing	圓環
+XgramAvatarSearchMessages	搜尋訊息
+XgramAvatarSendMessage	傳送訊息
+XgramAvatarSlanted	傾斜
+XgramAvatarSquircle	應用程式圖示
+XgramAvatarSun	太陽
+XgramAvatarTileMixed	混合
+XgramAvatarTileSoft	圓角方形
+XgramAvatarTileTheme	依主題
+XgramAvatarTint	大頭貼套用主題顏色
+XgramAvatarTintSub	就像 Android 的主題式應用程式圖示
+XgramAvatarTwoCircles	雙圓
+XgramBackup	備份與重設
+XgramBackupExportFailed	無法建立備份檔案
+XgramBackupImportConfirm	要匯入 %1$s 中的 XGram 設定嗎？它們會取代您目前的 XGram 設定，XGram 也會重新啟動。
+XgramBackupInfo	匯出會將所有 XGram 設定（包括本機名稱、過濾器和隱藏的使用者）存成 Download/XGram 中的 .xgram 檔案，您可以將它傳送到任何地方，例如「儲存的訊息」或雲端硬碟。要還原時，請點「匯入設定」並選擇檔案，或在對話中點該檔案。
+XgramBackupNotABackup	這不是 XGram 設定備份
+XgramBackupSavedTo	已儲存到 %1$s
+XgramBackupSummary	匯出、匯入、重設
+XgramBirthdaySuggest	建議生日
+XgramBirthdaySuggestButton	建議
+XgramBirthdaySuggestSent	已送出生日建議
+XgramBirthdaySuggestTitle	為 %1$s 建議生日
+XgramBirthdayTodayShort	今天
+XgramBirthdaysHide	今天不再顯示
+XgramBirthdaysSoon	🎂 即將過生日：%1$s
+XgramBirthdaysTitle	生日
+XgramBirthdaysToday	🎂 今天生日：%1$s
+XgramBizBotAnswers	在這個對話中代您回覆
+XgramBizBotManage	管理機器人
+XgramBizBotOptions	機器人選項
+XgramBizBotPause	暫停
+XgramBizBotPaused	已在這個對話中暫停
+XgramBizBotReads	可以讀取這個對話
+XgramBizBotRemove	從這個對話移除
+XgramBizBotRemoveInfo	%1$s 將無法再查看或回覆這個對話。您可以在「Telegram Business」的「聊天機器人」中重新加入對話。
+XgramBizBotResume	繼續
+XgramBlockContentCapture	防止內容擷取
+XgramBlockContentCaptureSub	Android 的智慧功能無法讀取您的對話
+XgramBookmark	加入書籤
+XgramBookmarkMedia	媒體
+XgramBookmarkRemoved	已移除書籤
+XgramBookmarkUnavailable	訊息已無法查看
+XgramBookmarked	已加入書籤
+XgramBookmarks	書籤
+XgramBookmarksEmpty	還沒有書籤。長按訊息並選擇「加入書籤」，就會保存在這裡。
+XgramBookmarksInfo	書籤只保存在這部裝置上。長按即可移除。
+XgramBoost	加成
+XgramBoostCopyLink	複製加成連結
+XgramBoostHigh	高
+XgramBoostLevel	等級 %1$d · %2$d 個加成
+XgramBoostLow	低
+XgramBoostMax	最高
+XgramBoostMedium	中
+XgramBoostNext	再 %1$d 個加成即可達到等級 %2$d
+XgramBoostPremium	加成需要 Telegram Premium
+XgramBoostStrength	強度
+XgramBoostYours	您正在為這個對話加成
+XgramBoosted	已加成
+XgramBotButtonCallbackCopied	回呼資料已複製到剪貼簿
+XgramBotButtonCopyCallback	複製回呼資料
+XgramBotButtonCopyCallbackBase64	複製回呼資料（Base64）
+XgramBotButtonCopyQuery	複製內嵌查詢
+XgramBotButtonCopyText	複製按鈕文字
+XgramBotButtonCopyUserId	複製使用者 ID
+XgramBotButtonCopyValue	複製「%1$s」
+XgramBotButtonIcons	機器人按鈕使用 Material 圖示
+XgramBotButtonIconsSub	機器人按鈕開頭的常見表情符號（例如 ✏️、➡️ 或 ❌）會顯示為圖示
+XgramBotCanDeleteAll	刪除任何訊息
+XgramBotCanDeleteSent	刪除自己傳送的訊息
+XgramBotCanEditBio	編輯您的自我介紹
+XgramBotCanEditName	編輯您的名稱
+XgramBotCanEditPhoto	編輯您的大頭貼
+XgramBotCanEditUsername	編輯您的使用者名稱
+XgramBotCanGiftSettings	變更您的禮物設定
+XgramBotCanRead	將訊息標示為已讀
+XgramBotCanReply	回覆訊息
+XgramBotCanSellGifts	出售您的禮物
+XgramBotCanStories	發布和管理限時動態
+XgramBotCanTransferGifts	轉移和升級禮物
+XgramBotCanTransferStars	轉移星星
+XgramBotCanViewGifts	查看您的禮物和星星
+XgramBotTopicPlaceholder	開始新話題
+XgramBottomNavOption	導覽列
+XgramBottomNavOptionSub	在手機和外螢幕的底部
+XgramBottomNavSaved	儲存的訊息
+XgramBubbleCorners	氣泡圓角
+XgramBubbleMergedCorners	氣泡之間的圓角
+XgramBubbleTail	氣泡尾巴
+XgramBubblesChannels	頻道中的氣泡
+XgramBubblesChats	對話中的氣泡
+XgramBusinessAddMessage	新增訊息
+XgramBusinessAddress	地址
+XgramBusinessAddressHint	街道、城市
+XgramBusinessAllChats	所有私人對話
+XgramBusinessAllChatsInfo	下方選取的除外
+XgramBusinessAway	離開訊息
+XgramBusinessAwayInfo	您不在時，自動回覆傳訊息給您的人。
+XgramBusinessAwayMessage	離開訊息（/away）
+XgramBusinessAwayNoMessage	請先新增離開訊息。
+XgramBusinessAwaySwitch	傳送離開訊息
+XgramBusinessBot	聊天機器人
+XgramBusinessBotCantConnect	無法連結 @%1$s：它不是為 Telegram Business 打造的。
+XgramBusinessBotDisconnect	中斷機器人連結
+XgramBusinessBotDisconnectConfirm	中斷連結
+XgramBusinessBotDisconnectInfo	機器人將無法再查看或回覆您的對話。
+XgramBusinessBotInfo	專為 Telegram Business 打造的機器人，可以在您選擇的私人對話中，以您給予的權限代您回覆。
+XgramBusinessBotName	機器人
+XgramBusinessBotNameHint	機器人的使用者名稱
+XgramBusinessBotNone	無
+XgramBusinessBotNotFound	找不到 @%1$s。
+XgramBusinessBotRights	機器人可以做什麼
+XgramBusinessBotShort	在您的對話中回覆的機器人
+XgramBusinessClosed	休息
+XgramBusinessClosedOpensAt	休息中，%1$s 開始營業
+XgramBusinessClosedOpensDay	休息中，%1$s %2$s 開始營業
+XgramBusinessClosesAt	%1$s：結束營業時間
+XgramBusinessContacts	聯絡人
+XgramBusinessDaysHeader	營業日
+XgramBusinessExcludeChats	排除使用者
+XgramBusinessExcluded	排除的對話
+XgramBusinessExistingChats	現有對話
+XgramBusinessGreeting	問候訊息
+XgramBusinessGreetingInfo	當有人第一次傳訊息給您，或久未聯絡後再次傳訊息時，向對方問候。
+XgramBusinessGreetingMessage	問候訊息（/hello）
+XgramBusinessGreetingNoMessage	請先新增問候訊息。
+XgramBusinessGreetingSwitch	傳送問候訊息
+XgramBusinessHours	營業時間
+XgramBusinessHoursAllClosed	請至少設定一天營業，或關閉營業時間。
+XgramBusinessHoursInfo	您的個人檔案會在 Telegram 的應用程式中顯示營業時間。離開訊息也可以依照這些時間傳送。
+XgramBusinessHoursSwitch	顯示營業時間
+XgramBusinessInactivity	多久沒有訊息後傳送
+XgramBusinessInactivityInfo	對話超過這段時間沒有訊息時，就會傳送問候訊息。
+XgramBusinessInactivityTitle	期間
+XgramBusinessIncludeChats	新增使用者
+XgramBusinessIncluded	包含的對話
+XgramBusinessInfo	Telegram 會在您與他人的私人對話中，使用您的快速回覆代您傳送問候與離開訊息。
+XgramBusinessIntro	開場介紹
+XgramBusinessIntroInfo	對方開始傳訊息前，會在與您的空白對話中看到這段內容。留空的欄位會顯示 Telegram 的預設文字。
+XgramBusinessIntroMessage	訊息
+XgramBusinessIntroMessageDefault	傳送訊息，或點選下方的問候貼圖。
+XgramBusinessIntroRemoveSticker	移除貼圖
+XgramBusinessIntroReset	重設為預設值
+XgramBusinessIntroStickerInfo	開場介紹有一張貼圖（在其他應用程式中選取）
+XgramBusinessIntroTitle	標題
+XgramBusinessIntroTitleDefault	這裡還沒有訊息…
+XgramBusinessLinkDelete	刪除連結
+XgramBusinessLinkDeleteInfo	這個連結將會失效。
+XgramBusinessLinkEdit	編輯
+XgramBusinessLinkMessage	訊息
+XgramBusinessLinkMessageHint	對話開頭的內容
+XgramBusinessLinkNew	新連結
+XgramBusinessLinkNewInfo	先輸入訊息，再輸入只有您看得到的標題
+XgramBusinessLinkTitle	標題
+XgramBusinessLinkTitleHint	只有您看得到（選填）
+XgramBusinessLinks	對話連結
+XgramBusinessLinksEmpty	還沒有對話連結
+XgramBusinessLinksFull	最多可以有 %1$d 個對話連結。
+XgramBusinessLinksInfo	連結會開啟與您的對話，並預先填好您設定的訊息，隨時可以傳送。
+XgramBusinessLinksShort	點開就能開始對話並帶入訊息的連結
+XgramBusinessLinksYours	您的連結
+XgramBusinessLocation	位置
+XgramBusinessLocationInfo	您的個人檔案會在 Telegram 的應用程式中顯示這個地址。
+XgramBusinessLocationRemove	移除位置
+XgramBusinessLocationRemoveInfo	您的地址將不再顯示於個人檔案。
+XgramBusinessNewChats	新對話
+XgramBusinessNoMaps	沒有可以開啟它的地圖應用程式。
+XgramBusinessNonContacts	非聯絡人
+XgramBusinessNone	還沒有
+XgramBusinessNotSet	未設定
+XgramBusinessOff	關閉
+XgramBusinessOfflineOnly	僅在離線時
+XgramBusinessOfflineOnlyInfo	如果您在過去 10 分鐘內上線過，就不會傳送
+XgramBusinessOn	開啟
+XgramBusinessOnlySelected	僅選取的對話
+XgramBusinessOnlySelectedInfo	下方選取的對話
+XgramBusinessOpen24	24 小時營業
+XgramBusinessOpenAllDay	24 小時營業
+XgramBusinessOpenMap	在地圖中開啟
+XgramBusinessOpenUntil	營業中，至 %1$s
+XgramBusinessOpensAt	%1$s：開始營業時間
+XgramBusinessRecipients	收件對象
+XgramBusinessRemove	移除
+XgramBusinessRemoveChat	移除
+XgramBusinessSaveFailed	無法儲存，請稍後再試。
+XgramBusinessSaved	已儲存
+XgramBusinessSchedule	時間
+XgramBusinessScheduleAlways	一律傳送
+XgramBusinessScheduleCustom	兩個日期之間
+XgramBusinessScheduleEnd	結束
+XgramBusinessScheduleOutside	營業時間以外
+XgramBusinessScheduleOutsideNoHours	請先設定營業時間
+XgramBusinessScheduleStart	開始
+XgramBusinessSetHours	設定時間
+XgramBusinessTimeZone	時區
+XgramCallsPreview	一通來電
+XgramCameraHdr	HDR
+XgramCameraLensA11y	%1$s 變焦
+XgramCameraLocked	已鎖定對焦與曝光
+XgramCameraNight	夜拍
+XgramCameraNoVideo	「%1$s」只能拍照。請切換到「相片」來錄影。
+XgramCameraPhoto	相片
+XgramCameraPortrait	人像
+XgramCameraTypeX	Camera X
+XgramCameraVideo4k	4K 影片（相機支援時）
+XgramCameraVideo60	60 fps 影片（相機支援時）
+XgramCaptionHideEmoji	隱藏表情符號
+XgramCaptionKeyboard	鍵盤
+XgramCardAppearanceSub	主題、字型、動態效果
+XgramCardData	資料
+XgramCardFolders	資料夾
+XgramCardLanguage	語言
+XgramCardNotifications	通知
+XgramCardPrivacy	隱私
+XgramChannelForwardButton	頻道貼文的轉傳按鈕
+XgramChannelForwardButtonSub	每則貼文旁的圓形按鈕，轉傳時不附傳送者名稱
+XgramChatActionsOrder	對話動作的順序
+XgramChatActionsOrderInfo	長按對話時，對話預覽和快速動作中各動作的顯示順序。拖曳動作的控點或長按動作即可移動。對話不適用的動作不會顯示。
+XgramChatCallButtons	對話中的通話按鈕
+XgramChatCallButtonsSub	語音和視訊通話，在私人對話的 ⋮ 旁（重新開啟對話才會看到變更）
+XgramChatFabsAvatarShape	對話按鈕配合大頭貼
+XgramChatFabsAvatarShapeSub	對話中的捲動、提及和其他浮動按鈕
+XgramChatHistory	已刪除和已編輯的訊息
+XgramChatList	對話列表
+XgramChatListBigText	較大的文字
+XgramChatListBigTextOff	僅適用於三行
+XgramChatListBigTextSub	三行時使用較大的大頭貼和文字
+XgramChatListFoldersInfo	只顯示主要的對話列表。資料夾不會變更，並會留在您的其他裝置上。
+XgramChatListOneLine	一行
+XgramChatListPreview	依您的選擇顯示的小型對話列表
+XgramChatListSummary	檢視方式、導覽、封存、長按
+XgramChatListThumbs	相片預覽
+XgramChatListThumbsSub	以最後一張相片或影片的小圖取代圖示
+XgramChatListView	對話列表檢視方式
+XgramChatListViewInfo	一行可以在螢幕上容納最多對話。兩行和三行也會顯示最後一則訊息。
+XgramChatLongPress	長按對話
+XgramChatLongPressCompact	精簡
+XgramChatLongPressNeedsPreviews	請先開啟「對話預覽」
+XgramChatLongPressPreview	預覽
+XgramChatLongPressQuick	快速
+XgramChatLongPressSelect	選取
+XgramChatLongPressSelectLong	選取對話（長按大頭貼可預覽）
+XgramChatMenu	對話選單
+XgramChatMenuIcons	頂端的按鈕
+XgramChatMenuIconsSub	搜尋、靜音、翻譯和延後排成一列。長按對話時則是靜音、置頂、封存和標示為已讀
+XgramChatMenuInfo	選擇對話的 ⋮ 選單要顯示哪些選項，拖曳選項的控點或長按選項即可變更順序。也可以在選單中長按任一選項，直接在那裡調整。少用的選項會收在「更多」中，在選單裡就能展開。選項仍然只在適用時顯示，例如群組中的「離開群組」，或管理員才有的「近期操作」。
+XgramChatMenuLeave	離開或刪除對話
+XgramChatMenuLinked	連結的群組或頻道
+XgramChatMenuMoreItem	更多
+XgramChatMenuMute	靜音或取消靜音
+XgramChatMenus	對話中的選單
+XgramChatMenusPreview	開啟訊息選單的對話
+XgramChatMenusSub	訊息、對話和個人檔案選單，通話按鈕，Telegram AI
+XgramChatOptions	媒體、連結與相機
+XgramChatOptionsSub	播放、語音與影片訊息、音樂、瀏覽器
+XgramChatPreviewsSub	在任何列表中長按對話，不必開啟就能查看內容。「長按對話」需要這項功能。
+XgramChatStyle	對話樣式
+XgramChatStyleSub	背景、大小、氣泡、大頭貼、時間
+XgramChatSwipe	向左滑動對話
+XgramChatSwipeArchive	封存
+XgramChatSwipeArchived	對話已封存
+XgramChatSwipeDelete	刪除
+XgramChatSwipeFolders	前往下一個資料夾
+XgramChatSwipeInfo	設定動作後，向左滑動對話就不會再切換到下一個資料夾或分頁，請改用點選的方式。向右滑動仍可返回。
+XgramChatSwipeMute	靜音或取消靜音
+XgramChatSwipePin	置頂或取消置頂
+XgramChatSwipeRead	標示為已讀或未讀
+XgramChatSwipeUnarchived	對話已移回對話列表
+XgramChatTheme	對話主題
+XgramChatThemeFailed	無法變更對話主題。
+XgramChatThemeGifts	來自您的禮物
+XgramChatThemeInfo	雙方都會在這個對話中看到此主題。
+XgramChatThemeNone	目前沒有可用的對話主題。
+XgramChatThemeOff	無主題
+XgramChatWallpaper	設定背景
+XgramChatWallpaperAsk	要在與 %1$s 的對話中使用這個背景嗎？
+XgramChatWallpaperFailed	無法變更背景，請稍後再試。
+XgramChatWallpaperForBoth	為我和 %1$s 設定
+XgramChatWallpaperForMe	只為我設定
+XgramChatWallpaperNoPhoto	請從這些背景中選一個用於對話。
+XgramChatWallpaperReset	重設背景
+XgramChatWallpaperResetInfo	這個對話會恢復顯示應用程式的背景。
+XgramChatWallpaperSet	背景已設定
+XgramChats	對話
+XgramCheckIn	報平安
+XgramCheckInActive	報平安進行中
+XgramCheckInAdd15	加 15 分鐘
+XgramCheckInAdd15Short	加 15 分鐘
+XgramCheckInAdd60	加 1 小時
+XgramCheckInAddFailed	未能延長時間，請再試一次。
+XgramCheckInAddNeedsConnection	延長時間需要連線。
+XgramCheckInAlertBattery	電量：%1$d%%
+XgramCheckInAlertBatteryCharging	電量：%1$d%%（充電中）
+XgramCheckInAlertDest	對方正前往 %1$s，預計 %2$s 前到達，但還沒有到達或報平安。
+XgramCheckInAlertLabel	報平安自動警示
+XgramCheckInAlertLocation	最後的已知位置（%1$s，誤差約 %2$s）：%3$s
+XgramCheckInAlertLocationCoarse	最後的已知位置（%1$s，大略範圍）：%2$s
+XgramCheckInAlertNoLocation	位置：無法取得
+XgramCheckInAlertOff	手機於 %1$s 關機
+XgramCheckInAlertSentText	%1$s 已收到您的報平安警示。點「我很平安」告訴對方您沒事。
+XgramCheckInAlertSentTitle	報平安警示已送出
+XgramCheckInAlertTimer	對方預計 %1$s 前回來，但還沒有確認平安。
+XgramCheckInAlertTitle	%1$s 還沒有報平安。
+XgramCheckInAlertTitleMe	我還沒有報平安。
+XgramCheckInAlertUpdated	更新於 %1$s
+XgramCheckInAreYouOk	您還好嗎？
+XgramCheckInArrivalNeedsLocation	偵測到達需要位置存取權
+XgramCheckInArriveOpt	到達某地時結束…
+XgramCheckInArrivedText	已告知 %1$s 您平安。
+XgramCheckInArrivedTitle	您已到達 %1$s
+XgramCheckInBackBy	%1$s 前回來
+XgramCheckInBackByTime	在指定時間前回來…
+XgramCheckInCancel	取消報平安
+XgramCheckInCancelText	%1$s 不會收到警示，但會看到「報平安已取消。」
+XgramCheckInCancelTitle	要取消報平安嗎？
+XgramCheckInCantStart	無法開始報平安
+XgramCheckInChannelReminders	報平安提醒
+XgramCheckInChannelStatus	報平安狀態
+XgramCheckInClose	關閉
+XgramCheckInClosingInfo	正在結束報平安…上線後就會完成。如果 XGram 在 %1$s 前無法連上 Telegram，%2$s 仍會收到警示。
+XgramCheckInClosingText	上線後就會完成。如果 XGram 在 %1$s 前無法連上 Telegram，%2$s 仍會收到警示。
+XgramCheckInConflict	您與 %1$s 已經有進行中的報平安。請先結束，再開始新的。
+XgramCheckInContentsBattery	您的電量
+XgramCheckInContentsBoth	您最後的已知位置與電量
+XgramCheckInContentsLocation	您最後的已知位置
+XgramCheckInContentsNone	您尚未報平安的說明
+XgramCheckInDebug2m	2 分鐘（偵錯）
+XgramCheckInDeletedAccount	這個帳號已刪除。
+XgramCheckInDidntStart	報平安未能開始：%1$s
+XgramCheckInDidntStartText	無法排定警示。
+XgramCheckInDidntStartTitle	報平安未能開始
+XgramCheckInEnded	報平安已結束
+XgramCheckInEndedDeleted	它的警示已從「排程訊息」中刪除。
+XgramCheckInEndedNoAccess	您無法再於 %1$s 傳送訊息。
+XgramCheckInEnding	正在結束報平安…
+XgramCheckInExplainer	讓 %1$s 知道您已到達目的地。如果您沒有準時結束報平安，Telegram 會將您現在排定的訊息傳送給對方，並附上您最後的已知位置與電量，即使您的手機關機或遺失也一樣。\n\n您的位置保存在 Telegram 伺服器上的這則排程訊息中，大約每 5 分鐘更新一次；只有在警示送出後，%1$s 才看得到。您的其他裝置會在「排程訊息」中顯示它。%1$s 是否會聽到提示，取決於對方的通知設定。\n\n報平安會盡力運作，但並非緊急救援服務。如果您有危險，請撥打當地的緊急電話。
+XgramCheckInFiredInfo	您的警示已於 %1$s 送出。
+XgramCheckInFollowUp	持續更新已送出的警示
+XgramCheckInFollowUpNeeds	需要開啟「包含我的位置」
+XgramCheckInFollowUpSub	送出後一小時內，警示中的位置會持續更新
+XgramCheckInGhostNote	幽靈模式：更新警示時，您可能會顯示為上線。
+XgramCheckInGrace	警示延遲
+XgramCheckInGraceSub	超過回來時間多久後送出警示
+XgramCheckInHeader	報平安
+XgramCheckInHeaderInfo	如果到時您還沒有點「我很平安」，%1$s 會在 %2$s後自動收到一則訊息，內容包含%3$s。
+XgramCheckInImSafe	我很平安
+XgramCheckInIncludeBattery	包含電量
+XgramCheckInIncludeLocation	包含我的位置
+XgramCheckInInfo	從對話的 ⋮ 選單開始報平安。它會盡力運作，但並非緊急救援服務：警示是一則 Telegram 排程訊息，聯絡人能否聽到提示取決於對方的通知設定。
+XgramCheckInKeep	保留
+XgramCheckInLastCall	2 分鐘後送出警示。如果您沒事，請點「我很平安」。
+XgramCheckInLocationOff	這次報平安的位置功能已關閉
+XgramCheckInLocationServicesOff	這部手機的定位功能已關閉。
+XgramCheckInLocationSub	警示中會附上您最後的已知位置
+XgramCheckInLogoutText	您給 %1$s 的報平安警示仍在 Telegram 上排定。如果您平安，請在其他裝置上從「排程訊息」中刪除它。
+XgramCheckInManage	管理報平安
+XgramCheckInManageArmed	%1$s 前回來。如果您沒有結束報平安，%2$s 會在 %3$s 收到警示，內容包含%4$s。
+XgramCheckInManageDest	前往 %1$s，%2$s。
+XgramCheckInManageDestNoDistance	前往 %1$s。
+XgramCheckInManagePaused	位置更新已暫停。
+XgramCheckInManageStarting	正在設定報平安…Telegram 確認警示後就會開始。
+XgramCheckInMax24h	報平安最長不能超過 24 小時。
+XgramCheckInMin15	報平安至少需要 15 分鐘
+XgramCheckInMinShort	%1$d 分鐘
+XgramCheckInMsgArrived	我已到達 %1$s。報平安已結束。
+XgramCheckInMsgArrivedAfter	我已到達 %1$s，現在很平安。
+XgramCheckInMsgCancelled	報平安已取消。
+XgramCheckInMsgCorrection	我很平安。上面的報平安警示是誤傳的。
+XgramCheckInMsgFalseAlarm	我很平安。剛才的報平安警示是誤報。
+XgramCheckInMsgSafe	我很平安。報平安已結束。
+XgramCheckInMsgStart	報平安：我在路上，預計 %1$s 前回來。如果我到 %2$s 還沒有報平安，您會自動收到一則訊息，%3$s。
+XgramCheckInMsgStartDest	報平安：我正前往 %1$s，預計 %2$s 前到達。如果我到 %3$s 還沒有到達或報平安，您會自動收到一則訊息，%4$s。
+XgramCheckInNeedsConnection	報平安需要連線才能排定警示。
+XgramCheckInNoDestination	不設定目的地，直接開始報平安嗎？
+XgramCheckInNoNotifications	通知已關閉，因此不會詢問您是否平安。
+XgramCheckInNotNow	暫時不要
+XgramCheckInOffline	您已離線。警示仍在 Telegram 上排定。
+XgramCheckInOngoingDest	前往 %1$s · %2$s · %3$s 送出警示
+XgramCheckInOngoingDestNoDistance	前往 %1$s · %2$s 送出警示
+XgramCheckInOngoingText	%1$s 前回來 · %2$s 送出警示
+XgramCheckInOpenChat	開啟對話
+XgramCheckInPageSub	從對話中啟動的安全計時器
+XgramCheckInPaid	傳訊息給 %1$s 需要星星，因此報平安無法排定警示。
+XgramCheckInPaused	位置更新已暫停。開啟 XGram 即可繼續。
+XgramCheckInPickerTitle	回來時間
+XgramCheckInPinnedPlace	地圖上標示的地點
+XgramCheckInPreview	報平安和它可能送出的警示
+XgramCheckInPromptDest	您還沒有到達 %1$s。您向 %2$s 的報平安將在 %3$s 送出警示。
+XgramCheckInPromptText	您向 %1$s 的報平安將在 %2$s 送出警示。
+XgramCheckInRadius	到達範圍
+XgramCheckInRestricted	%1$s 只接受聯絡人或 Premium 使用者的訊息。
+XgramCheckInSettingUp	正在設定報平安…
+XgramCheckInStart	開始
+XgramCheckInStarted	報平安已開始 · %1$s 前回來
+XgramCheckInTailBattery	附上我的電量
+XgramCheckInTailBoth	附上我最後的已知位置與電量
+XgramCheckInTailLocation	附上我最後的已知位置
+XgramCheckInTailNone	告訴您我還沒有報平安
+XgramCheckInTimer	預設時間
+XgramCheckInTooLate	來不及延長時間了：警示正在送出。
+XgramCheckInTooMany	這個對話的排程訊息太多了。
+XgramCheckInUnavailable	這個對話無法使用報平安。
+XgramCheckInUseLocation	使用這個位置
+XgramCheckInWith	向 %1$s 報平安
+XgramCheckedByDefault	預設勾選
+XgramChecklist	待辦清單
+XgramChecklistAdd	新增待辦事項
+XgramChecklistDiscard	捨棄待辦清單
+XgramChecklistDiscardPrompt	要捨棄這份待辦清單嗎？
+XgramChecklistDone	已完成 %1$d / %2$d
+XgramChecklistDoneBy	由 %1$s 完成
+XgramChecklistGroup	群組待辦清單
+XgramChecklistNew	新增待辦清單
+XgramChecklistOthersAdd	其他人可以新增待辦事項
+XgramChecklistOthersMark	其他人可以將待辦事項標示為完成
+XgramChecklistTask	待辦事項
+XgramChecklistTaskNumber	待辦事項 %1$d
+XgramChecklistTasks	待辦事項
+XgramChecklistTitle	標題
+XgramChecklistTitleEmpty	請為待辦清單命名
+XgramChristmas	聖誕節
+XgramChristmasColors	聖誕色彩
+XgramChristmasColorsSub	紅色、綠色和金色。1 月 1 日換成新年色彩
+XgramChristmasThemes	聖誕主題
+XgramChristmasThemesSub	一款淺色、一款深色，各有專屬背景
+XgramCleanLinks	乾淨連結
+XgramCleanLinksSub	移除追蹤參數
+XgramClearFromCache	從快取中清除
+XgramClearShadowBans	取消隱藏所有人
+XgramClearShadowBansConfirm	要取消隱藏所有人嗎？他們的訊息會重新顯示在每個對話中。
+XgramClearedFromCache	已從快取中移除
+XgramCloseTopic	關閉話題
+XgramCloudBackup	備份到「儲存的訊息」
+XgramCloudBackupCaption	XGram 設定備份 %1$s，來自 %2$s。XGram 會更新這個檔案；請保留它，以便在新手機上還原您的設定。
+XgramCloudBackupDone	設定已備份到「儲存的訊息」
+XgramCloudBackupFailed	無法備份或還原設定，請再試一次。
+XgramCloudBackupHeader	在您的 Telegram 雲端
+XgramCloudBackupInfo	XGram 會在「儲存的訊息」中保留一個名為「XGram settings」的檔案，並在您變更設定後離開應用程式時更新。在新手機登入時，XGram 會找到它並詢問是否還原您的設定。
+XgramCloudBackupLast	上次備份：%1$s，來自 %2$s
+XgramCloudBackupNever	這部手機還沒有備份過
+XgramCloudBackupNow	立即備份
+XgramCloudBackupSub	讓 XGram 設定的副本保持最新
+XgramCloudRestore	還原設定
+XgramCloudRestoreInfo	您的 XGram 設定在「儲存的訊息」中（備份時間：%1$s）。要在這部手機上還原嗎？
+XgramCloudRestoreNone	「儲存的訊息」中還沒有 XGram 設定備份。
+XgramCloudRestoreNotNow	暫時不要
+XgramCloudRestoreRow	從「儲存的訊息」還原
+XgramCodeBlockLanguage	程式語言
+XgramCodeBlockNone	無語言
+XgramCodeBlockOther	其他語言…
+XgramCodeBlockOtherHint	例如 lua、dart 或 haskell
+XgramColorBlue	藍色
+XgramColorCyan	青色
+XgramColorGreen	綠色
+XgramColorNumber	顏色 %1$d
+XgramColorOlive	橄欖色
+XgramColorOrange	橘色
+XgramColorPink	粉紅色
+XgramColorPurple	紫色
+XgramColorRed	紅色
+XgramColorSky	天藍色
+XgramColorTeal	藍綠色
+XgramColorViolet	紫羅蘭色
+XgramColorYellow	黃色
+XgramColorsClassicThemes	經典外觀有自己的色彩主題。關閉 Expressive 設計後就會恢復。
+XgramColorsCustom	自訂
+XgramColorsCustomInfo	Expressive 設計會以 Google 的 Material 3 Expressive 調色盤，從您選擇的顏色產生所有色彩，而不使用桌布的顏色。
+XgramColorsHue	色相
+XgramColorsHueValue	%1$d 度
+XgramColorsMore	更多顏色
+XgramColorsMoreInfo	風格決定整套配色的鮮豔程度。
+XgramColorsMoreSub	任何色相，並有即時預覽
+XgramColorsNeedsExpressive	自訂色彩屬於 Expressive 設計的功能。請先開啟它再選擇顏色。
+XgramColorsNight	色彩與夜間模式
+XgramColorsNightSub	色彩來源、夜間模式、純黑
+XgramColorsNightSubClassic	主題，以及何時切換為深色
+XgramColorsOff	需要 Expressive 設計
+XgramColorsPicked	您的顏色
+XgramColorsPreview	預覽
+XgramColorsPreviewPrimary	主要
+XgramColorsPreviewSecondary	次要
+XgramColorsPreviewTertiary	第三
+XgramColorsSeed	顏色
+XgramColorsSource	色彩來源
+XgramColorsStyle	風格
+XgramColorsStyleExpressive	活潑
+XgramColorsStyleFruitSalad	水果沙拉
+XgramColorsStyleMonochrome	單色
+XgramColorsStyleNeutral	中性
+XgramColorsStyleRainbow	彩虹
+XgramColorsStyleTonalSpot	柔和色調
+XgramColorsStyleVibrant	鮮豔
+XgramColorsWallpaper	桌布
+XgramColorsWallpaperInfo	Expressive 設計會從桌布取色。「自訂」則以您選擇的顏色產生整套色彩，與 Android 16 的做法相同。
+XgramCommunity	社群
+XgramCommunityAcceptAll	全部加入
+XgramCommunityAcceptAllConfirm	要將所有建議的對話加入社群嗎？請求數：%1$s
+XgramCommunityActionAdded	%1$s 將這個對話加入了 %2$s 社群
+XgramCommunityActionAddedYou	您將這個對話加入了 %1$s 社群
+XgramCommunityActionRemoved	%1$s 將這個對話從社群移除
+XgramCommunityActionRemovedYou	您將這個對話從社群移除
+XgramCommunityAdd	加入社群
+XgramCommunityAddAdmin	新增管理員
+XgramCommunityAddChat	將對話加入社群
+XgramCommunityAddEmpty	您沒有其他群組或頻道可以加入社群。只有您擁有的群組和頻道才能加入。
+XgramCommunityAddInfo	要將 %1$s 加入 %2$s 嗎？它的成員將能找到社群中的其他對話。誰看得到它，之後無法變更。
+XgramCommunityAddListInfo	您擁有的群組和頻道。點一下即可加入社群。
+XgramCommunityAddRequestInfo	要請求將 %1$s 加入 %2$s 嗎？由社群的管理員決定。誰看得到它，之後無法變更。
+XgramCommunityAddToInfo	這個對話要加入哪個社群？
+XgramCommunityAdmin	管理員
+XgramCommunityAdminRights	管理員權限
+XgramCommunityAdmins	管理員
+XgramCommunityAdminsInfo	管理員協助經營社群。點一下即可查看對方的權限。
+XgramCommunityAskChats	您可以請求加入的對話
+XgramCommunityBan	在社群中封鎖
+XgramCommunityBanInfo	要在 %2$s 中封鎖 %1$s 嗎？對方會從社群的所有對話中移除，且無法再回來。
+XgramCommunityBanOwnerInfo	要在 %2$s 中封鎖 %1$s 嗎？對方會從社群的所有對話中移除，且無法再回來。對方擁有的對話也會離開社群：%3$s。
+XgramCommunityBanned	已在社群中封鎖
+XgramCommunityChangePhoto	變更社群相片
+XgramCommunityChatAdded	已加入社群
+XgramCommunityChatInfo	社群將相關的群組、頻道和機器人集中在一起，讓成員可以找到並加入。
+XgramCommunityChatRemoved	已從社群移除
+XgramCommunityChatsIn	您所在的對話
+XgramCommunityCreate	建立
+XgramCommunityDecline	拒絕
+XgramCommunityDeclineAll	全部拒絕
+XgramCommunityDeclineAllConfirm	要拒絕所有請求嗎？請求數：%1$s
+XgramCommunityDeclined	已拒絕請求
+XgramCommunityDelete	刪除社群
+XgramCommunityDeleteConfirm	要為所有人刪除 %1$s 社群嗎？
+XgramCommunityDemote	移除管理員身分
+XgramCommunityDemoteConfirm	要移除 %1$s 在 %2$s 的管理員身分嗎？
+XgramCommunityEmpty	這個社群中還沒有您看得到的對話。
+XgramCommunityFull	這個社群已沒有空間加入更多對話
+XgramCommunityHiddenChats	對成員隱藏
+XgramCommunityJoinChats	您可以加入的對話
+XgramCommunityLoading	正在載入社群…
+XgramCommunityMergeLocal	只會變更這部裝置上的對話列表。
+XgramCommunityMuteAll	全部靜音
+XgramCommunityName	社群名稱
+XgramCommunityNameHint	名稱
+XgramCommunityNew	新增社群
+XgramCommunityNone	未加入社群
+XgramCommunityOwner	擁有者
+XgramCommunityPartial	Telegram 沒有傳送這個社群的對話列表，因此這裡顯示的是 XGram 曾在其中看到的對話。
+XgramCommunityPartialError	Telegram 沒有傳送這個社群的對話列表（%1$s），因此這裡顯示的是 XGram 曾在其中看到的對話。
+XgramCommunityReadAll	全部標示為已讀
+XgramCommunityRemoveChat	從社群移除
+XgramCommunityRemoveConfirm	要將 %1$s 從 %2$s 移除嗎？對話和其中的訊息都會保留。
+XgramCommunityRemoved	已移除的使用者
+XgramCommunityRemovedBy	由 %1$s 移除
+XgramCommunityRemovedEmpty	這個社群沒有封鎖任何人。
+XgramCommunityRemovedInfo	他們無法加入社群的任何對話。點一下即可解除封鎖。
+XgramCommunityRequestSent	已將請求傳送給社群的管理員
+XgramCommunityRequests	待處理的請求
+XgramCommunityRequestsCount	待處理的請求（%1$s）
+XgramCommunityRequestsEmpty	目前沒有請求。有人想將對話加入社群時，會顯示在這裡。
+XgramCommunityRequestsInfo	其他人想加入社群的對話。點一下即可決定。
+XgramCommunityRightBan	封鎖使用者
+XgramCommunityRightChats	新增和移除對話
+XgramCommunityRightInfo	變更名稱和相片
+XgramCommunityRightPromote	新增管理員
+XgramCommunityRightsHeader	對方可以做什麼？
+XgramCommunityRightsInfo	您只能授予自己擁有的權限。
+XgramCommunitySearchHint	搜尋對話
+XgramCommunitySendRequest	傳送請求
+XgramCommunityShowOne	顯示為一個對話
+XgramCommunityShowSeparate	顯示為個別對話
+XgramCommunitySuggestedBy	由 %1$s 建議
+XgramCommunitySuggestedByHidden	由 %1$s 建議，對成員隱藏
+XgramCommunityUnban	解除封鎖
+XgramCommunityUnbanned	已解除封鎖
+XgramCommunityUnmuteAll	全部取消靜音
+XgramCommunityViewBot	查看機器人
+XgramCommunityViewChannel	查看頻道
+XgramCommunityViewChats	您可以查看的對話
+XgramCommunityViewGroup	查看群組
+XgramCommunityViewProfile	查看個人檔案
+XgramCommunityVisibility	誰可以在社群中看到它？
+XgramCommunityVisibleAll	社群中的所有人
+XgramCommunityVisibleHidden	僅限它的成員和管理員
+XgramCommunityWhoCanAdd	誰可以新增對話
+XgramComposeBack	返回
+XgramComposeInlineVideoAuto	自動（靜音）
+XgramComposeLongPressCompact	精簡
+XgramComposeLongPressQuick	快速
+XgramComposeMoveDown	下移
+XgramComposeMoveUp	上移
+XgramComposeOpenClassic	開啟經典頁面
+XgramComposeStubInfo	這個頁面還沒有重新設計。經典頁面有它的所有設定。
+XgramComposeTgx	Telegram X 頁面的新外觀
+XgramComposeTgxSub	隱私、資料、通知、主題
+XgramComposerSize	輸入框大小
+XgramComposerSizeComfortable	舒適
+XgramComposerSizeCompact	精簡
+XgramComposerSizeInfo	較高的輸入框搭配較大的文字，更容易點選。
+XgramComposerSizeLarge	大
+XgramConfirmBlockUser	要封鎖 %1$s 嗎？
+XgramConfirmClearCallHistory	要清除通話紀錄嗎？
+XgramConfirmClearDrawing	要清除繪圖嗎？
+XgramConfirmClearDrawingCutoutText	您畫的所有內容都會移除，去除的背景也會恢復。
+XgramConfirmClearDrawingText	您畫的所有內容都會移除。
+XgramConfirmClearHistory	要清除歷史紀錄嗎？
+XgramConfirmClearRecentEmoji	要清除最近的表情符號嗎？
+XgramConfirmClearRecentReactions	要清除最近的表情回應嗎？
+XgramConfirmClearRecentStatuses	要清除最近的狀態嗎？
+XgramConfirmClearRecentStickers	要清除最近的貼圖嗎？
+XgramConfirmClearRecentText	它們會從「最近」區段中移除。
+XgramConfirmClearXHistories	要清除 %1$s 個對話的歷史紀錄嗎？
+XgramConfirmDeleteChat	要刪除對話嗎？
+XgramConfirmDeleteForEveryoneMany	這些訊息會為對話中的所有人刪除。
+XgramConfirmDeleteForEveryoneOne	這則訊息會為對話中的所有人刪除。
+XgramConfirmDeleteForMeAndXMany	這些訊息會為您和 %1$s 刪除。
+XgramConfirmDeleteForMeAndXOne	這則訊息會為您和 %1$s 刪除。
+XgramConfirmDeleteForMeMany	這些訊息只會為您刪除。
+XgramConfirmDeleteForMeOne	這則訊息只會為您刪除。
+XgramConfirmDeleteMessage	要刪除訊息嗎？
+XgramConfirmDeleteReminder	要刪除提醒嗎？
+XgramConfirmDeleteReminderText	您將不會收到提醒。
+XgramConfirmDeleteScheduled	要刪除排程訊息嗎？
+XgramConfirmDeleteScheduledMany	這些訊息將不會傳送。
+XgramConfirmDeleteScheduledOne	這則訊息將不會傳送。
+XgramConfirmDeleteXChats	要刪除 %1$s 個對話嗎？
+XgramConfirmDeleteXReminders	要刪除 %1$s 則提醒嗎？
+XgramConfirmDeleteXScheduled	要刪除 %1$s 則排程訊息嗎？
+XgramConfirmDismissAdmin	要移除 %1$s 的管理員身分嗎？
+XgramConfirmDismissAdminText	對方會失去在這個對話中的所有管理員權限。
+XgramConfirmLeaveChannel	要離開頻道嗎？
+XgramConfirmLeaveGroup	要離開群組嗎？
+XgramConfirmLogOut	要登出嗎？
+XgramConfirmRemoveMember	要移除 %1$s 嗎？
+XgramConfirmRemoveMemberText	對方不會加入新群組。
+XgramConfirmReportSpam	要檢舉垃圾訊息嗎？
+XgramConfirmResendMany	這些訊息會再傳送一次。
+XgramConfirmResendMessage	要重新傳送訊息嗎？
+XgramConfirmResendOne	這則訊息會再傳送一次。
+XgramConfirmResendXMessages	要重新傳送 %1$s 則訊息嗎？
+XgramConfirmRevokeLink	要撤銷連結嗎？
+XgramConfirmTerminateLoginAttempt	要終止這次登入嘗試嗎？
+XgramConfirmTerminateLoginAttemptText	該裝置將無法登入。
+XgramConfirmTerminateSession	要終止這個工作階段嗎？
+XgramConfirmTerminateSessionText	該裝置會登出您的帳號。
+XgramConfirmUnpinMessage	要取消置頂訊息嗎？
+XgramConfirmUnpinMessageText	它會從置頂訊息中移除。
+XgramConfirmUnpinMessagesText	它們會從置頂訊息中移除。
+XgramConnectionStatusExpressive	Expressive 設計會在應用程式中顯示狀態
+XgramConnectionStatusStart	狀態顯示在左側
+XgramConnectionStatusStartSub	開頭顯示「正在連線…」
+XgramContactsAllow	XGram 還無法讀取您的聯絡人。點一下即可允許存取。
+XgramCopiedUserId	已複製使用者 ID
+XgramCopyChatId	複製 %1$s
+XgramCopyFrame	複製這個畫面
+XgramCopyMessageId	複製訊息 ID
+XgramCopyPhoto	複製相片
+XgramCopyUserId	複製使用者 ID
+XgramCreate	建立
+XgramCreateTopic	建立話題
+XgramCreatedOn	建立於 %1$s
+XgramCrossAccountNothing	這裡沒有可以複製到 %1$s 的內容
+XgramCrossAccountPreparing	正在準備從 %1$s 傳送檔案…
+XgramCrossAccountSent	已從 %2$s 傳送給 %1$s
+XgramCrossAccountSentChats	已從 %2$s 傳送到 %1$d 個對話
+XgramCrossAccountSentChatsSkipped	已從 %2$s 傳送到 %1$d 個對話。有 %3$d 則無法複製，已略過
+XgramCrossAccountSentSkipped	已從 %2$s 傳送給 %1$s。有 %3$d 則無法複製，已略過
+XgramCrossAccountSwitch	從其他帳號傳送
+XgramCutoutAddToPack	加入我的貼圖包
+XgramCutoutFailed	無法去背
+XgramCutoutInfo	去背圖片的背景是透明的，相片格式無法保留
+XgramCutoutInfoNoTransparency	這裡無法使用透明背景，因此去背圖片會放在白色背景上
+XgramCutoutNothingLeft	相片已經什麼都不剩：全部都被去除了
+XgramCutoutPreparing	正在去背…
+XgramCutoutSave	將 PNG 儲存到圖庫
+XgramCutoutSaveAll	將所有 PNG 儲存到圖庫
+XgramCutoutSaved	已將 PNG 儲存到圖庫
+XgramCutoutSendFile	以 PNG 檔案傳送
+XgramCutoutSendFiles	以 PNG 檔案傳送
+XgramCutoutSendPhoto	以白底相片傳送
+XgramCutoutSendSticker	以貼圖傳送
+XgramCutoutSendStickerNoCaption	以貼圖傳送，不含說明文字
+XgramCutoutUsePhoto	使用白色背景
+XgramDataPreview	各種連線會自動載入的內容
+XgramDeleteAllPosts	刪除所有貼文
+XgramDeleteAllPostsConfirm	要為所有人刪除 %1$s 中的每則貼文嗎？訂閱者會看到空白的頻道。此操作無法復原。
+XgramDeleteForEveryone	為所有人刪除
+XgramDeleteMyMessages	刪除我的訊息
+XgramDeleteMyMessagesConfirm	要為所有人刪除您在 %1$s 中的所有訊息嗎？此操作無法復原。
+XgramDeleteTopic	刪除話題
+XgramDeleteTopicConfirm	確定要刪除 %1$s 嗎？
+XgramDeleteTopics	刪除話題
+XgramDeleteTopicsConfirm	要刪除 %1$s 個話題和其中的所有訊息嗎？
+XgramDeletedAllPosts	已刪除 %1$s 則貼文
+XgramDeletedMyMessages	已刪除 %1$s 則訊息
+XgramDeletedSign	已刪除
+XgramDeletingAllPosts	正在刪除所有貼文…
+XgramDeletingMyMessages	正在刪除您的訊息…
+XgramDetailsChat	對話
+XgramDetailsDuration	長度
+XgramDetailsEdited	編輯時間
+XgramDetailsFileName	檔案名稱
+XgramDetailsFilePath	儲存位置
+XgramDetailsFileSize	檔案大小
+XgramDetailsForwardedFrom	轉傳自
+XgramDetailsForwards	轉傳次數
+XgramDetailsInfo	點任一列即可複製。
+XgramDetailsMessageId	訊息 ID
+XgramDetailsMimeType	MIME 類型
+XgramDetailsOriginallySent	原始傳送時間
+XgramDetailsRead	已讀時間
+XgramDetailsRepeats	重複
+XgramDetailsResolution	解析度
+XgramDetailsScheduledFor	排程時間
+XgramDetailsSender	傳送者
+XgramDetailsSent	傳送時間
+XgramDetailsTopicId	話題 ID
+XgramDetailsViews	觀看次數
+XgramDeveloper	開發者
+XgramDialAt	%1$s
+XgramDialCancel	放開即可取消
+XgramDialCustom	選擇時間
+XgramDialCustomSub	任何日期和時間
+XgramDialInHour	1 小時後
+XgramDialInHours	%1$s 小時後
+XgramDialInMinutes	%1$s 分鐘後
+XgramDialThisMorning	今天早上
+XgramDialToday	今天 %1$s
+XgramDialTomorrow	明天 %1$s
+XgramDialTomorrowMorning	明天早上
+XgramDictate	語音輸入
+XgramDictateDetecting	正在偵測…
+XgramDictateFailed	語音輸入失敗：%1$s
+XgramDictateHold	語音輸入（長按麥克風，Premium）
+XgramDictateListening	正在聆聽…說完後再點一下麥克風
+XgramDictateListeningShort	正在聆聽…
+XgramDictatePremium	語音輸入是 Telegram Premium 的功能
+XgramDictateRecognizing	正在將您說的話轉為文字…
+XgramDictateRecognizingShort	即將完成…
+XgramDictateTooLong	有一段太長，無法轉為文字
+XgramDisableSharing	停用分享
+XgramDisableSharingInfo	您和 %1$s 都將無法轉傳、儲存或複製這個對話中的訊息、相片和影片，也無法截圖。
+XgramDisableSharingTitle	要停用這個對話的分享嗎？
+XgramDoubleTapOwn	點兩下自己的訊息
+XgramDoubleTapReact	點兩下送出表情回應
+XgramDoubleTapReactSub	點訊息兩下即可送出表情回應；點一下開啟選單則會稍慢一點
+XgramDoubleTapReaction	點兩下的表情回應
+XgramDoubleTapReactionCustom	%1$s，自訂表情符號
+XgramDoubleTapReactionCustomEmoji	自訂表情符號
+XgramDoubleTapReactionInfo	點訊息兩下會送出這個表情回應，再點兩下即可收回。這是您在 Telegram 的預設表情回應，因此其他裝置上的官方應用程式也會使用它。對話不允許使用時，會改為送出您的快速表情回應。
+XgramDoubleTapReactionOff	請先將點兩下的動作設為「表情回應」
+XgramDoubleTapReceived	點兩下收到的訊息
+XgramDownloadBoost	下載加速
+XgramDownloadBoostHigh	高：與「中」相同，此外您點選的檔案也會優先於正在播放的音樂和影片。影片會預先載入 1 分鐘。
+XgramDownloadBoostInfo	變更檔案下載的先後順序，以及影片預先載入的長度。無法讓單一檔案下載得更快。
+XgramDownloadBoostLow	低：您點選的檔案會優先於自動下載。您開啟的影片會預先載入 20 秒（不加速時為 10 秒）。
+XgramDownloadBoostMax	最高：與「高」相同，此外您開啟的影片會在觀看時完整下載。
+XgramDownloadBoostMedium	中：與「低」相同，此外影片、檔案和音樂的自動下載會等對話相片和大頭貼完成後再進行。影片會預先載入 30 秒。
+XgramDownloadBoostOff	關閉：下載方式與 Telegram X 相同。
+XgramDownloadBoostSub	優先處理進行中的下載
+XgramDrafts	草稿與排程
+XgramDraftsAlbum	相簿（%1$d 個項目）
+XgramDraftsChangeTime	變更時間
+XgramDraftsDeleteAll	刪除所有草稿
+XgramDraftsDeleteAllConfirm	要刪除列表中的所有草稿嗎？排程訊息會保留。
+XgramDraftsDeleteDraft	刪除草稿
+XgramDraftsDeleteDraftConfirm	要刪除這份草稿嗎？
+XgramDraftsDeleteScheduled	刪除訊息
+XgramDraftsDeleteScheduledConfirm	要刪除這則訊息嗎？它將不會傳送。
+XgramDraftsDeleted	草稿已刪除
+XgramDraftsEmpty	沒有草稿或排程訊息
+XgramDraftsEmptyHint	所有對話中寫到一半還沒傳送的訊息，以及等待傳送時間的訊息，都會顯示在這裡。
+XgramDraftsHeader	草稿
+XgramDraftsLooking	正在查看您的對話…
+XgramDraftsOnline	上線時
+XgramDraftsOpen	開啟對話
+XgramDraftsProcessing	準備完成時
+XgramDraftsScheduled	已排程
+XgramDraftsSendNow	立即傳送
+XgramDraftsVideo	影片訊息
+XgramDraftsVoice	語音訊息
+XgramDragDrop	允許拖放
+XgramDragDropInfo	從其他應用程式將相片、影片、檔案或文字拖放到對話中，或列表裡的對話上，即可傳送。在媒體檢視器中，長按相片或影片，再把它拖到其他應用程式。
+XgramDragDropSub	相片、影片、檔案、文字
+XgramDropFailed	無法讀取這個檔案
+XgramDropHere	拖放到這裡即可傳送
+XgramDropSendTo	要傳送給 %1$s 嗎？
+XgramEarpieceVideo	以聽筒播放影片訊息
+XgramEarpieceVoice	以聽筒播放語音訊息
+XgramEditHistory	編輯紀錄
+XgramEditHistoryEmpty	沒有保存先前的版本
+XgramEditTopic	編輯話題
+XgramEditorAddSticker	新增貼圖或表情符號
+XgramEditorAddText	新增文字
+XgramEditorAdjust	調整
+XgramEditorAlignCenter	置中
+XgramEditorAlignLeft	靠左
+XgramEditorAlignRight	靠右
+XgramEditorAnimatedAsStill	GIF 和動態貼圖在這裡會以靜態圖片加入
+XgramEditorArrow	箭頭
+XgramEditorBlur	模糊
+XgramEditorBlurHint	塗抹要模糊的地方
+XgramEditorBrightness	亮度
+XgramEditorCrop	裁切
+XgramEditorCutout	去背
+XgramEditorCutoutBackgroundEraser	背景橡皮擦
+XgramEditorCutoutBackgroundEraserHint	讓筆刷中心保持在背景上
+XgramEditorCutoutErase	擦除
+XgramEditorCutoutEraseHint	塗抹要移除的地方
+XgramEditorCutoutGlobal	全域（整張相片）
+XgramEditorCutoutGlobalOff	魔術棒只會移除您點選的區域
+XgramEditorCutoutGlobalOn	魔術棒會移除整張相片中的該顏色
+XgramEditorCutoutInvert	反轉
+XgramEditorCutoutRestore	還原
+XgramEditorCutoutRestoreHint	塗抹要恢復的地方
+XgramEditorCutoutSoft	柔化邊緣
+XgramEditorCutoutSoftOff	已關閉柔化邊緣
+XgramEditorCutoutSoftOn	已開啟柔化邊緣
+XgramEditorCutoutTolerance	容差
+XgramEditorCutoutWand	魔術棒
+XgramEditorCutoutWandGlobalHint	點一下顏色即可從整張相片移除
+XgramEditorCutoutWandHint	點一下背景即可移除
+XgramEditorDiscard	要離開而不儲存這裡的變更嗎？
+XgramEditorDraw	繪圖
+XgramEditorEditText	編輯文字
+XgramEditorEllipse	橢圓形
+XgramEditorEllipseFilled	實心橢圓形
+XgramEditorEraser	橡皮擦
+XgramEditorEraserHint	觸碰筆跡即可擦除
+XgramEditorFontMono	等寬
+XgramEditorFontMonoFull	等寬字型
+XgramEditorFontRounded	圓體
+XgramEditorFontSans	黑體
+XgramEditorFontSerif	襯線體
+XgramEditorGifFailed	無法製作 GIF，因此已改以相片傳送
+XgramEditorHue	顏色
+XgramEditorMarker	麥克筆
+XgramEditorMirror	鏡像
+XgramEditorNeon	霓虹
+XgramEditorOwnColor	自訂顏色
+XgramEditorPen	畫筆
+XgramEditorPixelate	馬賽克
+XgramEditorPixelateHint	塗抹要打馬賽克的地方
+XgramEditorQuality	畫質
+XgramEditorRectangle	矩形
+XgramEditorRectangleFilled	實心矩形
+XgramEditorRedo	重做
+XgramEditorRotate	旋轉
+XgramEditorSentAsStill	已以相片傳送：GIF 和動態貼圖會保持靜止
+XgramEditorShapes	形狀
+XgramEditorSize	筆刷大小
+XgramEditorSticker	貼圖
+XgramEditorStickerFailed	無法載入這張貼圖
+XgramEditorStraighten	拉直
+XgramEditorStrength	強度
+XgramEditorStyleBubble	背景
+XgramEditorStyleOutline	外框
+XgramEditorStylePlain	一般
+XgramEditorText	文字
+XgramEditorTextAlign	對齊方式：%1$s
+XgramEditorTextColor	文字顏色
+XgramEditorTextHint	輸入文字
+XgramEditorTextStyle	文字樣式：%1$s
+XgramEditorTrash	拖曳到這裡刪除
+XgramEditorUndo	復原
+XgramEffectsNone	目前沒有可傳送的特效
+XgramEmoji	表情符號樣式
+XgramEmojiAvatar	使用表情符號
+XgramEmojiAvatarFailed	無法設定大頭貼，請稍後再試。
+XgramEmojiAvatarPremium	這個表情符號需要 Telegram Premium。
+XgramEmojiAvatarSave	設為大頭貼
+XgramEmojiAvatarSet	大頭貼已設定
+XgramEmojiAvatarTitle	表情符號大頭貼
+XgramEmojiCategorySwipe	滑動切換表情符號類別
+XgramEmojiCategorySwipeSub	在表情符號面板上向左或向右滑動，切換到下一個或上一個類別
+XgramEmojiPackAdded	已加入 %1$d 個表情符號
+XgramEmojiPackAdding	正在加入表情符號…
+XgramEmojiPackCount	%1$d 個表情符號
+XgramEmojiPackEmoji	它們代表的表情符號
+XgramEmojiPackEmojiHint	無法顯示自訂表情符號時會改為顯示它
+XgramEmojiPackMade	您的表情符號包已完成
+XgramEmojiPackNew	新增表情符號包
+XgramEmojiPackNewSub	用自己的圖片製作自訂表情符號
+XgramEmojiPackPreparing	正在將您的圖片製成表情符號…
+XgramEmojiSearch	搜尋表情符號
+XgramEmojiSearchBack	返回表情符號
+XgramEmojiSearchNone	找不到表情符號
+XgramEmojiSize	表情符號大小
+XgramEmojiSystem	系統
+XgramEmojiSystemHint	手機的表情符號
+XgramEnableSharing	啟用分享
+XgramEnableSharingInfo	您和 %1$s 將可以重新轉傳、儲存和複製訊息。如果是 %1$s 停用了分享，Telegram 會先詢問對方。
+XgramEnableSharingTitle	要啟用這個對話的分享嗎？
+XgramEnterToSend	按 Enter 傳送
+XgramEnterToSendAuto	自動
+XgramEnterToSendInfo	「自動」會在實體鍵盤上以 Enter 傳送，在螢幕鍵盤上則換行。Shift+Enter 一律換行，Ctrl+Enter 一律傳送。
+XgramExportAnyText	任何訊息
+XgramExportBusy	正在匯出另一個對話
+XgramExportCancelConfirm	要停止匯出 %1$s 嗎？目前已匯出的內容會刪除。
+XgramExportCancelExport	取消匯出
+XgramExportCanceled	已取消匯出
+XgramExportChannelDone	已完成的對話匯出
+XgramExportChannelProgress	對話匯出
+XgramExportChat	匯出對話
+XgramExportContaining	包含文字
+XgramExportContainingHint	要尋找的字詞。* 代表任意字母：good* 可找到 good 和 goodbye
+XgramExportDone	對話已匯出
+XgramExportEveryone	所有人
+XgramExportFailed	無法匯出這個對話
+XgramExportFailedNamed	無法匯出 %1$s
+XgramExportFinishing	正在完成 .zip…
+XgramExportFrom	開始日期
+XgramExportHideProgress	隱藏進度
+XgramExportIndexing	正在讀取紀錄 · %1$s
+XgramExportKeepGoing	繼續匯出
+XgramExportKeepOpen	匯出完成前請讓 XGram 保持開啟：Android 不允許它在背景執行。
+XgramExportLegacyLimit	部分媒體已略過：.zip 已達到這個 Android 版本的上限
+XgramExportLowSpace	部分媒體已略過：儲存空間即將用盡
+XgramExportMediaInfo	即使已開啟數據節省模式或關閉自動下載，仍會下載勾選的媒體。超過大小限制的檔案會略過。
+XgramExportMediaProgress	媒體 %1$s / %2$s
+XgramExportMediaUnavailable	部分媒體無法下載
+XgramExportNoApp	沒有應用程式可以開啟這個檔案
+XgramExportNoPeople	找不到任何人
+XgramExportNoSpace	空間不足：需要 %1$s，可用 %2$s
+XgramExportOneAtATime	一次只能匯出一個對話。取消目前的匯出才能開始另一個。
+XgramExportOnlyTopic	僅限這個話題
+XgramExportOptionsInfo	將訊息匯出為 HTML 和 JSON，與 Telegram Desktop 相同，並存成 Download/XGram 中的一個 .zip 檔案。
+XgramExportPartial	Android 的背景作業時間限制中止了匯出。目前已匯出的內容已儲存。
+XgramExportPartialTitle	對話已部分匯出
+XgramExportProtected	這個對話不允許儲存內容，因此無法匯出
+XgramExportRunning	正在匯出 %1$s
+XgramExportSavedDownloads	已儲存在 Download/XGram
+XgramExportSavedIn	已儲存在 %1$s
+XgramExportSearchPeople	名稱或使用者名稱，留空則列出成員
+XgramExportSendersMore	%1$s 和另外 %2$d 人
+XgramExportSentBy	傳送者
+XgramExportSettings	匯出設定
+XgramExportSettingsSub	儲存備份檔案並分享
+XgramExportShareSubject	%1$s · 對話匯出
+XgramExportShowProgress	顯示進度
+XgramExportSizeLimit	大小限制
+XgramExportStart	匯出
+XgramExportStarted	正在匯出…對話較長時可能需要一點時間
+XgramExportStatusInfo	離開對話或 XGram 後仍會繼續。通知會顯示目前進度。
+XgramExportStoppedEarly	Android 的背景作業時間限制在寫入任何內容前就中止了匯出。請開啟 XGram 再試一次。
+XgramExportTill	結束日期
+XgramExportWaitFlood	Telegram 要求等待 %1$s
+XgramExportWaitNetwork	正在等待網路
+XgramExportWriting	%1$s / %2$s 則訊息
+XgramExpressive	Expressive 設計
+XgramExpressiveInfo	色彩、形狀、動態效果和列表都採用 Material 3 Expressive。關閉時：使用經典外觀。應用程式會重新啟動以套用變更。
+XgramExpressiveNote	應用程式會重新啟動以套用。
+XgramExpressiveNoteClassic	包含自訂色彩。應用程式會重新啟動以套用。
+XgramExpressiveSub	Material 3 Expressive 外觀
+XgramExpressiveThemesNote	Expressive 設計使用桌布的色彩。關閉後才會套用主題。
+XgramFabNewChat	新對話
+XgramFabNewStory	新增限時動態
+XgramFactCheck	事實查核
+XgramFailureMessageText	發生錯誤，無法顯示這則訊息。請複製下方的詳細資訊，私下傳給 XGram 管理員。可以在 @XGramTD 的 Support 詢問該傳給誰。謝謝您！
+XgramFeed	動態消息
+XgramFeedAgeHours	%1$d 時
+XgramFeedAgeMinutes	%1$d 分
+XgramFeedAgeNow	剛剛
+XgramFeedCompact	顯示精簡貼文
+XgramFeedEmpty	還沒有貼文。對話列表中頻道的貼文會顯示在這裡。
+XgramFeedEmptyForYou	還沒有推薦內容。先選擇一些興趣吧。
+XgramFeedEnd	您頻道的貼文都看完了
+XgramFeedEndForYou	目前就這些了。晚點再回來看看。
+XgramFeedExpand	顯示完整貼文
+XgramFeedFolders	「追蹤中」的頻道來源
+XgramFeedFoldersAll	所有頻道
+XgramFeedFoldersInfo	「追蹤中」會顯示您所選資料夾中的頻道。
+XgramFeedFollowing	追蹤中
+XgramFeedForYou	為您推薦
+XgramFeedHiddenFromChats	這個頻道現在只會顯示在動態消息中
+XgramFeedHideChannel	從動態消息中隱藏這個頻道
+XgramFeedInteresting	感興趣
+XgramFeedInterests	興趣
+XgramFeedInterestsError	無法儲存您的興趣，請再試一次。
+XgramFeedInterestsHint	這些主題的貼文會出現在「為您推薦」中。
+XgramFeedInterestsInfo	選擇您喜歡的內容。「為您推薦」會依此從整個 Telegram 推薦貼文。
+XgramFeedInterestsSaved	興趣已儲存
+XgramFeedJoinOnlyFeed	加入，只在動態消息中顯示
+XgramFeedJoined	已加入。這個頻道只會顯示在動態消息中。
+XgramFeedMoreLikeThis	更多類似內容
+XgramFeedNeedPremium	這個帳號需要 Telegram Premium 才能使用動態消息。「追蹤中」仍會顯示您的頻道。
+XgramFeedNewPosts	新貼文
+XgramFeedNewPostsCount	%1$d 則新貼文
+XgramFeedNoInterests	還沒有可選擇的興趣
+XgramFeedNotInterested	不感興趣
+XgramFeedNotedLess	「為您推薦」不會再出現這個頻道
+XgramFeedNotedMore	知道了，會顯示更多類似貼文
+XgramFeedNothingFound	找不到結果
+XgramFeedOnlyInFeed	只在動態消息中顯示
+XgramFeedOpenChannel	開啟頻道
+XgramFeedPickInterests	選擇您的興趣，獲得更合適的貼文
+XgramFeedSaveInterests	儲存興趣（%1$d）
+XgramFeedSearch	搜尋動態消息
+XgramFeedSearchHint	主題或字詞
+XgramFeedSettings	動態消息設定
+XgramFeedShowInChats	重新顯示在對話列表中
+XgramFeedShownInChats	頻道已回到您的對話列表
+XgramFeedUnavailable	這個帳號還無法使用動態消息。「追蹤中」仍會顯示您的頻道。
+XgramFeedViews	%1$s 次觀看
+XgramFeedWhatInterests	您對什麼感興趣？
+XgramFileTooBig	%1$s 的大小是 %2$s。Telegram 最多可傳送 %3$s 的檔案，因此沒有傳送。
+XgramFileTooBigPremium	%1$s 的大小是 %2$s。Telegram 最多可傳送 %3$s 的檔案，使用 Premium 則為 %4$s，因此沒有傳送。
+XgramFilesAddFolder	其他應用程式的資料夾
+XgramFilesAddFolderInfo	來自 OneDrive、檔案管理員等等
+XgramFilesAddStorage	新增儲存空間
+XgramFilesAddStorageInfo	SFTP 伺服器，或 OneDrive、檔案管理員等的資料夾…
+XgramFilesArrange	調整列表
+XgramFilesConnecting	正在連線到 %1$s…
+XgramFilesFolderUnavailable	目前無法開啟這個資料夾。它的應用程式可能已登出或離線。
+XgramFilesGoTo	前往路徑
+XgramFilesGoToMissing	這個路徑沒有任何內容
+XgramFilesGoToOpen	開啟
+XgramFilesGoToPhoneHint	手機上的資料夾或檔案，例如 /storage/emulated/0/Download
+XgramFilesGoToServerHint	伺服器上的資料夾或檔案，例如 /srv/projects
+XgramFilesLoading	正在載入…
+XgramFilesOpening	正在開啟 %1$s…
+XgramFilesOtherApps	其他應用程式
+XgramFilesOtherAppsInfo	Drive、OneDrive、Dropbox、檔案管理員…
+XgramFilesPinned	置頂的資料夾
+XgramFilesUnpin	從列表中移除
+XgramFilesUp	返回
+XgramFilterCount	%1$d 個過濾器
+XgramFilterCountOne	1 個過濾器
+XgramFilterHint	字詞、片語或規則運算式
+XgramFilterWords	字詞與模式
+XgramFilters	過濾器
+XgramFiltersInfo	包含指定字詞或模式的訊息會隱藏。您自己的訊息永遠不會隱藏。
+XgramFiltersPreview	套用您過濾器的幾則訊息
+XgramFiltersSummary	字詞、使用者、贊助訊息、已封鎖
+XgramFindDelete	尋找並刪除
+XgramFindDeleteConfirm	找到 %1$s。要為所有人刪除嗎？此操作無法復原。
+XgramFindDeleteDelete	刪除 %1$s
+XgramFindDeleteDeleting	正在刪除…
+XgramFindDeleteDone	已刪除 %1$s
+XgramFindDeleteDonePartly	%1$s。%2$s 無法刪除
+XgramFindDeleteFind	尋找
+XgramFindDeleteInfo	尋找特定使用者的訊息，或包含特定字詞的訊息，並為所有人全部刪除。在群組中刪除他人的訊息需要刪除訊息的權限。
+XgramFindDeleteNeedFilter	請先選擇使用者或輸入字詞
+XgramFindDeleteNone	找不到訊息
+XgramFindDeleteSearching	正在搜尋…
+XgramFindDeleteSearchingAll	正在搜尋整個對話，可能需要一點時間…
+XgramFindDeleteShow	顯示最新的一則
+XgramFireworks	煙火
+XgramFireworksInfo	開啟「減少動態效果」或手機的省電模式時，煙火會停止。
+XgramFireworksSub	在對話列表和側邊選單的頂端，到 1 月 7 日為止
+XgramFixLinkPreviews	修正連結預覽
+XgramFixLinkPreviewsInfo	您傳送的 X、Instagram、TikTok、Reddit、Bluesky 和 Pixiv 連結，會從適合內嵌的鏡像網站取得預覽。連結本身不會改變。
+XgramFixLinkPreviewsSub	適用於 X、Instagram、TikTok
+XgramFoldHingeSplit	在摺疊處分欄
+XgramFoldHingeSplitSub	像書本一樣半開時
+XgramFoldInfo	像書本一樣半開時，對話列表和對話會以摺疊處為界。立著半開時，影片、通話和相機顯示在摺疊處上方，按鈕則在下方。
+XgramFoldTabletop	使用桌上模式
+XgramFoldTabletopSub	媒體、通話和相機
+XgramFolderChatNotAllowed	無法將這個對話放入該資料夾。
+XgramFolderError	無法變更資料夾：%1$s
+XgramFolderFull	這個資料夾的對話數已達 Telegram 的上限（%1$d 個）。請先從中移除一個對話。
+XgramFolderFullPremium	這個資料夾的對話數已達 Telegram 的上限（%1$d 個）。請先從中移除一個對話，或訂閱 Telegram Premium 以提高上限。
+XgramFolderHiddenMark	%1$s（在 XGram 中隱藏）
+XgramFolderHide	在 XGram 中隱藏
+XgramFolderShow	在 XGram 中顯示
+XgramFolderTabAll	全部
+XgramFolderTagColor	標籤顏色
+XgramFolderTagColorInfo	對話列表中顯示在對話旁的標籤。開啟「資料夾標籤」後才會顯示（設定 › Premium、星星與 Business）。
+XgramFolderTagsOffHint	資料夾標籤已關閉：請在「設定 › Premium、星星與 Business」中開啟，才能看到這個顏色
+XgramFoldersAllHidden	所有資料夾分頁都已隱藏。關閉「隱藏資料夾分頁」即可選擇要顯示哪些。
+XgramFoldersPreview	您的資料夾分頁和下方的對話
+XgramFont	字型
+XgramFontAdd	新增字型
+XgramFontAddNoPicker	您的手機沒有可以選取檔案的應用程式
+XgramFontAddNone	裡面沒有 XGram 可以使用的字型。支援 TTF 和 OTF 檔案，也可以放在 ZIP 中。
+XgramFontAddSub	TTF 或 OTF 檔案，或包含它們的 ZIP
+XgramFontAdded	已新增 %1$s
+XgramFontFlex	Google Sans Flex
+XgramFontInfo	XGram 會重新啟動以套用新字型。Google Sans 沒有的文字（例如中文、西里爾文、希臘文或阿拉伯文）會使用系統字型。
+XgramFontPreview	天地玄黃，宇宙洪荒 AaBbCc 123
+XgramFontRemove	移除 %1$s
+XgramFontRemoveInfo	它的檔案會從 XGram 刪除。您隨時可以重新新增。
+XgramFontRemoveOne	移除字型
+XgramFontRestartText	XGram 會重新啟動以使用 %1$s。
+XgramFontRounded	Google Sans Rounded
+XgramFontSystem	系統
+XgramFontTileFlex	Flex
+XgramFontTileRounded	Rounded
+XgramForwardWithoutAuthor	不附傳送者轉傳
+XgramFrameCopied	畫面已複製為相片
+XgramFrameFailed	無法使用這個畫面，請試試其他畫面
+XgramFrostedBars	毛玻璃效果
+XgramFrostedBarsInfo	新功能，仍在試驗中。手機省電時，工具列會變成不透明。
+XgramFrostedBarsSub	工具列、選單和輸入框會透出後方模糊的內容
+XgramFullScreenCallsAllow	允許全螢幕來電
+XgramFullScreenCallsBadgeDescription	%1$s，來電無法以全螢幕響鈴
+XgramFullScreenCallsBannerAction	允許
+XgramFullScreenCallsBannerHide	不再顯示
+XgramFullScreenCallsBannerText	XGram 關閉或螢幕鎖定時，來電只會顯示小型通知。
+XgramFullScreenCallsBannerTextReset	更新後，Android 關閉了 XGram 的全螢幕通知，因此 XGram 關閉或螢幕鎖定時，來電只會顯示小型通知。
+XgramFullScreenCallsLater	暫時不要
+XgramFullScreenCallsNever	不再詢問
+XgramFullScreenCallsPrompt	XGram 關閉時，來電無法響鈴。請允許 XGram 使用全螢幕通知，來電才能在鎖定畫面和其他應用程式上方響鈴。
+XgramFullScreenCallsPromptReset	XGram 更新後，Android 關閉了它的全螢幕通知，因此來電無法在鎖定畫面或其他應用程式上方響鈴。要重新開啟嗎？
+XgramFullScreenCallsRow	允許全螢幕來電
+XgramFullScreenCallsRowInfo	XGram 的全螢幕通知已關閉，因此 XGram 關閉時的來電不會在鎖定畫面上響鈴。
+XgramFullScreenCallsWarning	來電無法以全螢幕響鈴
+XgramFullScreenCallsWarningHint	點一下即可允許全螢幕通知
+XgramFwdCantHideAll	這些訊息無法複製，因此一律會顯示傳送者
+XgramFwdCantHideOne	這則訊息無法複製，因此一律會顯示傳送者
+XgramFwdHideCaptions	隱藏說明文字
+XgramFwdHideSender	隱藏傳送者
+XgramFwdOneKeepsSender	有 1 則無法複製，會顯示傳送者
+XgramFwdPreview	預覽：%1$s
+XgramFwdPreviewCaptionHidden	已隱藏說明文字
+XgramFwdPreviewMore	還有 %1$d 則
+XgramFwdPreviewNoSender	送達時不會顯示傳送者名稱
+XgramFwdQuoteCantReply	這則訊息無法在其他對話中引用
+XgramFwdQuoteGone	訊息已刪除，因此無法引用
+XgramFwdQuoteNeedsComment	請寫一則訊息搭配引言
+XgramFwdQuoteNotOriginal	只能引用訊息的原始文字
+XgramFwdQuotePreviewQuote	引用 %1$s：%2$s
+XgramFwdQuoteSecretSource	引言無法離開私密對話
+XgramFwdQuoteSecretTarget	私密對話無法接收來自其他對話的引言
+XgramFwdQuoteTextOnly	僅限文字
+XgramFwdQuoteWithSender	附上傳送者
+XgramFwdRemember	您上次的選擇
+XgramFwdSetting	轉傳時的傳送者
+XgramFwdSettingInfo	轉傳面板開啟時的預設方式。「隱藏傳送者」會以副本傳送，不顯示「轉傳自」；無法複製的訊息一律會顯示傳送者。轉傳選取的文字時也以相同方式開始，可選「附上傳送者」或「僅限文字」。
+XgramFwdShowSender	顯示傳送者
+XgramFwdSomeKeepSender	有 %1$d 則無法複製，會顯示傳送者
+XgramFwdSwipe	不附傳送者
+XgramFwdWithoutSender	不附傳送者轉傳
+XgramGeneralTopic	一般
+XgramGesturesPreview	可以試用手勢的小型對話
+XgramGesturesSub	滑動和點兩下訊息
+XgramGesturesTry	滑動或點兩下訊息試試
+XgramGesturesTryHold	滑動、點兩下，或長按並拖曳
+XgramGhostAskStories	觀看限時動態前先詢問
+XgramGhostAskStoriesOff	開啟「不標示限時動態為已看」時不適用
+XgramGhostAskStoriesSub	開啟新的限時動態前，選擇是否讓發布者看到您的觀看紀錄
+XgramGhostDontRead	隱藏已讀狀態
+XgramGhostDontReadStories	不標示限時動態為已看
+XgramGhostDontReadStoriesSub	您不會出現在觀看者名單中
+XgramGhostDontReadSub	對傳送者而言，訊息仍是未讀
+XgramGhostDontType	隱藏輸入狀態
+XgramGhostDontTypeSub	輸入和錄製狀態
+XgramGhostExcludeChat	幽靈模式：在這裡正常顯示已讀
+XgramGhostExcludedHint	這個對話的幽靈模式已關閉
+XgramGhostIncludeChat	幽靈模式：在這個對話中使用
+XgramGhostIncludedHint	這個對話的幽靈模式已開啟
+XgramGhostLocalRead	在本機清除未讀
+XgramGhostLocalReadSub	未讀數字只會在這裡清除
+XgramGhostMode	幽靈模式
+XgramGhostModeInfo	幽靈模式會開啟「隱藏已讀狀態」、「不標示限時動態為已看」、「隱藏輸入狀態」和「隱藏上線狀態」。頻道沒有已讀回條，會正常標示為已讀。
+XgramGhostModeSub	隱藏已讀、輸入和上線狀態
+XgramGhostModeToggle	幽靈模式
+XgramGhostOffline	隱藏上線狀態
+XgramGhostOfflineSub	顯示為離線
+XgramGhostPreview	您做了什麼，以及對方看到什麼
+XgramGhostReadOnSend	傳送時標示為已讀
+XgramGhostReadOnSendSub	回覆時對方會看到已讀
+XgramGhostScheduleSend	以排程方式傳送
+XgramGhostScheduleSendSub	傳送時保持離線
+XgramGhostScheduledHint	幽靈模式：約 20 秒後傳送
+XgramGhostSilent	無聲傳送
+XgramGhostSilentOff	需要開啟上方任一幽靈模式選項
+XgramGhostSilentSub	沒有通知音效
+XgramGhostSummaryOn	開啟 · %1$s
+XgramGhostSummaryOnline	上線狀態
+XgramGhostSummaryReading	已讀
+XgramGhostSummaryStories	限時動態
+XgramGhostSummaryTyping	輸入狀態
+XgramGhostThisAccount	在這個帳號使用
+XgramGhostThisAccountSub	關閉後，%1$s 會照常顯示已讀、輸入中和上線。您的其他帳號仍會使用幽靈模式。
+XgramGhostTypingForStickers	選貼圖時顯示輸入中
+XgramGhostTypingForStickersOff	開啟「隱藏輸入狀態」時不適用
+XgramGhostTypingForStickersSub	取代「正在選擇貼圖」
+XgramGifStickerFailed	無法將這個 GIF 製成貼圖
+XgramGifStickerMaking	正在製作貼圖…
+XgramGiftFrom	%1$s 送的禮物
+XgramGiftHidden	已從您的個人檔案隱藏
+XgramGiftHide	從我的個人檔案隱藏
+XgramGiftNew	新
+XgramGiftOpenSender	查看傳送者
+XgramGiftSell	轉換為 ⭐ %1$d
+XgramGiftSellConfirm	要將這份禮物轉換為 ⭐ %1$d 嗎？禮物將會消失。
+XgramGiftSent	您送出了一份禮物
+XgramGiftShow	顯示在我的個人檔案
+XgramGiftShown	已顯示在您的個人檔案
+XgramGiftSold	已轉換為星星
+XgramGiftTransfer	轉移
+XgramGiftTransferConfirm	要將這份禮物轉移給 %1$s 嗎？
+XgramGiftTransferHint	收件人的使用者名稱
+XgramGiftTransferPaid	以 ⭐ %1$d 轉移
+XgramGiftTransferred	禮物已轉移
+XgramGiftUpgrade	以 ⭐ %1$d 升級
+XgramGiftUpgradeConfirm	要將這份禮物升級為獨特收藏品嗎？
+XgramGiftUpgradeFree	升級（已付款）
+XgramGiftUpgraded	禮物已升級
+XgramGiftView	查看收件人
+XgramGiftWorth	價值 %1$s 顆星星
+XgramGiftsAcceptChannels	來自頻道的禮物
+XgramGiftsAcceptLimited	限量禮物
+XgramGiftsAcceptPremium	Telegram Premium
+XgramGiftsAcceptUnlimited	無限量禮物
+XgramGiftsAcceptUpgraded	獨特禮物
+XgramGiftsMessage	新增訊息
+XgramGiftsMessageHint	訊息（選填）
+XgramGiftsNone	目前沒有可購買的禮物
+XgramGiftsNoneReceived	%1$s 還沒有禮物
+XgramGiftsPick	為 %1$s 選擇禮物
+XgramGiftsReceived	%1$s · %2$d 份禮物
+XgramGiftsSend	傳送禮物
+XgramGiftsSendButton	傳送禮物
+XgramGiftsSent	禮物已傳送
+XgramGiftsShow	禮物
+XgramGoToFirstMessage	前往第一則訊息
+XgramGreetingSend	傳送問候貼圖
+XgramGreetingText	傳送訊息，或點選下方的問候貼圖。
+XgramGreetingTitle	這裡還沒有訊息
+XgramGroupCall	群組通話
+XgramGroupCallOfficialApp	群組通話可在官方 Telegram 應用程式中加入
+XgramGroupCallOngoing	進行中
+XgramGroupsProfiles	群組、頻道與個人檔案
+XgramGroupsProfilesPreview	依您的選擇顯示的頻道貼文和個人檔案
+XgramGroupsProfilesSub	頻道表情回應、下一個頻道、加入請求、ID
+XgramGuide	認識 XGram
+XgramGuideAll	XGram 的所有功能
+XgramGuideAllInfo	點大部分的項目會開啟該功能，其他的則會說明它在哪裡。
+XgramGuideBack	返回
+XgramGuideChats	讓對話井然有序
+XgramGuideChats1	向左滑動對話
+XgramGuideChats1Text	封存、標示為已讀、置頂、靜音或刪除，由您選擇。
+XgramGuideChats2	以密碼保護
+XgramGuideChats2Text	從對話的選單中隱藏它。在對話列表頂端下拉兩次，即可開啟隱藏的對話。
+XgramGuideChats3	從您想要的地方開始
+XgramGuideChats3Text	「起始資料夾」是啟動 XGram 時開啟的資料夾。
+XgramGuideDialMessage	生日快樂！
+XgramGuideDone	完成
+XgramGuideFeatures	%1$d 項功能
+XgramGuideGhost	悄悄讀訊息，不被發現
+XgramGuideGhost1	幽靈模式
+XgramGuideGhost1Text	別人看不到您已讀訊息、正在輸入或上線。可以全部開啟，也可以只開啟您需要的。
+XgramGuideGhost2	這個對話除外
+XgramGuideGhost2Text	想讓某人看到您已讀？對話的 ⋮ 選單中有「幽靈模式：在這裡正常顯示已讀」。
+XgramGuideGhost3	回覆時保持離線
+XgramGuideGhost3Text	開啟「以排程方式傳送」後，您的回覆會在約 20 秒後送出，沒有人會看到您上線。
+XgramGuideGhost4	限時動態也可以
+XgramGuideGhost4Text	觀看限時動態，不會出現在觀看者名單中。
+XgramGuideInfo	簡短的導覽，下方則是 XGram 的所有功能。點一下就能直接前往。
+XgramGuideLater	什麼都不會遺失
+XgramGuideLater1	提醒我
+XgramGuideLater1Text	長按訊息並選擇「提醒我」，或從對話的選單中延後對話。時間到了，它們就會回來。
+XgramGuideLater2	書籤
+XgramGuideLater2Text	將任何訊息加入書籤，在同一個列表中找回。
+XgramGuideLater3	刪除了，也還在
+XgramGuideLater3Text	「保存的紀錄」會將已刪除的訊息留在對話中並附上垃圾桶圖示，也會保留編輯過訊息的每個版本。
+XgramGuideLook	打造您的風格
+XgramGuideLook1	一種顏色就夠了
+XgramGuideLook1Text	將「色彩來源」設為「自訂」，選擇顏色和風格，XGram 就會產生其他所有顏色。「單色」只留下黑、白、灰。
+XgramGuideLook2	卡片式設定
+XgramGuideLook2Text	「設定」首頁可以是列表或彩色卡片。兩種方式的頂端都有快速開關。
+XgramGuideLook3	連等待都有造型
+XgramGuideLook3Text	花朵、餅乾、愛心，或來點驚喜：選擇載入時的動態圖形。
+XgramGuideLook4	相襯的圖示
+XgramGuideLook4Text	為主畫面上的 XGram 換一個圖示。
+XgramGuideLook5	有造型的大頭貼
+XgramGuideLook5Text	大頭貼可以是餅乾、四葉草、太陽或愛心，也可以每個對話都不一樣。
+XgramGuideMenus	長按、滑動、放開
+XgramGuideMenus1	一氣呵成
+XgramGuideMenus1Text	長按連結，或底部導覽列的分頁。選單會在您的手指下開啟：滑到選項上再放開。
+XgramGuideMenus2	您的選單，您的順序
+XgramGuideMenus2Text	在開啟的選單中長按選項，把它拖到想要的位置，或點它的眼睛圖示來隱藏。
+XgramGuideMenus3	精簡選單
+XgramGuideMenus3Text	最常用的選項並排在頂端，其餘收在「更多」中。
+XgramGuideMenus4	導覽列也有選單
+XgramGuideMenus4Text	長按底部導覽列的「設定」，即可調整分頁。
+XgramGuideNext	下一步
+XgramGuideShow	帶我去
+XgramGuideStep	第 %1$d 步，共 %2$d 步
+XgramGuideSteps	%1$d 個步驟
+XgramGuideStepsOne	1 個步驟
+XgramGuideWide	空間加倍
+XgramGuideWide1	並排顯示
+XgramGuideWide1Text	在平板電腦或展開的摺疊手機上，對話列表留在左邊，開啟的對話在右邊。
+XgramGuideWide2	拖放
+XgramGuideWide2Text	從其他應用程式將相片、檔案或文字拖放到對話上即可傳送。也可以長按開啟的相片，把它拖出去。
+XgramGuideWrite	少打字，說更多
+XgramGuideWrite1	問問輸入框
+XgramGuideWrite1Text	輸入 =12*7、5 km in miles、100 usd in eur 或 time in Tokyo。答案會顯示在輸入框上方，點一下即可使用。
+XgramGuideWrite2	反悔還來得及
+XgramGuideWrite2Text	開啟「取消傳送」後，訊息會先等一下再送出。等待多久由您決定。
+XgramGuideWrite3	更清晰的相片
+XgramGuideWrite3Text	以 HD 傳送相片：最高 2560 px，而非 1280。
+XgramGuideWrite4	將訊息變成圖片
+XgramGuideWrite4Text	長按訊息並選擇「以圖片分享」。可以不顯示名稱和時間。
+XgramGuideWrite5	用轉盤排程
+XgramGuideWrite5Text	長按傳送按鈕並往旁邊滑動，就會開啟時間圓環。指向想要的時間再放開。滑回按鈕則不會傳送。
+XgramHaptics	觸覺回饋
+XgramHapticsSub	依照手機的觸控回饋設定
+XgramHashtagPublicPosts	公開貼文
+XgramHashtagYourChats	您的對話
+XgramHdAllOff	所有選取的相片都會以標準畫質傳送
+XgramHdAllOn	所有選取的相片都會以 HD 傳送
+XgramHdThisOff	這張相片會以標準畫質傳送
+XgramHdThisOn	這張相片會以 HD 傳送
+XgramHeaderActivity	互動
+XgramHeaderActivityInfo	導覽列沒有「互動」時顯示鈴鐺，有新的提及、回覆和表情回應時會出現圓點
+XgramHeaderAutoTranslate	自動翻譯
+XgramHeaderButtons	頂端按鈕
+XgramHeaderButtonsInfo	對話列表頂端、資料夾分頁旁的按鈕。隱藏用不到的按鈕，分頁就會有更多空間。
+XgramHeaderCamera	相機
+XgramHeaderDefaults	預設值
+XgramHeaderDevice	這部裝置
+XgramHeaderDisplay	顯示
+XgramHeaderDragDrop	拖放
+XgramHeaderFoldables	摺疊裝置
+XgramHeaderFolderBehaviour	行為
+XgramHeaderFolders	資料夾
+XgramHeaderForwardDelete	轉傳與刪除
+XgramHeaderGestures	手勢
+XgramHeaderGhost	幽靈模式
+XgramHeaderGhostInfo	幽靈模式開啟時顯示。點一下即可前往幽靈模式的設定。
+XgramHeaderGroupsChannels	群組與頻道
+XgramHeaderHide	隱藏
+XgramHeaderInMessageMenu	在訊息選單中
+XgramHeaderInclude	包含
+XgramHeaderLastSeen	上次上線
+XgramHeaderLinks	連結
+XgramHeaderLock	鎖定
+XgramHeaderLockInfo	設定鎖定密碼後才會顯示。沒有這個按鈕時，XGram 只會依「自動鎖定」上鎖。
+XgramHeaderMessagesAvatars	訊息與大頭貼
+XgramHeaderMoreNote	⋮ 按鈕會保留：側邊選單隱藏時，其中的項目會移到這裡。
+XgramHeaderMusic	音樂
+XgramHeaderNavigation	導覽
+XgramHeaderOnlineStatus	上線狀態
+XgramHeaderPeople	使用者
+XgramHeaderPlayback	播放
+XgramHeaderProfiles	個人檔案
+XgramHeaderReading	已讀
+XgramHeaderSaving	保存
+XgramHeaderScreen	螢幕
+XgramHeaderSearch	搜尋
+XgramHeaderSearchInfo	對話、使用者和訊息。在鍵盤上按 Ctrl+F 也能搜尋。
+XgramHeaderSending	傳送
+XgramHeaderService	服務
+XgramHeaderStyle	樣式
+XgramHeaderTelegramAi	Telegram AI
+XgramHeaderTheme	主題
+XgramHeaderTwoPanes	雙欄
+XgramHeaderTyping	輸入狀態
+XgramHeaderView	檢視方式
+XgramHeaderVoiceVideo	語音與影片訊息
+XgramHeaderWhereItShows	顯示位置
+XgramHeaderWords	字詞
+XgramHiddenChats	隱藏的對話
+XgramHiddenChatsEmpty	沒有隱藏的對話
+XgramHiddenChatsEnterPassword	「隱藏的對話」密碼
+XgramHiddenChatsFinger	以指紋開啟隱藏的對話
+XgramHiddenChatsFingerChanged	這部手機新增了指紋，因此隱藏的對話需要輸入密碼。您可以在「隱私與安全性」中重新開啟指紋。
+XgramHiddenChatsFingerFailed	這部手機無法以指紋開啟隱藏的對話
+XgramHiddenChatsFingerSub	仍然可以使用密碼
+XgramHiddenChatsForgot	忘記密碼？
+XgramHiddenChatsForgotInfo	密碼無法復原。您可以將所有隱藏的對話重新顯示在對話列表中並移除密碼。不會刪除任何內容。
+XgramHiddenChatsHidden	對話已隱藏。可在「設定 › 隱私與安全性 › 隱藏的對話」中找到
+XgramHiddenChatsHintIsPassword	提示不能是密碼本身
+XgramHiddenChatsHintPlaceholder	提示（選填）
+XgramHiddenChatsHintShown	密碼（提示：%1$s）
+XgramHiddenChatsHintTitle	密碼提示
+XgramHiddenChatsIntro	從對話的選單中隱藏它（在對話列表中長按，再選「隱藏對話」）。隱藏的對話不會出現在對話列表、資料夾、搜尋和分享中，也不會傳送通知。只有在這裡輸入密碼後才會顯示。您也可以在封存的對話頂端下拉。
+XgramHiddenChatsPasswordHint	密碼
+XgramHiddenChatsPasswordMismatch	密碼不一致
+XgramHiddenChatsPasswordShort	請至少使用 4 個字元
+XgramHiddenChatsPull	下拉顯示隱藏的對話
+XgramHiddenChatsRelease	放開以顯示隱藏的對話
+XgramHiddenChatsRepeatPassword	再次輸入密碼
+XgramHiddenChatsSetPassword	為隱藏的對話設定密碼
+XgramHiddenChatsShowAll	顯示所有對話
+XgramHiddenChatsShown	對話已回到對話列表
+XgramHiddenChatsSkip	略過
+XgramHiddenChatsUsePassword	使用密碼
+XgramHiddenChatsWrongPassword	密碼錯誤
+XgramHiddenChatsWrongPasswordHint	密碼錯誤。提示：%1$s
+XgramHiddenCount	已隱藏 %1$d 個
+XgramHiddenMessage	已隱藏的訊息
+XgramHideAllChats	隱藏「所有對話」
+XgramHideAllChatsInfo	要重新顯示「所有對話」，請長按任一資料夾分頁
+XgramHideAllChatsNeedFolder	請先顯示其他資料夾分頁
+XgramHideAllChatsNoFolder	需要有其他資料夾分頁
+XgramHideAllChatsSub	改為開啟第一個資料夾
+XgramHideBlocked	已封鎖使用者的訊息
+XgramHideBlockedSub	在群組中
+XgramHideChat	隱藏對話
+XgramHideFab	隱藏新對話按鈕
+XgramHideFabSub	從側邊選單開始新對話
+XgramHideFolders	隱藏資料夾分頁
+XgramHideFoldersInfo	這裡只顯示主要的對話列表，不顯示資料夾分頁。您的資料夾不會變更或刪除：仍會留在您的帳號和其他裝置上，例如電腦版 Telegram。點下方資料夾旁的眼睛圖示，可以只在 XGram 中隱藏該資料夾。
+XgramHideFoldersSub	資料夾仍會留在您的帳號中
+XgramHideGeneralTopic	隱藏「一般」話題
+XgramHideListEmojiStatus	隱藏 Premium 狀態
+XgramHideListEmojiStatusSub	對話列表的名稱旁不顯示表情符號狀態
+XgramHideMediaTime	隱藏貼圖和 GIF 上的時間
+XgramHideMediaTimeSub	2 秒後隱藏，表情符號也適用。點一下即可再次看到時間
+XgramHidePhone	隱藏電話號碼
+XgramHidePhoneSub	在設定、側邊選單和您的個人檔案中
+XgramHideSponsored	贊助訊息
+XgramHideSponsoredSub	在頻道中
+XgramHistory	保存的紀錄
+XgramHistoryClear	清除已刪除和已編輯的訊息
+XgramHistoryClearConfirm	要從這部裝置移除 XGram 為這個對話保存的已刪除和已編輯訊息嗎？對話本身不會改變。
+XgramHistoryCount	訊息：%1$d
+XgramHistoryDeletedAt	刪除於 %1$s
+XgramHistoryEditedTimes	已編輯（%1$d 次）
+XgramHistoryEmpty	還沒有保存任何已刪除或已編輯的訊息
+XgramHistoryFadeDeleted	淡化已刪除的訊息
+XgramHistoryFadeDeletedSub	已刪除的訊息以半透明顯示，與其他訊息區隔
+XgramHistoryInfo	只有在開啟保存功能期間收到的訊息才能找回。
+XgramHistoryOpenMedia	開啟保存的媒體
+XgramHistoryPreview	包含一則已刪除和一則已編輯訊息的小型對話
+XgramHistoryPreviousVersions	先前的版本：
+XgramHistoryRedDeleted	以紅色顯示已刪除的訊息
+XgramHistoryRedDeletedSub	關閉時只顯示垃圾桶圖示
+XgramHistoryRetention	保留未變更的訊息
+XgramHistoryRetentionInfo	從未刪除或編輯過的訊息，XGram 會保留其副本多久。已刪除和已編輯的訊息會一直保留到您清除為止。
+XgramHistorySaveDeleted	保存已刪除的訊息
+XgramHistorySaveEdits	保存編輯紀錄
+XgramHistorySaveMedia	保存媒體
+XgramHistorySaveMediaSub	已刪除訊息的媒體
+XgramHistorySettingsInfo	副本只保存在這部裝置上。未變更的訊息會在上述時間後移除；已刪除和已編輯的訊息會保留到您清除為止。
+XgramHistorySummary	已刪除和已編輯的訊息、上次上線
+XgramHistoryView	已刪除和已編輯
+XgramHistoryViewSub	依對話瀏覽
+XgramHoldQuickSend	長按傳送最近項目
+XgramHoldQuickSendInfo	長按附件按鈕可顯示最新的相片，長按表情符號按鈕可顯示最近的貼圖。滑到其中一個上再放開即可傳送，停留在上面則可先看大圖
+XgramHoldQuickSendPhotos	最近的相片
+XgramHoldQuickSendStickers	最近的貼圖
+XgramHoliday	節慶外觀
+XgramHolidayPreview	節慶預覽
+XgramHolidayPreviewAfter	節慶過後
+XgramHolidayPreviewInfo	XGram 會當作今天就是那一天，直到您關閉它。
+XgramHolidayPreviewToday	今天的日期
+XgramHolidaySub	雪花、帽子和節慶色彩
+XgramHomeScreen	加到主畫面
+XgramHomeScreenUnsupported	您的主畫面無法新增捷徑
+XgramHub	XGram
+XgramIconAqua	極光
+XgramIconClassic	經典
+XgramIconColors	色彩
+XgramIconDefault	XGram
+XgramIconEmerald	翡翠
+XgramIconGold	金色
+XgramIconLight	單色
+XgramIconMono	午夜
+XgramIconNeon	霓虹
+XgramIconNight	夜晚
+XgramIconOrigami	摺紙
+XgramIconPack	圖示包
+XgramIconPackApply	使用 %1$s 並重新啟動
+XgramIconPackClassic	經典
+XgramIconPackClassicInfo	原本的實心圖示
+XgramIconPackDuotone	XGram Duotone
+XgramIconPackDuotoneInfo	XGram 自製的線條，搭配柔和的色彩填滿
+XgramIconPackInfo	XGram 會重新啟動以更換所有圖示。圖示包中沒有的圖示會維持經典外觀。
+XgramIconPackLine	XGram Line
+XgramIconPackLineInfo	XGram 自製的圓潤線條
+XgramIconPackMingCute	MingCute
+XgramIconPackMingCuteInfo	柔和可愛的外框 · MingCute Design, Apache 2.0
+XgramIconPackPhosphor	Phosphor
+XgramIconPackPhosphorInfo	親切的粗線條 · Phosphor Icons, MIT
+XgramIconPackPixel	Pixel
+XgramIconPackPixelInfo	8 位元像素風 · Pixelarticons by Gerrit Halfmann, MIT
+XgramIconPackSolar	Solar
+XgramIconPackSolarInfo	粗線雙色調，exteraGram 的風格 · 480 Design, CC BY 4.0
+XgramIconPixel	像素
+XgramIconRetro	復古
+XgramIconRose	玫瑰
+XgramIconStardust	星塵
+XgramIconStyles	風格
+XgramIconSunset	日落
+XgramIconThemeToggle	一併變更主題
+XgramIconThemeToggleInfo	選擇圖示時，也會切換到搭配的主題
+XgramIconThemes	應用程式圖示主題
+XgramIconTurbo	渦輪
+XgramIconViolet	玻璃
+XgramImportDone	設定已匯入，正在重新啟動…
+XgramImportFailed	剪貼簿中沒有匯出的 XGram 設定
+XgramImportSettings	匯入設定
+XgramImportSettingsSub	從備份檔案
+XgramInboxByPerson	依使用者顯示
+XgramInboxCharge	向對方收取訊息費用
+XgramInboxDelete	刪除所有訊息
+XgramInboxDeleteConfirm	要刪除與 %1$s 的所有訊息嗎？雙方的訊息都會刪除。
+XgramInboxEmpty	還沒有訊息
+XgramInboxEmptyHint	每位傳訊息給您頻道的人都會在這裡有一列，訊息則在各自的對話中。
+XgramInboxFree	讓對方免費傳訊息
+XgramInboxLoading	正在載入…
+XgramInboxMerged	全部顯示在同一個對話
+XgramInboxMore	顯示更多
+XgramInboxNew	%1$s 則新的
+XgramInboxRetry	無法載入，請再試一次
+XgramInboxSubtitle	傳給您頻道的訊息
+XgramInboxTo	給 %1$s
+XgramInlineVideo	在對話中播放影片
+XgramInlineVideoInfo	影片會在訊息中播放，並附有進度列和聲音按鈕，點影片則會以全螢幕開啟（選擇「點一下時」，第一次點會在這裡播放）。自動播放會依照「自動播放 GIF」、「數據節省模式」和媒體自動下載的設定（使用 Wi-Fi 時也是）。
+XgramInlineVideoInfoNoAutoplay	影片會在訊息中播放，並附有進度列和聲音按鈕。目前已關閉「自動播放 GIF」，因此影片不會自動播放，點一下會以全螢幕開啟。若要點一下就在這裡播放，請將「開始播放」設為「點一下時」。
+XgramInlineVideoStart	開始播放
+XgramInlineVideoStartAuto	自動（靜音）
+XgramInlineVideoStartTap	點一下時
+XgramInlineVideoSub	直接在訊息中
+XgramInputAttachTyping	輸入時顯示附件按鈕
+XgramInputAttachTypingInfo	輸入文字時，讓附件按鈕留在傳送按鈕旁
+XgramInputButtons	輸入框按鈕
+XgramInputButtonsInfo	選擇輸入框要顯示哪些按鈕。保留的按鈕仍然只在適用時出現，例如與機器人對話時的機器人指令。
+XgramInputButtonsNote	沒有機器人指令按鈕時，輸入 / 仍會列出指令，機器人鍵盤的按鈕也仍會顯示。沒有相機按鈕時，相機在附件選單的圖庫中。沒有排程訊息按鈕時，可從對話的 ⋮ 選單開啟。\n\n表情符號與貼圖按鈕一律會保留：貼圖、GIF 和表情符號都從那裡開啟。
+XgramInputCamera	相機
+XgramInputCommands	機器人指令
+XgramInputScheduled	排程訊息
+XgramInputVoice	語音與影片訊息
+XgramInvoice	帳單
+XgramJoinRequestApproveAlways	核准，不再詢問
+XgramJoinRequestCommon	%1$s 個共同群組
+XgramJoinRequestConfirm	核准加入請求前先確認
+XgramJoinRequestConfirmInfo	關閉時：點加入請求上的新增按鈕會立即核准。
+XgramJoinRequestId	ID %1$s
+XgramJoinRequestNoCommon	沒有共同群組
+XgramJoinRequestOneCommon	1 個共同群組
+XgramJoinedOn	您於 %1$s 加入
+XgramKeepScreenOn	保持螢幕開啟
+XgramKeepScreenOnAlways	開啟 XGram 時
+XgramKeepScreenOnChats	開啟對話時
+XgramKeepScreenOnInfo	螢幕會保持開啟，對話中播放的影片或 GIF 就不會因螢幕自動關閉而中斷。
+XgramKeepScreenOnOff	關閉
+XgramKeepViewOnce	保留限看一次的媒體
+XgramKeepViewOnceSub	開啟限看一次或限時的相片、影片和圓形影片時，會將副本存到圖庫；語音訊息則存到「下載」
+XgramKeptViewOnce	已將副本儲存到圖庫
+XgramKeptViewOnceVoice	已將副本儲存到「下載」
+XgramKeyBack	關閉或返回
+XgramKeyEditLast	編輯上一則訊息
+XgramKeyNewLine	換行
+XgramKeyNextFolder	下一個資料夾
+XgramKeyPreviousFolder	上一個資料夾
+XgramKeySearch	在對話中搜尋
+XgramKeySearchChats	搜尋對話
+XgramKeySend	傳送
+XgramKeysNavigation	導覽
+XgramKeywords	關鍵字提醒
+XgramKeywordsAdd	新增關鍵字
+XgramKeywordsChannelInfo	已靜音對話中包含您關鍵字的訊息
+XgramKeywordsChannels	頻道也適用
+XgramKeywordsChannelsSub	也包括已靜音頻道的貼文，不只群組和使用者
+XgramKeywordsHint	字詞或片語
+XgramKeywordsInfo	XGram 執行時，Telegram 才會傳送已靜音對話的訊息。沒有執行時，提醒會在您開啟 XGram 後出現。未靜音的對話本來就會通知您，因此不會重複。私密對話和隱藏的對話不包括在內。
+XgramKeywordsNeedOn	需要開啟關鍵字提醒
+XgramKeywordsNotifHidden	有訊息包含您的關鍵字
+XgramKeywordsNotifTitle	%2$s 出現「%1$s」
+XgramKeywordsPageSub	在已靜音的對話中也會通知您的字詞
+XgramKeywordsPreview	包含您關鍵字的通知
+XgramKeywordsRemove	移除關鍵字
+XgramKeywordsSound	聲音與震動
+XgramKeywordsSoundSub	開啟 Android 中這類提醒的設定
+XgramKeywordsUse	使用關鍵字提醒
+XgramKeywordsUseSub	已靜音對話的訊息包含您的關鍵字時收到通知
+XgramKeywordsWords	關鍵字
+XgramKeywordsWordsInfo	比對完整單字，不分大小寫：「sale」不會比對到「wholesale」。點關鍵字即可移除。
+XgramKindFile	檔案
+XgramKindGif	GIF
+XgramKindMusic	音樂
+XgramKindPhoto	相片
+XgramKindRound	影片訊息
+XgramKindSticker	貼圖
+XgramKindVideo	影片
+XgramKindVoice	語音訊息
+XgramLanguagePreview	應用程式中幾個字詞以這個語言顯示的樣子
+XgramLargeScreenPreview	依您的選擇顯示的展開手機
+XgramLargeScreens	大螢幕與摺疊裝置
+XgramLargeScreensSummary	雙欄、摺疊裝置、拖放
+XgramLastSeenInfo	對於隱藏上次上線的使用者，顯示這部裝置最後一次看到對方上線的時間。
+XgramLater	稍後處理
+XgramLaterAddNote	新增備註…
+XgramLaterAgeD	%1$d 天
+XgramLaterAgeH	%1$d 時
+XgramLaterAgeM	%1$d 分
+XgramLaterAgeW	%1$d 週
+XgramLaterAgo	%1$s前
+XgramLaterAllow	允許
+XgramLaterBadgeDeleted	已刪除
+XgramLaterBadgeDue	到期
+XgramLaterBadgeReplied	已回覆
+XgramLaterBadgeUnavailable	無法使用
+XgramLaterBatteryFix	開啟
+XgramLaterBatteryRow	電池效能最佳化可能會延遲提醒：請將 XGram 設為「無限制」
+XgramLaterCancelReminder	取消提醒
+XgramLaterChangeTime	變更時間…
+XgramLaterChannelLink	提醒通知
+XgramLaterChannelLinkSub	聲音和提醒的顯示方式
+XgramLaterChannelReminders	提醒
+XgramLaterChannelRemindersDesc	您在 XGram 設定的訊息提醒和後續追蹤
+XgramLaterChannelSnoozed	已延後的對話
+XgramLaterChannelSnoozedDesc	延後的對話回來時
+XgramLaterClearDone	清除已完成項目
+XgramLaterClearDoneConfirm	要清除「已完成」中的所有項目嗎？
+XgramLaterCommunityNo	社群合併為一列時，其中的對話無法延後
+XgramLaterCustom	選擇日期和時間…
+XgramLaterDelete	刪除
+XgramLaterDeleteConfirm	要刪除這個提醒嗎？
+XgramLaterDeleted	提醒已刪除
+XgramLaterDoneDeleted	訊息已刪除
+XgramLaterDoneLink	已完成（%1$d）
+XgramLaterDoneOpened	已開啟
+XgramLaterDoneTitle	已完成
+XgramLaterDoneUser	已完成
+XgramLaterDoneWoke	收到新訊息後恢復
+XgramLaterEditNote	編輯備註…
+XgramLaterEmpty	沒有稍後處理的項目
+XgramLaterEmptyHint	長按訊息並選擇「提醒我」，或從對話的選單中延後對話。時間到了，它們就會回到這裡。
+XgramLaterExact	準確的提醒時間
+XgramLaterExactAllowed	已允許
+XgramLaterExactBattery	已允許 · 請在電池設定中將 XGram 設為「無限制」
+XgramLaterExactNotAllowed	未允許：提醒可能會晚幾分鐘
+XgramLaterExactOffRow	未允許準確時間：提醒可能會晚幾分鐘
+XgramLaterFindInLater	 · 可在「稍後處理」中找到
+XgramLaterFollowUpAt	後續追蹤 · %1$s
+XgramLaterFollowUpSet	已設定後續追蹤 · 如果沒有回覆，%1$s 提醒
+XgramLaterHeader	稍後處理
+XgramLaterHintHidden	在那之前會從對話列表中隱藏。
+XgramLaterHintLocal	您會在這部裝置上收到通知。
+XgramLaterHintWakeAny	任何新訊息都會讓它提早回來。
+XgramLaterHintWakeToMe	傳給您的訊息會讓它提早回來。
+XgramLaterIfNoReplyBy	如果 %1$s 前沒有回覆
+XgramLaterIn1Hour	1 小時後
+XgramLaterIn20Min	20 分鐘後
+XgramLaterInChatReminder	提醒：%1$s
+XgramLaterMarkAllDone	將所有到期項目標示為完成
+XgramLaterMarkDone	標示為完成
+XgramLaterMarkedDone	已標示為完成
+XgramLaterNextWeek	下週，%1$s
+XgramLaterNoReply1d	如果 1 天內沒有回覆
+XgramLaterNoReply1w	如果 1 週內沒有回覆
+XgramLaterNoReply2m	如果 2 分鐘內沒有回覆（偵錯）
+XgramLaterNoReply3d	如果 3 天內沒有回覆
+XgramLaterNoteHint	關於什麼？
+XgramLaterNoteShown	備註：%1$s
+XgramLaterNoteTitle	新增備註
+XgramLaterNotifBack	延後結束
+XgramLaterNotifDone	完成
+XgramLaterNotifGeneric	您有一則提醒
+XgramLaterNotifNoReply	%1$s 還沒有回覆
+XgramLaterNotifOffRow	提醒通知已關閉
+XgramLaterNotifPromptReason	沒有通知權限，XGram 就無法告訴您提醒已到期。它仍會顯示在「稍後處理」中。
+XgramLaterNotifPromptTitle	允許提醒通知
+XgramLaterNotifReminder	提醒
+XgramLaterNotifSecret	關於私密對話中一則訊息的提醒
+XgramLaterNotifSnooze1h	延後 1 小時
+XgramLaterNotifSummary	%1$d 則提醒已到期
+XgramLaterNotifSummaryOne	1 則提醒已到期
+XgramLaterOpen	開啟
+XgramLaterPastTime	請選擇未來的時間
+XgramLaterRaise	恢復的對話移到上方
+XgramLaterRaiseSub	延後結束或提醒到期的對話，會排在置頂對話下方，直到您開啟它
+XgramLaterRemind	提醒我…
+XgramLaterRemindAgain	再次提醒…
+XgramLaterReminderAt	提醒 · %1$s
+XgramLaterRepliedAfter	%1$s後回覆
+XgramLaterRow	已延後
+XgramLaterRowClassic	已延後的對話
+XgramLaterRowHidden	已隱藏「已延後」列
+XgramLaterRowHiddenHint	可在「設定 › 通知與音效 › 互動與提醒」中重新開啟
+XgramLaterRowHide	隱藏這一列
+XgramLaterRowSetting	「已延後的對話」列
+XgramLaterRowSettingSub	在封存的對話下方以一列顯示已延後的對話
+XgramLaterRowSub	%1$s · 下一個 %2$s
+XgramLaterRowSubClassic	%1$s · 下一個在 %2$s
+XgramLaterRowUntilReply	直到對方回覆
+XgramLaterRowWakeAll	立即全部恢復
+XgramLaterSecDue	到期
+XgramLaterSecFollowUps	後續追蹤
+XgramLaterSecReminders	提醒
+XgramLaterSecSnoozed	已延後的對話
+XgramLaterSelfNo	「儲存的訊息」無法等待回覆
+XgramLaterSetFor	已設定提醒：%1$s
+XgramLaterSettings	稍後處理設定
+XgramLaterSheetChat	延後 %1$s
+XgramLaterSheetMessage	提醒我這則訊息
+XgramLaterSnooze	延後…
+XgramLaterSnoozeAgain	再次延後…
+XgramLaterSnoozeChat	延後對話…
+XgramLaterSnoozeShort	延後
+XgramLaterSnoozedUntil	延後至 %1$s
+XgramLaterSnoozedUntilMention	延後至有人提及您
+XgramLaterSnoozedUntilPost	延後至有新貼文
+XgramLaterSnoozedUntilReply	延後至對方回覆
+XgramLaterThisMorning	今天早上，%1$s
+XgramLaterTodayAt	今天，%1$s
+XgramLaterTomorrow	明天，%1$s
+XgramLaterTonight	今晚，%1$s
+XgramLaterTurnOn	開啟
+XgramLaterUnsnooze	取消延後
+XgramLaterUnsnoozeNow	立即取消延後
+XgramLaterUnsnoozed	已取消延後
+XgramLaterUntilMention	直到有人提及或回覆我
+XgramLaterUntilPost	直到有新貼文
+XgramLaterUntilReply	直到對方回覆
+XgramLaterUntilWrite	直到對方傳訊息給我
+XgramLaterWakeAny	有任何新訊息時
+XgramLaterWakeEarly	提早恢復已延後的對話
+XgramLaterWakeTimeOnly	僅在設定的時間
+XgramLaterWakeToMe	有傳給我的訊息時
+XgramLaterWakeToMeInfo	有傳給我的訊息時：私人訊息、提及和回覆。
+XgramLaterWakeToMeSub	私人訊息、提及和回覆
+XgramLaterXChatsSnoozed	已將 %1$s 延後至 %2$s
+XgramLaterXChatsSnoozedUntil	已延後 %1$s，直到對方傳訊息給您
+XgramLaterYesterdayAt	昨天，%1$s
+XgramLaterYou	您：%1$s
+XgramLayout	版面
+XgramLimitMessageWidth	限制訊息寬度
+XgramLimitMessageWidthSub	在寬螢幕上
+XgramLiveCaptions	即時字幕
+XgramLiveCaptionsSub	播放語音訊息時會展開文字，並隨著聲音逐字顯示
+XgramLoadingBlossoms	綻放
+XgramLoadingCookies	餅乾
+XgramLoadingFlowers	花朵
+XgramLoadingGeometry	幾何圖形
+XgramLoadingGhosts	幽靈
+XgramLoadingHearts	愛心
+XgramLoadingHexagons	六邊形
+XgramLoadingMaterial	Material
+XgramLoadingOutlines	外框
+XgramLoadingPixels	像素
+XgramLoadingShapes	載入圖形
+XgramLoadingSquares	方形
+XgramLoadingStars	星形
+XgramLoadingSurprise	驚喜
+XgramLoadingTwoCircles	圓形
+XgramLocalSpeechMic	請允許 XGram 使用麥克風，手機的語音辨識才能將語音轉為文字
+XgramLocalSpeechModel	正在下載您語言的語音模型，請在一分鐘後再試
+XgramLocalSpeechUnsupported	沒有 Telegram Premium，這部手機無法將語音轉為文字（需要 Android 13 以上版本）
+XgramLocalTime	當地時間
+XgramLocalTimeAhead	比您快 %1$s
+XgramLocalTimeAutomatic	自動
+XgramLocalTimeBehind	比您慢 %1$s
+XgramLocalTimeFor	顯示在 %1$s 的個人檔案上。只有您看得到。
+XgramLocalTimeFromPhone	當地時間，依電話號碼推算
+XgramLocalTimeHide	不顯示
+XgramLocalTimeHourMin	%1$d 小時 %2$d 分鐘
+XgramLocalTimeInfo	只有設定營業時間的商家，Telegram 才會提供時區。其他人的時區則依電話號碼所屬的國家推測，前提是您看得到號碼，或 Telegram 有提供國家資訊。
+XgramLocalTimeMin	%1$d 分鐘
+XgramLocalTimeNoResults	找不到結果
+XgramLocalTimePicked	當地時間，由您設定
+XgramLocalTimeSame	與您的時間相同
+XgramLocalTimeSearch	搜尋城市或國家
+XgramLocalTimeSet	設定當地時間
+XgramLocalTimeUnknown	無法得知：對方對您隱藏了電話號碼。請自行選擇時區。
+XgramLocalTimeUnknownCountry	無法得知：對方的國家有多個時區。請自行選擇。
+XgramLockButton	對話列表的鎖定按鈕
+XgramLockButtonInfo	點對話列表頂端的鎖頭即可立即鎖定 XGram。沒有它時，XGram 只會依「自動鎖定」上鎖。
+XgramLockButtonMoved	鎖定按鈕在「設定 › 對話列表 › 頂端按鈕」中。
+XgramLoginAppCodeOnly	這個號碼沒有登入任何 Telegram 應用程式嗎？Telegram 不會以簡訊傳送驗證碼給非官方應用程式，新帳號也必須先在官方 Telegram 應用程式中建立。完成後再從這裡登入，驗證碼就會傳到該應用程式。
+XgramLogsDetailed	詳細記錄
+XgramLogsDetailedOff	持續 24 小時。也會記錄訊息的文字和他人的名稱。可能會讓 XGram 變慢
+XgramLogsDetailedUntil	開啟至 %1$s
+XgramLogsDetailedUntilTomorrow	開啟至明天 %1$s
+XgramLogsInfo	不會自動傳送任何內容：「分享記錄檔」只會開啟分享面板。詳細記錄會在 24 小時後自動關閉。
+XgramLogsPreparing	正在準備記錄檔…
+XgramLogsSaveAction	儲存到「下載」
+XgramLogsSavedTo	已儲存到 %1$s
+XgramLogsShare	分享記錄檔
+XgramLogsShareAction	分享
+XgramLogsShareConfirmTdlib	這個檔案也包含 XGram 的 TDLib 記錄，其中有您訊息的文字，以及他人的名稱和電話號碼。
+XgramLogsShareConfirmText	記錄檔可能包含對話 ID 和名稱。請私下傳送，而且只傳給 XGram 管理員。
+XgramLogsShareConfirmTitle	要分享記錄檔嗎？
+XgramLogsShareFailed	無法建立記錄檔
+XgramLogsShareInfo	將記錄檔、當機報告和裝置資訊放在同一個檔案中
+XgramLogsShareSubject	XGram %1$s 記錄檔
+XgramLogsTestingJoin	@XGramTD 的成員可以使用更多測試工具。
+XgramLogsTestingLogIn	登入即可開啟 @%1$s。
+XgramLongTextFile	以檔案傳送（%1$s）
+XgramLongTextFileName	檔案名稱
+XgramLongTextFileNameHint	副檔名決定檔案類型，例如 .py、.sh 或 .txt
+XgramLongTextSplit	分成 %1$d 則訊息傳送
+XgramLongTextTitle	文字太長，無法放進一則訊息
+XgramLookDp	%1$d dp
+XgramLookEmojiInBubble	在氣泡中
+XgramLookTheme	主題
+XgramLyrics	歌詞
+XgramLyricsError	無法載入歌詞。點一下再試一次
+XgramLyricsFromFile	歌詞來自歌曲檔案
+XgramLyricsFromLrclib	歌詞來自 LRCLIB
+XgramLyricsInstrumental	這首歌是純音樂
+XgramLyricsLoading	正在尋找歌詞…
+XgramLyricsNoSong	播放歌曲即可查看歌詞
+XgramLyricsNotFound	找不到這首歌的歌詞
+XgramLyricsNotSynced	未與歌曲同步
+XgramLyricsPronunciation	發音
+XgramLyricsSameLanguage	歌詞已經是您的語言
+XgramLyricsTranslating	正在翻譯…
+XgramLyricsTranslation	翻譯
+XgramM3CallAgain	再次撥打
+XgramM3CallAnswer	接聽
+XgramM3CallBluetooth	Bluetooth
+XgramM3CallBranding	Telegram 通話
+XgramM3CallClose	關閉
+XgramM3CallDecline	拒接
+XgramM3CallEnd	結束通話
+XgramM3CallKey	加密金鑰
+XgramM3CallKeyShow	顯示加密金鑰
+XgramM3CallMessage	訊息
+XgramM3CallMute	靜音
+XgramM3CallSpeaker	擴音
+XgramM3CallSwipeHint	滑動以接聽或拒接
+XgramM3NewMessages	新訊息
+XgramM3PollAddOption	新增選項
+XgramM3PollRemoveOption	移除選項
+XgramM3PollReorderOption	拖曳以重新排序
+XgramM3TopicTabsOnSide	在側邊顯示話題
+XgramM3TopicTabsOnTop	在頂端顯示話題
+XgramM3W2MoreReactions	更多表情回應
+XgramM3eR4preSbActiveDevices	使用中的裝置
+XgramM3eR4preSbAttemptDetails	登入嘗試詳細資訊
+XgramM3eR4preSbFirstLogin	首次登入
+XgramM3eR4preSbIncomingCalls	來電
+XgramM3eR4preSbIncomplete	未完成的登入嘗試
+XgramM3eR4preSbIpAddress	IP 位址
+XgramM3eR4preSbLastActivity	上次活動
+XgramM3eR4preSbLoginAttempt	登入嘗試
+XgramM3eR4preSbOtherDevices	其他裝置
+XgramM3eR4preSbRemoveBirthday	移除生日
+XgramM3eR4preSbSecretChats	私密對話
+XgramM3eR4preSbSessionDetails	工作階段詳細資訊
+XgramM3eR4preSbTerminateAll	終止其他所有工作階段
+XgramM3eR4preSbThisDevice	這部裝置
+XgramM3eW2IconPackClassicInfo	外框圖示，選取時才填滿
+XgramMainAccount	帳號
+XgramMainAdvanced	進階
+XgramMainLanguage	語言與翻譯
+XgramMainNotifications	通知與音效
+XgramMainOff	關閉
+XgramMainPremium	Premium、星星與 Business
+XgramMarkAllTopicsRead	將所有話題標示為已讀
+XgramMarkTopicAsRead	標示為已讀
+XgramMatchIconPack	配合圖示包
+XgramMatchIconPackSub	大頭貼和載入圖形會使用它的形狀
+XgramMaterialYou	Material You
+XgramMaterialYouDay	Material You
+XgramMaterialYouExpressive	使用 Expressive 設計時一律開啟
+XgramMaterialYouInfo	日間和夜間主題會跟隨桌布的色彩。關閉後會恢復您先前的主題。
+XgramMaterialYouNight	Material You 夜間
+XgramMaterialYouSub	從桌布取色
+XgramMaterialYouUnavailable	Material You 需要 Android 12 以上版本
+XgramMediaCaption	說明文字
+XgramMediaPreview	依您的選擇顯示的媒體、語音訊息和連結
+XgramMentionComma	提及後加上逗號
+XgramMentionCommaSub	訊息以提及開頭時：「@name, 」
+XgramMenuEditButtons	頂端的按鈕
+XgramMenuEditDown	下移
+XgramMenuEditEmpty	將選項拖曳到這裡
+XgramMenuEditEmptyHidden	點眼睛圖示即可隱藏選項
+XgramMenuEditHidden	已隱藏
+XgramMenuEditHide	隱藏「%1$s」
+XgramMenuEditReset	重設這個選單
+XgramMenuEditResetAgain	再點一下即可重設這個選單
+XgramMenuEditShow	在選單中顯示「%1$s」
+XgramMenuEditShowHere	顯示「%1$s」
+XgramMenuEditSwitches	開關
+XgramMenuEditTitle	調整選單
+XgramMenuEditUp	上移
+XgramMenuFoldClosed	已收合
+XgramMenuFoldOpen	已展開
+XgramMenuHidden	已隱藏
+XgramMenuHiddenWithMore	隨「更多」一起隱藏
+XgramMenuInMenu	在選單中
+XgramMenuMoreKept	「更多」中有選項時就會顯示
+XgramMenuNameHiddenWithMore	%1$s · 隨「更多」一起隱藏
+XgramMenuNameMoreKept	%1$s · 其中有選項時就會顯示
+XgramMenuNameUnderMore	%1$s · 在「更多」中
+XgramMenuPreview	選單目前開啟的樣子
+XgramMenuRestrict	限制或移除成員
+XgramMenuStyle	選單
+XgramMenuStyleCompact	小型彈出選單
+XgramMenuStyleInfo	小型彈出選單會像 Telegram 一樣在您點選的項目旁開啟，並開啟「對話與訊息 › 對話中的選單 › 訊息選單」中的「彈出選單」，除非您已自行設定。確認視窗和附有說明的選單仍會使用底部面板。
+XgramMenuStyleSheets	底部面板
+XgramMenuTelegram	Telegram X
+XgramMenuUnderMore	在「更多」中
+XgramMenuXgram	XGram
+XgramMenusBars	選單與工具列
+XgramMenusBarsSub	彈出選單、毛玻璃效果、設定頁面
+XgramMenusBarsSubClassic	小型彈出選單、精簡選單
+XgramMenusBarsSubFrosted	彈出選單、精簡選單、毛玻璃效果
+XgramMenusBarsText1	太好了，到時見
+XgramMenusBarsText2	坐窗邊？
+XgramMenusBarsText3	老樣子
+XgramMergeCommunities	每個社群一列
+XgramMergeCommunitiesSub	與官方應用程式相同
+XgramMessageBox	輸入框
+XgramMessageBoxPage	輸入框與傳送
+XgramMessageBoxPageSub	按鈕、按 Enter 傳送、HD 相片、取消傳送、轉傳
+XgramMessageBoxPreview	依您的選擇顯示的輸入框
+XgramMessageDetails	詳細資訊
+XgramMessageMenu	訊息選單
+XgramMessageMenuIcons	頂端的按鈕
+XgramMessageMenuIconsSub	回覆、分享、置頂、編輯和複製排成一列
+XgramMessageMenuInfo	選擇長按訊息時要顯示哪些選項，拖曳選項的控點或長按選項即可變更順序。也可以在選單中長按任一選項，直接在那裡調整。將選項放到「更多」中，只要多點一下就能使用，選單也不會太擁擠。只適用於特定情況的選項（例如「立即傳送」或「停止投票」）一律會顯示並維持原位。
+XgramMessagePopup	彈出選單
+XgramMessagePopupInfo	在訊息旁顯示小型選單，上方則是表情回應，與 Telegram 相同
+XgramMessages	對話與訊息
+XgramMessagesBySender	此傳送者的訊息
+XgramMessagesSummary	輸入框、媒體、選單、手勢
+XgramMiniAppAllow	允許
+XgramMiniAppBiometryAsk	要允許 %1$s 使用您的指紋嗎？之後它就能要求您以指紋解鎖。
+XgramMiniAppBiometryOff	這個迷你應用程式無法要求您的指紋。
+XgramMiniAppBiometryOn	這個迷你應用程式可以要求您的指紋。
+XgramMiniAppBiometryTitle	解鎖 %1$s
+XgramMiniAppBiometryTurnOff	停止允許指紋
+XgramMiniAppBiometryTurnOn	允許指紋
+XgramMiniAppClose	關閉
+XgramMiniAppCloseAnyway	關閉
+XgramMiniAppCloseConfirm	要關閉這個迷你應用程式嗎？您所做的變更可能會遺失。
+XgramMiniAppDownload	要下載 %1$s 嗎？
+XgramMiniAppDownloadFailed	無法開始下載
+XgramMiniAppFailed	無法開啟這個迷你應用程式
+XgramMiniAppLocationAllow	允許
+XgramMiniAppLocationAsk	要允許 %1$s 查看您的位置嗎？
+XgramMiniAppLocationDeny	不允許
+XgramMiniAppNoPayments	尚未支援迷你應用程式中的付款
+XgramMiniAppPayStars	為 %1$s 付款：⭐ %2$d
+XgramMiniAppPayStarsYes	支付 ⭐ %1$d
+XgramMiniAppReload	重新載入
+XgramMiniAppSharePhone	%1$s 想取得您的電話號碼
+XgramMiniAppSharePhoneYes	分享我的電話號碼
+XgramMiniAppSubtitle	迷你應用程式
+XgramMiniAppWriteAccess	要允許 %1$s 傳送訊息給您嗎？
+XgramMoreReactions	更多表情回應
+XgramMsgImageCut	圖片只容納得下前 %1$d 則訊息
+XgramMsgImageFailed	無法製作圖片
+XgramMsgImageHideNames	隱藏名稱
+XgramMsgImageHideText	隱藏文字
+XgramMsgImageHideTimes	隱藏日期和時間
+XgramMsgImageMaking	正在製作圖片…
+XgramMsgImageNotAllowed	這些訊息無法以圖片分享
+XgramMsgImageSave	儲存
+XgramMsgImageSend	傳送到對話
+XgramMsgImageTitle	將訊息變成圖片
+XgramMuteFor	靜音 %1$s
+XgramMuteForever	永久靜音
+XgramMuteTopic	靜音
+XgramMyNotes	我的筆記
+XgramNameColor	名稱顏色
+XgramNameColorInfo	在所有 Telegram 應用程式中，您的名稱、回覆您訊息的引言和您的連結預覽都會顯示這個顏色。
+XgramNameColors	名稱與個人檔案顏色
+XgramNameColorsApply	套用
+XgramNameColorsFailed	無法儲存您的顏色，請稍後再試。
+XgramNameColorsPreviewOnline	上線
+XgramNameColorsPreviewReply	回覆您訊息的內容
+XgramNameColorsPreviewText	您的名稱看起來會像這樣
+XgramNameColorsSaved	您的顏色已儲存
+XgramNavAccountsManage	管理帳號
+XgramNavArrange	調整分頁
+XgramNavArrangeEmpty	點眼睛圖示即可隱藏分頁
+XgramNavBarClassicInfo	選擇 2 到 6 個分頁，並拖曳成您要的順序。「對話」一律會保留。長按導覽列的「設定」即可直接在那裡調整。
+XgramNavBarClassicOn	開啟：您選擇的分頁
+XgramNavBarFab	新對話按鈕
+XgramNavBarFabHidden	隱藏
+XgramNavBarFabHiddenSub	從「聯絡人」開始新對話
+XgramNavBarFabSide	在側邊
+XgramNavBarFabSideSub	在螢幕邊緣。導覽列隱藏時仍會保留。
+XgramNavBarFabWithBar	與導覽列一起
+XgramNavBarFabWithBarSub	與導覽列對齊，並一起隱藏
+XgramNavBarHideDrawer	隱藏側邊選單
+XgramNavBarHideDrawerInfo	側邊選單的項目會移到對話列表頂端的 ⋮ 選單，已是分頁的除外。長按您的大頭貼即可切換帳號。
+XgramNavBarHideDrawerInfoNoPhoto	側邊選單的項目會移到對話列表頂端的 ⋮ 選單，已是分頁的除外。「切換帳號」也在那裡。
+XgramNavBarHideDrawerSub	顯示導覽列時，不使用選單按鈕和邊緣滑動
+XgramNavBarInfo	最多 6 個分頁。「聯絡人」、「設定」和「個人檔案」會以分頁留在畫面上；「儲存的訊息」則會開啟對話。使用導覽列時，資料夾分頁會在頂端。長按導覽列的「設定」即可直接在那裡變更。
+XgramNavBarMadeRoom	已移除「%1$s」以騰出空間
+XgramNavBarMax	最多 6 個分頁
+XgramNavBarMin	至少 2 個分頁
+XgramNavBarOff	關閉
+XgramNavBarProfile	您的個人檔案
+XgramNavBarProfileButton	在旁邊
+XgramNavBarProfileInfo	點大頭貼可開啟個人檔案，長按則可切換帳號。
+XgramNavBarProfileInfoSwipe	點大頭貼可開啟個人檔案。長按可選擇帳號，向上或向下滑則切換到下一個或上一個帳號。
+XgramNavBarProfileOff	關閉
+XgramNavBarProfileTab	在導覽列中
+XgramNavBarReset	重設為預設版面
+XgramNavBarSavedSub	開啟這個對話
+XgramNavBarScroll	捲動時
+XgramNavBarScrollCollapse	收合
+XgramNavBarScrollCollapseInfo	向下捲動時導覽列會收合成目前的分頁，停在螢幕邊緣。點一下或向上捲動即可恢復。
+XgramNavBarScrollHide	隱藏
+XgramNavBarScrollHideInfo	向下捲動時導覽列會滑出畫面，向上捲動就會回來。
+XgramNavBarScrollShrink	縮小
+XgramNavBarScrollShrinkInfo	向下捲動時導覽列會縮小，只留下圖示，點一下仍可切換每個分頁。向上捲動就會恢復文字。
+XgramNavBarSettings	更多導覽列設定
+XgramNavBarStyle	導覽列顏色
+XgramNavBarStyleStandard	標準
+XgramNavBarStyleVibrant	鮮豔
+XgramNavBarSub	在手機和外螢幕的底部。寬視窗會維持使用側邊導覽列。
+XgramNavBarTabs	分頁
+XgramNavBarWithPhoto	%1$s + 您的大頭貼
+XgramNavExpand	展開導覽
+XgramNavGlide	滑動切換
+XgramNavGlideHold	在分頁間滑動切換
+XgramNavGlideSub	選取的分頁會以強調色亮起。手指沿著導覽列滑動，頁面就會跟著移動。
+XgramNavPhotoBeside	大頭貼在導覽列旁
+XgramNavProfileA11y	個人檔案，%1$s
+XgramNavProfileLabel	個人檔案
+XgramNavRailAccounts	帳號
+XgramNavRailAddAccount	新增帳號
+XgramNavRailCloseMenu	關閉導覽選單
+XgramNavRailInviteFriends	邀請朋友
+XgramNavRailMissed	%1$s，%2$s 通未接
+XgramNavRailNames	在圖示下方顯示名稱
+XgramNavRailNamesSub	空間足夠時顯示在側邊導覽列
+XgramNavRailNeedsExpressive	需要 Expressive 設計
+XgramNavRailNightMode	夜間模式
+XgramNavRailOpenMenu	開啟導覽選單
+XgramNavRailOption	側邊導覽列
+XgramNavRailOptionSub	寬螢幕時顯示在對話列表旁
+XgramNavRailSavedMessages	儲存的訊息
+XgramNavRailUnread	%1$s，%2$s 則未讀
+XgramNavRailUnreadMuted	%1$s，已靜音的對話有未讀訊息
+XgramNavResetTabs	重設分頁
+XgramNavResetTabsAgain	再點一下即可重設分頁
+XgramNavScrollCollapses	捲動時收合
+XgramNavScrollHides	捲動時隱藏
+XgramNavScrollShrinks	捲動時縮小
+XgramNavSwitchAccount	切換帳號
+XgramNavVibrant	鮮豔的顏色
+XgramNeedsAiTools	需要 Telegram AI 工具
+XgramNeedsGhostDontRead	需要開啟「隱藏已讀狀態」
+XgramNeedsGhostOffline	需要開啟「隱藏上線狀態」
+XgramNeedsNewerVersion	這則訊息需要較新版本的 XGram
+XgramNeedsSaveDeleted	需要開啟「保存已刪除的訊息」
+XgramNeedsSaveEdits	需要開啟「保存編輯紀錄」
+XgramNeedsTwoPane	需要雙欄版面
+XgramNetstatsOtherUsage	其他網路
+XgramNetworkCantConnect	無法連線到 Telegram
+XgramNetworkOffline	沒有網際網路連線
+XgramNetworkRetry	重試
+XgramNetworkSettings	設定
+XgramNewChatSideSub	在螢幕邊緣
+XgramNewSavedByChat	依對話分類的儲存訊息
+XgramNewTopic	新話題
+XgramNewYear	新年
+XgramNewYearColors	新年色彩
+XgramNewYearColorsSub	金色和午夜藍，到 1 月 7 日為止，之後會恢復您的色彩
+XgramNewYearThemes	新年主題
+XgramNightBlue	夜藍
+XgramNightDark	深色
+XgramNightFrom	深色開始
+XgramNightHalfDay	日
+XgramNightHalfNight	夜
+XgramNightLight	淺色
+XgramNightLimit	低於此亮度時使用深色
+XgramNightLook	深色外觀
+XgramNightLookMaterial	Material
+XgramNightNow	目前周圍的亮度：%1$s
+XgramNightPhone	系統
+XgramNightPreview	對話在白天與夜晚的樣子
+XgramNightSchedule	排程
+XgramNightSensor	光線感應器
+XgramNightSun	依日落與日出時間
+XgramNightSunBusy	正在尋找您的位置…
+XgramNightText1	一起吃晚餐？
+XgramNightText2	八點見
+XgramNightTo	結束
+XgramNightWhen	淺色或深色
+XgramNoLinkPreviews	傳送連結時不附預覽
+XgramNoLinkPreviewsSub	要加上預覽，請長按傳送按鈕並選擇「顯示連結預覽」
+XgramNoTopics	這裡還沒有話題
+XgramNoTopicsHint	在這個群組中建立的話題會顯示在這裡。
+XgramNone	無
+XgramNotSpam	不是垃圾訊息
+XgramNotSpamDone	已標示為非垃圾訊息
+XgramNotifBadgePreview	XGram 圖示和它的數字
+XgramNotifDelivery	通知的接收方式
+XgramNotifDeliveryPreview	通知傳到您手機的路徑
+XgramNotifEvents	聲音與事件
+XgramNotifEventsPreview	哪些事件會發出聲音或通知您
+XgramNotificationIcon	通知圖示
+XgramNotificationIconInfo	有新訊息時顯示在狀態列，與應用程式圖示分開設定。
+XgramNotificationIconTelegramX	Telegram X
+XgramNotificationIconXgram	XGram
+XgramNotificationsGuideCategoryLimit	由於系統的通知類別數量限制，**XGram** 無法顯示這個帳號的部分通知。\n\n請確認：\n• 已安裝所有系統更新\n• XGram 是最新版本\n• 系統設定中沒有限制通知。\n\n如果問題持續發生，請開啟「設定」，點版本，再點「分享記錄檔」，將檔案私下傳給 XGram 管理員（可以在 @XGramTD 的 Support 詢問該傳給誰）。
+XgramNotificationsGuideCategoryLimitErrorChat	由於系統的通知類別數量限制，**XGram** 無法顯示來自 %1$s 的部分通知。\n\n請確認：\n• 已安裝所有系統更新\n• XGram 是最新版本\n• 系統設定中沒有限制通知。\n\n如果問題持續發生，請開啟「設定」，點版本，再點「分享記錄檔」，將檔案私下傳給 XGram 管理員（可以在 @XGramTD 的 Support 詢問該傳給誰）。
+XgramNotificationsGuideError	由於不明的系統錯誤，**XGram** 無法顯示這個帳號的部分通知。\n\n請確認：\n• 已安裝所有系統更新\n• XGram 是最新版本\n• 系統設定中沒有限制通知。\n\n如果問題持續發生，請開啟「設定」，點版本，再點「分享記錄檔」，將檔案私下傳給 XGram 管理員（可以在 @XGramTD 的 Support 詢問該傳給誰）。
+XgramNotificationsGuideErrorChat	由於不明的系統錯誤，**XGram** 無法顯示來自 %1$s 的部分通知。\n\n請確認：\n• 已安裝所有系統更新\n• XGram 是最新版本\n• 系統設定中沒有限制通知。\n\n如果問題持續發生，請開啟「設定」，點版本，再點「分享記錄檔」，將檔案私下傳給 XGram 管理員（可以在 @XGramTD 的 Support 詢問該傳給誰）。
+XgramNotificationsPreview	來自使用者、群組和頻道的通知
+XgramOpenApp	開啟
+XgramOpenBeside	並排開啟連結
+XgramOpenBesideSub	使用分割畫面
+XgramOpenCommunity	開啟社群
+XgramOpenInOfficialApp	XGram 尚未支援
+XgramOrderCustom	自訂順序
+XgramOrderDefault	預設
+XgramPacksAll	全選
+XgramPacksArchiveConfirm	要封存 %1$s 嗎？您可以從「已封存」分頁還原。
+XgramPacksArchiveMasksConfirm	要封存 %1$s 嗎？您可以從「面具」分頁的最下方還原。
+XgramPacksArchived	已封存：%1$s
+XgramPacksDeleteConfirm	要移除 %1$s 嗎？之後要再使用，必須重新尋找並新增。
+XgramPacksNone	清除選取
+XgramPacksRemoved	已移除：%1$s
+XgramPacksRestored	已還原：%1$s
+XgramPacksSelect	選取貼圖包
+XgramPacksSelectInfo	點選您要的貼圖包，再用上方的按鈕封存或移除。「分享連結」和「存成 ZIP」在旁邊的選單中。
+XgramPacksSelectInfoArchived	點選您要的貼圖包，再用上方的按鈕還原或移除。「分享連結」和「存成 ZIP」在旁邊的選單中。
+XgramPacksShare	分享連結
+XgramPaid	付費
+XgramPaidConfirm	%1$s 會對訊息收取星星。要以 ⭐ %3$d 傳送 %2$d 則訊息嗎？
+XgramPaidMediaHint	解鎖需要 1 到 %1$d 顆星星
+XgramPaidMediaItem	設定價格
+XgramPaidMediaSend	傳送
+XgramPaidMediaTitle	星星價格
+XgramPaidNoStars	星星不足。請在官方 Telegram 應用程式中購買星星。
+XgramPaidNotAllowed	Telegram 尚未允許這個帳號對訊息收費。
+XgramPaidOfficialApp	這則貼文只能在官方 Telegram 應用程式中購買。
+XgramPaidPlaceholder	傳送訊息需 ⭐ %1$d
+XgramPaidPriceHeader	設定每則訊息的價格
+XgramPaidPriceHint	您會獲得每筆費用的 %1$s%%。您的聯絡人不需要付費。
+XgramPaidPriceInputHint	星星數量，1 到 %1$s
+XgramPaidPriceTitle	每則訊息的價格
+XgramPaidReactionInfo	傳送星星來支持這則貼文。星星無法收回。
+XgramPaidReactionSend	傳送 %1$d ⭐
+XgramPaidSend	支付 ⭐ %1$d 並傳送
+XgramPaidSendNoAsk	支付，並且不再於這個對話中詢問
+XgramPaidStarsMany	%1$s 顆星星
+XgramPaidStarsOne	1 顆星星
+XgramPaidUnlock	⭐ 以 %1$s 解鎖
+XgramPaidUnlockConfirm	要以 %1$s 顆星星解鎖這則貼文嗎？
+XgramPaneInfo	拖曳對話列表和對話之間線上的控點，即可變更寬度。XGram 會記住您設定的寬度；在控點上點兩下可恢復一般寬度。
+XgramPaneInfoEven	「平均分割」會讓對話列表和對話各占一半螢幕。關閉後即可拖曳中間線上的控點來設定寬度。
+XgramPaneResizable	調整欄寬
+XgramPaneResizableEven	開啟「平均分割」時不適用
+XgramPaneResizableSub	拖曳兩欄之間的控點
+XgramPaneSplitEvenly	平均分割
+XgramPaneSplitEvenlySub	各占一半螢幕，以摺疊處為界
+XgramPartyHat	派對帽
+XgramPartyHatSub	戴在您的大頭貼上，到 1 月 7 日為止
+XgramPeerIdJoined	%1$s，約於 %2$s 加入
+XgramPeopleCount	%1$d 人
+XgramPeopleCountOne	1 人
+XgramPhoneHidden	已隱藏
+XgramPhotoCopied	相片已複製到剪貼簿
+XgramPhotoCopyFailed	無法複製這張相片
+XgramPhotosHd	以 HD 傳送相片
+XgramPhotosHdSub	最高 2560 px，而非 1280：更清晰，檔案約為三倍大
+XgramPickCount	已選取：%1$s。點一下顯示
+XgramPickThis	傳送這個
+XgramPicturesAdd	加入訊息
+XgramPicturesMore	新增更多相片或影片
+XgramPicturesPhoto	第 %1$s 張相片，共 %2$s 張。點一下可編輯，長按可移動。
+XgramPicturesVideo	第 %1$s 部影片，共 %2$s 部。點一下可編輯，長按可移動。
+XgramPinTopic	置頂
+XgramPipCameraOff	關閉相機
+XgramPipCameraOn	開啟相機
+XgramPipEndCall	結束通話
+XgramPlainTimeBottom	時間顯示在底部
+XgramPlainTimeBottomSub	沒有氣泡時（頻道）：每則貼文的時間和觀看次數顯示在右下角。關閉時：顯示在頂端的名稱旁
+XgramPlayEffect	播放特效
+XgramPlayerLyrics	音樂播放器中的歌詞
+XgramPlayerLyricsInfo	如果歌曲檔案內含歌詞就會直接使用，否則會從免費歌詞庫 LRCLIB（lrclib.net）取得。只會傳送歌曲的演出者、歌名和長度。
+XgramPlayerLyricsSub	播放器中的「歌詞」按鈕會隨歌曲同步顯示歌詞
+XgramPollAddOption	新增選項
+XgramPollOptionHint	選項
+XgramPopupNoViewers	還沒有人
+XgramPopupReadPending	已讀
+XgramPopupViewers	看過的人
+XgramPopupViewersCount	%1$d 人看過
+XgramPostSearchExceeded	免費貼文搜尋次數已用完。%1$s後可再使用
+XgramPostSearchExceededSoon	免費貼文搜尋次數已用完，請稍後再試
+XgramPostSearchHoursMinutes	%1$d 小時 %2$d 分鐘
+XgramPostSearchLeft	今天的免費貼文搜尋還剩 %1$d 次，共 %2$d 次
+XgramPostSearchMinutes	%1$d 分鐘
+XgramPostSearchType	輸入要尋找的內容，再點地球圖示搜尋公開頻道的貼文
+XgramPreferIpv6	優先使用 IPv6
+XgramPreferIpv6Sub	可用時
+XgramPremium	Telegram Premium
+XgramPremiumActive	使用中
+XgramPremiumArchive	非聯絡人的新對話
+XgramPremiumArchiveOff	留在對話列表
+XgramPremiumArchiveOn	封存並靜音
+XgramPremiumBoostFree	未使用的加成
+XgramPremiumBoostMoveAt	%1$s 可以移動
+XgramPremiumBoostUntil	至 %1$s
+XgramPremiumBoosts	我的加成
+XgramPremiumBoostsInfo	Premium 提供可用於頻道和群組的加成。從頻道或群組的個人檔案為它加成；等待期結束後，加成可以移到其他對話。
+XgramPremiumBusiness	Telegram Business
+XgramPremiumBusinessInfo	快速回覆、問候與離開訊息、營業時間、位置、開場介紹、對話連結、聊天機器人
+XgramPremiumChats	對話
+XgramPremiumEmojiStatus	表情符號狀態
+XgramPremiumEmojiStatusNone	無
+XgramPremiumEmojiStatusSet	已設定
+XgramPremiumEmojiStatusUntil	已設定，至 %1$s
+XgramPremiumFeatureAccentColor	名稱與個人檔案顏色
+XgramPremiumFeatureAccentColorWhere	上方的「名稱與個人檔案顏色」
+XgramPremiumFeatureAdvancedChatManagement	對話管理
+XgramPremiumFeatureAdvancedChatManagementWhere	上方的「對話資料夾」和「非聯絡人的新對話」
+XgramPremiumFeatureAnimatedProfilePhoto	影片大頭貼
+XgramPremiumFeatureAnimatedProfilePhotoWhere	在「設定」中點您的大頭貼 → 使用影片（或使用表情符號）
+XgramPremiumFeatureAppIcons	應用程式圖示
+XgramPremiumFeatureAppIconsWhere	XGram 自己的圖示在「外觀」中，所有人都能使用
+XgramPremiumFeatureBackgroundForBoth	雙方共用的背景
+XgramPremiumFeatureBackgroundForBothWhere	對方的個人檔案 → 更多 → 設定背景 → 為我和對方設定
+XgramPremiumFeatureBusiness	Telegram Business
+XgramPremiumFeatureBusinessWhere	上方的「Telegram Business」
+XgramPremiumFeatureChatBoost	加成
+XgramPremiumFeatureChatBoostWhere	頻道的個人檔案 → 加成
+XgramPremiumFeatureChecklists	待辦清單
+XgramPremiumFeatureChecklistsWhere	附件 → 投票 → 待辦清單
+XgramPremiumFeatureCustomEmoji	自訂表情符號
+XgramPremiumFeatureCustomEmojiWhere	表情符號面板
+XgramPremiumFeatureDisabledAds	無廣告
+XgramPremiumFeatureDisabledAdsWhere	上方的「無廣告」
+XgramPremiumFeatureEmojiStatus	表情符號狀態
+XgramPremiumFeatureEmojiStatusWhere	上方的「表情符號狀態」
+XgramPremiumFeatureForumTopicIcon	話題圖示
+XgramPremiumFeatureForumTopicIconWhere	建立或編輯話題時
+XgramPremiumFeatureImprovedDownloadSpeed	更快的下載速度
+XgramPremiumFeatureImprovedDownloadSpeedWhere	自動生效
+XgramPremiumFeatureIncreasedLimits	加倍的上限
+XgramPremiumFeatureIncreasedLimitsWhere	上方的「您的上限」
+XgramPremiumFeatureIncreasedUploadFileSize	上傳 4 GB 檔案
+XgramPremiumFeatureIncreasedUploadFileSizeWhere	自動生效
+XgramPremiumFeatureLastSeenTimes	上次上線時間
+XgramPremiumFeatureLastSeenTimesWhere	上方的「上次上線與已讀時間」
+XgramPremiumFeatureMessageEffects	訊息特效
+XgramPremiumFeatureMessageEffectsWhere	在私人對話中，長按傳送按鈕 → 以特效傳送
+XgramPremiumFeatureMessagePrivacy	訊息隱私
+XgramPremiumFeatureMessagePrivacyWhere	上方的「誰可以傳訊息給您」
+XgramPremiumFeaturePaidMessages	付費訊息
+XgramPremiumFeaturePaidMessagesWhere	上方的「誰可以傳訊息給您」→ 訊息收費
+XgramPremiumFeatureProfileBadge	Premium 徽章
+XgramPremiumFeatureProfileBadgeWhere	自動顯示在您的名稱旁
+XgramPremiumFeatureProtectPrivateChatContent	受保護的私人對話
+XgramPremiumFeatureProtectPrivateChatContentWhere	對方的個人檔案 → 更多 → 停用分享
+XgramPremiumFeatureRealTimeChatTranslation	對話翻譯
+XgramPremiumFeatureRealTimeChatTranslationWhere	上方的「翻譯」
+XgramPremiumFeatureRichMessages	圖文訊息
+XgramPremiumFeatureSavedMessagesTags	「儲存的訊息」標籤
+XgramPremiumFeatureSavedMessagesTagsWhere	上方的「儲存的訊息」標籤
+XgramPremiumFeatureTextComposition	AI 寫作
+XgramPremiumFeatureTextCompositionWhere	長按傳送按鈕 → AI 編輯器
+XgramPremiumFeatureUniqueReactions	更多表情回應
+XgramPremiumFeatureUniqueReactionsWhere	長按訊息
+XgramPremiumFeatureUniqueStickers	Premium 貼圖
+XgramPremiumFeatureUniqueStickersWhere	貼圖面板
+XgramPremiumFeatureUpgradedStories	升級版限時動態
+XgramPremiumFeatureVoiceRecognition	語音轉文字
+XgramPremiumFeatureVoiceRecognitionWhere	語音訊息上的 →A 按鈕（或長按影片訊息 → 轉為文字）
+XgramPremiumFolderTags	資料夾標籤
+XgramPremiumFolderTagsInfo	在對話列表中以彩色標籤顯示每個對話所屬的資料夾
+XgramPremiumFolders	對話資料夾
+XgramPremiumFoldersInfo	更多資料夾、各自的標籤顏色，「所有對話」也能放在任何位置
+XgramPremiumGiftButton	顯示禮物按鈕
+XgramPremiumGiftButtonInfo	在您與他人對話的輸入框中顯示禮物按鈕
+XgramPremiumGifts	禮物
+XgramPremiumGiftsInfo	關閉某一種後，其他人就無法傳送給您。選擇接受哪些禮物需要 Telegram Premium。
+XgramPremiumInactive	未訂閱
+XgramPremiumInactiveInfo	請在官方 Telegram 應用程式中訂閱。Premium 啟用後，這裡的所有功能都能立即在 XGram 使用。
+XgramPremiumIncluded	Premium 包含的功能
+XgramPremiumIncludedInfo	各項功能在 XGram 的位置。「目前僅限官方應用程式」：XGram 還沒有這項功能。
+XgramPremiumLimitActiveStoryCount	顯示中的限時動態
+XgramPremiumLimitBioLength	自我介紹長度
+XgramPremiumLimitCaptionLength	說明文字長度
+XgramPremiumLimitChatFolderChosenChatCount	每個資料夾的對話數
+XgramPremiumLimitChatFolderCount	對話資料夾
+XgramPremiumLimitChatFolderInviteLinkCount	資料夾的邀請連結
+XgramPremiumLimitCreatedPublicChatCount	您擁有的公開連結
+XgramPremiumLimitCustomTextCompositionStyleCount	您的 AI 寫作風格
+XgramPremiumLimitFavoriteStickerCount	最愛的貼圖
+XgramPremiumLimitFree	%1$s（Premium：%2$s）
+XgramPremiumLimitMessageTextLength	訊息長度
+XgramPremiumLimitMonthlyPostedStoryCount	每月限時動態
+XgramPremiumLimitOwnedBotCount	您擁有的機器人
+XgramPremiumLimitPinnedArchivedChatCount	封存中的置頂對話
+XgramPremiumLimitPinnedChatCount	置頂對話
+XgramPremiumLimitPinnedSavedMessagesTopicCount	「儲存的訊息」中的置頂對話
+XgramPremiumLimitSavedAnimationCount	儲存的 GIF
+XgramPremiumLimitShareableChatFolderCount	分享的資料夾
+XgramPremiumLimitSimilarChatCount	顯示的類似頻道
+XgramPremiumLimitStoryCaptionLength	限時動態說明文字長度
+XgramPremiumLimitStorySuggestedReactionAreaCount	限時動態上的表情回應
+XgramPremiumLimitSupergroupCount	可加入的群組和頻道
+XgramPremiumLimitWeeklyPostedStoryCount	每週限時動態
+XgramPremiumLimitYours	%1$s（免費版：%2$s）
+XgramPremiumLimits	您的上限
+XgramPremiumLimitsInfo	Telegram 會自動為 Premium 帳號提高這些上限。
+XgramPremiumMessageContacts	聯絡人和 Premium 使用者
+XgramPremiumMessageEverybody	所有人
+XgramPremiumMessagePaid	付費：%1$s
+XgramPremiumNeeds	需要 Telegram Premium
+XgramPremiumNoAds	無廣告
+XgramPremiumNoAdsInfo	在每部裝置上關閉這個帳號的贊助訊息（XGram 本來就會在這裡隱藏它們）
+XgramPremiumOfficialOnly	目前僅限官方應用程式
+XgramPremiumPrivacy	隱私
+XgramPremiumProfile	個人檔案
+XgramPremiumReadTime	上次上線與已讀時間
+XgramPremiumReadTimeHidden	您的已讀時間已隱藏
+XgramPremiumReadTimeShown	您的已讀時間會顯示
+XgramPremiumRedeem	兌換禮物碼
+XgramPremiumRedeemCheck	檢查
+XgramPremiumRedeemHint	禮物碼
+XgramPremiumRedeemInfo	先顯示禮物碼的內容，再套用
+XgramPremiumRedeemInvalid	這個禮物碼無效
+XgramPremiumSavedTags	「儲存的訊息」標籤
+XgramPremiumSavedTagsInfo	用表情回應為儲存的訊息加上標籤，再依標籤篩選
+XgramPremiumSummaryActive	使用中：您的 Premium 功能集中在這裡
+XgramPremiumSummaryInactive	Premium 增加了什麼，以及在 XGram 的哪裡
+XgramPremiumTranslation	翻譯
+XgramPremiumTranslationInfo	邊讀邊翻譯整個對話
+XgramPremiumVoice	語音與影片訊息
+XgramPremiumVoiceInfo	誰可以傳送給您
+XgramPremiumWhoCanMessage	誰可以傳訊息給您
+XgramPreviewAd	超便宜機票，立即訂購
+XgramPreviewAsk	八點吃晚餐？
+XgramPreviewAtEar	貼近耳朵時使用聽筒
+XgramPreviewBefore	七點吃晚餐？
+XgramPreviewBio	多半在湖邊
+XgramPreviewBlocked	人人都有免費代幣！
+XgramPreviewBlockedName	Max
+XgramPreviewCallAsk	要打給 %1$s 嗎？
+XgramPreviewCaption	今天早上從湖邊小屋望出去的景色，起霧之前
+XgramPreviewCapture	內容擷取
+XgramPreviewChannel	城市指南
+XgramPreviewChatShared	分享了對話
+XgramPreviewCommunity	讀書會
+XgramPreviewCommunityChats	一般、聚會和另外 2 個
+XgramPreviewCommunityOne	讀書會：一般
+XgramPreviewCommunityText	下次是星期五嗎？
+XgramPreviewCommunityTwo	讀書會：聚會
+XgramPreviewContacts	聯絡人看到的
+XgramPreviewDeleted	先別告訴 Leo
+XgramPreviewEarpiece	聽筒
+XgramPreviewFetched	XGram 也會自行檢查
+XgramPreviewFreeByLink	使用這個連結可免費傳訊息
+XgramPreviewGeneralHidden	隱藏了「一般」話題
+XgramPreviewGeneralShown	顯示了「一般」話題
+XgramPreviewGlitchy	有點不對勁
+XgramPreviewGrace	之後有 %1$s可以回應
+XgramPreviewHiddenAd	已隱藏：廣告
+XgramPreviewHiddenBlocked	已隱藏：您封鎖的使用者
+XgramPreviewHiddenPerson	已隱藏：您隱藏的使用者
+XgramPreviewHiddenWord	已隱藏：您過濾的字詞
+XgramPreviewHold	長按
+XgramPreviewInFolder	在資料夾中，有新訊息
+XgramPreviewJoined	加入 Telegram 了
+XgramPreviewKeyboardOff	鍵盤不會學習任何內容
+XgramPreviewKeyboardOn	鍵盤會學習您的用字
+XgramPreviewKeyword	門票
+XgramPreviewKeywordAsk	Leo：有人要星期五的##嗎？
+XgramPreviewKeywordOff	已靜音的對話保持安靜
+XgramPreviewKeywordPost	關於##的大小事
+XgramPreviewLink	湖邊小屋
+XgramPreviewLinkText	房間、小船和早餐
+XgramPreviewLove	愛
+XgramPreviewLyrics	陽光穿過了薄霧
+XgramPreviewMessagePrice	變更了訊息的價格
+XgramPreviewMobile	行動數據
+XgramPreviewMuted	已靜音的對話
+XgramPreviewNewOwner	%1$s 是新的擁有者
+XgramPreviewNextChannel	下一個頻道
+XgramPreviewOnceGone	看一次就消失
+XgramPreviewOnceKept	圖庫中有副本
+XgramPreviewOther	Leo
+XgramPreviewOwnerLeft	擁有者已離開
+XgramPreviewPack	快樂小鴨
+XgramPreviewPassword	Wi-Fi：sunflower22
+XgramPreviewPerson	有人在嗎？？
+XgramPreviewPersonName	Kim
+XgramPreviewPhone	您的手機
+XgramPreviewPlaces	地點
+XgramPreviewPollOptionAdded	新增了投票選項
+XgramPreviewPollOptionDeleted	移除了投票選項
+XgramPreviewPost	夜市這個週末回來了
+XgramPreviewProtected	受保護的對話
+XgramPreviewReadOnSend	回覆後才顯示已讀
+XgramPreviewReceipt	收據，咖啡機
+XgramPreviewReceipts	收據
+XgramPreviewRinging	正在打電話給您
+XgramPreviewRoaming	漫遊
+XgramPreviewScheduled	您的排程訊息已傳送
+XgramPreviewScreenshot	螢幕截圖
+XgramPreviewSecretHidden	新訊息
+XgramPreviewSecretShown	Emma：新的私密訊息
+XgramPreviewSeenHere	上次上線：今天 9:12
+XgramPreviewSharingOff	停用了分享
+XgramPreviewSharingOn	啟用了分享
+XgramPreviewSharingRequested	請求啟用分享
+XgramPreviewSong	湖畔的早晨
+XgramPreviewSpeaker	擴音器
+XgramPreviewStarsRefunded	退還了星星
+XgramPreviewStoryAsk	看限時動態前先詢問
+XgramPreviewStoryHidden	沒有觀看紀錄
+XgramPreviewStorySeen	看過您的限時動態
+XgramPreviewStranger	未知號碼
+XgramPreviewStrangers	陌生人看到的
+XgramPreviewSuggestBirthday	建議了生日
+XgramPreviewSuggestPhoto	建議了大頭貼
+XgramPreviewTap	點一下
+XgramPreviewTasksAdded	在待辦清單中新增了待辦事項
+XgramPreviewTasksDone	更新了待辦清單
+XgramPreviewThey	對方看到的
+XgramPreviewTopicClosed	關閉了話題
+XgramPreviewTopicCreated	建立了話題 %1$s
+XgramPreviewTopicIcon	變更了話題圖示
+XgramPreviewTopicRenamed	將話題重新命名為 %1$s
+XgramPreviewTopicReopened	重新開啟了話題
+XgramPreviewTranslateTo	翻譯成%1$s
+XgramPreviewTyped	太好了
+XgramPreviewUnmuted	未靜音，有新訊息
+XgramPreviewUsersShared	分享了聯絡人
+XgramPreviewWallpaper	變更了對話背景
+XgramPreviewWifi	Wi-Fi
+XgramPreviewWord	最後機會，手機等您來拿
+XgramPreviewWordName	Nora
+XgramPreviewYou	您
+XgramPreviewYouRead	您已讀
+XgramPrivacyAccount	聯絡人與帳號
+XgramPrivacyDevicePreview	受保護的對話和您在這部手機上的個人檔案
+XgramPrivacyInfo	這些設定只適用於這部裝置。
+XgramPrivacyRules	誰可以看到並聯絡您
+XgramPrivacyRulesPreview	您的個人檔案在陌生人與聯絡人眼中的樣子
+XgramPrivacySummary	已讀、輸入、上線狀態、傳送
+XgramProfileColor	個人檔案顏色
+XgramProfileColorInfo	在官方 Telegram 應用程式中，您個人檔案的頂端會顯示這個顏色。
+XgramProfileColorNone	無顏色
+XgramProfileLocalTime	個人檔案中的當地時間
+XgramProfileLocalTimeSub	對方所在地目前的時間（已知或由您設定時）
+XgramProfileMenu	個人檔案選單
+XgramProfileMenuInfo	使用者、群組或頻道頁面的 ⋮ 選單要顯示哪些選項，以及順序。也可以在選單中長按任一選項，直接在那裡調整。您沒有移動過的選項，只有在選單太長時才會收進「更多」。
+XgramProfileMusic	個人檔案音樂
+XgramProfileMusicAddFromPhone	從手機新增
+XgramProfileMusicAddHint	新增歌曲
+XgramProfileMusicAddOption	加到個人檔案
+XgramProfileMusicAddSave	新增
+XgramProfileMusicAddTitle	加到個人檔案
+XgramProfileMusicAdded	已加到您的個人檔案
+XgramProfileMusicArtist	演出者
+XgramProfileMusicDownload	儲存到「音樂」
+XgramProfileMusicDownloading	正在下載歌曲…
+XgramProfileMusicEdit	編輯歌曲
+XgramProfileMusicEmpty	您的個人檔案還沒有歌曲。
+XgramProfileMusicFailed	個人檔案音樂發生問題，請再試一次。
+XgramProfileMusicHowToAdd	從手機新增歌曲，或在任何對話中長按音訊檔案，再點「加到個人檔案」。
+XgramProfileMusicMore	%1$s 的選項
+XgramProfileMusicNone	這個個人檔案沒有歌曲。
+XgramProfileMusicNoneSelf	您的個人檔案還沒有歌曲。在任何對話中長按音訊檔案，再點「加到個人檔案」。
+XgramProfileMusicPlay	播放
+XgramProfileMusicPlayAll	全部播放
+XgramProfileMusicRemove	從個人檔案移除
+XgramProfileMusicSaved	歌曲已更新
+XgramProfileMusicSaving	正在儲存歌曲…
+XgramProfileMusicShuffle	隨機播放
+XgramProfileMusicSong	1 首歌曲
+XgramProfileMusicSongName	歌名
+XgramProfileMusicSongs	%1$d 首歌曲
+XgramProfileMusicUnreadable	無法讀取這個音訊檔案。
+XgramProfileMusicUploading	正在將歌曲加到您的個人檔案…
+XgramProfileTab	預設的個人檔案分頁
+XgramProfileTabFiles	檔案
+XgramProfileTabFirst	第一個分頁
+XgramProfileTabGifs	GIF
+XgramProfileTabInfo	開啟個人檔案的共享媒體時顯示的分頁。如果個人檔案沒有這個分頁，就會開啟第一個分頁。
+XgramProfileTabLinks	連結
+XgramProfileTabMedia	媒體
+XgramProfileTabMusic	音樂
+XgramProfileTabVoice	語音訊息
+XgramProgressCreateGroup	正在建立群組…
+XgramProxyAutoInfo	訂閱最多每 6 小時更新一次：會加入新的代理伺服器，並移除列表中不再提供的項目（目前連線的除外）。
+XgramProxyAutoSort	自動依延遲排序
+XgramProxyCheck	檢查是否可用
+XgramProxyCheckFailed	沒有回應。點一下再試一次
+XgramProxyCheckWorks	可用，%1$d 毫秒
+XgramProxyFastest	連線到最快的代理伺服器
+XgramProxyFastestChecking	正在檢查所有代理伺服器…
+XgramProxyFastestDone	已連線到 %1$s（%2$d 毫秒）
+XgramProxyFastestNone	沒有代理伺服器回應
+XgramProxyOffMobile	使用行動數據時
+XgramProxyOffVpn	使用 VPN 時
+XgramProxyOffWifi	使用 Wi-Fi 時
+XgramProxyRules	關閉代理伺服器
+XgramProxyRulesInfo	規則不再適用時，代理伺服器會重新開啟。
+XgramProxyRulesNoProxy	還沒有設定代理伺服器。在上方新增後，這些規則才會套用。
+XgramProxySub	訂閱連結
+XgramProxySubAdd	新增訂閱連結
+XgramProxySubAuto	自動更新訂閱
+XgramProxySubBadLink	請輸入以 https:// 開頭的連結
+XgramProxySubDone	已新增 %1$d 個代理伺服器，%2$d 個已在列表中（%3$s）
+XgramProxySubFailed	無法載入 %1$s
+XgramProxySubHint	https://…
+XgramProxySubImport	匯入
+XgramProxySubInfo	訂閱連結可以一次加入列表中的所有代理伺服器。「更新訂閱」會重新取得列表並加入新的代理伺服器。
+XgramProxySubLoading	正在載入代理伺服器…
+XgramProxySubNone	在 %1$s 中找不到代理伺服器
+XgramProxySubRemove	移除 %1$s
+XgramProxySubRemoved	訂閱已移除。其中的代理伺服器仍會留在列表中。
+XgramProxySubUpdate	更新訂閱
+XgramPullLoading	正在尋找未讀…
+XgramPullNextChannel	向上滑動前往下一個未讀頻道
+XgramPullNextTopic	向上滑動前往下一個未讀話題
+XgramPullNoChannels	沒有未讀頻道
+XgramPullNoTopics	沒有未讀話題
+XgramPullRelease	放開即可前往下一個未讀頻道
+XgramPullReleaseTopic	放開即可前往下一個未讀話題
+XgramPullToNext	上拉前往下一個頻道
+XgramPullToNextSub	在頻道底部
+XgramPureBlack	純黑
+XgramPushNoToken	還沒有推播權杖
+XgramPushRegisterAgain	重新註冊
+XgramPushRegistered	已註冊。請傳送一則測試訊息給自己
+XgramPushRegistering	正在向 Telegram 註冊…
+XgramQrCode	QR 碼
+XgramQrPicture	選擇圖片
+XgramQrPictureLogin	請用相機掃描這個 QR 碼
+XgramQrPictureLoginInfo	這張圖片是登入用的 QR 碼，會讓其他裝置登入您的帳號，因此 XGram 只接受以相機掃描。如果是別人傳給您的，對方可能正試圖登入您的帳號。
+XgramQrPictureNone	在這張圖片中找不到 QR 碼
+XgramQrPictureOther	這個 QR 碼不是 Telegram 連結
+XgramQuickDataSaver	數據節省模式
+XgramQuickFolderTabs	資料夾分頁
+XgramQuickFrost	毛玻璃效果
+XgramQuickGhost	幽靈模式
+XgramQuickHelp	可以輸入什麼
+XgramQuickHelpBases	整數：decimal、hex、binary、octal。也可以從 0xff、0b1010 和 0o17 換算
+XgramQuickHelpCodes	三個字母的代碼：USD、EUR、GBP、SAR、AED、PKR、INR 以及另外約 150 種
+XgramQuickHelpCurrency	貨幣
+XgramQuickHelpCurrencyInfo	不需要 =。取得匯率需要網路，每天最多一次。您輸入的金額絕不會離開手機。
+XgramQuickHelpData	資料量：bits、bytes、KB、MB、GB、TB、PB、KiB、MiB、GiB、TiB、kbit、Mbit、Gbit
+XgramQuickHelpDuration	時間：ms、seconds、minutes、hours、days、weeks、months、years
+XgramQuickHelpFunctions	%1$s\n還有 cbrt、abs、round、floor、ceil、ln、log、log2、exp、sin、cos、tan、asin、acos、atan、pi 和 e
+XgramQuickHelpInfo	在輸入框中輸入以下任何內容，答案就會顯示在上方：點答案可放進訊息，點 × 可隱藏。
+XgramQuickHelpLength	長度：mm、cm、m、km、inches、feet、yards、miles、nautical miles
+XgramQuickHelpNames	名稱：dollar、euro、pound、riyal、dirham、rupee、lira、yen、yuan 等等
+XgramQuickHelpSigns	符號：$ € £ ¥ ₹ ₺ ₽ ₩ ₴ ₱ ฿ ₫ ₪ ₦
+XgramQuickHelpSpeed	速度：km/h、mph、m/s、ft/s、knots
+XgramQuickHelpSub	所有支援的算式、換算、貨幣和時間，並附範例
+XgramQuickHelpSums	算式
+XgramQuickHelpSumsInfo	一定要有 =，放在算式前後皆可。角度以度為單位。
+XgramQuickHelpTemperature	溫度：Celsius、Fahrenheit、kelvin
+XgramQuickHelpTime	世界各地時間
+XgramQuickHelpTimeInfo	大城市、許多國家，以及 EST 之類的縮寫。
+XgramQuickHelpUnits	單位
+XgramQuickHelpUnitsInfo	不需要 =。「in」和「to」都可以用，簡寫和全名也都可以。杯、品脫和加侖採用美制。
+XgramQuickHelpVolume	容量：ml、cl、dl、litres、m³、teaspoons、tablespoons、fl oz、cups、pints、quarts、gallons
+XgramQuickHelpWeight	重量：mg、g、kg、tonnes、ounces、pounds、stone
+XgramQuickMarkRead	標為已讀
+XgramQuickMarkUnread	標為未讀
+XgramQuickOpen	開啟它的頁面
+XgramQuickReplies	快速回覆
+XgramQuickRepliesEmpty	還沒有快速回覆
+XgramQuickRepliesFull	最多可以有 %1$d 個快速回覆。
+XgramQuickRepliesInfo	將訊息存成捷徑，點一下就能傳送：在與他人的對話中輸入 /，再選擇捷徑。
+XgramQuickRepliesYours	您的快速回覆
+XgramQuickReplyAdd	新增訊息
+XgramQuickReplyAddConfirm	新增
+XgramQuickReplyAddInfo	會依照這個順序傳送
+XgramQuickReplyDelete	刪除快速回覆
+XgramQuickReplyDeleteInfo	/%1$s 和其中的訊息都會刪除。
+XgramQuickReplyEdit	編輯訊息
+XgramQuickReplyFailed	操作失敗，請稍後再試。
+XgramQuickReplyFull	一個快速回覆最多可以有 %1$d 則訊息。
+XgramQuickReplyMessageHint	訊息
+XgramQuickReplyMessageNumber	第 %1$d 則訊息，共 %2$d 則
+XgramQuickReplyMessageOptions	訊息選項
+XgramQuickReplyMessages	訊息
+XgramQuickReplyMore	%1$s，還有 %2$d 則
+XgramQuickReplyNameConfirm	下一步
+XgramQuickReplyNameHint	捷徑名稱，例如 hello
+XgramQuickReplyNameInvalid	最多 32 個字母、數字或底線（_），不可包含空格。
+XgramQuickReplyNameTaken	您已經有 /%1$s 了。
+XgramQuickReplyNew	新增快速回覆
+XgramQuickReplyNewInfo	先輸入捷徑名稱，再新增訊息
+XgramQuickReplyNoMessages	還沒有訊息。新增第一則訊息後，快速回覆就會一併儲存。
+XgramQuickReplyNotSaved	未儲存
+XgramQuickReplyOther	訊息
+XgramQuickReplyRename	重新命名
+XgramQuickReplySendFailed	無法傳送快速回覆。
+XgramQuickReplyUse	在與他人的對話中輸入 /%1$s，再點一下即可傳送這些訊息。
+XgramQuickResults	輸入時顯示快速結果
+XgramQuickResultsHide	隱藏結果
+XgramQuickResultsInfo	在輸入框上方顯示算式（=12*7）、單位換算（5 km in miles）、貨幣（100 usd in eur）和時間（time in Tokyo）的答案。點答案即可使用。貨幣換算需要網路；匯率來自 exchangerate-api.com
+XgramQuickResultsUse	使用這個結果
+XgramQuote	引用
+XgramQuoteChanged	訊息已編輯，不再包含這段文字
+XgramQuoteDropped	訊息已編輯，不再包含引用的文字，因此回覆中沒有引言
+XgramQuoteReply	引用並回覆
+XgramQuoteSelectHint	選取要引用的部分
+XgramQuoteTooLong	引言最多 %1$d 個字元，因此已截去結尾
+XgramR5CallsCanceledCall	已取消的通話
+XgramR5CallsDeclinedCall	已拒接的來電
+XgramR5CallsIncomingCall	來電
+XgramR5CallsMiniAppsUnsupported	尚未支援迷你應用程式
+XgramR5CallsMissedCall	未接來電
+XgramR5CallsOutgoingCall	撥出的通話
+XgramR5CallsRateTitle	為這次通話評分
+XgramR5CallsRepeatNotifications	重複通知
+XgramR5CallsSelfDestructTimer	自動銷毀計時器
+XgramR5CallsShowYear	顯示年份
+XgramR5CallsStar	%1$d 顆星，共 5 顆
+XgramR5ChatEmptyRemindersText	長按傳送按鈕即可設定提醒。
+XgramR5ChatEmptyRemindersTitle	沒有提醒
+XgramR5ChatEmptyScheduledText	長按傳送按鈕即可排程訊息。
+XgramR5ChatEmptyScheduledTitle	沒有排程訊息
+XgramR5ChatEmptySearchTitle	找不到訊息
+XgramR5ChatEmptySecretTitle	私密對話
+XgramR5ChatEmptyText	傳送訊息，開始聊天吧。
+XgramR5ChatEmptyTitle	這裡還沒有訊息
+XgramR5ChatGo	前往
+XgramR5ChatNightFrom	夜間主題開始
+XgramR5ChatNightTo	夜間主題結束
+XgramR5ChatPreviewAbove	顯示在文字上方
+XgramR5ChatPreviewBelow	顯示在文字下方
+XgramR5ChatPreviewChooseLink	選擇連結
+XgramR5ChatPreviewLarger	放大媒體
+XgramR5ChatPreviewRemove	移除預覽
+XgramR5ChatPreviewSmaller	縮小媒體
+XgramR5ChatSayHi	打個招呼
+XgramR5ChatScheduledMessages	排程訊息
+XgramR5ChatSelectTime	選擇時間
+XgramR5ChatTabVideoMessages	影片訊息
+XgramR5ChatTimeDial	在時鐘上選擇
+XgramR5ChatTimeTypeIn	輸入時間
+XgramR5ChatTimeWheels	捲動選擇時間
+XgramR5ComposerAddToFavorites	加入最愛
+XgramR5ComposerDeleteRecording	刪除錄音
+XgramR5ComposerPasteEmoji	貼上表情符號
+XgramR5ComposerRemoveFromFavorites	從最愛中移除
+XgramR5ComposerRemoveRecent	從最近使用中移除
+XgramR5ComposerShareEmoji	分享表情符號
+XgramR5ComposerSwitchCamera	切換相機
+XgramR5ComposerViewOnce	限看一次
+XgramR5ComposerViewPack	查看貼圖包
+XgramR5ListsArchivedChats	封存的對話
+XgramR5ListsChangeNumber	變更號碼
+XgramR5ListsConnectedWebsites	已連結的網站
+XgramR5ListsCustomDays	自訂：%1$s
+XgramR5ListsDisconnectAll	中斷所有網站的連結
+XgramR5ListsEditFolder	編輯資料夾
+XgramR5ListsInviteContacts	邀請聯絡人
+XgramR5ListsLoggedIn	以 Telegram 登入
+XgramR5ListsNoOtherSessions	沒有其他使用中的工作階段
+XgramR5ListsNumberOfDays	天數
+XgramR5ListsUnconfirmed	未確認
+XgramR5MediaShutter	快門
+XgramR5PeopleAdded	已新增
+XgramR5PeopleChatsAndContacts	對話與聯絡人
+XgramR5PeopleGlobalSearch	全域搜尋
+XgramR5PeopleJoinChannel	加入頻道
+XgramR5PeopleJoinGroup	加入群組
+XgramR5PeopleNoCalls	最近沒有通話
+XgramR5PeopleNoCallsHint	您撥出和接到的通話會顯示在這裡。
+XgramR5PeopleNoContacts	沒有聯絡人
+XgramR5PeopleNoContactsHint	使用 Telegram 的聯絡人會顯示在這裡。
+XgramR5PeopleNothingFoundHint	請試試其他名稱、使用者名稱或字詞。
+XgramR5PeopleStartCall	撥打電話
+XgramR5SecurityBackspace	刪除
+XgramR5SecurityBiometrics	以生物辨識解鎖
+XgramR5SecurityCancelAccountReset	取消重設帳號
+XgramR5SecurityChangePassword	變更密碼
+XgramR5SecurityChangeRecoveryEmail	變更備援電子郵件
+XgramR5SecurityConfirmationCode	確認碼
+XgramR5SecurityEnterPasscode	輸入鎖定密碼
+XgramR5SecurityEnterPassword	輸入密碼
+XgramR5SecurityHidePassword	隱藏密碼
+XgramR5SecurityInvalidGesture	手勢無效
+XgramR5SecurityInvalidPassword	密碼無效
+XgramR5SecurityInvalidPattern	圖形無效
+XgramR5SecurityLoginEmail	登入用電子郵件
+XgramR5SecurityPasswordRecovery	找回密碼
+XgramR5SecuritySetPasscode	設定鎖定密碼
+XgramR5SecurityShowPassword	顯示密碼
+XgramR5SecurityTransferOwnership	轉移擁有權
+XgramR5SecurityTurnOffExpressive	關閉 Expressive 設計
+XgramR5SecurityTwoStepVerification	兩步驟驗證
+XgramR5SecurityUnlock	解鎖
+XgramR5SecurityUseIconPack	要使用 %1$s 嗎？
+XgramR5SecurityYourEmail	您的電子郵件
+XgramR5SecurityYourPassword	您的密碼
+XgramR5SheetsChatIdLabel	對話 ID
+XgramR5SheetsCopied	已複製
+XgramR5SheetsCopyValue	複製
+XgramR5SheetsCurrent	目前
+XgramR5SheetsEditHistory	編輯紀錄
+XgramR5SheetsIdLabel	ID
+XgramR5SheetsLater	稍後
+XgramR5SheetsLinkLabel	連結
+XgramR5SheetsLocationTitle	允許存取位置
+XgramR5SheetsOpenInBrowser	在瀏覽器中開啟
+XgramR5SheetsPrivacyPolicy	隱私權政策
+XgramR5SheetsUndo	復原
+XgramR5SheetsUnsavedTitle	要捨棄未儲存的變更嗎？
+XgramR5SheetsUpdateAvailable	有可用的更新
+XgramR5SheetsUpdateVersion	XGram %1$s · %2$s
+XgramR6B1AirplaneMode	飛航模式已開啟
+XgramR6B1AllowCamera	允許存取相機
+XgramR6B1AllowContacts	允許存取聯絡人
+XgramR6B1AllowLocation	允許存取位置
+XgramR6B1AllowLocationAlways	一律允許存取位置
+XgramR6B1AllowMicrophone	允許存取麥克風
+XgramR6B1AllowStorage	允許存取您的檔案
+XgramR6B1Back	返回
+XgramR6B1BirthdayDay	日
+XgramR6B1BirthdayDayRange	請輸入 1 到 %1$d 之間的日期
+XgramR6B1BirthdayFuture	這個日期還沒到
+XgramR6B1BirthdayMonth	月
+XgramR6B1BirthdayNotLeap	%1$d 年不是閏年
+XgramR6B1BirthdayYear	年
+XgramR6B1BirthdayYearRange	請輸入 %1$d 到 %2$d 之間的年份
+XgramR6B1CallFailed	無法開始通話
+XgramR6B1ChooseLanguage	選擇語言
+XgramR6B1GetMaps	取得 Google 地圖
+XgramR6B1InputInvalid	這個值無效
+XgramR6B1Next	下一步
+XgramR6B1NoMicrophone	找不到麥克風
+XgramR6B1Offline	您已離線
+XgramR6B1OpenInBrowser	在瀏覽器中開啟
+XgramR6B1OpenSettings	開啟設定
+XgramR6B1Optional	選填
+XgramR6B1Original	原文
+XgramR6B1PastTime	請選擇未來的時間
+XgramR6B1SelectTime	選擇時間
+XgramR6B1SyncContacts	同步聯絡人
+XgramR6B1Translated	譯文
+XgramR6B1TranslationService	翻譯服務
+XgramR6B1TryAgain	再試一次
+XgramR6B1VoiceChatsUnsupported	尚未支援語音聊天
+XgramR6B2CallEncrypted	端對端加密
+XgramR6B2CallMinimize	返回對話列表
+XgramR6B2LockApp	鎖定應用程式
+XgramR6B2LockChange	變更
+XgramR6B2LockInstant	已開啟立即自動鎖定
+XgramR6B2QrClose	關閉
+XgramR6B2QrTitle	掃描 QR 碼
+XgramR6B2TopicColor	話題顏色
+XgramR6B2TopicsDone	完成
+XgramR6B2UpdateDownloaded	XGram 更新已下載
+XgramR6B2UpdateReadyVersion	XGram %1$s 可以安裝了
+XgramR6B3BotButtonText	按鈕文字
+XgramR6B3BotCallback	回呼資料
+XgramR6B3BotCallbackBase64	回呼資料（Base64）
+XgramR6B3BotCopyText	要複製的文字
+XgramR6B3BotInlineQuery	內嵌查詢
+XgramR6B3BotUserId	使用者 ID
+XgramR6B3Dismiss	關閉
+XgramR6B3DownloadAgain	重新下載
+XgramR6B3DragHandle	拖曳控點
+XgramR6B3FolderHidden	已隱藏
+XgramR6B3LearnMore	瞭解詳情
+XgramR6B3NewFolder	新增資料夾
+XgramR6B3Retry	重試
+XgramR6B3UpdateBadFile	更新未通過 SHA-256 檢查，已刪除
+XgramR6B4Next	下一首
+XgramR6B4Pause	暫停
+XgramR6B4Play	播放
+XgramR6B4PlaysOnce	播放一次
+XgramR6B4Previous	上一首
+XgramR6B4RemoveFromSelection	從選取項目中移除
+XgramR6B4Repeat	重複播放
+XgramR6B4Retry	重試
+XgramR6B4Shuffle	隨機播放
+XgramR6B4WebErrorText	請檢查您的連線並再試一次。
+XgramR6B4WebErrorTitle	無法開啟這個頁面
+XgramR6B5BookmarkRemoved	已移除書籤
+XgramR6B5Clear	清除
+XgramR6B5Downloading	正在下載
+XgramR6B5HistoryClearTitle	要清除這個對話的紀錄嗎？
+XgramR6B5HistoryCleared	紀錄已清除
+XgramR6B5HistoryCurrent	目前
+XgramR6B5HistoryDeleted	已刪除
+XgramR6B5HistoryEdited	已編輯 %1$d 次
+XgramR6B5HistoryNoText	沒有文字
+XgramR6B5IconPackRestart	XGram 現在會重新啟動以使用這些圖示。圖示包中沒有的圖示會維持經典外觀。
+XgramR6B5Packs	圖示包
+XgramR6B5SignupHint	這是其他人在對話中看到的您。
+XgramR6B5ThemesOff	關閉 Expressive 設計後，這些主題才會套用。
+XgramR6B5WallpaperColors	桌布色彩
+XgramR6B5WallpaperColorsInfo	使用 Expressive 設計時套用中
+XgramR6B6AddFolder	新增資料夾
+XgramR6B6ChangePhoto	變更相片
+XgramR6B6ChannelType	頻道類型
+XgramR6B6Close	關閉
+XgramR6B6DeleteChannel	刪除頻道
+XgramR6B6DeleteGroup	刪除群組
+XgramR6B6DontJoin	不加入
+XgramR6B6FolderIcon	資料夾圖示
+XgramR6B6FolderLinkAddInfo	新增這個資料夾並選擇要加入的對話
+XgramR6B6FolderLinkDeleteInfo	選擇要一併離開的對話
+XgramR6B6FolderLinkJoinInfo	選擇要加入的對話
+XgramR6B6FolderLinkNewChatsInfo	這個資料夾有新增的對話
+XgramR6B6FolderName	資料夾名稱
+XgramR6B6JoinChats	加入對話
+XgramR6B6PingMs	%1$s 毫秒
+XgramR6B6ProxyAvailable	可用
+XgramR6B6ScAbortPassword	中止兩步驟驗證設定
+XgramR6B6ScAddContact	新增聯絡人
+XgramR6B6ScAdditionalInviteLinks	其他連結
+XgramR6B6ScAggressiveAntiSpam	積極防制垃圾訊息
+XgramR6B6ScAllowBotsAndMiniApps	允許機器人和迷你應用程式
+XgramR6B6ScAllowNotifications	顯示通知內容
+XgramR6B6ScAnimatedEmoji	動態表情符號
+XgramR6B6ScAnimatedStickers	動態貼圖
+XgramR6B6ScAppLogs	應用程式記錄
+XgramR6B6ScApproveNewMembers	核准新成員
+XgramR6B6ScArchiveAsFolder	將封存顯示為資料夾
+XgramR6B6ScArchiveNonContacts	封存並靜音
+XgramR6B6ScArchiveSettings	封存設定
+XgramR6B6ScAskAQuestion	提出問題
+XgramR6B6ScAutoLock	自動鎖定
+XgramR6B6ScAutoNightMode	自動夜間模式
+XgramR6B6ScAutoNightSystem	系統預設
+XgramR6B6ScAvatarsInReactions	表情回應中的大頭貼
+XgramR6B6ScBadgeCounter	未讀數字
+XgramR6B6ScBadgeCounterArchive	包含封存的對話
+XgramR6B6ScBadgeCounterMessages	計算未讀訊息數
+XgramR6B6ScBadgeCounterMuted	包含已靜音的對話
+XgramR6B6ScBatmanTransitions	投票使用蝙蝠俠轉場
+XgramR6B6ScBigEmoji	大型表情符號
+XgramR6B6ScBigReactions	大型表情回應
+XgramR6B6ScBlockedSenders	已封鎖的對話
+XgramR6B6ScCamera	應用程式內相機
+XgramR6B6ScCameraGrid	格線
+XgramR6B6ScCameraKeepMedia	保留已捨棄的媒體
+XgramR6B6ScCameraRatio	長寬比
+XgramR6B6ScCameraRatioFull	全螢幕
+XgramR6B6ScCameraSettings	相機設定
+XgramR6B6ScCameraType	相機類型
+XgramR6B6ScCameraVolume	按音量鍵時
+XgramR6B6ScCategoryMain	所有對話
+XgramR6B6ScChangePasscode	變更鎖定密碼
+XgramR6B6ScChangePassword	變更密碼
+XgramR6B6ScChangeRecoveryEmail	變更備援電子郵件
+XgramR6B6ScChannelLink	頻道連結
+XgramR6B6ScChannelName	頻道名稱
+XgramR6B6ScChannelPrivate	私人頻道
+XgramR6B6ScChannelPublic	公開頻道
+XgramR6B6ScChannelShowAuthors	顯示作者的個人檔案
+XgramR6B6ScChannelSignMessages	訊息署名
+XgramR6B6ScChargeForMessages	訊息收費
+XgramR6B6ScChatFolders	對話資料夾
+XgramR6B6ScChatHistory	新成員可見的歷史紀錄
+XgramR6B6ScChatListStyle	對話列表樣式
+XgramR6B6ScChatMode	對話外觀
+XgramR6B6ScChatPermissions	對話權限
+XgramR6B6ScChatStyleBubbles	對話中的氣泡
+XgramR6B6ScChatStyleBubblesChannel	頻道中的氣泡
+XgramR6B6ScColorTheme	色彩主題
+XgramR6B6ScConvertToBroadcastGroup	轉換為廣播群組
+XgramR6B6ScCopyReportData	複製報告詳細資訊
+XgramR6B6ScCopyVersion	複製版本資訊
+XgramR6B6ScCreateANewLink	建立新連結
+XgramR6B6ScCreateAnInviteLink	建立邀請連結
+XgramR6B6ScCreateLink	建立連結
+XgramR6B6ScCreateNewFolder	建立新資料夾
+XgramR6B6ScCustomVibrations	自訂震動
+XgramR6B6ScDataSaver	數據節省模式
+XgramR6B6ScDataSettings	資料與儲存空間
+XgramR6B6ScDebugLogFiles	記錄檔
+XgramR6B6ScDebugLogSize	記錄檔大小上限
+XgramR6B6ScDebugLogTags	記錄標籤
+XgramR6B6ScDebugLogcat	使用 logcat
+XgramR6B6ScDebugVerbosity	詳細程度
+XgramR6B6ScDeleteAllRevokedLinks	刪除所有已撤銷的連結
+XgramR6B6ScDeleteFolder	刪除資料夾
+XgramR6B6ScDisablePassword	停用密碼
+XgramR6B6ScDoubleShort	短震兩下
+XgramR6B6ScDynamicEmojiPackOrder	動態調整表情符號包順序
+XgramR6B6ScDynamicStickerPackOrder	動態調整貼圖包順序
+XgramR6B6ScEditBot	編輯機器人
+XgramR6B6ScEditBotUsername	公開連結
+XgramR6B6ScEditGroup	編輯群組
+XgramR6B6ScEditPrivacyGlobal	開啟一般隱私設定
+XgramR6B6ScEditPrivacyReadDate	查看我的已讀日期
+XgramR6B6ScEmoji	表情符號樣式
+XgramR6B6ScEmojiPacks	表情符號包
+XgramR6B6ScEmojiSets	表情符號樣式
+XgramR6B6ScEncryptionKey	加密金鑰
+XgramR6B6ScEraseDatabase	清除所有資料
+XgramR6B6ScEventLog	近期操作
+XgramR6B6ScEventNewContact2	新聯絡人通知
+XgramR6B6ScEventScheduledMessage	已傳送的排程訊息
+XgramR6B6ScExcludeChats	排除對話
+XgramR6B6ScExperimentNoEdgeToEdge	停用無邊框顯示
+XgramR6B6ScExperimentPeerIds	在個人檔案中顯示 ID
+XgramR6B6ScFolderActionChats	新增對話
+XgramR6B6ScFolderExcludedChats	排除的對話
+XgramR6B6ScFolderIncludedChats	包含的對話
+XgramR6B6ScFolderLink	資料夾連結
+XgramR6B6ScGiftFromUnknown	未知的傳送者
+XgramR6B6ScGiftLinkActivated	已啟用的禮物連結
+XgramR6B6ScGiftLinkRedeem	使用禮物連結
+XgramR6B6ScGroupInfo	群組資訊
+XgramR6B6ScGroupLink	群組連結
+XgramR6B6ScGroupPrivate	私人群組
+XgramR6B6ScGroupPublic	公開群組
+XgramR6B6ScHideMembers	隱藏成員
+XgramR6B6ScHideReadTime	隱藏已讀時間
+XgramR6B6ScHideSecret	在鎖定畫面隱藏
+XgramR6B6ScHoldToPreview	對話預覽
+XgramR6B6ScIcons	圖示組
+XgramR6B6ScInChannels	在頻道中
+XgramR6B6ScInChatSound	對話內音效
+XgramR6B6ScInGroups	在群組中
+XgramR6B6ScInPrivateChats	在私人對話中
+XgramR6B6ScIncludeChats	包含對話
+XgramR6B6ScIncludeDismissed	包含已關閉的訊息
+XgramR6B6ScIncognitoKeyboard	無痕鍵盤
+XgramR6B6ScInstallGooglePlayServices	取得 Google Play 服務
+XgramR6B6ScInviteLink	邀請連結
+XgramR6B6ScInviteLinkCopy	複製連結
+XgramR6B6ScInviteLinkDelete	刪除連結
+XgramR6B6ScInviteLinkManage	管理邀請連結
+XgramR6B6ScInviteLinkRequests	加入請求
+XgramR6B6ScInviteLinks	邀請連結
+XgramR6B6ScJunkFiles	未使用的檔案
+XgramR6B6ScKeepMedia	保留媒體
+XgramR6B6ScLastSeenTitle	誰可以看到您的上次上線時間？
+XgramR6B6ScLaunchApp	啟動應用程式
+XgramR6B6ScLaunchAppCheckUpdate	檢查更新
+XgramR6B6ScLinkedChannel	連結的頻道
+XgramR6B6ScLinkedGroup	連結的群組
+XgramR6B6ScLocalDatabase	本機資料庫
+XgramR6B6ScLocalFolder	本機資料夾
+XgramR6B6ScLocalizationEditConfirmSave	儲存變更
+XgramR6B6ScLoginEmail	登入用電子郵件
+XgramR6B6ScLoopAnimatedStickers	循環播放動態貼圖
+XgramR6B6ScManageChannel	管理頻道
+XgramR6B6ScManageGroup	管理群組
+XgramR6B6ScMapPreviewProvider	地圖預覽提供者
+XgramR6B6ScMapPreviewProviderNone	不預覽
+XgramR6B6ScMediaAndFiles	媒體與檔案
+XgramR6B6ScMentions	提及與回覆
+XgramR6B6ScMessageContentPreview	圖片預覽
+XgramR6B6ScMessagePreview	訊息預覽
+XgramR6B6ScMobileUsage	行動數據用量
+XgramR6B6ScMuteNonContacts	將非聯絡人靜音
+XgramR6B6ScMyContacts	我的聯絡人
+XgramR6B6ScNetworkUsage	網路用量
+XgramR6B6ScNeverAllow	永不允許
+XgramR6B6ScNeverShareWith	永不分享給
+XgramR6B6ScNewChannel	新增頻道
+XgramR6B6ScNewFolder	新增資料夾
+XgramR6B6ScNewGroup	新增群組
+XgramR6B6ScNoFiles	沒有檔案
+XgramR6B6ScNoMusic	沒有音樂
+XgramR6B6ScNoPhotos	沒有相片
+XgramR6B6ScNoVideoMessages	沒有影片訊息
+XgramR6B6ScNoVideos	沒有影片
+XgramR6B6ScNoVoiceMessages	沒有語音訊息
+XgramR6B6ScNotificationImportance	通知樣式
+XgramR6B6ScOnMobileNetwork	使用行動網路時
+XgramR6B6ScOnRoaming	漫遊時
+XgramR6B6ScOtherChats	其他對話
+XgramR6B6ScPasscodeBiometrics	以生物辨識解鎖
+XgramR6B6ScPasscodeFingerprint	以指紋解鎖
+XgramR6B6ScPasscodeInvisibility	隱藏輸入的鎖定密碼
+XgramR6B6ScPasscodeLock	密碼鎖定
+XgramR6B6ScPasscodeRequireForCalls	接聽來電時需要密碼
+XgramR6B6ScPasskeyAdd	新增密碼金鑰
+XgramR6B6ScPasskeyCreate	建立密碼金鑰
+XgramR6B6ScPinnedMessages	置頂訊息
+XgramR6B6ScPollSettingAdding	允許新增選項
+XgramR6B6ScPollSettingCountries	依國家限制
+XgramR6B6ScPollSettingDuration	限制時間
+XgramR6B6ScPollSettingHideResults	隱藏結果
+XgramR6B6ScPollSettingMembers	僅限訂閱者
+XgramR6B6ScPollSettingMultiple	複選
+XgramR6B6ScPollSettingQuiz	測驗模式
+XgramR6B6ScPollSettingRevoting	允許重新投票
+XgramR6B6ScPollSettingShowVoters	顯示投票者
+XgramR6B6ScPollSettingShuffle	隨機排列選項
+XgramR6B6ScPrimaryInviteLink	主要連結
+XgramR6B6ScPrimaryInviteLinkMenu	主要邀請連結
+XgramR6B6ScPrioritize	個人通知
+XgramR6B6ScPrivacy	隱私設定
+XgramR6B6ScPrivacyDeleteCloudDrafts	刪除所有雲端草稿
+XgramR6B6ScPrivacyMessagePreview	新對話
+XgramR6B6ScPrivacyPaymentsClear	清除付款與運送資訊
+XgramR6B6ScPrivacyPolicy	隱私權政策
+XgramR6B6ScPrivacySettings	隱私與安全性
+XgramR6B6ScPrivateChats	私人對話
+XgramR6B6ScProxyNone	不使用代理伺服器
+XgramR6B6ScPublicPhoto	公開相片
+XgramR6B6ScPushServices	推播服務
+XgramR6B6ScQuickReaction	快速表情回應
+XgramR6B6ScQuickReactionEnable	啟用快速表情回應
+XgramR6B6ScRecommendedFolders	推薦的資料夾
+XgramR6B6ScReduceMotion	減少動態效果
+XgramR6B6ScReminderActionLearnMore	瞭解詳情
+XgramR6B6ScReminderActionVerifyPassword	驗證密碼
+XgramR6B6ScReminderCheckTfaPasswordHide	隱藏建議
+XgramR6B6ScRemoveFolder	移除資料夾
+XgramR6B6ScRemoveMessageFee	移除費用
+XgramR6B6ScRepeatNotifications	重複通知
+XgramR6B6ScResetNotifications	重設所有通知
+XgramR6B6ScRestrictBotsAndMiniApps	限制機器人和迷你應用程式
+XgramR6B6ScRestrictSaving	限制儲存內容
+XgramR6B6ScRevokeLink	撤銷連結
+XgramR6B6ScRevokedInviteLinks	已撤銷的連結
+XgramR6B6ScRightSwipeEdgeAnimation	配合預測性手勢
+XgramR6B6ScRoamingUsage	漫遊數據用量
+XgramR6B6ScRtlLayout	由右至左的版面
+XgramR6B6ScSaveOutgoingPhotos	將編輯過的相片儲存到圖庫
+XgramR6B6ScScreenCapture	允許擷取螢幕畫面
+XgramR6B6ScSecretChats	私密對話
+XgramR6B6ScSecretWebPage	連結預覽
+XgramR6B6ScSelectChats	選擇對話
+XgramR6B6ScSessionSnapshots	工作階段快照
+XgramR6B6ScSessionsTitle	使用中的工作階段
+XgramR6B6ScSetRecoveryEmail	設定備援電子郵件
+XgramR6B6ScSetUpUsername	設定使用者名稱
+XgramR6B6ScSettingsAndThemes	設定與主題
+XgramR6B6ScShareFolder	分享資料夾
+XgramR6B6ScShareLink	分享連結
+XgramR6B6ScShareNotificationError	分享錯誤報告
+XgramR6B6ScShowOtherChats	顯示其他對話
+XgramR6B6ScShowSecret	在鎖定畫面顯示私密對話
+XgramR6B6ScSignOutAltChangeNumber	變更電話號碼
+XgramR6B6ScSignOutAltClearCache	清除快取
+XgramR6B6ScSignOutAltHelp	聯絡客服
+XgramR6B6ScSignOutAltPasscode	設定鎖定密碼
+XgramR6B6ScSizeUnit	大小單位
+XgramR6B6ScSlowMode	慢速模式
+XgramR6B6ScStatsMessagePublishDate	發布日期
+XgramR6B6ScStatsMessageSharesPrivate	私人分享次數
+XgramR6B6ScStatsMessageSharesPublic	公開分享次數
+XgramR6B6ScStatsMessageSignature	作者署名
+XgramR6B6ScStatsMessageViewCount	觀看次數
+XgramR6B6ScStatsNotifications	已啟用通知
+XgramR6B6ScStatsShares	每則貼文的分享次數
+XgramR6B6ScStatsViews	每則貼文的觀看次數
+XgramR6B6ScStickerPacks	貼圖包
+XgramR6B6ScStickersAndEmoji	貼圖與表情符號
+XgramR6B6ScStorageUsage	儲存空間用量
+XgramR6B6ScSuggestAnimatedEmoji	建議動態表情符號
+XgramR6B6ScSuggestContacts	建議常用聯絡人
+XgramR6B6ScSuggestContactsDone	刪除並停用
+XgramR6B6ScSyncContacts	同步聯絡人
+XgramR6B6ScSyncContactsDelete	刪除已同步的聯絡人
+XgramR6B6ScSystemNotificationSettings	系統通知設定
+XgramR6B6ScTdlibLogs	TDLib 記錄
+XgramR6B6ScTestMode	測試工具
+XgramR6B6ScTextSize	訊息文字大小
+XgramR6B6ScThemeCopy	建立副本
+XgramR6B6ScThemeCreate	建立新主題
+XgramR6B6ScThemeCreateTitle	新主題
+XgramR6B6ScThemeSettings	主題與對話
+XgramR6B6ScTransferOwnershipChannel	轉移頻道擁有權
+XgramR6B6ScTransferOwnershipGroup	轉移群組擁有權
+XgramR6B6ScTweaks	介面選項
+XgramR6B6ScTwoStepVerification	兩步驟驗證
+XgramR6B6ScUseHqRoundVideos	錄製高畫質圓形影片
+XgramR6B6ScUseInAppBrowser	應用程式內瀏覽器
+XgramR6B6ScUseSystemFonts	使用系統字型
+XgramR6B6ScViewPackPreview	查看貼圖包
+XgramR6B6ScViewSourceCode	查看原始碼
+XgramR6B6ScViewSourceCodeChanges	原始碼變更
+XgramR6B6ScViewStats	查看統計資料
+XgramR6B6ScVoiceCalls	語音通話
+XgramR6B6ScVoipUseLessData	通話節省數據
+XgramR6B6ScWhoCanSeePhone	誰可以看到您的電話號碼？
+XgramR6B6ScWiFiUsage	Wi-Fi 數據用量
+XgramR6B6SetUpFolders	設定資料夾
+XgramR6B7AllChats	所有對話
+XgramR6B7Directions	路線
+XgramR6B7Emoji	表情符號
+XgramR6B7FindingPlaces	正在尋找地點…
+XgramR6B7FoundPlaces	找到的地點
+XgramR6B7Join	加入
+XgramR6B7LiveLocations	即時位置
+XgramR6B7MapType	地圖類型
+XgramR6B7MyLocation	我的位置
+XgramR6B7NearbyPlaces	附近的地點
+XgramR6B7NoInlineBots	還沒有內嵌機器人
+XgramR6B7NoInlineBotsText	您使用過的內嵌機器人會顯示在這裡
+XgramR6B7NoResults	找不到結果
+XgramR6B7NoResultsText	請試試其他名稱
+XgramR6B7Send	傳送
+XgramR6B7SendMyLocation	傳送我的位置
+XgramR6B7ShareLiveLocation	分享即時位置
+XgramR6B7StopSharingLiveLocation	停止分享即時位置
+XgramR6B7ThisChat	這個對話
+XgramR6B8Active	使用中
+XgramR6B8AddAccount	新增帳號
+XgramR6B8AddContact	新增聯絡人
+XgramR6B8Agree	同意
+XgramR6B8AutoLock	自動鎖定
+XgramR6B8Back	返回
+XgramR6B8BotLink	機器人連結
+XgramR6B8ChangePasscode	變更鎖定密碼
+XgramR6B8ChannelLink	頻道連結
+XgramR6B8CodeBoxes	驗證碼，%1$d 位數
+XgramR6B8GroupLink	群組連結
+XgramR6B8Inactive	未使用
+XgramR6B8NewNumber	新號碼
+XgramR6B8NotificationsContent	顯示通知內容
+XgramR6B8Offline	您已離線。連上網路後請再試一次。
+XgramR6B8PasscodeInvisibility	隱藏輸入的鎖定密碼
+XgramR6B8PasscodeLock	密碼鎖定
+XgramR6B8QrStep1	在已登入的手機上開啟 Telegram
+XgramR6B8QrStep2	前往「設定」，點「裝置」，再點「連結桌面裝置」
+XgramR6B8QrStep3	將相機對準這個 QR 碼
+XgramR6B8QrUsePhone	改用電話號碼
+XgramR6B8ScreenCapture	允許擷取螢幕畫面
+XgramR6B8StepCreate	建立密碼
+XgramR6B8StepEmail	新增備援電子郵件
+XgramR6B8StepHint	新增提示
+XgramR6B8StepNew	選擇新密碼
+XgramR6B8StepRepeat	確認您的密碼
+XgramR6B8Terms	服務條款
+XgramR6B8UnlockBiometrics	以生物辨識解鎖
+XgramR6B8UnlockFingerprint	以指紋解鎖
+XgramR6B8UsernamesBot	機器人連結
+XgramR6B8UsernamesChannel	頻道連結
+XgramR6B8UsernamesChat	群組連結
+XgramR6B8UsernamesMy	使用中的使用者名稱
+XgramR6B8YourPhone	您的電話號碼
+XgramR7ChReactInfo	關閉後，頻道貼文不會顯示表情回應，您也無法透過滑動或訊息選單送出。群組和私人對話不受影響。
+XgramR7ChReactSub	在頻道貼文下方顯示表情回應
+XgramR7ChReactTitle	頻道中的表情回應
+XgramReactionBar	表情回應列
+XgramReactionBarBottom	底部
+XgramReactionBarInfo	長按訊息時，快速表情回應的顯示位置。「底部」會將它們放在選項下方、「刪除」上方。選擇「關閉」時，誰回應過和誰看過仍會顯示在頂端。
+XgramReactionBarOff	關閉
+XgramReactionBarPopupInfo	在彈出選單中，快速表情回應會顯示在訊息上方。選擇「關閉」時，誰回應過和誰看過仍會顯示在選單最後。
+XgramReactionBarTop	頂端
+XgramReadDateHidden	因隱私設定而隱藏
+XgramReadDateTooOld	未知：傳送時間已太久
+XgramReadDateUnknown	未知
+XgramReadDateUnread	尚未讀取
+XgramReadUpToHere	標示已讀到這裡
+XgramRegisteredAbout	約於 %1$s 註冊（估計）
+XgramRemindRepeating	重複提醒…
+XgramRemindRepeatingTitle	首次提醒
+XgramRemoveBookmark	移除書籤
+XgramRemoveFilter	移除過濾器
+XgramRemovedFromCommunity	已從社群移除
+XgramRenameLocally	在本機重新命名
+XgramRenameLocallyHint	只在這部裝置上顯示的名稱。留空則使用真實名稱。
+XgramReopenTopic	重新開啟話題
+XgramReorderTopics	重新排序置頂話題
+XgramReorderTopicsDone	完成排序
+XgramReorderTopicsHint	長按置頂話題並拖曳
+XgramRepeat	重複
+XgramRepeat3Months	每 3 個月
+XgramRepeat6Months	每 6 個月
+XgramRepeatBiweekly	每 2 週
+XgramRepeatDaily	每天
+XgramRepeatEvery	每 %1$s
+XgramRepeatMonthly	每月
+XgramRepeatTitle	重複
+XgramRepeatWeekly	每週
+XgramRepeatYearly	每年
+XgramReplyCancel	不要回覆
+XgramReplyElsewhere	在其他對話中回覆
+XgramReplyElsewhereOther	其他對話
+XgramReplyElsewhereTitle	回覆到…
+XgramReplyOptions	回覆訊息
+XgramReplyPrivately	私下回覆
+XgramReplySelectQuote	選取要引用的內容
+XgramResetOrder	重設順序
+XgramResetSettings	重設 XGram 設定
+XgramResetSettingsConfirm	要將所有 XGram 設定重設為預設值嗎？您的對話、登入狀態，以及 XGram 保存的已刪除和已編輯訊息都會保留。應用程式會重新啟動。
+XgramRetentionDays	%1$s 天
+XgramRetentionForever	永久
+XgramRevenue	收益
+XgramRevenueAvailable	可提領
+XgramRevenueBalance	目前餘額
+XgramRevenueInfo	星星來自付費貼文、付費表情回應和訂閱；TON 則來自頻道中顯示的廣告。
+XgramRevenueNeedPassword	請先設定兩步驟驗證密碼（設定 › 隱私與安全性）
+XgramRevenueNone	這個頻道沒有收益資訊
+XgramRevenueStars	星星
+XgramRevenueTon	TON
+XgramRevenueTotal	累計收益
+XgramRevenueWithdraw	提領
+XgramRevenueWithdrawIn	%1$s後可再次提領
+XgramRevenueWithdrawInfo	在 Fragment 上進行，需先輸入兩步驟驗證密碼
+XgramRevenueWithdrawOff	這個頻道還無法提領
+XgramRichButtonOther	這個按鈕還無法在這裡使用
+XgramRichMessageOpen	以即時預覽開啟
+XgramRoundFlash	閃光燈
+XgramRowMenu	列表中的對話選單
+XgramRowMenuInfo	對話列表中的對話選單要顯示哪些選項，以及順序。也可以在選單中長按任一選項，直接在那裡調整。選項只在適用的對話中顯示。
+XgramSantaHat	聖誕帽
+XgramSantaHatSub	戴在您的大頭貼上。1 月 1 日換成派對帽
+XgramSaveFrame	儲存這個畫面
+XgramSaveLastSeen	顯示本機記錄的上次上線
+XgramSaveLastSeenSub	對方隱藏時
+XgramSaveProtected	允許儲存
+XgramSaveProtectedSub	受保護的媒體、文字和對話匯出
+XgramSaveTo	儲存到…
+XgramSaveToCanceled	已取消儲存
+XgramSaveToDone	已儲存 %1$s
+XgramSaveToFailed	無法將 %1$s 儲存到那裡。請檢查連線和可用空間，然後再試一次。
+XgramSaveToGone	這個檔案已不在手機上。請重新下載後再儲存。
+XgramSaveToProgress	正在儲存：%2$d%%，共 %3$s\n%1$s
+XgramSaveToSaved	儲存到「儲存的訊息」
+XgramSaveToXDrive	儲存到 XDrive
+XgramSavedByChat	依對話分類
+XgramSavedByChatEmpty	還沒有儲存任何內容。
+XgramSavedTagName	標籤名稱
+XgramSavedTagNameHint	為這個標籤命名
+XgramSavedToSaved	已儲存到「儲存的訊息」
+XgramSavedToXDrive	已儲存到 XDrive
+XgramScanQrInfo	登入桌面版應用程式
+XgramScheduleRepeating	重複排程…
+XgramScheduleRepeatingTitle	首次傳送
+XgramSearchGifs	搜尋 GIF
+XgramSearchKw2fa	兩步驟驗證|雙重驗證|雙因素|2fa|雲端密碼|密碼|備援電子郵件
+XgramSearchKwAccessibility	無障礙|動態效果|動畫
+XgramSearchKwAccount	帳號|刪除帳號|登出|新增帳號|帳戶
+XgramSearchKwAccounts	帳號|多帳號|多個帳號|切換帳號|帳戶
+XgramSearchKwActivity	互動|收件匣|提及|標記|回覆|表情回應|回應|心情|通知|activity|@
+XgramSearchKwAds	廣告|贊助|贊助訊息
+XgramSearchKwAlbum	相簿|媒體分組|群組媒體
+XgramSearchKwAppFont	字型|字體|圓體|google sans|flex|rounded|roboto
+XgramSearchKwAppIcon	應用程式圖示|主畫面圖示|圖示
+XgramSearchKwArchive	封存|已封存|封存的對話
+XgramSearchKwArchivePull	隱藏封存|置頂封存|封存的對話|封存|下拉|典藏|archive
+XgramSearchKwArrangeMenu	選單|順序|排序|重新排序|調整|移動|拖曳|隱藏|選項|長按|附件|迴紋針
+XgramSearchKwAutoLock	逾時|自動鎖定|多久後鎖定
+XgramSearchKwAutoNight	排程|日落|系統|光線感應器
+XgramSearchKwAvatarShape	大頭貼|頭像|個人相片|圓角|圓形|方形|餅乾|四葉草|愛心|形狀
+XgramSearchKwBackup	備份|匯出|匯入|還原
+XgramSearchKwBadge	未讀數字|徽章|計數|未讀
+XgramSearchKwBio	自我介紹|簡介|關於|描述
+XgramSearchKwBirthday	生日|出生日期|蛋糕
+XgramSearchKwBlocked	已封鎖|封鎖|黑名單
+XgramSearchKwBotButtons	機器人|機器人按鈕|內嵌按鈕|內嵌鍵盤|鍵盤|按鈕|表情符號|圖示|bot|material
+XgramSearchKwBrowser	連結|瀏覽器|自訂分頁|custom tabs
+XgramSearchKwBubbles	氣泡|泡泡|對話樣式|經典
+XgramSearchKwCalls	通話|電話|來電|voip|語音通話|視訊通話|p2p|點對點|鈴聲
+XgramSearchKwCamera	相機|圓形影片|影片訊息|自拍|鏡像
+XgramSearchKwChat	對話|聊天|氣泡|訊息|外觀
+XgramSearchKwChatListView	一行|兩行|三行|精簡|密度
+XgramSearchKwChatSwipe	滑動|手勢|封存|標示為已讀|已讀|置頂|靜音|刪除
+XgramSearchKwCheckIn	報平安|平安|安全|到達|抵達|回家|計時器|警示|位置|電量|check in
+XgramSearchKwCodec	編解碼器|解碼|影片播放
+XgramSearchKwColors	強調色|重點色|顏色|色彩|調色盤|選色器|自訂顏色|自訂色彩|主色|monet
+XgramSearchKwContacts	聯絡人|同步|通訊錄|使用者
+XgramSearchKwCustomTheme	自訂主題|佈景主題
+XgramSearchKwDark	深色|黑暗模式|夜間|暗色|黑色|主題|amoled|oled|深色模式
+XgramSearchKwDataUsage	數據|流量|用量|統計|數據節省模式|省流量
+XgramSearchKwDatabase	資料庫
+XgramSearchKwDebug	記錄|記錄檔|偵錯|除錯|開發者|實驗性|tdlib|測試
+XgramSearchKwDefaultReaction	預設表情回應|點兩下的表情回應|選擇表情回應|變更表情回應|最愛的表情回應|表情符號|愛心|讚|心情
+XgramSearchKwDelaySend	延遲|延遲傳送|取消傳送|gmail|imessage
+XgramSearchKwDeleted	已刪除的訊息|防收回|收回|已編輯|紀錄
+XgramSearchKwDoubleTap	點兩下|雙擊|連點|快速表情回應|編輯|表情回應|心情|讚|愛心
+XgramSearchKwDownload	下載|自動下載|行動數據|行動網路|wifi|wi-fi|漫遊
+XgramSearchKwDrafts	草稿
+XgramSearchKwEarpiece	聽筒|距離感應器|拿起聆聽
+XgramSearchKwEmbeds	youtube|內嵌
+XgramSearchKwEmoji	表情符號|表情符號包|表情符號樣式|自訂表情符號|emoji
+XgramSearchKwEmojiSet	apple|google|samsung|系統表情符號
+XgramSearchKwEmojiSwipe	表情符號|表情符號類別|類別|表情符號面板|表情符號鍵盤|滑動|笑臉|國旗|emoji
+XgramSearchKwExportProtected	匯出對話|對話匯出|匯出受保護|限制儲存
+XgramSearchKwExpressive	material 3|m3|expressive|新設計|外觀
+XgramSearchKwFaq	說明|常見問題|問題|faq
+XgramSearchKwFolderStyle	資料夾樣式|圖示|文字|頂端|底部
+XgramSearchKwFolders	資料夾|分頁|篩選|對話列表
+XgramSearchKwFont	字型|字體|文字大小|字型大小|放大文字
+XgramSearchKwForward	轉傳|轉發|以副本傳送|不附傳送者|隱藏傳送者|隱藏名稱|匿名轉傳|隱藏說明文字|移除說明文字
+XgramSearchKwGallery	圖庫|相簿|儲存相片|儲存照片
+XgramSearchKwGuide	導覽|說明|教學|提示|如何|學習|認識 xgram|功能|所有功能|guide
+XgramSearchKwHaptic	觸覺|觸覺回饋|震動
+XgramSearchKwIcons	圖示|圖示包
+XgramSearchKwImportance	優先順序|重要性|彈出|浮動通知
+XgramSearchKwInstantView	即時預覽|文章|instant view
+XgramSearchKwInterface	介面|調整|ui|選項|行為
+XgramSearchKwKeepMedia	自動刪除|天數|永久
+XgramSearchKwKeyboard	鍵盤|enter|傳送|無痕|輸入
+XgramSearchKwKeywords	關鍵字|字詞|提醒|標示|提及|靜音|通知|關注|keyword
+XgramSearchKwLanguage	語言|介面語言|應用程式語言|中文|language
+XgramSearchKwLastSeen	上次上線|最後上線|上線|離線|狀態|已讀|已讀回條|幽靈
+XgramSearchKwLater	稍後|稍後處理|延後|貪睡|提醒|提醒我|後續追蹤|追蹤|鬧鐘|沒有回覆|snooze|later
+XgramSearchKwLoadingShapes	載入|讀取|轉圈|重新整理|下拉更新|進度|圖形|形狀|loading
+XgramSearchKwLocalTime	時區|時鐘|當地時間|時間|時差|個人檔案
+XgramSearchKwMaps	地圖|位置|google|osm
+XgramSearchKwMarkdown	格式|粗體|markdown
+XgramSearchKwMaterialYou	色彩|顏色|動態色彩|monet|桌布色彩
+XgramSearchKwMedia	媒體|相片|照片|影片|gif|自動播放|音樂|語音
+XgramSearchKwMenuStyle	選單|彈出選單|彈出|快顯選單|精簡|小型|底部面板|面板|長按|選項
+XgramSearchKwMute	靜音|取消靜音|開啟|關閉
+XgramSearchKwNavBar	分頁|底部列|導覽列|工具列|導覽
+XgramSearchKwNavScroll	捲動|縮小|收合|捲動時隱藏|精簡
+XgramSearchKwNewChats	訊息|誰可以傳訊息|付費|未付費|星星
+XgramSearchKwNewFolder	新資料夾|新增資料夾
+XgramSearchKwNotify	通知|提醒|聲音|音效|鈴聲|震動|靜音|無聲|未讀數字|led|指示燈
+XgramSearchKwOwnFont	新增字型|自己的字型|自訂字型|匯入字型|字體|ttf|otf|zip
+XgramSearchKwPasscode	鎖定密碼|pin|應用程式鎖|解鎖密碼|密碼|指紋|生物辨識|截圖|螢幕擷取
+XgramSearchKwPayments	付款|信用卡|運送|機器人
+XgramSearchKwPeek	偷看|預覽|長按
+XgramSearchKwPhone	電話|號碼|手機|門號|sim
+XgramSearchKwPower	省電|電池|電量|效能|動畫|低耗電|流暢
+XgramSearchKwPrivacyRule	隱私|誰可以|例外|一律允許|永不允許|一律分享|永不分享|所有人|沒有人|我的聯絡人
+XgramSearchKwProfile	個人檔案|名稱|名字|姓氏|相片|大頭貼|頭像
+XgramSearchKwProxy	代理|代理伺服器|proxy|socks|mtproto|vpn|審查|翻牆|連線
+XgramSearchKwPush	推播|fcm|firebase|push
+XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|英里|貨幣|匯率|時區
+XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
+XgramSearchKwRtl	rtl|方向|由右至左|阿拉伯文|希伯來文
+XgramSearchKwScreenshot	螢幕截圖|截圖|螢幕錄影|螢幕擷取|受保護的內容|限制儲存
+XgramSearchKwSecret	私密對話|私密聊天|加密|端對端|e2e
+XgramSearchKwSecurity	安全|安全性|鎖定|pin|密碼|指紋|生物辨識|臉部解鎖
+XgramSearchKwSelectText	選取文字|文字選取|複製部分|部分複製|複製一個字|標示文字|拖曳選取
+XgramSearchKwSelfDestruct	自動銷毀|自動刪除帳號|未使用
+XgramSearchKwSendMenuTests	傳送按鈕|長按|提示訊息|當機|ltr 表情符號|還原草稿|測試
+XgramSearchKwSensitive	nsfw|18+|敏感內容|敏感
+XgramSearchKwSessions	工作階段|裝置|已登入|使用中|終止|登出其他|qr|桌面版|電腦版|網頁版
+XgramSearchKwSettingsHome	設定外觀|卡片|設定卡片|快速開關|設定列表|方塊
+XgramSearchKwShareOptions	轉傳|轉發|分享選單|分享面板|順序|重新排序|長按傳送|傳送選項|排程|無聲
+XgramSearchKwSharedMedia	共享媒體|分享的媒體
+XgramSearchKwShortMenus	選單|精簡選單|精簡|收合|展開|更多|圖示|按鈕|選項
+XgramSearchKwSizeLimit	大小限制|上限|大型檔案
+XgramSearchKwSizeUnit	mb|mib|位元組
+XgramSearchKwSnow	雪|雪花|下雪|冬天|聖誕|聖誕節|聖誕老人|派對帽|煙火|新年|跨年|節慶|節日
+XgramSearchKwSource	github|開源|開放原始碼|程式碼|原始碼
+XgramSearchKwSpeed	速度|加速|更快
+XgramSearchKwStickers	貼圖|貼圖包|貼紙|gif|動態
+XgramSearchKwStorage	儲存空間|快取|空間|清除|清理|記憶體|釋出空間|檔案
+XgramSearchKwSupport	支援|客服|說明|聯絡
+XgramSearchKwSwipes	滑動|回覆|分享|手勢
+XgramSearchKwSystem	android|通知頻道|系統
+XgramSearchKwTranslate	翻譯|翻譯服務|翻譯工具|translate
+XgramSearchKwTranslateProvider	google|deepl|yandex|提供者|服務
+XgramSearchKwTranslateStyle	翻譯樣式|顯示方式|內嵌|彈出
+XgramSearchKwTwoPane	平板|摺疊手機|摺疊|分割|雙欄|側邊導覽列
+XgramSearchKwUnsend	取消傳送|收回|撤回|復原|反悔
+XgramSearchKwUpdateChannel	測試版|beta|nightly|ci|更新管道
+XgramSearchKwUsername	使用者名稱|用戶名|@|帳號|連結|t.me
+XgramSearchKwVersion	版本|關於|更新|更新紀錄|build
+XgramSearchKwWallpaper	背景|桌布|背景圖片
+XgramSearchKwWebsites	網站|機器人|登入
+XgramSearchKwXDrive	儲存的訊息|雲端硬碟|雲端|資料夾|檔案|儲存空間|整理|drive
+XgramSearchKwXgram	xgram|模組|額外|功能
+XgramSearchNightModeToggle	開啟或關閉夜間模式
+XgramSearchPages	前往
+XgramSearchRecent	最近的搜尋
+XgramSearchStickers	搜尋貼圖
+XgramSecretChatsPreview	依您的選擇顯示的私密對話
+XgramSelAll	全選
+XgramSelBack	返回
+XgramSelCopied	已複製
+XgramSelForward	轉傳
+XgramSelMore	更多
+XgramSelShareApps	分享到其他應用程式
+XgramSelText	選取文字
+XgramSelTextDrag	拖曳選取文字
+XgramSelTextDragSub	長按文字並拖曳；按住不動則和以前的長按相同
+XgramSelectChat	選擇對話，開始傳訊息
+XgramSelectTopic	在 %1$s 中選擇話題
+XgramSendAsRound	以圓形影片傳送
+XgramSendAsRoundTooLong	圓形影片最長一分鐘。請先修剪影片。
+XgramSendAsSticker	以貼圖傳送
+XgramSendInHd	以 HD 傳送
+XgramSendInSd	以標準畫質傳送
+XgramSendMenuTests	傳送選單中的測試項目
+XgramSendMenuTestsSub	顯示提示訊息、LTR 表情符號和取消傳送的當機測試
+XgramSendWithEffect	以特效傳送…
+XgramSendWithEffectTitle	以特效傳送
+XgramSettingLinkCopied	已複製這項設定的連結
+XgramSettingLinkCopy	複製這項設定的連結
+XgramSettingLinkUnknown	您的 XGram 版本沒有這項設定，或它目前已隱藏
+XgramSettings	XGram
+XgramSettingsAccount	帳號
+XgramSettingsClassic	經典設定版面
+XgramSettingsClassicInfo	以從前的方式顯示設定：Telegram X 的列表，XGram 自己的設定則在獨立的頁面。
+XgramSettingsCopied	設定已複製
+XgramSettingsHome	設定頁面
+XgramSettingsHomeCards	卡片
+XgramSettingsHomeInfo	「設定」首頁的外觀。兩種方式的頂端都有快速開關：點一下可開啟或關閉，長按則會開啟它的頁面。
+XgramSettingsHomeList	列表
+XgramSettingsNewLayout	新版設定版面
+XgramSettingsSearchHint	搜尋設定
+XgramSftpAdd	SFTP 伺服器
+XgramSftpAddInfo	瀏覽伺服器並附加其中的檔案
+XgramSftpAddTitle	新增 SFTP 伺服器
+XgramSftpConnected	已連線到 %1$s
+XgramSftpEdit	編輯伺服器
+XgramSftpFolder	要開啟的資料夾
+XgramSftpFolderHint	您的主目錄
+XgramSftpHost	伺服器位址
+XgramSftpKeyChanged	伺服器的金鑰與您信任的不同，因此 XGram 沒有連線。如果您更換了伺服器，請在這裡移除後重新新增。
+XgramSftpKeyChoose	選擇金鑰檔案
+XgramSftpKeyInvalid	這不是私密金鑰檔案（應為沒有密碼短語的 OpenSSH、RSA 或 ECDSA 金鑰）。
+XgramSftpKeyNone	沒有私密金鑰
+XgramSftpKeyRemove	移除
+XgramSftpKeySet	已新增私密金鑰
+XgramSftpName	名稱
+XgramSftpNameHint	顯示在列表中
+XgramSftpNotStored	無法安全地儲存密碼或金鑰，因此未儲存伺服器。
+XgramSftpPassword	密碼
+XgramSftpPasswordKept	已儲存：留空即可保留
+XgramSftpPasswordRemove	移除已儲存的密碼
+XgramSftpPort	連接埠
+XgramSftpSignInFailed	無法登入。請檢查使用者名稱、密碼或金鑰。
+XgramSftpTrust	首次連線到 %1$s。\n\n它的 %2$s 金鑰指紋是\n%3$s\n\n只有在與您伺服器的指紋相符時才信任它。
+XgramSftpTrustConfirm	信任這個伺服器
+XgramSftpUnreachable	無法連上伺服器。請檢查位址、連接埠和您的連線。
+XgramSftpUser	使用者名稱
+XgramShadowBan	隱藏此人的訊息
+XgramShadowBanAdd	依使用者名稱隱藏某人
+XgramShadowBanAddHint	@使用者名稱
+XgramShadowBanAddSub	對方的訊息會從所有對話中消失；不會封鎖或通知對方
+XgramShadowBanHidden	%1$s 已隱藏
+XgramShadowBanHide	隱藏
+XgramShadowBanInfo	隱藏的使用者所傳的訊息不會顯示在這部裝置上的任何對話中，也不會出現在對話預覽和通知中。不會封鎖或通知他們。
+XgramShadowBanList	已隱藏
+XgramShadowBanNotFound	找不到 @%1$s
+XgramShadowBanShow	重新顯示
+XgramShadowBanShowAgain	要重新顯示 %1$s 的訊息嗎？
+XgramShadowBanTapToShow	點一下即可重新顯示對方的訊息
+XgramShadowBanned	隱藏的使用者
+XgramShadowBannedToast	已隱藏此人的訊息
+XgramShadowUnban	顯示此人的訊息
+XgramShadowUnbanned	已重新顯示此人的訊息
+XgramShareAsImage	以圖片分享
+XgramShareFolderEmpty	您無法在這個資料夾的任何對話中傳送訊息
+XgramShareOptions	分享面板選項
+XgramShareOptionsInfo	在分享面板中長按傳送按鈕時，選項的顯示順序。拖曳選項的控點或長按選項即可移動。不適用於所選對話的選項不會顯示。
+XgramShareSkippedMany	有 %1$d 個檔案無法開啟，因此已略過
+XgramShareSkippedOne	有 1 個檔案無法開啟，因此已略過
+XgramSharingFailed	無法變更這個對話的分享設定，請稍後再試。
+XgramSharingKeepDisabled	維持停用
+XgramSharingNeedsPremium	在私人對話中停用分享需要 Telegram Premium。
+XgramSharingRequestGone	這個請求已經回應過或已過期。
+XgramSharingRequestInfo	%1$s 希望在這個對話中重新轉傳、儲存和複製訊息。
+XgramSharingRequestTap	%1$s 希望啟用這個對話的分享。點一下即可回應
+XgramSharingRequestTitle	要啟用分享嗎？
+XgramShortMenus	精簡選單
+XgramShortMenusInfo	適用於訊息選單、對話的 ⋮ 選單和其他較長的選單。關閉後，選單會列出所有選項。
+XgramShortMenusNeeded	要使用這項功能，請在「外觀 › 選單與工具列」中開啟「精簡選單」
+XgramShortMenusSub	最常用的選項並排在頂端，其餘收在「更多」中
+XgramShowAllChats	顯示「所有對話」
+XgramShowGeneralTopic	顯示「一般」話題
+XgramShowLinkPreview	顯示連結預覽
+XgramShowPeerIds	顯示 ID
+XgramShowPeerIdsSub	在個人檔案和設定中
+XgramShowSeconds	顯示秒數
+XgramShowSecondsSub	顯示在訊息時間中
+XgramShowStories	顯示限時動態
+XgramShowStoriesSub	有新限時動態時，大頭貼外圍會出現圓環；點大頭貼即可觀看
+XgramSideMenu	側邊選單
+XgramSideMenuInfo	拖曳項目的控點即可變更順序。也可以在側邊選單中長按任一項目，直接在那裡調整。
+XgramSideMenuItems	項目
+XgramSideMenuPreview	顯示您所選項目的側邊選單
+XgramSideMenuSummary	項目、順序
+XgramSilentVideoGif	將無聲影片以 GIF 傳送
+XgramSilentVideoGifSub	沒有聲音的短片會以 GIF 傳送。關閉後則以影片傳送。傳送前設為靜音的影片一律是 GIF。
+XgramSimilarChannels	類似頻道
+XgramSimilarClose	關閉類似頻道
+XgramSnow	雪花
+XgramSnowInfo	開啟「減少動態效果」或手機的省電模式時，雪花會停止。
+XgramSnowSub	在對話列表和側邊選單的頂端。1 月 1 日換成煙火
+XgramSpeechAuto	自動
+XgramSpeechAutoInfo	優先使用 Telegram。無法使用時（沒有 Premium 且免費次數已用完），如果您新增了金鑰就使用 Gemini，否則使用這部手機。
+XgramSpeechEngine	語音轉文字使用
+XgramSpeechGemini	Gemini
+XgramSpeechGeminiBadAnswer	XGram 無法讀取回應內容
+XgramSpeechGeminiDeclined	%1$s 拒絕將這則語音訊息轉為文字
+XgramSpeechGeminiEngineInfo	最準確，混合多種語言也沒問題。需要您自己的 Gemini API 金鑰（可向 Google 免費取得）。
+XgramSpeechGeminiGetKey	取得免費金鑰
+XgramSpeechGeminiInfo	金鑰會留在這部手機上。您要轉為文字的語音訊息會從這部手機直接傳送給 Google，並適用 Google 的 Gemini API 條款。
+XgramSpeechGeminiKey	API 金鑰
+XgramSpeechGeminiKeyBelow	請在下方新增您的 Gemini API 金鑰以使用它。
+XgramSpeechGeminiKeyHint	貼上您的 Gemini API 金鑰
+XgramSpeechGeminiKeyNone	未新增
+XgramSpeechGeminiModel	模型
+XgramSpeechGeminiNoKey	請在「設定 › 對話與訊息 › 語音轉文字」中新增您的 Gemini API 金鑰
+XgramSpeechGeminiRemove	移除金鑰
+XgramSpeechGeminiRemoveInfo	要從 XGram 移除您的 Gemini API 金鑰嗎？XDrive 的「用 AI 整理」也使用同一個金鑰。
+XgramSpeechGeminiTooLong	這則語音訊息太長，Gemini 無法處理
+XgramSpeechHeaderEngine	引擎
+XgramSpeechModelFlash	Flash
+XgramSpeechModelFlashInfo	快速又準確
+XgramSpeechModelLite	Flash Lite
+XgramSpeechModelLiteInfo	最快
+XgramSpeechModelPro	Pro
+XgramSpeechModelProInfo	最準確，但較慢。您金鑰的 Google 專案需要啟用計費：Pro 沒有免費額度
+XgramSpeechPhone	這部手機
+XgramSpeechPhoneInfo	免費且無限次，在這部手機上處理。準確度較低，部分手機不支援。
+XgramSpeechTelegram	Telegram
+XgramSpeechTelegramInfo	最快。沒有 Premium 時，Telegram 每週只提供幾次免費額度。
+XgramSpeechTitle	語音轉文字
+XgramSpoilerNoBlur	防雷內容不模糊
+XgramSpoilerNoBlurSub	防雷的相片和影片會變暗並顯示閃爍效果，而不是模糊。照常點一下即可顯示。
+XgramStars	Telegram 星星
+XgramStarsBalance	餘額
+XgramStarsBuy	取得星星
+XgramStarsBuyCardOnly	Telegram 只提供應用程式內的信用卡表單，XGram 尚未支援。您可以改在 Fragment 購買星星。
+XgramStarsBuyFragment	在 Fragment 購買
+XgramStarsBuyFragmentSub	在 Telegram 的 Fragment 網站以 TON 付款
+XgramStarsBuyHow	如何支付 ⭐ %1$d
+XgramStarsBuyMore	更多選項
+XgramStarsBuyNoForm	Telegram 沒有在這裡提供付款方式。您可以改在 Fragment 購買星星。
+XgramStarsFailed	無法載入您的星星。請檢查連線並重新開啟這個頁面。
+XgramStarsHistory	交易紀錄
+XgramStarsInfo	在這裡，星星可以用於表情回應、付費貼文、付費訊息、禮物和加成。提領則需使用官方 Telegram 應用程式。
+XgramStarsNone	還沒有交易紀錄。
+XgramStarsRefund	退款：%1$s
+XgramStarsSummary	您的餘額和交易紀錄
+XgramStartFolder	起始資料夾
+XgramStartFolderAll	所有對話
+XgramStartFolderArchive	封存
+XgramStartFolderFirst	第一個分頁
+XgramStartFolderGone	資料夾已移除（會開啟第一個分頁）
+XgramStartFolderInfo	啟動應用程式時開啟的資料夾
+XgramStartFolderLast	上次開啟的
+XgramStartFolderNoFolders	對話資料夾已關閉
+XgramStateOff	關閉
+XgramStateOn	開啟
+XgramStayOnSend	傳送後停留在原處
+XgramStayOnSendSub	閱讀對話中較早的訊息時，傳送訊息不會跳到底部。點箭頭即可前往底部。
+XgramStealthActiveUntil	開啟至 %1$s
+XgramStealthCooldown	%1$s 可再次使用
+XgramStealthOn	隱身模式已開啟：接下來一段時間，其他人不會看到您看過他們的限時動態
+XgramStealthOnUntil	隱身模式開啟至 %1$s：其他人不會看到您看過他們的限時動態
+XgramStealthReady	隱藏您的限時動態觀看紀錄，從幾分鐘前到接下來的一段時間
+XgramStealthTitle	限時動態隱身模式
+XgramStickerNoPack	隱藏您傳送的貼圖所屬的貼圖包
+XgramStickerNoPackFailed	無法在不顯示貼圖包的情況下傳送這張貼圖
+XgramStickerNoPackInfo	點您傳送的貼圖時，不再顯示它的貼圖包。每張貼圖都會以新檔案傳送，因此可能會稍慢一點，Premium 貼圖也會失去全螢幕特效。如果只想隱藏一張，請長按貼圖並點劃掉的眼睛圖示。
+XgramStickerNoPackSend	傳送但不顯示貼圖包
+XgramStickerPackAdd	新增相片
+XgramStickerPackAdded	已加入 %1$d 張貼圖
+XgramStickerPackAdding	正在加入貼圖…
+XgramStickerPackChoose	要加入哪個貼圖包？
+XgramStickerPackCount	%1$d 張貼圖
+XgramStickerPackEmoji	這些貼圖的表情符號
+XgramStickerPackEmojiHint	輸入這個表情符號就能找到它們
+XgramStickerPackMade	您的貼圖包已完成
+XgramStickerPackMaking	正在建立您的貼圖包…
+XgramStickerPackNew	新增貼圖包
+XgramStickerPackNewSub	命名、選擇相片和表情符號
+XgramStickerPackOpen	開啟貼圖包
+XgramStickerPackPreparing	正在將您的相片製成貼圖…
+XgramStickerPackTitleHint	貼圖包名稱
+XgramStickerPacksInfo	任何人只要有連結就能新增您的貼圖包。表情符號包中的相片會裁成正方形，背景透明的圖片則保持完整。Telegram 只允許 Premium 會員將自訂表情符號傳送給他人；在「儲存的訊息」中則所有人都能使用。
+XgramStickerPacksMine	我的貼圖包與表情符號包
+XgramStickerPacksNone	您還沒有製作任何貼圖包。
+XgramStickerSize	貼圖大小
+XgramStickerZip	存成 ZIP
+XgramStickerZipBusy	另一個貼圖包還在儲存中
+XgramStickerZipDone	已儲存到「下載」：%1$s
+XgramStickerZipDoneMany	已儲存到「下載」：%1$s，每包一個 ZIP
+XgramStickerZipFailed	無法儲存這個貼圖包
+XgramStickerZipFailedMany	無法儲存這些貼圖包
+XgramStickerZipPartly	已儲存到「下載」：%1$s，%3$d 張中的 %2$d 張。其餘無法下載
+XgramStickerZipPartlyMany	%2$d 包中只有 %1$d 包完整儲存，其餘無法完整下載
+XgramStickerZipProgress	正在儲存貼圖包：%1$d / %2$d
+XgramStickerZipProgressMany	正在儲存第 %1$d 包，共 %2$d 包：%3$d / %4$d
+XgramStickerZipStarting	正在儲存貼圖包…
+XgramStickersEmojiSub	表情回應、表情符號包、貼圖
+XgramStickersPreview	依您的選擇顯示的表情符號、貼圖和表情回應
+XgramStopTranslating	停止翻譯
+XgramStories	限時動態
+XgramStoriesLoadError	無法載入這些限時動態。請檢查您的連線
+XgramStoriesNone	目前沒有限時動態
+XgramStoriesStealth	以隱身模式觀看限時動態
+XgramStory	限時動態
+XgramStoryCantPost	目前無法在這裡發布限時動態
+XgramStoryCaption	說明文字
+XgramStoryCaptionHint	新增說明文字…
+XgramStoryClose	關閉
+XgramStoryCloseFriends	摯友
+XgramStoryContacts	我的聯絡人
+XgramStoryDelete	刪除限時動態
+XgramStoryDeleteConfirm	要刪除這則限時動態嗎？
+XgramStoryDeleted	限時動態已刪除
+XgramStoryDuration	顯示時間
+XgramStoryDurationPremium	24 小時。其他長度需要 Telegram Premium
+XgramStoryEveryone	所有人
+XgramStoryExpired	這則限時動態已無法查看
+XgramStoryFailed	無法發布限時動態：%1$s
+XgramStoryFill	填滿
+XgramStoryFit	完整顯示
+XgramStoryFrom	%1$s 的限時動態
+XgramStoryGhostAsk	要讓對方看到您看過這些限時動態嗎？
+XgramStoryGhostNormal	正常觀看
+XgramStoryGhostSecret	悄悄觀看
+XgramStoryKeep	保留在我的個人檔案
+XgramStoryKeepChat	保留在個人檔案
+XgramStoryKeepSub	結束後仍會留在個人檔案
+XgramStoryLimitReached	您目前已達限時動態上限，請稍後再試
+XgramStoryMention	%1$s 在限時動態中提及了您
+XgramStoryMine	我的限時動態
+XgramStoryMore	更多
+XgramStoryNeedsBoosts	這個頻道需要更多加成才能發布限時動態
+XgramStoryNeedsPremium	在這裡發布限時動態需要 Telegram Premium
+XgramStoryNew	新增限時動態
+XgramStoryNext	下一步
+XgramStoryNoViewers	還沒有人看過
+XgramStoryOpenChat	開啟對話
+XgramStoryOptions	選項
+XgramStoryPhotoError	無法開啟這張相片
+XgramStoryPost	發布限時動態
+XgramStoryPostItem	發布限時動態
+XgramStoryPostTo	發布到
+XgramStoryPosted	您的限時動態已發布
+XgramStoryPosting	正在發布您的限時動態…
+XgramStoryPreparing	正在準備相片…
+XgramStoryPreparingVideo	正在準備影片…可能需要一點時間
+XgramStoryPreparingVideoShort	正在準備影片…
+XgramStoryProtect	不允許儲存
+XgramStoryProtectSub	觀看者無法儲存或截圖
+XgramStoryReact	回應 ❤
+XgramStoryReacted	已回應 ❤
+XgramStoryReply	回覆
+XgramStoryReplyHint	您的回覆會傳送到與對方的對話
+XgramStoryReplyPrivately	私下回覆…
+XgramStoryReplySent	回覆已傳送
+XgramStoryTooManyActive	您目前顯示中的限時動態太多了
+XgramStoryUnreact	移除表情回應
+XgramStoryUnreacted	已移除表情回應
+XgramStoryUnsupported	這裡還無法顯示這類限時動態
+XgramStoryVideoError	無法處理這部影片
+XgramStoryViewMine	查看我的限時動態
+XgramStoryViewers	觀看者（%1$d）
+XgramStoryViewersFirst	%1$d 人看過，這裡顯示前 %2$d 人
+XgramStoryViewersTitle	%1$d 人看過
+XgramStoryWhoCanSee	誰可以看到
+XgramStyleAvatarFirst	第一則訊息
+XgramStyleAvatarInside	在氣泡中
+XgramStyleAvatarLast	最後一則訊息
+XgramStyleAvatars	大頭貼
+XgramStyleAvatarsInfo	在群組中的位置
+XgramStyleBubbles	氣泡
+XgramStyleCorners	圓角
+XgramStyleCornersBetween	連續訊息之間的圓角
+XgramStyleDemoFirst	你換背景了嗎？
+XgramStyleDemoSecond	很好看！
+XgramStyleEmoji	表情符號
+XgramStyleInChannels	在頻道中
+XgramStyleInChats	在對話中
+XgramStylePlainTimeInfo	沒有氣泡的訊息會將時間顯示在最後，與觀看次數一起
+XgramStyleSizes	大小
+XgramStyleStickers	貼圖
+XgramStyleText	文字
+XgramStyleTime	時間
+XgramSuggestedApprove	核准貼文
+XgramSuggestedApproveConfirm	要在頻道中發布這則建議的貼文嗎？
+XgramSuggestedApproved	貼文已核准
+XgramSuggestedDecline	拒絕貼文
+XgramSuggestedDeclineHint	原因（選填）
+XgramSuggestedDeclined	貼文已拒絕
+XgramSuggestedPost	核准或拒絕（建議的貼文）
+XgramSummarize	摘要
+XgramSupportApps	開發者的其他應用程式
+XgramSupportAppsInfo	SamCSC Changer 和 SamKey 在 Google Play 上，其他的在 GitHub 上。
+XgramSupportAppsInfoGitHub	都在 GitHub 上。
+XgramSupportCscSub	透過 USB 變更 Samsung 手機的地區代碼
+XgramSupportFontsSub	在 One UI 使用自己的字型，不需要 root
+XgramSupportInfo	XGram 是免費的，也沒有廣告。以下是最有幫助的支持方式。
+XgramSupportKeySub	解密官方 Samsung 韌體
+XgramSupportLumoraSub	IPTV 和 Stremio，使用您自己的播放清單
+XgramSupportNews	XGram News
+XgramSupportNewsSub	每個穩定版的新功能
+XgramSupportOneOsSub	在 One UI 旁再裝一個 Android（需要 root）
+XgramSupportShare	分享 XGram
+XgramSupportShareSub	給朋友或群組
+XgramSupportShareText	我在用 XGram，一款功能更豐富的 Telegram 應用程式：%1$s
+XgramSupportStar	在 GitHub 為 XGram 加星號
+XgramSupportStarSub	讓更多人找到並信任它
+XgramSupportTranslate	協助翻譯
+XgramSupportTranslateSub	在群組中回報錯誤的用詞
+XgramSvcBackground	%1$s 設定了新的對話背景
+XgramSvcBackgroundOut	您設定了新的對話背景
+XgramSvcBackgroundSelf	%1$s 為自己設定了新的背景
+XgramSvcBotInvite	%1$s 邀請您使用這個機器人
+XgramSvcBotInviteUnknown	您受邀使用這個機器人
+XgramSvcFreeByLink	%1$s 開啟了您的連結，可以免費傳訊息給您
+XgramSvcFreeByLinkOut	您開啟了可以免費傳訊息給 %1$s 的連結
+XgramSvcGiftOffer	%1$s 對 %2$s 出價
+XgramSvcGiftOfferDeclined	對 %1$s 的出價已被拒絕
+XgramSvcGiftOfferExpired	對 %1$s 的出價已過期
+XgramSvcGiftRefunded	有一份禮物已退款
+XgramSvcGiftedTon	%1$s 贈送了 %2$s TON
+XgramSvcPassport	您傳送了 Telegram Passport 資料
+XgramSvcPaymentBot	已收到付款：%1$s
+XgramSvcPostApprovalFailed	無法發布建議的貼文：餘額不足
+XgramSvcPostApproved	建議的貼文已核准
+XgramSvcPostDeclined	建議的貼文已被拒絕
+XgramSvcPostDeclinedWhy	建議的貼文已被拒絕：%1$s
+XgramSvcPostPaid	建議的貼文已付款：%1$s
+XgramSvcPostRefunded	建議貼文的款項已退還
+XgramSvcPrizeStars	您在 %2$s 的抽獎活動中贏得 %1$s 顆星星
+XgramSvcPrizeStarsUnclaimed	抽獎活動中有 %1$s 顆星星尚未領取
+XgramSvcSharedChat	您分享了 %1$s
+XgramSvcSharedUsers	您分享了 %1$s
+XgramSvcStakeDice	%1$s 擲出了 %2$s
+XgramSvcSuggestBirthday	%1$s 建議了生日：%2$s
+XgramSvcSuggestBirthdayOut	您建議了生日：%1$s
+XgramSvcSuggestPhoto	%1$s 建議了新的大頭貼
+XgramSvcSuggestPhotoOut	您建議了新的大頭貼
+XgramSvcTonConnect	來自 %1$s 的連結請求
+XgramSvcTonOffer	您收到對 %1$s 的出價：%2$s TON
+XgramSvcTonOfferAccepted	對 %1$s 的出價已被接受：%2$s TON
+XgramSvcTonOfferCanceled	對 %1$s 的出價已取消
+XgramSvcTonOfferCanceling	正在取消對 %1$s 的出價
+XgramSvcTonOfferSent	您對 %1$s 出價 %2$s TON
+XgramSvcTonOfferTap	您收到對 %1$s 的出價：%2$s TON。點一下即可回應
+XgramSvcTonTransfer	%1$s 傳送了 %2$s TON
+XgramSvgCantShow	無法顯示這個 SVG，正在以其他應用程式開啟
+XgramSwipeBuiltIn	滑動時的回覆與分享
+XgramSwipeBuiltInBoth	兩者
+XgramSwipeBuiltInInfo	Telegram X 在您選擇的動作旁，保留了向左滑動的「回覆」和向右滑動的「分享」。可以在這裡移除其中一個。移除「分享」後，在對話中的任何位置都能滑動返回，不限於螢幕邊緣。
+XgramSwipeBuiltInNone	都不要
+XgramSwipeBuiltInReply	僅回覆
+XgramSwipeBuiltInShare	僅分享
+XgramSwipeCopy	複製文字
+XgramSwipeForward	轉傳
+XgramSwipeInfo	如果訊息不支援所選的動作，會改用預設動作。
+XgramSwipeLeft	向左滑動訊息
+XgramSwipeNothing	無動作
+XgramSwipeReact	表情回應
+XgramSwipeReactions	滑動時的快速表情回應
+XgramSwipeReply	回覆
+XgramSwipeRight	向右滑動訊息
+XgramSwipeSave	儲存
+XgramTabAll	全部
+XgramTapTimeDetails	點時間查看詳細資訊
+XgramTapTimeDetailsSub	日期和訊息 ID
+XgramTapToAudio	點一下錄音。長按切換為影片。
+XgramTapToRecord	點一下即可錄製
+XgramTapToRecordInfo	點一下麥克風開始錄製，再點「傳送」或「取消」停止。長按可切換語音和影片。
+XgramTapToRecordNoButton	語音與影片按鈕已隱藏
+XgramTapToRecordSub	點一下麥克風開始
+XgramTapToVideo	點一下錄影。長按切換為語音。
+XgramTextDateFuture	%1$s %2$s
+XgramTextDateTitle	顯示為日期
+XgramTextDateToday	今天 %1$s
+XgramTextDateTomorrow	明天 %1$s
+XgramTextFormatCodeBlock	程式碼區塊
+XgramTextFormatDate	日期
+XgramTextFormatting	格式
+XgramTextIcons	文字與圖示
+XgramTextIconsApply	重新啟動以套用
+XgramTextIconsDiscard	捨棄
+XgramTextIconsFontInfo	要使用自己的字型，請點這一列最後的「新增字型」（TTF、OTF 或 ZIP）。訊息文字的大小在「對話樣式」中另外設定。
+XgramTextIconsLeave	要保留您的選擇嗎？
+XgramTextIconsLeaveText	新的字型、大小或圖示包會在 XGram 重新啟動後顯示。
+XgramTextIconsName1	Emma
+XgramTextIconsName2	週末計畫
+XgramTextIconsPhone	在您的手機上
+XgramTextIconsPreview	預覽
+XgramTextIconsSizeInfo	訊息文字的大小在「對話樣式」中另外設定。
+XgramTextIconsSub	字型、大小、圖示包、載入圖形
+XgramTextIconsSubClassic	字型、大小、圖示包、表情符號、應用程式圖示
+XgramTextIconsText1	八點吃晚餐？我訂好位了
+XgramTextIconsText2	Leo：那就決定去湖邊囉
+XgramTextSize	文字大小
+XgramTgxFolderTabs	資料夾分頁
+XgramTgxHideFoldersInfo	點資料夾旁的眼睛圖示，只會在這部裝置上隱藏該資料夾的分頁。您的資料夾不會變更。
+XgramThemeFailed	無法安裝這個主題
+XgramThemeGateApply	仍要套用
+XgramThemeGateText	開啟 Expressive 設計時，XGram 大部分的地方會使用自己的色彩，因此這個主題只會零星顯示。關閉 Expressive 設計即可在所有地方看到它。XGram 會重新啟動。
+XgramThemeGateTitle	這個主題是為經典設計製作的
+XgramThemeGateTurnOff	關閉 Expressive 並套用
+XgramThemes	主題
+XgramThemesExpressive	Expressive 設計使用 Material You 色彩
+XgramThemesPack	主題包
+XgramTimeHour	時
+XgramTimeMinute	分
+XgramTipChats	滑一下就能封存、置頂或靜音對話
+XgramTipGhost	您可以悄悄讀訊息，不被發現
+XgramTipLater	XGram 可以提醒您某則訊息
+XgramTipLook	選擇載入時看到的圖形
+XgramTipMenus	長按選單選項即可移動或隱藏
+XgramTipWrite	在對話中輸入 =12*7 就能得到答案
+XgramTips	偶爾顯示小提示
+XgramTipsSub	每隔幾天在對話列表中顯示一則，每則只出現一次
+XgramTonOfferDecline	拒絕出價
+XgramTonOfferDeclined	已拒絕出價
+XgramTonOfferInfo	拒絕出價後，%1$s TON 會退還給買家。若要接受，請使用官方 Telegram 應用程式中的 TON 錢包：XGram 沒有這項功能。
+XgramTonOfferTitle	對 %1$s 的出價
+XgramTonOfferUntil	有效至 %1$s
+XgramTopicClosed	話題已關閉
+XgramTopicGroup	群組
+XgramTopicIcon	話題圖示
+XgramTopicIconCreateHint	選擇話題圖示。點上方的圖示可變更顏色。
+XgramTopicIconCurrent	目前的圖示
+XgramTopicIconsPremium	使用自訂表情符號作為話題圖示需要 Telegram Premium
+XgramTopicIconsRecent	最近使用
+XgramTopicInChat	在 %1$s
+XgramTopicLink	連結
+XgramTopicMuted	已靜音
+XgramTopicNameHint	您想討論什麼？
+XgramTopicNoMessages	還沒有訊息
+XgramTopicNotificationsOn	開啟
+XgramTopicSearchEmoji	表情符號
+XgramTopicSearchFilter	傳送者：%1$s
+XgramTopicSearchFrom	%1$s 的訊息
+XgramTopicSearchHint	搜尋表情符號
+XgramTopicSearchIcons	話題圖示
+XgramTopicSearchMessages	訊息
+XgramTopicSearchNothing	找不到表情符號
+XgramTopicSearchTopics	話題
+XgramTopics	話題
+XgramTopicsDesc	將群組分成不同話題。「分頁」會將話題顯示在訊息上方或旁邊，「列表」則以對話列表的方式顯示。
+XgramTopicsLayoutMenu	話題顯示方式…
+XgramTopicsList	列表
+XgramTopicsOff	關閉
+XgramTopicsTabs	分頁
+XgramTopicsViewBotDesc	這個機器人的話題在您這裡的顯示方式：「分頁」在訊息上方或旁邊，「列表」則以對話列表顯示。
+XgramTopicsViewDesc	這個群組的話題在您這裡的顯示方式：「分頁」在訊息上方或旁邊，「列表」則以對話列表顯示。只有您會看到這項變更，其他人看到的群組維持不變。
+XgramTopicsViewGroup	依群組設定（%1$s）
+XgramTrAi	其他 AI（您的金鑰）
+XgramTrAiInfo	訊息文字會以您的金鑰傳送到您所設位址的 AI 服務：OpenAI、DeepSeek、Groq、OpenRouter、xAI，或您自己的伺服器（任何與 OpenAI 相容的位址）。僅限純文字。絕不會用於私密對話。
+XgramTrAiKeyHint	貼上您的 API 金鑰
+XgramTrAiModelHint	例如 gpt-4o-mini、deepseek-chat、llama-3.3-70b-versatile
+XgramTrAiUrl	位址
+XgramTrAiUrlHint	https://api.openai.com/v1
+XgramTrAlways	一律顯示「翻譯」
+XgramTrAlwaysInfo	關閉時：「不翻譯的語言」中的訊息不會提供翻譯。私密對話一律不提供。
+XgramTrAlwaysSub	即使訊息已是您的語言
+XgramTrAutoAll	自動翻譯所有對話
+XgramTrAutoAllInfo	收到的外語訊息會在顯示時翻譯，「不翻譯的語言」和私密對話除外。每個對話都可以在它的選單中開啟或關閉。
+XgramTrBadSetup	無法使用這個金鑰、模型或位址
+XgramTrDeepl	DeepL
+XgramTrDeeplInfo	訊息文字會以您的 API 金鑰傳送給 DeepL，並適用其隱私權政策。免費金鑰（以 :fx 結尾）每月可翻譯 500,000 個字元：deepl.com › Account › API keys。僅限純文字。絕不會用於私密對話。
+XgramTrDeeplKeyHint	貼上您的 DeepL API 金鑰
+XgramTrErrorAnswer	未預期的回應
+XgramTrErrorHttp	服務拒絕了請求（%1$s）
+XgramTrErrorLanguage	不支援這個語言
+XgramTrErrorLimit	請求太多，請稍後再試
+XgramTrErrorNetwork	沒有連線
+XgramTrFallback	失敗時使用 Telegram
+XgramTrFallbackSub	改由 Telegram 翻譯訊息
+XgramTrFallbackTelegram	目前使用的服務就是 Telegram
+XgramTrFellBack	%1$s。已改由 Telegram 翻譯。
+XgramTrGemini	Gemini（您的金鑰）
+XgramTrGeminiInfo	訊息文字會以您的 API 金鑰傳送給 Google 的 Gemini，與「語音轉文字」使用同一個金鑰。AI 比翻譯服務更能保留語氣、俚語和上下文，但速度較慢。可在 aistudio.google.com/apikey 取得免費金鑰。僅限純文字。絕不會用於私密對話。
+XgramTrGoogle	Google 翻譯
+XgramTrKey	API 金鑰
+XgramTrKeyNone	未設定
+XgramTrMicrosoft	Microsoft 翻譯
+XgramTrModel	模型
+XgramTrNeedsKey	請在「設定 › 語言與翻譯 › 翻譯」中新增您的 API 金鑰
+XgramTrProvider	翻譯服務
+XgramTrStyle	譯文顯示方式
+XgramTrStyleInfo	訊息選單中的「翻譯」要在哪裡顯示譯文。選擇「關閉」則不在選單中顯示「翻譯」。
+XgramTrSuggest	建議翻譯對話
+XgramTrSuggestSub	在外語對話的頂端顯示提示列
+XgramTrTarget	翻譯成
+XgramTrTargetApp	應用程式語言（%1$s）
+XgramTrTargetAppTitle	應用程式語言
+XgramTrTargetInfo	自動翻譯會使用這個語言，「翻譯」也會優先提供它。
+XgramTrTelegram	Telegram
+XgramTrTelegramInfo	由 Telegram 翻譯。所有人都能使用；使用 Premium 可保留格式。
+XgramTrThirdPartyInfo	訊息文字會傳送給 %1$s 進行翻譯，並適用其隱私權政策。這是非官方的免費服務：可能會變慢、受到限制或停止運作。僅限純文字。絕不會用於私密對話。
+XgramTrUse	使用 %1$s
+XgramTrYandex	Yandex 翻譯
+XgramTranscribe	轉為文字
+XgramTranscribing	正在轉為文字…
+XgramTranscriptEmpty	這則語音訊息中沒有語音
+XgramTranscriptFailed	無法將這則語音訊息轉為文字
+XgramTranslateChat	翻譯對話
+XgramTranslateChatOff	這個對話中的訊息不再翻譯。
+XgramTranslateChatOn	這個對話中的訊息會翻譯成%1$s。
+XgramTranslateSuggest	將這個對話翻譯成%1$s
+XgramTranslateSuggestHidden	不會再於這裡建議。您仍可從對話的選單中翻譯。
+XgramTranslatingFrom	正在從%1$s翻譯
+XgramTranslatingTo	正在翻譯成%1$s
+XgramTranslation	翻譯
+XgramTranslationPreview	依您的選擇顯示的兩則外語訊息
+XgramTranslationSummary	服務、自動翻譯、樣式
+XgramTryDetails	訊息詳細資訊
+XgramTryDoubleTap	點兩下
+XgramTryDrag	長按並拖曳
+XgramTryMenu	訊息選單
+XgramTrySelected	已選取文字
+XgramTrySwipeLeft	向左滑動
+XgramTrySwipeRight	向右滑動
+XgramTryTap	點一下
+XgramTryTapTime	點時間
+XgramTwoPane	雙欄版面
+XgramTwoPaneInfo	在平板電腦或展開的摺疊手機上，對話列表留在左邊，對話在右邊開啟。
+XgramTwoPaneSub	平板電腦和展開的摺疊手機
+XgramUnbanAction	解除封鎖
+XgramUnbanInfo	已移除 %1$s 人。請取消勾選不該回來的人。解除封鎖的人可以重新加入，也可以被加回來。
+XgramUnbanLoading	正在載入已移除的成員…
+XgramUnbanMembers	解除封鎖成員…
+XgramUnbanNone	沒有移除任何人
+XgramUnbanned	已解除封鎖 %1$s 人
+XgramUnbanning	正在解除封鎖 %1$s 人…
+XgramUnblockAll	解除封鎖所有人
+XgramUnblockAllConfirm	要解除封鎖列表中的所有人嗎？
+XgramUnblockDeleted	解除封鎖已刪除的帳號
+XgramUnblockedCount	已解除封鎖：%1$d
+XgramUndoSend	取消傳送
+XgramUndoSendA11y	訊息等待中，%1$s後傳送
+XgramUndoSendA11yUndo	取消傳送
+XgramUndoSendBubbles	在對話中顯示等待傳送的訊息
+XgramUndoSendBubblesSub	傳送前以淡化顯示，影片訊息除外。點一下即可取消或立即傳送
+XgramUndoSendChoiceInfo	按下傳送後，訊息會等待多久，讓您來得及收回。
+XgramUndoSendDiscardVideo	要捨棄這則影片訊息嗎？
+XgramUndoSendDiscardVoice	要捨棄這則語音訊息嗎？
+XgramUndoSendExclude	在這個對話中立即傳送
+XgramUndoSendFailedDraft	無法傳送給 %1$s，已儲存為草稿。
+XgramUndoSendFile	%1$d 個檔案
+XgramUndoSendFiles	%1$d 個檔案
+XgramUndoSendFilesNotSent	檔案未傳送：%1$s
+XgramUndoSendIn	%1$s後傳送
+XgramUndoSendInclude	在這個對話中延遲傳送
+XgramUndoSendInfo	文字訊息、文件和音樂會先在這部裝置上等一下再送到 Telegram，讓您來得及收回。貼圖、GIF、相片、影片、投票和排程訊息會立即傳送；語音和影片訊息也是，除非您開啟上方的開關。離開對話或應用程式時，等待中的訊息會馬上送出。
+XgramUndoSendMoreWaiting	還有 %1$d 則等待中
+XgramUndoSendNewest	只有最新的訊息會等待
+XgramUndoSendNewestSub	傳送新訊息時，前一則會立即送出
+XgramUndoSendNoteLost	有一則語音或影片訊息沒有傳送成功
+XgramUndoSendNow	立即傳送
+XgramUndoSendOffReason	請先開啟「取消傳送」
+XgramUndoSendParts	%1$d 個部分
+XgramUndoSendReplyTo	回覆 %1$s
+XgramUndoSendRestoredDraft	%1$d 則未傳送的訊息已儲存為草稿
+XgramUndoSendRestoredDrafts	%1$d 則未傳送的訊息已儲存為草稿
+XgramUndoSendRestoredHint	有一則訊息沒有傳送成功，已放回輸入框。
+XgramUndoSendSavedDraft	已儲存為 %1$s 中的草稿
+XgramUndoSendSending	正在傳送…
+XgramUndoSendSilent	無聲
+XgramUndoSendSlowMode	慢速模式：請等您的訊息送出
+XgramUndoSendUndo	復原
+XgramUndoSendVideoPreview	影片訊息，%1$s
+XgramUndoSendVoice	延遲傳送語音與影片訊息
+XgramUndoSendVoicePreview	語音訊息，%1$s
+XgramUndoSendVoiceSub	在送出前都可以捨棄
+XgramUnhideChat	取消隱藏對話
+XgramUnifiedPush	不靠 Google 的通知
+XgramUnifiedPushInfo	Telegram 會將您的通知傳送給 UnifiedPush 應用程式，再由它轉給 XGram。如果您的手機沒有 Google Play 服務，或您不想使用它，就可以選擇這個方式。請允許該應用程式在背景執行。
+XgramUnifiedPushNone	請先安裝 ntfy 之類的 UnifiedPush 應用程式，再開啟這項功能
+XgramUnifiedPushPick	接收通知的方式
+XgramUnifiedPushSub	透過 ntfy 或其他 UnifiedPush 應用程式接收通知，而不使用 Google Play 服務
+XgramUnifiedPushVia	透過 %1$s
+XgramUnmuteTopic	取消靜音
+XgramUnpinTopic	取消置頂
+XgramUpdAppUpdates	應用程式更新
+XgramUpdAvailable	XGram %1$s 可以下載了。
+XgramUpdBackground	在背景繼續
+XgramUpdBadFile	檔案與其 SHA-256 不符，已刪除。
+XgramUpdCancel	取消
+XgramUpdCanceled	已取消下載。
+XgramUpdChangesMany	%1$s 項變更
+XgramUpdChangesOne	%1$s 項變更
+XgramUpdCheckAgain	再次檢查
+XgramUpdCheckFailedReason	發生問題（%1$s），請稍後再試。
+XgramUpdCheckFailedTitle	無法檢查更新
+XgramUpdChecking	正在檢查檔案…
+XgramUpdCheckingInfo	只有在 SHA-256 與貼文相符時才會安裝。
+XgramUpdDone	完成
+XgramUpdDownloadAgain	重新下載
+XgramUpdDownloadedOf	%1$s / %2$s
+XgramUpdDownloading	正在下載…
+XgramUpdInstallNow	立即安裝
+XgramUpdLater	稍後
+XgramUpdLooking	正在尋找最新的貼文…
+XgramUpdNoConnection	沒有連線。請檢查您的網路並再試一次。
+XgramUpdNotStarted	下載沒有開始。請檢查您的連線並再試一次。
+XgramUpdPercentDownloaded	已下載 %1$d%%
+XgramUpdPreview	預覽更新畫面
+XgramUpdPreviewDone	預覽：沒有安裝任何內容
+XgramUpdPreviewSample	🌟 重點功能\n• 互動：對您的提及、回覆與表情回應，都集中在一處\n• 取消傳送：按下傳送後訊息會等待幾秒，讓您來得及收回\n• 報平安（對話的 ⋮ 選單）：如果您沒有準時點「我很平安」，Telegram 會傳送警示給對方\n• 稍後處理：將對話延後到指定時間或對方回覆時\n\n✨ 新增\n• 軟體更新（設定 → XGram → 更新）：更新說明、下載和安裝都在同一張卡片\n• 彈出選單（訊息選單 → 彈出選單，預設關閉）：長按會在訊息旁直接開啟選單\n• 機器人的個人檔案 → 加入群組或頻道：一次以管理員身分加入多個對話\n• Camera X（測試工具，預設關閉）：鏡頭按鈕、夜拍、人像和 HDR\n\n🛠️ 改進\n• 對話開啟時的滑動更流暢\n\n🐞 修正\n• 快速捲動時設定頁面可能當機\n\n以 Telegram X 0.29.1.1818 為基礎。這是範例：找不到貼文。
+XgramUpdPreviewTag	預覽
+XgramUpdReady	XGram %1$s 可以安裝了。
+XgramUpdSeeAll	查看所有變更（%1$s）
+XgramUpdSeeLess	顯示較少
+XgramUpdSelfChannel	XGram 更新
+XgramUpdSelfCloses	XGram 會關閉以完成更新。
+XgramUpdSelfConfirmText	Android 要求您確認更新。
+XgramUpdSelfConfirmTitle	點一下即可完成 XGram 更新
+XgramUpdSelfDoneText	點一下即可開啟
+XgramUpdSelfDoneTitle	XGram 已更新至 %1$s
+XgramUpdSelfInstallingText	安裝時 XGram 會關閉，完成後會通知您。
+XgramUpdSelfInstallingTitle	正在更新 XGram…
+XgramUpdSettings	更新設定
+XgramUpdSource	原始碼
+XgramUpdStarting	正在開始下載…
+XgramUpdStatusAvailable	有可用的更新：%1$s
+XgramUpdStatusChecking	正在檢查更新…
+XgramUpdStatusDownloading	正在下載 %1$s…
+XgramUpdStatusReady	可以安裝了：%1$s
+XgramUpdStatusUpToDate	已是最新版本 · %1$s
+XgramUpdStopped	下載已中止，請再試一次。
+XgramUpdSupport	支援
+XgramUpdTitle	軟體更新
+XgramUpdTryAgain	再試一次
+XgramUpdUpToDateCi	沒有比 XGram %1$s 更新的 CI 版本。
+XgramUpdUpToDateOff	已關閉更新檢查。目前安裝的是 XGram %1$s。
+XgramUpdUpToDateStable	沒有比 XGram %1$s 更新的穩定版。
+XgramUpdUpToDateTest	沒有比 XGram %1$s 更新的測試版本。
+XgramUpdUpToDateTitle	已是最新版本
+XgramUpdWhatsInIt	這個版本的內容如下。
+XgramUpdWhatsNew	新功能
+XgramUpdateBadFile	下載的更新與其 SHA-256 不符，已刪除。請重新下載。
+XgramUpdateChannel	更新管道
+XgramUpdateChannelCi	CI 版本
+XgramUpdateChannelCiShort	CI
+XgramUpdateChannelInfo	穩定版：僅正式發布的版本。CI 版本：每次建置的版本，較新但測試較少。關閉：不檢查。
+XgramUpdateChannelInfoTest	穩定版：僅正式發布的版本。CI：每次建置的版本，較新但測試較少。測試：您的私人測試版本。關閉：不檢查。
+XgramUpdateChannelOff	關閉
+XgramUpdateChannelStable	穩定版
+XgramUpdateChannelTest	測試版本
+XgramUpdateChannelTestShort	測試
+XgramUpdateCheckFailed	無法檢查更新：%1$s
+XgramUpdateCheckInfo	選擇管道後，XGram 會在啟動時檢查，最多每 6 小時一次。每個檔案在安裝前都會經過驗證。
+XgramUpdateCheckInfoTest	選擇「測試」後，XGram 會在您回到應用程式時檢查，最多每 10 分鐘一次，並使用您已加入測試頻道的帳號。每個檔案在安裝前都會經過驗證。
+XgramUpdateClose	關閉
+XgramUpdateDownload	下載
+XgramUpdateInstalled	已安裝的版本
+XgramUpdateKindCi	CI 版本
+XgramUpdateKindStable	穩定版
+XgramUpdateKindTest	測試版本
+XgramUpdateLatest	您使用的是最新版本
+XgramUpdateMode	自動下載
+XgramUpdateModeAlways	一律下載
+XgramUpdateModeAsk	先詢問
+XgramUpdateModeNever	永不下載
+XgramUpdateModeWifi	使用 Wi-Fi 時
+XgramUpdateMoreActions	更多操作
+XgramUpdateNoChangelog	這個版本沒有更新紀錄。
+XgramUpdateOpenPost	開啟貼文
+XgramUpdateWhatsNew	新功能
+XgramUpdateWhatsNewTitle	XGram %1$s
+XgramUpdates	應用程式更新
+XgramUpdatesSummary	管道、下載、版本
+XgramUploadChannel	傳送檔案
+XgramUploadFiles	%1$d 個檔案 · %2$s
+XgramUploadSizes	%1$s / %2$s
+XgramUploadTitle	正在傳送檔案…
+XgramVideoAllowCamera	允許存取相機
+XgramVideoAllowCameraText	要開啟視訊，請在「設定」中允許 XGram 使用相機。
+XgramVideoAnswerWith	以視訊接聽
+XgramVideoAnsweredNoCamera	已接聽，但沒有視訊。相機存取權已關閉。
+XgramVideoAudioOutput	音訊輸出：%1$s
+XgramVideoAutoHide	播放時隱藏控制項
+XgramVideoAutoHideInfo	在檢視器、對話或子母畫面中播放影片時，標題、說明文字和控制項會隨系統列一起淡出。點一下影片即可再次顯示。暫停、載入、拖曳進度、選單開啟或使用 TalkBack 時不會隱藏。
+XgramVideoAutoHideSub	3 秒後
+XgramVideoAvatar	使用影片
+XgramVideoAvatarFailed	無法設定影片大頭貼。請改用較短或較小的影片。
+XgramVideoAvatarPreparing	正在開啟影片…
+XgramVideoAvatarSlide	滑動以選擇要播放的 10 秒片段。會使用中央的正方形區域。
+XgramVideoAvatarTitle	影片大頭貼
+XgramVideoAvatarUnreadable	無法讀取這部影片。
+XgramVideoAvatarUploading	正在製作您的影片大頭貼…
+XgramVideoCall	視訊通話
+XgramVideoCallBranding	Telegram 視訊通話
+XgramVideoCameraDenied	正在以不含視訊的方式撥打。相機存取權已關閉。
+XgramVideoCameraFailed	無法啟動相機
+XgramVideoFlip	翻轉
+XgramVideoFlipToFront	切換到前置相機
+XgramVideoFlipToRear	切換到後置相機
+XgramVideoFrom	%1$s 的視訊
+XgramVideoFrontCamera	前置相機
+XgramVideoIncoming	視訊來電
+XgramVideoMoveBottomLeft	移到左下角
+XgramVideoMoveBottomRight	移到右下角
+XgramVideoMoveTopLeft	移到左上角
+XgramVideoMoveTopRight	移到右上角
+XgramVideoOff	關閉
+XgramVideoOn	開啟
+XgramVideoPaused	視訊已暫停
+XgramVideoRearCamera	後置相機
+XgramVideoRoutePhone	手機
+XgramVideoSwap	交換視訊畫面
+XgramVideoUnsupportedCalling	%1$s 無法接聽視訊通話，改以語音撥打。
+XgramVideoUnsupportedPeer	%1$s 的應用程式不支援視訊通話
+XgramVideoYours	您的視訊
+XgramViewAsMessages	以訊息檢視
+XgramViewAsTopics	以話題檢視
+XgramViewInTopic	在話題中查看
+XgramViewOncePhoto	限看一次的相片
+XgramViewOnceSend	以「限看一次」傳送
+XgramViewOnceSendX	將 %1$s 以「限看一次」傳送
+XgramViewOnceSeparate	每個項目各為一則訊息
+XgramViewOnceShort	一次
+XgramViewOnceTimer	自動銷毀計時器…
+XgramViewOnceVideo	限看一次的影片
+XgramVoiceCall	語音通話
+XgramVoicePreview	附有文字的語音訊息
+XgramVoiceTextEdit	編輯
+XgramVoiceTextFailed	無法轉為文字
+XgramVoiceTextNone	沒有聽到任何字詞
+XgramVoiceTextSend	以文字傳送
+XgramVoiceTranscribe	轉為文字
+XgramVoiceTranscribing	正在轉為文字…
+XgramW2ContactAdd	新增
+XgramW2EmojiTypeEmoji	表情符號
+XgramWaAddToWhatsApp	加入 WhatsApp
+XgramWaAdded	已加入 WhatsApp
+XgramWaAddedParts	已加入 WhatsApp：%1$s / %2$s 包
+XgramWaAlreadyAdded	已在 WhatsApp 中
+XgramWaAnimatedName	%1$s（動態）
+XgramWaAnimatedPartName	%1$s（動態 %2$s/%3$s）
+XgramWaBusy	正在為 WhatsApp 準備另一個貼圖包
+XgramWaChooseApp	要將這個貼圖包加入哪個 WhatsApp？
+XgramWaFailed	無法為 WhatsApp 準備貼圖：%1$s
+XgramWaLeftOutBoth	已略過：%1$s 張太大，%2$s 張失敗
+XgramWaLeftOutFailed	已略過：%1$s 張無法下載或轉換
+XgramWaLeftOutTooBig	已略過：%1$s 張動態貼圖，對 WhatsApp 來說太大
+XgramWaNameHint	貼圖包名稱
+XgramWaNameTitle	為貼圖包命名
+XgramWaNextPart	%1$s 沒有加入。要加入 %2$s 嗎？
+XgramWaNextPartAdd	加入
+XgramWaNotAdded	未加入 WhatsApp
+XgramWaNotEnough	準備好的貼圖不夠：WhatsApp 的貼圖包至少需要 3 張。請檢查連線並再試一次。
+XgramWaNotEnoughTooBig	剩下的貼圖不夠：WhatsApp 的貼圖包至少需要 3 張。有 %1$s 張動態貼圖對 WhatsApp 來說太大（超過 500 KB）。
+XgramWaNotInstalled	這部手機沒有安裝 WhatsApp。
+XgramWaNotStickers	只有貼圖包可以加入 WhatsApp，面具和表情符號不行。
+XgramWaOpenFailed	無法開啟 WhatsApp。請更新 WhatsApp 並再試一次。
+XgramWaPreparing	正在為 WhatsApp 準備貼圖…
+XgramWaPreparingAnimated	每張動態貼圖需要幾秒鐘
+XgramWaPreparingCount	正在為 WhatsApp 準備：%1$s / %2$s
+XgramWaPreparingKinds	%1$s 包：靜態和動態貼圖分開
+XgramWaPreparingParts	分成 %1$s 包，每包最多 30 張
+XgramWaPublisherHint	發布者（顯示在名稱下方）
+XgramWaRejected	WhatsApp 不接受 %1$s：\n%2$s
+XgramWaStop	停止
+XgramWaTooFew	WhatsApp 的貼圖包至少需要 3 張貼圖，這個貼圖包只有 %1$s 張。
+XgramWaWhatsApp	WhatsApp
+XgramWaWhatsAppBusiness	WhatsApp Business
+XgramWallpaper	背景
+XgramWallpaperNone	無背景
+XgramWelcomeActivityInfo	所有對話中對您的提及、回覆與表情回應，都集中在一處。
+XgramWelcomeCheckInInfo	在對話的 ⋮ 選單中設定您何時回來。如果您沒有準時點「我很平安」，即使手機關機，Telegram 也會傳送警示給對方。
+XgramWelcomeGotIt	知道了
+XgramWelcomeIntro	最重要的新功能，現在就試試看。
+XgramWelcomeIntroNotes	這個版本的新功能如下。
+XgramWelcomeLaterInfo	將對話延後到指定時間或對方回覆時，也可以為任何訊息設定提醒。
+XgramWelcomePreview	預覽歡迎畫面
+XgramWelcomeTitle	歡迎使用 XGram %1$s
+XgramWelcomeTryIt	試試看
+XgramWelcomeUndoSendInfo	按下傳送後，訊息會等待幾秒，讓您在對方收到前收回。選擇等待時間即可開啟。
+XgramWhatsNew	新功能
+XgramWhatsNewIntro	點大部分的項目會開啟該功能。XGram 的所有功能都在「認識 XGram」中。
+XgramWhatsNewOutro	之後可以在「設定」的「關於」中再次找到這份列表。
+XgramWnAccounts	帳號切換動畫
+XgramWnAccountsText	您點的大頭貼會放大成它的對話列表。
+XgramWnAttach	全新的附件選單
+XgramWnAttachText	滑動切換分頁。可以直接在那裡建立投票，使用 Telegram Premium 還能建立待辦清單。
+XgramWnBefore	先前的更新
+XgramWnChatStyle	對話樣式
+XgramWnChatStyleText	背景、文字大小、貼圖、氣泡和大頭貼都在同一頁，並有對話即時顯示每項變更。
+XgramWnEditor	全新的相片編輯器
+XgramWnEditorText	裁切、色彩、繪圖、文字、貼圖和去背，全部集中在一處。
+XgramWnFace	把臉變成表情符號
+XgramWnFaceText	用自己的圖片製作貼圖包和表情符號包。將表情符號傳送給他人需要 Telegram Premium。
+XgramWnFeed	重新設計的動態消息與互動
+XgramWnFeedText	更大的圖片、可滑動的相簿，並以顏色和形狀標示新內容。
+XgramWnFinger	以指紋開啟隱藏的對話
+XgramWnFingerText	預設關閉。密碼仍然可以使用。
+XgramWnFonts	自己的字型
+XgramWnFontsText	新增 TTF、OTF 或整個 ZIP。
+XgramWnFrame	就是那一刻
+XgramWnFrameText	暫停影片，在它的 ⋮ 選單中複製或儲存畫面。
+XgramWnFrosted	毛玻璃效果
+XgramWnFrostedText	您的對話會透過工具列、選單和輸入框隱約顯現。預設關閉。
+XgramWnGestures	可以試用的手勢
+XgramWnGesturesText	直接在頁面上滑動和點兩下訊息。
+XgramWnGhost	幽靈模式的兩面
+XgramWnGhostText	左邊是您做的事，右邊是對方看到的。
+XgramWnGlass	毛玻璃效果更輕盈，也用在更多地方
+XgramWnGlassText	底部面板、卡片和 XDrive 也會透出您的對話。
+XgramWnGrid	相片大小隨您調整
+XgramWnGridText	在相片格狀檢視中用兩指縮放，讓縮圖變大或變小。
+XgramWnGuide	認識 XGram
+XgramWnGuideText	簡短的導覽，以及 XGram 所有功能的列表。
+XgramWnHold	長按、滑動、放開
+XgramWnHoldText	選單、資料夾和排程時間會在您的手指下開啟。滑到其中一個上再放開。
+XgramWnLanguages	用你的語言使用 XGram
+XgramWnLanguagesText	自有的設定、選單和提示提供 33 種語言。新增烏爾都語。
+XgramWnLinks	設定的連結
+XgramWnLinksText	長按 XGram 設定中的任一列，即可複製它的連結。
+XgramWnLive	看得見的設定
+XgramWnLiveText	頁面頂端有小型的即時畫面。切換開關，馬上就能看到變化。
+XgramWnLoading	會動的圖形
+XgramWnLoadingText	切換淺色和深色時會從圖形中展開，載入時也有圖形轉動。
+XgramWnMatch	配合圖示包
+XgramWnMatchText	大頭貼和載入圖形會使用圖示的形狀。
+XgramWnMenus	更精簡的選單，由您安排
+XgramWnMenusText	最常用的在頂端。在開啟的選單中長按選項，即可移動或隱藏。
+XgramWnNight	色彩與夜間模式
+XgramWnNightText	淺色或深色可以手動切換，也可以依排程、日落或手機的光線感應器切換。
+XgramWnNow	0.31.0 的新功能
+XgramWnPictures	輸入框中的圖片
+XgramWnPicturesText	將圖片加入文字，看過整則訊息再傳送。
+XgramWnPreviews	相片預覽
+XgramWnPreviewsText	對話列表會顯示最後一張相片、影片或 GIF。
+XgramWnQuick	快速結果
+XgramWnQuickText	輸入 =12*7、100 usd in eur 或 time in Tokyo，答案立刻出現。
+XgramWnSettings	全新的設定頁面
+XgramWnSettingsText	頂端有快速開關，可用列表或卡片顯示。每個頁面都從它的卡片展開。
+XgramWnShapes	有造型的大頭貼
+XgramWnShapesText	餅乾、四葉草、愛心，或每個對話都不一樣。
+XgramWnSing	跟著唱
+XgramWnSingText	您語言的歌詞，以及發音方式。
+XgramWnStickers	不顯示來源的貼圖
+XgramWnStickersText	小貼圖上的時間也可以淡出。
+XgramWnSupport	支持 XGram
+XgramWnSupportText	最有幫助的支持方式，以及開發者的其他應用程式。
+XgramWnSwipe	向左滑動對話
+XgramWnSwipeText	封存、標示為已讀、置頂、靜音或刪除，由您選擇。
+XgramWnTint	大頭貼換上您的顏色
+XgramWnTintText	大頭貼可以套用主題的顏色。
+XgramWnTopics	話題與社群
+XgramWnTopicsText	一次選取多個話題，在機器人中也能查看話題，還能經營自己的社群。
+XgramWordEmoji	依字詞建議表情符號
+XgramWordEmojiSub	在短訊息的結尾輸入「愛」之類的字詞時，會建議對應的表情符號
+XgramWordFilters	字詞過濾
+XgramXDrive	XDrive
+XgramXDriveAddToFolder	加入資料夾
+XgramXDriveAddedTo	已加入「%1$s」
+XgramXDriveAiFailed	%1$s 停止回應，因此其餘內容已用快速規則分類。
+XgramXDriveAiFailedWhy	%1$s 停止回應（%2$s），因此其餘內容已用快速規則分類。
+XgramXDriveAiNaming	%1$s 正在讀取樣本…
+XgramXDriveAiSorting	%1$s 正在分類：%2$s / %3$s
+XgramXDriveAll	全部
+XgramXDriveAllFolders	顯示全部 %1$d 個資料夾
+XgramXDriveAudio	音訊
+XgramXDriveAutoSort	自動將新儲存的內容分類到資料夾
+XgramXDriveAutoSortSub	收據、程式碼、地點和其他明確的主題會直接放進對應的資料夾
+XgramXDriveBack	返回
+XgramXDriveByChat	依對話分類的 XDrive
+XgramXDriveChooseFolder	選擇資料夾
+XgramXDriveClear	刪除 XDrive 中的所有內容
+XgramXDriveClearConfirm	確定要清除整個 **XDrive** 嗎？此操作無法復原。
+XgramXDriveClearSecondaryConfirm	**請再次確認。**\n\n這會刪除 **XDrive 中的所有內容**，而且無法還原。
+XgramXDriveClearSelection	清除選取
+XgramXDriveClose	關閉
+XgramXDriveCloseMenu	關閉選單
+XgramXDriveCloudBadAnswer	XDrive 無法讀取回應內容
+XgramXDriveCloudBadKey	金鑰包含無法傳送的字元
+XgramXDriveCloudBadUrl	基礎網址不是可以連線的網址
+XgramXDriveCloudBaseUrl	基礎網址
+XgramXDriveCloudChange	變更
+XgramXDriveCloudClaude	Claude
+XgramXDriveCloudClaudeHelp	請在 console.anthropic.com 的「API keys」中建立金鑰。
+XgramXDriveCloudDeclined	%1$s 拒絕分類這些項目
+XgramXDriveCloudGemini	Gemini
+XgramXDriveCloudGeminiHelp	請在 aistudio.google.com 的「Get API key」中建立免費金鑰。
+XgramXDriveCloudKey	API 金鑰
+XgramXDriveCloudKeyInfo	您的金鑰會留在這部手機上，保存在 XGram 自己的儲存空間中。只有在您分類 XDrive 時才會使用，而且 XDrive 每次都會先詢問。
+XgramXDriveCloudKeyInvalid	金鑰只包含一般字母、數字和符號：請重新複製
+XgramXDriveCloudModel	模型
+XgramXDriveCloudOpenAi	與 OpenAI 相容
+XgramXDriveCloudOpenAiHelp	OpenAI、OpenRouter、Groq、DeepSeek 或您自己的伺服器：輸入基礎網址、您的金鑰和模型名稱。
+XgramXDriveCloudRemove	移除金鑰
+XgramXDriveCloudTitle	雲端 AI
+XgramXDriveCloudUrlInvalid	請輸入完整網址，例如 https://openrouter.ai/api/v1
+XgramXDriveConsentRules	改用快速規則
+XgramXDriveConsentSample	傳送內容的範例
+XgramXDriveConsentSend	傳送並分類
+XgramXDriveConsentText	XDrive 會以您的金鑰將 %1$s 的簡短描述傳送到 %2$s：訊息文字（前 120 個字元）、說明文字、檔案名稱和連結標題。絕不傳送檔案或相片。號碼、電子郵件地址和代碼會遮住，快速規則已分類的內容（例如密碼）也不會傳送。
+XgramXDriveConsentTitle	要傳送到 %1$s 嗎？
+XgramXDriveConsentWaiting	等待您同意傳送到 %1$s
+XgramXDriveCopied	已複製
+XgramXDriveCopyFailed	無法複製
+XgramXDriveCreate	建立
+XgramXDriveDeleteConfirm	確定要刪除整個 **XDrive** 嗎？此操作無法復原。
+XgramXDriveDeleteFolder	刪除資料夾
+XgramXDriveDeleteFolderConfirm	要刪除資料夾「%1$s」嗎？其中的訊息會留在 XDrive 中。
+XgramXDriveDeleteMany	要從 XDrive 永久刪除 %1$s 嗎？
+XgramXDriveDeleteOne	要從 XDrive 永久刪除嗎？
+XgramXDriveDeselect	取消選取
+XgramXDriveDoneText	%1$s已放進 %2$s。
+XgramXDriveDoneTitle	XDrive 已整理完成
+XgramXDriveDownloadStop	停止下載
+XgramXDriveDownloading	正在下載…
+XgramXDriveDropHere	拖放到資料夾
+XgramXDriveEmpty	這裡還沒有內容。
+XgramXDriveEngineChecking	正在檢查這部手機…
+XgramXDriveEngineCloud	雲端 AI（您的金鑰）
+XgramXDriveEngineCloudInfo	Claude、Gemini 或與 OpenAI 相容的服務，使用您自己的 API 金鑰。XDrive 在傳送任何內容前都會先詢問。
+XgramXDriveEngineCloudSet	%1$s · %2$s。XDrive 在傳送任何內容前都會先詢問。
+XgramXDriveEngineNano	裝置端 AI
+XgramXDriveEngineNanoDownload	Gemini Nano。Android 只需下載一次（建議使用 Wi-Fi），之後就會留在手機上。保護隱私：任何內容都不會離開手機。
+XgramXDriveEngineNanoName	Gemini Nano
+XgramXDriveEngineNanoNo	這部手機沒有 Gemini Nano。
+XgramXDriveEngineNanoReady	這部手機上的 Gemini Nano。保護隱私：任何內容都不會離開手機。
+XgramXDriveEngineRules	快速規則
+XgramXDriveEngineRulesInfo	立即完成：依關鍵字、網站和檔案類型。同樣保護隱私。
+XgramXDriveFewerFolders	顯示較少資料夾
+XgramXDriveFiles	檔案
+XgramXDriveFolderDeleted	資料夾「%1$s」已刪除
+XgramXDriveFolderEmoji	資料夾表情符號
+XgramXDriveFolderEmojiHint	一個表情符號
+XgramXDriveFolderEmpty	這個資料夾是空的
+XgramXDriveFolderEmptyInfo	上傳內容到這裡，或在 XDrive 中長按項目並拖曳到這個資料夾。
+XgramXDriveFolderExists	已經有名為「%1$s」的資料夾。
+XgramXDriveFolderIcon	資料夾圖示
+XgramXDriveFolderMenu	%1$s 的選項
+XgramXDriveFolderName	資料夾名稱
+XgramXDriveFromChats	來自對話
+XgramXDriveHidden	密碼或登入資訊
+XgramXDriveHiddenInfo	點一下即可查看 · %1$s
+XgramXDriveHideItems	隱藏
+XgramXDriveHideKey	隱藏金鑰
+XgramXDriveHideSecrets	隱藏密碼和登入資訊
+XgramXDriveHideSecretsSub	看起來像密碼或登入資訊的筆記，不會在列表中顯示文字。點一下即可查看。
+XgramXDriveIconApps	應用程式
+XgramXDriveIconArchive	封存
+XgramXDriveIconArticle	文章
+XgramXDriveIconBook	書籍
+XgramXDriveIconCar	汽車
+XgramXDriveIconChat	對話
+XgramXDriveIconCode	程式碼
+XgramXDriveIconContact	聯絡人
+XgramXDriveIconDocument	文件
+XgramXDriveIconFitness	健身
+XgramXDriveIconFlight	旅行
+XgramXDriveIconFolder	資料夾
+XgramXDriveIconFood	美食
+XgramXDriveIconGame	遊戲
+XgramXDriveIconHeart	最愛
+XgramXDriveIconHome	住家
+XgramXDriveIconIdea	點子
+XgramXDriveIconKey	鑰匙
+XgramXDriveIconLink	連結
+XgramXDriveIconMovie	電影
+XgramXDriveIconMusic	音樂
+XgramXDriveIconPayments	金錢
+XgramXDriveIconPeople	人物
+XgramXDriveIconPhoto	相片
+XgramXDriveIconPlace	地點
+XgramXDriveIconReceipt	收據
+XgramXDriveIconSchool	學習
+XgramXDriveIconSecurity	安全
+XgramXDriveIconShopping	購物
+XgramXDriveIconStar	星形
+XgramXDriveIconTodo	待辦
+XgramXDriveIconWeb	網路
+XgramXDriveIconWork	工作
+XgramXDriveIndexCaption	XDrive 資料夾：XGram 將您的資料夾保存在這個檔案中，請保留它。
+XgramXDriveIndexPreview	資料夾已更新
+XgramXDriveInfo	XDrive 就是整理過的「儲存的訊息」：其中的內容不會改變。資料夾保存在該對話中的一個小檔案（xdrive-folders.json），因此您的其他裝置也能使用；其他 Telegram 應用程式會將它顯示為檔案。
+XgramXDriveItemsMany	%1$s 個項目
+XgramXDriveItemsOne	%1$s 個項目
+XgramXDriveKeepsGoing	您可以離開這個頁面：只要 XGram 開啟就會繼續。
+XgramXDriveKindGif	GIF
+XgramXDriveKindPhoto	相片
+XgramXDriveKindVideo	影片
+XgramXDriveLaterNo	XDrive 無法等待回覆
+XgramXDriveLinks	連結
+XgramXDriveLoadFailed	無法載入 XDrive。請檢查您的連線。
+XgramXDriveMedia	媒體
+XgramXDriveMore	更多選項
+XgramXDriveMoreFailed	無法載入其餘內容。
+XgramXDriveMoveTo	移到資料夾
+XgramXDriveMovedTo	已移到「%1$s」
+XgramXDriveNanoDownloadFailed	無法下載 Gemini Nano，因此已用快速規則分類 XDrive。請稍後再試，建議使用 Wi-Fi。
+XgramXDriveNanoDownloadFailedWhy	無法下載 Gemini Nano（%1$s），因此已用快速規則分類 XDrive。請稍後再試，建議使用 Wi-Fi。
+XgramXDriveNanoDownloading	正在下載 Gemini Nano…
+XgramXDriveNanoDownloadingInfo	裝置端表示 Gemini Nano 直接在這部手機上執行，XDrive 的內容不會傳送到任何地方。Android 只會下載模型一次，之後供所有應用程式使用。您可以現在先用快速規則分類，下次再使用 Gemini Nano。
+XgramXDriveNanoDownloadingSize	正在下載 Gemini Nano：%1$s / %2$s
+XgramXDriveNanoStarting	正在啟動 Gemini Nano…
+XgramXDriveNanoUnavailable	這部手機上的 Gemini Nano 還沒準備好，因此已用快速規則分類 XDrive。
+XgramXDriveNavSub	開啟您的雲端硬碟
+XgramXDriveNeedsOn	需要開啟 XDrive
+XgramXDriveNew	新增
+XgramXDriveNewFolder	新增資料夾
+XgramXDriveNewNote	新筆記
+XgramXDriveNoResults	XDrive 中沒有相符的內容。
+XgramXDriveNote	筆記
+XgramXDriveNoteEdit	編輯筆記
+XgramXDriveNoteFailed	無法儲存筆記：%1$s
+XgramXDriveNoteGone	這則筆記已刪除。
+XgramXDriveNoteHint	寫筆記
+XgramXDriveNoteLeave	要離開而不儲存嗎？
+XgramXDriveNoteLong	超出 %1$s 個字元
+XgramXDriveNotes	筆記
+XgramXDriveNothingFound	快速規則這次沒有找到可建議的資料夾。
+XgramXDriveNothingToSave	只有相片、影片和檔案可以儲存到手機
+XgramXDriveNothingToSort	沒有需要分類的內容：全部都已在資料夾中，或沒有可供判斷的文字。
+XgramXDriveOpenChat	以對話開啟
+XgramXDriveOpenItem	開啟
+XgramXDriveOpenXDrive	XDrive
+XgramXDriveOpensChat	以對話開啟「儲存的訊息」
+XgramXDriveOpensChatInfo	先開啟經典的「儲存的訊息」對話；點頂端的雲朵按鈕即可進入 XDrive
+XgramXDriveOrganize	用 AI 整理
+XgramXDriveOrganizeHint	用 AI 將 XDrive 分類到資料夾。在您同意前不會移動任何內容。
+XgramXDriveOrganizeStart	開始
+XgramXDriveOrganizeText	XGram 會讀取 XDrive 中的文字（訊息文字、說明文字、檔案名稱和連結，絕不讀取相片），並為還沒放進資料夾的內容建議資料夾。
+XgramXDriveOrganizeTitle	將 XDrive 分類到資料夾
+XgramXDriveOutOfFolder	從資料夾中取出
+XgramXDrivePageSub	把「儲存的訊息」當雲端硬碟，用資料夾整理
+XgramXDrivePasteFailed	無法讀取複製的內容。請重新複製後再試一次。
+XgramXDrivePasteFile	貼上檔案
+XgramXDrivePastePhoto	貼上相片
+XgramXDrivePasteText	貼上為筆記
+XgramXDrivePasteVideo	貼上影片
+XgramXDrivePreview	依您的選擇顯示的「儲存的訊息」
+XgramXDriveReadingNow	正在讀取 XDrive… %1$s
+XgramXDriveReadyToReview	您的新資料夾已準備好，可以查看了。
+XgramXDriveRemoveFromFolder	從資料夾移除
+XgramXDriveRename	重新命名
+XgramXDriveRetry	再試一次
+XgramXDriveReview	查看
+XgramXDriveReviewApply	將 %1$s放進資料夾
+XgramXDriveReviewExisting	放進您現有的資料夾
+XgramXDriveReviewInfo	點名稱可重新命名，關閉不需要的資料夾，或開啟資料夾來排除項目。
+XgramXDriveReviewLeft	%1$s會留在原處，不放進資料夾。
+XgramXDriveReviewTitle	%1$s，共 %2$s
+XgramXDriveSaveChange	變更
+XgramXDriveSaveFailed	無法儲存資料夾：%1$s
+XgramXDriveSaveFolder	選擇資料夾
+XgramXDriveSaveToPhone	儲存到手機
+XgramXDriveSaveUnsorted	不放入資料夾
+XgramXDriveSaveWhere	要儲存到哪個資料夾？
+XgramXDriveSavedIn	已儲存到 XDrive 的「%1$s」
+XgramXDriveSearch	搜尋 XDrive
+XgramXDriveSearchIn	在 %1$s 中搜尋
+XgramXDriveSeeFolders	查看資料夾
+XgramXDriveSelect	選取
+XgramXDriveSelectAll	全選
+XgramXDriveSelected	已選取 %1$s 個
+XgramXDriveSend	儲存筆記
+XgramXDriveSettings	XDrive 設定
+XgramXDriveShareTarget	XDrive
+XgramXDriveShort	XDrive
+XgramXDriveShowInChat	在對話中顯示
+XgramXDriveShowItems	顯示要放入的項目
+XgramXDriveShowKey	顯示金鑰
+XgramXDriveSort	排序
+XgramXDriveSortDate	最新優先
+XgramXDriveSortName	名稱
+XgramXDriveSortSize	大小
+XgramXDriveSortingNow	正在分類…
+XgramXDriveStart	您的雲端硬碟是空的
+XgramXDriveStartInfo	在下方寫點什麼，或點 + 加入相片和檔案。您從對話中儲存的內容也會出現在這裡。
+XgramXDriveStartOver	重新開始
+XgramXDriveSubtitle	您的雲端硬碟
+XgramXDriveSwitchingToRules	正在切換到快速規則…
+XgramXDriveTakenOut	已從資料夾中取出
+XgramXDriveTopicAccounts	密碼與登入資訊
+XgramXDriveTopicApps	應用程式
+XgramXDriveTopicArchives	壓縮檔
+XgramXDriveTopicCode	程式碼
+XgramXDriveTopicContacts	聯絡人
+XgramXDriveTopicDocuments	文件
+XgramXDriveTopicPlaces	地點
+XgramXDriveTopicReading	想讀的內容
+XgramXDriveTopicReceipts	收據與帳單
+XgramXDriveTopicShopping	購物
+XgramXDriveTopicSocial	貼文
+XgramXDriveTopicTodo	清單與待辦
+XgramXDriveTopicTravel	旅行
+XgramXDriveTopicWatch	想看的影片
+XgramXDriveUndo	復原
+XgramXDriveUploadFailed	無法上傳「%1$s」
+XgramXDriveUploadFiles	上傳檔案
+XgramXDriveUploadMedia	相片和影片
+XgramXDriveUploadOf	%1$s / %2$s
+XgramXDriveUploadRemove	移除
+XgramXDriveUploadStop	停止上傳
+XgramXDriveUploadWaiting	等待上傳
+XgramXDriveUploading	正在將 %1$s 上傳到 XDrive…
+XgramXDriveUse	使用 XDrive
+XgramXDriveUseEmoji	改用表情符號
+XgramXDriveUseRulesNow	立即使用快速規則
+XgramXDriveUseSub	「儲存的訊息」會有資料夾、搜尋和專屬名稱。關閉時：一般的「儲存的訊息」。
+XgramXDriveViewGrid	格狀檢視
+XgramXDriveViewList	列表檢視
+XgramXDriveVoiceOne	語音訊息
+XgramXDriveWrite	寫筆記
+XgramXDriveWriteIn	寫到「%1$s」
+XgramZalgoFilter	清理亂碼般的文字
+XgramZalgoFilterSub	疊滿符號的字母（zalgo 文字）只會保留兩個符號，不再蓋到其他行
+xgram_login_AuthRestart	登入流程必須重新開始，請再試一次。
+xgram_login_AuthRestartNewCode	登入流程必須重新開始。正在傳送新的驗證碼…
+xgram_login_CantAccessEmail	無法再使用這個電子郵件嗎？您可以重設它，改用傳送到您電話號碼的驗證碼登入。
+xgram_login_CantAccessEmailLink	無法使用這個電子郵件？
+xgram_login_EmailCodeExpired	這個驗證碼已過期，請重新取得。
+xgram_login_EmailCodeResent	驗證碼已重新傳送。請檢查收件匣和垃圾郵件資料夾。
+xgram_login_EmailInvalid	這個電子郵件地址無效。
+xgram_login_EmailNotAllowed	無法使用這個電子郵件登入，請試試其他電子郵件。
+xgram_login_EmailSupport	寄電子郵件給 Telegram 客服
+xgram_login_NextCodeCall	以電話取得驗證碼
+xgram_login_NextCodeFragment	在 Fragment 取得驗證碼
+xgram_login_NextCodeIn	%1$s（%2$s後）
+xgram_login_NextCodeMissedCall	以未接來電取得驗證碼
+xgram_login_NextCodeOther	以其他方式取得驗證碼
+xgram_login_NextCodeSms	以簡訊取得驗證碼
+xgram_login_NextCodeTelegram	在 Telegram 取得驗證碼
+xgram_login_NoCodeHelp	Telegram 目前沒有其他方式可以傳送這個驗證碼。請在已登入的手機上以 QR 碼登入，或向 Telegram 客服尋求協助。
+xgram_login_NoCodeWait	計時結束後，您可以用其他方式取得驗證碼，也可以在已登入的手機上以 QR 碼登入。
+xgram_login_NotifyContactsJoined	告訴我的聯絡人我加入了 Telegram
+xgram_login_PhoneCodeEmpty	請輸入驗證碼。
+xgram_login_PhoneCodeExpired	這個驗證碼已過期。請點「傳送新的驗證碼」重新取得。
+xgram_login_PhoneCodeExpiredBack	這個驗證碼已過期。請返回並重新輸入您的電話號碼。
+xgram_login_PhoneCodeExpiredShort	這個驗證碼已過期，請重新取得。
+xgram_login_PhoneCodeSent	新的驗證碼已傳送。
+xgram_login_PhoneNumberFlood	這個號碼的登入嘗試次數過多，請稍後再試。
+xgram_login_PhoneNumberUnoccupied	沒有 Telegram 帳號使用這個電話號碼。
+xgram_login_PhonePasswordFlood	密碼嘗試次數過多，請稍後再試。
+xgram_login_PremiumRequired	Telegram 要求先訂閱 **Telegram Premium**，這個號碼才能登入。\n\nXGram 無法販售訂閱。請在官方 Telegram 應用程式中購買，再用同一個號碼在這裡登入。
+xgram_login_PremiumRequiredDays	Telegram 要求先訂閱 **Telegram Premium**，這個號碼才能登入。購買後可獲得 %1$s的 Premium。\n\nXGram 無法販售訂閱。請在官方 Telegram 應用程式中購買，再用同一個號碼在這裡登入。
+xgram_login_PremiumSupport	聯絡客服
+xgram_login_PremiumSupportText	我想用電話號碼 %1$s 登入，但 Telegram 要求我先購買 Telegram Premium。\n\n%2$s
+xgram_login_PremiumSupportTextNoPhone	我想登入，但 Telegram 要求我先購買 Telegram Premium。\n\n%1$s
+xgram_login_QrButton	以 QR 碼登入
+xgram_login_QrDuplicateAccount	這個帳號已經新增過，已切換到該帳號。
+xgram_login_QrEnded	QR 碼登入已結束，請再試一次。
+xgram_login_QrInstead	改用電話號碼登入
+xgram_login_QrNoApp	這部手機上沒有可以開啟此連結的 Telegram 應用程式。
+xgram_login_QrNotReady	QR 碼還沒準備好，請稍後再試。
+xgram_login_QrOpenApp	在這部手機的 Telegram 中開啟
+xgram_login_QrOpenAppHint	開啟這部手機上的 Telegram 應用程式，並請它讓 XGram 登入。
+xgram_login_QrPleaseWait	請稍候，正在產生 QR 碼…
+xgram_login_QrRefresh	QR 碼會自動更新。掃描前請保持這個畫面開啟。
+xgram_login_QrSave	儲存 QR 碼
+xgram_login_QrSaveFailed	無法儲存 QR 碼。
+xgram_login_QrSaveHint	QR 碼經常變更，因此儲存或分享的圖片很快就會失效。
+xgram_login_QrSaved	QR 碼已儲存到 %1$s
+xgram_login_QrScanned	已掃描 QR 碼。請在下一個畫面繼續。
+xgram_login_QrShare	分享 QR 碼
+xgram_login_QrSteps	1. 在已登入的手機上開啟 Telegram。\n2. 前往「設定」→「裝置」→「連結桌面裝置」。\n3. 將相機對準這個 QR 碼。
+xgram_login_QrTitle	QR 碼登入
+xgram_login_ResendEmailCode	重新傳送驗證碼
+xgram_login_ResendEmailCodeFailed	無法從這裡傳送新的驗證碼。請返回並重新輸入您的電話號碼來取得。
+xgram_login_ResendEmailCodeIn	%1$s後可重新傳送驗證碼
+xgram_login_ResetAccount	重設帳號
+xgram_login_ResetAccountDone	帳號已刪除。您可以用這個號碼重新註冊。
+xgram_login_ResetAccountInfo	重設會刪除您的 Telegram 帳號，包括所有對話、訊息和聯絡人。此操作無法復原。之後您可以用同一個號碼重新註冊。\n\n如果帳號仍在使用中，為了您的安全，Telegram 可能會要求您先等待最多 7 天。
+xgram_login_ResetAccountRecentConfirm	已有登入這個帳號的裝置取消了重設。請在 7 天後再試。
+xgram_login_ResetAccountTypePhone	請輸入這個帳號的電話號碼或 %1$s 以確認
+xgram_login_ResetAccountTypeWord	請輸入 %1$s 以確認
+xgram_login_ResetAccountWait	這個帳號受密碼保護且仍在使用中，因此 Telegram 會在 %1$s後才允許您重設。屆時請回來再點一次「重設帳號」。
+xgram_login_ResetAccountWord	重設
+xgram_login_ResetEmailAfter	重設電子郵件（需要 %1$s）
+xgram_login_ResetEmailAfterInfo	這個帳號的登入用電子郵件會在 %1$s後移除。之後您就能用傳送到電話號碼的驗證碼登入。在那之前，驗證碼仍會傳送到這個電子郵件。
+xgram_login_ResetEmailCheck	再次檢查
+xgram_login_ResetEmailConfirm	重設電子郵件
+xgram_login_ResetEmailNotYet	還無法重設電子郵件，請在 %1$s後再試。
+xgram_login_ResetEmailNow	立即重設電子郵件
+xgram_login_ResetEmailNowInfo	這個帳號的登入用電子郵件會移除，Telegram 會改將登入驗證碼傳送到您的電話號碼。
+xgram_login_ResetEmailPending	電子郵件將在 %1$s後重設
+xgram_login_ResetEmailReady	等待時間已結束。請點「無法使用這個電子郵件？」，再點「再次檢查」。
+xgram_login_ResetEmailRequested	已提出重設要求。等待時間結束後請再回來。
+xgram_login_SendCodeUnavailable	Telegram 目前無法以其他方式傳送驗證碼。請試試 QR 碼登入。
+xgram_login_SendNewCode	傳送新的驗證碼
+xgram_login_SentAccountEmailCode	我們已將登入驗證碼傳送到這個帳號的登入用電子郵件 %1$s。
+xgram_login_SentEmailCodeNoAddress	我們已將驗證碼傳送到您的電子郵件。
+xgram_login_SentSetupEmailCode	我們已將驗證碼傳送到 %1$s。輸入驗證碼即可將它設為登入用電子郵件。
+xgram_login_SentSetupEmailCodeNoAddress	我們已將驗證碼傳送到您的新電子郵件。輸入驗證碼即可將它設為登入用電子郵件。
+xgram_login_SetupEmailInfo	Telegram 需要為這個帳號設定登入用電子郵件。您的登入驗證碼會傳送到那裡。
+xgram_login_TaskAlreadyExists	這個請求已經傳送，請等待完成。
+xgram_login_UpdateAppToLogin	Telegram 目前封鎖了來自這個應用程式的登入。請試試 QR 碼登入。
+xgram_login_UseDifferentEmail	使用其他電子郵件
+xgram_login_UseDifferentNumber	使用其他號碼
+xgram_login_VerificationFailed	Telegram 無法驗證這個應用程式。請試試 QR 碼登入，或以其他方式取得驗證碼。

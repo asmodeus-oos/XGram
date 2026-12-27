@@ -327,7 +327,9 @@ public class ChatEventUtil {
         StringBuilder b = new StringBuilder(Lang.getString(R.string.group_user_added, "", userName).trim());
         int start = b.lastIndexOf(userName);
         ArrayList<TdApi.TextEntity> entities = new ArrayList<>(3);
-        entities.add(new TdApi.TextEntity(0, start - 1, new TdApi.TextEntityTypeItalic()));
+        if (start > 1) { // XGram: in some languages the name comes first
+          entities.add(new TdApi.TextEntity(0, start - 1, new TdApi.TextEntityTypeItalic()));
+        }
         entities.add(new TdApi.TextEntity(start, userName.length(), new TdApi.TextEntityTypeMentionName(e.userId)));
         if (user != null && Td.hasUsername(user)) {
           String username = Td.primaryUsername(user);
@@ -514,7 +516,9 @@ public class ChatEventUtil {
 
         int start = b.indexOf("%1$s");
         if (start != -1) {
-          entities.add(new TdApi.TextEntity(0, start - 1, new TdApi.TextEntityTypeItalic()));
+          if (start > 1) { // XGram: in some languages the name comes first
+            entities.add(new TdApi.TextEntity(0, start - 1, new TdApi.TextEntityTypeItalic()));
+          }
 
           b.replace(start, start + 4, "");
           b.insert(start, userName);
