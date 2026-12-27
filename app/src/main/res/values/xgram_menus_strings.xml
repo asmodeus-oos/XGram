@@ -5,7 +5,7 @@
   <string name="XgramMenuStyle">Menus</string>
   <string name="XgramMenuStyleSheets">Sheets</string>
   <string name="XgramMenuStyleCompact">Compact popups</string>
-  <string name="XgramMenuStyleInfo">Compact popups open next to what you tapped, like in Telegram, and turn on Popup menu in Chats and messages › Message menu, unless you set it yourself. Confirmations and menus with a description stay sheets.</string>
+  <string name="XgramMenuStyleInfo">Compact popups open next to what you tapped, like in Telegram, and turn on Popup menu in Chats and messages › Chat menus › Message menu, unless you set it yourself. Confirmations and menus with a description stay sheets.</string>
   <string name="XgramShortMenus">Short menus</string>
   <string name="XgramShortMenusSub">What you use most sits side by side at the top, the rest waits under More</string>
   <string name="XgramShortMenusInfo">For the menu of a message, the ⋮ menu of a chat and other long menus. With this off, they list every option.</string>

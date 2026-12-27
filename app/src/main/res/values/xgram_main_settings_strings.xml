@@ -13,6 +13,12 @@
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
   <!-- Chats and messages: its own pages, linked at the top (with Voice to text, xgram_speech_strings.xml) -->
+  <item type="id" name="btn_xgramChatMenus" />
+  <item type="id" name="btn_xgramGroupsProfiles" />
+  <string name="XgramChatMenus">Chat menus</string>
+  <string name="XgramChatMenusSub">Message, chat and profile menus, call button, Telegram AI</string>
+  <string name="XgramGroupsProfiles">Groups, channels and profiles</string>
+  <string name="XgramGroupsProfilesSub">Channel reactions, next channel, join requests, IDs</string>
   <item type="id" name="btn_xgramGestures" />
   <string name="XgramGesturesSub">Swipes and double taps on a message</string>
   <!-- Its picture: a small chat to try them on. First what the finger did, then what it does -->
@@ -29,10 +35,13 @@
   <string name="XgramTryDetails">Message details</string>
   <string name="XgramTrySelected">Text selected</string>
   <string name="XgramMessageBoxPage">Message box and sending</string>
-  <string name="XgramMessageBoxPageSub">Buttons, Enter to send, HD photos, Undo send</string>
+  <string name="XgramMessageBoxPageSub">Buttons, Enter to send, HD photos, Undo send, forwarding</string>
   <item type="id" name="btn_xgramMessageBox" />
   <!-- The pictures on Chats and messages and on Message box and sending -->
-  <string name="XgramMessagesPreview">A chat, a channel post and a profile with your choices</string>
+  <string name="XgramChatMenusPreview">A chat with a message menu open</string>
+  <string name="XgramGroupsProfilesPreview">A channel post and a profile with your choices</string>
+  <!-- Short: pulling up at the end of a channel opens the next one -->
+  <string name="XgramPreviewNextChannel">Next channel</string>
   <string name="XgramPreviewChannel">City guide</string>
   <string name="XgramPreviewPost">The night market is back this weekend</string>
   <string name="XgramMessageBoxPreview">A message box with your choices</string>

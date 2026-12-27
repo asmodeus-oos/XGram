@@ -51,11 +51,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
-import com.fahadali.xgram.compose.ui.AvatarShape
+import com.fahadali.xgram.compose.ui.Appear
+import com.fahadali.xgram.compose.ui.PersonAvatar
 import com.fahadali.xgram.compose.ui.PictureText
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
@@ -66,60 +66,17 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val MESSAGES_PREVIEW = 248.dp
+internal val GROUPS_PROFILES_PREVIEW = 236.dp
 
-/** Three pieces of the app as Settings > Chats and messages makes them: a private chat's bar, a channel's post and a profile. */
+/** Two pieces of the app as Groups, channels and profiles makes them: a channel's post and a profile. */
 @Composable
-internal fun MessagesPreview() {
-  val inner = 10.dp
+internal fun GroupsProfilesPreview() {
   PictureText {
-    Column(Modifier.fillMaxWidth().height(MESSAGES_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramMessagesPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      ChatBar(RoundedCornerShape(28.dp, 28.dp, inner, inner))
-      Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Post(RoundedCornerShape(inner, inner, inner, 28.dp), Modifier.weight(1.25f))
-        Profile(RoundedCornerShape(inner, inner, 28.dp, inner), Modifier.weight(1f))
-      }
+    val inner = 10.dp
+    Row(Modifier.fillMaxWidth().height(GROUPS_PROFILES_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramGroupsProfilesPreview) }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+      Post(RoundedCornerShape(28.dp, inner, inner, 28.dp), Modifier.weight(1.25f))
+      Profile(RoundedCornerShape(inner, 28.dp, 28.dp, inner), Modifier.weight(1f))
     }
-  }
-}
-
-@Composable
-private fun Avatar(size: Dp) {
-  settingsVersion()
-  val scheme = MaterialTheme.colorScheme
-  Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-    AvatarShape(1, XgramSettings.instance().avatarCorners(), scheme.primaryContainer)
-    Text(s(R.string.XgramTextIconsName1).take(1), style = MaterialTheme.typography.titleMedium, color = scheme.onPrimaryContainer, maxLines = 1)
-  }
-}
-
-@Composable
-private fun ChatBar(shape: RoundedCornerShape) {
-  settingsVersion()
-  val scheme = MaterialTheme.colorScheme
-  val motion = MaterialTheme.motionScheme
-  Row(
-    Modifier.fillMaxWidth().height(60.dp).clip(shape).background(scheme.surface).border(1.dp, scheme.outlineVariant, shape).padding(start = 14.dp, end = 8.dp),
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    Avatar(38.dp)
-    Column(Modifier.weight(1f).padding(start = 12.dp)) {
-      Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1)
-      Text(s(R.string.status_Online), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
-    }
-    AnimatedVisibility(
-      XgramSettings.instance().chatCallButtons(),
-      enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
-      exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
-    ) { BarIcon(R.drawable.baseline_call_24, R.id.btn_xgramChatCallButtons) }
-    BarIcon(R.drawable.baseline_more_vert_24, R.id.btn_xgramChatMenu)
-  }
-}
-
-@Composable
-private fun BarIcon(@DrawableRes icon: Int, id: Int) {
-  Box(Modifier.from(id, CircleShape).size(42.dp), contentAlignment = Alignment.Center) {
-    Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(23.dp))
   }
 }
 
@@ -130,29 +87,35 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val settings = XgramSettings.instance()
-  Row(
-    modifier.fillMaxHeight().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp),
-    verticalAlignment = Alignment.Bottom
-  ) {
-    Column(Modifier.weight(1f).from(R.id.btn_xgramMessageMenu, bubbleShape()).background(scheme.surface).padding(horizontal = 12.dp, vertical = 10.dp)) {
-      Text(s(R.string.XgramPreviewChannel), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(s(R.string.XgramPreviewPost), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+  Column(modifier.fillMaxHeight().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+    Row(verticalAlignment = Alignment.Bottom) {
+      Column(Modifier.weight(1f).from(R.id.btn_xgramR7ChannelReactions, bubbleShape()).background(scheme.surface).padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Text(s(R.string.XgramPreviewChannel), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(s(R.string.XgramPreviewPost), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+        AnimatedVisibility(
+          settings.channelReactions(), enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+          exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+        ) {
+          Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Reaction("\u2764\uFE0F 12")
+            Reaction("\uD83D\uDC4D 8")
+          }
+        }
+      }
       AnimatedVisibility(
-        settings.channelReactions(), enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
-        exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+        settings.channelForwardButton(), enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+        exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
       ) {
-        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-          Reaction("\u2764\uFE0F 12")
-          Reaction("\uD83D\uDC4D 8")
+        Box(Modifier.padding(start = 6.dp).from(R.id.btn_xgramChannelForwardButton, CircleShape).size(32.dp).background(scheme.surface), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
         }
       }
     }
-    AnimatedVisibility(
-      settings.channelForwardButton(), enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
-      exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
-    ) {
-      Box(Modifier.padding(start = 6.dp).from(R.id.btn_xgramChannelForwardButton, CircleShape).size(32.dp).background(scheme.surface), contentAlignment = Alignment.Center) {
-        Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
+    // Pulled up at the end of a channel
+    Appear(settings.pullToNext(), Modifier.align(Alignment.CenterHorizontally)) {
+      Row(Modifier.from(R.id.btn_xgramPullToNext, CircleShape).background(scheme.surface).padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Icon(tgxIcon(R.drawable.baseline_arrow_upward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
+        Text(s(R.string.XgramPreviewNextChannel), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
   }
@@ -176,7 +139,7 @@ private fun Profile(shape: RoundedCornerShape, modifier: Modifier) {
     modifier.fillMaxHeight().clip(shape).background(scheme.surface).border(1.dp, scheme.outlineVariant, shape).padding(vertical = 12.dp),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
-    Avatar(46.dp)
+    PersonAvatar(46.dp)
     Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
     Line(settings.profileLocalTime(), R.drawable.baseline_access_time_24, "21:40", R.id.btn_xgramProfileLocalTime)
     Line(settings.showPeerIds(), 0, "ID 1234567", R.id.btn_xgramShowPeerIds)

@@ -30,11 +30,14 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -55,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAvatarShapes
 import com.fahadali.xgram.compose.LocalXgramHost
+import org.thunderdog.challegram.R
 
 // The pictures at the top of settings pages (SettingsPage's pinned): a piece of the app as the page's settings make it, in
 // the user's own colors, font and shapes. A tap on a part of it points at the setting that part is from.
@@ -164,5 +168,16 @@ internal fun Lake(modifier: Modifier) {
     }, color)
     hill(far, .62f, .3f, .32f, .78f)
     hill(near, .86f, .56f, .74f, .66f)
+  }
+}
+
+/** The person of the small chats. */
+@Composable
+internal fun PersonAvatar(size: Dp) {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+    AvatarShape(1, XgramSettings.instance().avatarCorners(), scheme.primaryContainer)
+    Text(s(R.string.XgramTextIconsName1).take(1), style = MaterialTheme.typography.titleMedium, color = scheme.onPrimaryContainer, maxLines = 1)
   }
 }

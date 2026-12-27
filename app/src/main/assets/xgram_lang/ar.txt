@@ -827,6 +827,9 @@ XgramChatMenuLeave	مغادرة المحادثة أو حذفها
 XgramChatMenuLinked	المجموعة أو القناة المرتبطة
 XgramChatMenuMoreItem	المزيد
 XgramChatMenuMute	كتم أو إلغاء الكتم
+XgramChatMenus	قوائم المحادثة
+XgramChatMenusPreview	محادثة وقائمة رسالة مفتوحة
+XgramChatMenusSub	قوائم الرسالة والمحادثة والملف الشخصي وزر الاتصال وTelegram AI
 XgramChatOptions	الوسائط والروابط والكاميرا
 XgramChatOptionsSub	التشغيل والرسائل الصوتية والمرئية والموسيقى والمتصفح
 XgramChatPreviewsSub	الضغط المطوّل على محادثة في أي قائمة للاطلاع عليها دون فتحها. يحتاج إليها خيار «الضغط المطوّل على محادثة».
@@ -1792,6 +1795,9 @@ XgramGreetingTitle	لا رسائل هنا بعد
 XgramGroupCall	مكالمة جماعية
 XgramGroupCallOfficialApp	يمكن الانضمام إلى المكالمات الجماعية في تطبيق Telegram الرسمي
 XgramGroupCallOngoing	جارية
+XgramGroupsProfiles	المجموعات والقنوات والملفات الشخصية
+XgramGroupsProfilesPreview	منشور قناة وملف شخصي باختياراتك
+XgramGroupsProfilesSub	التفاعلات في القنوات والقناة التالية وطلبات الانضمام والمعرفات
 XgramGuide	دليل XGram
 XgramGuideAll	كل ما يستطيع XGram فعله
 XgramGuideAllInfo	معظم الصفوف تفتح الميزة. والبقية توضح مكانها.
@@ -2441,7 +2447,7 @@ XgramMenuNameUnderMore	%1$s · تحت «المزيد»
 XgramMenuRestrict	تقييد العضو أو إزالته
 XgramMenuStyle	القوائم
 XgramMenuStyleCompact	قوائم منبثقة صغيرة
-XgramMenuStyleInfo	تُفتح القوائم المنبثقة الصغيرة بجانب ما نُقر عليه، كما في Telegram، وتفعّل «القائمة المنبثقة» في المحادثات والرسائل › قائمة الرسالة، ما لم تكن قد ضبطتها بنفسك. وتبقى رسائل التأكيد والقوائم المصحوبة بوصف لوحات.
+XgramMenuStyleInfo	تُفتح القوائم المنبثقة الصغيرة بجانب ما نُقر عليه، كما في Telegram، وتفعّل «القائمة المنبثقة» في المحادثات والرسائل › قوائم المحادثة › قائمة الرسالة، ما لم تكن قد ضبطتها بنفسك. وتبقى رسائل التأكيد والقوائم المصحوبة بوصف لوحات.
 XgramMenuStyleSheets	لوحات
 XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	تحت «المزيد»
@@ -2457,7 +2463,7 @@ XgramMergeCommunities	صف واحد لكل مجتمع
 XgramMergeCommunitiesSub	كما في التطبيقات الرسمية
 XgramMessageBox	مربع الكتابة
 XgramMessageBoxPage	مربع الكتابة والإرسال
-XgramMessageBoxPageSub	الأزرار والإرسال بزر Enter وصور HD والتراجع عن الإرسال
+XgramMessageBoxPageSub	الأزرار والإرسال بمفتاح Enter وصور HD والتراجع عن الإرسال وإعادة التوجيه
 XgramMessageBoxPreview	مربع الرسالة باختياراتك
 XgramMessageDetails	التفاصيل
 XgramMessageMenu	قائمة الرسالة
@@ -2468,7 +2474,6 @@ XgramMessagePopup	القائمة المنبثقة
 XgramMessagePopupInfo	قائمة صغيرة بجانب الرسالة وفوقها التفاعلات، كما في Telegram
 XgramMessages	المحادثات والرسائل
 XgramMessagesBySender	رسائل هذا المرسل
-XgramMessagesPreview	محادثة ومنشور قناة وملف شخصي باختياراتك
 XgramMessagesSummary	مربع الكتابة والوسائط والقوائم والإيماءات
 XgramMiniAppAllow	السماح
 XgramMiniAppBiometryAsk	السماح لـ %1$s باستخدام بصمتك؟ يمكنه عندها أن يطلب فتح القفل بها.
@@ -2901,6 +2906,7 @@ XgramPreviewLinkText	غرف وقوارب وفطور
 XgramPreviewLove	حب
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
 XgramPreviewNewOwner	المالك الجديد هو %1$s
+XgramPreviewNextChannel	القناة التالية
 XgramPreviewOnceGone	تختفي بعد فتحها
 XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو

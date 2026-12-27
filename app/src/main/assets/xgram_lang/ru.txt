@@ -827,6 +827,9 @@ XgramChatMenuLeave	Покинуть или удалить чат
 XgramChatMenuLinked	Привязанная группа или канал
 XgramChatMenuMoreItem	Ещё
 XgramChatMenuMute	Выкл. или вкл. уведомления
+XgramChatMenus	Меню в чатах
+XgramChatMenusPreview	Чат с открытым меню сообщения
+XgramChatMenusSub	Меню сообщения, чата и профиля, кнопка звонка, Telegram AI
 XgramChatOptions	Медиа, ссылки и камера
 XgramChatOptionsSub	Воспроизведение, голосовые и видеосообщения, музыка, браузер
 XgramChatPreviewsSub	Удерживайте чат в любом списке, чтобы заглянуть в него, не открывая. Нужно для долгого нажатия на чат.
@@ -1792,6 +1795,9 @@ XgramGreetingTitle	Здесь пока нет сообщений
 XgramGroupCall	Групповой звонок
 XgramGroupCallOfficialApp	Присоединиться к групповому звонку можно в официальном приложении Telegram
 XgramGroupCallOngoing	идёт сейчас
+XgramGroupsProfiles	Группы, каналы и профили
+XgramGroupsProfilesPreview	Пост канала и профиль с вашими настройками
+XgramGroupsProfilesSub	Реакции в каналах, следующий канал, заявки, ID
 XgramGuide	Знакомство с XGram
 XgramGuideAll	Всё, что умеет XGram
 XgramGuideAllInfo	Большинство строк открывают функцию. Остальные говорят, где она.
@@ -2441,7 +2447,7 @@ XgramMenuNameUnderMore	%1$s · под «Ещё»
 XgramMenuRestrict	Ограничить или удалить участника
 XgramMenuStyle	Меню
 XgramMenuStyleCompact	Компактные всплывающие
-XgramMenuStyleInfo	Компактные меню открываются рядом с местом нажатия, как в Telegram, и включают «Всплывающее меню» в разделе Чаты и сообщения › Меню сообщения, если вы не выбрали его сами. Подтверждения и меню с описанием остаются шторками.
+XgramMenuStyleInfo	Компактные меню открываются рядом с местом нажатия, как в Telegram, и включают «Всплывающее меню» в разделе Чаты и сообщения › Меню в чатах › Меню сообщения, если вы не выбрали его сами. Подтверждения и меню с описанием остаются шторками.
 XgramMenuStyleSheets	Шторки
 XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	Под «Ещё»
@@ -2457,7 +2463,7 @@ XgramMergeCommunities	Сообщество одной строкой
 XgramMergeCommunitiesSub	Как в официальных приложениях
 XgramMessageBox	Поле ввода
 XgramMessageBoxPage	Поле ввода и отправка
-XgramMessageBoxPageSub	Кнопки, отправка клавишей Enter, фото в HD, отмена отправки
+XgramMessageBoxPageSub	Кнопки, отправка по Enter, фото в HD, отмена отправки, пересылка
 XgramMessageBoxPreview	Поле сообщения с вашими настройками
 XgramMessageDetails	Подробности
 XgramMessageMenu	Меню сообщения
@@ -2468,7 +2474,6 @@ XgramMessagePopup	Всплывающее меню
 XgramMessagePopupInfo	Маленькое меню рядом с сообщением и реакции над ним, как в Telegram
 XgramMessages	Чаты и сообщения
 XgramMessagesBySender	Сообщения этого отправителя
-XgramMessagesPreview	Чат, пост канала и профиль с вашими настройками
 XgramMessagesSummary	Поле ввода, медиа, меню, жесты
 XgramMiniAppAllow	Разрешить
 XgramMiniAppBiometryAsk	Разрешить %1$s использовать ваш отпечаток пальца? Тогда мини-приложение сможет запрашивать его для разблокировки.
@@ -2901,6 +2906,7 @@ XgramPreviewLinkText	Комнаты, лодки и завтрак
 XgramPreviewLove	люблю
 XgramPreviewMessagePrice	Изменена стоимость сообщений
 XgramPreviewNewOwner	Новый владелец: %1$s
+XgramPreviewNextChannel	Следующий канал
 XgramPreviewOnceGone	Исчезает после просмотра
 XgramPreviewOnceKept	Копия в галерее
 XgramPreviewOther	Лео

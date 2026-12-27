@@ -57,7 +57,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
-    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21, SECTION_GESTURES = 22;
+    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21, SECTION_GESTURES = 22,
+    SECTION_CHAT_MENUS = 23, SECTION_GROUPS_PROFILES = 24;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +66,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX, SECTION_CHAT_MENUS, SECTION_GROUPS_PROFILES,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
@@ -73,7 +74,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /**
    * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Gestures, Message box and
-   * sending, Voice to text and XDrive are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
+   * sending, Chat menus, Groups, channels and profiles, Voice to text and XDrive are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
    * Version and Telegram X's App updates open it).
    */
   static int sectionParent (int section) {
@@ -83,6 +84,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MENUS_BARS:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
       case SECTION_GESTURES:
+      case SECTION_CHAT_MENUS:
+      case SECTION_GROUPS_PROFILES:
       case SECTION_MESSAGE_BOX:
       case SECTION_VOICE_TO_TEXT:
       case SECTION_XDRIVE: return SECTION_MESSAGES;
@@ -218,6 +221,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_CHAT_LIST: return R.string.XgramChatList;
       case SECTION_MESSAGES: return R.string.XgramMessages;
       case SECTION_GESTURES: return R.string.XgramHeaderGestures;
+      case SECTION_CHAT_MENUS: return R.string.XgramChatMenus;
+      case SECTION_GROUPS_PROFILES: return R.string.XgramGroupsProfiles;
       case SECTION_MESSAGE_BOX: return R.string.XgramMessageBoxPage;
       case SECTION_VOICE_TO_TEXT: return R.string.XgramSpeechTitle;
       case SECTION_XDRIVE: return R.string.XgramXDrive;
@@ -246,6 +251,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_CHAT_LIST: return R.drawable.baseline_forum_24;
       case SECTION_MESSAGES: return R.drawable.baseline_chat_bubble_24;
       case SECTION_GESTURES: return R.drawable.baseline_gesture_24;
+      case SECTION_CHAT_MENUS: return R.drawable.baseline_more_horiz_24;
+      case SECTION_GROUPS_PROFILES: return R.drawable.baseline_group_24;
       case SECTION_MESSAGE_BOX: return R.drawable.deproko_baseline_send_24;
       case SECTION_VOICE_TO_TEXT: return R.drawable.baseline_mic_24;
       case SECTION_XDRIVE: return R.drawable.baseline_cloud_24;
@@ -278,8 +285,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_HEADER_BUTTONS: return SECTION_CHAT_LIST;
       case SUB_MESSAGE_MENU:
       case SUB_CHAT_MENU:
-      case SUB_PROFILE_MENU:
-      case SUB_SHARE_OPTIONS: return SECTION_MESSAGES;
+      case SUB_PROFILE_MENU: return SECTION_CHAT_MENUS;
+      case SUB_SHARE_OPTIONS:
       case SUB_ATTACH_TABS:
       case SUB_INPUT_BUTTONS: return SECTION_MESSAGE_BOX;
       case SUB_WORD_FILTERS:
@@ -925,6 +932,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
       case SECTION_GESTURES: buildGestures(items); break;
+      case SECTION_CHAT_MENUS: buildChatMenus(items); break;
+      case SECTION_GROUPS_PROFILES: buildGroupsProfiles(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
       case SECTION_VOICE_TO_TEXT: buildVoiceToText(items); break;
       case SECTION_XDRIVE: buildXDrive(items); break;
@@ -1306,12 +1315,17 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     List<ListItem> pages = new ArrayList<>();
     pages.add(link(R.id.btn_xgramGestures, R.drawable.baseline_gesture_24, R.string.XgramHeaderGestures, R.string.XgramGesturesSub));
     pages.add(link(R.id.btn_xgramMessageBox, R.drawable.deproko_baseline_send_24, R.string.XgramMessageBoxPage, R.string.XgramMessageBoxPageSub));
+    pages.add(link(R.id.btn_xgramChatMenus, R.drawable.baseline_more_horiz_24, R.string.XgramChatMenus, R.string.XgramChatMenusSub));
+    pages.add(link(R.id.btn_xgramGroupsProfiles, R.drawable.baseline_group_24, R.string.XgramGroupsProfiles, R.string.XgramGroupsProfilesSub));
     pages.add(link(R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions, R.string.XgramChatOptionsSub));
     pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
     pages.add(category(R.id.btn_xgramSpeech, R.drawable.baseline_mic_24, R.string.XgramSpeechTitle)); // its value: the engine
     pages.add(link(R.id.btn_xgramXDrivePage, R.drawable.baseline_cloud_24, R.string.XgramXDrive, R.string.XgramXDrivePageSub));
     addRows(items, pages.toArray(new ListItem[0]));
+  }
 
+  /** Chats and messages › Chat menus: what the menus in a chat show, the call button next to one, and Telegram's AI tools in them. The same rows as compose/pages/ChatMenusPage.kt. */
+  private void buildChatMenus (List<ListItem> items) {
     // No header: the rows say what they are. The call buttons sit next to ⋮, in private chats.
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
@@ -1321,13 +1335,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
     );
 
-    items.add(header(R.string.XgramHeaderForwardDelete));
-    addRows(items,
-      link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
-      link(R.id.btn_xgramShareOptions, R.string.XgramShareOptions), // what holding Send shows in the share sheet, in order
-      toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault)
-    );
+    items.add(header(R.string.XgramHeaderTelegramAi));
+    addRows(items, toggle(R.id.btn_xgramAiTools, R.string.XgramAiTools, R.string.XgramAiToolsSub));
+    items.add(description(R.string.XgramAiToolsInfo));
+  }
 
+  /** Chats and messages › Groups, channels and profiles. The same rows as compose/pages/GroupsProfilesPage.kt. */
+  private void buildGroupsProfiles (List<ListItem> items) {
     items.add(header(R.string.XgramHeaderGroupsChannels));
     addRows(items, toggle(R.id.btn_xgramR7ChannelReactions, R.string.XgramR7ChReactTitle, R.string.XgramR7ChReactSub));
     items.add(description(R.string.XgramR7ChReactInfo));
@@ -1345,10 +1359,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab),
       tgxToggle(R.id.btn_separateMedia, R.string.SeparateMediaTab) // Telegram X's: photos and videos as two shared media tabs
     );
-
-    items.add(header(R.string.XgramHeaderTelegramAi));
-    addRows(items, toggle(R.id.btn_xgramAiTools, R.string.XgramAiTools, R.string.XgramAiToolsSub));
-    items.add(description(R.string.XgramAiToolsInfo));
   }
 
   /** Chats and messages › Gestures: swipes and double taps on a message. The same rows as the Compose page (compose/pages/GesturesPage.kt). */
@@ -1414,6 +1424,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramUndoSendVoice, R.string.XgramUndoSendVoice, R.string.XgramUndoSendVoiceSub)
     );
     items.add(description(R.string.XgramUndoSendInfo));
+
+    items.add(header(R.string.XgramHeaderForwardDelete));
+    addRows(items,
+      link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
+      link(R.id.btn_xgramShareOptions, R.string.XgramShareOptions), // what holding Send shows in the share sheet, in order
+      toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault)
+    );
   }
 
   /** Chats and messages › Voice to text: the same choices as Expressive design's page (compose/pages/VoiceToTextPage.kt). */
@@ -2910,6 +2927,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_mosaic) {
       Settings.instance().setRememberAlbumSetting(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramChatMenus) {
+      navigateTo(section(context, tdlib, SECTION_CHAT_MENUS));
+      return;
+    } else if (id == R.id.btn_xgramGroupsProfiles) {
+      navigateTo(section(context, tdlib, SECTION_GROUPS_PROFILES));
       return;
     } else if (id == R.id.btn_xgramGestures) {
       navigateTo(section(context, tdlib, SECTION_GESTURES));
