@@ -414,7 +414,7 @@ fun SettingsDescription(text: AnnotatedString, centered: Boolean = false) {
     modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
     style = MaterialTheme.typography.bodyMedium,
     color = MaterialTheme.colorScheme.onSurfaceVariant,
-    textAlign = if (centered) TextAlign.Center else TextAlign.Start
+    textAlign = if (centered) TextAlign.Center else null // the style knows the side (Arabic from left to right)
   )
 }
 
