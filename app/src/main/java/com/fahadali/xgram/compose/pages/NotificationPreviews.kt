@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.remember
 import com.fahadali.xgram.appicons.XgramAppIcons
 import androidx.core.graphics.drawable.toBitmap
@@ -138,7 +139,7 @@ internal fun NotificationBadgePreview() {
         // The icon that is set (Appearance > App icon), in the launcher's shape
         val context = LocalContext.current
         val icon = remember { ContextCompat.getDrawable(context, XgramAppIcons.current(context).iconRes)?.toBitmap(216, 216)?.asImageBitmap() }
-        if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(72.dp))
+        if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)))
         Box(Modifier.align(Alignment.TopEnd).height(28.dp).background(scheme.error, CircleShape).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
           Text("$count", style = MaterialTheme.typography.labelLarge, color = scheme.onError, maxLines = 1)
         }

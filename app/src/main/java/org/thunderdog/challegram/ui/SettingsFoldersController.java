@@ -141,6 +141,9 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     if (itemAnimator instanceof SimpleItemAnimator) {
       ((SimpleItemAnimator) itemAnimator).setSupportsChangeAnimations(false);
     }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: before the drags, which it takes over on itself
+      xgramPreview = new com.fahadali.xgram.chats.XgramFoldersPreview(recyclerView, tdlib);
+    }
     itemTouchHelper = RemoveHelper.attach(recyclerView, new ItemTouchHelperCallback());
 
     TdApi.ChatFolderInfo[] chatFolders = tdlib.chatFolders();
@@ -153,7 +156,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     // XGram: every folder setting is on this page: the folders first, as in Telegram (the recommended ones come in under
     // the tip), then how the tabs look (Folder tabs) and what opens (Behaviour). Hide folder tabs, Hide All chats, Show
     // All chats label and Start folder were on XGram's Chat list page; their settings and keys are the same.
-    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram M3E: the page's large title says it right above
+    if (xgramPreview == null) { // XGram M3E: the page's large title says it right above
       items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFolders));
     } else {
       items.add(new ListItem(ListItem.TYPE_CUSTOM - TYPE_XGRAM_PREVIEW));
@@ -198,7 +201,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
       protected SettingHolder initCustom (ViewGroup parent, int customViewType) {
         switch (customViewType) {
           case TYPE_XGRAM_PREVIEW:
-            return new SettingHolder(xgramPreview = new com.fahadali.xgram.chats.XgramFoldersPreview(parent.getContext(), tdlib));
+            return new SettingHolder(xgramPreview.row(parent.getContext()));
           case TYPE_CHAT_FOLDER: {
             SettingView settingView = new SettingView(parent.getContext(), tdlib);
             settingView.setType(SettingView.TYPE_INFO_SUPERCOMPACT);
@@ -294,7 +297,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
       @Override
       protected void modifyCustom (SettingHolder holder, int position, ListItem item, int customViewType, View view, boolean isUpdate) {
         if (customViewType == TYPE_XGRAM_PREVIEW) {
-          view.invalidate(); // it reads everything while it draws
+          xgramPreview.refresh();
         } else if (customViewType == TYPE_CHAT_FOLDER) {
           SettingView settingView = (SettingView) holder.itemView;
           settingView.setIcon(item.getIconResource());
@@ -1098,6 +1101,17 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     item.setStringValue(recommendedChatFolder.description);
     item.setIconRes(com.fahadali.xgram.chats.XgramFolderIcons.iconRes(tdlib, recommendedChatFolder.folder)); // XGram: nothing asked of TDLib
     return item;
+  }
+
+  @Override
+  public int xgramSearchTopOffset () {
+    return super.xgramSearchTopOffset() + xgramSearchMinTop();
+  }
+
+  /** XGram: a row found in the search comes under the picture that stays on top. */
+  @Override
+  public int xgramSearchMinTop () {
+    return super.xgramSearchMinTop() + (xgramPreview != null ? xgramPreview.pinnedHeight() : 0);
   }
 
   /** XGram: the picture on top follows every change. */
