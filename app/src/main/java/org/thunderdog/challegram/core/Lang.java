@@ -3864,6 +3864,8 @@ public class Lang {
   }
 
   public static @Nullable TdApi.LanguagePackStringValueOrdinary getStringValue (String key, @NonNull TdApi.LanguagePackInfo language) {
+    if (com.fahadali.xgram.XgramLanguages.isOwn(language.id))
+      return null; // XGram: its texts are asked for next (XgramTranslations), not the English of the base language
     String cacheKey = null;
     if (packId().equals(language.id)) {
       cacheKey = makeStringCacheKey(language.id, key);
@@ -3900,6 +3902,8 @@ public class Lang {
   }
 
   public static @Nullable TdApi.LanguagePackStringValuePluralized getStringPluralized (String key, @NonNull TdApi.LanguagePackInfo language) {
+    if (com.fahadali.xgram.XgramLanguages.isOwn(language.id))
+      return com.fahadali.xgram.XgramLanguages.plural(key, language); // XGram
     String cacheKey = null;
     if (packId().equals(language.id)) {
       cacheKey = makeStringCacheKey(language.id, key);

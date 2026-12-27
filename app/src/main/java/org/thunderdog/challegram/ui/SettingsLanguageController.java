@@ -167,6 +167,9 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
     tdlib.client().send(new TdApi.GetLocalizationTargetInfo(true), localResult -> {
 
       TdApi.LocalizationTargetInfo localLanguages = localResult.getConstructor() == TdApi.LocalizationTargetInfo.CONSTRUCTOR ? (TdApi.LocalizationTargetInfo) localResult : null;
+      if (localLanguages != null) { // XGram: Urdu is in the list below
+        localLanguages.languagePacks = com.fahadali.xgram.XgramLanguages.withoutOwn(localLanguages.languagePacks);
+      }
       if (localLanguages != null && localLanguages.languagePacks.length > 0) {
         Td.sort(localLanguages.languagePacks, Lang.packId());
         tdlib.ui().post(() -> {
@@ -177,6 +180,10 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
       }
 
       tdlib.client().send(new TdApi.GetLocalizationTargetInfo(false), cloudResult -> {
+        if (cloudResult.getConstructor() == TdApi.LocalizationTargetInfo.CONSTRUCTOR) { // XGram: with Urdu
+          TdApi.LocalizationTargetInfo xgramCloud = (TdApi.LocalizationTargetInfo) cloudResult;
+          xgramCloud.languagePacks = com.fahadali.xgram.XgramLanguages.withOwn(xgramCloud.languagePacks);
+        }
         List<TdApi.LanguagePackInfo> cloudLanguages;
         if (localLanguages != null && localLanguages.languagePacks.length > 0) {
           cloudLanguages = new ArrayList<>();
@@ -214,7 +221,7 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
         if (item == null || item.getId() != R.id.language)
           return false;
         TdApi.LanguagePackInfo languageInfo = (TdApi.LanguagePackInfo) item.getData();
-        return languageInfo != null && languageInfo.id.startsWith("X");
+        return languageInfo != null && languageInfo.id.startsWith("X") && !com.fahadali.xgram.XgramLanguages.isOwn(languageInfo.id);
       }
 
       @Override

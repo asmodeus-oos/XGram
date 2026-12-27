@@ -6357,7 +6357,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
           callback.runWithBool(false);
       }
     }));
-    if (needSync && !TD.isLocalLanguagePackId(languagePack.id)) {
+    if (com.fahadali.xgram.XgramLanguages.isOwn(languagePack.id)) { // XGram: Urdu, which Telegram X doesn't have
+      send(com.fahadali.xgram.XgramLanguages.setUp(), (ok, error) -> act.run()); // what went wrong shows in act
+    } else if (needSync && !TD.isLocalLanguagePackId(languagePack.id)) {
       syncLanguage(languagePack, success -> {
         if (success) {
           act.run();
