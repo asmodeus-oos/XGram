@@ -30,7 +30,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun KeywordAlertsPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramKeywords)) {
+  SettingsPage(title = str(R.string.XgramKeywords), pinnedHeight = KEYWORDS_PREVIEW, pinned = { KeywordAlertsPreview() }) {
     val settings = XgramSettings.instance()
     val reason = XgramSettingDeps.keywordReason()
     group {

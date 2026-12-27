@@ -32,7 +32,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun SideMenuPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramSideMenu)) {
+  SettingsPage(title = str(R.string.XgramSideMenu), pinnedHeight = SIDE_MENU_PREVIEW, pinned = { SideMenuPreview() }) {
     val settings = XgramSettings.instance()
     val mainKeys = XgramReorder.ordered(XgramReorder.DRAWER, XgramDrawerItemsController.KEYS)
       .filter { XgramDrawerItemsController.isAvailable(it) }

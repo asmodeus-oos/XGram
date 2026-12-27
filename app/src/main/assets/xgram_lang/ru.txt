@@ -118,6 +118,7 @@ XgramActivityOnlyThisChat	Только этот чат
 XgramActivityOpen	Открыть в чате
 XgramActivityOpenChat	Открыть чат
 XgramActivityPaused	Telegram просит подождать. Продолжение через %1$s.
+XgramActivityPreview	Страница активности с вашими настройками
 XgramActivityReacted	Реакция %1$s на ваше сообщение
 XgramActivityReactions	Реакции
 XgramActivityReadLocally	Прочитано только на этом устройстве (режим призрака)
@@ -2121,6 +2122,7 @@ XgramKeywordsNeedOn	Включите уведомления по словам
 XgramKeywordsNotifHidden	В сообщении есть одно из ваших слов
 XgramKeywordsNotifTitle	«%1$s» · %2$s
 XgramKeywordsPageSub	Слова, о которых вы узнаете и в чатах без уведомлений
+XgramKeywordsPreview	Уведомления с одним из ваших слов
 XgramKeywordsRemove	Удалить слово
 XgramKeywordsSound	Звук и вибрация
 XgramKeywordsSoundSub	Открывает настройки Android для этих уведомлений
@@ -2887,6 +2889,10 @@ XgramPreviewHiddenAd	Скрыто: реклама
 XgramPreviewHiddenBlocked	Скрыто: заблокированный
 XgramPreviewHiddenWord	Скрыто: слово из фильтра
 XgramPreviewHold	Держать
+XgramPreviewKeyword	билеты
+XgramPreviewKeywordAsk	Лео: ## на пятницу, кому?
+XgramPreviewKeywordOff	Чаты без звука молчат
+XgramPreviewKeywordPost	Всё о слове ##
 XgramPreviewLink	Домик у озера
 XgramPreviewLinkText	Комнаты, лодки и завтрак
 XgramPreviewLove	люблю
@@ -2896,9 +2902,13 @@ XgramPreviewOnceGone	Исчезает после просмотра
 XgramPreviewOnceKept	Копия в галерее
 XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
+XgramPreviewPassword	Wi-Fi: sunflower22
+XgramPreviewPlaces	Места
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса
 XgramPreviewPost	В эти выходные снова ночной рынок
+XgramPreviewReceipt	Чек, кофемашина
+XgramPreviewReceipts	Чеки
 XgramPreviewSeenHere	в сети сегодня в 9:12
 XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
@@ -2917,6 +2927,7 @@ XgramPreviewTopicCreated	Создана тема «%1$s»
 XgramPreviewTopicIcon	Изменена иконка темы
 XgramPreviewTopicRenamed	Новое название темы: %1$s
 XgramPreviewTopicReopened	Тема возобновлена
+XgramPreviewTranslateTo	Перевести: %1$s
 XgramPreviewTyped	Отлично
 XgramPreviewUsersShared	Отправлен контакт
 XgramPreviewWallpaper	Изменены обои чата
@@ -3945,6 +3956,7 @@ XgramShowStoriesSub	Кольцо вокруг фото, если есть нов
 XgramSideMenu	Боковое меню
 XgramSideMenuInfo	Чтобы изменить порядок, перетащите пункт за ручку. Можно также удерживать любой пункт в самом боковом меню и настроить всё там.
 XgramSideMenuItems	Пункты
+XgramSideMenuPreview	Боковое меню с вашими пунктами
 XgramSideMenuSummary	Пункты, порядок
 XgramSilentVideoGif	Видео без звука как GIF
 XgramSilentVideoGifSub	Короткие видео без звука отправляются как GIF. Если выключить, они уходят как видео. Видео, в котором вы сами убрали звук, всегда становится GIF.
@@ -4362,6 +4374,7 @@ XgramTranslateSuggestHidden	Здесь больше не предлагаетс�
 XgramTranslatingFrom	Перевод, исходный язык: %1$s
 XgramTranslatingTo	Перевод на %1$s
 XgramTranslation	Перевод
+XgramTranslationPreview	Два сообщения на другом языке с вашими настройками
 XgramTranslationSummary	Сервис, автоперевод, вид
 XgramTryDetails	Сведения о сообщении
 XgramTryDoubleTap	Двойное касание
@@ -4573,6 +4586,7 @@ XgramViewOnceShort	1 раз
 XgramViewOnceTimer	Удаление по таймеру…
 XgramViewOnceVideo	Видео на один просмотр
 XgramVoiceCall	Голосовой звонок
+XgramVoicePreview	Голосовое сообщение с текстом
 XgramVoiceTextEdit	Изменить
 XgramVoiceTextFailed	Не удалось расшифровать
 XgramVoiceTextNone	Слов не слышно
@@ -4859,6 +4873,7 @@ XgramXDrivePasteFile	Вставить файл
 XgramXDrivePastePhoto	Вставить фото
 XgramXDrivePasteText	Вставить как заметку
 XgramXDrivePasteVideo	Вставить видео
+XgramXDrivePreview	Избранное с вашими настройками
 XgramXDriveReadingNow	Чтение XDrive… %1$s
 XgramXDriveReadyToReview	Новые папки готовы, можно посмотреть.
 XgramXDriveRemoveFromFolder	Убрать из папки

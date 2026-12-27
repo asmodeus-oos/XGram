@@ -37,7 +37,7 @@ import org.thunderdog.challegram.unsorted.Settings
 @Composable
 fun TranslationPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramTranslation)) {
+  SettingsPage(title = str(R.string.XgramTranslation), pinnedHeight = TRANSLATION_PREVIEW, pinned = { TranslationPreview() }) {
     val settings = XgramSettings.instance()
     val provider = settings.translateProvider()
 

@@ -130,7 +130,7 @@ fun SettingsPage(
   val listState = com.fahadali.xgram.compose.rememberXgramListState() // no prefetch: Compose 1.12 RectList crash
   val density = LocalDensity.current
   var highlight by remember { mutableStateOf(if (host.highlightId != 0) XgramHighlight(host.highlightId, host.highlightKey) else null) }
-  val pointAt = remember { { id: Int -> highlight = XgramHighlight(id, null) } }
+  val pointAt = remember { { id: Int, key: String? -> highlight = XgramHighlight(id, key) } }
 
   highlight?.let { highlight ->
     val pulseSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()

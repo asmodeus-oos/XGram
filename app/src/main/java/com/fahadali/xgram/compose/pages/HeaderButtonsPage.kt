@@ -24,7 +24,7 @@ import org.thunderdog.challegram.R
  */
 @Composable
 fun HeaderButtonsPage() {
-  SettingsPage(title = str(R.string.XgramHeaderButtons)) {
+  SettingsPage(title = str(R.string.XgramHeaderButtons), pinnedHeight = HEADER_BUTTONS_PREVIEW, pinned = { HeaderButtonsPreview() }) {
     description(R.string.XgramHeaderButtonsInfo)
     group {
       XgramHeaderButtonsController.KEYS.forEachIndexed { index, key ->

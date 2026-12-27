@@ -64,6 +64,7 @@ import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
 internal val CHAT_LIST_PREVIEW = 264.dp
+internal val HEADER_BUTTONS_PREVIEW = 112.dp
 
 /** A small chat list as Settings > Chat list makes it: its lines, stories, photos, statuses, communities, archive and buttons. */
 @Composable
@@ -86,15 +87,7 @@ internal fun ChatListPreview() {
   val newChat = XgramSettingDeps.newChatButton()
   Picture(CHAT_LIST_PREVIEW, s(R.string.XgramChatListPreview)) {
     Column(Modifier.fillMaxSize()) {
-      Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        HeaderIcon(R.drawable.xgram_menu_24, R.id.btn_xgramSideMenu)
-        Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(start = 6.dp).weight(1f))
-        XgramHeaderButtonsController.KEYS.forEachIndexed { i, key ->
-          AnimatedVisibility(
-            XgramHeaderButtonsController.isShown(key), enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
-          ) { HeaderIcon(XgramHeaderButtonsController.ICONS[i], R.id.btn_xgramHeaderButtons) }
-        }
-      }
+      ListBar(R.id.btn_xgramHeaderButtons, hasKeys = false)
       AnimatedVisibility(
         !host.tdlib.settings().needHideArchive(),
         enter = expandVertically(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = shrinkVertically(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
@@ -127,9 +120,38 @@ internal fun ChatListPreview() {
   }
 }
 
+/** Only the bar, with a chat under it, for the page of its buttons. */
 @Composable
-private fun HeaderIcon(@DrawableRes icon: Int, id: Int) {
-  Box(Modifier.from(id, CircleShape).size(34.dp), contentAlignment = Alignment.Center) {
+internal fun HeaderButtonsPreview() {
+  settingsVersion()
+  Picture(HEADER_BUTTONS_PREVIEW, s(R.string.XgramChatListPreview)) {
+    Column(Modifier.fillMaxSize().padding(vertical = 4.dp)) {
+      ListBar(R.id.btn_xgramHeaderButton, hasKeys = true)
+      Chat(1, XgramChatListMode.TILE_TWO_LINES, false, 56.dp, s(R.string.XgramTextIconsName1), s(R.string.XgramTextIconsText1), "9:41", unread = 2, id = 0)
+    }
+  }
+}
+
+/** The chat list's bar: the side menu, the title and the buttons that are shown, each from the setting [id]. */
+@Composable
+private fun ListBar(id: Int, hasKeys: Boolean) {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    HeaderIcon(R.drawable.xgram_menu_24, R.id.btn_xgramSideMenu)
+    Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(start = 6.dp).weight(1f))
+    XgramHeaderButtonsController.KEYS.forEachIndexed { i, key ->
+      AnimatedVisibility(
+        XgramHeaderButtonsController.isShown(key), enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+      ) { HeaderIcon(XgramHeaderButtonsController.ICONS[i], id, if (hasKeys) key else null) }
+    }
+  }
+}
+
+@Composable
+private fun HeaderIcon(@DrawableRes icon: Int, id: Int, key: String? = null) {
+  Box(Modifier.from(id, CircleShape, key).size(34.dp), contentAlignment = Alignment.Center) {
     Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
   }
 }

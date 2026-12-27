@@ -35,7 +35,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun ActivityPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramActivitySection)) {
+  SettingsPage(title = str(R.string.XgramActivitySection), pinnedHeight = ACTIVITY_PREVIEW, pinned = { ActivityPreview() }) {
     val settings = XgramSettings.instance()
     val accountId = host.tdlib.accountId()
 

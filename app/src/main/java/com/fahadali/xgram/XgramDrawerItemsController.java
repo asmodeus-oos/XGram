@@ -117,7 +117,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   }
 
   /** The icons of {@link #KEYS} and {@link #TOGGLE_KEYS} in the side menu. */
-  private static @androidx.annotation.DrawableRes int iconOf (String key) {
+  public static @androidx.annotation.DrawableRes int iconOf (String key) { // public: also for the picture on the Side menu page
     final boolean m3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     switch (key) {
       case "activity": return m3 ? R.drawable.outline_notifications_24 : R.drawable.baseline_notifications_24;
@@ -145,7 +145,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   }
 
   /** Whether the side menu would show it now, were it not hidden: not what another setting turned off. */
-  private static boolean showsNow (String key) {
+  public static boolean showsNow (String key) {
     switch (key) {
       case "activity": return com.fahadali.xgram.activity.XgramActivity.isOn();
       case "story": return XgramSettings.instance().showStories();

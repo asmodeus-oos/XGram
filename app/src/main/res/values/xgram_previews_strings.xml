@@ -26,4 +26,23 @@
   <string name="XgramPreviewHiddenAd">Hidden: an ad</string>
   <string name="XgramPreviewHiddenBlocked">Hidden: someone you blocked</string>
   <string name="XgramPreviewHiddenWord">Hidden: a word you filter</string>
+  <!-- Side menu, Activity and reminders -->
+  <string name="XgramSideMenuPreview">The side menu with your items</string>
+  <string name="XgramActivityPreview">The Activity page with your choices</string>
+  <!-- Keyword alerts: notifications. ## is where one of the user's own words goes -->
+  <string name="XgramKeywordsPreview">Notifications with one of your words</string>
+  <string name="XgramPreviewKeyword">tickets</string>
+  <string name="XgramPreviewKeywordAsk">Leo: ## for Friday, anyone?</string>
+  <string name="XgramPreviewKeywordPost">Everything about ##</string>
+  <string name="XgramPreviewKeywordOff">Muted chats stay silent</string>
+  <!-- Voice to text, Translation -->
+  <string name="XgramVoicePreview">A voice message with its text</string>
+  <string name="XgramTranslationPreview">Two messages in another language with your choices</string>
+  <string name="XgramPreviewTranslateTo">Translate to %1$s</string>
+  <!-- XDrive: two folders and what is saved -->
+  <string name="XgramXDrivePreview">Saved Messages with your choices</string>
+  <string name="XgramPreviewReceipts">Receipts</string>
+  <string name="XgramPreviewPlaces">Places</string>
+  <string name="XgramPreviewReceipt">Receipt, coffee machine</string>
+  <string name="XgramPreviewPassword">Wi-Fi: sunflower22</string>
 </resources>

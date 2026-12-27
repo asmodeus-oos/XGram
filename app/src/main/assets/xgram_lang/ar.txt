@@ -118,6 +118,7 @@ XgramActivityOnlyThisChat	هذه المحادثة فقط
 XgramActivityOpen	فتح في المحادثة
 XgramActivityOpenChat	فتح المحادثة
 XgramActivityPaused	طلب Telegram الانتظار. المتابعة بعد %1$s.
+XgramActivityPreview	صفحة النشاط باختياراتك
 XgramActivityReacted	تفاعل %1$s مع رسالتك
 XgramActivityReactions	التفاعلات
 XgramActivityReadLocally	مقروء على هذا الجهاز فقط (وضع الشبح)
@@ -2121,6 +2122,7 @@ XgramKeywordsNeedOn	يتطلب تفعيل تنبيهات الكلمات
 XgramKeywordsNotifHidden	رسالة فيها إحدى كلماتك
 XgramKeywordsNotifTitle	«%1$s» في %2$s
 XgramKeywordsPageSub	كلمات تنبّهك في المحادثات المكتومة أيضًا
+XgramKeywordsPreview	إشعارات فيها إحدى كلماتك
 XgramKeywordsRemove	إزالة الكلمة
 XgramKeywordsSound	الصوت والاهتزاز
 XgramKeywordsSoundSub	يفتح إعدادات Android لهذه التنبيهات
@@ -2887,6 +2889,10 @@ XgramPreviewHiddenAd	مخفي: إعلان
 XgramPreviewHiddenBlocked	مخفي: شخص حظرته
 XgramPreviewHiddenWord	مخفي: كلمة تصفيها
 XgramPreviewHold	ضغط
+XgramPreviewKeyword	تذاكر
+XgramPreviewKeywordAsk	ليو: ## ليوم الجمعة، من يريد؟
+XgramPreviewKeywordOff	المحادثات المكتومة تبقى صامتة
+XgramPreviewKeywordPost	كل شيء عن ##
 XgramPreviewLink	بيت البحيرة
 XgramPreviewLinkText	غرف وقوارب وفطور
 XgramPreviewLove	حب
@@ -2896,9 +2902,13 @@ XgramPreviewOnceGone	تختفي بعد فتحها
 XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
+XgramPreviewPassword	Wi-Fi: sunflower22
+XgramPreviewPlaces	الأماكن
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
 XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
+XgramPreviewReceipt	إيصال، آلة القهوة
+XgramPreviewReceipts	الإيصالات
 XgramPreviewSeenHere	آخر ظهور اليوم 9:12
 XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
@@ -2917,6 +2927,7 @@ XgramPreviewTopicCreated	تم إنشاء الموضوع %1$s
 XgramPreviewTopicIcon	تم تغيير أيقونة الموضوع
 XgramPreviewTopicRenamed	تم تغيير اسم الموضوع إلى %1$s
 XgramPreviewTopicReopened	تمت إعادة فتح الموضوع
+XgramPreviewTranslateTo	ترجمة إلى %1$s
 XgramPreviewTyped	ممتاز
 XgramPreviewUsersShared	تمت مشاركة جهة اتصال
 XgramPreviewWallpaper	تم تغيير خلفية المحادثة
@@ -3945,6 +3956,7 @@ XgramShowStoriesSub	حلقة حول الصور التي لها قصص جديدة
 XgramSideMenu	القائمة الجانبية
 XgramSideMenuInfo	يتغير الترتيب بسحب العنصر من مقبضه. ويمكن أيضًا الضغط المطوّل على أي عنصر في القائمة الجانبية نفسها لترتيبه هناك مباشرة.
 XgramSideMenuItems	العناصر
+XgramSideMenuPreview	القائمة الجانبية بعناصرك
 XgramSideMenuSummary	العناصر والترتيب
 XgramSilentVideoGif	إرسال الفيديو الصامت كصورة GIF
 XgramSilentVideoGifSub	تُرسل الفيديوهات القصيرة بلا صوت كصور GIF. وعند الإيقاف تُرسل كفيديو. أما الفيديو الذي كُتم صوته قبل الإرسال فهو GIF دائمًا.
@@ -4362,6 +4374,7 @@ XgramTranslateSuggestHidden	لن يُقترح ذلك هنا مجددًا. ما �
 XgramTranslatingFrom	الترجمة من %1$s
 XgramTranslatingTo	الترجمة إلى %1$s
 XgramTranslation	الترجمة
+XgramTranslationPreview	رسالتان بلغة أخرى باختياراتك
 XgramTranslationSummary	الخدمة والترجمة التلقائية والأسلوب
 XgramTryDetails	تفاصيل الرسالة
 XgramTryDoubleTap	نقر مزدوج
@@ -4573,6 +4586,7 @@ XgramViewOnceShort	مرة
 XgramViewOnceTimer	مؤقت التدمير الذاتي…
 XgramViewOnceVideo	فيديو يُعرض لمرة واحدة
 XgramVoiceCall	مكالمة صوتية
+XgramVoicePreview	رسالة صوتية مع نصها
 XgramVoiceTextEdit	تعديل
 XgramVoiceTextFailed	تعذّر التحويل إلى نص
 XgramVoiceTextNone	لم تُسمع أي كلمات
@@ -4859,6 +4873,7 @@ XgramXDrivePasteFile	لصق الملف
 XgramXDrivePastePhoto	لصق الصورة
 XgramXDrivePasteText	لصق كملاحظة
 XgramXDrivePasteVideo	لصق الفيديو
+XgramXDrivePreview	الرسائل المحفوظة باختياراتك
 XgramXDriveReadingNow	جارٍ قراءة XDrive… %1$s
 XgramXDriveReadyToReview	مجلداتك الجديدة جاهزة للمراجعة.
 XgramXDriveRemoveFromFolder	إزالة من المجلد

@@ -27,7 +27,7 @@ import org.thunderdog.challegram.tool.Intents
 @Composable
 fun VoiceToTextPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramSpeechTitle)) {
+  SettingsPage(title = str(R.string.XgramSpeechTitle), pinnedHeight = VOICE_PREVIEW, pinned = { VoiceToTextPreview() }) {
     val settings = XgramSettings.instance()
     val engine = settings.speechEngine()
     val key = settings.geminiKey()

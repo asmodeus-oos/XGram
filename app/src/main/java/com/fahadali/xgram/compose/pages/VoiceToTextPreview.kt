@@ -1,0 +1,117 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.pages
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.compose.ui.Picture
+import com.fahadali.xgram.compose.ui.bubbleShape
+import com.fahadali.xgram.compose.ui.chatBrush
+import com.fahadali.xgram.compose.ui.from
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
+import com.fahadali.xgram.compose.ui.tgxIcon
+import kotlinx.coroutines.delay
+import org.thunderdog.challegram.R
+
+internal val VOICE_PREVIEW = 184.dp
+
+private val WAVE = intArrayOf(5, 9, 14, 8, 18, 24, 15, 10, 20, 26, 17, 9, 13, 22, 16, 7, 12, 19, 25, 14, 8, 11, 6)
+
+/** A voice message with its text, and who writes it. With live captions the words come as they are said. */
+@Composable
+internal fun VoiceToTextPreview() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val settings = XgramSettings.instance()
+  val engine = settings.speechEngine()
+  val isLive = settings.liveCaptions()
+  val words = s(R.string.XgramTextIconsText1).split(' ')
+  var said by remember { mutableIntStateOf(words.size) }
+  val seen = remember { arrayOf<Any>(isLive to engine) }
+  LaunchedEffect(isLive, engine) {
+    if (seen[0] != isLive to engine) {
+      seen[0] = isLive to engine
+      if (isLive) {
+        // Played once, as it is turned on
+        for (i in 0..words.size) {
+          said = i
+          delay(260)
+        }
+      }
+    }
+    said = words.size
+  }
+  Picture(VOICE_PREVIEW, s(R.string.XgramVoicePreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+      Column(Modifier.from(R.id.btn_xgramLiveCaptions, bubbleShape()).background(scheme.surface).padding(start = 10.dp, end = 16.dp, top = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          Box(Modifier.size(40.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(tgxIcon(R.drawable.baseline_mic_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
+          }
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            WAVE.forEachIndexed { i, height ->
+              val color by animateColorAsState(if (i < WAVE.size * said / words.size) scheme.primary else scheme.outlineVariant, MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramWave")
+              Box(Modifier.size(3.dp, height.dp).background(color, CircleShape))
+            }
+          }
+          Text("0:03", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
+        }
+        Text(
+          buildAnnotatedString {
+            append(words.take(said).joinToString(" "))
+            // The room the whole text takes, so the bubble doesn't grow with every word
+            withStyle(SpanStyle(color = scheme.onSurface.copy(alpha = 0f))) { append(words.drop(said).joinToString("") { " $it" }) }
+          },
+          style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 2, modifier = Modifier.padding(start = 6.dp)
+        )
+      }
+      Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.secondaryContainer).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        val icon = when (engine) {
+          XgramSettings.SPEECH_TELEGRAM -> R.drawable.deproko_baseline_send_24
+          XgramSettings.SPEECH_PHONE -> R.drawable.xgram_m3e_r4pre_device_phone_24
+          else -> R.drawable.baseline_auto_awesome_24
+        }
+        Icon(tgxIcon(icon), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(17.dp))
+        Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
+      }
+    }
+  }
+}

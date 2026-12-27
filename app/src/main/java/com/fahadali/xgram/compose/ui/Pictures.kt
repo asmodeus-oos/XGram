@@ -79,11 +79,11 @@ internal fun Picture(height: Dp, description: String, modifier: Modifier = Modif
 @Composable
 internal fun settingsVersion(): Int = LocalXgramHost.current.version
 
-/** This part of a picture is from the setting [id]: a tap scrolls to its row, which pulses. */
+/** This part of a picture is from the setting [id] (its row [key], when several share the id): a tap scrolls to its row, which pulses. */
 @Composable
-internal fun Modifier.from(id: Int, shape: Shape = RoundedCornerShape(12.dp)): Modifier {
+internal fun Modifier.from(id: Int, shape: Shape = RoundedCornerShape(12.dp), key: String? = null): Modifier {
   val pointAt = LocalPointAt.current
-  return clip(shape).clickable { pointAt(id) }
+  return clip(shape).clickable { pointAt(id, key) }
 }
 
 /** What a small chat is drawn on. */

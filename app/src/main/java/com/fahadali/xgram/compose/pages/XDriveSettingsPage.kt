@@ -27,7 +27,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun XDriveSettingsPage() {
   LocalXgramHost.current.version
-  SettingsPage(title = str(R.string.XgramXDrive)) {
+  SettingsPage(title = str(R.string.XgramXDrive), pinnedHeight = XDRIVE_PREVIEW, pinned = { XDrivePreview() }) {
     val settings = XgramSettings.instance()
     val reason = XgramSettingDeps.xdriveReason()
     group {
