@@ -572,6 +572,38 @@ final class XgramAccountSwipe {
     return true;
   }
 
+  /**
+   * The account changed another way (a row of the accounts' menu, the side menu): the photo slides over to {@code target}'s
+   * together with the screens, as after a swipe, instead of being replaced once they stand still. {@code side}: -1 up (it
+   * comes in from below), 1 down.
+   */
+  void follow (int target, int side) {
+    if (!enabled || destroyed || state != IDLE || pendingSwitchId != TdlibAccount.NO_ID || target == TdlibAccount.NO_ID || target == host.shownAccountId() || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
+      return;
+    }
+    if (side < 0) {
+      belowId = request(below, belowId, nextId = target);
+    } else {
+      aboveId = request(above, aboveId, prevId = target);
+    }
+    lastCommitTime = SystemClock.uptimeMillis();
+    state = SWITCHING;
+    this.side = side < 0 ? -1 : 1;
+    targetId = committedId = target;
+    bound = false;
+    setSquare(true);
+    pos.setToken(XgramExpressive.SPATIAL_DEFAULT);
+    pos.animateTo(this.side);
+    UI.cancel(bindTimeout);
+    UI.post(bindTimeout, BIND_TIMEOUT_MS);
+    drawView.invalidate();
+  }
+
+  /** Where the photo goes in the switch to {@code accountId} that runs: -1 up, 1 down; 0: it stands still. */
+  int sideOf (int accountId) {
+    return state == SWITCHING && targetId == accountId ? side : 0;
+  }
+
   private void onSwitched (int target, boolean ok) {
     if (pendingSwitchId == target) {
       pendingSwitchId = TdlibAccount.NO_ID; // answered: the photo takes touches again once it is at rest

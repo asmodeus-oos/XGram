@@ -303,6 +303,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   // The account a swipe on the photo switches to: in the switch's fade its new chat list counts as a tab root, so the
   // toolbar stays (the band crossfades) instead of fading out with the old screen and popping back at the bind
   private int swipeSwitchAccountId = TdlibAccount.NO_ID;
+  private @Nullable MainController switchRoot; // that chat list, until it is the root
 
   // The side menu button's badge (MainActivity#updateCounter): another account's unread chats, or a problem to
   // resolve. While the side menu is hidden there is no menu button: the photo shows it (in the colour it had while it
@@ -723,7 +724,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /** On screen for this chat list (its tabs, room and compose button follow the toolbar). */
   public boolean isRootOf (@Nullable MainController c) {
-    return c != null && c == root && shown && !destroyed;
+    // The new account's list too, from the moment it is made: its compose button came in under the bar and jumped to its
+    // place once the switch was over
+    return c != null && (c == root || isSwipeSwitchRoot(c)) && shown && !destroyed;
   }
 
   public boolean hasTab (int dest) {
@@ -1620,6 +1623,25 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     return isSwipeSwitchRoot(c);
   }
 
+  @Override
+  public int xgramSwitchDirection (int accountId) {
+    final XgramAccountSwipe swipe = photoSwipe();
+    return swipe != null ? -swipe.sideOf(accountId) : 0; // the photo goes up: the next account comes from below
+  }
+
+  /** The photo on the bar (beside it, or the profile tab's); null when neither shows it. */
+  private @Nullable XgramAccountSwipe photoSwipe () {
+    if (buttonMode) {
+      return profile.swipe;
+    }
+    for (Tab tab : tabs) {
+      if (tab.swipe != null) {
+        return tab.swipe;
+      }
+    }
+    return null;
+  }
+
   /** A chat list of {@code accountId} (an account switch's new root). */
   private static boolean isAccountRoot (@Nullable ViewController<?> c, int accountId) {
     return c instanceof MainController && !c.isDestroyed() && c.tdlib() != null && c.tdlib().id() == accountId;
@@ -1720,6 +1742,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     dropWarm(); // another chat list (an account switch, a sign-in): its tab screens are made again
     this.root = root;
+    this.switchRoot = null;
     Tdlib tdlib = root != null ? root.tdlib() : null;
     if (tdlib != this.tdlib) {
       this.tdlib = tdlib;
@@ -2417,6 +2440,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (!destroyed && !preview && root != null && isRootOf(root)) {
       root.xgramOnToolbarMoved();
     }
+    if (switchRoot != null && isRootOf(switchRoot)) {
+      switchRoot.xgramOnToolbarMoved(); // the new account's, sliding in
+    }
   }
 
   /**
@@ -2645,6 +2671,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     // In the switch's fade the new chat list counts as a tab root (the toolbar stays), from a menu row as from a swipe
     swipeSwitchAccountId = tdlib.id();
+    switchRoot = next;
+    final XgramAccountSwipe photo = photoSwipe();
+    if (photo != null && this.tdlib != null && photo.sideOf(tdlib.id()) == 0) {
+      photo.follow(tdlib.id(), -NavigationController.xgramAccountOrder(this.tdlib.id(), tdlib.id())); // from a menu: a swipe slid it already
+    }
     final int dest = computeSelected(top);
     if (top == root) {
       if (stack.size() != 1 || dest != DEST_CALLS) {

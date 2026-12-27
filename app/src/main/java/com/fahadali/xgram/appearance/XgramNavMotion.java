@@ -120,6 +120,29 @@ public final class XgramNavMotion {
     return t * t * (3f - 2f * t);
   }
 
+  /**
+   * An account switch: the chat list (or the section on screen) of the account that leaves goes up or down a little and is
+   * gone before the new account's slides in after it, the way its photo does in the toolbar. How far, and for the titles.
+   */
+  public static final float ACCOUNT_OUT_DP = 40f, ACCOUNT_IN_DP = 96f, ACCOUNT_TITLE_DP = 12f;
+
+  /**
+   * translationY of an account switch's screen or title. direction 1: the new account comes from below (the next one),
+   * -1: from above; {@code p} may overshoot. Nothing moves with Reduce motion.
+   */
+  public static float accountOffset (float p, int direction, boolean entering, float dp) {
+    if (direction == 0 || XgramMotion.reduce()) {
+      return 0f;
+    }
+    return entering ? direction * Screen.dpf(dp) * (1f - p) : -direction * Screen.dpf(dp) * p;
+  }
+
+  /** Alpha of the new account's screen: it starts once the old one has all but gone, so two lists never lie over each other. */
+  public static float accountInAlpha (float p) {
+    final float t = XgramMotion.clamp01((p - .28f) / .5f);
+    return t * t * (3f - 2f * t);
+  }
+
   /** translationX of the screen that leaves; e = +1 when new screens come from the right (LTR). */
   public static float outOffset (float p, boolean forward, int e, float distancePx) {
     return (forward ? -1f : 1f) * e * distancePx * p;

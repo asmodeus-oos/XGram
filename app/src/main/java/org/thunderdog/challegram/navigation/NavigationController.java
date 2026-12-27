@@ -576,6 +576,11 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     default boolean xgramIsSwitchRoot (ViewController<?> c) {
       return false;
     }
+
+    /** Where the photo of {@code accountId} comes from in the switch that runs: 1 below, -1 above, 0 it doesn't move. */
+    default int xgramSwitchDirection (int accountId) {
+      return 0;
+    }
   }
 
   private @Nullable XgramBarListener xgramBarListener;
@@ -688,11 +693,49 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     return ((mode & MODE_REBASE) == MODE_REBASE && (mode & MODE_FADE) == MODE_FADE) || (mode & MODE_BACKWARD) == MODE_BACKWARD;
   }
 
+  // An account switch between two top screens (the chat lists, or the same section of both): Telegram X laid one list over
+  // the other while it faded, still, so two sets of names showed through each other. The old one goes a little way up (or
+  // down) and is gone before the new one slides in after it: the next account from below, the one before from above.
+
+  /** Which way the screens of the account switch that runs move: 1 up, -1 down; 0 none runs. */
+  private int xgramAccountDirection;
+
+  private static boolean xgramIsTopLevel (ViewController<?> c) {
+    return c instanceof org.thunderdog.challegram.ui.MainController || c.xgramIsBarTab();
+  }
+
+  /** 0 unless {@code right} is another account's top screen that takes the place of {@code left}, one too. */
+  private int xgramAccountDirection (@Nullable ViewController<?> left, @Nullable ViewController<?> right) {
+    if (xgramNav == null || left == null || right == null || left.tdlib() == null || right.tdlib() == null) {
+      return 0;
+    }
+    final int from = left.tdlib().id(), to = right.tdlib().id();
+    if (from == to || !xgramIsTopLevel(left) || !xgramIsTopLevel(right)) {
+      return 0;
+    }
+    final int asPhoto = xgramBarListener != null ? xgramBarListener.xgramSwitchDirection(to) : 0;
+    return asPhoto != 0 ? asPhoto : xgramAccountOrder(from, to);
+  }
+
+  /** 1 when account {@code to} comes after {@code from} in the user's order, else -1. */
+  public static int xgramAccountOrder (int from, int to) {
+    for (org.thunderdog.challegram.telegram.TdlibAccount account : org.thunderdog.challegram.telegram.TdlibManager.instance().getActiveAccounts()) {
+      if (account.id == from) {
+        return 1;
+      }
+      if (account.id == to) {
+        return -1;
+      }
+    }
+    return 1;
+  }
+
   private void xgramSetTabSwitch (boolean on, int backdropColor) {
     boolean was = xgramTabSwitch;
     xgramTabSwitch = on;
     if (headerView != null) {
       headerView.xgramSetFadeThrough(on);
+      headerView.xgramSetAccountSwitch(on ? xgramAccountDirection : 0);
     }
     if (xgramNav != null && (on || was)) {
       xgramNav.setFadeBackdrop(on ? backdropColor : 0); // the page colour shows between the two screens
@@ -1500,7 +1543,9 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     final boolean xgramPullMotion = xgramPull && xgramNav != null && rebase == 0 && left != null && left.xgramPullNextScreen() != null && right.xgramPullNextScreen() != null;
     xgramRequestedMode = xgramNav == null ? XgramNavMotion.MODE_NONE : xgramPullMotion ? XgramNavMotion.MODE_PULL_NEXT : XgramNavMotion.MODE_SHARED_AXIS;
     // XGram M3E: a tab switch of the floating navigation toolbar fades through (set before the app bar's preview opens)
-    final boolean xgramThrough = direction == TRANSLATION_FADE && xgramIsTabSwitch(left, right);
+    xgramAccountDirection = direction == TRANSLATION_FADE && forward && rebase != 0 ? xgramAccountDirection(left, right) : 0;
+    final boolean xgramAccounts = xgramAccountDirection != 0;
+    final boolean xgramThrough = direction == TRANSLATION_FADE && (xgramAccounts || xgramIsTabSwitch(left, right));
     xgramSetTabSwitch(xgramThrough, xgramThrough ? (forward ? right : left).xgramBarBandColor() : 0);
     xgramProgrammatic = true; // XGram, frame drops: a push or a Back (layers set now, the motion starts after they are built)
     prepareFactorAnimation(left, right, forward, direction, PredictiveGesture.NONE);
@@ -1526,6 +1571,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
         }
         if (xgramThrough && left != null && !left.isDestroyed()) {
           left.getValue().setAlpha(1f); // XGram M3E: the fade-through took the screen it left (kept, or the chat list) to 0
+        }
+        if (xgramAccounts) {
+          xgramAccountDirection = 0;
+          right.getValue().setTranslationY(0f);
+          if (left != null && !left.isDestroyed()) {
+            left.getValue().setTranslationY(0f);
+          }
         }
         completeNextLayout();
         if (Views.HARDWARE_LAYER_ENABLED) {
@@ -1574,7 +1626,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       // Shared axis (and Telegram X's slide when it cannot run) on SPATIAL_DEFAULT, sheets on STD_SPATIAL_DEFAULT, fades on EFFECTS.
       int token;
       if (direction == TRANSLATION_FADE) {
-        token = fastAnimation || xgramThrough ? XgramExpressive.EFFECTS_FAST : XgramExpressive.EFFECTS_DEFAULT;
+        token = xgramAccounts ? XgramExpressive.SPATIAL_DEFAULT : fastAnimation || xgramThrough ? XgramExpressive.EFFECTS_FAST : XgramExpressive.EFFECTS_DEFAULT;
       } else if (direction == TRANSLATION_VERTICAL) {
         token = XgramExpressive.STD_SPATIAL_DEFAULT;
       } else {
@@ -2211,6 +2263,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       return;
     }
 
+    final float xgramRawFactor = factor; // XGram: a spring may pass its end
     factor = MathUtils.clamp(factor);
 
     this.translationFactor = factor;
@@ -2230,9 +2283,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
         if (xgramTabSwitch) {
           // XGram M3E: fade-through: the screen that leaves is gone by FADE_THRESHOLD, the new one comes in as it goes
           float p = translatingForward ? 1f - factor : factor;
-          float outAlpha = XgramNavMotion.outAlpha(p), inAlpha = XgramNavMotion.throughInAlpha(p);
+          float outAlpha = XgramNavMotion.outAlpha(p), inAlpha = xgramAccountDirection != 0 ? XgramNavMotion.accountInAlpha(p) : XgramNavMotion.throughInAlpha(p);
           leftWrap.setAlpha(translatingForward ? outAlpha : inAlpha);
           rightWrap.setAlpha(translatingForward ? inAlpha : outAlpha);
+          if (xgramAccountDirection != 0) {
+            leftWrap.setTranslationY(XgramNavMotion.accountOffset(1f - xgramRawFactor, xgramAccountDirection, false, XgramNavMotion.ACCOUNT_OUT_DP));
+            rightWrap.setTranslationY(XgramNavMotion.accountOffset(1f - xgramRawFactor, xgramAccountDirection, true, XgramNavMotion.ACCOUNT_IN_DP));
+          }
         } else {
           rightWrap.setAlpha(1f - factor);
         }
