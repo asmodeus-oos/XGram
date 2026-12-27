@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAvatarShapes
+import com.fahadali.xgram.compose.LocalXgramHost
 
 // The pictures at the top of settings pages (SettingsPage's pinned): a piece of the app as the page's settings make it, in
 // the user's own colors, font and shapes. A tap on a part of it points at the setting that part is from.
@@ -62,6 +63,13 @@ internal fun Picture(height: Dp, description: String, modifier: Modifier = Modif
     content = content
   )
 }
+
+/**
+ * Read in every part of a picture that draws from the settings, also in the content of an animation: Compose skips a part
+ * whose parameters stayed the same, and it would keep the old choice.
+ */
+@Composable
+internal fun settingsVersion(): Int = LocalXgramHost.current.version
 
 /** This part of a picture is from the setting [id]: a tap scrolls to its row, which pulses. */
 @Composable

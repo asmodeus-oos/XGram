@@ -17,7 +17,8 @@
   <string name="XgramGesturesSub">Swipes and double taps on a message</string>
   <!-- Its picture: a small chat to try them on. First what the finger did, then what it does -->
   <string name="XgramGesturesPreview">A small chat to try the gestures on</string>
-  <string name="XgramGesturesTry">Swipe, double tap or hold a message</string>
+  <string name="XgramGesturesTry">Swipe or double tap a message</string>
+  <string name="XgramGesturesTryHold">Swipe, double tap, or hold and drag</string>
   <string name="XgramTrySwipeLeft">Swipe left</string>
   <string name="XgramTrySwipeRight">Swipe right</string>
   <string name="XgramTryDoubleTap">Double tap</string>

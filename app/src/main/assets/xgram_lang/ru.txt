@@ -1702,7 +1702,8 @@ XgramFwdWithoutSender	Переслать без отправителя
 XgramGeneralTopic	General
 XgramGesturesPreview	Небольшой чат, чтобы попробовать жесты
 XgramGesturesSub	Свайпы и двойные касания по сообщению
-XgramGesturesTry	Смахните, коснитесь дважды или удерживайте
+XgramGesturesTry	Смахните сообщение или коснитесь дважды
+XgramGesturesTryHold	Смахните, коснитесь дважды или ведите
 XgramGhostAskStories	Спрашивать перед просмотром историй
 XgramGhostAskStoriesOff	Не работает, пока включено «Не отмечать просмотр историй»
 XgramGhostAskStoriesSub	Прежде чем открыть новые истории, выберите, увидит ли автор ваш просмотр

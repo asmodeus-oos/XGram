@@ -55,12 +55,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
-import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.AvatarShape
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
 import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
@@ -70,8 +70,6 @@ internal val MESSAGES_PREVIEW = 248.dp
 /** Three pieces of the app as Settings > Chats and messages makes them: a private chat's bar, a channel's post and a profile. */
 @Composable
 internal fun MessagesPreview() {
-  val host = LocalXgramHost.current
-  host.version // read: it follows every switch
   val inner = 10.dp
   Column(Modifier.fillMaxWidth().height(MESSAGES_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramMessagesPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
     ChatBar(RoundedCornerShape(28.dp, 28.dp, inner, inner))
@@ -84,6 +82,7 @@ internal fun MessagesPreview() {
 
 @Composable
 private fun Avatar(size: Dp) {
+  settingsVersion()
   val scheme = MaterialTheme.colorScheme
   Box(Modifier.size(size), contentAlignment = Alignment.Center) {
     AvatarShape(1, XgramSettings.instance().avatarCorners(), scheme.primaryContainer)
@@ -93,6 +92,7 @@ private fun Avatar(size: Dp) {
 
 @Composable
 private fun ChatBar(shape: RoundedCornerShape) {
+  settingsVersion()
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   Row(
@@ -123,6 +123,7 @@ private fun BarIcon(@DrawableRes icon: Int, id: Int) {
 /** A channel's post: its reactions and the round button that forwards it. */
 @Composable
 private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
+  settingsVersion()
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val settings = XgramSettings.instance()
@@ -147,8 +148,8 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
       settings.channelForwardButton(), enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
       exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
     ) {
-      Box(Modifier.padding(start = 6.dp).from(R.id.btn_xgramChannelForwardButton, CircleShape).size(32.dp).background(scheme.secondaryContainer), contentAlignment = Alignment.Center) {
-        Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(18.dp))
+      Box(Modifier.padding(start = 6.dp).from(R.id.btn_xgramChannelForwardButton, CircleShape).size(32.dp).background(scheme.surface), contentAlignment = Alignment.Center) {
+        Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
       }
     }
   }
@@ -165,6 +166,7 @@ private fun Reaction(text: String) {
 /** A profile: the time where someone is, their ID, and the tab it opens on. */
 @Composable
 private fun Profile(shape: RoundedCornerShape, modifier: Modifier) {
+  settingsVersion()
   val scheme = MaterialTheme.colorScheme
   val settings = XgramSettings.instance()
   Column(

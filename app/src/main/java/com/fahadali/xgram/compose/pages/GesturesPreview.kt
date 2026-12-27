@@ -26,9 +26,12 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,7 +64,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextLayoutResult
@@ -77,6 +82,7 @@ import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
 import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import kotlin.math.abs
@@ -273,6 +279,7 @@ private suspend fun TryState.playDoubleTap(tdlib: Tdlib, settle: FiniteAnimation
 
 @Composable
 private fun TryMessage(state: TryState, text: String, time: String, onTried: (Tried) -> Unit) {
+  settingsVersion()
   val host = LocalXgramHost.current
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
@@ -293,20 +300,8 @@ private fun TryMessage(state: TryState, text: String, time: String, onTried: (Tr
         state.isArmed = false
         scope.launch { state.drag.animateTo(0f, settle) }
       }
-      detectHorizontalDragGestures(
-        onDragStart = {
-          raw = 0f
-          side = 0
-          startY = it.y
-        },
-        onDragCancel = { back() },
-        onDragEnd = {
-          if (state.isArmed || state.acts.isEmpty() && abs(raw) >= threshold) tried(state.swiped(raw > 0f))
-          back()
-        }
-      ) { change, amount ->
-        change.consume()
-        raw += amount
+      fun moved(change: PointerInputChange) {
+        raw += change.positionChange().x
         val now = if (raw > 0f) 1 else -1
         if (now != side) {
           side = now
@@ -328,6 +323,19 @@ private fun TryMessage(state: TryState, text: String, time: String, onTried: (Tr
             haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
           }
         }
+        change.consume()
+      }
+      awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        val first = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+          raw = over
+          side = 0
+          change.consume()
+        } ?: return@awaitEachGesture
+        // Not detectHorizontalDragGestures: it leaves out a finger that only goes up or down
+        val isDone = drag(first.id) { moved(it) }
+        if (isDone && (state.isArmed || state.acts.isEmpty() && abs(raw) >= threshold)) tried(state.swiped(raw > 0f))
+        back()
       }
     }
   ) {
@@ -427,9 +435,10 @@ private fun Acts(state: TryState, modifier: Modifier) {
               // Half way between the picture's edge and the bubble
               translationX = (if (moved > 0f) 1f else -1f) * (abs(moved) / 2f - 30.dp.toPx())
               translationY = place.dp.toPx()
-              scaleX = size
-              scaleY = size
-              alpha = (abs(moved) / THRESHOLD.dp.toPx()).coerceIn(0f, 1f) * (if (isChosen) 1f else .7f)
+              // They grow out of nothing, no alpha: a layer with one is cut at its parent's edge
+              val grown = (abs(moved) / THRESHOLD.dp.toPx()).coerceIn(0f, 1f)
+              scaleX = size * grown
+              scaleY = size * grown
             }
             .background(lerp(scheme.surfaceContainerHighest, scheme.tertiaryContainer, fill), CircleShape),
           contentAlignment = Alignment.Center
@@ -456,19 +465,20 @@ private fun Result(tried: Tried?) {
   ) { it ->
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
       if (it == null) {
-        Text(s(R.string.XgramGesturesTry), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
+        settingsVersion()
+        Text(s(if (XgramSettings.instance().textSelectDrag()) R.string.XgramGesturesTryHold else R.string.XgramGesturesTry), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
       } else {
         Row(
-          (if (it.id != 0) Modifier.from(it.id, CircleShape) else Modifier.clip(CircleShape)).height(36.dp).background(scheme.secondaryContainer).padding(start = 12.dp, end = 16.dp),
+          (if (it.id != 0) Modifier.from(it.id, CircleShape) else Modifier.clip(CircleShape)).height(36.dp).background(scheme.inverseSurface).padding(start = 12.dp, end = 16.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
           if (it.emoji != null) {
             Text(it.emoji, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
           } else {
-            Icon(tgxIcon(it.icon), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(20.dp))
+            Icon(tgxIcon(it.icon), contentDescription = null, tint = scheme.inverseOnSurface, modifier = Modifier.size(20.dp))
           }
-          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer.copy(alpha = .75f), maxLines = 1)
-          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
+          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.inverseOnSurface.copy(alpha = .75f), maxLines = 1)
+          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.inverseOnSurface, maxLines = 1)
         }
       }
     }

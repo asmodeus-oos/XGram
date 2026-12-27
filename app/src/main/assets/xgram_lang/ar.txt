@@ -1702,7 +1702,8 @@ XgramFwdWithoutSender	إعادة توجيه دون المرسل
 XgramGeneralTopic	عام
 XgramGesturesPreview	محادثة صغيرة لتجربة الإيماءات
 XgramGesturesSub	السحب والنقر المزدوج على رسالة
-XgramGesturesTry	اسحب رسالة أو انقر عليها مرتين أو اضغط مطولا
+XgramGesturesTry	اسحب رسالة أو انقر عليها مرتين
+XgramGesturesTryHold	اسحب أو انقر مرتين أو اضغط مطولا واسحب
 XgramGhostAskStories	السؤال قبل مشاهدة القصص
 XgramGhostAskStoriesOff	معطّل ما دام «إخفاء مشاهدة القصص» مفعّلًا
 XgramGhostAskStoriesSub	قبل فتح قصص جديدة، يمكنك اختيار ما إذا كانت مشاهدتك ستظهر لصاحبها

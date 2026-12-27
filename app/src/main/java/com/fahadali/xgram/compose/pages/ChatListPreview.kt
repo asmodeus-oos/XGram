@@ -58,6 +58,7 @@ import com.fahadali.xgram.compose.ui.AvatarShape
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
@@ -112,7 +113,7 @@ internal fun ChatListPreview() {
       )
       val isMerged = settings.mergeCommunities()
       Chat(
-        2, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
+        3, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
         s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "8:05", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities
       )
       // Merged, the community's second chat is in the row above, and the next chat takes its place
@@ -140,6 +141,7 @@ private fun Chat(
 ) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
+  settingsVersion()
   val isOneLine = tile == XgramChatListMode.TILE_ONE_LINE
   val avatar by animateDpAsState(if (isOneLine) 26.dp else if (tile == XgramChatListMode.TILE_TWO_LINES) 40.dp else 48.dp, motion.defaultSpatialSpec(), label = "xgramAvatar")
   val ring by animateFloatAsState(if (hasStory) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramRing")
