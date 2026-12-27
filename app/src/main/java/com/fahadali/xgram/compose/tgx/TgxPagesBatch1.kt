@@ -12,7 +12,7 @@
 package com.fahadali.xgram.compose.tgx
 
 import com.fahadali.xgram.compose.pages.ArchivePreview
-import com.fahadali.xgram.compose.pages.ARCHIVE_PREVIEW
+import com.fahadali.xgram.compose.pages.archivePreviewHeight
 import android.view.View
 import com.fahadali.xgram.chats.XgramCommunityAdminController
 import com.fahadali.xgram.chats.XgramCommunityListController
@@ -43,7 +43,7 @@ import org.thunderdog.challegram.ui.WaitForPremiumController
 internal object TgxPagesBatch1 {
   /** With three chats on top: which stay in the archive. */
   private object Archive : TgxPageHints {
-    override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(ARCHIVE_PREVIEW) { ArchivePreview() }
+    override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(archivePreviewHeight((c as? SettingsArchiveChatListController)?.xgramHasUnknown() == true)) { ArchivePreview() }
   }
 
   val pages: Map<Class<*>, TgxPageHints> = mapOf(

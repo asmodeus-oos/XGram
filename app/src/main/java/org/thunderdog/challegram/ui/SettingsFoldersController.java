@@ -293,7 +293,9 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
 
       @Override
       protected void modifyCustom (SettingHolder holder, int position, ListItem item, int customViewType, View view, boolean isUpdate) {
-        if (customViewType == TYPE_CHAT_FOLDER) {
+        if (customViewType == TYPE_XGRAM_PREVIEW) {
+          view.invalidate(); // it reads everything while it draws
+        } else if (customViewType == TYPE_CHAT_FOLDER) {
           SettingView settingView = (SettingView) holder.itemView;
           settingView.setIcon(item.getIconResource());
           settingView.setName(item.getString());

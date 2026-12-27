@@ -27,7 +27,7 @@ import org.thunderdog.challegram.R
 /** Message menu: which options a long press on a message shows, and in what order (Telegram X's and XGram's mixed). */
 @Composable
 fun MessageMenuPage() {
-  SettingsPage(title = str(R.string.XgramMessageMenu), pinnedHeight = MENU_PREVIEW, pinned = { MessageMenuPreview() }) {
+  SettingsPage(title = str(R.string.XgramMessageMenu), pinnedHeight = MESSAGE_MENU_PREVIEW, pinned = { MessageMenuPreview() }) {
     val settings = XgramSettings.instance()
     val options = XgramMessageMenu.OPTIONS.associateBy { it.key }
     val keys = XgramMessageMenu.OPTIONS.map { it.key }.toTypedArray()

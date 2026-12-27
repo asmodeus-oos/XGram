@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.ui.unit.Dp
 import org.thunderdog.challegram.ui.SettingsArchiveChatListController
 import com.fahadali.xgram.compose.ui.AvatarShape
 import androidx.annotation.DrawableRes
@@ -55,7 +56,7 @@ import org.thunderdog.challegram.telegram.TdlibFilesManager
 import org.thunderdog.challegram.unsorted.Settings
 
 internal val DATA_PREVIEW = 236.dp
-internal val LANGUAGE_PREVIEW = 176.dp
+internal val LANGUAGE_PREVIEW = 198.dp
 
 private val KINDS = listOf(
   TdlibFilesManager.DOWNLOAD_FLAG_PHOTO to R.drawable.baseline_image_24, TdlibFilesManager.DOWNLOAD_FLAG_VIDEO to R.drawable.baseline_videocam_24,
@@ -136,18 +137,20 @@ internal fun LanguagePreview() {
   }
 }
 
-internal val ARCHIVE_PREVIEW = 196.dp
+/** With the third chat only when the page has its row. */
+internal fun archivePreviewHeight(hasUnknown: Boolean): Dp = if (hasUnknown) 190.dp else 134.dp
 
 /** Three chats a message comes to: which stay in the archive and which come back to the chat list. */
 @Composable
 internal fun ArchivePreview() {
   settingsVersion()
-  val settings = (LocalXgramHost.current.controller as? SettingsArchiveChatListController)?.xgramArchiveSettings()
-  Picture(ARCHIVE_PREVIEW, s(R.string.XgramArchivePreview)) {
+  val controller = LocalXgramHost.current.controller as? SettingsArchiveChatListController
+  val settings = controller?.xgramArchiveSettings()
+  Picture(archivePreviewHeight(controller?.xgramHasUnknown() == true), s(R.string.XgramArchivePreview)) {
     Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
       Stays(1, s(R.string.XgramTextIconsName2), s(R.string.XgramPreviewUnmuted), settings?.keepUnmutedChatsArchived ?: false, R.id.btn_keepUnmutedChatsArchived)
       Stays(2, s(R.string.XgramPreviewCommunity), s(R.string.XgramPreviewInFolder), settings?.keepChatsFromFoldersArchived ?: false, R.id.btn_keepFolderChatsArchived)
-      Stays(3, s(R.string.XgramPreviewStranger), s(R.string.XgramPreviewBlocked), settings?.archiveAndMuteNewChatsFromUnknownUsers ?: false, R.id.btn_archiveMuteNonContacts)
+      if (controller?.xgramHasUnknown() == true) Stays(3, s(R.string.XgramPreviewStranger), s(R.string.XgramPreviewBlocked), settings?.archiveAndMuteNewChatsFromUnknownUsers ?: false, R.id.btn_archiveMuteNonContacts)
     }
   }
 }

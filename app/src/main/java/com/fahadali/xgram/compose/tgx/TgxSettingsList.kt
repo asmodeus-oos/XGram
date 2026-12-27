@@ -254,10 +254,7 @@ private fun TgxPinnedPicture(r: TgxSettingsRenderer, picture: TgxPicture) {
         layout(placeable.width, constraints.maxHeight) { placeable.place(0, r.pictureTop(padding)) }
       }
       .fillMaxWidth()
-      .drawBehind {
-        val state = r.listState
-        drawRect(settingsBarColor(cs, if (r.largeTitle) r.collapseOf(if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else Int.MAX_VALUE) else if (state.canScrollBackward) 1f else 0f))
-      }
+      .drawBehind { drawRect(settingsBarColor(cs, 0f)) } // Telegram X's header above it keeps the page's color too
       .scrollable(r.listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
       .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
       .wrapContentWidth()

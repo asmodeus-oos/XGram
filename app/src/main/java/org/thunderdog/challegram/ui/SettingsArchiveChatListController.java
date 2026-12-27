@@ -55,6 +55,11 @@ public class SettingsArchiveChatListController extends RecyclerViewController<Vo
 
   private TdApi.ArchiveChatListSettings archiveChatListSettings;
 
+  /** XGram: whether the page has the row for chats from unknown senders. */
+  public boolean xgramHasUnknown () {
+    return tdlib.autoArchiveAvailable() || (archiveChatListSettings != null && archiveChatListSettings.archiveAndMuteNewChatsFromUnknownUsers);
+  }
+
   /** XGram: for the picture on top; null until it is loaded. */
   public TdApi.ArchiveChatListSettings xgramArchiveSettings () {
     return archiveChatListSettings;

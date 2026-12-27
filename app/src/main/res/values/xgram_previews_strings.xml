@@ -71,7 +71,6 @@
   <!-- Check In: %1$s is "15 min" -->
   <string name="XgramCheckInPreview">A Check In and the alert it can send</string>
   <string name="XgramPreviewGrace">Then %1$s to answer</string>
-  <string name="XgramPreviewAlert">No answer to the Check In. Is everything all right?</string>
   <!-- Privacy and security: your profile as strangers and as your contacts see it -->
   <string name="XgramPrivacyRulesPreview">Your profile, as strangers and as your contacts see it</string>
   <string name="XgramPreviewStrangers">Strangers see</string>
@@ -81,7 +80,7 @@
   <string name="XgramPreviewProtected">Protected chat</string>
   <string name="XgramPreviewScreenshot">Screenshot</string>
   <!-- Whether Android's suggestions may read the screen -->
-  <string name="XgramPreviewCapture">Screen reading</string>
+  <string name="XgramPreviewCapture">Capture</string>
   <string name="XgramSecretChatsPreview">A secret chat with your choices</string>
   <string name="XgramPreviewSecretShown">Emma: new secret message</string>
   <string name="XgramPreviewSecretHidden">New message</string>

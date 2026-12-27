@@ -73,13 +73,13 @@ internal fun CheckInPreview() {
       }
       // The alert
       Column(Modifier.background(scheme.errorContainer, bubbleShape()).padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text(s(R.string.XgramPreviewAlert), style = MaterialTheme.typography.bodyMedium, color = scheme.onErrorContainer, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(s(R.string.XgramCheckInAlertTitleMe), style = MaterialTheme.typography.bodyMedium, color = scheme.onErrorContainer, maxLines = 2, overflow = TextOverflow.Ellipsis)
         val hasLocation = settings.checkInLocation()
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           Part(hasLocation, R.drawable.baseline_location_on_24, s(R.string.Location), R.id.btn_xgramCheckInLocation)
           Part(settings.checkInBattery(), R.drawable.baseline_flash_on_24, "64 %", R.id.btn_xgramCheckInBattery)
         }
-        Part(hasLocation && settings.checkInFollowUp(), R.drawable.baseline_sync_24, s(R.string.XgramCheckInFollowUp), R.id.btn_xgramCheckInFollowUp)
+        Part(hasLocation && settings.checkInFollowUp(), R.drawable.baseline_sync_24, s(R.string.XgramCheckInAlertUpdated, "21:40"), R.id.btn_xgramCheckInFollowUp)
       }
     }
   }

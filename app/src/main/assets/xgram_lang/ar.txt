@@ -2890,7 +2890,6 @@ XgramPremiumVoice	الرسائل الصوتية والمرئية
 XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
 XgramPreviewAd	رحلات رخيصة، احجز الآن
-XgramPreviewAlert	لا رد على Check In. هل كل شيء بخير؟
 XgramPreviewAsk	العشاء في الثامنة؟
 XgramPreviewAtEar	سماعة الأذن عند أذنك
 XgramPreviewBefore	العشاء في السابعة؟
@@ -2899,7 +2898,7 @@ XgramPreviewBlocked	عملات مجانية للجميع!
 XgramPreviewBlockedName	ماكس
 XgramPreviewCallAsk	الاتصال بـ %1$s؟
 XgramPreviewCaption	المنظر من بيت البحيرة هذا الصباح قبل الضباب
-XgramPreviewCapture	قراءة الشاشة
+XgramPreviewCapture	الالتقاط
 XgramPreviewChannel	دليل المدينة
 XgramPreviewChatShared	تمت مشاركة محادثة
 XgramPreviewCommunity	نادي الكتاب

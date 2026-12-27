@@ -11,6 +11,14 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.runtime.remember
+import com.fahadali.xgram.appicons.XgramAppIcons
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.content.ContextCompat
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.Color
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -53,7 +61,7 @@ import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
 internal val NOTIFICATIONS_PREVIEW = 226.dp
-internal val NOTIF_EVENTS_PREVIEW = 236.dp
+internal val NOTIF_EVENTS_PREVIEW = 256.dp
 internal val NOTIF_BADGE_PREVIEW = 150.dp
 internal val NOTIF_DELIVERY_PREVIEW = 168.dp
 internal val CALLS_PREVIEW = 184.dp
@@ -127,9 +135,10 @@ internal fun NotificationBadgePreview() {
   Picture(NOTIF_BADGE_PREVIEW, s(R.string.XgramNotifBadgePreview)) {
     Row(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(26.dp)) {
       Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(72.dp).background(scheme.primary, RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
-          Icon(tgxIcon(R.drawable.deproko_baseline_send_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(36.dp))
-        }
+        // The icon that is set (Appearance > App icon), in the launcher's shape
+        val context = LocalContext.current
+        val icon = remember { ContextCompat.getDrawable(context, XgramAppIcons.current(context).iconRes)?.toBitmap(216, 216)?.asImageBitmap() }
+        if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(72.dp))
         Box(Modifier.align(Alignment.TopEnd).height(28.dp).background(scheme.error, CircleShape).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
           Text("$count", style = MaterialTheme.typography.labelLarge, color = scheme.onError, maxLines = 1)
         }
@@ -148,7 +157,7 @@ private fun Counted(isOn: Boolean, text: String, count: Int, id: Int) {
   val scheme = MaterialTheme.colorScheme
   val shown by animateFloatAsState(if (isOn) 1f else .4f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramCounted")
   Row(Modifier.alpha(shown).from(id, CircleShape).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-    Box(Modifier.background(if (isOn) scheme.primary else scheme.outline, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp)) { Text("$count", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1) }
+    Box(Modifier.width(34.dp).background(if (isOn) scheme.primary else scheme.outline, CircleShape).padding(vertical = 2.dp), contentAlignment = Alignment.Center) { Text("$count", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1) }
     Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
@@ -212,9 +221,8 @@ internal fun CallsPreview() {
           Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1)
           Text(s(R.string.XgramPreviewRinging), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        for ((color, tint) in listOf(scheme.error to scheme.onError, scheme.primary to scheme.onPrimary)) {
-          Box(Modifier.size(42.dp).background(color, CircleShape), contentAlignment = Alignment.Center) { Icon(tgxIcon(R.drawable.baseline_call_24), contentDescription = null, tint = tint, modifier = Modifier.size(21.dp)) }
-        }
+        Answer(R.drawable.baseline_call_end_24, scheme.error, scheme.onError)
+        Answer(R.drawable.baseline_call_24, scheme.primary, scheme.onPrimary)
       }
       Appear(Settings.instance().needOutboundCallsPrompt(), Modifier.align(Alignment.End)) {
         Row(Modifier.from(R.id.btn_confirmCalls, RoundedCornerShape(20.dp)).background(scheme.surfaceContainerHigh).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -224,4 +232,9 @@ internal fun CallsPreview() {
       }
     }
   }
+}
+
+@Composable
+private fun Answer(@DrawableRes icon: Int, color: Color, tint: Color) {
+  Box(Modifier.size(42.dp).background(color, CircleShape), contentAlignment = Alignment.Center) { Icon(tgxIcon(icon), contentDescription = null, tint = tint, modifier = Modifier.size(21.dp)) }
 }

@@ -2890,7 +2890,6 @@ XgramPremiumVoice	Голосовые и видеосообщения
 XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
 XgramPreviewAd	Дешёвые билеты, успейте купить
-XgramPreviewAlert	Нет ответа на Check In. Всё в порядке?
 XgramPreviewAsk	Ужин в восемь?
 XgramPreviewAtEar	У уха, если поднести
 XgramPreviewBefore	Ужин в семь?
@@ -2899,7 +2898,7 @@ XgramPreviewBlocked	Бесплатные монеты всем!
 XgramPreviewBlockedName	Макс
 XgramPreviewCallAsk	Позвонить: %1$s?
 XgramPreviewCaption	Вид из домика у озера сегодня утром, до тумана
-XgramPreviewCapture	Чтение экрана
+XgramPreviewCapture	Захват экрана
 XgramPreviewChannel	Гид по городу
 XgramPreviewChatShared	Отправлен чат
 XgramPreviewCommunity	Книжный клуб

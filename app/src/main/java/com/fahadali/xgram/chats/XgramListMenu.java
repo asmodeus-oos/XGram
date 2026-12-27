@@ -57,6 +57,18 @@ public final class XgramListMenu {
     }
   }
 
+  /** Whether the option of a chat in the list is a button at the top of its menu, for the picture on its page. */
+  public boolean showsAsButton (@NonNull Option option) {
+    if (this == ROW) {
+      for (int id : option.ids) {
+        if (XgramChatMenu.isListButton(id)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   /** Every key of this class's settings starts with it (XgramBackup). */
   public static final String KEY_PREFIX = "xgram_lmenu_";
 
