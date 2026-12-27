@@ -1915,6 +1915,10 @@ XgramHeaderWords	Слова
 XgramHiddenChats	Скрытые чаты
 XgramHiddenChatsEmpty	Скрытых чатов нет
 XgramHiddenChatsEnterPassword	Пароль для скрытых чатов
+XgramHiddenChatsFinger	Открывать скрытые чаты отпечатком
+XgramHiddenChatsFingerChanged	На телефон добавлен новый отпечаток, поэтому для скрытых чатов нужен пароль. Вход по отпечатку можно снова включить в разделе «Конфиденциальность».
+XgramHiddenChatsFingerFailed	На этом телефоне открывать скрытые чаты отпечатком нельзя
+XgramHiddenChatsFingerSub	Пароль тоже продолжает работать
 XgramHiddenChatsForgot	Забыли пароль?
 XgramHiddenChatsForgotInfo	Восстановить пароль нельзя. Можно вернуть все скрытые чаты в список чатов и убрать пароль. Ничего не удалится.
 XgramHiddenChatsHidden	Чат скрыт. Он в разделе Настройки › Конфиденциальность › Скрытые чаты
@@ -1933,6 +1937,7 @@ XgramHiddenChatsSetPassword	Задайте пароль для скрытых ч
 XgramHiddenChatsShowAll	Показать все чаты
 XgramHiddenChatsShown	Чат вернулся в список чатов
 XgramHiddenChatsSkip	Пропустить
+XgramHiddenChatsUsePassword	Ввести пароль
 XgramHiddenChatsWrongPassword	Неверный пароль
 XgramHiddenChatsWrongPasswordHint	Неверный пароль. Подсказка: %1$s
 XgramHiddenCount	Скрыто: %1$d

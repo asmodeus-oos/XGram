@@ -1915,6 +1915,10 @@ XgramHeaderWords	الكلمات
 XgramHiddenChats	المحادثات المخفية
 XgramHiddenChatsEmpty	لا محادثات مخفية
 XgramHiddenChatsEnterPassword	كلمة مرور المحادثات المخفية
+XgramHiddenChatsFinger	فتح المحادثات المخفية ببصمة الإصبع
+XgramHiddenChatsFingerChanged	أُضيفت بصمة جديدة إلى هذا الهاتف، لذلك تطلب المحادثات المخفية كلمة المرور. يمكنك إعادة تفعيل البصمة من «الخصوصية والأمان».
+XgramHiddenChatsFingerFailed	لا يمكن استخدام البصمة للمحادثات المخفية على هذا الهاتف
+XgramHiddenChatsFingerSub	كلمة المرور تبقى صالحة أيضًا
 XgramHiddenChatsForgot	نسيت كلمة المرور؟
 XgramHiddenChatsForgotInfo	لا يمكن استرداد كلمة المرور. يمكنك إظهار كل المحادثات المخفية في قائمة محادثاتك مجددًا وإزالة كلمة المرور. لا يُحذف شيء.
 XgramHiddenChatsHidden	تم إخفاء المحادثة. مكانها في الإعدادات › الخصوصية والأمان › المحادثات المخفية
@@ -1933,6 +1937,7 @@ XgramHiddenChatsSetPassword	تعيين كلمة مرور للمحادثات ال
 XgramHiddenChatsShowAll	إظهار كل المحادثات
 XgramHiddenChatsShown	عادت المحادثة إلى قائمة محادثاتك
 XgramHiddenChatsSkip	تخطي
+XgramHiddenChatsUsePassword	استخدام كلمة المرور
 XgramHiddenChatsWrongPassword	كلمة المرور خاطئة
 XgramHiddenChatsWrongPasswordHint	كلمة المرور خاطئة. التلميح: %1$s
 XgramHiddenCount	%1$d {1|مخفي|مخفي|مخفيان|مخفية|مخفيًا|مخفي}

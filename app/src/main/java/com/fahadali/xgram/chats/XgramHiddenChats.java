@@ -38,7 +38,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * Hidden chats (as in Plus Messenger): chats the user hides behind a password. They leave Chats, the folders, the
  * Archive, search and the share and forward pickers, and don't notify; Settings, Privacy, Hidden chats asks for the
- * password and lists them. Per account, on this phone only: nothing changes on Telegram's side. The password is kept
+ * password (or the fingerprint) and lists them. Per account, on this phone only: nothing changes on Telegram's side. The password is kept
  * as a salted hash. Forgetting it can only show all the chats again (nothing is lost, they come back to Chats).
  */
 public final class XgramHiddenChats {
@@ -245,12 +245,58 @@ public final class XgramHiddenChats {
 
   private static int wrongTries;
 
-  /** Asks for the password (or sets one the first time), then [after]. After 3 wrong ones: "Forgot password?". */
+  /** Asks for the fingerprint when that is turned on, else (or then) for the password; sets one the first time. Then [after]. */
   private static void unlock (ViewController<?> context, Runnable after) {
     if (!hasPin(context.tdlib())) {
       createPin(context, after);
       return;
     }
+    if (!XgramHiddenChatsFinger.isOn(context.tdlib().id())) {
+      unlockWithPassword(context, after);
+      return;
+    }
+    XgramHiddenChatsFinger.ask(context.context(), context.tdlib().id(), unlocked -> {
+      if (context.isDestroyed()) {
+        return;
+      }
+      if (unlocked) {
+        wrongTries = 0;
+        after.run();
+      } else {
+        unlockWithPassword(context, after);
+      }
+    });
+  }
+
+  // The switch under Hidden chats on the Privacy page (XgramHiddenChatsFinger)
+
+  /** There is a password here and a finger the phone knows. */
+  public static boolean canUseFingerprint (Tdlib tdlib) {
+    return hasPin(tdlib) && XgramHiddenChatsFinger.isAvailable();
+  }
+
+  public static boolean usesFingerprint (Tdlib tdlib) {
+    return hasPin(tdlib) && XgramHiddenChatsFinger.isOn(tdlib.id());
+  }
+
+  /** On only with the password; {@code changed} runs when it is on or off. */
+  public static void setFingerprint (ViewController<?> context, boolean on, Runnable changed) {
+    final int accountId = context.tdlib().id();
+    if (!on) {
+      XgramHiddenChatsFinger.turnOff(accountId);
+      changed.run();
+      return;
+    }
+    unlockWithPassword(context, () -> {
+      if (!XgramHiddenChatsFinger.turnOn(accountId)) {
+        UI.showToast(R.string.XgramHiddenChatsFingerFailed, Toast.LENGTH_LONG);
+      }
+      changed.run();
+    });
+  }
+
+  /** Asks for the password, then [after]. After 3 wrong ones: "Forgot password?". */
+  private static void unlockWithPassword (ViewController<?> context, Runnable after) {
     final String hint = hintOf(context.tdlib());
     final MaterialEditTextGroup input = askPassword(context, R.string.XgramHiddenChatsEnterPassword, R.string.XgramHiddenChatsPasswordHint, (inputView, pin) -> {
       if (checkPin(context.tdlib(), pin)) {
@@ -338,6 +384,7 @@ public final class XgramHiddenChats {
       setHidden(tdlib, hiddenIds(tdlib), false);
       Settings.instance().pmc().remove(pinKey(tdlib.id()));
       Settings.instance().pmc().remove(hintKey(tdlib.id()));
+      XgramHiddenChatsFinger.turnOff(tdlib.id());
     }, 0);
   }
 
