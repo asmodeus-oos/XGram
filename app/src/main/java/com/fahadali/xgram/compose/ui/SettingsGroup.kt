@@ -480,7 +480,7 @@ private fun <T> ButtonsRow(
               },
               modifier = Modifier.semantics { role = Role.RadioButton },
               enabled = enabled,
-              colors = ToggleButtonDefaults.toggleButtonColors(containerColor = tileColor()), // a step above the card, also in pure black
+              colors = ToggleButtonDefaults.colors(containerColor = tileColor()), // a step above the card, also in pure black
               shapes = when (index) {
                 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                 last -> ButtonGroupDefaults.connectedTrailingButtonShapes()
