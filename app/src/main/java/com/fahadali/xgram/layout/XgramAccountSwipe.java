@@ -28,6 +28,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.appearance.XgramAvatarShapes;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramSheetDrag;
 
@@ -801,9 +802,18 @@ final class XgramAccountSwipe {
     }
     final float radius = (windowRadiusFactor >= 0f ? windowRadiusFactor : 1f) * sizePx / 2f;
     rect.set(left, top, right, bottom);
-    clip.reset();
-    clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
     final int save = c.save();
+    // Through a window of the photo's own shape, with its ring or second circle (it was a circle for as long as it moved)
+    final int shape = avatar.xgramShapeNow();
+    if (shape != -1) {
+      if (XgramAvatarShapes.hasExtra(shape)) {
+        XgramAvatarShapes.beginExtra(c, shape, left, top, right, bottom, 1f, XgramAvatarShapes.extraColor(shape));
+      }
+      XgramAvatarShapes.build(shape, rect, 1f, clip);
+    } else {
+      clip.reset();
+      clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
+    }
     c.clipPath(clip);
     if (Math.abs(shift) < sizePx) {
       avatar.setBounds(left, top + shift, right, bottom + shift);

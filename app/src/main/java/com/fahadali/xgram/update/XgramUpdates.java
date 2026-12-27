@@ -159,19 +159,39 @@ public final class XgramUpdates {
    * TDLib already knows first, then the server's search. {@code onFound} runs on the UI thread when it is newly found.
    */
   public static void findTestChannel (@NonNull Tdlib tdlib, @Nullable Runnable onFound) {
-    tdlib.send(new TdApi.SearchChats(TEST_CHANNEL_TITLE, null, 50), (chats, error) -> {
-      if (!pickTestChannel(tdlib, chats, onFound)) {
-        tdlib.send(new TdApi.SearchChatsOnServer(TEST_CHANNEL_TITLE, null, 50), (serverChats, serverError) ->
-          pickTestChannel(tdlib, serverChats, onFound)
-        );
+    if (testChatId() == 0) {
+      searchTestChannel(tdlib, onFound, null);
+      return;
+    }
+    // Known already. Another channel of that title, in another account, doesn't take its place while it can be read
+    findTestAccount(tdlib, account -> {
+      if (account == null) {
+        searchTestChannel(tdlib, onFound, null);
       }
+    });
+  }
+
+  private static void searchTestChannel (@NonNull Tdlib tdlib, @Nullable Runnable onFound, @Nullable Runnable after) {
+    tdlib.send(new TdApi.SearchChats(TEST_CHANNEL_TITLE, null, 50), (chats, error) -> {
+      if (pickTestChannel(tdlib, chats, onFound)) {
+        if (after != null) {
+          after.run();
+        }
+        return;
+      }
+      tdlib.send(new TdApi.SearchChatsOnServer(TEST_CHANNEL_TITLE, null, 50), (serverChats, serverError) -> {
+        pickTestChannel(tdlib, serverChats, onFound);
+        if (after != null) {
+          after.run();
+        }
+      });
     });
   }
 
   /**
    * The account the test channel can be read with. The check ran with the account on screen; with another one that isn't in
    * the channel it found nothing. {@code onDone} gets {@code current} when it is in it, else the account that was, else any
-   * other one on this phone that is; {@code current} when none is.
+   * other one on this phone that is; null when none is.
    */
   private static void findTestAccount (@NonNull Tdlib current, @NonNull RunnableData<Tdlib> onDone) {
     final List<TdlibAccount> accounts = new ArrayList<>();
@@ -187,7 +207,7 @@ public final class XgramUpdates {
 
   private static void findTestAccount (List<TdlibAccount> accounts, int index, RunnableData<Tdlib> onDone) {
     if (index >= accounts.size()) {
-      onDone.runWithData(accounts.get(0).tdlib());
+      onDone.runWithData(null);
       return;
     }
     final Tdlib tdlib = accounts.get(index).tdlib(); // only now: the others aren't started for nothing
@@ -398,8 +418,7 @@ public final class XgramUpdates {
       if (testChatId() == 0) {
         findTestChannel(tdlib, null); // the owner's: Test builds shows in the update channels from then on
       }
-      List<Source> sources = sources(channel);
-      final RunnableData<Tdlib> search = account -> new Search(account, sources, false, (found, error) -> {
+      final RunnableData<Tdlib> search = account -> new Search(account, sources(channel), false, (found, error) -> {
         if (channel() != channel) {
           // The channel changed during the check: check the new one instead (nothing when it is Off).
           find(tdlib, onDone);
@@ -412,7 +431,13 @@ public final class XgramUpdates {
         onDone.runWithData(found);
       }).next();
       if (channel == CHANNEL_TEST) {
-        findTestAccount(tdlib, search);
+        findTestAccount(tdlib, account -> {
+          if (account != null) {
+            search.runWithData(account);
+          } else {
+            searchTestChannel(tdlib, null, () -> search.runWithData(tdlib)); // gone: a new one of that title, or the error says so
+          }
+        });
       } else {
         search.runWithData(tdlib);
       }
@@ -457,7 +482,7 @@ public final class XgramUpdates {
       if (channel() == CHANNEL_TEST) {
         // A test build's post is only there: without it the card for this build had no notes and didn't know its kind
         sources.add(new Source(TEST_CHANNEL_TITLE, null, false, testChatId()));
-        findTestAccount(tdlib, search);
+        findTestAccount(tdlib, account -> search.runWithData(account != null ? account : tdlib));
       } else {
         search.runWithData(tdlib);
       }

@@ -19,6 +19,7 @@ import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
@@ -73,6 +74,18 @@ public final class XgramOptionDrawables {
         photo = BitmapFactory.decodeFile(path, options);
       }
     }
+    // In the avatars' shape, with its ring or second circle, as everywhere else
+    final Path shape = new Path();
+    final int avatarShape = com.fahadali.xgram.XgramSettings.instance().avatarShape();
+    if (avatarShape != 0) {
+      final int index = XgramAvatarShapes.indexOf(avatarShape, account.getKnownUserId());
+      if (XgramAvatarShapes.hasExtra(index)) {
+        XgramAvatarShapes.beginExtra(c, index, 0f, 0f, size, size, 1f, XgramAvatarShapes.extraColor(index));
+      }
+      XgramAvatarShapes.build(index, new RectF(0f, 0f, size, size), 1f, shape);
+    } else {
+      shape.addCircle(size / 2f, size / 2f, size / 2f, Path.Direction.CW);
+    }
     if (photo != null) {
       BitmapShader shader = new BitmapShader(photo, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
       Matrix matrix = new Matrix();
@@ -81,11 +94,11 @@ public final class XgramOptionDrawables {
       matrix.postTranslate((size - photo.getWidth() * scale) / 2f, (size - photo.getHeight() * scale) / 2f);
       shader.setLocalMatrix(matrix);
       paint.setShader(shader);
-      c.drawCircle(size / 2f, size / 2f, size / 2f, paint);
+      c.drawPath(shape, paint);
     } else {
       final AvatarPlaceholder.Metadata metadata = account.getAvatarPlaceholderMetadata();
       paint.setColor(metadata != null ? metadata.accentColor.getPrimaryColor() : 0xff8e8e93);
-      c.drawCircle(size / 2f, size / 2f, size / 2f, paint);
+      c.drawPath(shape, paint);
       final String letters = metadata != null && metadata.letters != null ? metadata.letters.text : "";
       if (!letters.isEmpty()) {
         Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);

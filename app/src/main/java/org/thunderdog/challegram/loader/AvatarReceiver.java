@@ -1203,6 +1203,12 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
   private static final android.graphics.RectF xgramTempRect = new android.graphics.RectF();
   private static final android.graphics.Path xgramTempPath = new android.graphics.Path();
 
+  /** The number of its shape (XgramAvatarShapes), also while it is drawn whole; -1: round corners. */
+  public int xgramShapeNow () {
+    final int shape = com.fahadali.xgram.XgramSettings.instance().avatarShape();
+    return shape != 0 ? com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, xgramShapeId()) : -1;
+  }
+
   /** Null: round corners, or a photo as large as it gets. */
   private @Nullable android.graphics.Path xgramShape (float displayRadius) {
     final int shape = com.fahadali.xgram.XgramSettings.instance().avatarShape();

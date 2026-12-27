@@ -89,7 +89,7 @@ public final class XgramAvatarShapes {
 
   // Two circles and Ring: the photo is a circle, a little smaller, with a second circle behind it or a line around it
 
-  private static final float SECOND_SCALE = .86f, RING_SCALE = .82f, RING_WIDTH = .05f;
+  private static final float SECOND_SCALE = .86f, RING_SCALE = .85f, RING_WIDTH = .036f;
   private static Paint extraPaint;
 
   public static boolean hasExtra (int index) {
@@ -117,7 +117,7 @@ public final class XgramAvatarShapes {
     } else {
       final float radius = size * SECOND_SCALE / 2f;
       extraPaint.setStyle(Paint.Style.FILL);
-      extraPaint.setColor(XgramExpressive.withAlpha(color, .45f * amount * android.graphics.Color.alpha(color) / 255f));
+      extraPaint.setColor(XgramExpressive.withAlpha(color, amount * android.graphics.Color.alpha(color) / 255f));
       c.drawCircle(right - radius, bottom - radius, radius, extraPaint);
       final float scale = 1f - (1f - SECOND_SCALE) * amount;
       c.scale(scale, scale, left, top);
@@ -125,12 +125,12 @@ public final class XgramAvatarShapes {
     return saveCount;
   }
 
-  /** The color of the second circle and of the ring: the accent, or a quiet line (an accent ring is an unseen story). */
+  /** The color of the second circle and of the ring: a light accent (half see-through it looked like a shadow), or a quiet line (an accent ring is an unseen story). */
   public static @ColorInt int extraColor (int index) {
     if (XgramExpressive.isEnabled()) {
-      return XgramExpressive.color(index == RING ? XgramExpressive.OUTLINE : XgramExpressive.PRIMARY) | 0xff000000;
+      return XgramExpressive.color(index == RING ? XgramExpressive.OUTLINE : XgramExpressive.PRIMARY_CONTAINER) | 0xff000000;
     }
-    return Theme.getColor(index == RING ? ColorId.icon : ColorId.iconActive) | 0xff000000;
+    return index == RING ? Theme.getColor(ColorId.icon) | 0xff000000 : androidx.core.graphics.ColorUtils.blendARGB(Theme.getColor(ColorId.iconActive), Theme.getColor(ColorId.filling), .45f) | 0xff000000;
   }
 
   /** How far the photo's middle is up and to the left of the avatar's, in parts of its size. */
@@ -141,7 +141,7 @@ public final class XgramAvatarShapes {
   /** The shape with what goes with it, all in {@code paint}'s color: a sample to pick from. */
   public static void drawSample (@NonNull Canvas c, int index, @NonNull RectF rect, @NonNull Path path, @NonNull Paint paint) {
     build(index, rect, 1f, path);
-    final int saveCount = hasExtra(index) ? beginExtra(c, index, rect.left, rect.top, rect.right, rect.bottom, 1f, paint.getColor()) : -1;
+    final int saveCount = hasExtra(index) ? beginExtra(c, index, rect.left, rect.top, rect.right, rect.bottom, 1f, index == RING ? paint.getColor() : XgramExpressive.withAlpha(paint.getColor(), .45f)) : -1;
     c.drawPath(path, paint);
     if (saveCount != -1) {
       c.restoreToCount(saveCount);
