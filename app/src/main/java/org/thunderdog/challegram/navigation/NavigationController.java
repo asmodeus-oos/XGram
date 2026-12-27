@@ -577,10 +577,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       return false;
     }
 
-    /** The middle of the account's photo on the toolbar, on the screen; null: it isn't there. */
-    default @Nullable android.graphics.PointF xgramPhotoCenter () {
+    /** Where account {@code accountId} opens from: its photo in the accounts' menu or on the toolbar; null: neither is there. */
+    default @Nullable com.fahadali.xgram.appearance.XgramReveal.Photo xgramAccountPhoto (int accountId) {
       return null;
     }
+
+    /** The account opens over a picture of the old one, this frame's: what else belongs to the old one goes now. */
+    default void onXgramAccountReveal () { }
   }
 
   private @Nullable XgramBarListener xgramBarListener;
@@ -712,19 +715,6 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     final boolean test = xgramTestSwitch;
     xgramTestSwitch = false;
     return (test || left.tdlib().id() != right.tdlib().id()) && xgramIsTopLevel(left) && xgramIsTopLevel(right);
-  }
-
-  /** 1 when account {@code to} comes after {@code from} in the user's order, else -1. */
-  public static int xgramAccountOrder (int from, int to) {
-    for (org.thunderdog.challegram.telegram.TdlibAccount account : org.thunderdog.challegram.telegram.TdlibManager.instance().getActiveAccounts()) {
-      if (account.id == from) {
-        return 1;
-      }
-      if (account.id == to) {
-        return -1;
-      }
-    }
-    return 1;
   }
 
   private void xgramSetTabSwitch (boolean on, int backdropColor) {
@@ -1541,7 +1531,10 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     // XGram M3E: a tab switch of the floating navigation toolbar fades through (set before the app bar's preview opens)
     final boolean xgramAccounts = direction == TRANSLATION_FADE && forward && rebase != 0 && xgramIsAccountSwitch(left, right);
     // Another account: everything is there at once, under a picture of the old one that a shape opens in
-    final boolean xgramReveal = xgramAccounts && isAttachedToWindow && com.fahadali.xgram.appearance.XgramReveal.begin(xgramBarListener != null ? xgramBarListener.xgramPhotoCenter() : null);
+    final boolean xgramReveal = xgramAccounts && isAttachedToWindow && com.fahadali.xgram.appearance.XgramReveal.begin(true, xgramBarListener != null ? xgramBarListener.xgramAccountPhoto(right.tdlib().id()) : null);
+    if (xgramReveal && xgramBarListener != null) {
+      xgramBarListener.onXgramAccountReveal();
+    }
     final boolean xgramThrough = direction == TRANSLATION_FADE && (xgramAccounts || xgramIsTabSwitch(left, right));
     xgramSetTabSwitch(xgramThrough, xgramThrough ? (forward ? right : left).xgramBarBandColor() : 0);
     xgramProgrammatic = true; // XGram, frame drops: a push or a Back (layers set now, the motion starts after they are built)

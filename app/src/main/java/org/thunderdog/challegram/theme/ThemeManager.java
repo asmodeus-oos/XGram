@@ -362,7 +362,7 @@ public class ThemeManager implements FactorAnimator.Target, GlobalAccountListene
     tdlib.settings().setGlobalTheme(newTheme.getId());
 
     boolean animated = UI.wasResumedRecently(1000) || UI.getUiState() == UI.State.RESUMED;
-    if (animated && com.fahadali.xgram.appearance.XgramReveal.begin(null)) {
+    if (animated && com.fahadali.xgram.appearance.XgramReveal.begin(false, null)) {
       animated = false; // XGram M3E: the new look opens in a shape over a picture of the old one, so it is there at once
     }
 

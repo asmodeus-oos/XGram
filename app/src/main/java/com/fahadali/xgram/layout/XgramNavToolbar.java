@@ -39,6 +39,7 @@ import android.view.ViewTreeObserver;
 import android.view.accessibility.AccessibilityManager;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -1624,9 +1625,79 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   @Override
-  public @Nullable android.graphics.PointF xgramPhotoCenter () {
+  public @Nullable com.fahadali.xgram.appearance.XgramReveal.Photo xgramAccountPhoto (int accountId) {
+    final HeldMenu menu = heldMenu;
+    if (menu != null && !menu.popup.isWindowHidden()) {
+      return new com.fahadali.xgram.appearance.XgramReveal.Photo(menu.photo, menu.picture);
+    }
     final XgramAccountSwipe swipe = shown && !destroyed ? photoSwipe() : null;
-    return swipe != null ? swipe.centerOnScreen() : null;
+    final RectF place = swipe != null ? swipe.placeOnScreen() : null;
+    if (place == null) {
+      return null;
+    }
+    final TdlibAccount account = TdlibManager.instance().account(accountId);
+    return new com.fahadali.xgram.appearance.XgramReveal.Photo(place, com.fahadali.xgram.appearance.XgramOptionDrawables.accountAvatar(context, account));
+  }
+
+  @Override
+  public void onXgramAccountReveal () {
+    final HeldMenu menu = heldMenu;
+    if (menu != null) {
+      heldMenu = null;
+      UI.cancel(letMenuGo);
+      if (!menu.popup.isWindowHidden()) {
+        menu.popup.hideWindow(false); // it is in the picture
+      }
+    }
+  }
+
+  /**
+   * The accounts' menu after a tap on an account: it stays as it is until the account opens out of its row. Closing it at
+   * once left it standing half faded while the new chat list was made.
+   */
+  private static final class HeldMenu {
+    final org.thunderdog.challegram.widget.PopupLayout popup;
+    /** The row's photo: its place on the screen, and what it is. */
+    final RectF photo;
+    final @Nullable android.graphics.drawable.Drawable picture;
+
+    HeldMenu (org.thunderdog.challegram.widget.PopupLayout popup, RectF photo, @Nullable android.graphics.drawable.Drawable picture) {
+      this.popup = popup;
+      this.photo = photo;
+      this.picture = picture;
+    }
+  }
+
+  private @Nullable HeldMenu heldMenu;
+  /** The other account takes long (its TDLib starts): the menu closes, and the account opens from the bar's photo. */
+  private static final long HOLD_MENU_MS = 600L;
+  private final Runnable letMenuGo = () -> {
+    final HeldMenu menu = heldMenu;
+    heldMenu = null;
+    if (menu != null && !menu.popup.isWindowHidden()) {
+      menu.popup.hideWindow(true);
+    }
+  };
+
+  /** False: nothing will open out of the row, the menu closes as every menu does. */
+  private boolean holdMenu (@Nullable org.thunderdog.challegram.widget.PopupLayout popup, @Nullable View row) {
+    if (popup == null || !popup.xgramIsInRoot() || !(row instanceof TextView) || !com.fahadali.xgram.appearance.XgramReveal.isPossible(context)) {
+      return false; // a window of its own isn't in the picture of the page
+    }
+    final TextView text = (TextView) row;
+    final android.graphics.drawable.Drawable[] sides = text.getCompoundDrawables();
+    final boolean right = Lang.rtl();
+    final android.graphics.drawable.Drawable picture = sides[right ? 2 : 0];
+    if (picture == null) {
+      return false;
+    }
+    final int[] location = new int[2];
+    row.getLocationOnScreen(location);
+    final int size = picture.getIntrinsicWidth();
+    final float x = location[0] + (right ? row.getWidth() - row.getPaddingRight() - size : row.getPaddingLeft()), y = location[1] + (row.getHeight() - size) / 2f;
+    heldMenu = new HeldMenu(popup, new RectF(x, y, x + size, y + size), picture);
+    UI.post(letMenuGo, HOLD_MENU_MS);
+    return true;
   }
 
   /** The photo on the bar (beside it, or the profile tab's); null when neither shows it. */
@@ -2672,10 +2743,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     // In the switch's fade the new chat list counts as a tab root (the toolbar stays), from a menu row as from a swipe
     swipeSwitchAccountId = tdlib.id();
     switchRoot = next;
-    final XgramAccountSwipe photo = photoSwipe();
-    if (photo != null && this.tdlib != null && photo.sideOf(tdlib.id()) == 0) {
-      photo.follow(tdlib.id(), -NavigationController.xgramAccountOrder(this.tdlib.id(), tdlib.id())); // from a menu: a swipe slid it already
-    }
     final int dest = computeSelected(top);
     if (top == root) {
       if (stack.size() != 1 || dest != DEST_CALLS) {
@@ -3706,7 +3773,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
       }
     }
-    top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
+    final org.thunderdog.challegram.widget.PopupLayout[] menu = new org.thunderdog.challegram.widget.PopupLayout[1];
+    menu[0] = top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
+      if (heldMenu != null) {
+        return false; // an account is opening
+      }
       if (id == R.id.btn_addAccount) {
         tdlib.ui().addAccount(context, true, false);
       } else if (id == R.id.btn_xgramNavManageAccounts) {
@@ -3716,9 +3787,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         if (index >= 0 && index < accounts.size()) {
           TdlibAccount account = accounts.get(index);
           if (account.id != account.context().preferredAccountId()) {
+            final boolean held = holdMenu(menu[0], itemView);
             account.context().changePreferredAccountId(account.id, TdlibManager.SWITCH_REASON_USER_CLICK);
+            return !held;
           } else if (org.thunderdog.challegram.unsorted.Settings.instance().pmc().getBoolean("xgram_test_switch", false)) {
+            final boolean held = holdMenu(menu[0], itemView);
             testSwitch(tdlib);
+            return !held;
           }
         }
       }
@@ -3727,17 +3802,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     return true;
   }
 
-  private boolean testedUp;
-
   /** For testing, with {@code xgram_test_switch} set by hand: a tap on the account in use shows a switch, to itself. */
   private void testSwitch (Tdlib tdlib) {
-    testedUp = !testedUp;
     final MainController next = new MainController(context, tdlib);
     NavigationController.xgramTestSwitch = true;
-    final XgramAccountSwipe photo = photoSwipe();
-    if (photo != null) {
-      photo.testFollow(testedUp ? -1 : 1);
-    }
     if (!switchAccountKeepingSection(next)) {
       navigation.setControllerAnimated(next, false, false);
     }

@@ -81,6 +81,9 @@ final class XgramAccountSwipe {
   static final int TOUCH_PASS = 0, TOUCH_CLAIMED = 1, TOUCH_CONSUMED = 2;
 
   private static final int IDLE = 0, DRAGGING = 1, SWITCHING = 2, BACK = 3;
+  /** The photo is there but for a pixel: the account switches now, at the latest after START_TIMEOUT_MS. */
+  private static final float LANDED = .98f;
+  private static final long START_TIMEOUT_MS = 400L;
   /** Thrown this fast (dp/s), it commits whatever the distance. */
   private static final float FLING_DP = 500f;
   /** Mostly vertical: the vertical travel is this many times the sideways one. */
@@ -108,6 +111,9 @@ final class XgramAccountSwipe {
   private final Path clip = new Path();
   private final RectF rect = new RectF();
   private final Runnable bindTimeout = this::onBindTimeout;
+  /** The switch, while the photo slides over. */
+  private @Nullable Runnable pendingStart;
+  private final Runnable startTimeout = this::startSwitch;
 
   /**
    * The neighbours' photos, asked for before a swipe can show them: the previous account above, the next below; and
@@ -161,7 +167,12 @@ final class XgramAccountSwipe {
     this.size = Screen.dpf(photoDp);
     this.above = newReceiver(drawView);
     this.below = newReceiver(drawView);
-    this.pos =new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, (s, value) -> drawView.invalidate()).setThreshold(.002f);
+    this.pos = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, (s, value) -> {
+      drawView.invalidate();
+      if (Math.abs(value) >= LANDED) {
+        startSwitch();
+      }
+    }).setThreshold(.002f);
     this.pos.setEndListener(this::onSettled);
   }
 
@@ -189,6 +200,7 @@ final class XgramAccountSwipe {
 
   void destroy () {
     destroyed = true;
+    startSwitch(); // the photo has shown the other account already
     UI.cancel(bindTimeout);
     pos.cancel();
     endGesture();
@@ -567,66 +579,40 @@ final class XgramAccountSwipe {
     UI.cancel(bindTimeout);
     UI.post(bindTimeout, BIND_TIMEOUT_MS);
     host.onSwitchStarted(target);
-    try {
-      // after(false) may come on TDLib's thread: back on the UI thread
-      manager.changePreferredAccountId(target, TdlibManager.SWITCH_REASON_USER_CLICK, ok -> UI.post(() -> onSwitched(target, ok)));
-    } catch (Throwable t) {
-      UI.post(() -> onSwitched(target, false));
+    // Making the new chat list holds everything still for some frames: only once the photo is there, or it stopped halfway
+    pendingStart = () -> {
+      try {
+        // after(false) may come on TDLib's thread: back on the UI thread
+        manager.changePreferredAccountId(target, TdlibManager.SWITCH_REASON_USER_CLICK, ok -> UI.post(() -> onSwitched(target, ok)));
+      } catch (Throwable t) {
+        UI.post(() -> onSwitched(target, false));
+      }
+    };
+    UI.post(startTimeout, START_TIMEOUT_MS);
+    if (Math.abs(pos.getValue()) >= LANDED) {
+      startSwitch(); // no motion to wait for (Reduce motion)
     }
     return true;
   }
 
-  /**
-   * The account changed another way (a row of the accounts' menu, the side menu): the photo slides over to {@code target}'s
-   * together with the screens, as after a swipe, instead of being replaced once they stand still. {@code side}: -1 up (it
-   * comes in from below), 1 down.
-   */
-  void follow (int target, int side) {
-    if (target != host.shownAccountId()) {
-      slideTo(target, side);
+  private void startSwitch () {
+    final Runnable start = pendingStart;
+    if (start != null) {
+      pendingStart = null;
+      UI.cancel(startTimeout);
+      UI.post(start); // after this frame, which shows it there
     }
   }
 
-  /** For testing with one account: its photo slides over to itself. */
-  void testFollow (int side) {
-    slideTo(host.shownAccountId(), side);
-  }
-
-  private void slideTo (int target, int side) {
-    if (!enabled || destroyed || state != IDLE || pendingSwitchId != TdlibAccount.NO_ID || target == TdlibAccount.NO_ID || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
-      return;
-    }
-    if (side < 0) {
-      belowId = request(below, belowId, nextId = target);
-    } else {
-      aboveId = request(above, aboveId, prevId = target);
-    }
-    lastCommitTime = SystemClock.uptimeMillis();
-    state = SWITCHING;
-    this.side = side < 0 ? -1 : 1;
-    targetId = committedId = target;
-    bound = false;
-    setSquare(true);
-    pos.setToken(XgramExpressive.SPATIAL_DEFAULT);
-    pos.animateTo(this.side);
-    UI.cancel(bindTimeout);
-    UI.post(bindTimeout, BIND_TIMEOUT_MS);
-    drawView.invalidate();
-  }
-
-  /** The middle of the photo, on the screen; null while it isn't drawn. */
-  @Nullable android.graphics.PointF centerOnScreen () {
+  /** The photo's place on the screen; null while it isn't drawn. */
+  @Nullable RectF placeOnScreen () {
     if (!isPlaced || !drawView.isAttachedToWindow() || !drawView.isShown()) {
       return null;
     }
     final int[] location = new int[2];
     drawView.getLocationOnScreen(location);
-    return new android.graphics.PointF(location[0] + centerX, location[1] + centerY);
-  }
-
-  /** Where the photo goes in the switch to {@code accountId} that runs: -1 up, 1 down; 0: it stands still. */
-  int sideOf (int accountId) {
-    return state == SWITCHING && targetId == accountId ? side : 0;
+    final float x = location[0] + centerX, y = location[1] + centerY;
+    return new RectF(x - size / 2f, y - size / 2f, x + size / 2f, y + size / 2f);
   }
 
   private void onSwitched (int target, boolean ok) {
