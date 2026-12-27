@@ -31,7 +31,6 @@ import org.thunderdog.challegram.R
 @Composable
 fun LargeScreensPage() {
   val host = LocalXgramHost.current
-  host.version // read: the picture follows every switch
   SettingsPage(title = str(R.string.XgramLargeScreens), pinnedHeight = LARGE_SCREEN_PREVIEW, pinned = { LargeScreenPreview() }) {
     val settings = XgramSettings.instance()
 

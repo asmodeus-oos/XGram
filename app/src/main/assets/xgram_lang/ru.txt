@@ -2607,12 +2607,14 @@ XgramNightLimit	Тёмная при свете ниже
 XgramNightLook	Тёмный вид
 XgramNightLookMaterial	Material
 XgramNightNow	Свет вокруг сейчас: %1$s
-XgramNightPhone	Как в телефоне
+XgramNightPhone	Системная
 XgramNightPreview	Чат днём и ночью
 XgramNightSchedule	По времени
 XgramNightSensor	Датчик света
 XgramNightSun	По закату и рассвету
 XgramNightSunBusy	Определяю, где вы…
+XgramNightText1	Ужин?
+XgramNightText2	В восемь
 XgramNightTo	До
 XgramNoLinkPreviews	Отправлять ссылки без предпросмотра
 XgramNoLinkPreviewsSub	Чтобы добавить его, удерживайте кнопку отправки и выберите «Показать предпросмотр ссылки»

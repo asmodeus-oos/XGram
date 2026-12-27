@@ -2607,12 +2607,14 @@ XgramNightLimit	داكن عند ضوء أقل من
 XgramNightLook	المظهر الداكن
 XgramNightLookMaterial	Material
 XgramNightNow	الضوء من حولك الآن: %1$s
-XgramNightPhone	مثل الهاتف
+XgramNightPhone	النظام
 XgramNightPreview	محادثة نهارًا وليلًا
 XgramNightSchedule	جدول زمني
 XgramNightSensor	مستشعر الضوء
 XgramNightSun	حسب الغروب والشروق
 XgramNightSunBusy	جارٍ تحديد موقعك…
+XgramNightText1	عشاء؟
+XgramNightText2	في الثامنة
 XgramNightTo	حتى
 XgramNoLinkPreviews	إرسال الروابط دون معاينة
 XgramNoLinkPreviewsSub	لإضافتها: الضغط المطوّل على زر الإرسال ثم «إظهار معاينة الرابط»

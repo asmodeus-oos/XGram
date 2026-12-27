@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -45,6 +46,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +85,7 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.compose.ui.tileColor
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.luckycatlabs.sunrisesunset.SunriseSunsetCalculator
 import java.util.Calendar
@@ -172,7 +175,7 @@ private fun Expressive() {
 private enum class Dark(@param:DrawableRes val icon: Int, @param:StringRes val title: Int, val mode: Int) {
   LIGHT(R.drawable.xgram_light_mode_24, R.string.XgramNightLight, Settings.NIGHT_MODE_NONE),
   DARK(R.drawable.baseline_brightness_2_24, R.string.XgramNightDark, Settings.NIGHT_MODE_NONE),
-  PHONE(R.drawable.baseline_device_iphone_24, R.string.XgramNightPhone, Settings.NIGHT_MODE_SYSTEM),
+  PHONE(R.drawable.xgram_m3e_r4pre_device_phone_24, R.string.XgramNightPhone, Settings.NIGHT_MODE_SYSTEM),
   SCHEDULE(R.drawable.baseline_schedule_24, R.string.XgramNightSchedule, Settings.NIGHT_MODE_SCHEDULED),
   SENSOR(R.drawable.xgram_light_sensor_24, R.string.XgramNightSensor, Settings.NIGHT_MODE_AUTO);
 
@@ -204,7 +207,11 @@ private fun DarkRow(shapes: ListItemShapes, host: XgramComposeHost) {
   val current = Dark.current()
   val all = remember { Dark.all(host.activity) }
   TileRow(R.id.btn_xgramAutoNightMode, shapes, s(R.string.XgramAutoNightMode), s(current.title)) {
-    Tiles(remember { all.indexOf(current) }) {
+    // The one picked comes into view, with the one before it
+    val at = all.indexOf(current)
+    val list = rememberLazyListState((at - 1).coerceAtLeast(0))
+    LaunchedEffect(at) { list.animateScrollToItem((at - 1).coerceAtLeast(0)) }
+    Tiles(at, list) {
       items(all.size, key = { all[it].name }) { i ->
         val dark = all[i]
         Tile(current == dark, s(dark.title), onPick = {
@@ -248,7 +255,7 @@ private fun ScheduleRow(shapes: ListItemShapes, host: XgramComposeHost) {
 private fun TimeBox(host: XgramComposeHost, @StringRes title: Int, time: Int, isStart: Boolean, shape: Shape, modifier: Modifier) {
   val scheme = MaterialTheme.colorScheme
   Column(
-    modifier.clip(shape).background(scheme.surfaceContainerHigh).clickable(role = Role.Button) {
+    modifier.clip(shape).background(tileColor()).clickable(role = Role.Button) {
       XgramR5ChatPickers.showTimePicker(
         host.activity, s(title), BitwiseUtils.splitIntToHour(time), BitwiseUtils.splitIntToMinute(time), !UI.needAmPm()
       ) { hour, minute ->
@@ -368,7 +375,7 @@ private fun LookRow(shapes: ListItemShapes, host: XgramComposeHost) {
 
 // The chat by day and by night
 
-private val PREVIEW = 236.dp
+private val PREVIEW = 212.dp
 
 /** Two halves of a chat, as Material's connected buttons: the one in use is the wider one. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -382,7 +389,7 @@ private fun DayAndNight(host: XgramComposeHost) {
     Modifier.fillMaxWidth().height(PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramNightPreview) },
     horizontalArrangement = Arrangement.spacedBy(4.dp)
   ) {
-    val wide = 1.3f
+    val wide = 1.2f
     val inner = 10f
     Half(false, RoundedCornerShape(28.dp, inner.dp, inner.dp, 28.dp), Modifier.weight((wide + (1f - wide) * 2f * night).coerceAtLeast(.4f)))
     Half(true, RoundedCornerShape(inner.dp, 28.dp, 28.dp, inner.dp), Modifier.weight((2f - wide + (wide - 1f) * 2f * night).coerceAtLeast(.4f)))
@@ -420,14 +427,14 @@ private fun Half(isNight: Boolean, shape: Shape, modifier: Modifier) {
       Text(s(if (isNight) R.string.XgramNightHalfNight else R.string.XgramNightHalfDay), style = MaterialTheme.typography.titleMedium, color = text, maxLines = 1)
     }
     Spacer(Modifier.weight(1f))
-    Bubble(R.string.XgramMenusBarsText2, card, text, Modifier)
-    Bubble(R.string.XgramMenusBarsText3, primary, color(XgramExpressive.ON_PRIMARY), Modifier.align(Alignment.End))
+    Bubble(R.string.XgramNightText1, card, text, Modifier)
+    Bubble(R.string.XgramNightText2, primary, color(XgramExpressive.ON_PRIMARY), Modifier.align(Alignment.End))
     Row(
-      Modifier.fillMaxWidth().padding(top = 4.dp).height(40.dp).background(color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), CircleShape).padding(start = 14.dp, end = 5.dp),
+      Modifier.fillMaxWidth().padding(top = 4.dp).height(40.dp).background(color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), CircleShape).padding(start = 12.dp, end = 6.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(s(R.string.Message), style = MaterialTheme.typography.bodyMedium, color = quiet, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-      Box(Modifier.size(30.dp).background(color(XgramExpressive.SECONDARY_CONTAINER), CircleShape), contentAlignment = Alignment.Center) {
+      Box(Modifier.size(28.dp).background(color(XgramExpressive.SECONDARY_CONTAINER), CircleShape), contentAlignment = Alignment.Center) {
         Icon(tgxIcon(R.drawable.baseline_mic_24), contentDescription = null, tint = color(XgramExpressive.ON_SECONDARY_CONTAINER), modifier = Modifier.size(17.dp))
       }
     }

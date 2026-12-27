@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.layout.XgramWindow
@@ -68,6 +69,7 @@ internal val LARGE_SCREEN_PREVIEW = 232.dp
  */
 @Composable
 internal fun LargeScreenPreview() {
+  LocalXgramHost.current.version // read: it follows every switch
   val settings = XgramSettings.instance()
   val scheme = MaterialTheme.colorScheme
   val isTwo = settings.twoPaneLayout()
@@ -76,7 +78,8 @@ internal fun LargeScreenPreview() {
       .fillMaxWidth()
       .height(LARGE_SCREEN_PREVIEW)
       .clip(RoundedCornerShape(28.dp))
-      .background(scheme.surfaceContainerHigh)
+      .background(scheme.surface)
+      .border(1.dp, scheme.outlineVariant, RoundedCornerShape(28.dp)) // on a black page it has the page's color
       .padding(14.dp)
       .clearAndSetSemantics { contentDescription = s(R.string.XgramLargeScreenPreview) },
     horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -108,7 +111,7 @@ private fun Unfolded(isTwo: Boolean, isEven: Boolean, hasHandle: Boolean, hasRai
   val message by animateFloatAsState(if (isNarrow) .62f else .92f, spatial, label = "xgramMessage")
   val drag by animateFloatAsState(if (isDragging) 1f else 0f, spatial, label = "xgramDrag")
   val frame = RoundedCornerShape(22.dp)
-  Box(modifier.clip(frame).background(scheme.surfaceContainer).border(3.dp, scheme.outline, frame).padding(9.dp)) {
+  Box(modifier.clip(frame).background(scheme.surfaceContainerHighest).border(3.dp, scheme.outline, frame).padding(9.dp)) {
     Row(Modifier.fillMaxSize()) {
       // The rail: Chats picked, two more under it
       Column(
@@ -179,7 +182,7 @@ private fun Line(part: Float, color: Color, height: Dp) {
 private fun Message(part: Float, isMine: Boolean) {
   val scheme = MaterialTheme.colorScheme
   Box(Modifier.fillMaxWidth(), contentAlignment = if (isMine) Alignment.CenterEnd else Alignment.CenterStart) {
-    Box(Modifier.fillMaxWidth(part.coerceIn(.05f, 1f)).height(17.dp).background(if (isMine) scheme.primary else scheme.surfaceContainerHigh, RoundedCornerShape(8.dp)))
+    Box(Modifier.fillMaxWidth(part.coerceIn(.05f, 1f)).height(17.dp).background(if (isMine) scheme.primary else scheme.surfaceContainerHighest, RoundedCornerShape(8.dp)))
   }
 }
 

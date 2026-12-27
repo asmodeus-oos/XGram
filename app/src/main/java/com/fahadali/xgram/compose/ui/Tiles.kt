@@ -51,6 +51,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.appearance.XgramAmoled
+import com.fahadali.xgram.compose.LocalXgramHost
 
 /** A title with what is picked, and tiles to pick from under it. */
 @Composable
@@ -64,6 +66,13 @@ internal fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: Stri
   }
 }
 
+/** A tile on a card: a step above it, also in pure black, where the card has the usual color itself. */
+@Composable
+internal fun tileColor(): Color {
+  LocalXgramHost.current.themeVersion
+  return if (XgramAmoled.isActive()) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun Tile(isPicked: Boolean, name: String, role: Role = Role.RadioButton, onPick: () -> Unit, content: @Composable ColumnScope.(Color) -> Unit) {
@@ -72,7 +81,7 @@ internal fun Tile(isPicked: Boolean, name: String, role: Role = Role.RadioButton
   val source = remember { MutableInteractionSource() }
   val pressed by source.collectIsPressedAsState()
   val corner by animateDpAsState(if (pressed) 12.dp else if (isPicked) 28.dp else 18.dp, motion.fastSpatialSpec(), label = "xgramTileCorner")
-  val container by animateColorAsState(if (isPicked) scheme.primaryContainer else scheme.surfaceContainerHigh, motion.fastEffectsSpec(), label = "xgramTile")
+  val container by animateColorAsState(if (isPicked) scheme.primaryContainer else tileColor(), motion.fastEffectsSpec(), label = "xgramTile")
   val color by animateColorAsState(if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramTileContent")
   val view = LocalView.current
   Column(

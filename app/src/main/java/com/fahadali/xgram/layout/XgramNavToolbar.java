@@ -1670,7 +1670,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   private @Nullable HeldMenu heldMenu;
   /** The other account takes long (its TDLib starts): the menu closes, and the account opens from the bar's photo. */
-  private static final long HOLD_MENU_MS = 600L;
+  private static final long HOLD_MENU_MS = 1200L;
   private final Runnable letMenuGo = () -> {
     final HeldMenu menu = heldMenu;
     heldMenu = null;
@@ -1696,7 +1696,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final int size = picture.getIntrinsicWidth();
     final float x = location[0] + (right ? row.getWidth() - row.getPaddingRight() - size : row.getPaddingLeft()), y = location[1] + (row.getHeight() - size) / 2f;
     heldMenu = new HeldMenu(popup, new RectF(x, y, x + size, y + size), picture);
-    UI.post(letMenuGo, HOLD_MENU_MS);
+    UI.post(letMenuGo, HOLD_MENU_MS * com.fahadali.xgram.appearance.XgramReveal.slow());
     return true;
   }
 

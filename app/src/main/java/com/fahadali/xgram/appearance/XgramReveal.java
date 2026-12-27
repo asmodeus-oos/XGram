@@ -80,14 +80,14 @@ public final class XgramReveal {
   }
 
   /** The new list opens that long after the color it opens in. */
-  private static final float BAND = 110f / DURATION_MS;
+  private static final float BAND = 75f / DURATION_MS;
   /** The photo is gone by then. */
   private static final float PHOTO_GONE = 260f / DURATION_MS;
 
   private static @Nullable Cover current;
 
   /** 1. More makes everything here that many times slower, to look at it where a frame takes long (the simulator): no setting for it, written there by hand. */
-  private static int slow () {
+  public static int slow () {
     return Math.max(1, Settings.instance().pmc().getInt("xgram_test_slow", 1));
   }
 

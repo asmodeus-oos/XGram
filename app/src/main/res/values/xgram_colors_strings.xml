@@ -10,7 +10,7 @@
   <string name="XgramColorsClassicThemes">The classic look has color themes of its own. They come back when Expressive design is off.</string>
   <string name="XgramNightLight">Light</string>
   <string name="XgramNightDark">Dark</string>
-  <string name="XgramNightPhone">Like the phone</string>
+  <string name="XgramNightPhone">System</string>
   <string name="XgramNightSchedule">Schedule</string>
   <string name="XgramNightSensor">Light sensor</string>
   <string name="XgramNightFrom">Dark from</string>
@@ -21,6 +21,8 @@
   <string name="XgramNightNow">Light around you now: %1$s</string>
   <string name="XgramNightLook">Dark look</string>
   <string name="XgramNightLookMaterial">Material</string>
+  <string name="XgramNightText1">Dinner?</string>
+  <string name="XgramNightText2">At eight</string>
   <string name="XgramNightHalfDay">Day</string>
   <string name="XgramNightHalfNight">Night</string>
   <string name="XgramNightPreview">A chat by day and by night</string>

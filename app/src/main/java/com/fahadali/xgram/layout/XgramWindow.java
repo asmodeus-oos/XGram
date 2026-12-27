@@ -232,7 +232,7 @@ public final class XgramWindow {
     if (!XgramPostureSource.isSupported()) {
       return false;
     }
-    if (foldSeen) {
+    if (foldSeen || org.thunderdog.challegram.unsorted.Settings.instance().pmc().getBoolean("xgram_test_fold", false)) { // the second: to see its settings on a phone without a fold, written there by hand
       return true;
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
