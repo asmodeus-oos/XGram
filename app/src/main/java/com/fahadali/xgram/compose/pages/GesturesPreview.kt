@@ -220,9 +220,9 @@ internal fun GesturesPreview() {
     }
     delay(400) // the sheet it was picked in goes first
     when (changed) {
-      0, 3 -> tried = received.playSwipe(host.tdlib, false, maxPx, settle)
-      1 -> tried = received.playSwipe(host.tdlib, true, maxPx, settle)
-      2 -> tried = received.playSwipe(host.tdlib, (choices[2] as Int) xor (before[2] as Int) and XgramSwipeActions.BUILT_IN_REPLY == 0, maxPx, settle)
+      0, 3 -> received.playSwipe(host.tdlib, false, maxPx, settle) { tried = it }
+      1 -> received.playSwipe(host.tdlib, true, maxPx, settle) { tried = it }
+      2 -> received.playSwipe(host.tdlib, (choices[2] as Int) xor (before[2] as Int) and XgramSwipeActions.BUILT_IN_REPLY == 0, maxPx, settle) { tried = it }
       4 -> tried = received.playDoubleTap(host.tdlib, settle)
       5 -> tried = own.playDoubleTap(host.tdlib, settle)
       6 -> tried = (if (settings.doubleTapAction(false) == XgramSwipeActions.REACT) received else own).also { it.reaction = null }.playDoubleTap(host.tdlib, settle)
@@ -258,16 +258,15 @@ private fun timeTapped(): Tried =
     Tried(R.id.btn_xgramTapTimeDetails, R.drawable.baseline_more_horiz_24, null, s(R.string.XgramTryTapTime), s(R.string.XgramTryMenu))
   }
 
-private suspend fun TryState.playSwipe(tdlib: Tdlib, toRight: Boolean, maxPx: Float, settle: FiniteAnimationSpec<Float>): Tried {
+private suspend fun TryState.playSwipe(tdlib: Tdlib, toRight: Boolean, maxPx: Float, settle: FiniteAnimationSpec<Float>, onLetGo: (Tried) -> Unit) {
   begin(tdlib, toRight)
   val end = (if (acts.isEmpty()) maxPx * .18f else maxPx) * (if (toRight) 1f else -1f)
   drag.animateTo(end, tween(420)) { isArmed = acts.isNotEmpty() && abs(value) >= maxPx * THRESHOLD / MOVE_MAX }
   delay(if (acts.isEmpty()) 60 else 420)
   reaction = null
-  val result = swiped(toRight)
+  onLetGo(swiped(toRight))
   isArmed = false
   drag.animateTo(0f, settle)
-  return result
 }
 
 private suspend fun TryState.playDoubleTap(tdlib: Tdlib, settle: FiniteAnimationSpec<Float>): Tried {
