@@ -11,9 +11,6 @@
  */
 package com.fahadali.xgram.compose.pages
 
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.RectF
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -22,7 +19,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,9 +57,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -103,6 +95,7 @@ import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.theme.XgramFontFamilies
+import com.fahadali.xgram.compose.ui.AvatarShape
 import com.fahadali.xgram.compose.ui.LoadingSample
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.Tile
@@ -382,26 +375,6 @@ private fun PreviewChat(id: Int, corners: Int, family: FontFamily, name: Int, te
       Row(verticalAlignment = Alignment.CenterVertically) {
         Text(s(text), color = scheme.onSurfaceVariant, style = TextStyle(fontFamily = family, fontSize = 15.sp, lineHeight = 20.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(end = 8.dp))
         end()
-      }
-    }
-  }
-}
-
-/** An avatar in the shape that is set (Chat style > Avatars), or in the icon pack's. */
-@Composable
-private fun AvatarShape(id: Int, corners: Int, color: Color) {
-  val path = remember { Path() }
-  val rect = remember { RectF() }
-  val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
-  Canvas(Modifier.fillMaxSize()) {
-    paint.color = color.toArgb()
-    drawIntoCanvas {
-      rect.set(0f, 0f, size.width, size.height)
-      if (XgramAvatarShapes.isShape(corners)) {
-        XgramAvatarShapes.drawSample(it.nativeCanvas, XgramAvatarShapes.indexOf(corners, id.toLong()), rect, path, paint)
-      } else {
-        val radius = size.width / 2f * (if (corners < 0) 1f else corners / 100f)
-        it.nativeCanvas.drawRoundRect(rect, radius, radius, paint)
       }
     }
   }

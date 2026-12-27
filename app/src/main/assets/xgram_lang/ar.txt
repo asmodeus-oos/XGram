@@ -805,6 +805,7 @@ XgramChatListBigTextOff	مع ثلاثة أسطر فقط
 XgramChatListBigTextSub	صور ونصوص أكبر مع ثلاثة أسطر
 XgramChatListFoldersInfo	يعرض قائمة المحادثات الرئيسية فقط. لا تتغير المجلدات وتبقى على أجهزتك الأخرى.
 XgramChatListOneLine	سطر واحد
+XgramChatListPreview	قائمة محادثات صغيرة باختياراتك
 XgramChatListSummary	العرض والتنقل والأرشيف والضغط المطوّل
 XgramChatListThumbs	معاينة الصور
 XgramChatListThumbsSub	صورة صغيرة لآخر صورة أو فيديو بدلًا من أيقونة
@@ -2858,11 +2859,17 @@ XgramPremiumVoice	الرسائل الصوتية والمرئية
 XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
 XgramPreviewChatShared	تمت مشاركة محادثة
+XgramPreviewCommunity	نادي الكتاب
+XgramPreviewCommunityChats	عام ولقاءات و2 أخرى
+XgramPreviewCommunityOne	نادي الكتاب: عام
+XgramPreviewCommunityText	اللقاء القادم يوم الجمعة؟
+XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
 XgramPreviewNewOwner	المالك الجديد هو %1$s
+XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء

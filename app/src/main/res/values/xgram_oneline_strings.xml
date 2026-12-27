@@ -7,4 +7,11 @@
   <string name="XgramChatListBigTextSub">Larger photos and text with three lines</string>
   <string name="XgramChatListBigTextOff">Only with three lines</string>
   <string name="XgramChatListViewInfo">One line fits the most chats on screen. Two and three lines also show the last message.</string>
+  <string name="XgramChatListPreview">A small chat list with your choices</string>
+  <string name="XgramPreviewCommunity">Book club</string>
+  <string name="XgramPreviewCommunityChats">General, Meetups and 2 more</string>
+  <string name="XgramPreviewCommunityOne">Book club: General</string>
+  <string name="XgramPreviewCommunityText">Next one on Friday?</string>
+  <string name="XgramPreviewCommunityTwo">Book club: Meetups</string>
+  <string name="XgramPreviewOther">Leo</string>
 </resources>

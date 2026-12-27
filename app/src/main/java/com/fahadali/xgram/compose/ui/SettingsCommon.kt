@@ -187,6 +187,9 @@ class XgramHighlight(val id: Int, val key: String?) {
 
 val LocalXgramHighlight = staticCompositionLocalOf<XgramHighlight?> { null }
 
+/** Scrolls the page to the row with an id and pulses it: a tap on what that row changes in the page's picture. */
+internal val LocalPointAt = staticCompositionLocalOf<(Int) -> Unit> { {} }
+
 /**
  * Colors of a settings row (Android 16 Settings): a card lighter than the page (surfaceBright on surfaceContainer),
  * pulsing to secondaryContainer while it is the highlighted row.

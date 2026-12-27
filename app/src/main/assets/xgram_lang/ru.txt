@@ -805,6 +805,7 @@ XgramChatListBigTextOff	Только с тремя строками
 XgramChatListBigTextSub	Крупнее фото и текст в виде с тремя строками
 XgramChatListFoldersInfo	Показывает только основной список чатов. Папки не меняются и остаются на других устройствах.
 XgramChatListOneLine	Однострочный
+XgramChatListPreview	Небольшой список чатов с вашими настройками
 XgramChatListSummary	Вид, навигация, архив, долгое нажатие
 XgramChatListThumbs	Миниатюры фото
 XgramChatListThumbsSub	Маленькая картинка последнего фото или видео вместо значка
@@ -2858,11 +2859,17 @@ XgramPremiumVoice	Голосовые и видеосообщения
 XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
 XgramPreviewChatShared	Отправлен чат
+XgramPreviewCommunity	Книжный клуб
+XgramPreviewCommunityChats	Общий, Встречи и ещё 2
+XgramPreviewCommunityOne	Книжный клуб: Общий
+XgramPreviewCommunityText	Следующая в пятницу?
+XgramPreviewCommunityTwo	Книжный клуб: Встречи
 XgramPreviewFreeByLink	По этой ссылке сообщения бесплатны
 XgramPreviewGeneralHidden	Тема General скрыта
 XgramPreviewGeneralShown	Тема General снова видна
 XgramPreviewMessagePrice	Изменена стоимость сообщений
 XgramPreviewNewOwner	Новый владелец: %1$s
+XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса

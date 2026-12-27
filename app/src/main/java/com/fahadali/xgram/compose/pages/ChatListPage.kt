@@ -56,7 +56,7 @@ import org.thunderdog.challegram.unsorted.Settings
 @Composable
 fun ChatListPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramChatList)) {
+  SettingsPage(title = str(R.string.XgramChatList), pinnedHeight = CHAT_LIST_PREVIEW, pinned = { ChatListPreview() }) {
     val settings = XgramSettings.instance()
     val expressive = XgramExpressive.isEnabled()
 

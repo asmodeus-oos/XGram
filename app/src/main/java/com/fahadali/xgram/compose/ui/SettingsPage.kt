@@ -53,6 +53,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -127,9 +129,10 @@ fun SettingsPage(
   )
   val listState = com.fahadali.xgram.compose.rememberXgramListState() // no prefetch: Compose 1.12 RectList crash
   val density = LocalDensity.current
-  val highlight = remember { if (host.highlightId != 0) XgramHighlight(host.highlightId, host.highlightKey) else null }
+  var highlight by remember { mutableStateOf(if (host.highlightId != 0) XgramHighlight(host.highlightId, host.highlightKey) else null) }
+  val pointAt = remember { { id: Int -> highlight = XgramHighlight(id, null) } }
 
-  if (highlight != null) {
+  highlight?.let { highlight ->
     val pulseSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
     val offset = with(density) { 72.dp.roundToPx() }
     LaunchedEffect(highlight) {
@@ -169,7 +172,7 @@ fun SettingsPage(
   ) { padding ->
     // Read only when the list is measured: the bar collapsing remeasures the list instead of recomposing it.
     val contentPadding = remember(padding, host, density, isPinned) { PagePadding(padding, host, density, if (isPinned) pinnedHeight + 8.dp else 0.dp) }
-    CompositionLocalProvider(LocalXgramHighlight provides highlight) {
+    CompositionLocalProvider(LocalXgramHighlight provides highlight, LocalPointAt provides pointAt) {
       Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // Rows that a switch above them brings or takes away fade and make room, as on Telegram X's pages (they popped)
         SettingsList(blocks, listState, contentPadding, animateItems = true)

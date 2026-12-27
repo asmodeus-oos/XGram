@@ -1,0 +1,88 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.ui
+
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.appearance.XgramAvatarShapes
+
+// The pictures at the top of settings pages (SettingsPage's pinned): a piece of the app as the page's settings make it, in
+// the user's own colors, font and shapes. A tap on a part of it points at the setting that part is from.
+
+/** The piece of the app: a card with the page's own background inside. TalkBack reads the rows, not the picture. */
+@Composable
+internal fun Picture(height: Dp, description: String, content: @Composable BoxScope.() -> Unit) {
+  val scheme = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(28.dp)
+  Box(
+    Modifier
+      .fillMaxWidth()
+      .height(height)
+      .clip(shape)
+      .background(scheme.surface)
+      .border(1.dp, scheme.outlineVariant, shape) // on a black page it has the page's color
+      .clearAndSetSemantics { contentDescription = description },
+    content = content
+  )
+}
+
+/** This part of a picture is from the setting [id]: a tap scrolls to its row, which pulses. */
+@Composable
+internal fun Modifier.from(id: Int, shape: Shape = RoundedCornerShape(12.dp)): Modifier {
+  val pointAt = LocalPointAt.current
+  return clip(shape).clickable { pointAt(id) }
+}
+
+/** An avatar in the shape that is set (Chat style > Avatars), or in the icon pack's. */
+@Composable
+internal fun AvatarShape(id: Int, corners: Int, color: Color) {
+  val path = remember { Path() }
+  val rect = remember { RectF() }
+  val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
+  Canvas(Modifier.fillMaxSize()) {
+    paint.color = color.toArgb()
+    drawIntoCanvas {
+      rect.set(0f, 0f, size.width, size.height)
+      if (XgramAvatarShapes.isShape(corners)) {
+        XgramAvatarShapes.drawSample(it.nativeCanvas, XgramAvatarShapes.indexOf(corners, id.toLong()), rect, path, paint)
+      } else {
+        val radius = size.width / 2f * (if (corners < 0) 1f else corners / 100f)
+        it.nativeCanvas.drawRoundRect(rect, radius, radius, paint)
+      }
+    }
+  }
+}
