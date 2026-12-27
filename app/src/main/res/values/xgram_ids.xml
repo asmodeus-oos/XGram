@@ -92,6 +92,9 @@
   <item type="id" name="btn_xgramTextIcons" />
   <item type="id" name="btn_xgramMenusBars" />
   <item type="id" name="btn_xgramColorsNight" />
+  <item type="id" name="btn_xgramNightSchedule" />
+  <item type="id" name="btn_xgramNightLight" />
+  <item type="id" name="btn_xgramNightLook" />
   <item type="id" name="btn_xgramAvatarTint" />
   <item type="id" name="btn_xgramFontAdd" />
   <item type="id" name="btn_xgramFontRemove" />

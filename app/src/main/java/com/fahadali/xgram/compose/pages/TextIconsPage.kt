@@ -17,8 +17,6 @@ import android.graphics.RectF
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,13 +26,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,21 +37,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -89,7 +77,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -118,10 +105,12 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.theme.XgramFontFamilies
 import com.fahadali.xgram.compose.ui.LoadingSample
 import com.fahadali.xgram.compose.ui.SettingsPage
+import com.fahadali.xgram.compose.ui.Tile
+import com.fahadali.xgram.compose.ui.TileRow
+import com.fahadali.xgram.compose.ui.Tiles
 import com.fahadali.xgram.compose.ui.XgramLoadingSample
 import com.fahadali.xgram.compose.ui.loadingClock
 import com.fahadali.xgram.compose.ui.s
-import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
@@ -416,58 +405,6 @@ private fun AvatarShape(id: Int, corners: Int, color: Color) {
       }
     }
   }
-}
-
-// Rows of tiles
-
-/** A title with what is picked, and tiles to pick from under it. */
-@Composable
-private fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: String, tiles: @Composable () -> Unit) {
-  Column(Modifier.fillMaxWidth().clip(shapes.shape).background(settingsRowColors(id).containerColor).padding(vertical = 14.dp)) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-      Text(title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
-      Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
-    }
-    tiles()
-  }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun Tile(isPicked: Boolean, name: String, role: Role = Role.RadioButton, onPick: () -> Unit, content: @Composable ColumnScope.(Color) -> Unit) {
-  val scheme = MaterialTheme.colorScheme
-  val motion = MaterialTheme.motionScheme
-  val source = remember { MutableInteractionSource() }
-  val pressed by source.collectIsPressedAsState()
-  val corner by animateDpAsState(if (pressed) 12.dp else if (isPicked) 28.dp else 18.dp, motion.fastSpatialSpec(), label = "xgramTileCorner")
-  val container by animateColorAsState(if (isPicked) scheme.primaryContainer else scheme.surfaceContainerHigh, motion.fastEffectsSpec(), label = "xgramTile")
-  val color by animateColorAsState(if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramTileContent")
-  val view = LocalView.current
-  Column(
-    Modifier
-      .width(92.dp)
-      .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
-      .background(container)
-      .selectable(isPicked, source, ripple(), role = role) {
-        XgramHaptics.segmentTick(view)
-        onPick()
-      }
-      .padding(vertical = 12.dp),
-    horizontalAlignment = Alignment.CenterHorizontally
-  ) {
-    Box(Modifier.height(52.dp), contentAlignment = Alignment.Center) {
-      Column(horizontalAlignment = Alignment.CenterHorizontally) { content(color) }
-    }
-    Text(name, style = MaterialTheme.typography.labelMedium, color = color, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp))
-  }
-}
-
-@Composable
-private fun Tiles(first: Int, state: LazyListState = rememberLazyListState((first - 1).coerceAtLeast(0)), content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
-  LazyRow(
-    Modifier.fillMaxWidth().padding(top = 12.dp).xgramNoSwipeBack().selectableGroup(), state,
-    contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content
-  )
 }
 
 @Composable

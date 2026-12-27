@@ -14,6 +14,7 @@ package com.fahadali.xgram.search
 import android.os.Build
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
@@ -294,10 +295,10 @@ internal object TgxSearchIndex {
       // With a passcode set, the unlock screen comes first: the row is pointed at once the settings show.
       Opened.Gated({ it is PasscodeSetupController }) { TgxSearchOpen.openPasscode(ctx.from) }
     }
-    // Night mode's row on Appearance opens it, in both designs (the classic look's Themes page has a link to it too)
+    // The classic look's: with Expressive design its color themes change nothing, and night mode is on Colors and night mode
     themes = page(
       "themes", R.string.Themes, R.drawable.baseline_palette_24, colorsNight, RowRef(R.id.btn_xgramAutoNightMode),
-      kw = kw(R.string.XgramSearchKwDark, R.string.XgramSearchKwCustomTheme), open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
+      kw = kw(R.string.XgramSearchKwDark, R.string.XgramSearchKwCustomTheme), visible = { !XgramExpressive.isEnabled() }, open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
     )
     tweaks = page(
       "ui", R.string.XgramMainAdvanced, R.drawable.baseline_extension_24, settings, RowRef(R.id.btn_tweakSettings),
@@ -394,10 +395,13 @@ internal object TgxSearchIndex {
     row(s, "settings/version", R.string.XgramAboutVersion, RowRef(R.id.btn_build), R.drawable.baseline_info_24,
       kw = kw(R.string.XgramSearchKwVersion, R.string.XgramSearchKwDebug))
     // Night mode: its switch flips it right in the results; the row opens Themes at Auto night mode.
+    val isExpressive = XgramExpressive.isEnabled()
     row(
-      themes, "settings/nightMode", R.string.NightMode, RowRef(afterHeader = R.string.AutoNightMode), R.drawable.baseline_brightness_2_24,
+      if (isExpressive) colorsNight else themes, "settings/nightMode", R.string.NightMode,
+      if (isExpressive) RowRef(R.id.btn_xgramAutoNightMode) else RowRef(afterHeader = R.string.AutoNightMode), R.drawable.baseline_brightness_2_24,
       kw = kw(R.string.XgramSearchKwDark, R.string.XgramSearchKwPower),
-      toggle = InlineToggle({ Theme.isDark() }) { ThemeManager.instance().toggleNightMode() }
+      toggle = InlineToggle({ Theme.isDark() }) { ThemeManager.instance().toggleNightMode() },
+      open = if (isExpressive) push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_COLORS_NIGHT, R.id.btn_xgramAutoNightMode) } else null
     )
     entry(s, "logout", logout)
     entry(s, "logs", appLogs, kw = kw(R.string.XgramSearchKwDebug))

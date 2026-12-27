@@ -1035,6 +1035,7 @@ XgramColorSky	Небесный
 XgramColorTeal	Морская волна
 XgramColorViolet	Фиолетовый
 XgramColorYellow	Жёлтый
+XgramColorsClassicThemes	У классического вида свои цветовые темы. Они вернутся, когда дизайн Expressive выключен.
 XgramColorsCustom	Свой
 XgramColorsCustomInfo	Дизайн Expressive создаёт все цвета не из обоев, а из выбранного вами цвета, с помощью палитр Google Material 3 Expressive.
 XgramColorsHue	Оттенок
@@ -1044,7 +1045,7 @@ XgramColorsMoreInfo	Стиль задаёт, насколько яркой бу�
 XgramColorsMoreSub	Любой оттенок, сразу видно результат
 XgramColorsNeedsExpressive	Свои цвета — часть дизайна Expressive. Включите его, чтобы их выбрать.
 XgramColorsNight	Цвета и ночной режим
-XgramColorsNightSub	Источник цвета, темы, чистый чёрный
+XgramColorsNightSub	Источник цвета, ночной режим, чистый чёрный
 XgramColorsNightSubClassic	Темы и включение ночного режима
 XgramColorsOff	Нужен дизайн Expressive
 XgramColorsPicked	Ваш цвет
@@ -2127,6 +2128,7 @@ XgramKindRound	Видеосообщение
 XgramKindSticker	Стикер
 XgramKindVideo	Видео
 XgramKindVoice	Голосовое сообщение
+XgramLargeScreenPreview	Раскрытый телефон с вашими настройками
 XgramLargeScreens	Большие и складные экраны
 XgramLargeScreensSummary	Две панели, складные телефоны, перетаскивание
 XgramLastSeenInfo	Показывает, когда человек, который скрывает время захода, был в сети последний раз, по данным этого устройства.
@@ -2596,7 +2598,22 @@ XgramNewYearColors	Новогодние цвета
 XgramNewYearColorsSub	Золотой и полуночный синий, до 7 января. Потом вернутся ваши цвета
 XgramNewYearThemes	Новогодние темы
 XgramNightBlue	Ночной синий
-XgramNightBlueSub	Серо-синий фон в ночном режиме, как в теме Telegram X «Ночная синяя»
+XgramNightDark	Тёмная
+XgramNightFrom	Тёмная с
+XgramNightHalfDay	День
+XgramNightHalfNight	Ночь
+XgramNightLight	Светлая
+XgramNightLimit	Тёмная при свете ниже
+XgramNightLook	Тёмный вид
+XgramNightLookMaterial	Material
+XgramNightNow	Свет вокруг сейчас: %1$s
+XgramNightPhone	Как в телефоне
+XgramNightPreview	Чат днём и ночью
+XgramNightSchedule	По времени
+XgramNightSensor	Датчик света
+XgramNightSun	По закату и рассвету
+XgramNightSunBusy	Определяю, где вы…
+XgramNightTo	До
 XgramNoLinkPreviews	Отправлять ссылки без предпросмотра
 XgramNoLinkPreviewsSub	Чтобы добавить его, удерживайте кнопку отправки и выберите «Показать предпросмотр ссылки»
 XgramNoTopics	Здесь пока нет тем
@@ -2947,7 +2964,6 @@ XgramPullReleaseTopic	Отпустите для перехода к следую
 XgramPullToNext	Потянуть к следующему каналу
 XgramPullToNextSub	В конце канала
 XgramPureBlack	Чистый чёрный
-XgramPureBlackSub	Чёрный фон в ночном режиме, для экранов OLED
 XgramPushNoToken	Push-токена пока нет
 XgramPushRegisterAgain	Зарегистрировать снова
 XgramPushRegistered	Зарегистрировано. Отправьте себе пробное сообщение
@@ -4172,7 +4188,6 @@ XgramTextIconsText2	Leo: Значит, едем на озеро
 XgramTextSize	Размер текста
 XgramTgxFolderTabs	Вкладки папок
 XgramTgxHideFoldersInfo	Глаз рядом с папкой скрывает только её вкладку, на этом устройстве. Сами папки не меняются.
-XgramThemeExpressiveInfo	Ваши темы Telegram X и Material You вернутся, если выключить дизайн Expressive.
 XgramThemeFailed	Не удалось установить эту тему
 XgramThemeGateApply	Всё равно применить
 XgramThemeGateText	С дизайном Expressive почти везде используются собственные цвета XGram, поэтому тема будет видна лишь местами. Выключите дизайн Expressive, чтобы видеть её везде. XGram перезапустится.
@@ -4180,8 +4195,6 @@ XgramThemeGateTitle	Эта тема создана для классическо
 XgramThemeGateTurnOff	Выключить Expressive и применить
 XgramThemes	Темы
 XgramThemesExpressive	С дизайном Expressive цвета Material You
-XgramThemesNightMode	Темы и ночной режим
-XgramThemesNightModeIs	Смена темы ночью: %1$s
 XgramThemesPack	Набор тем
 XgramTimeHour	Часы
 XgramTimeMinute	Минуты

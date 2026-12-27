@@ -4075,6 +4075,11 @@ public class TdlibUi extends Handler {
                 case "themes/create":
                 case "night-mode":
                 case "auto-night-mode": {
+                  if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+                    // XGram: Telegram X's color themes change nothing with Expressive design, and night mode is there
+                    result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_COLORS_NIGHT, R.id.btn_xgramAutoNightMode);
+                    break;
+                  }
                   SettingsThemeController c = new SettingsThemeController(context.context(), context.tdlib());
                   c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_THEMES));
                   result = c;

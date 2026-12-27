@@ -467,12 +467,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           }
           view.setEnabled(!locked);
         } else if (id == R.id.btn_xgramAutoNightMode) {
-          final String mode = Lang.getString(XgramSettingDeps.autoNightModeName());
-          view.setData(item.getStringResource() == R.string.XgramThemesNightMode ? Lang.getString(R.string.XgramThemesNightModeIs, mode) : mode);
-        } else if (id == R.id.btn_xgramPureBlack || id == R.id.btn_xgramNightBlue) {
-          final int style = id == R.id.btn_xgramPureBlack ? com.fahadali.xgram.appearance.XgramAmoled.STYLE_PURE_BLACK : com.fahadali.xgram.appearance.XgramAmoled.STYLE_NIGHT_BLUE;
-          view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramAmoled.savedStyle() == style, isUpdate);
-          view.setEnabled(com.fahadali.xgram.appearance.XgramAmoled.isAvailable());
+          view.setData(XgramSettingDeps.autoNightModeName());
         } else if (id == R.id.btn_xgramExpressive) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramExpressive.isEnabled(), isUpdate);
         } else if (id == R.id.btn_reduceMotion) {
@@ -1111,19 +1106,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
    */
   private void buildColorsNight (List<ListItem> items) {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      // Expressive design's colors: the wallpaper's or a picked one (XgramColorSource). The Compose page is the one shown
-      // then; these rows are what the settings search finds (the custom color rows: XgramSearchIndex.composeRows).
-      addRows(items, link(R.id.btn_xgramColorSource, R.string.XgramColorsSource));
-      items.add(description(R.string.XgramColorsWallpaperInfo));
-      List<ListItem> night = new ArrayList<>();
-      // Telegram X's Themes page: the color theme and night mode settings (Auto night mode).
-      night.add(link(R.id.btn_xgramAutoNightMode, R.string.XgramThemesNightMode));
-      if (com.fahadali.xgram.appearance.XgramAmoled.isAvailable()) {
-        night.add(toggle(R.id.btn_xgramPureBlack, R.string.XgramPureBlack, R.string.XgramPureBlackSub)); // black Material You surfaces at night
-        night.add(toggle(R.id.btn_xgramNightBlue, R.string.XgramNightBlue, R.string.XgramNightBlueSub)); // or Telegram X's Night Blue ones
-      }
-      addRows(items, night.toArray(new ListItem[0]));
-      items.add(description(R.string.XgramThemeExpressiveInfo));
+      // The Compose page is the one shown then; these rows are what the settings search finds (the custom color rows:
+      // XgramSearchIndex.customColors). When it is dark, what dark looks like (Material, pure black, night blue), and
+      // where the colors come from: the wallpaper or a picked one (XgramColorSource).
+      addRows(items,
+        link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode),
+        link(R.id.btn_xgramNightLook, R.string.XgramNightLook),
+        link(R.id.btn_xgramColorSource, R.string.XgramColorsSource)
+      );
     } else if (com.fahadali.xgram.appearance.XgramMaterialYou.isAvailable()) {
       // Android 12+: Material You's note goes right under it. Night mode: Auto night mode, on Telegram X's Themes page (every
       // color theme and the theme editor too, also opened from Themes), which has no row on the main Settings page now.
@@ -3173,21 +3163,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramAutoNightMode) {
       // Telegram X's Themes page: the color theme and night mode settings (Auto night mode).
       navigateTo(new org.thunderdog.challegram.ui.SettingsThemeController(context, tdlib));
-      return;
-    } else if (id == R.id.btn_xgramPureBlack) {
-      if (!com.fahadali.xgram.appearance.XgramAmoled.isAvailable()) {
-        return; // only with Expressive design
-      }
-      // Applies at once: the role colors are dropped and the app repaints (this list too).
-      com.fahadali.xgram.appearance.XgramAmoled.setEnabled(adapter.toggleView(v));
-      adapter.updateValuedSettingById(R.id.btn_xgramNightBlue);
-      return;
-    } else if (id == R.id.btn_xgramNightBlue) {
-      if (!com.fahadali.xgram.appearance.XgramAmoled.isAvailable()) {
-        return;
-      }
-      com.fahadali.xgram.appearance.XgramAmoled.setStyle(adapter.toggleView(v) ? com.fahadali.xgram.appearance.XgramAmoled.STYLE_NIGHT_BLUE : com.fahadali.xgram.appearance.XgramAmoled.STYLE_DEFAULT);
-      adapter.updateValuedSettingById(R.id.btn_xgramPureBlack);
       return;
     } else if (id == R.id.btn_xgramSectionAppearance) {
       navigateTo(section(context, tdlib, SECTION_APPEARANCE));

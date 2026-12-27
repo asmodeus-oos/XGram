@@ -25,12 +25,14 @@ import org.thunderdog.challegram.R
 
 /**
  * Appearance > Large screens and foldables: two panes and their widths, the navigation rail, the fold's postures, drag
- * and drop. Mostly for tablets and unfolded phones, so off Appearance's own page. The same rows as the classic page.
+ * and drop, under a drawing of an unfolded phone that shows them (LargeScreenPreview). Mostly for tablets and unfolded
+ * phones, so off Appearance's own page. The same rows as the classic page.
  */
 @Composable
 fun LargeScreensPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramLargeScreens)) {
+  host.version // read: the picture follows every switch
+  SettingsPage(title = str(R.string.XgramLargeScreens), pinnedHeight = LARGE_SCREEN_PREVIEW, pinned = { LargeScreenPreview() }) {
     val settings = XgramSettings.instance()
 
     // How wide the panes are: half each, or the width set with the handle on the line between them. Both only with

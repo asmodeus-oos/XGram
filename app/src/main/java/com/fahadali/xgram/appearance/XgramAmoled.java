@@ -108,14 +108,9 @@ public final class XgramAmoled {
   }
 
   /**
-   * Saves the switch and repaints the app at once with the new surfaces, as after a wallpaper color change: the role
+   * Saves the night look and repaints the app at once with the new surfaces, as after a wallpaper color change: the role
    * caches are dropped and every theme listener (views, bars, Compose pages) is told the colors changed.
    */
-  public static void setEnabled (boolean on) {
-    setStyle(on ? STYLE_PURE_BLACK : STYLE_DEFAULT);
-  }
-
-  /** As {@link #setEnabled}, for any style: Pure black and Night blue exclude each other. */
   public static void setStyle (int style) {
     XgramSettings.instance().setNightSurfaces(style);
     savedState = style;
@@ -228,11 +223,24 @@ public final class XgramAmoled {
    */
   @ColorInt
   public static int pureBlack (int role, @ColorInt int dynamicColor) {
+    return surface(role, dynamicColor, isNightBlue());
+  }
+
+  /** {@code role} in the dark scheme with night look {@code style}, whichever is in use: to show it before it is picked. */
+  @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.S)
+  @ColorInt
+  public static int sample (int style, int role) {
+    final int color = XgramExpressive.systemRole(org.thunderdog.challegram.unsorted.AppContext.get(), role, true);
+    return style == STYLE_DEFAULT ? color : surface(role, color, style == STYLE_NIGHT_BLUE);
+  }
+
+  @ColorInt
+  private static int surface (int role, @ColorInt int dynamicColor, boolean nightBlue) {
     int grey = greyOf(role);
     if (grey == -1) {
       return dynamicColor;
     }
-    if (isNightBlue()) {
+    if (nightBlue) {
       return grey == GREY_PAGE ? BLUE_PAGE : grey == GREY_CARD ? BLUE_CARD : BLUE_CHIP;
     }
     if (grey == 0) {

@@ -6,7 +6,24 @@
   <item type="id" name="btn_xgramColorStyle" />
   <item type="id" name="btn_xgramColorMore" />
   <string name="XgramColorsNight">Colors and night mode</string>
-  <string name="XgramColorsNightSub">Color source, themes, pure black</string>
+  <string name="XgramColorsNightSub">Color source, night mode, pure black</string>
+  <string name="XgramColorsClassicThemes">The classic look has color themes of its own. They come back when Expressive design is off.</string>
+  <string name="XgramNightLight">Light</string>
+  <string name="XgramNightDark">Dark</string>
+  <string name="XgramNightPhone">Like the phone</string>
+  <string name="XgramNightSchedule">Schedule</string>
+  <string name="XgramNightSensor">Light sensor</string>
+  <string name="XgramNightFrom">Dark from</string>
+  <string name="XgramNightTo">Until</string>
+  <string name="XgramNightSun">Use sunset and sunrise</string>
+  <string name="XgramNightSunBusy">Finding where you are…</string>
+  <string name="XgramNightLimit">Dark below</string>
+  <string name="XgramNightNow">Light around you now: %1$s</string>
+  <string name="XgramNightLook">Dark look</string>
+  <string name="XgramNightLookMaterial">Material</string>
+  <string name="XgramNightHalfDay">Day</string>
+  <string name="XgramNightHalfNight">Night</string>
+  <string name="XgramNightPreview">A chat by day and by night</string>
   <string name="XgramColorsNightSubClassic">Themes, and when it gets dark</string>
   <!-- The Wallpaper | Custom buttons, under the Colors header -->
   <string name="XgramColorsSource">Color source</string>

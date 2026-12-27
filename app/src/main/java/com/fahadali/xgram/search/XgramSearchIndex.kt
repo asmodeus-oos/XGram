@@ -36,10 +36,10 @@ internal object XgramSearchIndex {
 
   /** Extra words of an XGram row, by its id. */
   fun keywords(id: Int): IntArray = when (id) {
-    R.id.btn_xgramPureBlack, R.id.btn_xgramNightBlue -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwPower)
     R.id.btn_xgramMaterialYou -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwMaterialYou)
     // Night mode opens Telegram X's Themes page (Themes and Chats before): the color theme and Auto night mode
     R.id.btn_xgramAutoNightMode -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwAutoNight, R.string.ColorTheme)
+    R.id.btn_xgramNightLook -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramPureBlack, R.string.XgramNightBlue, R.string.XgramSearchKwPower)
     R.id.btn_xgramThemes -> intArrayOf(R.string.XgramSearchKwDark)
     R.id.btn_xgramGhostMode, R.id.btn_xgramGhostOffline, R.id.btn_xgramGhostDontRead, R.id.btn_xgramGhostReadOnSend,
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)

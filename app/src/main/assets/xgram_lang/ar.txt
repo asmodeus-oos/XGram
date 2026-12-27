@@ -1035,6 +1035,7 @@ XgramColorSky	سماوي
 XgramColorTeal	فيروزي داكن
 XgramColorViolet	بنفسجي
 XgramColorYellow	أصفر
+XgramColorsClassicThemes	للمظهر الكلاسيكي سمات ألوان خاصة به، وتعود عند إيقاف التصميم التعبيري.
 XgramColorsCustom	مخصص
 XgramColorsCustomInfo	يولّد التصميم التعبيري كل الألوان من اللون الذي اخترته، بلوحات ألوان Material 3 Expressive من Google، بدلًا من ألوان خلفيتك.
 XgramColorsHue	درجة اللون
@@ -1044,7 +1045,7 @@ XgramColorsMoreInfo	يحدد الأسلوب مدى غنى الألوان.
 XgramColorsMoreSub	أي درجة لون، مع معاينة مباشرة
 XgramColorsNeedsExpressive	الألوان المخصصة جزء من التصميم التعبيري. يجب تفعيله لاختيارها.
 XgramColorsNight	الألوان والوضع الليلي
-XgramColorsNightSub	مصدر الألوان والسمات والأسود الخالص
+XgramColorsNightSub	مصدر الألوان والوضع الليلي والأسود الخالص
 XgramColorsNightSubClassic	السمات ووقت الوضع الليلي
 XgramColorsOff	يتطلب التصميم التعبيري
 XgramColorsPicked	لونك
@@ -2127,6 +2128,7 @@ XgramKindRound	رسالة مرئية
 XgramKindSticker	ملصق
 XgramKindVideo	فيديو
 XgramKindVoice	رسالة صوتية
+XgramLargeScreenPreview	هاتف مفتوح باختياراتك
 XgramLargeScreens	الشاشات الكبيرة والقابلة للطي
 XgramLargeScreensSummary	العمودان والأجهزة القابلة للطي والسحب والإفلات
 XgramLastSeenInfo	يعرض آخر مرة كان فيها متصلًا من يخفي آخر ظهور له، كما رآه هذا الجهاز.
@@ -2596,7 +2598,22 @@ XgramNewYearColors	ألوان رأس السنة
 XgramNewYearColorsSub	ذهبي وأزرق داكن، حتى 7 يناير. ثم تعود ألوانك
 XgramNewYearThemes	أنماط رأس السنة
 XgramNightBlue	أزرق ليلي
-XgramNightBlueSub	خلفيات زرقاء رمادية في الوضع الليلي، كنمط «أزرق ليلي» في Telegram X
+XgramNightDark	داكن
+XgramNightFrom	داكن من
+XgramNightHalfDay	نهار
+XgramNightHalfNight	ليل
+XgramNightLight	فاتح
+XgramNightLimit	داكن عند ضوء أقل من
+XgramNightLook	المظهر الداكن
+XgramNightLookMaterial	Material
+XgramNightNow	الضوء من حولك الآن: %1$s
+XgramNightPhone	مثل الهاتف
+XgramNightPreview	محادثة نهارًا وليلًا
+XgramNightSchedule	جدول زمني
+XgramNightSensor	مستشعر الضوء
+XgramNightSun	حسب الغروب والشروق
+XgramNightSunBusy	جارٍ تحديد موقعك…
+XgramNightTo	حتى
 XgramNoLinkPreviews	إرسال الروابط دون معاينة
 XgramNoLinkPreviewsSub	لإضافتها: الضغط المطوّل على زر الإرسال ثم «إظهار معاينة الرابط»
 XgramNoTopics	لا مواضيع هنا بعد
@@ -2947,7 +2964,6 @@ XgramPullReleaseTopic	الإفلات للانتقال إلى الموضوع ال
 XgramPullToNext	السحب إلى القناة التالية
 XgramPullToNextSub	في نهاية القناة
 XgramPureBlack	أسود خالص
-XgramPureBlackSub	خلفيات سوداء في الوضع الليلي، لشاشات OLED
 XgramPushNoToken	لا رمز إشعارات بعد
 XgramPushRegisterAgain	إعادة التسجيل
 XgramPushRegistered	تم التسجيل. يمكن التجربة بإرسال رسالة إلى نفسك
@@ -4172,7 +4188,6 @@ XgramTextIconsText2	Leo: إلى البحيرة إذن
 XgramTextSize	حجم النص
 XgramTgxFolderTabs	تبويبات المجلدات
 XgramTgxHideFoldersInfo	العين بجانب المجلد تخفي تبويبه وحده، على هذا الجهاز. لا تتغير مجلداتك.
-XgramThemeExpressiveInfo	تعود أنماط Telegram X وMaterial You عند إيقاف التصميم التعبيري.
 XgramThemeFailed	تعذّر تثبيت هذا النمط
 XgramThemeGateApply	تطبيق على أي حال
 XgramThemeGateText	عند تفعيل التصميم التعبيري يستخدم XGram ألوانه الخاصة في معظم الأماكن، لذلك لن يظهر هذا النمط إلا هنا وهناك. ليظهر في كل مكان يجب إيقاف التصميم التعبيري. يُعاد تشغيل XGram.
@@ -4180,8 +4195,6 @@ XgramThemeGateTitle	هذا النمط مخصص للتصميم الكلاسيكي
 XgramThemeGateTurnOff	إيقاف التصميم التعبيري وتطبيق النمط
 XgramThemes	الأنماط
 XgramThemesExpressive	ألوان Material You مع التصميم التعبيري
-XgramThemesNightMode	الأنماط والوضع الليلي
-XgramThemesNightModeIs	الوضع الليلي التلقائي: %1$s
 XgramThemesPack	حزمة الأنماط
 XgramTimeHour	الساعة
 XgramTimeMinute	الدقيقة
