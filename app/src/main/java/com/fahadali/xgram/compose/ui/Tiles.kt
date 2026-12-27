@@ -11,6 +11,10 @@
  */
 package com.fahadali.xgram.compose.ui
 
+import org.thunderdog.challegram.core.Lang
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -65,6 +69,13 @@ internal fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: Stri
     tiles()
   }
 }
+
+/**
+ * For a name in a narrow place: a word that may be too long for its line ("Benachrichtigungen") is divided as its language
+ * does it, with a hyphen, not at any letter. Only for long words, or shorter ones would be divided to fill the line.
+ */
+internal fun TextStyle.forLongWords(text: String): TextStyle =
+  if (text.split(' ', '\u00a0').any { it.length >= 14 }) copy(hyphens = Hyphens.Auto, localeList = LocaleList(Lang.locale().toLanguageTag())) else this
 
 /** A tile on a card: a step above it, also in pure black, where the card has the usual color itself. */
 @Composable

@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose
 
+import com.fahadali.xgram.compose.ui.forLongWords
 import android.content.Context
 import android.graphics.RectF
 import android.view.View
@@ -280,7 +281,8 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         Icon(tgxIcon(quick.icon), contentDescription = null, tint = if (quick.isOn) content else scheme.onSecondaryContainer, modifier = Modifier.size(if (isNarrow) 20.dp else 22.dp).graphicsLayer { scaleX = jump.value; scaleY = jump.value })
       }
       Column(Modifier.weight(1f)) {
-        Text(s(quick.name), style = MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        val name = s(quick.name)
+        Text(name, style = MaterialTheme.typography.titleSmall.forLongWords(name), color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(state, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 1, modifier = Modifier.clearAndSetSemantics { }) // the switch says it
       }
     }
@@ -388,9 +390,9 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           middle()
         }
         Column(Modifier.padding(top = 8.dp)) {
-          Text(title, style = MaterialTheme.typography.titleMedium, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+          Text(title, style = MaterialTheme.typography.titleMedium.forLongWords(title), color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
           if (!sub.isNullOrEmpty()) {
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = if (isError) content else content.copy(alpha = .8f), maxLines = if (isError) 3 else 2, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = MaterialTheme.typography.bodySmall.forLongWords(sub), color = if (isError) content else content.copy(alpha = .8f), maxLines = if (isError) 3 else 2, overflow = TextOverflow.Ellipsis)
           }
         }
       }
