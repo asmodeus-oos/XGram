@@ -33,6 +33,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -479,6 +480,7 @@ private fun <T> ButtonsRow(
               },
               modifier = Modifier.semantics { role = Role.RadioButton },
               enabled = enabled,
+              colors = ToggleButtonDefaults.toggleButtonColors(containerColor = tileColor()), // a step above the card, also in pure black
               shapes = when (index) {
                 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                 last -> ButtonGroupDefaults.connectedTrailingButtonShapes()

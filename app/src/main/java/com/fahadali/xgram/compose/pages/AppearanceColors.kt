@@ -15,6 +15,7 @@ package com.fahadali.xgram.compose.pages
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -88,6 +89,9 @@ import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.PageScope
+import com.fahadali.xgram.compose.ui.Tile
+import com.fahadali.xgram.compose.ui.TileRow
+import com.fahadali.xgram.compose.ui.Tiles
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
@@ -129,14 +133,12 @@ internal fun PageScope.colorSource(host: XgramComposeHost, onMore: () -> Unit) {
       val hasHue = !XgramColorSource.isMonochrome()
       if (hasHue) {
         custom("colors_seed", R.id.btn_xgramColorSeed, TYPE_COLOR_SWATCHES) { shapes -> SwatchesRow(shapes) }
-      }
-      if (settings.colorSeed() != XgramColorSource.CHRISTMAS) { // its three colors are fixed: a style changes nothing
-        custom("colors_style", R.id.btn_xgramColorStyle, TYPE_COLOR_STYLE) { shapes -> StyleRow(shapes) }
-      }
-      if (hasHue) {
         link(R.id.btn_xgramColorMore, s(R.string.XgramColorsMore), s(R.string.XgramColorsMoreSub), icon = R.drawable.baseline_palette_24) {
           onMore()
         }
+      }
+      if (settings.colorSeed() != XgramColorSource.CHRISTMAS) { // its three colors are fixed: a style changes nothing
+        custom("colors_style", R.id.btn_xgramColorStyle, TYPE_COLOR_STYLE) { shapes -> StyleRow(shapes) }
       }
     }
   }
@@ -193,32 +195,27 @@ private fun SwatchesRow(shapes: ListItemShapes) {
     if (XgramColorSource.presetIndex(seed) == -1) listOf(seed) + XgramColorSource.PRESETS.toList() else XgramColorSource.PRESETS.toList()
   }
   val previews = rememberPreviews(seeds, style, dark)
-  SegmentedListItem(
-    shapes = shapes,
-    supportingContent = {
-      BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp)) {
-        val columns = if (maxWidth >= SWATCH_MIN * 6 + SWATCH_GAP * 5) 6 else 4
-        val size = ((maxWidth - SWATCH_GAP * (columns - 1)) / columns).coerceAtMost(SWATCH_MAX)
-        FlowRow(
-          modifier = Modifier.fillMaxWidth().selectableGroup(),
-          horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP, Alignment.CenterHorizontally),
-          verticalArrangement = Arrangement.spacedBy(SWATCH_GAP),
-          maxItemsInEachRow = columns
-        ) {
-          seeds.forEach { option ->
-            Swatch(option, previews[option], selected = option == seed, size = size) {
-              if (option != seed) {
-                XgramColorSource.setSeed(host.controller, option, -1)
-                host.changed()
-              }
+  TileRow(R.id.btn_xgramColorSeed, shapes, str(R.string.XgramColorsSeed), str(XgramColorSource.nameOf(seed)), "colors_seed") {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 4.dp)) {
+      val columns = if (maxWidth >= SWATCH_MIN * 6 + SWATCH_GAP * 5) 6 else 4
+      val size = ((maxWidth - SWATCH_GAP * (columns - 1)) / columns).coerceAtMost(SWATCH_MAX)
+      FlowRow(
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(SWATCH_GAP),
+        maxItemsInEachRow = columns
+      ) {
+        seeds.forEach { option ->
+          Swatch(option, previews[option], selected = option == seed, size = size) {
+            if (option != seed) {
+              XgramColorSource.setSeed(host.controller, option, -1)
+              host.changed()
             }
           }
         }
       }
-    },
-    colors = settingsRowColors(R.id.btn_xgramColorSeed, "colors_seed"),
-    content = { Text(str(R.string.XgramColorsSeed)) }
-  )
+    }
+  }
 }
 
 /**
@@ -295,23 +292,38 @@ private fun DrawScope.drawSplit(path: Path, primary: Color, secondary: Color, te
   }
 }
 
-/** The style chips on the page: a tap repaints the app at once. */
+/** The styles as tiles, each with what it makes of the picked color: a tap repaints the app at once. */
 @Composable
 private fun StyleRow(shapes: ListItemShapes) {
   val host = LocalXgramHost.current
   host.version
-  val style = XgramSettings.instance().colorStyle()
-  SegmentedListItem(
-    shapes = shapes,
-    supportingContent = {
-      StyleChips(style, Modifier.padding(top = 4.dp)) {
-        XgramColorSource.setStyle(host.controller, it)
-        host.changed()
+  val settings = XgramSettings.instance()
+  val style = settings.colorStyle()
+  val seed = remember(settings.colorSeed()) { listOf(settings.colorSeed()) }
+  val at = XgramColorSource.STYLES.indexOf(style).coerceAtLeast(0)
+  TileRow(R.id.btn_xgramColorStyle, shapes, str(R.string.XgramColorsStyle), str(XgramColorSource.STYLE_NAMES[at]), "colors_style") {
+    Tiles(remember { at }) {
+      items(XgramColorSource.STYLES.size, key = { XgramColorSource.STYLES[it] }) { i ->
+        val option = XgramColorSource.STYLES[i]
+        val colors = rememberPreviews(seed, option, host.isDark)[seed[0]]
+        Tile(option == style, str(XgramColorSource.STYLE_NAMES[i]), onPick = {
+          if (option != style) {
+            XgramColorSource.setStyle(host.controller, option)
+            host.changed()
+          }
+        }) { color ->
+          Canvas(Modifier.size(44.dp)) {
+            val circle = Path().apply { addOval(androidx.compose.ui.geometry.Rect(Offset.Zero, size)) }
+            if (colors != null) {
+              drawSplit(circle, Color(colors[XgramColorSource.PREVIEW_PRIMARY]), Color(colors[XgramColorSource.PREVIEW_SECONDARY]), Color(colors[XgramColorSource.PREVIEW_TERTIARY]))
+            } else {
+              drawPath(circle, color.copy(alpha = .2f))
+            }
+          }
+        }
       }
-    },
-    colors = settingsRowColors(R.id.btn_xgramColorStyle, "colors_style"),
-    content = { Text(str(R.string.XgramColorsStyle)) }
-  )
+    }
+  }
 }
 
 /** Tonal spot, Vibrant, Expressive, Neutral, Rainbow, Fruit salad and Monochrome as filter chips; they wrap with large fonts and on the cover screen. */

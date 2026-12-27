@@ -55,7 +55,7 @@ fun LargeScreensPage() {
       switch(
         R.id.btn_xgramPaneResizable, s(R.string.XgramPaneResizable),
         s(if (resizeReason != 0) resizeReason else R.string.XgramPaneResizableSub),
-        checked = settings.paneResizable(), enabled = XgramSettingDeps.paneResizableEnabled()
+        checked = settings.paneResizable() && !settings.paneSplitEvenly(), enabled = XgramSettingDeps.paneResizableEnabled() // it says that it is off then
       ) {
         settings.setPaneResizable(it)
         host.activity.xgramTwoPane()?.update()

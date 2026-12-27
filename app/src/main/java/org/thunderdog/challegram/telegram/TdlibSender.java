@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.component.chat.MessagesManager;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.data.AvatarPlaceholder;
 import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.loader.ImageFile;
@@ -88,7 +89,10 @@ public class TdlibSender {
         this.usernames = user != null ? user.usernames : null;
         this.photo = profilePhoto != null ? new TdApi.ChatPhotoInfo(profilePhoto.small, profilePhoto.big, profilePhoto.minithumbnail, profilePhoto.hasAnimation, profilePhoto.isPersonal) : null;
         this.letters = TD.getLetters(user);
-        this.placeholderMetadata = tdlib.cache().userPlaceholderMetadata(userId, user, false);
+        // XGram: somebody in a demo chat (Chat style) is nobody TDLib knows: the color from their made-up profile, they were grey
+        this.placeholderMetadata = isDemo && user != null ?
+          new AvatarPlaceholder.Metadata(tdlib.accentColor(user.accentColorId), this.letters, 0, R.drawable.baseline_person_56) :
+          tdlib.cache().userPlaceholderMetadata(userId, user, false);
 
         flags = BitwiseUtils.setFlag(flags, FLAG_BOT, TD.isBot(user));
         flags = BitwiseUtils.setFlag(flags, FLAG_SERVICE_ACCOUNT, tdlib.isServiceNotificationsChat(ChatId.fromUserId(userId)));

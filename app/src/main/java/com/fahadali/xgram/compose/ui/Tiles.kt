@@ -56,8 +56,8 @@ import com.fahadali.xgram.compose.LocalXgramHost
 
 /** A title with what is picked, and tiles to pick from under it. */
 @Composable
-internal fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: String, tiles: @Composable () -> Unit) {
-  Column(Modifier.fillMaxWidth().clip(shapes.shape).background(settingsRowColors(id).containerColor).padding(vertical = 14.dp)) {
+internal fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: String, key: String? = null, tiles: @Composable () -> Unit) {
+  Column(Modifier.fillMaxWidth().clip(shapes.shape).background(settingsRowColors(id, key).containerColor).padding(vertical = 14.dp)) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
       Text(title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
       Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End, modifier = Modifier.weight(1f))

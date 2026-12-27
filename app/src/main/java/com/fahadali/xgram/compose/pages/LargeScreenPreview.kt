@@ -19,6 +19,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,9 +43,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -61,6 +64,8 @@ import com.fahadali.xgram.layout.XgramWindow
 import org.thunderdog.challegram.R
 
 internal val LARGE_SCREEN_PREVIEW = 232.dp
+/** Between the two panes. */
+private val GAP = 9.dp
 
 /**
  * An unfolded phone with the chat list and a chat, as the switches of the page make them: one or two panes and how wide,
@@ -104,14 +109,21 @@ private fun Unfolded(isTwo: Boolean, isEven: Boolean, hasHandle: Boolean, hasRai
   val motion = MaterialTheme.motionScheme
   val spatial = motion.defaultSpatialSpec<Float>()
   val two by animateFloatAsState(if (isTwo) 1f else 0f, spatial, label = "xgramTwo")
-  val list by animateFloatAsState(if (isEven) .5f else .38f, spatial, label = "xgramList")
   val rail by animateDpAsState(if (!hasRail) 0.dp else if (hasNames) 34.dp else 28.dp, motion.defaultSpatialSpec(), label = "xgramRail")
   val names by animateFloatAsState(if (hasNames) 1f else 0f, spatial, label = "xgramNames")
   val handle by animateFloatAsState(if (isTwo && hasHandle) 1f else 0f, spatial, label = "xgramHandle")
   val message by animateFloatAsState(if (isNarrow) .62f else .92f, spatial, label = "xgramMessage")
   val drag by animateFloatAsState(if (isDragging) 1f else 0f, spatial, label = "xgramDrag")
+  val hasFold = XgramWindow.isPostureSupported()
   val frame = RoundedCornerShape(22.dp)
-  Box(modifier.clip(frame).background(scheme.surfaceContainerHighest).border(3.dp, scheme.outline, frame).padding(9.dp)) {
+  BoxWithConstraints(modifier.clip(frame).background(scheme.surfaceContainerHighest).border(3.dp, scheme.outline, frame).padding(9.dp)) {
+    // Split evenly is half the whole screen each, so the panes meet at the fold: the list is narrower by the rail beside it
+    val room = (maxWidth - rail.coerceAtLeast(0.dp)).coerceAtLeast(1.dp)
+    val even = ((maxWidth / 2 - rail.coerceAtLeast(0.dp) - GAP / 2) / (room - GAP)).coerceIn(.2f, .5f)
+    val list by animateFloatAsState(if (isEven) even else .38f, spatial, label = "xgramList")
+    if (hasFold) {
+      Box(Modifier.align(Alignment.Center).width(1.5.dp).fillMaxHeight().background(scheme.outline.copy(alpha = .55f)))
+    }
     Row(Modifier.fillMaxSize()) {
       // The rail: Chats picked, two more under it
       Column(
@@ -143,7 +155,7 @@ private fun Unfolded(isTwo: Boolean, isEven: Boolean, hasHandle: Boolean, hasRai
         }
       }
       if (two > .02f) {
-        Box(Modifier.width((9f * two.coerceIn(0f, 1f)).dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
+        Box(Modifier.width(GAP * two.coerceIn(0f, 1f)).fillMaxHeight(), contentAlignment = Alignment.Center) {
           Box(Modifier.size(4.dp, (30f * handle.coerceAtLeast(0f)).dp).background(scheme.primary, CircleShape))
         }
         Box(Modifier.weight((two * (1f - list)).coerceAtLeast(.01f)).fillMaxHeight().clip(RoundedCornerShape(12.dp)).background(scheme.surface)) {
@@ -192,10 +204,11 @@ private fun HalfOpen(isOn: Boolean, modifier: Modifier, draw: DrawScope.(on: Flo
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val on by animateFloatAsState(if (isOn) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramPosture")
-  val back by animateColorAsState(if (isOn) scheme.primaryContainer else scheme.surfaceContainerHighest, motion.defaultEffectsSpec(), label = "xgramPostureBack")
-  val line by animateColorAsState(if (isOn) scheme.onPrimaryContainer else scheme.onSurfaceVariant, motion.defaultEffectsSpec(), label = "xgramPostureLine")
-  Canvas(Modifier.fillMaxWidth().then(modifier).clip(RoundedCornerShape(20.dp)).background(back).padding(12.dp)) {
-    draw(on.coerceIn(0f, 1f), scheme.surface, line, scheme.primary, scheme.tertiary)
+  // The same phone as the large one: its frame and its colors. What is off is only paler: these are pictures, not buttons
+  val line by animateColorAsState(scheme.outline.copy(alpha = if (isOn) 1f else .5f), motion.defaultEffectsSpec(), label = "xgramPostureLine")
+  val first by animateColorAsState(if (isOn) scheme.primary else scheme.outlineVariant, motion.defaultEffectsSpec(), label = "xgramPostureFirst")
+  Canvas(Modifier.fillMaxWidth().then(modifier).padding(horizontal = 4.dp, vertical = 6.dp)) {
+    draw(on.coerceIn(0f, 1f), scheme.surfaceContainerHighest, line, first, scheme.tertiary)
   }
 }
 
@@ -207,8 +220,9 @@ private fun DrawScope.panel(a: Offset, b: Offset, c: Offset, d: Offset, page: Co
     lineTo(d.x, d.y)
     close()
   }
-  drawPath(path, page)
-  drawPath(path, line, style = Stroke(2.dp.toPx(), join = StrokeJoin.Round, cap = StrokeCap.Round))
+  val round = PathEffect.cornerPathEffect(7.dp.toPx())
+  drawPath(path, page, style = Fill)
+  drawPath(path, line, style = Stroke(3.dp.toPx(), join = StrokeJoin.Round, cap = StrokeCap.Round, pathEffect = round))
 }
 
 /** Upright, the fold in the middle: the chat list on one half and the chat on the other, or one picture over both. */

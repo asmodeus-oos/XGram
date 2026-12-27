@@ -22,7 +22,7 @@
   <!-- Under a tile, where the whole name has no room -->
   <string name="XgramFontTileFlex">Flex</string>
   <string name="XgramFontTileRounded">Rounded</string>
-  <string name="XgramTextIconsFontInfo">Add TTF or OTF files, or a ZIP of them. Message text has its own size in Chat style.</string>
+  <string name="XgramTextIconsFontInfo">For a font of your own, tap Add a font at the end of the row (TTF, OTF or ZIP). Message text has its own size in Chat style.</string>
   <string name="XgramTextIconsSizeInfo">Message text has its own size in Chat style.</string>
   <string name="XgramTextIconsLeave">Keep what you picked?</string>
   <string name="XgramTextIconsLeaveText">A new font, size or icon pack shows once XGram has restarted.</string>

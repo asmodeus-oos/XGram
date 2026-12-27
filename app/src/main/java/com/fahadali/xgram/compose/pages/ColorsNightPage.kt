@@ -206,7 +206,7 @@ private fun DarkRow(shapes: ListItemShapes, host: XgramComposeHost) {
   host.themeVersion
   val current = Dark.current()
   val all = remember { Dark.all(host.activity) }
-  TileRow(R.id.btn_xgramAutoNightMode, shapes, s(R.string.XgramAutoNightMode), s(current.title)) {
+  TileRow(R.id.btn_xgramAutoNightMode, shapes, s(R.string.XgramNightWhen), s(current.title)) {
     // The one picked comes into view, with the one before it
     val at = all.indexOf(current)
     val list = rememberLazyListState((at - 1).coerceAtLeast(0))
