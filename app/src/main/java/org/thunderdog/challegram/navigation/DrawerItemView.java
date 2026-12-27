@@ -159,6 +159,14 @@ public class DrawerItemView extends BaseView implements FactorAnimator.Target, A
     layoutReceiver();
   }
 
+  private int xgramEndReserve;
+
+  /** XGram: the room of the switch at the row's end, a long name ends before it. */
+  public void xgramSetEndReserve (int width) {
+    xgramEndReserve = width;
+    trimText(true);
+  }
+
   private float lastAvailTextWidth;
 
   private void trimText (boolean force) {
@@ -166,7 +174,7 @@ public class DrawerItemView extends BaseView implements FactorAnimator.Target, A
       trimmedText = null;
       return;
     }
-    int availWidth = getMeasuredWidth() - textLeft;
+    int availWidth = getMeasuredWidth() - textLeft - xgramEndReserve;
     if (counter != null) {
       availWidth -= counter.getScaledWidth(xgramCounterEnd() + Screen.dp(8f));
     }

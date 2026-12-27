@@ -924,6 +924,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
       chat.updateLocale(forceText);
     }
     xgramRebindSnoozedRow(); // XGram Later: its texts in the new language
+    notifyLastItemChanged(); // XGram: "5 chats" as well
   }
 
   public TGChat getLastChat () {

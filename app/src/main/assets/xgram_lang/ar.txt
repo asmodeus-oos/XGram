@@ -213,7 +213,7 @@ XgramAllChats13Text	لا يراها أحد غيرك. من قائمة ⋮ في ا
 XgramAllChats1Text	رؤية آخر صورة أو فيديو أو GIF في المحادثة قبل فتحها
 XgramAllChats2	سطر أو سطران أو ثلاثة
 XgramAllChats2Text	السطر الواحد يتسع لأكبر عدد من المحادثات على الشاشة
-XgramAllChats3	سحب المحادثة لليمين
+XgramAllChats3	سحب المحادثة {r|لليمين|لليسار}
 XgramAllChats3Text	أرشفتها أو قراءتها أو تثبيتها أو كتمها أو حذفها
 XgramAllChats4	نظرة سريعة داخل محادثة
 XgramAllChats4Text	بالضغط المطوّل على صورتها. تبقى المعاينة مفتوحة ويمكن التمرير فيها
@@ -478,7 +478,7 @@ XgramAllStickers8Text	يتلاشى بعد ثانيتين
 XgramAllThemes	كل الأنماط ومحرر الأنماط
 XgramAllWide	الشاشات الكبيرة
 XgramAllWide1	عمودان
-XgramAllWide1Text	محادثاتك على اليمين، والمحادثة المفتوحة على اليسار
+XgramAllWide1Text	محادثاتك على {r|اليمين|اليسار}، والمحادثة المفتوحة على {r|اليسار|اليمين}
 XgramAllWide2	تقسيم من اختيارك
 XgramAllWide2Text	بسحب المقبض بين العمودين
 XgramAllWide3	شريط التنقل الجانبي
@@ -533,6 +533,7 @@ XgramAppSizeInfo	يصغّر XGram كله أو يكبّره: النصوص وال�
 XgramAppSizeRestartText	يُعاد تشغيل XGram بحجم %1$s.
 XgramAppearance	المظهر
 XgramAppearanceSummary	التصميم التعبيري والألوان والخط والأيقونات
+XgramArchiveHeader	الأرشيف
 XgramArchiveHidden	مخفي
 XgramArchiveHiddenSub	في هذا الحساب: يظهر بسحب قائمة المحادثات للأسفل
 XgramArchiveHiddenValue	مخفي (يظهر بالسحب للأسفل)
@@ -824,12 +825,12 @@ XgramChatOptionsSub	التشغيل والرسائل الصوتية والمرئ�
 XgramChatPreviewsSub	الضغط المطوّل على محادثة في أي قائمة للاطلاع عليها دون فتحها. يحتاج إليها خيار «الضغط المطوّل على محادثة».
 XgramChatStyle	شكل المحادثة
 XgramChatStyleSub	الخلفية والأحجام والفقاعات والصور الشخصية والوقت
-XgramChatSwipe	سحب المحادثة لليمين
+XgramChatSwipe	سحب المحادثة {r|لليمين|لليسار}
 XgramChatSwipeArchive	أرشفة
 XgramChatSwipeArchived	تمت أرشفة المحادثة
 XgramChatSwipeDelete	حذف
 XgramChatSwipeFolders	الانتقال إلى المجلد التالي
-XgramChatSwipeInfo	عند اختيار إجراء، لا يعود سحب المحادثة لليمين ينقل إلى المجلد أو التبويب التالي، بل يتم ذلك بالنقر عليه. ويبقى السحب لليسار للرجوع.
+XgramChatSwipeInfo	عند اختيار إجراء، لا يعود سحب المحادثة {r|لليمين|لليسار} ينقل إلى المجلد أو التبويب التالي، بل يتم ذلك بالنقر عليه. ويبقى السحب {r|لليسار|لليمين} للرجوع.
 XgramChatSwipeMute	كتم أو إلغاء الكتم
 XgramChatSwipePin	تثبيت أو إلغاء التثبيت
 XgramChatSwipeRead	تعليم كمقروء أو غير مقروء
@@ -1208,7 +1209,7 @@ XgramConfirmUnpinMessage	إلغاء تثبيت الرسالة؟
 XgramConfirmUnpinMessageText	ستُزال من الرسائل المثبتة.
 XgramConfirmUnpinMessagesText	ستُزال من الرسائل المثبتة.
 XgramConnectionStatusExpressive	يعرض التصميم التعبيري الحالة داخل التطبيق
-XgramConnectionStatusStart	الحالة على اليمين
+XgramConnectionStatusStart	الحالة على {r|اليمين|اليسار}
 XgramConnectionStatusStartSub	«جارٍ الاتصال…» في بداية السطر
 XgramContactsAllow	لا يستطيع XGram رؤية جهات اتصالك بعد. النقر هنا للسماح بالوصول إليها.
 XgramCopiedUserId	تم نسخ معرّف المستخدم
@@ -1780,7 +1781,7 @@ XgramGuideAll	كل ما يستطيع XGram فعله
 XgramGuideAllInfo	معظم الصفوف تفتح الميزة. والبقية توضح مكانها.
 XgramGuideBack	رجوع
 XgramGuideChats	محادثات مرتبة
-XgramGuideChats1	سحب المحادثة لليمين
+XgramGuideChats1	سحب المحادثة {r|لليمين|لليسار}
 XgramGuideChats1Text	للأرشفة أو التعليم كمقروءة أو التثبيت أو الكتم أو الحذف. واختيار الإجراء لك.
 XgramGuideChats2	خلف كلمة مرور
 XgramGuideChats2Text	يمكن إخفاء المحادثة من قائمتها. السحب للأسفل مرتين أعلى محادثاتك يفتح المحادثات المخفية.
@@ -1833,7 +1834,7 @@ XgramGuideSteps	%1$d {1|خطوة|خطوة|خطوة|خطوات|خطوة|خطوة}
 XgramGuideStepsOne	خطوة واحدة
 XgramGuideWide	متسع لاثنين
 XgramGuideWide1	جنبًا إلى جنب
-XgramGuideWide1Text	على جهاز لوحي أو هاتف مفتوح تبقى محادثاتك على اليمين والمحادثة المفتوحة على اليسار.
+XgramGuideWide1Text	على جهاز لوحي أو هاتف مفتوح تبقى محادثاتك على {r|اليمين|اليسار} والمحادثة المفتوحة على {r|اليسار|اليمين}.
 XgramGuideWide2	السحب والإفلات
 XgramGuideWide2Text	إفلات صور أو ملفات أو نص من تطبيق آخر فوق محادثة يرسلها. وبالضغط المطوّل على صورة مفتوحة يمكن سحبها إلى الخارج.
 XgramGuideWrite	كتابة أقل ومعنى أكثر
@@ -4268,7 +4269,7 @@ XgramTranslatingTo	الترجمة إلى %1$s
 XgramTranslation	الترجمة
 XgramTranslationSummary	الخدمة والترجمة التلقائية والأسلوب
 XgramTwoPane	التخطيط بعمودين
-XgramTwoPaneInfo	على جهاز لوحي أو هاتف مفتوح، تبقى قائمة المحادثات على اليمين وتُفتح المحادثات على اليسار.
+XgramTwoPaneInfo	على جهاز لوحي أو هاتف مفتوح، تبقى قائمة المحادثات على {r|اليمين|اليسار} وتُفتح المحادثات على {r|اليسار|اليمين}.
 XgramTwoPaneSub	الأجهزة اللوحية والهواتف المفتوحة
 XgramUnbanAction	إلغاء الحظر
 XgramUnbanInfo	المزالون: %1$s. يمكن إلغاء تحديد من يجب أن يبقى خارجًا. ومن يُلغى حظره يمكنه الانضمام مجددًا أو إضافته من جديد.
@@ -4565,7 +4566,7 @@ XgramWnSing	الغناء مع الأغنية
 XgramWnSingText	كلمات الأغاني بلغتك، مع طريقة نطقها.
 XgramWnStickers	ملصقات دون حزمتها
 XgramWnStickersText	ويمكن للوقت على الملصق الصغير أن يتلاشى.
-XgramWnSwipe	سحب المحادثة لليمين
+XgramWnSwipe	سحب المحادثة {r|لليمين|لليسار}
 XgramWnSwipeText	للأرشفة أو القراءة أو التثبيت أو الكتم أو الحذف. واختيار الإجراء لك.
 XgramWnTopics	المواضيع والمجتمعات
 XgramWnTopicsText	تحديد عدة مواضيع معًا، ورؤية المواضيع في البوتات أيضًا، وإدارة مجتمعات خاصة بك.

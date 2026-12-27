@@ -24,10 +24,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -37,7 +39,8 @@ import java.util.Set;
  * translation stays English.
  *
  * A word that goes with a number is written {1|файл|файла|файлов}: 1 is the number's place among the arguments, then the
- * forms in the order zero, one, two, few, many, other, only those the language has (Russian: one, few, many). Any thread.
+ * forms in the order zero, one, two, few, many, other, only those the language has (Russian: one, few, many). What depends
+ * on the side of the screen is {r|right to left|left to right}: Arabic can have either layout (Advanced). Any thread.
  */
 public final class XgramTranslations {
   private XgramTranslations () { }
@@ -47,6 +50,7 @@ public final class XgramTranslations {
   private static final class Table {
     final String packId, basePackId;
     final Map<String, String> texts;
+    volatile @Nullable Map<String, List<String>> names; // the names of each text, made when the search first asks
 
     Table (String packId, String basePackId, Map<String, String> texts) {
       this.packId = packId;
@@ -68,7 +72,61 @@ public final class XgramTranslations {
     if (t == null || !t.isFor(pack)) {
       t = load(pack);
     }
-    return t.texts.isEmpty() ? null : t.texts.get(name);
+    final String text = t.texts.isEmpty() ? null : t.texts.get(name);
+    return text != null && text.contains(SIDES) ? withSides(text) : text;
+  }
+
+  private static final String SIDES = "{r|";
+
+  private static String withSides (String text) {
+    final boolean rtl = Lang.rtl();
+    final StringBuilder b = new StringBuilder(text.length());
+    int from = 0, start;
+    while ((start = text.indexOf(SIDES, from)) != -1) {
+      final int end = text.indexOf('}', start), bar = text.indexOf('|', start + SIDES.length());
+      if (end == -1 || bar == -1 || bar > end) {
+        break;
+      }
+      b.append(text, from, start).append(text, rtl ? start + SIDES.length() : bar + 1, rtl ? bar : end);
+      from = end + 1;
+    }
+    return b.append(text, from, text.length()).toString();
+  }
+
+  /**
+   * The English of a text that is shown translated, for the settings search: who knows a setting by its English name finds
+   * it too. Several texts can read the same; then all of theirs. Empty: it isn't one of these translations.
+   */
+  public static @NonNull Set<String> englishOf (@NonNull String shown) {
+    final Table t = table;
+    if (t == null || t.texts.isEmpty()) {
+      return Collections.emptySet();
+    }
+    Map<String, List<String>> names = t.names;
+    if (names == null) {
+      names = new HashMap<>(8192);
+      for (Map.Entry<String, String> entry : t.texts.entrySet()) {
+        final String text = entry.getValue().contains(SIDES) ? withSides(entry.getValue()) : entry.getValue();
+        List<String> list = names.get(text);
+        if (list == null) {
+          names.put(text, list = new ArrayList<>(1));
+        }
+        list.add(entry.getKey());
+      }
+      t.names = names;
+    }
+    final List<String> found = names.get(shown);
+    if (found == null) {
+      return Collections.emptySet();
+    }
+    final Set<String> english = new HashSet<>();
+    for (String name : found) {
+      final int res = Lang.getStringResourceIdentifier(name);
+      if (res != 0) {
+        english.add(Lang.getBuiltinString(res));
+      }
+    }
+    return english;
   }
 
   private static synchronized Table load (TdApi.LanguagePackInfo pack) {
@@ -120,7 +178,7 @@ public final class XgramTranslations {
       while ((line = reader.readLine()) != null) {
         final int tab = line.indexOf('\t');
         if (tab > 0) {
-          final String text = line.substring(tab + 1);
+          final String text = Lang.brand(line.substring(tab + 1)); // as the English ones: "XGram keeps Reply"
           texts.put(line.substring(0, tab), text.indexOf('\\') == -1 ? text : text.replace("\\n", "\n"));
         }
       }

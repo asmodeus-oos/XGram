@@ -45,6 +45,8 @@ import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramColorSource
 import com.fahadali.xgram.appearance.XgramExpressive
+import org.thunderdog.challegram.core.Lang
+import org.thunderdog.challegram.unsorted.Settings
 
 /**
  * Material 3 Expressive theme of XGram's Compose pages: the wallpaper (dynamic) colors, dark or light as Telegram X's
@@ -80,7 +82,8 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
   val still = com.fahadali.xgram.appearance.XgramMotion.reduce()
   val motion = remember(still) { if (still) MotionScheme.standard() else MotionScheme.expressive() }
   // The default type scale in the app font (XgramFonts, read once per process: a change restarts the app)
-  val typography = remember { XgramFontFamilies.typography() }
+  val mixed = Settings.instance().languagePackInfo.isRtl && !Lang.rtl()
+  val typography = remember(mixed) { XgramFontFamilies.typography(mixed) }
   val shapes = remember { Shapes() }
   // Compose's own haptics (text selection handles, Material components) follow Haptic feedback too
   val platformHaptics = LocalHapticFeedback.current

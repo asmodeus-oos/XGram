@@ -155,7 +155,7 @@ fun ChatListPage() {
     }
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
-    header(R.string.Archive)
+    header(R.string.XgramArchiveHeader)
     group {
       // Telegram X's Hide from Chat List (the archive row's menu), per account: hidden, a pull down on the chat list shows
       // it (Telegram's "Swipe down for archive", XgramArchivePull)

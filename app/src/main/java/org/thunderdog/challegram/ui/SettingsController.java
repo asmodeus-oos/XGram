@@ -440,6 +440,7 @@ public class SettingsController extends ViewController<Void> implements
   }
 
   private @Nullable com.fahadali.xgram.compose.XgramSettingsHome xgramHomeParts;
+  private @Nullable com.fahadali.xgram.appearance.XgramSearchPillView xgramSearchPill;
   private int xgramScrolled;
 
   private com.fahadali.xgram.compose.XgramSettingsHome xgramHomeParts () {
@@ -1218,6 +1219,7 @@ public class SettingsController extends ViewController<Void> implements
         if (customViewType == XGRAM_TYPE_SEARCH_PILL) {
           com.fahadali.xgram.appearance.XgramSearchPillView pill = new com.fahadali.xgram.appearance.XgramSearchPillView(parent.getContext());
           pill.setId(R.id.btn_xgramSettingsSearch);
+          xgramSearchPill = pill;
           pill.setOnClickListener(v -> openXgramSearch());
           pill.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
           SettingsController.this.addThemeInvalidateListener(pill);
@@ -1355,6 +1357,9 @@ public class SettingsController extends ViewController<Void> implements
   public void handleLanguagePackEvent (int event, int arg1) {
     if (xgramHomeParts != null) {
       xgramHomeParts.refresh(); // XGram
+    }
+    if (xgramSearchPill != null) {
+      xgramSearchPill.updateText(); // XGram: "Search settings"
     }
     if (adapter != null) {
       switch (event) {

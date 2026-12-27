@@ -807,6 +807,7 @@ public class SettingHolder extends RecyclerView.ViewHolder {
                 // params.rightMargin = Screen.dp(10f);
                 togglerView.setLayoutParams(params);
                 wrap.addView(togglerView);
+                item.xgramSetEndReserve(Screen.dp(74f));
                 if (themeProvider != null) {
                   themeProvider.addThemeInvalidateListener(togglerView);
                 }

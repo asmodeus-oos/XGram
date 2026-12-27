@@ -289,7 +289,7 @@ XgramAllLook14	Цвет имени и профиля
 XgramAllLook14Text	Ваш, его видят и другие (для некоторых нужен Telegram Premium)
 XgramAllLook15	Виброотклик
 XgramAllLook15Text	Лёгкие щелчки под пальцем
-XgramAllLook16	Праздничное оформление
+XgramAllLook16	Праздничный вид
 XgramAllLook16Text	Снег и шапка в декабре, фейерверк в январе
 XgramAllLook1Text	Выберите один, а остальные XGram создаст из него
 XgramAllLook2	Material You
@@ -533,6 +533,7 @@ XgramAppSizeInfo	Делает весь XGram меньше или больше: �
 XgramAppSizeRestartText	XGram перезапустится с размером %1$s.
 XgramAppearance	Оформление
 XgramAppearanceSummary	Дизайн Expressive, цвета, шрифт, иконки
+XgramArchiveHeader	Архив
 XgramArchiveHidden	Скрыт
 XgramArchiveHiddenSub	В этом аккаунте: потяните список чатов вниз, чтобы показать архив
 XgramArchiveHiddenValue	Скрыт (потяните вниз)
@@ -783,7 +784,7 @@ XgramCardData	Данные
 XgramCardFolders	Папки
 XgramCardLanguage	Язык
 XgramCardNotifications	Уведомления
-XgramCardPrivacy	Конфиденциальность
+XgramCardPrivacy	Приватность
 XgramChannelForwardButton	Кнопка пересылки у постов каналов
 XgramChannelForwardButtonSub	Круглая кнопка рядом с каждым постом пересылает его без имени отправителя
 XgramChatActionsOrder	Порядок действий с чатом
@@ -798,7 +799,7 @@ XgramChatListBigText	Крупный текст
 XgramChatListBigTextOff	Только с тремя строками
 XgramChatListBigTextSub	Крупнее фото и текст в виде с тремя строками
 XgramChatListFoldersInfo	Показывает только основной список чатов. Папки не меняются и остаются на других устройствах.
-XgramChatListOneLine	Одна строка
+XgramChatListOneLine	Однострочный
 XgramChatListSummary	Вид, навигация, архив, долгое нажатие
 XgramChatListThumbs	Миниатюры фото
 XgramChatListThumbsSub	Маленькая картинка последнего фото или видео вместо значка
@@ -1981,7 +1982,7 @@ XgramHoldQuickSend	Недавнее по удержанию
 XgramHoldQuickSendInfo	Удерживайте скрепку, чтобы увидеть последние фото, или кнопку эмодзи, чтобы увидеть недавние стикеры. Наведите палец на нужное и отпустите, чтобы отправить, или задержите, чтобы сначала увидеть крупнее
 XgramHoldQuickSendPhotos	Недавние фото
 XgramHoldQuickSendStickers	Недавние стикеры
-XgramHoliday	Праздничное оформление
+XgramHoliday	Праздничный вид
 XgramHolidayPreview	Предпросмотр праздников
 XgramHolidayPreviewAfter	После праздников
 XgramHolidayPreviewInfo	XGram ведёт себя так, будто наступил этот день, пока вы его не закроете.

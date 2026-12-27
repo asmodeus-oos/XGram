@@ -2226,7 +2226,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           colors.append(OptionColor.NORMAL);
           icons.append(R.drawable.baseline_language_24);
 
-          CharSequence text = Strings.buildMarkdown(this, TD.findOrdinary(cloudStrings, Lang.getResourceEntryName(R.string.language_continueInLanguagePopupText), () -> Lang.getString(R.string.language_continueInLanguagePopupText)), null);
+          CharSequence text = Strings.buildMarkdown(this, Lang.brand(TD.findOrdinary(cloudStrings, Lang.getResourceEntryName(R.string.language_continueInLanguagePopupText), () -> Lang.getString(R.string.language_continueInLanguagePopupText))), null);
 
           xgramSheetOnce(); // XGram: stays a sheet with Compact popups (Appearance › Menus): it can't be dismissed by a touch outside
           PopupLayout popupLayout = showOptions(text, ids.get(), strings.get(), colors.get(), icons.get(), (itemView, id) -> {
@@ -2247,6 +2247,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           });
           if (popupLayout != null) {
             popupLayout.setDisableCancelOnTouchDown(true);
+            // XGram: closed without an answer is a no as well. Expressive's sheets have no Cancel, so it came back each time
+            popupLayout.setDismissListener(popup -> Settings.instance().setRecommendedLanguagePackId(languagePackId));
           }
           loadingLanguagePack = null;
         }
@@ -2802,6 +2804,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   @Override
   public void handleLanguagePackEvent (int event, int arg1) {
+    if (event == Lang.EVENT_PACK_CHANGED && !hasFolders() && defaultSectionItems != null) { // XGram: Chats and Calls in the new language
+      if (defaultMainItem != null) {
+        tdlib.listeners().removeTotalChatCounterListener(defaultCounterListener);
+        defaultMainItem = null;
+      }
+      defaultSectionItems = null;
+    }
     super.handleLanguagePackEvent(event, arg1);
     if (event == Lang.EVENT_PACK_CHANGED || event == Lang.EVENT_STRING_CHANGED) {
       // XGram M3E: the app bar title of the navigation rail (Chats, Calls) is a text title of getName(), not a tab

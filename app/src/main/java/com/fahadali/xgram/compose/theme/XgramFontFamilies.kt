@@ -20,6 +20,8 @@ import androidx.compose.ui.text.font.FontLoadingStrategy
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramOwnFonts
 import kotlin.math.roundToInt
@@ -60,48 +62,56 @@ object XgramFontFamilies {
   /** A font of your own before it is in use (Appearance > Text and icons). */
   fun own(family: XgramOwnFonts.Family): FontFamily = FontFamily(intArrayOf(400, 500, 700).map { OwnFont(family, FontWeight(it)) })
 
-  /** The default type scale in the font in use ([XgramFonts.current]): every style, the emphasized ones too. */
+  /**
+   * The default type scale in the font in use ([XgramFonts.current]): every style, the emphasized ones too.
+   * [mixed]: a language written from right to left in a layout from left to right (Telegram X's default for Arabic): each
+   * text reads in its own direction, so a full stop is at its end and names are in their place, but stays on the left.
+   */
   @JvmStatic
-  fun typography(): Typography {
-    val t = Typography()
+  fun typography(mixed: Boolean = false): Typography {
     val font = XgramFonts.current()
-    if (!XgramFonts.isOurs(font)) {
-      return t
+    val ours = XgramFonts.isOurs(font)
+    if (!ours && !mixed) {
+      return Typography()
     }
-    fun TextStyle.inFont() = copy(fontFamily = family(font, if (fontSize.isSp) fontSize.value else 0f))
-    return t.copy(
-      displayLarge = t.displayLarge.inFont(),
-      displayMedium = t.displayMedium.inFont(),
-      displaySmall = t.displaySmall.inFont(),
-      headlineLarge = t.headlineLarge.inFont(),
-      headlineMedium = t.headlineMedium.inFont(),
-      headlineSmall = t.headlineSmall.inFont(),
-      titleLarge = t.titleLarge.inFont(),
-      titleMedium = t.titleMedium.inFont(),
-      titleSmall = t.titleSmall.inFont(),
-      bodyLarge = t.bodyLarge.inFont(),
-      bodyMedium = t.bodyMedium.inFont(),
-      bodySmall = t.bodySmall.inFont(),
-      labelLarge = t.labelLarge.inFont(),
-      labelMedium = t.labelMedium.inFont(),
-      labelSmall = t.labelSmall.inFont(),
-      displayLargeEmphasized = t.displayLargeEmphasized.inFont(),
-      displayMediumEmphasized = t.displayMediumEmphasized.inFont(),
-      displaySmallEmphasized = t.displaySmallEmphasized.inFont(),
-      headlineLargeEmphasized = t.headlineLargeEmphasized.inFont(),
-      headlineMediumEmphasized = t.headlineMediumEmphasized.inFont(),
-      headlineSmallEmphasized = t.headlineSmallEmphasized.inFont(),
-      titleLargeEmphasized = t.titleLargeEmphasized.inFont(),
-      titleMediumEmphasized = t.titleMediumEmphasized.inFont(),
-      titleSmallEmphasized = t.titleSmallEmphasized.inFont(),
-      bodyLargeEmphasized = t.bodyLargeEmphasized.inFont(),
-      bodyMediumEmphasized = t.bodyMediumEmphasized.inFont(),
-      bodySmallEmphasized = t.bodySmallEmphasized.inFont(),
-      labelLargeEmphasized = t.labelLargeEmphasized.inFont(),
-      labelMediumEmphasized = t.labelMediumEmphasized.inFont(),
-      labelSmallEmphasized = t.labelSmallEmphasized.inFont()
-    )
+    return Typography().each {
+      val inFont = if (ours) copy(fontFamily = family(font, if (fontSize.isSp) fontSize.value else 0f)) else this
+      if (mixed) inFont.copy(textDirection = TextDirection.Content, textAlign = TextAlign.Left) else inFont
+    }
   }
+
+  private inline fun Typography.each(change: TextStyle.() -> TextStyle) = copy(
+    displayLarge = displayLarge.change(),
+    displayMedium = displayMedium.change(),
+    displaySmall = displaySmall.change(),
+    headlineLarge = headlineLarge.change(),
+    headlineMedium = headlineMedium.change(),
+    headlineSmall = headlineSmall.change(),
+    titleLarge = titleLarge.change(),
+    titleMedium = titleMedium.change(),
+    titleSmall = titleSmall.change(),
+    bodyLarge = bodyLarge.change(),
+    bodyMedium = bodyMedium.change(),
+    bodySmall = bodySmall.change(),
+    labelLarge = labelLarge.change(),
+    labelMedium = labelMedium.change(),
+    labelSmall = labelSmall.change(),
+    displayLargeEmphasized = displayLargeEmphasized.change(),
+    displayMediumEmphasized = displayMediumEmphasized.change(),
+    displaySmallEmphasized = displaySmallEmphasized.change(),
+    headlineLargeEmphasized = headlineLargeEmphasized.change(),
+    headlineMediumEmphasized = headlineMediumEmphasized.change(),
+    headlineSmallEmphasized = headlineSmallEmphasized.change(),
+    titleLargeEmphasized = titleLargeEmphasized.change(),
+    titleMediumEmphasized = titleMediumEmphasized.change(),
+    titleSmallEmphasized = titleSmallEmphasized.change(),
+    bodyLargeEmphasized = bodyLargeEmphasized.change(),
+    bodyMediumEmphasized = bodyMediumEmphasized.change(),
+    bodySmallEmphasized = bodySmallEmphasized.change(),
+    labelLargeEmphasized = labelLargeEmphasized.change(),
+    labelMediumEmphasized = labelMediumEmphasized.change(),
+    labelSmallEmphasized = labelSmallEmphasized.change()
+  )
 }
 
 /**

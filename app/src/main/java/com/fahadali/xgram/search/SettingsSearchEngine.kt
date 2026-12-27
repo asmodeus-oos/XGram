@@ -16,6 +16,7 @@ import com.fahadali.xgram.XgramComposeBridge
 import com.fahadali.xgram.XgramSearchHit
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
+import com.fahadali.xgram.XgramTranslations
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramR5Lists
 import org.thunderdog.challegram.R
@@ -466,6 +467,10 @@ object SettingsSearchEngine {
         val builtin = Lang.getBuiltinString(titleRes)
         if (builtin != null && builtin != title) {
           SettingsSearchEngine.words(builtin, set)
+        }
+      } else {
+        for (english in XgramTranslations.englishOf(title)) { // XGram's own rows know only the text they show
+          SettingsSearchEngine.words(english, set)
         }
       }
       for (res in kw) {

@@ -6346,6 +6346,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     Runnable act = () -> send(new TdApi.SetOption("language_pack_id", new TdApi.OptionValueString(languagePack.id)), (ok, error) -> ui().post(() -> {
       if (ok != null) {
         Lang.changeLanguage(languagePack);
+        if (!StringUtils.isEmpty(suggestedLanguagePackId)) {
+          Settings.instance().setRecommendedLanguagePackId(suggestedLanguagePackId); // XGram: a language was picked, don't ask about the phone's
+        }
         if (callback != null)
           callback.runWithBool(true);
       } else {

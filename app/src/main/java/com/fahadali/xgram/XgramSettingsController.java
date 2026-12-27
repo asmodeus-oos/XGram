@@ -1282,7 +1282,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items, navigation.toArray(new ListItem[0]));
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
-    items.add(header(R.string.Archive));
+    items.add(header(R.string.XgramArchiveHeader));
     addRows(items,
       link(R.id.btn_xgramArchiveMode, R.string.XgramArchiveMode), // pinned at the top or hidden (pull down), per account
       link(R.id.btn_archiveSettings, 0, R.string.ArchiveSettings, R.string.ArchiveSettingsDesc)

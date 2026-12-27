@@ -3078,7 +3078,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
   public void handleLanguagePackEvent (int event, int arg1) {
     updateNetworkStatus(tdlib.connectionState());
     if (chatsView != null) {
-      chatsView.updateLocale(Lang.hasDirectionChanged(event, arg1));
+      chatsView.updateLocale(event == Lang.EVENT_PACK_CHANGED || Lang.hasDirectionChanged(event, arg1)); // XGram: "Pinned message" and the like too
     }
   }
 

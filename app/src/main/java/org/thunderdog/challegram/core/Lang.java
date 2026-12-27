@@ -346,7 +346,7 @@ public class Lang {
   // XGram: built-in and cloud (translations.telegram.org) strings name Telegram X; show the app's own name.
   private static final String UPSTREAM_APP_NAME = "Telegram X";
 
-  private static String brand (String value) {
+  public static String brand (String value) {
     if (value == null || value.indexOf(UPSTREAM_APP_NAME) == -1 || UPSTREAM_APP_NAME.equals(BuildConfig.PROJECT_NAME)) {
       return value;
     }
