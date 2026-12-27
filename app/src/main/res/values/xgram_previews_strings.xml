@@ -65,4 +65,51 @@
   <!-- Stickers and emoji: the name of a sticker's pack -->
   <string name="XgramStickersPreview">Emoji, a sticker and a reaction with your choices</string>
   <string name="XgramPreviewPack">Happy ducks</string>
+  <!-- The menus' pages, the attach menu's tabs -->
+  <string name="XgramMenuPreview">The menu as it opens now</string>
+  <string name="XgramAttachTabsPreview">The attach menu with its tabs in your order</string>
+  <!-- Check In: %1$s is "15 min" -->
+  <string name="XgramCheckInPreview">A Check In and the alert it can send</string>
+  <string name="XgramPreviewGrace">Then %1$s to answer</string>
+  <string name="XgramPreviewAlert">No answer to the Check In. Is everything all right?</string>
+  <!-- Privacy and security: your profile as strangers and as your contacts see it -->
+  <string name="XgramPrivacyRulesPreview">Your profile, as strangers and as your contacts see it</string>
+  <string name="XgramPreviewStrangers">Strangers see</string>
+  <string name="XgramPreviewContacts">Contacts see</string>
+  <string name="XgramPreviewBio">By the lake, mostly</string>
+  <string name="XgramPrivacyDevicePreview">A protected chat and your profile on this phone</string>
+  <string name="XgramPreviewProtected">Protected chat</string>
+  <string name="XgramPreviewScreenshot">Screenshot</string>
+  <!-- Whether Android's suggestions may read the screen -->
+  <string name="XgramPreviewCapture">Screen reading</string>
+  <string name="XgramSecretChatsPreview">A secret chat with your choices</string>
+  <string name="XgramPreviewSecretShown">Emma: new secret message</string>
+  <string name="XgramPreviewSecretHidden">New message</string>
+  <string name="XgramPreviewKeyboardOff">The keyboard learns nothing</string>
+  <string name="XgramPreviewKeyboardOn">The keyboard learns your words</string>
+  <!-- Notifications and sounds -->
+  <string name="XgramNotificationsPreview">Notifications from a person, a group and a channel</string>
+  <string name="XgramNotifEventsPreview">What makes a sound or notifies you</string>
+  <string name="XgramPreviewJoined">is on Telegram now</string>
+  <string name="XgramPreviewScheduled">Your scheduled message was sent</string>
+  <string name="XgramPreviewStranger">Unknown number</string>
+  <string name="XgramNotifBadgePreview">XGram\'s icon with its number</string>
+  <string name="XgramPreviewMuted">Muted chats</string>
+  <string name="XgramNotifDeliveryPreview">The way of a notification to your phone</string>
+  <string name="XgramPreviewPhone">Your phone</string>
+  <string name="XgramPreviewFetched">XGram also looks by itself</string>
+  <string name="XgramCallsPreview">A call that comes in</string>
+  <string name="XgramPreviewRinging">is calling you</string>
+  <string name="XgramPreviewCallAsk">Call %1$s?</string>
+  <!-- Data and storage, Language, Chat folders -->
+  <string name="XgramDataPreview">What loads by itself on each connection</string>
+  <string name="XgramPreviewWifi">Wi-Fi</string>
+  <string name="XgramPreviewMobile">Mobile</string>
+  <string name="XgramPreviewRoaming">Roaming</string>
+  <string name="XgramLanguagePreview">A few of the app\'s words in this language</string>
+  <string name="XgramFoldersPreview">Your folder tabs with a chat under them</string>
+  <!-- Archive settings: chats a message comes to -->
+  <string name="XgramArchivePreview">Chats that stay in the archive or come back</string>
+  <string name="XgramPreviewUnmuted">Not muted, new message</string>
+  <string name="XgramPreviewInFolder">In a folder, new message</string>
 </resources>

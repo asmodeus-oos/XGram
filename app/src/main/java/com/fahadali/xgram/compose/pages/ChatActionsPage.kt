@@ -27,7 +27,7 @@ import org.thunderdog.challegram.R
  */
 @Composable
 fun ChatActionsPage() {
-  SettingsPage(title = str(R.string.XgramChatActionsOrder)) {
+  SettingsPage(title = str(R.string.XgramChatActionsOrder), pinnedHeight = MENU_PREVIEW, pinned = { ChatActionsPreview() }) {
     val keys = XgramChatActionsController.KEYS
 
     description(R.string.XgramChatActionsOrderInfo)

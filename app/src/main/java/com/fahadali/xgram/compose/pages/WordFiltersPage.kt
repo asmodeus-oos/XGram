@@ -25,7 +25,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun WordFiltersPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramWordFilters)) {
+  SettingsPage(title = str(R.string.XgramWordFilters), pinnedHeight = FILTERS_PREVIEW, pinned = { FiltersPreview() }) {
     header(R.string.XgramFilterWords)
     group {
       action(R.id.btn_xgramAddFilter, s(R.string.XgramAddFilter), icon = R.drawable.baseline_add_24) {

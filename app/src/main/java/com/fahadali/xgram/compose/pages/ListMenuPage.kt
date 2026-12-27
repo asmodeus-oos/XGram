@@ -25,7 +25,7 @@ import org.thunderdog.challegram.R
 /** The menu of a chat in the chat list, a profile's ⋮ menu or the attach sheet's tabs: what it shows and in what order. Holding an option in the menu itself does the same. */
 @Composable
 fun ListMenuPage(menu: XgramListMenu) {
-  SettingsPage(title = str(menu.title)) {
+  SettingsPage(title = str(menu.title), pinnedHeight = if (menu === XgramListMenu.ATTACH) ATTACH_TABS_PREVIEW else MENU_PREVIEW, pinned = { ListMenuPreview(menu) }) {
     // With Short menus off (Appearance) nothing is under More
     val canFold = menu.canFold && XgramSettingDeps.shortMenusReason() == 0
 

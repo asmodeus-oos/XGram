@@ -27,7 +27,7 @@ import org.thunderdog.challegram.R
  */
 @Composable
 fun ShareOptionsPage() {
-  SettingsPage(title = str(R.string.XgramShareOptions)) {
+  SettingsPage(title = str(R.string.XgramShareOptions), pinnedHeight = MENU_PREVIEW, pinned = { ShareOptionsPreview() }) {
     val keys = XgramShareOptionsController.KEYS
 
     description(R.string.XgramShareOptionsInfo)

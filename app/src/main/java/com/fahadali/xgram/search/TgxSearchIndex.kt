@@ -20,6 +20,8 @@ import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.ui.SettingsNotificationController
+import org.thunderdog.challegram.ui.SettingsPrivacyController
 import org.thunderdog.challegram.config.Config
 import org.thunderdog.challegram.config.Device
 import org.thunderdog.challegram.core.BiometricAuthentication
@@ -154,6 +156,13 @@ internal object TgxSearchIndex {
   private lateinit var networkUsage: TgxPage
   private lateinit var proxy: TgxPage
   private lateinit var privacy: TgxPage
+  private lateinit var privacyRules: TgxPage
+  private lateinit var privacyDevice: TgxPage
+  private lateinit var privacySecret: TgxPage
+  private lateinit var privacyAccount: TgxPage
+  private lateinit var notifEvents: TgxPage
+  private lateinit var notifBadge: TgxPage
+  private lateinit var notifDelivery: TgxPage
   private lateinit var blocked: TgxPage
   private lateinit var passcode: TgxPage
   private lateinit var themes: TgxPage
@@ -258,12 +267,23 @@ internal object TgxSearchIndex {
       "privacy", R.string.PrivacySettings, R.drawable.baseline_lock_24, settings, RowRef(R.id.btn_privacySettings),
       kw = kw(R.string.XgramSearchKwSecurity, R.string.XgramSearchKwPrivacyRule), open = push { TgxSearchOpen.privacy(it.context, it.tdlib) }
     )
+    fun part(key: String, title: Int, icon: Int, id: Int, which: Int) =
+      page(key, title, icon, privacy, RowRef(id), kw = kw(R.string.XgramSearchKwPrivacyRule), open = push { TgxSearchOpen.privacyPart(it.context, it.tdlib, which) })
+    privacyRules = part("privacyRules", R.string.XgramPrivacyRules, R.drawable.baseline_visibility_24, R.id.btn_xgramPrivacyRules, SettingsPrivacyController.PART_RULES)
+    privacyDevice = part("privacyDevice", R.string.XgramHeaderDevice, R.drawable.xgram_m3e_r4pre_device_phone_24, R.id.btn_xgramPrivacyDevice, SettingsPrivacyController.PART_DEVICE)
+    privacySecret = part("privacySecret", R.string.SecretChats, R.drawable.baseline_lock_24, R.id.btn_xgramPrivacySecret, SettingsPrivacyController.PART_SECRET)
+    privacyAccount = part("privacyAccount", R.string.XgramPrivacyAccount, R.drawable.baseline_perm_contact_calendar_24, R.id.btn_xgramPrivacyAccount, SettingsPrivacyController.PART_ACCOUNT)
+    fun section(key: String, title: Int, icon: Int, id: Int, which: Int) =
+      page(key, title, icon, notifications, RowRef(id), kw = kw(R.string.XgramSearchKwNotify), open = push { TgxSearchOpen.notificationSection(it.context, it.tdlib, which) })
+    notifEvents = section("notifEvents", R.string.XgramNotifEvents, R.drawable.baseline_volume_up_24, R.id.btn_xgramNotifEvents, SettingsNotificationController.Section.XGRAM_EVENTS)
+    notifBadge = section("notifBadge", R.string.BadgeCounter, R.drawable.baseline_apps_24, R.id.btn_xgramNotifBadge, SettingsNotificationController.Section.APP_BADGE)
+    notifDelivery = section("notifDelivery", R.string.XgramNotifDelivery, R.drawable.baseline_sync_24, R.id.btn_xgramNotifDelivery, SettingsNotificationController.Section.XGRAM_DELIVERY)
     websites = page(
       "websites", R.string.WebSessionsTitle, R.drawable.baseline_public_24, privacy, RowRef(R.id.btn_sessions),
       kw = kw(R.string.XgramSearchKwSessions, R.string.XgramSearchKwWebsites), open = push { TgxSearchOpen.websites(it.context, it.tdlib) }
     )
     blocked = page(
-      "blocked", R.string.BlockedSenders, R.drawable.baseline_remove_circle_24, privacy, RowRef(R.id.btn_blockedSenders),
+      "blocked", R.string.BlockedSenders, R.drawable.baseline_remove_circle_24, privacyRules, RowRef(R.id.btn_blockedSenders),
       kw = kw(R.string.XgramSearchKwBlocked), open = push { TgxSearchOpen.blocked(it.context, it.tdlib) }
     )
     val rules = TgxSearchOpen.privacyRules()
@@ -279,7 +299,7 @@ internal object TgxSearchIndex {
         else -> 0
       }
       rulePages[i] = page(
-        "rule/" + ruleKeys[i], TgxSearchOpen.privacyRuleName(setting), TgxSearchOpen.privacyRuleIcon(setting), privacy,
+        "rule/" + ruleKeys[i], TgxSearchOpen.privacyRuleName(setting), TgxSearchOpen.privacyRuleIcon(setting), privacyRules,
         RowRef(R.id.btn_privacyRule, longId = setting.getConstructor().toLong()),
         kw = if (extra != 0) kw(R.string.XgramSearchKwPrivacyRule, extra) else kw(R.string.XgramSearchKwPrivacyRule)
       ) { ctx ->
@@ -427,21 +447,21 @@ internal object TgxSearchIndex {
     entry(n, "notif/private", scopes[0]!!)
     entry(n, "notif/groups", scopes[1]!!)
     entry(n, "notif/channels", scopes[2]!!)
-    row(n, "notif/unifiedPush", R.string.XgramUnifiedPush, RowRef(R.id.btn_xgramUnifiedPush), kw = kw(R.string.XgramSearchKwPush))
-    row(n, "notif/fetchMissing", R.string.ForegroundSync, RowRef(R.id.btn_foregroundSync), kw = kw(R.string.XgramSearchKwPower),
+    row(notifDelivery, "notif/unifiedPush", R.string.XgramUnifiedPush, RowRef(R.id.btn_xgramUnifiedPush), kw = kw(R.string.XgramSearchKwPush))
+    row(notifDelivery, "notif/fetchMissing", R.string.ForegroundSync, RowRef(R.id.btn_foregroundSync), kw = kw(R.string.XgramSearchKwPower),
       visible = { !Config.FOREGROUND_SYNC_ALWAYS_ENABLED })
-    row(n, "notif/inChatSounds", R.string.InChatSound, RowRef(R.id.btn_inApp_chatSounds))
-    row(n, "notif/newContacts", R.string.EventNewContact2, RowRef(R.id.btn_events_contactJoined), kw = kw(R.string.XgramSearchKwContacts))
-    row(n, "notif/scheduled", R.string.EventScheduledMessage, RowRef(R.id.btn_events_sentScheduled))
-    row(n, "notif/archiveMute", R.string.ArchiveNonContacts, RowRef(R.id.btn_archiveMuteNonContacts), group = R.string.UnknownChats,
+    row(notifEvents, "notif/inChatSounds", R.string.InChatSound, RowRef(R.id.btn_inApp_chatSounds))
+    row(notifEvents, "notif/newContacts", R.string.EventNewContact2, RowRef(R.id.btn_events_contactJoined), kw = kw(R.string.XgramSearchKwContacts))
+    row(notifEvents, "notif/scheduled", R.string.EventScheduledMessage, RowRef(R.id.btn_events_sentScheduled))
+    row(notifEvents, "notif/archiveMute", R.string.ArchiveNonContacts, RowRef(R.id.btn_archiveMuteNonContacts), group = R.string.UnknownChats,
       kw = kw(R.string.XgramSearchKwArchive), visible = { it.tdlib.autoArchiveAvailable() })
-    row(n, "notif/silenceNonContacts", R.string.MuteNonContacts, RowRef(R.id.btn_silenceNonContacts), group = R.string.UnknownChats)
-    row(n, "notif/badgeMuted", R.string.BadgeCounterMuted, RowRef(R.id.btn_appBadgeCountMuted), group = R.string.BadgeCounter, kw = kw(R.string.XgramSearchKwBadge))
-    row(n, "notif/badgeArchived", R.string.BadgeCounterArchive, RowRef(R.id.btn_appBadgeCountArchive), group = R.string.BadgeCounter, kw = kw(R.string.XgramSearchKwBadge))
-    row(n, "notif/badgeMessages", R.string.BadgeCounterMessages, RowRef(R.id.btn_appBadgeCountMessages), group = R.string.BadgeCounter, kw = kw(R.string.XgramSearchKwBadge))
-    row(n, "notif/merge", R.string.NotificationMerge, RowRef(R.id.btn_mergeCategories), group = R.string.NotificationAdvanced)
+    row(notifEvents, "notif/silenceNonContacts", R.string.MuteNonContacts, RowRef(R.id.btn_silenceNonContacts), group = R.string.UnknownChats)
+    row(notifBadge, "notif/badgeMuted", R.string.BadgeCounterMuted, RowRef(R.id.btn_appBadgeCountMuted), kw = kw(R.string.XgramSearchKwBadge))
+    row(notifBadge, "notif/badgeArchived", R.string.BadgeCounterArchive, RowRef(R.id.btn_appBadgeCountArchive), kw = kw(R.string.XgramSearchKwBadge))
+    row(notifBadge, "notif/badgeMessages", R.string.BadgeCounterMessages, RowRef(R.id.btn_appBadgeCountMessages), kw = kw(R.string.XgramSearchKwBadge))
+    row(notifDelivery, "notif/merge", R.string.NotificationMerge, RowRef(R.id.btn_mergeCategories), group = R.string.NotificationAdvanced)
     // Replaced by the error row while notifications are blocked
-    row(n, "notif/system", R.string.SystemNotificationSettings, RowRef(R.id.btn_showAdvanced, stringRes = R.string.SystemNotificationSettings),
+    row(notifDelivery, "notif/system", R.string.SystemNotificationSettings, RowRef(R.id.btn_showAdvanced, stringRes = R.string.SystemNotificationSettings),
       group = R.string.NotificationAdvanced, kw = kw(R.string.XgramSearchKwSystem), soft = true)
 
     val c = calls
@@ -554,38 +574,38 @@ internal object TgxSearchIndex {
     row(p, "privacy/hiddenChatsFinger", R.string.XgramHiddenChatsFinger, RowRef(R.id.btn_xgramHiddenChatsFinger), R.drawable.baseline_eye_off_24,
       visible = { com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(it.tdlib) })
     // XGram's This device (from its Ghost mode page) with Telegram X's switches for restricted content (from Interface)
-    row(p, "privacy/allowScreenshots", R.string.XgramAllowScreenshots, RowRef(R.id.btn_xgramAllowScreenshots), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/allowScreenshots", R.string.XgramAllowScreenshots, RowRef(R.id.btn_xgramAllowScreenshots),
       kw = kw(R.string.XgramSearchKwScreenshot))
-    row(p, "privacy/allowSaving", R.string.XgramSaveProtected, RowRef(R.id.btn_xgramSaveProtected), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/allowSaving", R.string.XgramSaveProtected, RowRef(R.id.btn_xgramSaveProtected),
       kw = kw(R.string.XgramSearchKwScreenshot, R.string.XgramSearchKwExportProtected))
-    row(p, "privacy/hidePhone", R.string.XgramHidePhone, RowRef(R.id.btn_xgramHidePhone), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/hidePhone", R.string.XgramHidePhone, RowRef(R.id.btn_xgramHidePhone),
       kw = kw(R.string.XgramSearchKwPhone, R.string.XgramSearchKwScreenshot))
-    row(p, "privacy/contentCapture", R.string.XgramBlockContentCapture, RowRef(R.id.btn_xgramBlockContentCapture), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/contentCapture", R.string.XgramBlockContentCapture, RowRef(R.id.btn_xgramBlockContentCapture),
       kw = kw(R.string.XgramSearchKwScreenshot))
-    row(p, "privacy/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent),
       kw = kw(R.string.XgramSearchKwSensitive),
       visible = { it.tdlib.canIgnoreSensitiveContentRestriction() && (TgxSearchOpen.sideLoaded() || it.tdlib.ignoreSensitiveContentRestrictions()) })
-    row(p, "privacy/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions), group = R.string.XgramHeaderDevice,
+    row(privacyDevice, "privacy/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions),
       kw = kw(R.string.XgramSearchKwSensitive), visible = { TgxSearchOpen.sideLoaded() || !Settings.instance().needRestrictContent() })
-    entry(p, "privacy/blocked", blocked, group = R.string.PrivacyTitle)
+    entry(privacyRules, "privacy/blocked", blocked)
     for (i in rulePages.indices) {
-      entry(p, "privacy/rule/" + ruleKeys[i], rulePages[i]!!, group = R.string.PrivacyTitle)
+      entry(privacyRules, "privacy/rule/" + ruleKeys[i], rulePages[i]!!)
     }
-    row(p, "privacy/newChats", R.string.PrivacyMessagePreview, RowRef(R.id.btn_newChatsPrivacy), R.drawable.baseline_chat_bubble_24,
-      group = R.string.PrivacyTitle, kw = kw(R.string.XgramSearchKwNewChats))
-    row(p, "privacy/suggestContacts", R.string.SuggestContacts, RowRef(R.id.btn_suggestContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
-    row(p, "privacy/deleteSynced", R.string.SyncContactsDelete, RowRef(R.id.btn_resetContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
-    row(p, "privacy/syncContacts", R.string.SyncContacts, RowRef(R.id.btn_syncContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
-    row(p, "privacy/payments", R.string.PrivacyPaymentsClear, RowRef(R.id.btn_clearPaymentAndShipping), group = R.string.PrivacyBots, kw = kw(R.string.XgramSearchKwPayments))
-    row(p, "privacy/secretPreviews", R.string.SecretWebPage, RowRef(R.id.btn_secretLinkPreviews), group = R.string.SecretChats, kw = kw(R.string.XgramSearchKwSecret))
-    row(p, "privacy/hideSecret", R.string.HideSecret, RowRef(R.id.btn_hideSecretChats), group = R.string.SecretChats, kw = kw(R.string.XgramSearchKwSecret))
-    row(p, "privacy/incognitoKeyboard", R.string.IncognitoKeyboard, RowRef(R.id.btn_incognitoMode), group = R.string.SecretChats, kw = kw(R.string.XgramSearchKwKeyboard))
-    row(p, "privacy/mapProvider", R.string.MapPreviewProvider, RowRef(R.id.btn_mapProvider), group = R.string.SecretChats, kw = kw(R.string.XgramSearchKwMaps))
-    row(p, "privacy/drafts", R.string.PrivacyDeleteCloudDrafts, RowRef(R.id.btn_clearAllDrafts), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwDrafts))
-    row(p, "privacy/accountTtl", R.string.DeleteAccountIfAwayFor2, RowRef(R.id.btn_accountTTL), group = R.string.PrivacyAdvanced,
+    row(privacyRules, "privacy/newChats", R.string.PrivacyMessagePreview, RowRef(R.id.btn_newChatsPrivacy), R.drawable.baseline_chat_bubble_24,
+      kw = kw(R.string.XgramSearchKwNewChats))
+    row(privacyAccount, "privacy/suggestContacts", R.string.SuggestContacts, RowRef(R.id.btn_suggestContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
+    row(privacyAccount, "privacy/deleteSynced", R.string.SyncContactsDelete, RowRef(R.id.btn_resetContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
+    row(privacyAccount, "privacy/syncContacts", R.string.SyncContacts, RowRef(R.id.btn_syncContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
+    row(privacyAccount, "privacy/payments", R.string.PrivacyPaymentsClear, RowRef(R.id.btn_clearPaymentAndShipping), group = R.string.PrivacyBots, kw = kw(R.string.XgramSearchKwPayments))
+    row(privacySecret, "privacy/secretPreviews", R.string.SecretWebPage, RowRef(R.id.btn_secretLinkPreviews), kw = kw(R.string.XgramSearchKwSecret))
+    row(privacySecret, "privacy/hideSecret", R.string.HideSecret, RowRef(R.id.btn_hideSecretChats), kw = kw(R.string.XgramSearchKwSecret))
+    row(privacySecret, "privacy/incognitoKeyboard", R.string.IncognitoKeyboard, RowRef(R.id.btn_incognitoMode), kw = kw(R.string.XgramSearchKwKeyboard))
+    row(privacySecret, "privacy/mapProvider", R.string.MapPreviewProvider, RowRef(R.id.btn_mapProvider), kw = kw(R.string.XgramSearchKwMaps))
+    row(privacyAccount, "privacy/drafts", R.string.PrivacyDeleteCloudDrafts, RowRef(R.id.btn_clearAllDrafts), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwDrafts))
+    row(privacyAccount, "privacy/accountTtl", R.string.DeleteAccountIfAwayFor2, RowRef(R.id.btn_accountTTL), group = R.string.PrivacyAdvanced,
       kw = kw(R.string.XgramSearchKwAccount, R.string.XgramSearchKwSelfDestruct))
     // Destructive: pointed at, never run
-    row(p, "privacy/deleteAccount", R.string.DeleteMyAccount, RowRef(R.id.btn_deleteAccount), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwAccount))
+    row(privacyAccount, "privacy/deleteAccount", R.string.DeleteMyAccount, RowRef(R.id.btn_deleteAccount), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwAccount))
 
     // On the rule pages
     val status = rulePages[0]!!

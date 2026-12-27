@@ -164,6 +164,20 @@ public final class TgxSearchOpen {
     return new SettingsPrivacyController(context, tdlib);
   }
 
+  /** One of Privacy and security's own pages: SettingsPrivacyController.PART_. */
+  public static ViewController<?> privacyPart (Context context, Tdlib tdlib, int part) {
+    SettingsPrivacyController c = new SettingsPrivacyController(context, tdlib);
+    c.setArguments(new SettingsPrivacyController.Args(part));
+    return c;
+  }
+
+  /** One of Notifications and sounds' own pages: SettingsNotificationController.Section. */
+  public static ViewController<?> notificationSection (Context context, Tdlib tdlib, int section) {
+    SettingsNotificationController c = new SettingsNotificationController(context, tdlib);
+    c.setArguments(new SettingsNotificationController.Args(section, 0));
+    return c;
+  }
+
   /** The privacy rules in the order of the privacy page. */
   public static TdApi.UserPrivacySetting[] privacyRules () {
     return new TdApi.UserPrivacySetting[] {

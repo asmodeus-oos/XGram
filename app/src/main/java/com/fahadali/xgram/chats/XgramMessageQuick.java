@@ -35,7 +35,7 @@ public final class XgramMessageQuick {
   private static final int MIN_BUTTONS = 2;
 
   /** Whether the option goes in the row. {@code hasCopy}: the message has text to copy; without, its link is what there is to copy. */
-  static boolean isButton (int id, boolean hasCopy) {
+  public static boolean isButton (int id, boolean hasCopy) { // public: also for the picture on the Message menu page
     return id == R.id.btn_messageReply || id == R.id.btn_messageShare || id == R.id.btn_messageEdit ||
       id == R.id.btn_messagePin || id == R.id.btn_messageUnpin || id == R.id.btn_messageCopy || id == R.id.btn_copyTranslation ||
       (id == R.id.btn_messageCopyLink && !hasCopy);

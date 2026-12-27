@@ -54,6 +54,11 @@ public class SettingsArchiveChatListController extends RecyclerViewController<Vo
   }
 
   private TdApi.ArchiveChatListSettings archiveChatListSettings;
+
+  /** XGram: for the picture on top; null until it is loaded. */
+  public TdApi.ArchiveChatListSettings xgramArchiveSettings () {
+    return archiveChatListSettings;
+  }
   private TdApi.Error error;
 
   private SettingsAdapter adapter;

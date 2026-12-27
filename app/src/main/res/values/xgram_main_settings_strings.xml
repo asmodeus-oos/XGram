@@ -13,6 +13,19 @@
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
   <!-- Chats and messages: its own pages, linked at the top (with Voice to text, xgram_speech_strings.xml) -->
+  <!-- Privacy and security: its pages (who can see and reach you, This device, Secret chats, contacts and account) -->
+  <item type="id" name="btn_xgramPrivacyRules" />
+  <item type="id" name="btn_xgramPrivacyDevice" />
+  <item type="id" name="btn_xgramPrivacySecret" />
+  <item type="id" name="btn_xgramPrivacyAccount" />
+  <string name="XgramPrivacyRules">Who can see and reach you</string>
+  <string name="XgramPrivacyAccount">Contacts and account</string>
+  <!-- Notifications and sounds: its pages -->
+  <item type="id" name="btn_xgramNotifEvents" />
+  <item type="id" name="btn_xgramNotifBadge" />
+  <item type="id" name="btn_xgramNotifDelivery" />
+  <string name="XgramNotifEvents">Sounds and events</string>
+  <string name="XgramNotifDelivery">How notifications arrive</string>
   <item type="id" name="btn_xgramChatMenus" />
   <item type="id" name="btn_xgramGroupsProfiles" />
   <string name="XgramChatMenus">Chat menus</string>

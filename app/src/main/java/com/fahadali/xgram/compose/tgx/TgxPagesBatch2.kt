@@ -11,6 +11,16 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.CallsPreview
+import com.fahadali.xgram.compose.pages.CALLS_PREVIEW
+import com.fahadali.xgram.compose.pages.NotificationDeliveryPreview
+import com.fahadali.xgram.compose.pages.NOTIF_DELIVERY_PREVIEW
+import com.fahadali.xgram.compose.pages.NotificationBadgePreview
+import com.fahadali.xgram.compose.pages.NOTIF_BADGE_PREVIEW
+import com.fahadali.xgram.compose.pages.NotificationEventsPreview
+import com.fahadali.xgram.compose.pages.NOTIF_EVENTS_PREVIEW
+import com.fahadali.xgram.compose.pages.NotificationsPreview
+import com.fahadali.xgram.compose.pages.NOTIFICATIONS_PREVIEW
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -190,6 +200,15 @@ internal object TgxPagesBatch2 {
    * Values Telegram X writes in red (notifications blocked by Android, importance "None") are red in the core.
    */
   private object Notifications : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture? = when ((c as? SettingsNotificationController)?.xgramSection()) {
+      SettingsNotificationController.Section.DEFAULT -> TgxPicture(NOTIFICATIONS_PREVIEW) { NotificationsPreview() }
+      SettingsNotificationController.Section.XGRAM_EVENTS -> TgxPicture(NOTIF_EVENTS_PREVIEW) { NotificationEventsPreview() }
+      SettingsNotificationController.Section.APP_BADGE -> TgxPicture(NOTIF_BADGE_PREVIEW) { NotificationBadgePreview() }
+      SettingsNotificationController.Section.XGRAM_DELIVERY -> TgxPicture(NOTIF_DELIVERY_PREVIEW) { NotificationDeliveryPreview() }
+      SettingsNotificationController.Section.CALLS -> TgxPicture(CALLS_PREVIEW) { CallsPreview() }
+      else -> null // one chat's, or a kind of chat's
+    }
+
     override fun kind(item: ListItem, view: View): TgxRowKind? {
       val id = item.id
       if ((id == R.id.btn_notifications_led || id == R.id.btn_customChat_led) && view is SettingView &&

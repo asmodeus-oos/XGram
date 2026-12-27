@@ -1,0 +1,227 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.pages
+
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.Appear
+import com.fahadali.xgram.compose.ui.PersonAvatar
+import com.fahadali.xgram.compose.ui.Picture
+import com.fahadali.xgram.compose.ui.bubbleShape
+import com.fahadali.xgram.compose.ui.chatBrush
+import com.fahadali.xgram.compose.ui.from
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
+import com.fahadali.xgram.compose.ui.tgxIcon
+import org.thunderdog.challegram.R
+import org.thunderdog.challegram.unsorted.Settings
+
+internal val NOTIFICATIONS_PREVIEW = 226.dp
+internal val NOTIF_EVENTS_PREVIEW = 236.dp
+internal val NOTIF_BADGE_PREVIEW = 150.dp
+internal val NOTIF_DELIVERY_PREVIEW = 168.dp
+internal val CALLS_PREVIEW = 184.dp
+
+/** A notification as Android shows it. */
+@Composable
+private fun Card(title: String, text: String, @DrawableRes icon: Int, id: Int, isOn: Boolean, @DrawableRes mark: Int = 0) {
+  val scheme = MaterialTheme.colorScheme
+  val shown by animateFloatAsState(if (isOn) 1f else .45f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramNotice")
+  Row(
+    Modifier.fillMaxWidth().alpha(shown).from(id, RoundedCornerShape(20.dp)).background(scheme.surface).height(54.dp).padding(horizontal = 12.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Box(Modifier.size(34.dp).background(if (isOn) scheme.primary else scheme.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, tint = if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+    }
+    Column(Modifier.weight(1f)) {
+      Text(title, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(text, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    val end = if (!isOn) R.drawable.baseline_notifications_off_24 else mark
+    if (end != 0) Icon(tgxIcon(end), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+  }
+}
+
+/** A message from a person, a group and a channel: the ones that are off stay silent. */
+@Composable
+internal fun NotificationsPreview() {
+  settingsVersion()
+  val tdlib = LocalXgramHost.current.tdlib
+  val notifications = tdlib.notifications()
+  Picture(NOTIFICATIONS_PREVIEW, s(R.string.XgramNotificationsPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
+      Card(s(R.string.XgramTextIconsName1), s(R.string.XgramPreviewAsk), R.drawable.baseline_person_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopePrivate()) == 0)
+      Card(s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), R.drawable.baseline_group_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopeGroup()) == 0)
+      Card(s(R.string.XgramPreviewChannel), s(R.string.XgramPreviewPost), R.drawable.baseline_bullhorn_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopeChannel()) == 0)
+    }
+  }
+}
+
+/** The sound in an open chat, and what else tells you something. */
+@Composable
+internal fun NotificationEventsPreview() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val controller = LocalXgramHost.current.controller as? org.thunderdog.challegram.ui.SettingsNotificationController
+  Picture(NOTIF_EVENTS_PREVIEW, s(R.string.XgramNotifEventsPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
+      val hasSound = controller?.xgramIsOn(R.id.btn_inApp_chatSounds) ?: true
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(s(R.string.XgramPreviewAsk), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, modifier = Modifier.background(scheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 8.dp))
+        Icon(tgxIcon(if (hasSound) R.drawable.baseline_volume_up_24 else R.drawable.baseline_notifications_off_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.from(R.id.btn_inApp_chatSounds, CircleShape).size(22.dp))
+      }
+      Card("Leo", s(R.string.XgramPreviewJoined), R.drawable.baseline_person_add_24, R.id.btn_events_contactJoined, controller?.xgramIsOn(R.id.btn_events_contactJoined) ?: true)
+      Card(s(R.string.XgramTextIconsName1), s(R.string.XgramPreviewScheduled), R.drawable.baseline_schedule_24, R.id.btn_events_sentScheduled, controller?.xgramIsOn(R.id.btn_events_sentScheduled) ?: true)
+      Card(s(R.string.XgramPreviewStranger), s(R.string.XgramPreviewBlocked), R.drawable.baseline_help_24, R.id.btn_silenceNonContacts, !(controller?.xgramIsOn(R.id.btn_silenceNonContacts) ?: false))
+    }
+  }
+}
+
+/** XGram's icon on the home screen with what its number counts: two chats, three muted ones, one in the archive; or their messages. */
+@Composable
+internal fun NotificationBadgePreview() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val flags = Settings.instance().badgeFlags
+  val hasMuted = flags and Settings.BADGE_FLAG_MUTED != 0
+  val hasArchived = flags and Settings.BADGE_FLAG_ARCHIVED != 0
+  val isMessages = flags and Settings.BADGE_FLAG_MESSAGES != 0
+  val count = (if (isMessages) 7 else 2) + (if (hasMuted) (if (isMessages) 24 else 3) else 0) + (if (hasArchived) (if (isMessages) 4 else 1) else 0)
+  Picture(NOTIF_BADGE_PREVIEW, s(R.string.XgramNotifBadgePreview)) {
+    Row(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(26.dp)) {
+      Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(72.dp).background(scheme.primary, RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(R.drawable.deproko_baseline_send_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(36.dp))
+        }
+        Box(Modifier.align(Alignment.TopEnd).height(28.dp).background(scheme.error, CircleShape).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
+          Text("$count", style = MaterialTheme.typography.labelLarge, color = scheme.onError, maxLines = 1)
+        }
+      }
+      Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Counted(true, s(R.string.Chats), if (isMessages) 7 else 2, R.id.btn_appBadgeCountMessages)
+        Counted(hasMuted, s(R.string.XgramPreviewMuted), if (isMessages) 24 else 3, R.id.btn_appBadgeCountMuted)
+        Counted(hasArchived, s(R.string.ArchiveTitle), if (isMessages) 4 else 1, R.id.btn_appBadgeCountArchive)
+      }
+    }
+  }
+}
+
+@Composable
+private fun Counted(isOn: Boolean, text: String, count: Int, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  val shown by animateFloatAsState(if (isOn) 1f else .4f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramCounted")
+  Row(Modifier.alpha(shown).from(id, CircleShape).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    Box(Modifier.background(if (isOn) scheme.primary else scheme.outline, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp)) { Text("$count", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1) }
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+/** The way of a notification: Telegram, who brings it, your phone. */
+@Composable
+internal fun NotificationDeliveryPreview() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val controller = LocalXgramHost.current.controller as? org.thunderdog.challegram.ui.SettingsNotificationController
+  val isUnified = XgramSettings.instance().unifiedPush()
+  val isFetched = controller?.xgramIsOn(R.id.btn_foregroundSync) ?: false
+  Picture(NOTIF_DELIVERY_PREVIEW, s(R.string.XgramNotifDeliveryPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Stop(R.drawable.baseline_cloud_24, "Telegram", 0)
+        Way()
+        Stop(if (isUnified) R.drawable.baseline_sync_24 else R.drawable.baseline_notifications_active_24, if (isUnified) "UnifiedPush" else "Google", R.id.btn_xgramUnifiedPush)
+        Way()
+        Stop(R.drawable.xgram_m3e_r4pre_device_phone_24, s(R.string.XgramPreviewPhone), 0)
+      }
+      Appear(isFetched, Modifier.align(Alignment.CenterHorizontally)) {
+        Row(Modifier.from(R.id.btn_foregroundSync, CircleShape).background(scheme.surface).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+          Icon(tgxIcon(R.drawable.baseline_sync_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(16.dp))
+          Text(s(R.string.XgramPreviewFetched), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Stop(@DrawableRes icon: Int, name: String, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Column(Modifier.from(id, RoundedCornerShape(18.dp)).width(78.dp).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Box(Modifier.size(50.dp).background(if (id != 0) scheme.primary else scheme.surface, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, tint = if (id != 0) scheme.onPrimary else scheme.primary, modifier = Modifier.size(25.dp))
+    }
+    Text(name, style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+@Composable
+private fun RowScope.Way() {
+  val scheme = MaterialTheme.colorScheme
+  Row(Modifier.weight(1f).padding(bottom = 22.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+    repeat(4) { Box(Modifier.size(5.dp).background(scheme.primary.copy(alpha = .35f + it * .2f), CircleShape)) }
+  }
+}
+
+/** A call that comes in, and the question before one goes out. */
+@Composable
+internal fun CallsPreview() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  Picture(CALLS_PREVIEW, s(R.string.XgramCallsPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+      Row(Modifier.fillMaxWidth().background(scheme.surface, RoundedCornerShape(24.dp)).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        PersonAvatar(44.dp)
+        Column(Modifier.weight(1f)) {
+          Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1)
+          Text(s(R.string.XgramPreviewRinging), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        for ((color, tint) in listOf(scheme.error to scheme.onError, scheme.primary to scheme.onPrimary)) {
+          Box(Modifier.size(42.dp).background(color, CircleShape), contentAlignment = Alignment.Center) { Icon(tgxIcon(R.drawable.baseline_call_24), contentDescription = null, tint = tint, modifier = Modifier.size(21.dp)) }
+        }
+      }
+      Appear(Settings.instance().needOutboundCallsPrompt(), Modifier.align(Alignment.End)) {
+        Row(Modifier.from(R.id.btn_confirmCalls, RoundedCornerShape(20.dp)).background(scheme.surfaceContainerHigh).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          Text(s(R.string.XgramPreviewCallAsk, s(R.string.XgramTextIconsName1)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1)
+          Text(s(R.string.Call), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimary, maxLines = 1, modifier = Modifier.background(scheme.primary, CircleShape).padding(horizontal = 16.dp, vertical = 7.dp))
+        }
+      }
+    }
+  }
+}

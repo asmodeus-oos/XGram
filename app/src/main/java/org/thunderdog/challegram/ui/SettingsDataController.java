@@ -119,6 +119,11 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
     }
   }
 
+  /** XGram: Network usage, which has no picture on top (compose.tgx.TgxComposePages). */
+  public boolean xgramIsStatistics () {
+    return mode == MODE_STATISTICS;
+  }
+
   private int mode;
 
   private static final int MODE_NONE = 0;

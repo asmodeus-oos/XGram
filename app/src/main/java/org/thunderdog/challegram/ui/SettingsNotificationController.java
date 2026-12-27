@@ -216,6 +216,10 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
           return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.BadgeCounter); // XGram M3E: page titles in sentence case, as their rows
         case Section.CALLS:
           return Lang.getString(R.string.Calls);
+        case Section.XGRAM_EVENTS:
+          return Lang.getString(R.string.XgramNotifEvents);
+        case Section.XGRAM_DELIVERY:
+          return Lang.getString(R.string.XgramNotifDelivery);
         case Section.DEFAULT:
         default:
           throw new IllegalStateException(Integer.toString(specificSection));
@@ -242,6 +246,27 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
   private ArrayList<RingtoneItem> voiceRingtones;
   private @Nullable RunnableData<Uri> pendingCallRingtonePicker;
 
+  /** XGram: the section this page shows, for its picture; -1: a chat's or a kind of chat's notifications. */
+  public int xgramSection () {
+    return customChatId != 0 || scope != null ? -1 : specificSection;
+  }
+
+  /** XGram: whether a switch of this page is on now, for its picture. */
+  public boolean xgramIsOn (int id) {
+    if (id == R.id.btn_inApp_chatSounds) {
+      return tdlib.notifications().areInAppChatSoundsEnabled();
+    } else if (id == R.id.btn_events_contactJoined) {
+      return !tdlib.disableContactRegisteredNotifications(false);
+    } else if (id == R.id.btn_events_sentScheduled) {
+      return !tdlib.areSentScheduledMessageNotificationsDisabled();
+    } else if (id == R.id.btn_silenceNonContacts) {
+      return tdlib.settings().needMuteNonContacts();
+    } else if (id == R.id.btn_foregroundSync) {
+      return !Config.FOREGROUND_SYNC_ALWAYS_ENABLED && Settings.instance().getNewSetting(Settings.SETTING_FLAG_FOREGROUND_SERVICE_ENABLED);
+    }
+    return false;
+  }
+
   private long customChatId, callChatId;
   private boolean customHasMore, callHasMore;
   private TdApi.NotificationSettingsScope scope;
@@ -249,10 +274,11 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
 
   @Retention(RetentionPolicy.SOURCE)
   @IntDef({
-    Section.DEFAULT, Section.APP_BADGE, Section.CALLS
+    Section.DEFAULT, Section.APP_BADGE, Section.CALLS, Section.XGRAM_EVENTS, Section.XGRAM_DELIVERY
   })
   public @interface Section {
-    int DEFAULT = 0, APP_BADGE = 1, CALLS = 2;
+    int DEFAULT = 0, APP_BADGE = 1, CALLS = 2,
+      XGRAM_EVENTS = 3, XGRAM_DELIVERY = 4; // XGram: pages of Notifications and sounds, so that nothing sits loose on it
   }
 
   private static final String KEY_SECTION = "section";
@@ -1414,6 +1440,13 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
           }
           addCallItems(items);
           break;
+        case Section.XGRAM_EVENTS:
+          xgramAddEvents(items);
+          break;
+        case Section.XGRAM_DELIVERY:
+          findErrors();
+          xgramAddDelivery(items);
+          break;
         case Section.DEFAULT:
         default:
           throw new IllegalStateException(Integer.toString(specificSection));
@@ -1629,85 +1662,20 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-        // XGram: notifications without Google (UnifiedPush)
+        // XGram: the rest in pages of its own, with Telegram X's badge counter page
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramUnifiedPush, 0, R.string.XgramUnifiedPush));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNotifEvents, R.drawable.baseline_volume_up_24, R.string.XgramNotifEvents));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNotifBadge, R.drawable.baseline_apps_24, R.string.BadgeCounter));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNotifDelivery, R.drawable.baseline_sync_24, R.string.XgramNotifDelivery));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramUnifiedPushInfo, 0, R.string.XgramUnifiedPushInfo));
-
-        if (!Config.FOREGROUND_SYNC_ALWAYS_ENABLED) {
-          items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_foregroundSync, 0, R.string.ForegroundSync));
-          items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-          items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.ForegroundSyncDesc)));
-        }
-
-        // XGram: one Settings: Archive settings is on Chat list › Archive, in both designs
-
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_inApp_chatSounds, 0, R.string.InChatSound));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.InChatSoundInfo));
 
         // items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
         // items.add(new SettingItem(SettingItem.TYPE_SETTING, R.id.btn_resetNotifications, 0, R.string.ResetNotifications).setTextColorId(ColorId.textNegative));
         // items.add(new SettingItem(SettingItem.TYPE_DESCRIPTION, 0, 0, R.string.UndoAllCustom));
       }
 
-      if (scope == null) {
-        // items.add(new SettingItem(SettingItem.TYPE_HEADER, 0, 0, R.string.Events));
-
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_events_contactJoined, 0, R.string.EventNewContact2));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.EventNewContactInfo));
-
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_events_sentScheduled, 0, R.string.EventScheduledMessage));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.EventScheduledMessageDesc));
-
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.UnknownChats));
-
-        if (tdlib.autoArchiveAvailable()) {
-          items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_archiveMuteNonContacts, 0, R.string.ArchiveNonContacts));
-          items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-          items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ArchiveNonContactsInfo));
-          tdlib.send(new TdApi.GetArchiveChatListSettings(), (archiveSettings, error) -> runOnUiThreadOptional(() -> {
-            if (archiveSettings != null) {
-              this.archiveChatListSettings = archiveSettings;
-              adapter.updateValuedSettingById(R.id.btn_archiveMuteNonContacts);
-            }
-          }));
-        }
-
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_silenceNonContacts, 0, R.string.MuteNonContacts));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.MuteNonContactsInfo));
-
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.BadgeCounter));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        addBadgeCounterItems(items);
-
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.NotificationAdvanced));
-        boolean split = Settings.instance().needSplitNotificationCategories();
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_mergeCategories, 0, R.string.NotificationMerge));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(mergeInfo = new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, split ? R.string.NotificationMergeOn : R.string.NotificationMergeOff));
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-          if (notificationError != NotificationError.GLOBAL) {
-            items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-            items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_showAdvanced, 0, R.string.SystemNotificationSettings));
-            items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-          } else {
-            isSystemRowRemoved = true;
-          }
-        }
-      }
     }
 
     adapter.setItems(items, hasOptions);
@@ -2088,6 +2056,79 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     }
   }
 
+  /** XGram: Sounds and events: the sound in an open chat, what else notifies, and people you don't know. */
+  private void xgramAddEvents (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_inApp_chatSounds, 0, R.string.InChatSound));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.InChatSoundInfo));
+
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_events_contactJoined, 0, R.string.EventNewContact2));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.EventNewContactInfo));
+
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_events_sentScheduled, 0, R.string.EventScheduledMessage));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.EventScheduledMessageDesc));
+
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.UnknownChats));
+
+    if (tdlib.autoArchiveAvailable()) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_archiveMuteNonContacts, 0, R.string.ArchiveNonContacts));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ArchiveNonContactsInfo));
+      tdlib.send(new TdApi.GetArchiveChatListSettings(), (archiveSettings, error) -> runOnUiThreadOptional(() -> {
+        if (archiveSettings != null) {
+          this.archiveChatListSettings = archiveSettings;
+          adapter.updateValuedSettingById(R.id.btn_archiveMuteNonContacts);
+        }
+      }));
+    }
+
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_silenceNonContacts, 0, R.string.MuteNonContacts));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.MuteNonContactsInfo));
+  }
+
+  /** XGram: How notifications arrive: without Google, fetched by the app itself, in one category or more, Android's own page. */
+  private void xgramAddDelivery (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    // XGram: notifications without Google (UnifiedPush)
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramUnifiedPush, 0, R.string.XgramUnifiedPush));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramUnifiedPushInfo, 0, R.string.XgramUnifiedPushInfo));
+
+    if (!Config.FOREGROUND_SYNC_ALWAYS_ENABLED) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_foregroundSync, 0, R.string.ForegroundSync));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.ForegroundSyncDesc)));
+    }
+
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.NotificationAdvanced));
+    boolean split = Settings.instance().needSplitNotificationCategories();
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_mergeCategories, 0, R.string.NotificationMerge));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(mergeInfo = new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, split ? R.string.NotificationMergeOn : R.string.NotificationMergeOff));
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+      if (notificationError != NotificationError.GLOBAL) {
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_showAdvanced, 0, R.string.SystemNotificationSettings));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      } else {
+        isSystemRowRemoved = true;
+      }
+    }
+  }
+
   private static void addBadgeCounterItems (List<ListItem> items) {
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_appBadgeCountMuted, 0, R.string.BadgeCounterMuted).setIntValue(Settings.BADGE_FLAG_MUTED));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -2191,6 +2232,14 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     if (item == null)
       return;
     final int viewId = v.getId();
+    final int xgramSection = viewId == R.id.btn_xgramNotifEvents ? Section.XGRAM_EVENTS : viewId == R.id.btn_xgramNotifDelivery ? Section.XGRAM_DELIVERY :
+      viewId == R.id.btn_xgramNotifBadge ? Section.APP_BADGE : Section.DEFAULT;
+    if (xgramSection != Section.DEFAULT) {
+      SettingsNotificationController c = new SettingsNotificationController(context, tdlib);
+      c.setArguments(new Args(xgramSection, 0));
+      navigateTo(c);
+      return;
+    }
     if (viewId != R.id.btn_calls_ringtone && viewId != R.id.btn_customChat_calls_ringtone) {
       pendingCallRingtonePicker = null;
     }

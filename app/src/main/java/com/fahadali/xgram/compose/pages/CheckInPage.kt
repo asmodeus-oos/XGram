@@ -28,7 +28,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun CheckInPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramCheckInHeader)) {
+  SettingsPage(title = str(R.string.XgramCheckInHeader), pinnedHeight = CHECK_IN_PREVIEW, pinned = { CheckInPreview() }) {
     val settings = XgramSettings.instance()
     group {
       val timer = settings.checkInTimer()

@@ -30,7 +30,7 @@ import org.thunderdog.challegram.tool.UI
 @Composable
 fun HiddenPeoplePage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramShadowBanned)) {
+  SettingsPage(title = str(R.string.XgramShadowBanned), pinnedHeight = FILTERS_PREVIEW, pinned = { FiltersPreview() }) {
     @Suppress("UNUSED_VARIABLE") val version = host.version // the list again after a change
     val tdlib = host.tdlib
     val ids = XgramFilters.shadowBannedIds(tdlib)

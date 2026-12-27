@@ -41,7 +41,7 @@ import org.thunderdog.challegram.core.Lang
 @Composable
 fun TranslateTargetPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramTrTarget), large = false) {
+  SettingsPage(title = str(R.string.XgramTrTarget), large = false, pinnedHeight = TRANSLATION_PREVIEW, pinned = { TranslationPreview() }) {
     val settings = XgramSettings.instance()
     val current = settings.translateTarget()
 

@@ -542,6 +542,7 @@ XgramArchiveMode	Архив в списке чатов
 XgramArchiveModeInfo	Действует в этом аккаунте. Если архив скрыт, потяните список чатов сверху вниз и отпустите, когда появится «Отпустите для вывода архива».
 XgramArchivePinned	Закреплён вверху
 XgramArchivePinnedSub	В этом аккаунте: первая строка списка чатов
+XgramArchivePreview	Чаты, которые остаются в архиве или возвращаются
 XgramArchivePullDown	Потяните вниз для вывода архива
 XgramArchivePullRelease	Отпустите для вывода архива
 XgramArrangeDown	Переместить вниз
@@ -555,6 +556,7 @@ XgramAttachBotAddButton	Добавить и открыть
 XgramAttachBotAddWrite	Добавить %1$s в меню вложений? Боту также будет разрешено отправлять вам сообщения.
 XgramAttachTabs	Вкладки меню вложений
 XgramAttachTabsInfo	Порядок вкладок внизу меню вложений. Можно также удерживать вкладку в самом меню и перетащить её на другое место. Меню открывается на средней вкладке.
+XgramAttachTabsPreview	Меню вложений с вкладками в вашем порядке
 XgramAuthorHidden	Автор скрыт
 XgramAutoNightMode	Ночной режим
 XgramAvatarArch	Арка
@@ -773,6 +775,7 @@ XgramBusinessScheduleOutsideNoHours	Сначала укажите часы ра�
 XgramBusinessScheduleStart	Начало
 XgramBusinessSetHours	Указать часы
 XgramBusinessTimeZone	Часовой пояс
+XgramCallsPreview	Входящий звонок
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Увеличение %1$s
 XgramCameraLocked	Фокус и экспозиция зафиксированы
@@ -963,6 +966,7 @@ XgramCheckInPaid	%1$s берёт звёзды за сообщения, поэт�
 XgramCheckInPaused	Геопозиция не обновляется. Откройте XGram, чтобы продолжить.
 XgramCheckInPickerTitle	Вернусь к
 XgramCheckInPinnedPlace	отмеченное место
+XgramCheckInPreview	Check In и сообщение, которое он может отправить
 XgramCheckInPromptDest	Вы ещё не на месте: %1$s. %2$s получит сигнал «На связи» в %3$s.
 XgramCheckInPromptText	%1$s получит сигнал «На связи» в %2$s.
 XgramCheckInRadius	Радиус прибытия
@@ -1256,6 +1260,7 @@ XgramCutoutSendPhoto	Отправить как фото на белом
 XgramCutoutSendSticker	Отправить как стикер
 XgramCutoutSendStickerNoCaption	Отправить как стикер, без подписи
 XgramCutoutUsePhoto	Использовать на белом фоне
+XgramDataPreview	Что загружается само при каждом соединении
 XgramDeleteAllPosts	Удалить все посты
 XgramDeleteAllPostsConfirm	Удалить все посты у всех? Канал: %1$s. Подписчики увидят пустой канал. Это действие нельзя будет отменить.
 XgramDeleteForEveryone	Удалить у всех
@@ -1642,6 +1647,7 @@ XgramFolderTagColor	Цвет тега
 XgramFolderTagColorInfo	Тег рядом с чатами в списке чатов. Теги видны, пока включены «Теги папок» (Настройки › Premium, звёзды и бизнес).
 XgramFolderTagsOffHint	Теги папок выключены: включите их в разделе Настройки › Premium, звёзды и бизнес, чтобы увидеть этот цвет
 XgramFoldersAllHidden	Все вкладки папок скрыты. Выключите «Скрыть вкладки папок», чтобы выбрать, какие показывать.
+XgramFoldersPreview	Ваши вкладки папок и чат под ними
 XgramFont	Шрифт
 XgramFontAdd	Добавить шрифт
 XgramFontAddNoPicker	На телефоне нет приложения для выбора файлов
@@ -2144,6 +2150,7 @@ XgramKindRound	Видеосообщение
 XgramKindSticker	Стикер
 XgramKindVideo	Видео
 XgramKindVoice	Голосовое сообщение
+XgramLanguagePreview	Несколько слов приложения на этом языке
 XgramLargeScreenPreview	Раскрытый телефон с вашими настройками
 XgramLargeScreens	Большие и складные экраны
 XgramLargeScreensSummary	Две панели, складные телефоны, перетаскивание
@@ -2445,6 +2452,7 @@ XgramMenuMoreKept	Видно, пока под «Ещё» есть пункты
 XgramMenuNameHiddenWithMore	%1$s · скрыт вместе с «Ещё»
 XgramMenuNameMoreKept	%1$s · видно, пока под ним есть пункты
 XgramMenuNameUnderMore	%1$s · под «Ещё»
+XgramMenuPreview	Меню, как оно открывается сейчас
 XgramMenuRestrict	Ограничить или удалить участника
 XgramMenuStyle	Меню
 XgramMenuStyleCompact	Компактные всплывающие
@@ -2642,6 +2650,11 @@ XgramNoTopicsHint	Здесь появятся темы, созданные в э
 XgramNone	Нет
 XgramNotSpam	Не спам
 XgramNotSpamDone	Отмечено как не спам
+XgramNotifBadgePreview	Значок XGram с числом
+XgramNotifDelivery	Как приходят уведомления
+XgramNotifDeliveryPreview	Путь уведомления к вашему телефону
+XgramNotifEvents	Звуки и события
+XgramNotifEventsPreview	Что издаёт звук или уведомляет вас
 XgramNotificationIcon	Иконка уведомлений
 XgramNotificationIconInfo	Видна в строке состояния при новых сообщениях и не зависит от иконки приложения.
 XgramNotificationIconTelegramX	Telegram X
@@ -2650,6 +2663,7 @@ XgramNotificationsGuideCategoryLimit	**XGram** не удалось показа�
 XgramNotificationsGuideCategoryLimitErrorChat	**XGram** не удалось показать некоторые уведомления из чата %1$s из-за системного ограничения на число типов уведомлений.\n\nПроверьте, что:\n• установлены все обновления системы\n• установлена последняя версия XGram\n• в настройках системы нет ограничений на уведомления.\n\nЕсли это повторяется, откройте настройки, нажмите на версию, затем «Поделиться логами» и отправьте файл лично администратору XGram (кому именно, спросите в теме «Support» в @XGramTD).
 XgramNotificationsGuideError	**XGram** не удалось показать некоторые уведомления этого аккаунта из-за неизвестной системной ошибки.\n\nПроверьте, что:\n• установлены все обновления системы\n• установлена последняя версия XGram\n• в настройках системы нет ограничений на уведомления.\n\nЕсли это повторяется, откройте настройки, нажмите на версию, затем «Поделиться логами» и отправьте файл лично администратору XGram (кому именно, спросите в теме «Support» в @XGramTD).
 XgramNotificationsGuideErrorChat	**XGram** не удалось показать некоторые уведомления из чата %1$s из-за неизвестной системной ошибки.\n\nПроверьте, что:\n• установлены все обновления системы\n• установлена последняя версия XGram\n• в настройках системы нет ограничений на уведомления.\n\nЕсли это повторяется, откройте настройки, нажмите на версию, затем «Поделиться логами» и отправьте файл лично администратору XGram (кому именно, спросите в теме «Support» в @XGramTD).
+XgramNotificationsPreview	Уведомления от человека, группы и канала
 XgramOpenApp	Открыть
 XgramOpenBeside	Открывать ссылки рядом
 XgramOpenBesideSub	В режиме разделения экрана
@@ -2876,12 +2890,16 @@ XgramPremiumVoice	Голосовые и видеосообщения
 XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
 XgramPreviewAd	Дешёвые билеты, успейте купить
+XgramPreviewAlert	Нет ответа на Check In. Всё в порядке?
 XgramPreviewAsk	Ужин в восемь?
 XgramPreviewAtEar	У уха, если поднести
 XgramPreviewBefore	Ужин в семь?
+XgramPreviewBio	Чаще всего у озера
 XgramPreviewBlocked	Бесплатные монеты всем!
 XgramPreviewBlockedName	Макс
+XgramPreviewCallAsk	Позвонить: %1$s?
 XgramPreviewCaption	Вид из домика у озера сегодня утром, до тумана
+XgramPreviewCapture	Чтение экрана
 XgramPreviewChannel	Гид по городу
 XgramPreviewChatShared	Отправлен чат
 XgramPreviewCommunity	Книжный клуб
@@ -2889,17 +2907,24 @@ XgramPreviewCommunityChats	Общий, Встречи и ещё 2
 XgramPreviewCommunityOne	Книжный клуб: Общий
 XgramPreviewCommunityText	Следующая в пятницу?
 XgramPreviewCommunityTwo	Книжный клуб: Встречи
+XgramPreviewContacts	Видят контакты
 XgramPreviewDeleted	Не говори Лео
 XgramPreviewEarpiece	У уха
+XgramPreviewFetched	XGram проверяет и сам
 XgramPreviewFreeByLink	По этой ссылке сообщения бесплатны
 XgramPreviewGeneralHidden	Тема General скрыта
 XgramPreviewGeneralShown	Тема General снова видна
 XgramPreviewGlitchy	что-то не так
+XgramPreviewGrace	Затем %1$s на ответ
 XgramPreviewHiddenAd	Скрыто: реклама
 XgramPreviewHiddenBlocked	Скрыто: заблокированный
 XgramPreviewHiddenPerson	Скрыто: скрытый человек
 XgramPreviewHiddenWord	Скрыто: слово из фильтра
 XgramPreviewHold	Держать
+XgramPreviewInFolder	В папке, новое сообщение
+XgramPreviewJoined	теперь в Telegram
+XgramPreviewKeyboardOff	Клавиатура ничего не запоминает
+XgramPreviewKeyboardOn	Клавиатура запоминает слова
 XgramPreviewKeyword	билеты
 XgramPreviewKeywordAsk	Лео: ## на пятницу, кому?
 XgramPreviewKeywordOff	Чаты без звука молчат
@@ -2909,6 +2934,8 @@ XgramPreviewLinkText	Комнаты, лодки и завтрак
 XgramPreviewLove	люблю
 XgramPreviewLyrics	и туман пропускает солнце
 XgramPreviewMessagePrice	Изменена стоимость сообщений
+XgramPreviewMobile	Мобильная
+XgramPreviewMuted	Чаты без звука
 XgramPreviewNewOwner	Новый владелец: %1$s
 XgramPreviewNextChannel	Следующий канал
 XgramPreviewOnceGone	Исчезает после просмотра
@@ -2919,13 +2946,21 @@ XgramPreviewPack	Весёлые утки
 XgramPreviewPassword	Wi-Fi: sunflower22
 XgramPreviewPerson	Есть кто-нибудь??
 XgramPreviewPersonName	Ким
+XgramPreviewPhone	Ваш телефон
 XgramPreviewPlaces	Места
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса
 XgramPreviewPost	В эти выходные снова ночной рынок
+XgramPreviewProtected	Защищённый чат
 XgramPreviewReadOnSend	После ответа
 XgramPreviewReceipt	Чек, кофемашина
 XgramPreviewReceipts	Чеки
+XgramPreviewRinging	звонит вам
+XgramPreviewRoaming	Роуминг
+XgramPreviewScheduled	Отложенное сообщение отправлено
+XgramPreviewScreenshot	Снимок экрана
+XgramPreviewSecretHidden	Новое сообщение
+XgramPreviewSecretShown	Эмма: новое секретное сообщение
 XgramPreviewSeenHere	в сети сегодня в 9:12
 XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
@@ -2936,6 +2971,8 @@ XgramPreviewStarsRefunded	Звёзды возвращены
 XgramPreviewStoryAsk	Истории: спросит
 XgramPreviewStoryHidden	Нет просмотра
 XgramPreviewStorySeen	Видел вашу историю
+XgramPreviewStranger	Незнакомый номер
+XgramPreviewStrangers	Видят чужие
 XgramPreviewSuggestBirthday	Предложен день рождения
 XgramPreviewSuggestPhoto	Предложено фото профиля
 XgramPreviewTap	Нажать
@@ -2949,13 +2986,19 @@ XgramPreviewTopicRenamed	Новое название темы: %1$s
 XgramPreviewTopicReopened	Тема возобновлена
 XgramPreviewTranslateTo	Перевести: %1$s
 XgramPreviewTyped	Отлично
+XgramPreviewUnmuted	Со звуком, новое сообщение
 XgramPreviewUsersShared	Отправлен контакт
 XgramPreviewWallpaper	Изменены обои чата
+XgramPreviewWifi	Wi-Fi
 XgramPreviewWord	Последний шанс выиграть телефон
 XgramPreviewWordName	Нора
 XgramPreviewYou	Вы
 XgramPreviewYouRead	Вы прочитали
+XgramPrivacyAccount	Контакты и аккаунт
+XgramPrivacyDevicePreview	Защищённый чат и ваш профиль на этом телефоне
 XgramPrivacyInfo	Эти настройки действуют только на этом устройстве.
+XgramPrivacyRules	Кто может вас видеть и писать вам
+XgramPrivacyRulesPreview	Ваш профиль глазами незнакомых и контактов
 XgramPrivacySummary	Чтение, набор текста, статус «в сети», отправка
 XgramProfileColor	Цвет профиля
 XgramProfileColorInfo	Этот цвет виден вверху вашего профиля в официальных приложениях Telegram.
@@ -3872,6 +3915,7 @@ XgramSearchNightModeToggle	Включить или выключить ночно
 XgramSearchPages	Перейти к
 XgramSearchRecent	История поиска
 XgramSearchStickers	Поиск стикеров
+XgramSecretChatsPreview	Секретный чат с вашими настройками
 XgramSelAll	Выбрать все
 XgramSelBack	Назад
 XgramSelCopied	Скопировано

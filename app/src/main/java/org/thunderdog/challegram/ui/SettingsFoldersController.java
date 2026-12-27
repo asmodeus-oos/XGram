@@ -88,6 +88,8 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
 
   private static final int TYPE_CHAT_FOLDER = 0;
   private static final int TYPE_RECOMMENDED_CHAT_FOLDER = 1;
+  private static final int TYPE_XGRAM_PREVIEW = 2; // XGram: the picture on top
+  private com.fahadali.xgram.chats.XgramFoldersPreview xgramPreview;
 
   private final @IdRes int chatFoldersPreviousItemId = ViewCompat.generateViewId();
   private final @IdRes int recommendedChatFoldersPreviousItemId = ViewCompat.generateViewId();
@@ -153,6 +155,8 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     // All chats label and Start folder were on XGram's Chat list page; their settings and keys are the same.
     if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram M3E: the page's large title says it right above
       items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFolders));
+    } else {
+      items.add(new ListItem(ListItem.TYPE_CUSTOM - TYPE_XGRAM_PREVIEW));
     }
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP, chatFoldersPreviousItemId));
     items.addAll(chatFolderItemList);
@@ -193,6 +197,8 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
       @Override
       protected SettingHolder initCustom (ViewGroup parent, int customViewType) {
         switch (customViewType) {
+          case TYPE_XGRAM_PREVIEW:
+            return new SettingHolder(xgramPreview = new com.fahadali.xgram.chats.XgramFoldersPreview(parent.getContext(), tdlib));
           case TYPE_CHAT_FOLDER: {
             SettingView settingView = new SettingView(parent.getContext(), tdlib);
             settingView.setType(SettingView.TYPE_INFO_SUPERCOMPACT);
@@ -589,7 +595,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     adapter.updateValuedSettingById(R.id.btn_xgramHideFolders);
     adapter.updateValuedSettingById(R.id.btn_xgramHideAllChats);
     adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
-    adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
+    adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); xgramRefreshPreview();
   }
 
   /** XGram: Start folder's choices: First tab, Last opened, All chats, the archive and each folder with a tab. */
@@ -610,7 +616,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
           com.fahadali.xgram.XgramSettings.instance().setStartFolder(tdlib.accountId(), choices[picked - 1]);
         }
         if (adapter != null && !isDestroyed()) {
-          adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
+          adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); xgramRefreshPreview();
         }
       }));
   }
@@ -665,6 +671,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
 
   @Override
   public void onClick (View v) {
+    xgramRefreshPreview();
     if (v.getId() == R.id.btn_createNewFolder) {
       if (tdlib.canCreateChatFolder()) {
         navigateTo(EditChatFolderController.newFolder(context, tdlib));
@@ -740,7 +747,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
           boolean displayFoldersAtTop = result.get(R.id.btn_displayFoldersAtTop) != 0;
           tdlib.settings().setChatFolderStyle(style);
           tdlib.settings().setDisplayFoldersAtTop(displayFoldersAtTop);
-          adapter.updateValuedSettingById(R.id.btn_chatFolderStyle);
+          adapter.updateValuedSettingById(R.id.btn_chatFolderStyle); xgramRefreshPreview();
           adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel); // XGram: icons only has no label
         });
       showSettings(settings);
@@ -756,7 +763,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
       boolean showArchiveAsFolder = adapter.toggleView(v);
       tdlib.settings().setChatListEnabled(ChatPosition.CHAT_LIST_ARCHIVE, showArchiveAsFolder);
       updateChatFolders();
-      adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); // XGram: the archive's tab is a Start folder choice
+      adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); xgramRefreshPreview(); // XGram: the archive's tab is a Start folder choice
     } else if (v.getId() == R.id.btn_xgramHideFolders) {
       // XGram: Hide folder tabs; the folder rows' eyes and the rows that need the tabs follow
       com.fahadali.xgram.XgramSettings.instance().setHideFolders(tdlib.accountId(), adapter.toggleView(v));
@@ -1091,11 +1098,19 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     return item;
   }
 
+  /** XGram: the picture on top follows every change. */
+  private void xgramRefreshPreview () {
+    if (xgramPreview != null) {
+      xgramPreview.refresh();
+    }
+  }
+
   private void updateChatFolders () {
     updateChatFolders(tdlib.chatFolders(), tdlib.mainChatListPosition(), tdlib.settings().archiveChatListPosition());
   }
 
   private void updateChatFolders (TdApi.ChatFolderInfo[] chatFolders, int mainChatListPosition, int archiveChatListPosition) {
+    xgramRefreshPreview();
     int fromIndex = indexOfChatFolderGroup();
     if (fromIndex == RecyclerView.NO_POSITION)
       return;

@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.LanguagePreview
+import com.fahadali.xgram.compose.pages.LANGUAGE_PREVIEW
 import com.fahadali.xgram.compose.pages.StickersPreview
 import com.fahadali.xgram.compose.pages.STICKERS_PREVIEW
 import android.view.View
@@ -54,6 +56,11 @@ import org.thunderdog.challegram.ui.SettingsStickersAndEmojiController
  * update paths are unchanged.
  */
 internal object TgxPagesBatch3 {
+  /** With a few of the app's words on top. */
+  private object Languages : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(LANGUAGE_PREVIEW) { LanguagePreview() }
+  }
+
   /** With a chat of big emoji, a sticker and reactions on top. */
   private object StickersAndEmoji : TgxPageHints {
     override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(STICKERS_PREVIEW) { StickersPreview() }
@@ -61,7 +68,7 @@ internal object TgxPagesBatch3 {
 
   val pages: Map<Class<*>, TgxPageHints> = mapOf(
     // Language list: radio rows (long press deletes a custom language; the swipe to delete is classic only).
-    SettingsLanguageController::class.java to TgxPageHints.DEFAULT,
+    SettingsLanguageController::class.java to Languages,
     // Strings of a language pack: untranslated strings keep their red title; search rebuilds the rows.
     LanguageController::class.java to TgxPageHints.DEFAULT,
     EditLanguageController::class.java to TgxPageHints.DEFAULT,

@@ -20,6 +20,7 @@ import android.util.SparseIntArray;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.StringRes;
 import androidx.annotation.IdRes;
 import androidx.annotation.Nullable;
 import androidx.collection.SparseArrayCompat;
@@ -58,9 +59,67 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
   public static class Args {
     private final boolean onlyPrivacy;
 
+    private final int part; // XGram
+
     public Args (boolean onlyPrivacy) {
       this.onlyPrivacy = onlyPrivacy;
+      this.part = PART_MAIN;
     }
+
+    /** XGram: one of the pages of Privacy and security (PART_). */
+    public Args (int part) {
+      this.onlyPrivacy = false;
+      this.part = part;
+    }
+  }
+
+  // XGram: Privacy and security has only pages on it, besides signing in: who can see and reach you, this device, secret
+  // chats, contacts and account. All of them are this controller, which knows every row's click.
+  public static final int PART_MAIN = 0, PART_RULES = 1, PART_DEVICE = 2, PART_SECRET = 3, PART_ACCOUNT = 4;
+
+  public int xgramPart () {
+    return getArguments() != null ? getArgumentsStrict().part : PART_MAIN;
+  }
+
+  public static @StringRes int xgramPartName (int part) {
+    switch (part) {
+      case PART_RULES: return R.string.XgramPrivacyRules;
+      case PART_DEVICE: return R.string.XgramHeaderDevice;
+      case PART_SECRET: return R.string.SecretChats;
+      case PART_ACCOUNT: return R.string.XgramPrivacyAccount;
+      default: return R.string.PrivacySettings;
+    }
+  }
+
+  private void xgramAddParts (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPrivacyRules, R.drawable.baseline_visibility_24, R.string.XgramPrivacyRules));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPrivacyDevice, R.drawable.xgram_m3e_r4pre_device_phone_24, R.string.XgramHeaderDevice));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPrivacySecret, R.drawable.baseline_lock_24, R.string.SecretChats));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPrivacyAccount, R.drawable.baseline_perm_contact_calendar_24, R.string.XgramPrivacyAccount));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  /** The page of one part, or false when {@code id} opens none. */
+  private boolean xgramOpenPart (int id) {
+    final int part = id == R.id.btn_xgramPrivacyRules ? PART_RULES : id == R.id.btn_xgramPrivacyDevice ? PART_DEVICE :
+      id == R.id.btn_xgramPrivacySecret ? PART_SECRET : id == R.id.btn_xgramPrivacyAccount ? PART_ACCOUNT : PART_MAIN;
+    if (part == PART_MAIN) {
+      return false;
+    }
+    SettingsPrivacyController c = new SettingsPrivacyController(context, tdlib);
+    c.setArguments(new Args(part));
+    navigateTo(c);
+    return true;
+  }
+
+  /** How a rule is set, for the picture of the rules' page: a PrivacySettings.Mode, or -1 until it is loaded. */
+  public int xgramRuleMode (int privacyKey) {
+    PrivacySettings privacy = PrivacySettings.valueOf(privacyRules.get(privacyKey));
+    return privacy != null ? privacy.getMode() : -1;
   }
 
   private boolean isOnlyPrivacy () {
@@ -73,7 +132,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
 
   @Override
   public CharSequence getName () {
-    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(isOnlyPrivacy() ? R.string.Privacy : R.string.PrivacySettings); // XGram M3E: sentence case
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(isOnlyPrivacy() ? R.string.Privacy : xgramPartName(xgramPart())); // XGram M3E: sentence case
   }
 
   @Override
@@ -158,8 +217,9 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     };
 
     final List<ListItem> items = new ArrayList<>();
+    final int part = xgramPart(); // XGram
 
-    if (!isOnlyPrivacy()) {
+    if (!isOnlyPrivacy() && part == PART_MAIN) {
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
 
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.SecurityTitle));
@@ -200,13 +260,18 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       }
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
+      xgramAddParts(items);
+    }
+    if (part == PART_DEVICE) {
       xgramAddThisDevice(items);
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyTitle));
+    }
+    if (part == PART_RULES) {
+      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_blockedSenders, R.drawable.baseline_remove_circle_24, R.string.BlockedSenders));
     }
 
+    if (isOnlyPrivacy() || part == PART_RULES) {
     TdApi.UserPrivacySetting[] privacySettings = new TdApi.UserPrivacySetting[] {
       new TdApi.UserPrivacySettingShowStatus(),
       new TdApi.UserPrivacySettingShowProfilePhoto(),
@@ -250,8 +315,9 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     }
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.PeerToPeerInfo));
+    }
 
-    if (!isOnlyPrivacy()) {
+    if (part == PART_ACCOUNT) {
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Contacts));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_suggestContacts, 0, R.string.SuggestContacts));
@@ -270,7 +336,9 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
       // items.add(new SettingItem(SettingItem.TYPE_DESCRIPTION, 0, 0, R.string.PrivacyBotsInfo));
 
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.SecretChats));
+    }
+    if (part == PART_SECRET) {
+      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_secretLinkPreviews, 0, R.string.SecretWebPage));
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -288,6 +356,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
       items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.MapPreviewProviderInfo));
 
+    }
+    if (part == PART_ACCOUNT) {
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyAdvanced));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_clearAllDrafts, 0, R.string.PrivacyDeleteCloudDrafts));
@@ -319,7 +389,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     tdlib.send(new TdApi.GetAccountTtl(), (accountTtl) -> runOnUiThreadOptional(() ->
       setAccountTTL(accountTtl)
     ), UI::showError);
-    if (!isOnlyPrivacy() && SettingsPasskeysController.isAvailable(tdlib)) {
+    if (!isOnlyPrivacy() && xgramPart() == PART_MAIN && SettingsPasskeysController.isAvailable(tdlib)) {
       tdlib.send(new TdApi.GetLoginPasskeys(), (result) -> runOnUiThreadOptional(() ->
         setPasskeys(result.passkeys)
       ), UI::showError);
@@ -339,7 +409,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
    * then Telegram X's two switches for restricted content (they were on Media, links and camera).
    */
   private void xgramAddThisDevice (List<ListItem> items) {
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderDevice));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // the page is called This device
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramAllowScreenshots, 0, R.string.XgramAllowScreenshots));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -379,13 +449,15 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
   public boolean saveInstanceState (Bundle outState, String keyPrefix) {
     super.saveInstanceState(outState, keyPrefix);
     outState.putBoolean(keyPrefix + "only", getArguments() != null && getArguments().onlyPrivacy);
+    outState.putInt(keyPrefix + "xgram_part", xgramPart());
     return true;
   }
 
   @Override
   public boolean restoreInstanceState (Bundle in, String keyPrefix) {
     super.restoreInstanceState(in, keyPrefix);
-    setArguments(new Args(in.getBoolean(keyPrefix + "only", false)));
+    final int part = in.getInt(keyPrefix + "xgram_part", PART_MAIN);
+    setArguments(part != PART_MAIN ? new Args(part) : new Args(in.getBoolean(keyPrefix + "only", false)));
     return true;
   }
 
@@ -451,6 +523,9 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
   @Override
   public void onClick (View v) {
     final int id = v.getId();
+    if (xgramOpenPart(v.getId())) { // XGram
+      return;
+    }
     if (com.fahadali.xgram.XgramSettingsLinks.open(this, id)) { // XGram: one Settings
       return;
     }
@@ -803,7 +878,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
 
   @Override
   public boolean needAsynchronousAnimation () {
-    return !isOnlyPrivacy() && passwordState == null;
+    return !isOnlyPrivacy() && xgramPart() == PART_MAIN && passwordState == null;
   }
 
   private void setPasswordState (TdApi.PasswordState passwordState, boolean needCallback) {
@@ -815,7 +890,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     int loginEmailIndex = adapter.indexOfViewById(R.id.btn_loginEmail);
     boolean hadLoginEmail = (loginEmailIndex != -1);
     boolean hasLoginEmail = (passwordState != null && !StringUtils.isEmpty(passwordState.loginEmailAddressPattern));
-    if (hadLoginEmail != hasLoginEmail) {
+    if (hadLoginEmail != hasLoginEmail && passwordIndex != -1) { // XGram: only on the main page
       if (hasLoginEmail) {
         adapter.addItems(passwordIndex + 1,
           new ListItem(ListItem.TYPE_SEPARATOR_FULL),

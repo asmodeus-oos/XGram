@@ -11,6 +11,14 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.DataPreview
+import com.fahadali.xgram.compose.pages.DATA_PREVIEW
+import com.fahadali.xgram.compose.pages.SecretChatsPreview
+import com.fahadali.xgram.compose.pages.SECRET_CHATS_PREVIEW
+import com.fahadali.xgram.compose.pages.PrivacyDevicePreview
+import com.fahadali.xgram.compose.pages.PRIVACY_DEVICE_PREVIEW
+import com.fahadali.xgram.compose.pages.PrivacyRulesPreview
+import com.fahadali.xgram.compose.pages.PRIVACY_RULES_PREVIEW
 import com.fahadali.xgram.compose.pages.MediaPreview
 import com.fahadali.xgram.compose.pages.MEDIA_PREVIEW
 import androidx.compose.ui.unit.Dp
@@ -190,13 +198,29 @@ internal open class TgxChatRowsHints : TgxPageHints {
 object TgxComposePages {
   // The core's pages: the pilots and the most visible Settings pages.
   private val core: Map<Class<*>, TgxPageHints> = mapOf(
-    SettingsPrivacyController::class.java to TgxPageHints.DEFAULT,
-    SettingsDataController::class.java to TgxPageHints.DEFAULT,
+    SettingsPrivacyController::class.java to Privacy,
+    SettingsDataController::class.java to Data,
     SettingsNotificationController::class.java to TgxPageHints.DEFAULT,
     SettingsThemeController::class.java to Tweaks,
     SettingsLanguageTranslateController::class.java to TgxPageHints.DEFAULT,
     SettingsLogOutController::class.java to LogOutHints,
   )
+
+  /** Privacy and security's own pages with something to see: who sees what of you, this device, secret chats. */
+  private object Privacy : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture? = when ((c as? SettingsPrivacyController)?.xgramPart()) {
+      SettingsPrivacyController.PART_RULES -> TgxPicture(PRIVACY_RULES_PREVIEW) { PrivacyRulesPreview() }
+      SettingsPrivacyController.PART_DEVICE -> TgxPicture(PRIVACY_DEVICE_PREVIEW) { PrivacyDevicePreview() }
+      SettingsPrivacyController.PART_SECRET -> TgxPicture(SECRET_CHATS_PREVIEW) { SecretChatsPreview() }
+      else -> null
+    }
+  }
+
+  /** Data and storage; its Network usage has numbers of its own. */
+  private object Data : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture? =
+      if (c is SettingsDataController && !c.xgramIsStatistics()) TgxPicture(DATA_PREVIEW) { DataPreview() } else null
+  }
 
   /** Telegram X's Tweaks, of which Media, links and camera has a picture. */
   private object Tweaks : TgxPageHints {

@@ -25,7 +25,7 @@ import org.thunderdog.challegram.R
 /** Chat menu: what a chat's ⋮ menu shows, the icons at its top, what waits under More, and in what order. */
 @Composable
 fun ChatMenuPage() {
-  SettingsPage(title = str(R.string.XgramChatMenu)) {
+  SettingsPage(title = str(R.string.XgramChatMenu), pinnedHeight = MENU_PREVIEW, pinned = { ChatMenuPreview() }) {
     val options = XgramChatMenu.OPTIONS.associateBy { it.key }
     // With Short menus off (Appearance) there are no icons and nothing is under More
     val shortReason = XgramSettingDeps.shortMenusReason()

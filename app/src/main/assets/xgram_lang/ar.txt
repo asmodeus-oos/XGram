@@ -542,6 +542,7 @@ XgramArchiveMode	الأرشيف في قائمة المحادثات
 XgramArchiveModeInfo	ينطبق على هذا الحساب. عندما يكون مخفيًا، يظهر بسحب قائمة المحادثات من الأعلى إلى الأسفل ثم الإفلات عند ظهور «الإفلات لفتح الأرشيف».
 XgramArchivePinned	مثبّت في الأعلى
 XgramArchivePinnedSub	في هذا الحساب: الصف الأول في قائمة المحادثات
+XgramArchivePreview	محادثات تبقى في الأرشيف أو تعود
 XgramArchivePullDown	السحب للأسفل لفتح الأرشيف
 XgramArchivePullRelease	الإفلات لفتح الأرشيف
 XgramArrangeDown	نقل للأسفل
@@ -555,6 +556,7 @@ XgramAttachBotAddButton	إضافة وفتح
 XgramAttachBotAddWrite	إضافة %1$s إلى قائمة الإرفاق؟ سيُسمح له أيضًا بإرسال رسائل إليك.
 XgramAttachTabs	تبويبات قائمة الإرفاق
 XgramAttachTabsInfo	ترتيب التبويبات أسفل قائمة الإرفاق. ويمكن أيضًا الضغط المطوّل على تبويب في قائمة الإرفاق نفسها وسحبه إلى مكان آخر. تُفتح القائمة على التبويب الأوسط.
+XgramAttachTabsPreview	قائمة الإرفاق بعلامات التبويب حسب ترتيبك
 XgramAuthorHidden	كاتب مخفي
 XgramAutoNightMode	الوضع الليلي
 XgramAvatarArch	قوس
@@ -773,6 +775,7 @@ XgramBusinessScheduleOutsideNoHours	يجب تحديد ساعات العمل أو
 XgramBusinessScheduleStart	من
 XgramBusinessSetHours	تحديد الساعات
 XgramBusinessTimeZone	المنطقة الزمنية
+XgramCallsPreview	مكالمة واردة
 XgramCameraHdr	HDR
 XgramCameraLensA11y	تقريب %1$s
 XgramCameraLocked	تم قفل التركيز والإضاءة
@@ -963,6 +966,7 @@ XgramCheckInPaid	الرسائل إلى %1$s مدفوعة بالنجوم، لذل
 XgramCheckInPaused	توقف تحديث الموقع مؤقتًا. يُستأنف عند فتح XGram.
 XgramCheckInPickerTitle	العودة بحلول
 XgramCheckInPinnedPlace	المكان المحدد
+XgramCheckInPreview	Check In والتنبيه الذي يمكنه إرساله
 XgramCheckInPromptDest	لم تصل إلى %1$s بعد. سيرسل الاطمئنان مع %2$s تنبيهًا في %3$s.
 XgramCheckInPromptText	سيرسل الاطمئنان مع %1$s تنبيهًا في %2$s.
 XgramCheckInRadius	نطاق الوصول
@@ -1256,6 +1260,7 @@ XgramCutoutSendPhoto	إرسال كصورة على خلفية بيضاء
 XgramCutoutSendSticker	إرسال كملصق
 XgramCutoutSendStickerNoCaption	إرسال كملصق، دون الوصف
 XgramCutoutUsePhoto	استخدام على خلفية بيضاء
+XgramDataPreview	ما يُحمّل تلقائيا على كل اتصال
 XgramDeleteAllPosts	حذف كل المنشورات
 XgramDeleteAllPostsConfirm	حذف كل المنشورات في %1$s لدى الجميع؟ ستظهر القناة فارغة للمشتركين. لا يمكن التراجع عن ذلك.
 XgramDeleteForEveryone	الحذف لدى الجميع
@@ -1642,6 +1647,7 @@ XgramFolderTagColor	لون الوسم
 XgramFolderTagColorInfo	الوسم بجانب المحادثات في قائمة محادثاتك. تظهر الوسوم ما دام خيار «وسوم المجلدات» مفعّلًا (الإعدادات › Premium والنجوم والأعمال).
 XgramFolderTagsOffHint	وسوم المجلدات معطّلة: لرؤية هذا اللون يجب تفعيلها في الإعدادات › Premium والنجوم والأعمال
 XgramFoldersAllHidden	كل تبويبات المجلدات مخفية. لاختيار ما يظهر منها يجب إيقاف «إخفاء تبويبات المجلدات».
+XgramFoldersPreview	علامات تبويب مجلداتك وتحتها محادثة
 XgramFont	الخط
 XgramFontAdd	إضافة خط
 XgramFontAddNoPicker	لا يوجد في هاتفك تطبيق لاختيار الملفات
@@ -2144,6 +2150,7 @@ XgramKindRound	رسالة مرئية
 XgramKindSticker	ملصق
 XgramKindVideo	فيديو
 XgramKindVoice	رسالة صوتية
+XgramLanguagePreview	بعض كلمات التطبيق بهذه اللغة
 XgramLargeScreenPreview	هاتف مفتوح باختياراتك
 XgramLargeScreens	الشاشات الكبيرة والقابلة للطي
 XgramLargeScreensSummary	العمودان والأجهزة القابلة للطي والسحب والإفلات
@@ -2445,6 +2452,7 @@ XgramMenuMoreKept	يظهر ما دامت هناك خيارات تحت «المز
 XgramMenuNameHiddenWithMore	%1$s · مخفي مع «المزيد»
 XgramMenuNameMoreKept	%1$s · يظهر ما دامت تحته خيارات
 XgramMenuNameUnderMore	%1$s · تحت «المزيد»
+XgramMenuPreview	القائمة كما تفتح الآن
 XgramMenuRestrict	تقييد العضو أو إزالته
 XgramMenuStyle	القوائم
 XgramMenuStyleCompact	قوائم منبثقة صغيرة
@@ -2642,6 +2650,11 @@ XgramNoTopicsHint	تظهر هنا المواضيع التي تُنشأ في هذ
 XgramNone	لا شيء
 XgramNotSpam	ليست رسالة مزعجة
 XgramNotSpamDone	تم تعليمها كغير مزعجة
+XgramNotifBadgePreview	أيقونة XGram مع رقمها
+XgramNotifDelivery	كيف تصل الإشعارات
+XgramNotifDeliveryPreview	طريق الإشعار إلى هاتفك
+XgramNotifEvents	الأصوات والأحداث
+XgramNotifEventsPreview	ما يصدر صوتا أو ينبهك
 XgramNotificationIcon	أيقونة الإشعارات
 XgramNotificationIconInfo	تظهر في شريط الحالة عند وصول رسائل جديدة، وهي مستقلة عن أيقونة التطبيق.
 XgramNotificationIconTelegramX	Telegram X
@@ -2650,6 +2663,7 @@ XgramNotificationsGuideCategoryLimit	تعذّر على **XGram** عرض بعض �
 XgramNotificationsGuideCategoryLimitErrorChat	تعذّر على **XGram** عرض بعض الإشعارات من %1$s بسبب حد النظام لفئات الإشعارات.\n\nيرجى التأكد مما يلي:\n• تثبيت كل تحديثات النظام\n• تحديث XGram إلى آخر إصدار\n• عدم وجود قيود على الإشعارات في إعدادات النظام.\n\nإذا استمرت المشكلة، يرجى فتح الإعدادات والنقر على رقم الإصدار ثم «مشاركة السجلات» وإرسال الملف على الخاص إلى أحد مشرفي XGram (يمكن السؤال في Support في @XGramTD عمّن يُرسل إليه).
 XgramNotificationsGuideError	تعذّر على **XGram** عرض بعض إشعارات هذا الحساب بسبب خطأ غير معروف في النظام.\n\nيرجى التأكد مما يلي:\n• تثبيت كل تحديثات النظام\n• تحديث XGram إلى آخر إصدار\n• عدم وجود قيود على الإشعارات في إعدادات النظام.\n\nإذا استمرت المشكلة، يرجى فتح الإعدادات والنقر على رقم الإصدار ثم «مشاركة السجلات» وإرسال الملف على الخاص إلى أحد مشرفي XGram (يمكن السؤال في Support في @XGramTD عمّن يُرسل إليه).
 XgramNotificationsGuideErrorChat	تعذّر على **XGram** عرض بعض الإشعارات من %1$s بسبب خطأ غير معروف في النظام.\n\nيرجى التأكد مما يلي:\n• تثبيت كل تحديثات النظام\n• تحديث XGram إلى آخر إصدار\n• عدم وجود قيود على الإشعارات في إعدادات النظام.\n\nإذا استمرت المشكلة، يرجى فتح الإعدادات والنقر على رقم الإصدار ثم «مشاركة السجلات» وإرسال الملف على الخاص إلى أحد مشرفي XGram (يمكن السؤال في Support في @XGramTD عمّن يُرسل إليه).
+XgramNotificationsPreview	إشعارات من شخص ومجموعة وقناة
 XgramOpenApp	فتح
 XgramOpenBeside	فتح الروابط جنبًا إلى جنب
 XgramOpenBesideSub	في شاشة مقسّمة
@@ -2876,12 +2890,16 @@ XgramPremiumVoice	الرسائل الصوتية والمرئية
 XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
 XgramPreviewAd	رحلات رخيصة، احجز الآن
+XgramPreviewAlert	لا رد على Check In. هل كل شيء بخير؟
 XgramPreviewAsk	العشاء في الثامنة؟
 XgramPreviewAtEar	سماعة الأذن عند أذنك
 XgramPreviewBefore	العشاء في السابعة؟
+XgramPreviewBio	غالبا عند البحيرة
 XgramPreviewBlocked	عملات مجانية للجميع!
 XgramPreviewBlockedName	ماكس
+XgramPreviewCallAsk	الاتصال بـ %1$s؟
 XgramPreviewCaption	المنظر من بيت البحيرة هذا الصباح قبل الضباب
+XgramPreviewCapture	قراءة الشاشة
 XgramPreviewChannel	دليل المدينة
 XgramPreviewChatShared	تمت مشاركة محادثة
 XgramPreviewCommunity	نادي الكتاب
@@ -2889,17 +2907,24 @@ XgramPreviewCommunityChats	عام ولقاءات و2 أخرى
 XgramPreviewCommunityOne	نادي الكتاب: عام
 XgramPreviewCommunityText	اللقاء القادم يوم الجمعة؟
 XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
+XgramPreviewContacts	ترى جهات اتصالك
 XgramPreviewDeleted	لا تخبر ليو بعد
 XgramPreviewEarpiece	سماعة الأذن
+XgramPreviewFetched	XGram يتحقق بنفسه أيضا
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
 XgramPreviewGlitchy	هناك خطأ ما
+XgramPreviewGrace	ثم %1$s للرد
 XgramPreviewHiddenAd	مخفي: إعلان
 XgramPreviewHiddenBlocked	مخفي: شخص حظرته
 XgramPreviewHiddenPerson	مخفي: شخص أخفيته
 XgramPreviewHiddenWord	مخفي: كلمة تصفيها
 XgramPreviewHold	ضغط
+XgramPreviewInFolder	في مجلد، رسالة جديدة
+XgramPreviewJoined	أصبح على Telegram
+XgramPreviewKeyboardOff	لوحة المفاتيح لا تتعلم شيئا
+XgramPreviewKeyboardOn	لوحة المفاتيح تتعلم كلماتك
 XgramPreviewKeyword	تذاكر
 XgramPreviewKeywordAsk	ليو: ## ليوم الجمعة، من يريد؟
 XgramPreviewKeywordOff	المحادثات المكتومة تبقى صامتة
@@ -2909,6 +2934,8 @@ XgramPreviewLinkText	غرف وقوارب وفطور
 XgramPreviewLove	حب
 XgramPreviewLyrics	والضباب يسمح للشمس بالمرور
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
+XgramPreviewMobile	بيانات الهاتف
+XgramPreviewMuted	المحادثات المكتومة
 XgramPreviewNewOwner	المالك الجديد هو %1$s
 XgramPreviewNextChannel	القناة التالية
 XgramPreviewOnceGone	تختفي بعد فتحها
@@ -2919,13 +2946,21 @@ XgramPreviewPack	بط سعيد
 XgramPreviewPassword	Wi-Fi: sunflower22
 XgramPreviewPerson	هل من أحد هنا؟؟
 XgramPreviewPersonName	كيم
+XgramPreviewPhone	هاتفك
 XgramPreviewPlaces	الأماكن
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
 XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
+XgramPreviewProtected	محادثة محمية
 XgramPreviewReadOnSend	تُقرأ عند الرد
 XgramPreviewReceipt	إيصال، آلة القهوة
 XgramPreviewReceipts	الإيصالات
+XgramPreviewRinging	يتصل بك
+XgramPreviewRoaming	التجوال
+XgramPreviewScheduled	أُرسلت رسالتك المجدولة
+XgramPreviewScreenshot	لقطة شاشة
+XgramPreviewSecretHidden	رسالة جديدة
+XgramPreviewSecretShown	إيما: رسالة سرية جديدة
 XgramPreviewSeenHere	آخر ظهور اليوم 9:12
 XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
@@ -2936,6 +2971,8 @@ XgramPreviewStarsRefunded	تم استرداد نجوم
 XgramPreviewStoryAsk	القصص: يسألك أولا
 XgramPreviewStoryHidden	لا مشاهدة للقصة
 XgramPreviewStorySeen	شاهد قصتك
+XgramPreviewStranger	رقم غير معروف
+XgramPreviewStrangers	يرى الغرباء
 XgramPreviewSuggestBirthday	اقتراح تاريخ ميلاد
 XgramPreviewSuggestPhoto	اقتراح صورة شخصية
 XgramPreviewTap	نقر
@@ -2949,13 +2986,19 @@ XgramPreviewTopicRenamed	تم تغيير اسم الموضوع إلى %1$s
 XgramPreviewTopicReopened	تمت إعادة فتح الموضوع
 XgramPreviewTranslateTo	ترجمة إلى %1$s
 XgramPreviewTyped	ممتاز
+XgramPreviewUnmuted	غير مكتومة، رسالة جديدة
 XgramPreviewUsersShared	تمت مشاركة جهة اتصال
 XgramPreviewWallpaper	تم تغيير خلفية المحادثة
+XgramPreviewWifi	Wi-Fi
 XgramPreviewWord	آخر فرصة لربح هاتف
 XgramPreviewWordName	نورا
 XgramPreviewYou	أنت
 XgramPreviewYouRead	قرأتها أنت
+XgramPrivacyAccount	جهات الاتصال والحساب
+XgramPrivacyDevicePreview	محادثة محمية وملفك الشخصي على هذا الهاتف
 XgramPrivacyInfo	تنطبق هذه الإعدادات على هذا الجهاز فقط.
+XgramPrivacyRules	من يمكنه رؤيتك والوصول إليك
+XgramPrivacyRulesPreview	ملفك الشخصي كما يراه الغرباء وجهات اتصالك
 XgramPrivacySummary	القراءة والكتابة وحالة الاتصال والإرسال
 XgramProfileColor	لون الملف الشخصي
 XgramProfileColorInfo	يظهر هذا اللون أعلى ملفك الشخصي في تطبيقات Telegram الرسمية.
@@ -3872,6 +3915,7 @@ XgramSearchNightModeToggle	تفعيل الوضع الليلي أو إيقافه
 XgramSearchPages	الانتقال إلى
 XgramSearchRecent	عمليات البحث الأخيرة
 XgramSearchStickers	البحث عن ملصقات
+XgramSecretChatsPreview	محادثة سرية باختياراتك
 XgramSelAll	تحديد الكل
 XgramSelBack	رجوع
 XgramSelCopied	تم النسخ

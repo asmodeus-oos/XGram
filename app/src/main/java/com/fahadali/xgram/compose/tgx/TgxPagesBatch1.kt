@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.ArchivePreview
+import com.fahadali.xgram.compose.pages.ARCHIVE_PREVIEW
 import android.view.View
 import com.fahadali.xgram.chats.XgramCommunityAdminController
 import com.fahadali.xgram.chats.XgramCommunityListController
@@ -39,6 +41,11 @@ import org.thunderdog.challegram.ui.WaitForPremiumController
  * (TgxChatRowsHints).
  */
 internal object TgxPagesBatch1 {
+  /** With three chats on top: which stay in the archive. */
+  private object Archive : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(ARCHIVE_PREVIEW) { ArchivePreview() }
+  }
+
   val pages: Map<Class<*>, TgxPageHints> = mapOf(
     SettingsPrivacyKeyController::class.java to TgxPageHints.DEFAULT,
     PrivacyExceptionController::class.java to TgxPageHints.DEFAULT,
@@ -46,7 +53,7 @@ internal object TgxPagesBatch1 {
     EditRightsController::class.java to Batch1EditRightsHints,
     SettingsPhoneController::class.java to TgxPageHints.DEFAULT,
     WaitForPremiumController::class.java to TgxPageHints.DEFAULT,
-    SettingsArchiveChatListController::class.java to TgxPageHints.DEFAULT,
+    SettingsArchiveChatListController::class.java to Archive,
     EditSessionController::class.java to TgxPageHints.DEFAULT,
     RequestController::class.java to TgxPageHints.DEFAULT,
     // Passcode lock (XGram M3E r6, b8): btn_passcode, btn_passcode_change, btn_biometrics, btn_pattern, btn_passcode_auto,

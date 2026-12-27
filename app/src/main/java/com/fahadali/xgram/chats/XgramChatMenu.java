@@ -216,6 +216,11 @@ public final class XgramChatMenu {
   }
 
   /** The icons at the top of the menu are on, and so are Short menus (Appearance). */
+  /** Whether the option is one of the icons at the top while they are on, for the picture on the Chat menu page. */
+  public static boolean isIcon (String key) {
+    return showsIcons() && ICON_KEYS.contains(key);
+  }
+
   public static boolean showsIcons () {
     return iconsOn() && com.fahadali.xgram.XgramSettings.instance().shortMenus();
   }
