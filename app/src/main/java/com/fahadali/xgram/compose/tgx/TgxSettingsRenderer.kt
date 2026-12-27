@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.content.Context
 import android.graphics.Rect
 import android.util.Log
@@ -118,7 +120,12 @@ class TgxSettingsRenderer private constructor(
   /** XgramM3Bars.TITLE_LARGE (displaySmall, as the Compose pages and the classic list) or TITLE_MEDIUM. */
   internal val titleStyle: Int = hints.titleStyle(controller)
   /** The large title's height (its list item), measured; the small title and the snap use it as the collapse range. */
-  internal var titleHeightPx = 0
+  internal var titleHeightPx by mutableIntStateOf(0)
+  /** The picture on top ([TgxPageHints.picture]), and its height with the space around it while it is pinned (0: it scrolls with the page). */
+  internal val picture: TgxPicture? = hints.picture(controller)
+  internal var pinnedPx by mutableIntStateOf(0)
+  /** Raised whenever rows changed: the picture follows. */
+  internal val settingsVersion = mutableIntStateOf(0)
   /** A form page: the column is at most 480dp wide ([TgxPageHints.formWidth]). */
   internal val formWidth: Boolean = hints.formWidth(controller)
   /** Telegram X's floating Done button sits over the list's end (EditBaseController): the list leaves room for it. */
@@ -305,6 +312,9 @@ class TgxSettingsRenderer private constructor(
       return
     }
     prepare()
+    if (picture != null) {
+      settingsVersion.intValue++
+    }
     for (row in rows) {
       if (row.dirty && row.composed > 0 && row.state != null) {
         bind(row)
@@ -471,6 +481,9 @@ class TgxSettingsRenderer private constructor(
     val scope = PageScope()
     if (largeTitle) {
       scope.add("tgx:title", PageBlock.TYPE_ITEM, emptyList()) { TgxLargeTitle(r) }
+    }
+    if (picture != null) {
+      scope.add("tgx:picture", PageBlock.TYPE_ITEM, emptyList()) { TgxPictureBlock(r, picture) }
     }
     val list = rowItems
     val n = minOf(rows.size, list.size)
@@ -755,6 +768,18 @@ class TgxSettingsRenderer private constructor(
     pulseRequest.intValue++
   }
 
+  /** A tap on a part of the picture: its row pulses. [key]: the row's long id, when several rows share the id. */
+  internal fun pointAt(id: Int, key: String?) {
+    val position = adapter.items.indexOfFirst { it.id == id && (key == null || it.longId.toString() == key) }
+    if (position >= 0) {
+      pulse(position)
+    }
+  }
+
+  /** Where the pinned picture is, from the list's top: under the large title, at the top once that has scrolled away. */
+  internal fun pictureTop(padding: Int): Int =
+    if (largeTitle && listState.firstVisibleItemIndex == 0) (padding + titleHeightPx - listState.firstVisibleItemScrollOffset).coerceAtLeast(0) else 0
+
   fun scrollToTop() {
     if (destroyed) {
       return
@@ -782,13 +807,14 @@ class TgxSettingsRenderer private constructor(
       return
     }
     // The page's first row with a large title above it: the title too, as the classic list shows it.
-    if (largeTitle && index == 1 && request.offset == 0) {
+    if (largeTitle && index == (if (picture != null) 2 else 1) && request.offset == 0) {
       index = 0
     }
+    val offset = if (index > 0) request.offset + pinnedPx else request.offset // a pinned picture lies over the list's top
     if (request.smooth) {
-      listState.animateScrollToItem(index, -request.offset)
+      listState.animateScrollToItem(index, -offset)
     } else {
-      listState.scrollToItem(index, -request.offset)
+      listState.scrollToItem(index, -offset)
     }
   }
 

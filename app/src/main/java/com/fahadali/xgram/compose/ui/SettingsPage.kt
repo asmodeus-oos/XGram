@@ -83,7 +83,7 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import kotlinx.coroutines.flow.first
 import org.thunderdog.challegram.R
 
-private val PINNED_ROOM = 450.dp
+internal val PINNED_ROOM = 450.dp
 
 /**
  * A settings page in the Android 16 Settings look: an M3E large flexible top app bar ([SettingsTopAppBar], medium

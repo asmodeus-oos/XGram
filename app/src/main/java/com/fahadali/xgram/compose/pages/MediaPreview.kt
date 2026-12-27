@@ -1,0 +1,173 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.pages
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.compose.ui.Appear
+import com.fahadali.xgram.compose.ui.Lake
+import com.fahadali.xgram.compose.ui.Picture
+import com.fahadali.xgram.compose.ui.bubbleShape
+import com.fahadali.xgram.compose.ui.chatBrush
+import com.fahadali.xgram.compose.ui.from
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.settingsVersion
+import com.fahadali.xgram.compose.ui.tgxIcon
+import org.thunderdog.challegram.R
+import org.thunderdog.challegram.unsorted.Settings
+
+internal val MEDIA_PREVIEW = 262.dp
+
+/** A chat with a GIF, a video, a hidden photo, a voice message and a link, and the player, as Media, links and camera makes them. */
+@Composable
+internal fun MediaPreview() {
+  settingsVersion()
+  val settings = XgramSettings.instance()
+  val tgx = Settings.instance()
+  Picture(MEDIA_PREVIEW, s(R.string.XgramMediaPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
+      Row(Modifier.fillMaxWidth().height(84.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val plays = tgx.needAutoplayGIFs()
+        Tile("GIF", if (plays) 0 else R.drawable.baseline_play_arrow_36_white, if (plays) .6f else 0f, R.id.btn_autoplayGIFs)
+        // In the chat with a seek bar, by itself or after a tap; otherwise a tap opens it full screen
+        val isInline = settings.inlineVideo()
+        val playsVideo = isInline && plays && settings.inlineVideoStart() == XgramSettings.INLINE_VIDEO_START_AUTO
+        Tile("0:24", if (playsVideo) 0 else R.drawable.baseline_play_arrow_36_white, if (isInline) (if (playsVideo) .35f else .001f) else 0f, R.id.btn_xgramInlineVideo)
+        Spoiler(settings.spoilerNoBlur())
+      }
+      Voice(tgx.getEarpieceMode(false))
+      Link(settings.cleanLinks())
+      Player(settings.playerLyrics())
+    }
+  }
+}
+
+/** A GIF or a video. [icon]: a play button (0: it plays); [progress]: its seek bar (0: none). */
+@Composable
+private fun RowScope.Tile(label: String, @DrawableRes icon: Int, progress: Float, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.weight(1f).fillMaxHeight().from(id, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+    Lake(Modifier.fillMaxSize())
+    if (icon != 0) {
+      Box(Modifier.size(34.dp).background(scheme.inverseSurface.copy(alpha = .7f), CircleShape), contentAlignment = Alignment.Center) {
+        Icon(tgxIcon(icon), contentDescription = null, tint = scheme.inverseOnSurface, modifier = Modifier.size(22.dp))
+      }
+    }
+    Text(
+      label, style = MaterialTheme.typography.labelSmall, color = scheme.inverseOnSurface, maxLines = 1,
+      modifier = Modifier.align(Alignment.TopStart).padding(6.dp).background(scheme.inverseSurface.copy(alpha = .75f), CircleShape).padding(horizontal = 7.dp, vertical = 1.dp)
+    )
+    if (progress > 0f) {
+      Box(Modifier.align(Alignment.BottomCenter).padding(8.dp).fillMaxWidth().height(4.dp).background(scheme.surface.copy(alpha = .5f), CircleShape)) {
+        Box(Modifier.fillMaxWidth(progress.coerceAtLeast(.06f)).height(4.dp).background(scheme.surface, CircleShape))
+      }
+    }
+  }
+}
+
+/** A photo under a spoiler: blurred, or only dimmed. */
+@Composable
+private fun RowScope.Spoiler(isClear: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.weight(1f).fillMaxHeight().from(R.id.btn_xgramSpoilerNoBlur, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+    Lake(Modifier.fillMaxSize().then(if (isClear) Modifier else Modifier.blur(14.dp)))
+    Box(Modifier.fillMaxSize().background(scheme.scrim.copy(alpha = if (isClear) .35f else .2f)))
+    Icon(tgxIcon(R.drawable.baseline_auto_awesome_24), contentDescription = null, tint = scheme.inverseOnSurface, modifier = Modifier.size(24.dp))
+  }
+}
+
+/** A voice message and where it plays: always the earpiece, the earpiece at your ear, or the speaker. */
+@Composable
+private fun Voice(mode: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.from(R.id.btn_earpieceMode, bubbleShape()).background(scheme.surface).height(38.dp).padding(start = 5.dp, end = 14.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)
+  ) {
+    Box(Modifier.size(28.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(19.dp))
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+      for (height in intArrayOf(5, 9, 13, 8, 15, 11, 6, 12, 16, 9, 5, 10, 7)) Box(Modifier.size(2.dp, height.dp).background(scheme.primary, CircleShape))
+    }
+    Icon(tgxIcon(if (mode == Settings.EARPIECE_MODE_NEVER) R.drawable.baseline_volume_up_24 else R.drawable.baseline_phone_in_talk_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(17.dp))
+    Text(
+      s(when (mode) {
+        Settings.EARPIECE_MODE_NEVER -> R.string.XgramPreviewSpeaker
+        Settings.EARPIECE_MODE_ALWAYS -> R.string.XgramPreviewEarpiece
+        else -> R.string.XgramPreviewAtEar
+      }), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
+    )
+  }
+}
+
+/** A link you send, with what follows you around in it or without. */
+@Composable
+private fun Link(isClean: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+    Text(
+      buildAnnotatedString {
+        append("example.com/lake")
+        if (!isClean) withStyle(SpanStyle(color = scheme.onPrimary.copy(alpha = .7f))) { append("?utm_source=chat") }
+      },
+      style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline), color = scheme.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.from(R.id.btn_xgramCleanLinks, bubbleShape()).background(scheme.primary).padding(horizontal = 14.dp, vertical = 7.dp)
+    )
+  }
+}
+
+/** The music player, with the line that is sung. */
+@Composable
+private fun Player(hasLyrics: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.fillMaxWidth().from(R.id.btn_xgramPlayerLyrics, RoundedCornerShape(18.dp)).background(scheme.surfaceContainerHigh).height(46.dp).padding(horizontal = 10.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
+  ) {
+    Box(Modifier.size(30.dp).background(scheme.tertiaryContainer, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(R.drawable.baseline_music_note_24), contentDescription = null, tint = scheme.onTertiaryContainer, modifier = Modifier.size(18.dp))
+    }
+    Column(Modifier.weight(1f)) {
+      Text(s(R.string.XgramPreviewSong), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Appear(hasLyrics) { Text(s(R.string.XgramPreviewLyrics), style = MaterialTheme.typography.bodySmall, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    }
+    Icon(tgxIcon(R.drawable.baseline_pause_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(22.dp))
+  }
+}

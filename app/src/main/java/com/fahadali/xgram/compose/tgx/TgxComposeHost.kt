@@ -41,8 +41,9 @@ internal class TgxComposeHost(private val r: TgxSettingsRenderer) : XgramCompose
   override val page: XgramPage
     get() = XgramPage.MAIN
 
+  // The page's picture reads it (settingsVersion()): it follows every change of a row
   override val version: Int
-    get() = 0
+    get() = r.settingsVersion.intValue
 
   override fun changed() {
     r.rereadAllSoon()

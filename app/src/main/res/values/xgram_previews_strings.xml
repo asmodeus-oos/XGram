@@ -55,4 +55,14 @@
   <string name="XgramPreviewPlaces">Places</string>
   <string name="XgramPreviewReceipt">Receipt, coffee machine</string>
   <string name="XgramPreviewPassword">Wi-Fi: sunflower22</string>
+  <!-- Media, links and camera: where a voice message plays, a song and the line that is sung -->
+  <string name="XgramMediaPreview">Media, a voice message and a link with your choices</string>
+  <string name="XgramPreviewSpeaker">Speaker</string>
+  <string name="XgramPreviewEarpiece">Earpiece</string>
+  <string name="XgramPreviewAtEar">Earpiece at your ear</string>
+  <string name="XgramPreviewSong">Morning by the lake</string>
+  <string name="XgramPreviewLyrics">and the fog lets the sun through</string>
+  <!-- Stickers and emoji: the name of a sticker's pack -->
+  <string name="XgramStickersPreview">Emoji, a sticker and a reaction with your choices</string>
+  <string name="XgramPreviewPack">Happy ducks</string>
 </resources>

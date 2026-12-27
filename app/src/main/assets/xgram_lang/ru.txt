@@ -2420,6 +2420,7 @@ XgramMaterialYouNight	Material You ночью
 XgramMaterialYouSub	Цвета из ваших обоев
 XgramMaterialYouUnavailable	Для Material You нужен Android 12 или новее
 XgramMediaCaption	Подпись
+XgramMediaPreview	Медиа, голосовое сообщение и ссылка с вашими настройками
 XgramMentionComma	Запятая после упоминания
 XgramMentionCommaSub	Если сообщение начинается с упоминания: «@name, »
 XgramMenuEditButtons	Кнопки вверху
@@ -2876,6 +2877,7 @@ XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
 XgramPreviewAd	Дешёвые билеты, успейте купить
 XgramPreviewAsk	Ужин в восемь?
+XgramPreviewAtEar	У уха, если поднести
 XgramPreviewBefore	Ужин в семь?
 XgramPreviewBlocked	Бесплатные монеты всем!
 XgramPreviewBlockedName	Макс
@@ -2888,6 +2890,7 @@ XgramPreviewCommunityOne	Книжный клуб: Общий
 XgramPreviewCommunityText	Следующая в пятницу?
 XgramPreviewCommunityTwo	Книжный клуб: Встречи
 XgramPreviewDeleted	Не говори Лео
+XgramPreviewEarpiece	У уха
 XgramPreviewFreeByLink	По этой ссылке сообщения бесплатны
 XgramPreviewGeneralHidden	Тема General скрыта
 XgramPreviewGeneralShown	Тема General снова видна
@@ -2904,6 +2907,7 @@ XgramPreviewKeywordPost	Всё о слове ##
 XgramPreviewLink	Домик у озера
 XgramPreviewLinkText	Комнаты, лодки и завтрак
 XgramPreviewLove	люблю
+XgramPreviewLyrics	и туман пропускает солнце
 XgramPreviewMessagePrice	Изменена стоимость сообщений
 XgramPreviewNewOwner	Новый владелец: %1$s
 XgramPreviewNextChannel	Следующий канал
@@ -2911,6 +2915,7 @@ XgramPreviewOnceGone	Исчезает после просмотра
 XgramPreviewOnceKept	Копия в галерее
 XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
+XgramPreviewPack	Весёлые утки
 XgramPreviewPassword	Wi-Fi: sunflower22
 XgramPreviewPerson	Есть кто-нибудь??
 XgramPreviewPersonName	Ким
@@ -2925,6 +2930,8 @@ XgramPreviewSeenHere	в сети сегодня в 9:12
 XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
 XgramPreviewSharingRequested	Запрошено разрешение на копирование
+XgramPreviewSong	Утро у озера
+XgramPreviewSpeaker	Динамик
 XgramPreviewStarsRefunded	Звёзды возвращены
 XgramPreviewStoryAsk	Истории: спросит
 XgramPreviewStoryHidden	Нет просмотра
@@ -4078,6 +4085,7 @@ XgramStickerZipProgress	Сохранение набора: %1$d из %2$d
 XgramStickerZipProgressMany	Сохранение набора %1$d из %2$d: %3$d из %4$d
 XgramStickerZipStarting	Сохранение набора…
 XgramStickersEmojiSub	Реакции, наборы эмодзи, стикеры
+XgramStickersPreview	Эмодзи, стикер и реакция с вашими настройками
 XgramStopTranslating	Остановить перевод
 XgramStories	Истории
 XgramStoriesLoadError	Не удалось загрузить эти истории. Проверьте подключение

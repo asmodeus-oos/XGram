@@ -99,6 +99,11 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
   private int mode = MODE_THEMES;
 
+  /** XGram: this is Media, links and camera (the picture on top of it, compose.tgx.TgxComposePages). */
+  public boolean xgramIsChatOptions () {
+    return mode == MODE_XGRAM_CHAT_OPTIONS;
+  }
+
   @Override
   public void setArguments (Args args) {
     super.setArguments(args);

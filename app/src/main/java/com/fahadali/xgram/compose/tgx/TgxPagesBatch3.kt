@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.StickersPreview
+import com.fahadali.xgram.compose.pages.STICKERS_PREVIEW
 import android.view.View
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -52,13 +54,18 @@ import org.thunderdog.challegram.ui.SettingsStickersAndEmojiController
  * update paths are unchanged.
  */
 internal object TgxPagesBatch3 {
+  /** With a chat of big emoji, a sticker and reactions on top. */
+  private object StickersAndEmoji : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(STICKERS_PREVIEW) { StickersPreview() }
+  }
+
   val pages: Map<Class<*>, TgxPageHints> = mapOf(
     // Language list: radio rows (long press deletes a custom language; the swipe to delete is classic only).
     SettingsLanguageController::class.java to TgxPageHints.DEFAULT,
     // Strings of a language pack: untranslated strings keep their red title; search rebuilds the rows.
     LanguageController::class.java to TgxPageHints.DEFAULT,
     EditLanguageController::class.java to TgxPageHints.DEFAULT,
-    SettingsStickersAndEmojiController::class.java to TgxPageHints.DEFAULT,
+    SettingsStickersAndEmojiController::class.java to StickersAndEmoji,
     // SettingsCloudController is abstract: each pack page is listed by its own class.
     SettingsCloudEmojiController::class.java to CloudSets,
     SettingsCloudIconController::class.java to CloudSets,

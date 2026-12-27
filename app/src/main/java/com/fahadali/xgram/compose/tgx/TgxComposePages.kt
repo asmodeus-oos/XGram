@@ -11,6 +11,9 @@
  */
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.pages.MediaPreview
+import com.fahadali.xgram.compose.pages.MEDIA_PREVIEW
+import androidx.compose.ui.unit.Dp
 import android.view.View
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.appearance.XgramM3Bars
@@ -105,6 +108,12 @@ interface TgxPageHints {
   /** A bodyMedium line under the large title (Log out: "Alternative options"); null: none. */
   fun largeSubtitle(c: ViewController<*>): CharSequence? = null
 
+  /**
+   * A piece of the app on top of the page that shows what its settings do, under the header while the page scrolls (as
+   * SettingsPage's pinned on XGram's own pages); null: none.
+   */
+  fun picture(c: ViewController<*>): TgxPicture? = null
+
   /** A form (a name, a sign-up step): the page's column at most 480dp wide, centred, as XGram's forms. */
   fun formWidth(c: ViewController<*>): Boolean = false
 
@@ -140,6 +149,9 @@ interface TgxPageHints {
     val DEFAULT: TgxPageHints = object : TgxPageHints {}
   }
 }
+
+/** A page's picture ([TgxPageHints.picture]). */
+class TgxPicture(val height: Dp, val content: @Composable () -> Unit)
 
 /**
  * XGram's lists of chats (Saved by chat, a community's chats): TYPE_CHAT_SMALL rows drawn natively, with the chat's 40dp
@@ -181,10 +193,16 @@ object TgxComposePages {
     SettingsPrivacyController::class.java to TgxPageHints.DEFAULT,
     SettingsDataController::class.java to TgxPageHints.DEFAULT,
     SettingsNotificationController::class.java to TgxPageHints.DEFAULT,
-    SettingsThemeController::class.java to TgxPageHints.DEFAULT,
+    SettingsThemeController::class.java to Tweaks,
     SettingsLanguageTranslateController::class.java to TgxPageHints.DEFAULT,
     SettingsLogOutController::class.java to LogOutHints,
   )
+
+  /** Telegram X's Tweaks, of which Media, links and camera has a picture. */
+  private object Tweaks : TgxPageHints {
+    override fun picture(c: ViewController<*>): TgxPicture? =
+      if (c is SettingsThemeController && c.xgramIsChatOptions()) TgxPicture(MEDIA_PREVIEW) { MediaPreview() } else null
+  }
 
   /**
    * Log out and Delete account: Telegram X's two-line header becomes the large title with "Alternative options" under

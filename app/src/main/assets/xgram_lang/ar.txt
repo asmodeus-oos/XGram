@@ -2420,6 +2420,7 @@ XgramMaterialYouNight	Material You الليلي
 XgramMaterialYouSub	ألوان من خلفية هاتفك
 XgramMaterialYouUnavailable	يتطلب Material You نظام Android 12 أو أحدث
 XgramMediaCaption	الوصف
+XgramMediaPreview	وسائط ورسالة صوتية ورابط باختياراتك
 XgramMentionComma	فاصلة بعد الإشارة
 XgramMentionCommaSub	عندما تبدأ الرسالة بإشارة: «@name, »
 XgramMenuEditButtons	الأزرار العلوية
@@ -2876,6 +2877,7 @@ XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
 XgramPreviewAd	رحلات رخيصة، احجز الآن
 XgramPreviewAsk	العشاء في الثامنة؟
+XgramPreviewAtEar	سماعة الأذن عند أذنك
 XgramPreviewBefore	العشاء في السابعة؟
 XgramPreviewBlocked	عملات مجانية للجميع!
 XgramPreviewBlockedName	ماكس
@@ -2888,6 +2890,7 @@ XgramPreviewCommunityOne	نادي الكتاب: عام
 XgramPreviewCommunityText	اللقاء القادم يوم الجمعة؟
 XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
 XgramPreviewDeleted	لا تخبر ليو بعد
+XgramPreviewEarpiece	سماعة الأذن
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
@@ -2904,6 +2907,7 @@ XgramPreviewKeywordPost	كل شيء عن ##
 XgramPreviewLink	بيت البحيرة
 XgramPreviewLinkText	غرف وقوارب وفطور
 XgramPreviewLove	حب
+XgramPreviewLyrics	والضباب يسمح للشمس بالمرور
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
 XgramPreviewNewOwner	المالك الجديد هو %1$s
 XgramPreviewNextChannel	القناة التالية
@@ -2911,6 +2915,7 @@ XgramPreviewOnceGone	تختفي بعد فتحها
 XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
+XgramPreviewPack	بط سعيد
 XgramPreviewPassword	Wi-Fi: sunflower22
 XgramPreviewPerson	هل من أحد هنا؟؟
 XgramPreviewPersonName	كيم
@@ -2925,6 +2930,8 @@ XgramPreviewSeenHere	آخر ظهور اليوم 9:12
 XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
 XgramPreviewSharingRequested	طلب لتفعيل المشاركة
+XgramPreviewSong	صباح عند البحيرة
+XgramPreviewSpeaker	مكبر الصوت
 XgramPreviewStarsRefunded	تم استرداد نجوم
 XgramPreviewStoryAsk	القصص: يسألك أولا
 XgramPreviewStoryHidden	لا مشاهدة للقصة
@@ -4078,6 +4085,7 @@ XgramStickerZipProgress	جارٍ حفظ الحزمة: %1$d من %2$d
 XgramStickerZipProgressMany	جارٍ حفظ الحزمة %1$d من %2$d: %3$d من %4$d
 XgramStickerZipStarting	جارٍ حفظ الحزمة…
 XgramStickersEmojiSub	التفاعلات وحزم الرموز التعبيرية والملصقات
+XgramStickersPreview	رمز تعبيري وملصق وتفاعل باختياراتك
 XgramStopTranslating	إيقاف الترجمة
 XgramStories	القصص
 XgramStoriesLoadError	تعذّر تحميل هذه القصص. يرجى التحقق من الاتصال

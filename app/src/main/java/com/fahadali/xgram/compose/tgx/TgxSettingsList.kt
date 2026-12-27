@@ -13,6 +13,18 @@
 
 package com.fahadali.xgram.compose.tgx
 
+import com.fahadali.xgram.compose.ui.settingsBarColor
+import com.fahadali.xgram.compose.ui.PINNED_ROOM
+import com.fahadali.xgram.compose.ui.MaxPageWidth
+import com.fahadali.xgram.compose.ui.LocalPointAt
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.SideEffect
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.Orientation
 import android.text.Spanned
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -140,7 +152,8 @@ internal fun TgxSettingsScreen(r: TgxSettingsRenderer) {
     CompositionLocalProvider(
       LocalXgramHost provides r.composeHost,
       LocalLayoutDirection provides direction,
-      LocalContentColor provides MaterialTheme.colorScheme.onSurface
+      LocalContentColor provides MaterialTheme.colorScheme.onSurface,
+      LocalPointAt provides r::pointAt
     ) {
       val structure = r.structureVersion.intValue
       val blocks = remember(structure, lang) { r.buildBlocks() }
@@ -152,6 +165,7 @@ internal fun TgxSettingsScreen(r: TgxSettingsRenderer) {
       ) {
         // A form's column stops at 480dp (XgramR5People.FORM_MAX_WIDTH), a page's at 720dp
         SettingsList(blocks, r.listState, padding, modifier = if (r.formWidth) Modifier.widthIn(max = 480.dp) else Modifier, animateItems = true)
+        r.picture?.let { TgxPinnedPicture(r, it) }
       }
       val request = r.scrollRequest.intValue
       LaunchedEffect(request, blocks) {
@@ -206,6 +220,51 @@ internal fun TgxSettingsScreen(r: TgxSettingsRenderer) {
       }
     }
   }
+}
+
+/** Whether there is room for a few rows and the large title with the picture pinned (as SettingsPage). */
+@Composable
+private fun isPinned(picture: TgxPicture): Boolean =
+  with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } >= picture.height + PINNED_ROOM
+
+/** The picture's place in the list: the room under the pinned one, or itself on a low window. */
+@Composable
+internal fun TgxPictureBlock(r: TgxSettingsRenderer, picture: TgxPicture) {
+  if (isPinned(picture)) {
+    Spacer(Modifier.height(picture.height + 16.dp))
+  } else {
+    Box(Modifier.padding(vertical = 8.dp)) { picture.content() }
+  }
+}
+
+/** The picture over the list: it goes up with the large title and stays under the header, one piece with it. */
+@Composable
+private fun TgxPinnedPicture(r: TgxSettingsRenderer, picture: TgxPicture) {
+  val isPinned = isPinned(picture)
+  val density = LocalDensity.current
+  val padding = with(density) { (if (r.largeTitle) 3.dp else 8.dp).roundToPx() }
+  val height = with(density) { (picture.height + 8.dp).roundToPx() }
+  SideEffect { r.pinnedPx = if (isPinned) height else 0 }
+  if (!isPinned) return
+  val cs = MaterialTheme.colorScheme
+  Box(
+    Modifier
+      .layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(minHeight = 0))
+        layout(placeable.width, constraints.maxHeight) { placeable.place(0, r.pictureTop(padding)) }
+      }
+      .fillMaxWidth()
+      .drawBehind {
+        val state = r.listState
+        drawRect(settingsBarColor(cs, if (r.largeTitle) r.collapseOf(if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else Int.MAX_VALUE) else if (state.canScrollBackward) 1f else 0f))
+      }
+      .scrollable(r.listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
+      .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
+      .wrapContentWidth()
+      .widthIn(max = if (r.formWidth) 480.dp else MaxPageWidth)
+      .fillMaxWidth()
+      .padding(horizontal = 16.dp, vertical = 8.dp)
+  ) { picture.content() }
 }
 
 /**
