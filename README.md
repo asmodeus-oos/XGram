@@ -106,8 +106,15 @@ Made by [Fahad Ali Javed](https://github.com/fahadalijaved).
 
 ## Support
 
-XGram is free and has no ads. If you'd like to support its development, you can
-[donate via PayPal](https://paypal.me/fahadalijaved23). Thank you! ❤️
+XGram is free and has no ads. This is what helps it most:
+
+- Star this project on GitHub, so others find it.
+- Tell a friend, or share the [XGram News](https://t.me/XgramApps) channel.
+- Report bugs and share ideas in the [XGram group](https://t.me/XGramTD).
+
+More apps by the same developer, for Samsung phones, on Google Play:
+[SamCSC Changer](https://play.google.com/store/apps/details?id=com.fahadali.samcsc) and
+[SamKey](https://play.google.com/store/apps/details?id=com.fahadali.samsungdecrypter).
 
 ## License
 
