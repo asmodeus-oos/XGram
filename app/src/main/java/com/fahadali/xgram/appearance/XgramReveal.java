@@ -82,7 +82,7 @@ public final class XgramReveal {
   /** The new list opens that long after the color it opens in. */
   private static final float BAND = 75f / DURATION_MS;
   /** The photo is gone by then. */
-  private static final float PHOTO_GONE = 260f / DURATION_MS;
+  private static final float PHOTO_GONE = 170f / DURATION_MS;
 
   private static @Nullable Cover current;
 
