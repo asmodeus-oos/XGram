@@ -92,7 +92,7 @@ internal fun ChatMenuPreview() {
   val canFold = XgramSettingDeps.shortMenusReason() == 0
   val all = XgramReorder.ordered(XgramReorder.CHAT_MENU, XgramChatMenu.defaultKeys()).filter { XgramChatMenu.isAvailable(it) && !XgramChatMenu.isHidden(it) }
   val shown = all.filter { !(canFold && XgramChatMenu.isUnderMore(it)) }.mapNotNull { key -> XgramChatMenu.OPTIONS.firstOrNull { it.key == key } }
-  val (buttons, rows) = shown.partition { XgramChatMenu.isIcon(it.key) }
+  val (buttons, rows) = shown.partition { XgramChatMenu.showsAsIcon(it.key) }
   MenuPicture(R.id.btn_xgramChatMenuItem, buttons.map { MenuEntry(it.key, s(it.name), it.icon) }, rows.map { MenuEntry(it.key, s(it.name), it.icon) }, all.size > shown.size) { ChatRow(R.drawable.baseline_more_vert_24) }
 }
 
