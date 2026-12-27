@@ -36,7 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
-import com.fahadali.xgram.chats.XgramTranslateTargetController
+import com.fahadali.xgram.chats.XgramAutoTranslate
 import com.fahadali.xgram.compose.ui.Appear
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.bubbleShape
@@ -67,7 +67,7 @@ internal fun TranslationPreview() {
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
           Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
-          Text(s(R.string.XgramPreviewTranslateTo, XgramTranslateTargetController.currentName()), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          Text(s(R.string.XgramPreviewTranslateTo, XgramAutoTranslate.languageName(settings.translateTarget().orEmpty().ifEmpty { XgramAutoTranslate.appLanguage() })), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
       Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {

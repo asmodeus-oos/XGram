@@ -68,8 +68,10 @@ internal fun ActivityPreview() {
     Column(Modifier.weight(1f).fillMaxWidth().clip(top).background(scheme.surface).border(1.dp, scheme.outlineVariant, top).alpha(shown).padding(horizontal = 14.dp, vertical = 8.dp)) {
       Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(s(R.string.XgramActivity), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
-        Box(Modifier.from(R.id.btn_xgramActivityBadge, CircleShape).size(34.dp), contentAlignment = Alignment.Center) {
-          Icon(tgxIcon(R.drawable.outline_notifications_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(23.dp))
+        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+          Box(Modifier.from(R.id.btn_xgramActivityBadge, CircleShape).size(34.dp), contentAlignment = Alignment.Center) {
+            Icon(tgxIcon(R.drawable.outline_notifications_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(23.dp))
+          }
           Box(Modifier.align(Alignment.TopEnd)) {
             Appear(isOn && settings.activityBadge()) {
               val count = 1 + (if (settings.activityReactions()) 1 else 0) + (if (settings.activityMuted()) 1 else 0) + (if (settings.activityDiscussion()) 1 else 0)

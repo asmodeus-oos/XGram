@@ -84,7 +84,7 @@ internal fun VoiceToTextPreview() {
       Column(Modifier.from(R.id.btn_xgramLiveCaptions, bubbleShape()).background(scheme.surface).padding(start = 10.dp, end = 16.dp, top = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
           Box(Modifier.size(40.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(tgxIcon(R.drawable.baseline_mic_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
+            Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(26.dp))
           }
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             WAVE.forEachIndexed { i, height ->
@@ -103,14 +103,14 @@ internal fun VoiceToTextPreview() {
           style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 2, modifier = Modifier.padding(start = 6.dp)
         )
       }
-      Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.secondaryContainer).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+      Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.surface).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         val icon = when (engine) {
           XgramSettings.SPEECH_TELEGRAM -> R.drawable.deproko_baseline_send_24
           XgramSettings.SPEECH_PHONE -> R.drawable.xgram_m3e_r4pre_device_phone_24
           else -> R.drawable.baseline_auto_awesome_24
         }
-        Icon(tgxIcon(icon), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(17.dp))
-        Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
+        Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
+        Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
       }
     }
   }

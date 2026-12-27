@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -130,11 +131,14 @@ internal fun Appear(isShown: Boolean, modifier: Modifier = Modifier, content: @C
 @Composable
 internal fun Lake(modifier: Modifier) {
   val scheme = MaterialTheme.colorScheme
-  val far = lerp(scheme.primary, scheme.primaryContainer, .45f)
+  // At night too the sun is the bright part and the hills are the dark one
+  val isNight = scheme.surface.luminance() < .5f
+  val near = if (isNight) scheme.onPrimary else scheme.primary
+  val far = lerp(near, scheme.primaryContainer, .45f)
   Canvas(modifier.background(Brush.verticalGradient(listOf(scheme.primaryContainer, scheme.tertiaryContainer)))) {
     val w = size.width
     val h = size.height
-    drawCircle(scheme.surface, h * .17f, Offset(w * .72f, h * .32f))
+    drawCircle(if (isNight) scheme.onSurface else scheme.surface, h * .17f, Offset(w * .72f, h * .32f))
     fun hill(color: Color, start: Float, top: Float, peak: Float, end: Float) = drawPath(androidx.compose.ui.graphics.Path().apply {
       moveTo(0f, h * start)
       cubicTo(w * (peak - .18f), h * top, w * (peak + .12f), h * top, w, h * end)
@@ -143,6 +147,6 @@ internal fun Lake(modifier: Modifier) {
       close()
     }, color)
     hill(far, .62f, .3f, .32f, .78f)
-    hill(scheme.primary, .86f, .56f, .74f, .66f)
+    hill(near, .86f, .56f, .74f, .66f)
   }
 }

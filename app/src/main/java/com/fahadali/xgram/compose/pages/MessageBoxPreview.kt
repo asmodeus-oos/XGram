@@ -238,9 +238,9 @@ private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) 
       }
       XgramInputButtonsController.KEYS.forEachIndexed { i, key ->
         // The last one is the button next to the box
-        if (key != XgramSettings.INPUT_BUTTON_VOICE) BoxButton(!isTyping && !settings.inputButtonHidden(key), XgramInputButtonsController.ICONS[i], R.id.btn_xgramInputButtons, key)
+        if (key != XgramSettings.INPUT_BUTTON_VOICE) BoxButton(!isTyping && !settings.inputButtonHidden(key), XgramInputButtonsController.ICONS[i], if (hasHint) R.id.btn_xgramInputButtons else R.id.btn_xgramInputButton, if (hasHint) null else key)
       }
-      BoxButton(!isTyping || settings.inputAttachWhileTyping(), R.drawable.deproko_baseline_attach_26, R.id.btn_xgramAttachTabs, null)
+      BoxButton(!isTyping || settings.inputAttachWhileTyping(), R.drawable.deproko_baseline_attach_26, if (hasHint) R.id.btn_xgramAttachTabs else R.id.btn_xgramInputAttachTyping, null)
     }
     val hasVoice = !settings.inputButtonHidden(XgramSettings.INPUT_BUTTON_VOICE)
     AnimatedVisibility(
@@ -250,7 +250,10 @@ private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) 
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val press by animateFloatAsState(if (isTyping) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramSend")
         Box(
-          Modifier.from(if (isTyping) R.id.btn_xgramEnterToSend else if (hasHint) R.id.btn_xgramTapToRecord else R.id.btn_xgramInputButton, RoundedCornerShape((24f - 8f * press).dp))
+          Modifier.from(
+            if (!hasHint) if (isTyping) R.id.btn_xgramHoldQuickSend else R.id.btn_xgramInputButton else if (isTyping) R.id.btn_xgramEnterToSend else R.id.btn_xgramTapToRecord,
+            RoundedCornerShape((24f - 8f * press).dp), if (hasHint || isTyping) null else XgramSettings.INPUT_BUTTON_VOICE
+          )
             .size(height.coerceAtMost(56.dp)).background(scheme.primary),
           contentAlignment = Alignment.Center
         ) {
@@ -280,9 +283,9 @@ private fun BoxButton(isShown: Boolean, @DrawableRes icon: Int, id: Int, key: St
   val motion = MaterialTheme.motionScheme
   AnimatedVisibility(
     isShown, enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
-    exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()), label = key ?: "attach"
+    exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
   ) {
-    Box(Modifier.from(id, CircleShape).size(31.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.from(id, CircleShape, key).size(31.dp), contentAlignment = Alignment.Center) {
       Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(21.dp))
     }
   }

@@ -139,7 +139,7 @@ private fun They(modifier: Modifier, shape: RoundedCornerShape) {
       verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
       Text(s(R.string.XgramPreviewAsk), style = MaterialTheme.typography.bodyMedium, color = scheme.onTertiary, maxLines = 2, modifier = Modifier.weight(1f, fill = false))
-      Icon(tgxIcon(if (isHidden) R.drawable.deproko_baseline_check_single_24 else R.drawable.deproko_baseline_check_double_24), contentDescription = null, tint = scheme.onTertiary, modifier = Modifier.size(16.dp))
+      Icon(tgxIcon(if (isHidden) R.drawable.deproko_baseline_check_single_24 else R.drawable.deproko_baseline_check_double_24), contentDescription = null, tint = scheme.onTertiary, modifier = Modifier.size(19.dp))
     }
     Appear(!(isOn && settings.ghostDontType())) {
       Row(
