@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.Appear
+import com.fahadali.xgram.compose.ui.PictureText
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
@@ -60,10 +61,12 @@ internal val GHOST_PREVIEW = 244.dp
 /** The same moment on two phones: you read a message and type an answer, and what the other person sees of it. */
 @Composable
 internal fun GhostPreview() {
-  Row(Modifier.fillMaxWidth().height(GHOST_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramGhostPreview) }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-    val inner = 10.dp
-    You(Modifier.weight(1f), RoundedCornerShape(28.dp, inner, inner, 28.dp))
-    They(Modifier.weight(1f), RoundedCornerShape(inner, 28.dp, 28.dp, inner))
+  PictureText {
+    Row(Modifier.fillMaxWidth().height(GHOST_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramGhostPreview) }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+      val inner = 10.dp
+      You(Modifier.weight(1f), RoundedCornerShape(28.dp, inner, inner, 28.dp))
+      They(Modifier.weight(1f), RoundedCornerShape(inner, 28.dp, 28.dp, inner))
+    }
   }
 }
 
@@ -87,6 +90,9 @@ private fun You(modifier: Modifier, shape: RoundedCornerShape) {
     Row(Modifier.height(24.dp), verticalAlignment = Alignment.CenterVertically) {
       Text(s(R.string.XgramPreviewYou), style = MaterialTheme.typography.titleSmall, color = scheme.primary, maxLines = 1, modifier = Modifier.weight(1f))
       Swap(if (isOn && (isHidden || settings.ghostDontType() || settings.ghostOffline())) R.drawable.baseline_ghost_24 else 0, R.id.btn_xgramGhostMode)
+    }
+    Appear(settings.ghostAskStories() && !(isOn && settings.ghostDontReadStories())) {
+      Fact(R.drawable.baseline_visibility_16, s(R.string.XgramPreviewStoryAsk), R.id.btn_xgramGhostAskStories)
     }
     Spacer(Modifier.weight(1f))
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -135,11 +141,15 @@ private fun They(modifier: Modifier, shape: RoundedCornerShape) {
     Fact(if (isStoryHidden) R.drawable.baseline_eye_off_24 else R.drawable.baseline_visibility_16, s(if (isStoryHidden) R.string.XgramPreviewStoryHidden else R.string.XgramPreviewStorySeen), R.id.btn_xgramGhostDontReadStories)
     Spacer(Modifier.weight(1f))
     Row(
-      Modifier.align(Alignment.End).from(R.id.btn_xgramGhostDontRead, bubbleShape()).background(scheme.tertiary).padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-      verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)
+      Modifier.align(Alignment.End).from(R.id.btn_xgramGhostDontRead, bubbleShape()).background(scheme.tertiary).padding(start = 11.dp, end = 7.dp, top = 8.dp, bottom = 8.dp),
+      verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
       Text(s(R.string.XgramPreviewAsk), style = MaterialTheme.typography.bodyMedium, color = scheme.onTertiary, maxLines = 2, modifier = Modifier.weight(1f, fill = false))
-      Icon(tgxIcon(if (isHidden) R.drawable.deproko_baseline_check_single_24 else R.drawable.deproko_baseline_check_double_24), contentDescription = null, tint = scheme.onTertiary, modifier = Modifier.size(19.dp))
+      Icon(tgxIcon(if (isHidden) R.drawable.deproko_baseline_check_single_24 else R.drawable.deproko_baseline_check_double_24), contentDescription = null, tint = scheme.onTertiary, modifier = Modifier.size(16.dp))
+    }
+    // Hidden until you answer
+    Appear(isHidden && settings.ghostReadOnSend(), Modifier.align(Alignment.End)) {
+      Fact(R.drawable.deproko_baseline_check_double_24, s(R.string.XgramPreviewReadOnSend), R.id.btn_xgramGhostReadOnSend)
     }
     Appear(!(isOn && settings.ghostDontType())) {
       Row(

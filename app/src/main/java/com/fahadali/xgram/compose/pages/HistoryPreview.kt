@@ -116,22 +116,29 @@ private fun Deleted() {
   }
 }
 
-/** Edited, with what it said before while edits are kept. */
+/** Edited. While edits are kept, what it said before is in its menu (Edit history): a piece of that menu here, not in the bubble. */
 @Composable
 private fun Edited() {
   settingsVersion()
   val scheme = MaterialTheme.colorScheme
-  Column(Modifier.from(R.id.btn_xgramHistorySaveEdits, bubbleShape()).background(scheme.surface).padding(horizontal = 14.dp, vertical = 8.dp)) {
-    Appear(XgramSettings.instance().historySaveEdits()) {
-      Row(Modifier.padding(bottom = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        Icon(tgxIcon(R.drawable.baseline_history_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(15.dp))
-        Text(s(R.string.XgramPreviewBefore), style = MaterialTheme.typography.bodySmall, color = scheme.primary, maxLines = 1)
-      }
-    }
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+  Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Row(
+      Modifier.from(R.id.btn_xgramHistorySaveEdits, bubbleShape()).background(scheme.surface).padding(horizontal = 14.dp, vertical = 8.dp),
+      verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
       Text(s(R.string.XgramPreviewAsk), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1)
       Icon(tgxIcon(R.drawable.baseline_edit_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(12.dp))
       Text("9:41", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
+    }
+    Appear(XgramSettings.instance().historySaveEdits()) {
+      Row(
+        Modifier.padding(start = 14.dp).from(R.id.btn_xgramHistorySaveEdits, RoundedCornerShape(12.dp)).background(scheme.surfaceContainerHighest).height(30.dp).padding(horizontal = 11.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        Icon(tgxIcon(R.drawable.baseline_history_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+        Text(s(R.string.XgramEditHistory), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
+        Text(s(R.string.XgramPreviewBefore), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
     }
   }
 }

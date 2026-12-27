@@ -2873,6 +2873,8 @@ XgramPreviewAd	رحلات رخيصة، احجز الآن
 XgramPreviewAsk	العشاء في الثامنة؟
 XgramPreviewBefore	العشاء في السابعة؟
 XgramPreviewBlocked	عملات مجانية للجميع!
+XgramPreviewBlockedName	ماكس
+XgramPreviewCaption	المنظر من بيت البحيرة هذا الصباح قبل الضباب
 XgramPreviewChannel	دليل المدينة
 XgramPreviewChatShared	تمت مشاركة محادثة
 XgramPreviewCommunity	نادي الكتاب
@@ -2887,6 +2889,7 @@ XgramPreviewGeneralShown	تم إظهار الموضوع العام
 XgramPreviewGlitchy	هناك خطأ ما
 XgramPreviewHiddenAd	مخفي: إعلان
 XgramPreviewHiddenBlocked	مخفي: شخص حظرته
+XgramPreviewHiddenPerson	مخفي: شخص أخفيته
 XgramPreviewHiddenWord	مخفي: كلمة تصفيها
 XgramPreviewHold	ضغط
 XgramPreviewKeyword	تذاكر
@@ -2903,10 +2906,13 @@ XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
 XgramPreviewPassword	Wi-Fi: sunflower22
+XgramPreviewPerson	هل من أحد هنا؟؟
+XgramPreviewPersonName	كيم
 XgramPreviewPlaces	الأماكن
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
 XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
+XgramPreviewReadOnSend	تُقرأ عند الرد
 XgramPreviewReceipt	إيصال، آلة القهوة
 XgramPreviewReceipts	الإيصالات
 XgramPreviewSeenHere	آخر ظهور اليوم 9:12
@@ -2914,6 +2920,7 @@ XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
 XgramPreviewSharingRequested	طلب لتفعيل المشاركة
 XgramPreviewStarsRefunded	تم استرداد نجوم
+XgramPreviewStoryAsk	القصص: يسألك أولا
 XgramPreviewStoryHidden	لا مشاهدة للقصة
 XgramPreviewStorySeen	شاهد قصتك
 XgramPreviewSuggestBirthday	اقتراح تاريخ ميلاد
@@ -2932,6 +2939,7 @@ XgramPreviewTyped	ممتاز
 XgramPreviewUsersShared	تمت مشاركة جهة اتصال
 XgramPreviewWallpaper	تم تغيير خلفية المحادثة
 XgramPreviewWord	آخر فرصة لربح هاتف
+XgramPreviewWordName	نورا
 XgramPreviewYou	أنت
 XgramPreviewYouRead	قرأتها أنت
 XgramPrivacyInfo	تنطبق هذه الإعدادات على هذا الجهاز فقط.

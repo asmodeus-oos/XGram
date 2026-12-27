@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
@@ -61,28 +62,33 @@ internal fun TranslationPreview() {
       val settings = XgramSettings.instance()
       val isAuto = settings.translateAutoAll()
       val style = Settings.instance().chatTranslateMode
+      val target = XgramAutoTranslate.targetLanguage()
+      val language = target.substringBefore('-').substringBefore('_').lowercase()
+      // In a language that isn't the one they are translated to
+      val original = PHRASES.getValue(if (language == "es") "en" else "es")
+      val translated = PHRASES[language]
       Appear(settings.translateSuggest() && !isAuto) {
         Row(
           Modifier.fillMaxWidth().from(R.id.btn_xgramTrSuggest, RoundedCornerShape(0.dp)).background(scheme.surfaceContainerHigh).padding(horizontal = 16.dp).height(40.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
           Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
-          Text(s(R.string.XgramPreviewTranslateTo, XgramAutoTranslate.languageName(settings.translateTarget().orEmpty().ifEmpty { XgramAutoTranslate.appLanguage() })), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          Text(s(R.string.XgramPreviewTranslateTo, XgramAutoTranslate.languageName(target)), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
       Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
-        Message(isAuto, "\u00BFCenamos a las ocho?", s(R.string.XgramPreviewAsk), R.id.btn_xgramTrAutoAll)
-        Message(isAuto || style == Settings.TRANSLATE_MODE_INLINE, "Perfecto, nos vemos all\u00ED", s(R.string.XgramMenusBarsText1), R.id.btn_xgramTrStyle)
+        Message(isAuto, original.first, translated?.first, R.id.btn_xgramTrAutoAll)
+        Message(isAuto || style == Settings.TRANSLATE_MODE_INLINE, original.second, translated?.second, R.id.btn_xgramTrStyle)
       }
-      // The pop-up, with who translates; without it only who
+      // The pop-up, with who translates; without one only who, while something is translated
       val hasPopup = style == Settings.TRANSLATE_MODE_POPUP && !isAuto
-      Column(Modifier.fillMaxWidth().from(R.id.btn_xgramTrProvider, RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(scheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(17.dp))
-          Text(XgramTranslator.name(settings.translateProvider()), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        Appear(hasPopup) {
-          Text(s(R.string.XgramMenusBarsText1), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
+      Appear(!hasPopup && (isAuto || style == Settings.TRANSLATE_MODE_INLINE), Modifier.align(Alignment.End).padding(end = 10.dp, bottom = 10.dp)) {
+        Service(Modifier.from(R.id.btn_xgramTrProvider, CircleShape).background(scheme.surface).padding(horizontal = 12.dp, vertical = 7.dp))
+      }
+      Appear(hasPopup) {
+        Column(Modifier.fillMaxWidth().from(R.id.btn_xgramTrProvider, RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(scheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Service(Modifier)
+          Words(translated?.second, MaterialTheme.typography.titleMedium)
         }
       }
     }
@@ -90,13 +96,50 @@ internal fun TranslationPreview() {
 }
 
 @Composable
-private fun Message(isTranslated: Boolean, text: String, translation: String, id: Int) {
+private fun Message(isTranslated: Boolean, text: String, translation: String?, id: Int) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   Row(Modifier.from(id, bubbleShape()).background(scheme.surface).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     AnimatedContent(isTranslated, label = "xgramTranslated", transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }) { it ->
-      Text(if (it) translation else text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1)
+      Words(if (it) translation else text, MaterialTheme.typography.bodyMedium)
     }
     if (isTranslated) Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
   }
 }
+
+/** Who translates. */
+@Composable
+private fun Service(modifier: Modifier) {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(17.dp))
+    Text(XgramTranslator.name(XgramSettings.instance().translateProvider()), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+/** A text, or a line in its place when the picture doesn't know the language. */
+@Composable
+private fun Words(text: String?, style: TextStyle) {
+  val scheme = MaterialTheme.colorScheme
+  if (text != null) {
+    Text(text, style = style, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  } else {
+    Box(Modifier.height(20.dp), contentAlignment = Alignment.CenterStart) { Box(Modifier.size(120.dp, 8.dp).background(scheme.onSurfaceVariant.copy(alpha = .5f), CircleShape)) }
+  }
+}
+
+/** The two messages in the languages most people read, by code. */
+private val PHRASES = mapOf(
+  "en" to ("Dinner at eight?" to "Perfect, see you there"),
+  "es" to ("\u00BFCenamos a las ocho?" to "Perfecto, nos vemos all\u00ED"),
+  "ru" to ("\u0423\u0436\u0438\u043D \u0432 \u0432\u043E\u0441\u0435\u043C\u044C?" to "\u041E\u0442\u043B\u0438\u0447\u043D\u043E, \u0443\u0432\u0438\u0434\u0438\u043C\u0441\u044F \u0442\u0430\u043C"),
+  "ar" to ("\u0627\u0644\u0639\u0634\u0627\u0621 \u0641\u064A \u0627\u0644\u062B\u0627\u0645\u0646\u0629\u061F" to "\u0645\u0645\u062A\u0627\u0632\u060C \u0623\u0631\u0627\u0643 \u0647\u0646\u0627\u0643"),
+  "de" to ("Abendessen um acht?" to "Perfekt, bis dann"),
+  "fr" to ("On d\u00EEne \u00E0 huit heures ?" to "Parfait, on se retrouve l\u00E0-bas"),
+  "it" to ("Cena alle otto?" to "Perfetto, ci vediamo l\u00EC"),
+  "pt" to ("Jantar \u00E0s oito?" to "Perfeito, vejo voc\u00EA l\u00E1"),
+  "tr" to ("Sekizde yemek?" to "Harika, orada g\u00F6r\u00FC\u015F\u00FCr\u00FCz"),
+  "id" to ("Makan malam jam delapan?" to "Sempurna, sampai ketemu di sana"),
+  "nl" to ("Eten om acht uur?" to "Perfect, tot dan")
+)

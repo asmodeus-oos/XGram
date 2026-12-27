@@ -60,6 +60,8 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.layout.XgramNavToolbar
+import com.fahadali.xgram.xdrive.XDrive
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
@@ -80,7 +82,7 @@ internal fun ChatListPreview() {
     when (tile) {
       XgramChatListMode.TILE_ONE_LINE -> 38.dp
       XgramChatListMode.TILE_TWO_LINES -> 52.dp
-      else -> if (isBig) 70.dp else 62.dp
+      else -> if (isBig) 76.dp else 68.dp
     }, motion.defaultSpatialSpec(), label = "xgramRow"
   )
   val hasBar = settings.bottomNav()
@@ -101,7 +103,7 @@ internal fun ChatListPreview() {
         }
       }
       Chat(
-        1, tile, isBig, rowHeight, s(R.string.XgramTextIconsName1), s(R.string.ChatContentPhoto), "9:41",
+        1, tile, isBig, rowHeight, s(R.string.XgramTextIconsName1), s(R.string.XgramPreviewCaption), "9:41",
         hasStory = settings.showStories(), hasPhoto = settings.chatListThumbs(), hasStatus = !settings.hideListEmojiStatus(), unread = 2
       )
       val isMerged = settings.mergeCommunities()
@@ -139,7 +141,7 @@ private fun ListBar(id: Int, hasKeys: Boolean) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-    HeaderIcon(R.drawable.xgram_menu_24, R.id.btn_xgramSideMenu)
+    HeaderIcon(R.drawable.xgram_menu_24, if (hasKeys) 0 else R.id.btn_xgramSideMenu) // the buttons' page has no row for it
     Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(start = 6.dp).weight(1f))
     XgramHeaderButtonsController.KEYS.forEachIndexed { i, key ->
       AnimatedVisibility(
@@ -170,7 +172,7 @@ private fun Chat(
   val container = if (number % 2 == 1) scheme.primaryContainer else scheme.tertiaryContainer
   val content = if (number % 2 == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer
   Row(Modifier.fillMaxWidth().from(id).height(height).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-    Box(Modifier.size(avatar).from(if (number == 1) R.id.btn_xgramShowStories else id, CircleShape), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(avatar).from(if (number == 1 && id != 0) R.id.btn_xgramShowStories else id, CircleShape), contentAlignment = Alignment.Center) {
       if (ring > 0f) {
         Box(Modifier.fillMaxSize().border(2.dp * ring.coerceIn(0f, 1f), Brush.linearGradient(listOf(scheme.primary, scheme.tertiary)), CircleShape))
       }
@@ -193,22 +195,27 @@ private fun Chat(
             Icon(tgxIcon(R.drawable.baseline_premium_star_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(15.dp))
           }
         }
-        if (isOneLine) {
-          Preview(text, hasPhoto, textStyle, Modifier.weight(1f))
-        }
       }
+      // One line has room for the name only
       if (!isOneLine) {
         Preview(text, hasPhoto, textStyle, Modifier.fillMaxWidth(), if (tile == XgramChatListMode.TILE_THREE_LINES) 2 else 1)
       }
     }
     Column(Modifier.padding(start = 8.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-      Text(time, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
-      if (unread > 0 && !isOneLine) {
-        Box(Modifier.size(18.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-          Text("$unread", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = scheme.onPrimary, maxLines = 1)
-        }
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (unread > 0 && isOneLine) Badge(unread)
+        Text(time, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
       }
+      if (unread > 0 && !isOneLine) Badge(unread)
     }
+  }
+}
+
+@Composable
+private fun Badge(count: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.size(18.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+    Text("$count", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = scheme.onPrimary, maxLines = 1)
   }
 }
 
@@ -217,7 +224,7 @@ private fun Chat(
 private fun Preview(text: String, hasPhoto: Boolean, style: androidx.compose.ui.text.TextStyle, modifier: Modifier, lines: Int = 1) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
-  Row(modifier.animateContentSize(motion.defaultSpatialSpec()), verticalAlignment = Alignment.CenterVertically) {
+  Row(modifier.animateContentSize(motion.defaultSpatialSpec()), verticalAlignment = if (lines > 1) Alignment.Top else Alignment.CenterVertically) {
     AnimatedVisibility(hasPhoto, enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())) {
       Box(
         Modifier.padding(end = 6.dp).from(R.id.btn_xgramChatListThumbs, RoundedCornerShape(5.dp)).size(20.dp).background(Brush.linearGradient(listOf(scheme.tertiary, scheme.primary))),
@@ -226,6 +233,18 @@ private fun Preview(text: String, hasPhoto: Boolean, style: androidx.compose.ui.
     }
     Text(text, style = style, color = scheme.onSurfaceVariant, maxLines = lines, overflow = TextOverflow.Ellipsis)
   }
+}
+
+@DrawableRes
+private fun tabIcon(key: String): Int = when (key) {
+  "calls" -> R.drawable.baseline_call_24
+  "contacts" -> R.drawable.baseline_perm_contact_calendar_24
+  "saved" -> XDrive.icon(R.drawable.baseline_bookmark_24)
+  "settings" -> R.drawable.baseline_settings_24
+  "profile" -> R.drawable.baseline_person_24
+  "activity" -> R.drawable.outline_notifications_24
+  "feed" -> R.drawable.baseline_article_24
+  else -> R.drawable.baseline_chat_bubble_24
 }
 
 /** The navigation bar and the New chat button, where they are set to be. */
@@ -245,9 +264,9 @@ private fun BoxScope.Bottom(hasBar: Boolean, newChat: Int) {
         Modifier.from(R.id.btn_xgramBottomNav, CircleShape).background(scheme.surfaceContainerHigh).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically
       ) {
-        intArrayOf(R.drawable.baseline_chat_bubble_24, R.drawable.outline_notifications_24, R.drawable.baseline_settings_24, R.drawable.baseline_person_24).forEachIndexed { i, icon ->
+        XgramNavToolbar.tabKeys().forEachIndexed { i, key ->
           Box(Modifier.size(if (i == 0) 54.dp else 40.dp, 32.dp).background(if (i == 0) scheme.secondaryContainer else Color.Transparent, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(tgxIcon(icon), contentDescription = null, tint = if (i == 0) scheme.onSecondaryContainer else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+            Icon(tgxIcon(tabIcon(key)), contentDescription = null, tint = if (i == 0) scheme.onSecondaryContainer else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
           }
         }
       }

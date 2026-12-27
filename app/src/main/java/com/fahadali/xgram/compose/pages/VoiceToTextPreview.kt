@@ -64,31 +64,32 @@ internal fun VoiceToTextPreview() {
   val engine = settings.speechEngine()
   val isLive = settings.liveCaptions()
   val words = s(R.string.XgramTextIconsText1).split(' ')
-  var said by remember { mutableIntStateOf(words.size) }
-  val seen = remember { arrayOf<Any>(isLive to engine) }
-  LaunchedEffect(isLive, engine) {
-    if (seen[0] != isLive to engine) {
-      seen[0] = isLive to engine
+  // With live captions the message is being played, half way; without, its whole text is there after you ask for it
+  val half = (words.size + 1) / 2
+  var said by remember { mutableIntStateOf(if (isLive) half else words.size) }
+  val seen = remember { arrayOf(isLive) }
+  LaunchedEffect(isLive) {
+    if (seen[0] != isLive) {
+      seen[0] = isLive
       if (isLive) {
-        // Played once, as it is turned on
-        for (i in 0..words.size) {
+        for (i in 0..half) {
           said = i
           delay(260)
         }
       }
     }
-    said = words.size
+    said = if (isLive) half else words.size
   }
   Picture(VOICE_PREVIEW, s(R.string.XgramVoicePreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
       Column(Modifier.from(R.id.btn_xgramLiveCaptions, bubbleShape()).background(scheme.surface).padding(start = 10.dp, end = 16.dp, top = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
           Box(Modifier.size(40.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(26.dp))
+            Icon(tgxIcon(if (isLive) R.drawable.baseline_pause_36_white else R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(26.dp))
           }
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             WAVE.forEachIndexed { i, height ->
-              val color by animateColorAsState(if (i < WAVE.size * said / words.size) scheme.primary else scheme.outlineVariant, MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramWave")
+              val color by animateColorAsState(if (!isLive || i < WAVE.size * said / words.size) scheme.primary else scheme.outlineVariant, MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramWave")
               Box(Modifier.size(3.dp, height.dp).background(color, CircleShape))
             }
           }

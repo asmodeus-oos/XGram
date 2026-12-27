@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -52,10 +53,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -182,12 +183,14 @@ fun SettingsPage(
                 val placeable = measurable.measure(constraints.copy(minHeight = 0))
                 layout(placeable.width, placeable.height) { placeable.place(0, padding.calculateTopPadding().roundToPx()) }
               }
-              .widthIn(max = MaxPageWidth)
               .fillMaxWidth()
               // One piece with the app bar: its color as it collapses
               .drawBehind { drawRect(settingsBarColor(cs, scrollBehavior.state.collapsedFraction)) }
               .scrollable(listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
               .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
+              .wrapContentWidth()
+              .widthIn(max = MaxPageWidth)
+              .fillMaxWidth()
               .padding(horizontal = 16.dp, vertical = 8.dp)
           ) { pinned() }
         }

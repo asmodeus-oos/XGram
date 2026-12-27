@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.ui.AvatarShape
+import com.fahadali.xgram.compose.ui.PictureText
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
 import com.fahadali.xgram.compose.ui.from
@@ -71,11 +72,13 @@ internal val MESSAGES_PREVIEW = 248.dp
 @Composable
 internal fun MessagesPreview() {
   val inner = 10.dp
-  Column(Modifier.fillMaxWidth().height(MESSAGES_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramMessagesPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    ChatBar(RoundedCornerShape(28.dp, 28.dp, inner, inner))
-    Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-      Post(RoundedCornerShape(inner, inner, inner, 28.dp), Modifier.weight(1.25f))
-      Profile(RoundedCornerShape(inner, inner, 28.dp, inner), Modifier.weight(1f))
+  PictureText {
+    Column(Modifier.fillMaxWidth().height(MESSAGES_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramMessagesPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      ChatBar(RoundedCornerShape(28.dp, 28.dp, inner, inner))
+      Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Post(RoundedCornerShape(inner, inner, inner, 28.dp), Modifier.weight(1.25f))
+        Profile(RoundedCornerShape(inner, inner, 28.dp, inner), Modifier.weight(1f))
+      }
     }
   }
 }

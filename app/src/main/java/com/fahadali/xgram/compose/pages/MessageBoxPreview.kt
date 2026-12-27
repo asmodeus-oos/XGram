@@ -228,11 +228,14 @@ private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) 
   val tap = Modifier.clickable(enabled = onTap != null) { onTap?.invoke() }
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
     Row(
-      Modifier.weight(1f).height(height).clip(RoundedCornerShape(26.dp)).background(scheme.surfaceContainerHigh).padding(start = 12.dp, end = 4.dp),
+      Modifier.weight(1f).height(height).clip(RoundedCornerShape(26.dp)).background(scheme.surfaceContainerHigh).padding(start = 9.dp, end = 4.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      Icon(tgxIcon(R.drawable.baseline_emoticon_outline_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(23.dp))
-      Box(Modifier.weight(1f).height(height).then(tap).padding(start = 10.dp), contentAlignment = Alignment.CenterStart) {
+      // Held, it sends what was sent last
+      Box(Modifier.from(if (hasHint) 0 else R.id.btn_xgramHoldQuickSend, CircleShape).size(28.dp), contentAlignment = Alignment.Center) {
+        Icon(tgxIcon(R.drawable.baseline_emoticon_outline_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(23.dp))
+      }
+      Box(Modifier.weight(1f).height(height).then(tap).padding(start = 8.dp), contentAlignment = Alignment.CenterStart) {
         val name = "@" + s(R.string.XgramTextIconsName1).lowercase()
         Text(
           if (isTyping) (if (settings.mentionComma()) "$name, " else "$name ") + s(R.string.XgramPreviewLove) else s(R.string.Message),
@@ -240,8 +243,8 @@ private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) 
         )
       }
       XgramInputButtonsController.KEYS.forEachIndexed { i, key ->
-        // The last one is the button next to the box
-        if (key != XgramSettings.INPUT_BUTTON_VOICE) BoxButton(!isTyping && !settings.inputButtonHidden(key), XgramInputButtonsController.ICONS[i], if (hasHint) R.id.btn_xgramInputButtons else R.id.btn_xgramInputButton, if (hasHint) null else key)
+        // Voice messages have the button next to the box, and voice typing is a hold on that one
+        if (key != XgramSettings.INPUT_BUTTON_VOICE && key != XgramSettings.INPUT_BUTTON_DICTATE) BoxButton(!isTyping && !settings.inputButtonHidden(key), XgramInputButtonsController.ICONS[i], if (hasHint) R.id.btn_xgramInputButtons else R.id.btn_xgramInputButton, if (hasHint) null else key)
       }
       BoxButton(!isTyping || settings.inputAttachWhileTyping(), R.drawable.deproko_baseline_attach_26, if (hasHint) R.id.btn_xgramAttachTabs else R.id.btn_xgramInputAttachTyping, null)
     }
@@ -254,7 +257,7 @@ private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) 
         val press by animateFloatAsState(if (isTyping) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramSend")
         Box(
           Modifier.from(
-            if (!hasHint) if (isTyping) R.id.btn_xgramHoldQuickSend else R.id.btn_xgramInputButton else if (isTyping) R.id.btn_xgramEnterToSend else R.id.btn_xgramTapToRecord,
+            if (!hasHint) if (isTyping) 0 else R.id.btn_xgramInputButton else if (isTyping) R.id.btn_xgramEnterToSend else R.id.btn_xgramTapToRecord,
             RoundedCornerShape((24f - 8f * press).dp), if (hasHint || isTyping) null else XgramSettings.INPUT_BUTTON_VOICE
           )
             .size(height.coerceAtMost(56.dp)).background(scheme.primary),

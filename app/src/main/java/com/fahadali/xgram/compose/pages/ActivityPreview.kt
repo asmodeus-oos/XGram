@@ -44,6 +44,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.ui.Appear
 import com.fahadali.xgram.compose.ui.AvatarShape
 import com.fahadali.xgram.compose.ui.Picture
+import com.fahadali.xgram.compose.ui.PictureText
 import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
@@ -62,41 +63,43 @@ internal fun ActivityPreview() {
   val settings = XgramSettings.instance()
   val isOn = settings.activityOn()
   val shown by animateFloatAsState(if (isOn) 1f else .3f, motion.defaultEffectsSpec(), label = "xgramActivity")
-  Column(Modifier.fillMaxWidth().height(ACTIVITY_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramActivityPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    val hasRow = XgramLater.showRow()
-    val top = RoundedCornerShape(28.dp, 28.dp, if (hasRow) 10.dp else 28.dp, if (hasRow) 10.dp else 28.dp)
-    Column(Modifier.weight(1f).fillMaxWidth().clip(top).background(scheme.surface).border(1.dp, scheme.outlineVariant, top).alpha(shown).padding(horizontal = 14.dp, vertical = 8.dp)) {
-      Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(s(R.string.XgramActivity), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
-        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-          Box(Modifier.from(R.id.btn_xgramActivityBadge, CircleShape).size(34.dp), contentAlignment = Alignment.Center) {
-            Icon(tgxIcon(R.drawable.outline_notifications_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(23.dp))
-          }
-          Box(Modifier.align(Alignment.TopEnd)) {
-            Appear(isOn && settings.activityBadge()) {
-              val count = 1 + (if (settings.activityReactions()) 1 else 0) + (if (settings.activityMuted()) 1 else 0) + (if (settings.activityDiscussion()) 1 else 0)
-              Box(Modifier.size(16.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-                Text("$count", style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1)
+  PictureText {
+    Column(Modifier.fillMaxWidth().height(ACTIVITY_PREVIEW).clearAndSetSemantics { contentDescription = s(R.string.XgramActivityPreview) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      val hasRow = XgramLater.showRow()
+      val top = RoundedCornerShape(28.dp, 28.dp, if (hasRow) 10.dp else 28.dp, if (hasRow) 10.dp else 28.dp)
+      Column(Modifier.weight(1f).fillMaxWidth().clip(top).background(scheme.surface).border(1.dp, scheme.outlineVariant, top).alpha(shown).padding(horizontal = 14.dp, vertical = 8.dp)) {
+        Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
+          Text(s(R.string.XgramActivity), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
+          Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.from(R.id.btn_xgramActivityBadge, CircleShape).size(34.dp), contentAlignment = Alignment.Center) {
+              Icon(tgxIcon(R.drawable.outline_notifications_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(23.dp))
+            }
+            Box(Modifier.align(Alignment.TopEnd)) {
+              Appear(isOn && settings.activityBadge()) {
+                val count = 1 + (if (settings.activityReactions()) 1 else 0) + (if (settings.activityMuted()) 1 else 0) + (if (settings.activityDiscussion()) 1 else 0)
+                Box(Modifier.size(16.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+                  Text("$count", style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1)
+                }
               }
             }
           }
         }
+        Entry(true, 1, s(R.string.XgramTextIconsName1), s(R.string.XgramActivityMentioned, s(R.string.XgramPreviewAsk)), R.id.btn_xgramActivityShow)
+        Entry(settings.activityReactions(), 2, s(R.string.XgramPreviewOther), s(R.string.XgramActivityReacted, "\u2764\uFE0F"), R.id.btn_xgramActivityReactions)
+        Entry(settings.activityMuted(), 3, s(R.string.XgramTextIconsName2), s(R.string.XgramActivityReplied, s(R.string.XgramMenusBarsText2)), R.id.btn_xgramActivityMuted, R.drawable.baseline_notifications_off_16)
+        Entry(settings.activityDiscussion(), 4, s(R.string.XgramPreviewChannel), s(R.string.XgramActivityReplied, s(R.string.XgramMenusBarsText1)), R.id.btn_xgramActivityDiscussion, R.drawable.baseline_chat_bubble_16)
       }
-      Entry(true, 1, s(R.string.XgramTextIconsName1), s(R.string.XgramActivityMentioned, s(R.string.XgramPreviewAsk)), R.id.btn_xgramActivityShow)
-      Entry(settings.activityReactions(), 2, "Leo", s(R.string.XgramActivityReacted, "\u2764\uFE0F"), R.id.btn_xgramActivityReactions)
-      Entry(settings.activityMuted(), 3, s(R.string.XgramTextIconsName2), s(R.string.XgramActivityReplied, s(R.string.XgramMenusBarsText2)), R.id.btn_xgramActivityMuted, R.drawable.baseline_notifications_off_16)
-      Entry(settings.activityDiscussion(), 4, s(R.string.XgramPreviewChannel), s(R.string.XgramActivityReplied, s(R.string.XgramMenusBarsText1)), R.id.btn_xgramActivityDiscussion, R.drawable.baseline_chat_bubble_16)
-    }
-    Appear(hasRow) {
-      val bottom = RoundedCornerShape(10.dp, 10.dp, 28.dp, 28.dp)
-      Row(
-        Modifier.fillMaxWidth().from(R.id.btn_xgramLaterRow, bottom).background(scheme.surface).border(1.dp, scheme.outlineVariant, bottom).height(44.dp).padding(horizontal = 18.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)
-      ) {
-        Icon(tgxIcon(R.drawable.baseline_watch_later_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(21.dp))
-        Text(s(R.string.XgramLaterRow), style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1)
-        Spacer(Modifier.weight(1f))
-        Text("2", style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
+      Appear(hasRow) {
+        val bottom = RoundedCornerShape(10.dp, 10.dp, 28.dp, 28.dp)
+        Row(
+          Modifier.fillMaxWidth().from(R.id.btn_xgramLaterRow, bottom).background(scheme.surface).border(1.dp, scheme.outlineVariant, bottom).height(44.dp).padding(horizontal = 18.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+          Icon(tgxIcon(R.drawable.baseline_watch_later_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(21.dp))
+          Text(s(R.string.XgramLaterRow), style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1)
+          Spacer(Modifier.weight(1f))
+          Text("2", style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
+        }
       }
     }
   }

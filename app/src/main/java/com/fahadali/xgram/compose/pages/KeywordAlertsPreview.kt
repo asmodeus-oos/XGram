@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -54,10 +55,12 @@ internal fun KeywordAlertsPreview() {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
       settingsVersion()
       val settings = XgramSettings.instance()
-      val word = settings.keywords().firstOrNull() ?: s(R.string.XgramPreviewKeyword)
+      // Without a word of your own nothing comes: the example is faded and leads to Add a word
+      val word = settings.keywords().firstOrNull()
+      val example = word ?: s(R.string.XgramPreviewKeyword)
       val isOn = settings.keywordAlerts()
-      Appear(isOn) { Alert(s(R.string.XgramTextIconsName2), s(R.string.XgramPreviewKeywordAsk), word, R.id.btn_xgramKeywordAlerts) }
-      Appear(isOn && settings.keywordChannels()) { Alert(s(R.string.XgramPreviewChannel), s(R.string.XgramPreviewKeywordPost), word, R.id.btn_xgramKeywordChannels) }
+      Appear(isOn) { Alert(s(R.string.XgramTextIconsName2), s(R.string.XgramPreviewKeywordAsk), example, if (word != null) R.id.btn_xgramKeywordAlerts else R.id.btn_xgramKeywordAdd, word == null) }
+      Appear(isOn && settings.keywordChannels()) { Alert(s(R.string.XgramPreviewChannel), s(R.string.XgramPreviewKeywordPost), example, if (word != null) R.id.btn_xgramKeywordChannels else R.id.btn_xgramKeywordAdd, word == null) }
       Appear(!isOn) {
         Row(Modifier.from(R.id.btn_xgramKeywordAlerts, CircleShape).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           Icon(tgxIcon(R.drawable.baseline_notifications_off_24), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
@@ -70,10 +73,10 @@ internal fun KeywordAlertsPreview() {
 
 /** A notification; [text] has a place for the word. */
 @Composable
-private fun Alert(chat: String, text: String, word: String, id: Int) {
+private fun Alert(chat: String, text: String, word: String, id: Int, isExample: Boolean) {
   val scheme = MaterialTheme.colorScheme
   Row(
-    Modifier.fillMaxWidth().from(id, RoundedCornerShape(22.dp)).background(scheme.surface).padding(horizontal = 14.dp, vertical = 12.dp),
+    Modifier.fillMaxWidth().alpha(if (isExample) .45f else 1f).from(id, RoundedCornerShape(22.dp)).background(scheme.surface).padding(horizontal = 14.dp, vertical = 12.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
     Box(Modifier.size(38.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {

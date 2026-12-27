@@ -10,6 +10,9 @@
   <string name="XgramPreviewYouRead">You read it</string>
   <string name="XgramPreviewStorySeen">Saw your story</string>
   <string name="XgramPreviewStoryHidden">No story view</string>
+  <!-- Ghost mode: the read status shows once you answer; new stories ask before the other side sees your view -->
+  <string name="XgramPreviewReadOnSend">Read if you reply</string>
+  <string name="XgramPreviewStoryAsk">Stories ask first</string>
   <!-- Saved history -->
   <string name="XgramHistoryPreview">A small chat with a deleted and an edited message</string>
   <string name="XgramPreviewDeleted">Don\'t tell Leo yet</string>
@@ -23,9 +26,16 @@
   <string name="XgramPreviewBlocked">Free coins for everyone!</string>
   <string name="XgramPreviewWord">Last chance to win a phone</string>
   <string name="XgramPreviewGlitchy">something is wrong</string>
+  <string name="XgramPreviewBlockedName">Max</string>
+  <string name="XgramPreviewWordName">Nora</string>
+  <string name="XgramPreviewPersonName">Kim</string>
+  <string name="XgramPreviewPerson">Is anyone there??</string>
   <string name="XgramPreviewHiddenAd">Hidden: an ad</string>
   <string name="XgramPreviewHiddenBlocked">Hidden: someone you blocked</string>
   <string name="XgramPreviewHiddenWord">Hidden: a word you filter</string>
+  <string name="XgramPreviewHiddenPerson">Hidden: someone you hid</string>
+  <!-- Chat list: a photo with this text -->
+  <string name="XgramPreviewCaption">The view from the lake house this morning, before the fog</string>
   <!-- Side menu, Activity and reminders -->
   <string name="XgramSideMenuPreview">The side menu with your items</string>
   <string name="XgramActivityPreview">The Activity page with your choices</string>

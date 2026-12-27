@@ -41,6 +41,9 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramDrawerItemsController
 import com.fahadali.xgram.XgramReorder
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramFestive
+import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.AvatarShape
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.from
@@ -58,6 +61,15 @@ private fun menuItems(keys: Array<String>, names: IntArray, isSwitch: Boolean): 
     .filter { XgramDrawerItemsController.isAvailable(it) && XgramDrawerItemsController.showsNow(it) && (it == XgramDrawerItemsController.KEY_SETTINGS || !XgramSettings.instance().drawerItemHidden(it)) }
     .map { MenuItem(it, s(names[keys.indexOf(it)]), isSwitch) }
 
+/** Whether a switch of the side menu is on now. */
+private fun isOn(key: String, isDark: Boolean): Boolean = when (key) {
+  "night" -> isDark
+  XgramDrawerItemsController.KEY_EXPRESSIVE -> XgramExpressive.isEnabled()
+  XgramDrawerItemsController.KEY_FROSTED -> XgramSettings.instance().frostedBars()
+  XgramDrawerItemsController.KEY_HOLIDAY -> XgramFestive.anyOn()
+  else -> XgramSettings.instance().isAnyGhostEnabled()
+}
+
 /** The side menu over a chat list: what it shows, in its order. It moves to what was just changed. */
 @Composable
 internal fun SideMenuPreview() {
@@ -67,6 +79,7 @@ internal fun SideMenuPreview() {
   val all = menuItems(XgramDrawerItemsController.KEYS, XgramDrawerItemsController.NAMES, false) + menuItems(XgramDrawerItemsController.TOGGLE_KEYS, XgramDrawerItemsController.TOGGLE_NAMES, true)
   val keys = all.map { it.key }
   val list = rememberLazyListState()
+  val isDark = LocalXgramHost.current.isDark
   val seen = remember { arrayOf(keys) }
   LaunchedEffect(keys) {
     val before = seen[0]
@@ -77,11 +90,11 @@ internal fun SideMenuPreview() {
   Picture(SIDE_MENU_PREVIEW, s(R.string.XgramSideMenuPreview)) {
     // The chat list behind it
     Column(Modifier.fillMaxSize().background(scheme.surfaceContainerHighest).padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-      repeat(5) {
+      repeat(7) {
         Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
           Column(verticalArrangement = Arrangement.spacedBy(7.dp), horizontalAlignment = Alignment.End) {
             Box(Modifier.size(26.dp, 6.dp).background(scheme.outlineVariant, CircleShape))
-            Box(Modifier.size((44 - it * 5).dp, 6.dp).background(scheme.outlineVariant.copy(alpha = .6f), CircleShape))
+            Box(Modifier.size((44 - it % 4 * 7).dp, 6.dp).background(scheme.outlineVariant.copy(alpha = .6f), CircleShape))
           }
         }
       }
@@ -104,7 +117,10 @@ internal fun SideMenuPreview() {
             Icon(tgxIcon(XgramDrawerItemsController.iconOf(item.key)), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
             Text(item.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (item.isSwitch) {
-              Box(Modifier.size(24.dp, 14.dp).background(scheme.surfaceContainerHighest, CircleShape).padding(3.dp)) { Box(Modifier.size(8.dp).background(scheme.outline, CircleShape)) }
+              val isOn = isOn(item.key, isDark)
+              Box(Modifier.size(24.dp, 14.dp).background(if (isOn) scheme.primary else scheme.surfaceContainerHighest, CircleShape).padding(3.dp), contentAlignment = if (isOn) Alignment.CenterEnd else Alignment.CenterStart) {
+                Box(Modifier.size(8.dp).background(if (isOn) scheme.onPrimary else scheme.outline, CircleShape))
+              }
             }
           }
         }

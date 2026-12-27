@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,8 +46,10 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
@@ -55,6 +58,17 @@ import com.fahadali.xgram.compose.LocalXgramHost
 
 // The pictures at the top of settings pages (SettingsPage's pinned): a piece of the app as the page's settings make it, in
 // the user's own colors, font and shapes. A tap on a part of it points at the setting that part is from.
+
+/**
+ * A picture's rows have fixed heights: with a bigger system font its text grows only a little, or it would be cut off.
+ * Nothing is lost with it, the rows of the page say the same in the size that is set.
+ */
+@Composable
+internal fun PictureText(content: @Composable () -> Unit) {
+  val now = LocalDensity.current
+  val density = remember(now.density, now.fontScale) { Density(now.density, now.fontScale.coerceAtMost(1.1f)) }
+  CompositionLocalProvider(LocalDensity provides density, content = content)
+}
 
 /** The piece of the app: a card with the page's own background inside. TalkBack reads the rows, not the picture. */
 @Composable
@@ -68,9 +82,10 @@ internal fun Picture(height: Dp, description: String, modifier: Modifier = Modif
       .clip(shape)
       .background(scheme.surface)
       .border(1.dp, scheme.outlineVariant, shape) // on a black page it has the page's color
-      .clearAndSetSemantics { contentDescription = description },
-    content = content
-  )
+      .clearAndSetSemantics { contentDescription = description }
+  ) {
+    PictureText { content() }
+  }
 }
 
 /**
@@ -80,10 +95,11 @@ internal fun Picture(height: Dp, description: String, modifier: Modifier = Modif
 @Composable
 internal fun settingsVersion(): Int = LocalXgramHost.current.version
 
-/** This part of a picture is from the setting [id] (its row [key], when several share the id): a tap scrolls to its row, which pulses. */
+/** This part of a picture is from the setting [id] (its row [key], when several share the id): a tap scrolls to its row, which pulses. 0: from none here. */
 @Composable
 internal fun Modifier.from(id: Int, shape: Shape = RoundedCornerShape(12.dp), key: String? = null): Modifier {
   val pointAt = LocalPointAt.current
+  if (id == 0) return clip(shape)
   return clip(shape).clickable { pointAt(id, key) }
 }
 

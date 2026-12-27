@@ -43,6 +43,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -71,8 +72,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramDoubleTapReaction
 import com.fahadali.xgram.chats.XgramSwipeActions
@@ -466,7 +469,10 @@ private fun Result(tried: Tried?) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
       if (it == null) {
         settingsVersion()
-        Text(s(if (XgramSettings.instance().textSelectDrag()) R.string.XgramGesturesTryHold else R.string.XgramGesturesTry), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1)
+        Text(
+          s(if (XgramSettings.instance().textSelectDrag()) R.string.XgramGesturesTryHold else R.string.XgramGesturesTry), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant, maxLines = 1,
+          autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize, stepSize = .5.sp)
+        )
       } else {
         Row(
           (if (it.id != 0) Modifier.from(it.id, CircleShape) else Modifier.clip(CircleShape)).height(36.dp).background(scheme.primaryContainer).padding(start = 12.dp, end = 16.dp),
@@ -477,8 +483,8 @@ private fun Result(tried: Tried?) {
           } else {
             Icon(tgxIcon(it.icon), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
           }
-          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer.copy(alpha = .75f), maxLines = 1)
-          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer, maxLines = 1)
+          Text(it.gesture, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer.copy(alpha = .75f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+          Text(it.name, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
     }

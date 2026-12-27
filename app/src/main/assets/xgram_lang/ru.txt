@@ -2873,6 +2873,8 @@ XgramPreviewAd	Дешёвые билеты, успейте купить
 XgramPreviewAsk	Ужин в восемь?
 XgramPreviewBefore	Ужин в семь?
 XgramPreviewBlocked	Бесплатные монеты всем!
+XgramPreviewBlockedName	Макс
+XgramPreviewCaption	Вид из домика у озера сегодня утром, до тумана
 XgramPreviewChannel	Гид по городу
 XgramPreviewChatShared	Отправлен чат
 XgramPreviewCommunity	Книжный клуб
@@ -2887,6 +2889,7 @@ XgramPreviewGeneralShown	Тема General снова видна
 XgramPreviewGlitchy	что-то не так
 XgramPreviewHiddenAd	Скрыто: реклама
 XgramPreviewHiddenBlocked	Скрыто: заблокированный
+XgramPreviewHiddenPerson	Скрыто: скрытый человек
 XgramPreviewHiddenWord	Скрыто: слово из фильтра
 XgramPreviewHold	Держать
 XgramPreviewKeyword	билеты
@@ -2903,10 +2906,13 @@ XgramPreviewOnceKept	Копия в галерее
 XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
 XgramPreviewPassword	Wi-Fi: sunflower22
+XgramPreviewPerson	Есть кто-нибудь??
+XgramPreviewPersonName	Ким
 XgramPreviewPlaces	Места
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса
 XgramPreviewPost	В эти выходные снова ночной рынок
+XgramPreviewReadOnSend	После ответа
 XgramPreviewReceipt	Чек, кофемашина
 XgramPreviewReceipts	Чеки
 XgramPreviewSeenHere	в сети сегодня в 9:12
@@ -2914,6 +2920,7 @@ XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
 XgramPreviewSharingRequested	Запрошено разрешение на копирование
 XgramPreviewStarsRefunded	Звёзды возвращены
+XgramPreviewStoryAsk	Истории: спросит
 XgramPreviewStoryHidden	Нет просмотра
 XgramPreviewStorySeen	Видел вашу историю
 XgramPreviewSuggestBirthday	Предложен день рождения
@@ -2932,6 +2939,7 @@ XgramPreviewTyped	Отлично
 XgramPreviewUsersShared	Отправлен контакт
 XgramPreviewWallpaper	Изменены обои чата
 XgramPreviewWord	Последний шанс выиграть телефон
+XgramPreviewWordName	Нора
 XgramPreviewYou	Вы
 XgramPreviewYouRead	Вы прочитали
 XgramPrivacyInfo	Эти настройки действуют только на этом устройстве.

@@ -18,13 +18,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramFilters
 import com.fahadali.xgram.chats.XgramZalgo
+import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
@@ -48,7 +50,7 @@ import org.thunderdog.challegram.R
 
 internal val FILTERS_PREVIEW = 244.dp
 
-/** A few messages as Settings > Filters lets them through. What is hidden leaves a line here that says why; in a chat nothing is left. */
+/** A few messages as Settings > Filters lets them through. Where one is hidden an outline says why; in a chat nothing is left. */
 @Composable
 internal fun FiltersPreview() {
   Picture(FILTERS_PREVIEW, s(R.string.XgramFiltersPreview)) {
@@ -56,10 +58,11 @@ internal fun FiltersPreview() {
       settingsVersion()
       val settings = XgramSettings.instance()
       Message(settings.hideSponsored(), s(R.string.SponsoredSign), s(R.string.XgramPreviewAd), s(R.string.XgramPreviewHiddenAd), R.id.btn_xgramHideSponsored)
-      Message(settings.hideBlocked(), "Max", s(R.string.XgramPreviewBlocked), s(R.string.XgramPreviewHiddenBlocked), R.id.btn_xgramHideBlocked)
-      Message(XgramFilters.getFilters().isNotEmpty(), "Nora", s(R.string.XgramPreviewWord), s(R.string.XgramPreviewHiddenWord), R.id.btn_xgramFilters)
+      Message(settings.hideBlocked(), s(R.string.XgramPreviewBlockedName), s(R.string.XgramPreviewBlocked), s(R.string.XgramPreviewHiddenBlocked), R.id.btn_xgramHideBlocked)
+      Message(XgramFilters.getFilters().isNotEmpty(), s(R.string.XgramPreviewWordName), s(R.string.XgramPreviewWord), s(R.string.XgramPreviewHiddenWord), R.id.btn_xgramFilters)
+      Message(XgramFilters.shadowBannedCount(LocalXgramHost.current.tdlib) > 0, s(R.string.XgramPreviewPersonName), s(R.string.XgramPreviewPerson), s(R.string.XgramPreviewHiddenPerson), R.id.btn_xgramHiddenPeople)
       val glitchy = glitchy(s(R.string.XgramPreviewGlitchy))
-      Message(false, "Leo", if (settings.zalgoFilter()) TdApi.FormattedText(glitchy, emptyArray()).also { XgramZalgo.clean(it) }.text else glitchy, "", R.id.btn_xgramZalgoFilter)
+      Message(false, s(R.string.XgramPreviewOther), if (settings.zalgoFilter()) TdApi.FormattedText(glitchy, emptyArray()).also { XgramZalgo.clean(it) }.text else glitchy, "", R.id.btn_xgramZalgoFilter)
     }
   }
 }
@@ -85,13 +88,17 @@ private fun Message(isHidden: Boolean, name: String, text: String, reason: Strin
     }
   ) { hidden ->
     if (hidden) {
-      Row(Modifier.from(id, CircleShape).padding(horizontal = 14.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+      // The place of a message that isn't there: an outline
+      Row(
+        Modifier.from(id, bubbleShape()).border(1.dp, scheme.outlineVariant, bubbleShape()).height(32.dp).padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)
+      ) {
         Icon(tgxIcon(R.drawable.baseline_eye_off_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
-        Text(reason, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
+        Text(reason, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     } else {
-      Column(Modifier.from(id, bubbleShape()).background(scheme.surface).padding(horizontal = 14.dp, vertical = 6.dp)) {
-        Text(name, style = MaterialTheme.typography.labelMedium, color = scheme.primary, maxLines = 1)
+      Row(Modifier.from(id, bubbleShape()).background(scheme.surface).height(36.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(name, style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1)
         Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
