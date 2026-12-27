@@ -29,7 +29,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun PrivacyPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramGhostMode)) {
+  SettingsPage(title = str(R.string.XgramGhostMode), pinnedHeight = GHOST_PREVIEW, pinned = { GhostPreview() }) {
     val settings = XgramSettings.instance()
 
     // No header: the switch is called Ghost mode already.

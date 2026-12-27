@@ -17,15 +17,12 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -54,11 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,6 +58,8 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramInputButtonsController
 import com.fahadali.xgram.chats.XgramUndoSend
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.Appear
+import com.fahadali.xgram.compose.ui.Lake
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
@@ -151,15 +145,6 @@ private fun OnChange(value: Any, then: () -> Unit) {
 }
 
 @Composable
-private fun Appear(isShown: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-  val motion = MaterialTheme.motionScheme
-  AnimatedVisibility(
-    isShown, modifier, enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
-    exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
-  ) { content() }
-}
-
-@Composable
 private fun Media(@DrawableRes icon: Int, badge: String?, id: Int) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
@@ -176,27 +161,6 @@ private fun Media(@DrawableRes icon: Int, badge: String?, id: Int) {
     ) {
       Text(badge ?: "", style = MaterialTheme.typography.labelMedium, color = scheme.inverseOnSurface, maxLines = 1, modifier = Modifier.background(scheme.inverseSurface.copy(alpha = .8f), CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
     }
-  }
-}
-
-/** What the photo and the video show: the sun over the hills, in the app's colors. */
-@Composable
-private fun Lake(modifier: Modifier) {
-  val scheme = MaterialTheme.colorScheme
-  val far = lerp(scheme.primary, scheme.primaryContainer, .45f)
-  Canvas(modifier.background(Brush.verticalGradient(listOf(scheme.primaryContainer, scheme.tertiaryContainer)))) {
-    val w = size.width
-    val h = size.height
-    drawCircle(scheme.surface, h * .17f, Offset(w * .72f, h * .32f))
-    fun hill(color: Color, start: Float, top: Float, peak: Float, end: Float) = drawPath(Path().apply {
-      moveTo(0f, h * start)
-      cubicTo(w * (peak - .18f), h * top, w * (peak + .12f), h * top, w, h * end)
-      lineTo(w, h)
-      lineTo(0f, h)
-      close()
-    }, color)
-    hill(far, .62f, .3f, .32f, .78f)
-    hill(scheme.primary, .86f, .56f, .74f, .66f)
   }
 }
 

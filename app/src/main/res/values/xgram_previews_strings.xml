@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The pictures on top of settings pages (compose/pages/*Preview.kt): short lines in small chats -->
+  <!-- Ghost mode: your phone and the other person's, side by side. Very short -->
+  <string name="XgramGhostPreview">What you do and what the other person sees</string>
+  <string name="XgramPreviewYou">You</string>
+  <string name="XgramPreviewThey">What they see</string>
+  <string name="XgramPreviewAsk">Dinner at eight?</string>
+  <string name="XgramPreviewTyped">Perfect</string>
+  <string name="XgramPreviewYouRead">You read it</string>
+  <string name="XgramPreviewStorySeen">Saw your story</string>
+  <string name="XgramPreviewStoryHidden">No story view</string>
+  <!-- Saved history -->
+  <string name="XgramHistoryPreview">A small chat with a deleted and an edited message</string>
+  <string name="XgramPreviewDeleted">Don\'t tell Leo yet</string>
+  <string name="XgramPreviewBefore">Dinner at seven?</string>
+  <string name="XgramPreviewOnceKept">Copy in your gallery</string>
+  <string name="XgramPreviewOnceGone">Gone after one look</string>
+  <string name="XgramPreviewSeenHere">last seen today at 9:12</string>
+  <!-- Filters: the messages, then why they are hidden -->
+  <string name="XgramFiltersPreview">A few messages with your filters</string>
+  <string name="XgramPreviewAd">Cheap flights, book now</string>
+  <string name="XgramPreviewBlocked">Free coins for everyone!</string>
+  <string name="XgramPreviewWord">Last chance to win a phone</string>
+  <string name="XgramPreviewGlitchy">something is wrong</string>
+  <string name="XgramPreviewHiddenAd">Hidden: an ad</string>
+  <string name="XgramPreviewHiddenBlocked">Hidden: someone you blocked</string>
+  <string name="XgramPreviewHiddenWord">Hidden: a word you filter</string>
+</resources>

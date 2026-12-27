@@ -1600,6 +1600,7 @@ XgramFilterHint	كلمة أو عبارة أو تعبير نمطي
 XgramFilterWords	الكلمات والأنماط النصية
 XgramFilters	عوامل التصفية
 XgramFiltersInfo	تُخفى الرسائل التي تحتوي على كلمة أو نمط نصي منها. ولا تُخفى رسائلك أبدًا.
+XgramFiltersPreview	بضع رسائل مع عوامل التصفية
 XgramFiltersSummary	الكلمات والأشخاص والمموّلة والمحظورون
 XgramFindDelete	البحث والحذف
 XgramFindDeleteConfirm	النتيجة: %1$s. حذفها لدى الجميع؟ لا يمكن التراجع عن ذلك.
@@ -1725,6 +1726,7 @@ XgramGhostModeSub	إخفاء حالة القراءة والكتابة والات
 XgramGhostModeToggle	وضع الشبح
 XgramGhostOffline	إخفاء حالة الاتصال
 XgramGhostOfflineSub	الظهور غير متصل
+XgramGhostPreview	ما تفعله أنت وما يراه الطرف الآخر
 XgramGhostReadOnSend	التعليم كمقروء عند الإرسال
 XgramGhostReadOnSendSub	تظهر القراءة عند الرد
 XgramGhostScheduleSend	الإرسال كرسالة مجدولة
@@ -1981,6 +1983,7 @@ XgramHistoryFadeDeleted	تعتيم الرسائل المحذوفة
 XgramHistoryFadeDeletedSub	تظهر الرسائل المحذوفة شبه شفافة لتتميز عن غيرها
 XgramHistoryInfo	لا يمكن استعادة سوى الرسائل المستلمة أثناء تفعيل الحفظ.
 XgramHistoryOpenMedia	فتح الوسائط المحفوظة
+XgramHistoryPreview	محادثة صغيرة فيها رسالة محذوفة وأخرى معدلة
 XgramHistoryPreviousVersions	النسخ السابقة:
 XgramHistoryRedDeleted	إظهار المحذوف بالأحمر
 XgramHistoryRedDeletedSub	وإلا فأيقونة سلة فقط
@@ -2864,6 +2867,10 @@ XgramPremiumTranslationInfo	ترجمة محادثات كاملة أثناء ال
 XgramPremiumVoice	الرسائل الصوتية والمرئية
 XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
+XgramPreviewAd	رحلات رخيصة، احجز الآن
+XgramPreviewAsk	العشاء في الثامنة؟
+XgramPreviewBefore	العشاء في السابعة؟
+XgramPreviewBlocked	عملات مجانية للجميع!
 XgramPreviewChannel	دليل المدينة
 XgramPreviewChatShared	تمت مشاركة محادثة
 XgramPreviewCommunity	نادي الكتاب
@@ -2871,36 +2878,51 @@ XgramPreviewCommunityChats	عام ولقاءات و2 أخرى
 XgramPreviewCommunityOne	نادي الكتاب: عام
 XgramPreviewCommunityText	اللقاء القادم يوم الجمعة؟
 XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
+XgramPreviewDeleted	لا تخبر ليو بعد
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
+XgramPreviewGlitchy	هناك خطأ ما
+XgramPreviewHiddenAd	مخفي: إعلان
+XgramPreviewHiddenBlocked	مخفي: شخص حظرته
+XgramPreviewHiddenWord	مخفي: كلمة تصفيها
 XgramPreviewHold	ضغط
 XgramPreviewLink	بيت البحيرة
 XgramPreviewLinkText	غرف وقوارب وفطور
 XgramPreviewLove	حب
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
 XgramPreviewNewOwner	المالك الجديد هو %1$s
+XgramPreviewOnceGone	تختفي بعد فتحها
+XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
 XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
+XgramPreviewSeenHere	آخر ظهور اليوم 9:12
 XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
 XgramPreviewSharingRequested	طلب لتفعيل المشاركة
 XgramPreviewStarsRefunded	تم استرداد نجوم
+XgramPreviewStoryHidden	لا مشاهدة للقصة
+XgramPreviewStorySeen	شاهد قصتك
 XgramPreviewSuggestBirthday	اقتراح تاريخ ميلاد
 XgramPreviewSuggestPhoto	اقتراح صورة شخصية
 XgramPreviewTap	نقر
 XgramPreviewTasksAdded	تمت إضافة مهام إلى قائمة المهام
 XgramPreviewTasksDone	تم تحديث قائمة المهام
+XgramPreviewThey	ما يراه الآخر
 XgramPreviewTopicClosed	تم إغلاق الموضوع
 XgramPreviewTopicCreated	تم إنشاء الموضوع %1$s
 XgramPreviewTopicIcon	تم تغيير أيقونة الموضوع
 XgramPreviewTopicRenamed	تم تغيير اسم الموضوع إلى %1$s
 XgramPreviewTopicReopened	تمت إعادة فتح الموضوع
+XgramPreviewTyped	ممتاز
 XgramPreviewUsersShared	تمت مشاركة جهة اتصال
 XgramPreviewWallpaper	تم تغيير خلفية المحادثة
+XgramPreviewWord	آخر فرصة لربح هاتف
+XgramPreviewYou	أنت
+XgramPreviewYouRead	قرأتها أنت
 XgramPrivacyInfo	تنطبق هذه الإعدادات على هذا الجهاز فقط.
 XgramPrivacySummary	القراءة والكتابة وحالة الاتصال والإرسال
 XgramProfileColor	لون الملف الشخصي

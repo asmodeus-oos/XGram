@@ -25,7 +25,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun FiltersPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramFilters)) {
+  SettingsPage(title = str(R.string.XgramFilters), pinnedHeight = FILTERS_PREVIEW, pinned = { FiltersPreview() }) {
     val settings = XgramSettings.instance()
 
     header(R.string.XgramHeaderHide)

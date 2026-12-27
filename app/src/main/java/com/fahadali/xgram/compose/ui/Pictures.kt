@@ -14,6 +14,13 @@ package com.fahadali.xgram.compose.ui
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -105,5 +113,36 @@ internal fun AvatarShape(id: Int, corners: Int, color: Color) {
         it.nativeCanvas.drawRoundRect(rect, radius, radius, paint)
       }
     }
+  }
+}
+
+/** A part of a picture that comes and goes with a switch: it makes room and grows, then the other way round. */
+@Composable
+internal fun Appear(isShown: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+  val motion = MaterialTheme.motionScheme
+  AnimatedVisibility(
+    isShown, modifier, enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+    exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+  ) { content() }
+}
+
+/** What the photo and the video show: the sun over the hills, in the app's colors. */
+@Composable
+internal fun Lake(modifier: Modifier) {
+  val scheme = MaterialTheme.colorScheme
+  val far = lerp(scheme.primary, scheme.primaryContainer, .45f)
+  Canvas(modifier.background(Brush.verticalGradient(listOf(scheme.primaryContainer, scheme.tertiaryContainer)))) {
+    val w = size.width
+    val h = size.height
+    drawCircle(scheme.surface, h * .17f, Offset(w * .72f, h * .32f))
+    fun hill(color: Color, start: Float, top: Float, peak: Float, end: Float) = drawPath(androidx.compose.ui.graphics.Path().apply {
+      moveTo(0f, h * start)
+      cubicTo(w * (peak - .18f), h * top, w * (peak + .12f), h * top, w, h * end)
+      lineTo(w, h)
+      lineTo(0f, h)
+      close()
+    }, color)
+    hill(far, .62f, .3f, .32f, .78f)
+    hill(scheme.primary, .86f, .56f, .74f, .66f)
   }
 }

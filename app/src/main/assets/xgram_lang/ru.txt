@@ -1600,6 +1600,7 @@ XgramFilterHint	Слово, фраза или регулярное выраже�
 XgramFilterWords	Слова и шаблоны
 XgramFilters	Фильтры
 XgramFiltersInfo	Сообщения, где есть это слово или шаблон, скрываются. Ваши собственные сообщения не скрываются никогда.
+XgramFiltersPreview	Несколько сообщений с вашими фильтрами
 XgramFiltersSummary	Слова, люди, реклама, заблокированные
 XgramFindDelete	Найти и удалить
 XgramFindDeleteConfirm	Найдено: %1$s. Удалить у всех? Это действие нельзя будет отменить.
@@ -1725,6 +1726,7 @@ XgramGhostModeSub	Скрывать прочтение, набор текста, 
 XgramGhostModeToggle	Режим призрака
 XgramGhostOffline	Скрывать статус «в сети»
 XgramGhostOfflineSub	Казаться не в сети
+XgramGhostPreview	Что делаете вы и что видит собеседник
 XgramGhostReadOnSend	Прочитывать при отправке
 XgramGhostReadOnSendSub	Ваш ответ покажет, что вы прочитали
 XgramGhostScheduleSend	Отправлять отложенно
@@ -1981,6 +1983,7 @@ XgramHistoryFadeDeleted	Делать удалённые полупрозрачн
 XgramHistoryFadeDeletedSub	Удалённые сообщения просвечивают и так отличаются от остальных
 XgramHistoryInfo	Восстановить можно только те сообщения, которые пришли при включённом сохранении.
 XgramHistoryOpenMedia	Открыть сохранённые медиа
+XgramHistoryPreview	Небольшой чат с удалённым и изменённым сообщением
 XgramHistoryPreviousVersions	Прежние версии:
 XgramHistoryRedDeleted	Выделять удалённые красным
 XgramHistoryRedDeletedSub	Иначе только значок корзины
@@ -2864,6 +2867,10 @@ XgramPremiumTranslationInfo	Перевод целых чатов во время
 XgramPremiumVoice	Голосовые и видеосообщения
 XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
+XgramPreviewAd	Дешёвые билеты, успейте купить
+XgramPreviewAsk	Ужин в восемь?
+XgramPreviewBefore	Ужин в семь?
+XgramPreviewBlocked	Бесплатные монеты всем!
 XgramPreviewChannel	Гид по городу
 XgramPreviewChatShared	Отправлен чат
 XgramPreviewCommunity	Книжный клуб
@@ -2871,36 +2878,51 @@ XgramPreviewCommunityChats	Общий, Встречи и ещё 2
 XgramPreviewCommunityOne	Книжный клуб: Общий
 XgramPreviewCommunityText	Следующая в пятницу?
 XgramPreviewCommunityTwo	Книжный клуб: Встречи
+XgramPreviewDeleted	Не говори Лео
 XgramPreviewFreeByLink	По этой ссылке сообщения бесплатны
 XgramPreviewGeneralHidden	Тема General скрыта
 XgramPreviewGeneralShown	Тема General снова видна
+XgramPreviewGlitchy	что-то не так
+XgramPreviewHiddenAd	Скрыто: реклама
+XgramPreviewHiddenBlocked	Скрыто: заблокированный
+XgramPreviewHiddenWord	Скрыто: слово из фильтра
 XgramPreviewHold	Держать
 XgramPreviewLink	Домик у озера
 XgramPreviewLinkText	Комнаты, лодки и завтрак
 XgramPreviewLove	люблю
 XgramPreviewMessagePrice	Изменена стоимость сообщений
 XgramPreviewNewOwner	Новый владелец: %1$s
+XgramPreviewOnceGone	Исчезает после просмотра
+XgramPreviewOnceKept	Копия в галерее
 XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса
 XgramPreviewPost	В эти выходные снова ночной рынок
+XgramPreviewSeenHere	в сети сегодня в 9:12
 XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
 XgramPreviewSharingRequested	Запрошено разрешение на копирование
 XgramPreviewStarsRefunded	Звёзды возвращены
+XgramPreviewStoryHidden	Нет просмотра
+XgramPreviewStorySeen	Видел вашу историю
 XgramPreviewSuggestBirthday	Предложен день рождения
 XgramPreviewSuggestPhoto	Предложено фото профиля
 XgramPreviewTap	Нажать
 XgramPreviewTasksAdded	Добавлены задачи в список
 XgramPreviewTasksDone	Обновлён список задач
+XgramPreviewThey	Что видят они
 XgramPreviewTopicClosed	Тема закрыта
 XgramPreviewTopicCreated	Создана тема «%1$s»
 XgramPreviewTopicIcon	Изменена иконка темы
 XgramPreviewTopicRenamed	Новое название темы: %1$s
 XgramPreviewTopicReopened	Тема возобновлена
+XgramPreviewTyped	Отлично
 XgramPreviewUsersShared	Отправлен контакт
 XgramPreviewWallpaper	Изменены обои чата
+XgramPreviewWord	Последний шанс выиграть телефон
+XgramPreviewYou	Вы
+XgramPreviewYouRead	Вы прочитали
 XgramPrivacyInfo	Эти настройки действуют только на этом устройстве.
 XgramPrivacySummary	Чтение, набор текста, статус «в сети», отправка
 XgramProfileColor	Цвет профиля

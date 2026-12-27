@@ -32,7 +32,7 @@ private fun retentionName(days: Int): String =
 @Composable
 fun HistoryPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramHistory)) {
+  SettingsPage(title = str(R.string.XgramHistory), pinnedHeight = HISTORY_PREVIEW, pinned = { HistoryPreview() }) {
     val settings = XgramSettings.instance()
 
     group {
