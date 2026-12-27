@@ -30,5 +30,5 @@
   <string name="XgramHiddenChatsFingerSub">Your password still works too</string>
   <string name="XgramHiddenChatsUsePassword">Use password</string>
   <string name="XgramHiddenChatsFingerChanged">A fingerprint was added on this phone, so hidden chats ask for your password. You can turn the fingerprint on again in Privacy and security.</string>
-  <string name="XgramHiddenChatsFingerFailed">This phone can't use the fingerprint for hidden chats</string>
+  <string name="XgramHiddenChatsFingerFailed">This phone can\'t use the fingerprint for hidden chats</string>
 </resources>
