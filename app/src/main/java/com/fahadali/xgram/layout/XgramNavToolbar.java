@@ -3717,12 +3717,31 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
           TdlibAccount account = accounts.get(index);
           if (account.id != account.context().preferredAccountId()) {
             account.context().changePreferredAccountId(account.id, TdlibManager.SWITCH_REASON_USER_CLICK);
+          } else if (org.thunderdog.challegram.unsorted.Settings.instance().pmc().getBoolean("xgram_test_switch", false)) {
+            testSwitch(tdlib);
           }
         }
       }
       return true;
     });
     return true;
+  }
+
+  private boolean testedUp;
+
+  /** For testing, with {@code xgram_test_switch} set by hand: a tap on the account in use shows a switch, to itself. */
+  private void testSwitch (Tdlib tdlib) {
+    testedUp = !testedUp;
+    final MainController next = new MainController(context, tdlib);
+    NavigationController.xgramTestSwitch = testedUp ? 1 : -1;
+    final XgramAccountSwipe photo = photoSwipe();
+    if (photo != null) {
+      photo.testFollow(testedUp ? -1 : 1);
+    }
+    if (!switchAccountKeepingSection(next)) {
+      navigation.setControllerAnimated(next, false, false);
+    }
+    UI.post(this::requestAvatars, 900L);
   }
 
   /** Manage accounts from the chat list's overflow button (no photo on the toolbar to long press). */

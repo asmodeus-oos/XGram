@@ -578,7 +578,18 @@ final class XgramAccountSwipe {
    * comes in from below), 1 down.
    */
   void follow (int target, int side) {
-    if (!enabled || destroyed || state != IDLE || pendingSwitchId != TdlibAccount.NO_ID || target == TdlibAccount.NO_ID || target == host.shownAccountId() || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
+    if (target != host.shownAccountId()) {
+      slideTo(target, side);
+    }
+  }
+
+  /** For testing with one account: its photo slides over to itself. */
+  void testFollow (int side) {
+    slideTo(host.shownAccountId(), side);
+  }
+
+  private void slideTo (int target, int side) {
+    if (!enabled || destroyed || state != IDLE || pendingSwitchId != TdlibAccount.NO_ID || target == TdlibAccount.NO_ID || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
       return;
     }
     if (side < 0) {

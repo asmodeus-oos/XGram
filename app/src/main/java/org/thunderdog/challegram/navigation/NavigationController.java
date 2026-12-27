@@ -699,6 +699,8 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
 
   /** Which way the screens of the account switch that runs move: 1 up, -1 down; 0 none runs. */
   private int xgramAccountDirection;
+  /** For testing where there is only one account (XgramNavToolbar#testSwitch): the next change to a list of its own moves this way. */
+  public static int xgramTestSwitch;
 
   private static boolean xgramIsTopLevel (ViewController<?> c) {
     return c instanceof org.thunderdog.challegram.ui.MainController || c.xgramIsBarTab();
@@ -710,6 +712,11 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       return 0;
     }
     final int from = left.tdlib().id(), to = right.tdlib().id();
+    final int test = xgramTestSwitch;
+    xgramTestSwitch = 0;
+    if (test != 0) {
+      return test;
+    }
     if (from == to || !xgramIsTopLevel(left) || !xgramIsTopLevel(right)) {
       return 0;
     }
