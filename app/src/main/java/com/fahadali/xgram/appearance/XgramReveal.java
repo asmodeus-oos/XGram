@@ -45,12 +45,13 @@ import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.unsorted.Settings;
 
 /**
- * Between light and dark with Expressive design: the new look opens in one of Material's shapes, growing and turning from
- * where the switch was tapped, instead of every color fading by itself. A picture of the screen as it was lies over the app,
- * which has its new colors at once, and the shape is cut out of it. Not with Reduce motion. Main thread only.
+ * Between light and dark, and from one account to another, with Expressive design: the new look opens in one of Material's
+ * shapes, growing and turning from where it was tapped (another account from its photo in the bar), instead of every color
+ * fading by itself, or one chat list through the other. A picture of the screen as it was lies over the app, which has
+ * changed at once, and the shape is cut out of it. Not with Reduce motion. Main thread only.
  */
-public final class XgramThemeReveal {
-  private XgramThemeReveal () { }
+public final class XgramReveal {
+  private XgramReveal () { }
 
   private static final long DURATION_MS = 700L;
   /** The picture has to be there within that (it takes a few ms); without it the look just changes. */
@@ -69,10 +70,12 @@ public final class XgramThemeReveal {
   }
 
   /**
-   * Called right before the theme changes. True: the picture is on its way, and the caller changes everything at once,
-   * without a fade of its own; the screen shows nothing of that before the picture is over it.
+   * Called right before the change. True: the picture is on its way, and the caller changes everything at once, without a
+   * fade of its own; the screen shows nothing of that before the picture is over it.
+   *
+   * @param at where it opens, on the screen; null: where the finger was
    */
-  public static boolean begin () {
+  public static boolean begin (@Nullable PointF at) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !XgramExpressive.isEnabled() || XgramMotion.reduce() || Looper.myLooper() != Looper.getMainLooper()) {
       return false;
     }
@@ -85,7 +88,7 @@ public final class XgramThemeReveal {
       return false;
     }
     try {
-      return Api26.begin(activity, (ViewGroup) decor);
+      return Api26.begin(activity, (ViewGroup) decor, at);
     } catch (Throwable t) { // no surface yet, or no memory for the picture
       Log.w(t);
       return false;
@@ -94,12 +97,15 @@ public final class XgramThemeReveal {
 
   @RequiresApi(Build.VERSION_CODES.O)
   private static final class Api26 {
-    static boolean begin (BaseActivity activity, ViewGroup decor) {
+    static boolean begin (BaseActivity activity, ViewGroup decor, @Nullable PointF at) {
       final Bitmap picture = Bitmap.createBitmap(decor.getWidth(), decor.getHeight(), Bitmap.Config.ARGB_8888);
       final PointF from = new PointF(decor.getWidth() / 2f, decor.getHeight() / 2f);
       final int[] location = new int[2];
       decor.getLocationOnScreen(location);
-      if (XgramSlideMenu.lastTouch(from, TOUCH_MS)) {
+      if (at != null) {
+        from.set(at);
+      }
+      if (at != null || XgramSlideMenu.lastTouch(from, TOUCH_MS)) {
         from.offset(-location[0], -location[1]);
       }
       final Handler handler = new Handler(Looper.getMainLooper());

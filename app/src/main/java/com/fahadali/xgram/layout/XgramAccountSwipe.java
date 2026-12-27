@@ -127,6 +127,9 @@ final class XgramAccountSwipe {
   private boolean tracking, swallow, bound, destroyed;
   private long lastCommitTime;
   private float slopOffset, size;
+  /** The middle of the photo in the view that draws it, once it was drawn. */
+  private float centerX, centerY;
+  private boolean isPlaced;
   /** Where the photo moves: -1 up (the next account comes in from below), 1 down, 0 at rest. Only that one is drawn. */
   private int side;
   /** The account being switched to (SWITCHING). */
@@ -611,6 +614,16 @@ final class XgramAccountSwipe {
     drawView.invalidate();
   }
 
+  /** The middle of the photo, on the screen; null while it isn't drawn. */
+  @Nullable android.graphics.PointF centerOnScreen () {
+    if (!isPlaced || !drawView.isAttachedToWindow() || !drawView.isShown()) {
+      return null;
+    }
+    final int[] location = new int[2];
+    drawView.getLocationOnScreen(location);
+    return new android.graphics.PointF(location[0] + centerX, location[1] + centerY);
+  }
+
   /** Where the photo goes in the switch to {@code accountId} that runs: -1 up, 1 down; 0: it stands still. */
   int sideOf (int accountId) {
     return state == SWITCHING && targetId == accountId ? side : 0;
@@ -780,6 +793,9 @@ final class XgramAccountSwipe {
     }
     avatar.xgramSetShapeOnlyFullScreen(true); // the host's photo goes square too: its letters stay
     final int right = left + sizePx, bottom = top + sizePx;
+    centerX = left + sizePx / 2f;
+    centerY = top + sizePx / 2f;
+    isPlaced = true;
     avatar.setBounds(left, top, right, bottom);
     if (!square && sizePx > 0) {
       windowRadiusFactor = avatar.getDisplayRadius() / (sizePx / 2f); // at rest the photo has the window's shape

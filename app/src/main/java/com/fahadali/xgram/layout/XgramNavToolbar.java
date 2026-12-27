@@ -1624,9 +1624,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   @Override
-  public int xgramSwitchDirection (int accountId) {
-    final XgramAccountSwipe swipe = photoSwipe();
-    return swipe != null ? -swipe.sideOf(accountId) : 0; // the photo goes up: the next account comes from below
+  public @Nullable android.graphics.PointF xgramPhotoCenter () {
+    final XgramAccountSwipe swipe = shown && !destroyed ? photoSwipe() : null;
+    return swipe != null ? swipe.centerOnScreen() : null;
   }
 
   /** The photo on the bar (beside it, or the profile tab's); null when neither shows it. */
@@ -3733,7 +3733,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private void testSwitch (Tdlib tdlib) {
     testedUp = !testedUp;
     final MainController next = new MainController(context, tdlib);
-    NavigationController.xgramTestSwitch = testedUp ? 1 : -1;
+    NavigationController.xgramTestSwitch = true;
     final XgramAccountSwipe photo = photoSwipe();
     if (photo != null) {
       photo.testFollow(testedUp ? -1 : 1);

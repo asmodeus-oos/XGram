@@ -1859,10 +1859,6 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
         }
         title.setAlpha(xgramOutAlpha(raptor) * xgramTextAlpha(title, baseItem));
         preview.setAlpha(xgramInAlpha(raptor) * xgramTextAlpha(preview, previewItem));
-        if (xgramAccountDirection != 0) {
-          title.setTranslationY(com.fahadali.xgram.appearance.XgramNavMotion.accountOffset(raptor, xgramAccountDirection, false, com.fahadali.xgram.appearance.XgramNavMotion.ACCOUNT_TITLE_DP));
-          preview.setTranslationY(com.fahadali.xgram.appearance.XgramNavMotion.accountOffset(raptor, xgramAccountDirection, true, com.fahadali.xgram.appearance.XgramNavMotion.ACCOUNT_TITLE_DP));
-        }
 
         break;
       }
@@ -2727,25 +2723,6 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
   void xgramSetFadeThrough (boolean fadeThrough) {
     this.xgramFadeThrough = fadeThrough;
-  }
-
-  // XGram M3E: an account switch (NavigationController#xgramAccountDirection): the titles, the tabs in them, go the way the
-  // screens go, a little
-  private int xgramAccountDirection;
-
-  void xgramSetAccountSwitch (int direction) {
-    if (this.xgramAccountDirection == direction) {
-      return;
-    }
-    this.xgramAccountDirection = direction;
-    if (direction == 0) {
-      if (title != null) {
-        title.setTranslationY(0f);
-      }
-      if (preview != null) {
-        preview.setTranslationY(0f);
-      }
-    }
   }
 
   private float xgramOutAlpha (float raptor) {
