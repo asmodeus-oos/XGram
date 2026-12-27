@@ -1856,7 +1856,7 @@ XgramGuideWrite4Text	بالضغط المطوّل على رسالة واختيا�
 XgramGuideWrite5	الجدولة بالقرص
 XgramGuideWrite5Text	الضغط المطوّل على زر الإرسال والسحب جانبًا يفتح حلقة من الأوقات. يكفي التأشير إلى أحدها ثم الإفلات. والعودة إلى الزر تلغي الإرسال.
 XgramHaptics	الاهتزاز اللمسي
-XgramHapticsSub	عند اللمس والإيماءات إذا كانت الاستجابة للمس مفعّلة في هاتفك
+XgramHapticsSub	يتبع إعداد الاستجابة للمس في هاتفك
 XgramHashtagPublicPosts	المنشورات العامة
 XgramHashtagYourChats	محادثاتك
 XgramHdAllOff	ستُرسل كل الصور المحددة بالجودة العادية

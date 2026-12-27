@@ -287,12 +287,17 @@ public final class XgramHiddenChats {
       changed.run();
       return;
     }
-    unlockWithPassword(context, () -> {
+    final Runnable turnOn = () -> {
       if (!XgramHiddenChatsFinger.turnOn(accountId)) {
         UI.showToast(R.string.XgramHiddenChatsFingerFailed, Toast.LENGTH_LONG);
       }
       changed.run();
-    });
+    };
+    if (hasPin(context.tdlib())) {
+      unlockWithPassword(context, turnOn);
+    } else {
+      createPin(context, turnOn); // "Forgot password?" took it off while this switch was on the screen
+    }
   }
 
   /** Asks for the password, then [after]. After 3 wrong ones: "Forgot password?". */
