@@ -64,10 +64,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.PageScope
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -77,7 +79,7 @@ import org.thunderdog.challegram.R
 
 /**
  * Appearance > Menus and bars: how menus open (a sheet or a card), whether long ones are short, and whether bars and menus
- * let the page shine through, under a small chat with its menu open that shows it.
+ * let the page shine through, under a small chat with its menu open that shows it. Then the first page of Settings.
  */
 @Composable
 fun MenusBarsPage() {
@@ -112,6 +114,27 @@ fun MenusBarsPage() {
       }
       description(R.string.XgramFrostedBarsInfo)
     }
+    settingsHome()
+  }
+}
+
+/** How the main Settings page looks. */
+private fun PageScope.settingsHome() {
+  if (XgramSettingDeps.settingsHomeShown()) {
+    // The main Settings page: its sections as a list or as cards (XgramSettingsHome)
+    group {
+      buttons(
+        R.id.btn_xgramSettingsHome, s(R.string.XgramSettingsHome),
+        listOf(
+          s(R.string.XgramSettingsHomeList) to XgramSettings.SETTINGS_HOME_LIST,
+          s(R.string.XgramSettingsHomeCards) to XgramSettings.SETTINGS_HOME_CARDS
+        ),
+        selected = XgramSettings.instance().settingsHome()
+      ) {
+        XgramSettings.instance().setSettingsHome(it)
+      }
+    }
+    description(R.string.XgramSettingsHomeInfo)
   }
 }
 

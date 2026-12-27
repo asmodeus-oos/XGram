@@ -1035,7 +1035,6 @@ XgramColorSky	سماوي
 XgramColorTeal	فيروزي داكن
 XgramColorViolet	بنفسجي
 XgramColorYellow	أصفر
-XgramColors	الألوان
 XgramColorsCustom	مخصص
 XgramColorsCustomInfo	يولّد التصميم التعبيري كل الألوان من اللون الذي اخترته، بلوحات ألوان Material 3 Expressive من Google، بدلًا من ألوان خلفيتك.
 XgramColorsHue	درجة اللون
@@ -1044,6 +1043,9 @@ XgramColorsMore	ألوان أخرى
 XgramColorsMoreInfo	يحدد الأسلوب مدى غنى الألوان.
 XgramColorsMoreSub	أي درجة لون، مع معاينة مباشرة
 XgramColorsNeedsExpressive	الألوان المخصصة جزء من التصميم التعبيري. يجب تفعيله لاختيارها.
+XgramColorsNight	الألوان والوضع الليلي
+XgramColorsNightSub	مصدر الألوان والسمات والأسود الخالص
+XgramColorsNightSubClassic	السمات ووقت الوضع الليلي
 XgramColorsOff	يتطلب التصميم التعبيري
 XgramColorsPicked	لونك
 XgramColorsPreview	معاينة
@@ -1854,8 +1856,7 @@ XgramGuideWrite4Text	بالضغط المطوّل على رسالة واختيا�
 XgramGuideWrite5	الجدولة بالقرص
 XgramGuideWrite5Text	الضغط المطوّل على زر الإرسال والسحب جانبًا يفتح حلقة من الأوقات. يكفي التأشير إلى أحدها ثم الإفلات. والعودة إلى الزر تلغي الإرسال.
 XgramHaptics	الاهتزاز اللمسي
-XgramHapticsInfo	ينطبق أيضًا إعداد الاستجابة للمس في هاتفك. ولاهتزاز الإشعارات والمكالمات إعدادات خاصة به.
-XgramHapticsSub	اهتزاز عند اللمس والإيماءات
+XgramHapticsSub	اهتزاز عند اللمس والإيماءات إذا كان مفعّلًا في إعدادات الهاتف
 XgramHashtagPublicPosts	المنشورات العامة
 XgramHashtagYourChats	محادثاتك
 XgramHdAllOff	ستُرسل كل الصور المحددة بالجودة العادية
@@ -1889,7 +1890,6 @@ XgramHeaderLock	القفل
 XgramHeaderLockInfo	يظهر ما دام هناك رمز قفل. ومن دونه لا يُقفل XGram إلا بالقفل التلقائي.
 XgramHeaderMessagesAvatars	الرسائل والصور الشخصية
 XgramHeaderMoreNote	يبقى الزر ⋮ دائمًا: عند إخفاء القائمة الجانبية، يحتوي على عناصرها.
-XgramHeaderMotion	الحركة واللمس
 XgramHeaderMusic	الموسيقى
 XgramHeaderNavigation	التنقل
 XgramHeaderOnlineStatus	حالة الاتصال
@@ -2282,7 +2282,6 @@ XgramLoadingMaterial	Material
 XgramLoadingOutlines	خطوط
 XgramLoadingPixels	بكسلات
 XgramLoadingShapes	أشكال التحميل
-XgramLoadingShapesInfo	ما يظهر أثناء التحميل، وعند السحب للأسفل لتحديث الموجز أو النشاط.
 XgramLoadingSquares	مربعات
 XgramLoadingStars	نجوم
 XgramLoadingSurprise	مفاجأة
@@ -2436,8 +2435,9 @@ XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	تحت «المزيد»
 XgramMenuXgram	XGram
 XgramMenusBars	القوائم والأشرطة
-XgramMenusBarsSub	القوائم المنبثقة والقصيرة والأشرطة الزجاجية
+XgramMenusBarsSub	القوائم والأشرطة الزجاجية وصفحة الإعدادات
 XgramMenusBarsSubClassic	القوائم المنبثقة الصغيرة والقوائم القصيرة
+XgramMenusBarsSubFrosted	القوائم المنبثقة والقصيرة والأشرطة الزجاجية
 XgramMenusBarsText1	ممتاز، نلتقي هناك
 XgramMenusBarsText2	بجانب النافذة؟
 XgramMenusBarsText3	دائمًا
@@ -4165,7 +4165,8 @@ XgramTextIconsName2	خطط عطلة الأسبوع
 XgramTextIconsPhone	على هاتفك
 XgramTextIconsPreview	معاينة
 XgramTextIconsSizeInfo	لنص الرسائل حجم خاص به في «شكل المحادثة».
-XgramTextIconsSub	الخط والحجم وحزمة الأيقونات والرموز التعبيرية وأيقونة التطبيق
+XgramTextIconsSub	الخط والحجم والأيقونات وأشكال التحميل والرموز
+XgramTextIconsSubClassic	الخط والحجم والأيقونات والرموز وأيقونة التطبيق
 XgramTextIconsText1	العشاء في الثامنة؟ حجزت طاولة
 XgramTextIconsText2	Leo: إلى البحيرة إذن
 XgramTextSize	حجم النص

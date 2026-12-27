@@ -5,7 +5,9 @@
   <item type="id" name="btn_xgramColorSeed" />
   <item type="id" name="btn_xgramColorStyle" />
   <item type="id" name="btn_xgramColorMore" />
-  <string name="XgramColors">Colors</string>
+  <string name="XgramColorsNight">Colors and night mode</string>
+  <string name="XgramColorsNightSub">Color source, themes, pure black</string>
+  <string name="XgramColorsNightSubClassic">Themes, and when it gets dark</string>
   <!-- The Wallpaper | Custom buttons, under the Colors header -->
   <string name="XgramColorsSource">Color source</string>
   <string name="XgramColorsWallpaper">Wallpaper</string>

@@ -750,7 +750,6 @@
   <string name="XgramHeaderDisplay">Display</string>
   <string name="XgramHeaderLastSeen">Last seen</string>
   <string name="XgramHeaderMessagesAvatars">Messages and avatars</string>
-  <string name="XgramHeaderMotion">Motion and touch</string>
   <string name="XgramHeaderNavigation">Navigation</string>
   <string name="XgramHeaderView">View</string>
   <string name="XgramHeaderForwardDelete">Forwarding and deleting</string>
@@ -992,7 +991,7 @@
   <string name="XgramComposeTgxSub">Privacy, data, notifications, themes</string>
   <!-- Haptic feedback (Appearance): every haptic of the app -->
   <string name="XgramHaptics">Haptic feedback</string>
-  <string name="XgramHapticsSub">Vibrate on touches and gestures</string>
+  <string name="XgramHapticsSub">Vibrate on touches and gestures, if Touch feedback is on in your phone\'s settings</string>
   <string name="XgramHoliday">Holiday look</string>
   <string name="XgramHolidaySub">Snow, a hat and colors for Christmas and New Year</string>
   <string name="XgramChristmas">Christmas</string>
@@ -1018,7 +1017,6 @@
   <string name="XgramHolidayPreviewToday">Today\'s date</string>
   <string name="XgramHolidayPreviewAfter">After the holidays</string>
   <string name="XgramSnowInfo">Snow stops while Reduce motion or your phone\'s battery saver is on.</string>
-  <string name="XgramHapticsInfo">Your phone\'s Touch feedback setting also applies. Notification and call vibrations have their own settings.</string>
   <!-- XGram: adaptive part 1, foldables (Appearance > Layout) -->
   <string name="XgramFoldHingeSplit">Split panes at the fold</string>
   <string name="XgramFoldHingeSplitSub">When half open like a book</string>

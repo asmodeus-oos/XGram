@@ -57,7 +57,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
-    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20;
+    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +65,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
@@ -78,6 +78,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
    */
   static int sectionParent (int section) {
     switch (section) {
+      case SECTION_COLORS_NIGHT:
       case SECTION_TEXT_ICONS:
       case SECTION_MENUS_BARS:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
@@ -231,6 +232,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       case SECTION_TEXT_ICONS: return R.string.XgramTextIcons;
       case SECTION_MENUS_BARS: return R.string.XgramMenusBars;
+      case SECTION_COLORS_NIGHT: return R.string.XgramColorsNight;
       default: return R.string.XgramSettings;
     }
   }
@@ -257,6 +259,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       case SECTION_TEXT_ICONS: return R.drawable.baseline_format_text_24;
       case SECTION_MENUS_BARS: return R.drawable.baseline_layers_24;
+      case SECTION_COLORS_NIGHT: return R.drawable.baseline_palette_24;
       default: return R.drawable.baseline_settings_24;
     }
   }
@@ -920,6 +923,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: buildLargeScreens(items); break;
       case SECTION_TEXT_ICONS: buildTextIcons(items); break;
       case SECTION_MENUS_BARS: buildMenusBars(items); break;
+      case SECTION_COLORS_NIGHT: buildColorsNight(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
@@ -1039,10 +1043,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /**
-   * Appearance: Expressive design first (it decides what the rest offers), motion, haptics and menus, the colors, text and
-   * icons, messages and avatars (Telegram X's Themes and Chats had the wallpaper and the bubbles), then the page for large
-   * screens. Rows a look can't use are left out, not greyed: Colors and Pure black are Expressive design's, Themes and
-   * Material You the classic look's.
+   * Appearance: Expressive design first (it decides what the rest offers), a page for each thing with a look of its own, then
+   * the switches that belong to none of them: motion, touch and the holidays; in the classic look, messages and avatars
+   * (Telegram X's Chats had the bubbles). Rows a look can't use are left out, not greyed.
    */
   private void buildAppearance (List<ListItem> items) {
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
@@ -1058,33 +1061,56 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // With Expressive design these show what they change on a picture of the app at their top
     addRows(items,
       link(R.id.btn_xgramChatLook, R.drawable.baseline_image_24, R.string.XgramChatStyle, R.string.XgramChatStyleSub), // the wallpaper too
-      link(R.id.btn_xgramTextIcons, R.drawable.baseline_format_text_24, R.string.XgramTextIcons, R.string.XgramTextIconsSub),
-      link(R.id.btn_xgramMenusBars, R.drawable.baseline_layers_24, R.string.XgramMenusBars, expressive ? R.string.XgramMenusBarsSub : R.string.XgramMenusBarsSubClassic),
+      link(R.id.btn_xgramColorsNight, R.drawable.baseline_palette_24, R.string.XgramColorsNight, XgramSettingDeps.colorsNightInfo()),
+      link(R.id.btn_xgramTextIcons, R.drawable.baseline_format_text_24, R.string.XgramTextIcons, XgramSettingDeps.textIconsInfo()),
+      link(R.id.btn_xgramMenusBars, R.drawable.baseline_layers_24, R.string.XgramMenusBars, XgramSettingDeps.menusBarsInfo()),
       // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
       link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary)
     );
-    if (com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
-      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // between two groups
+    // Reduce motion: Telegram X's (it was in Advanced). Haptic feedback: every haptic of the app (XgramHaptics), on any
+    // Android version, so outside Expressive's check. Holiday look (XgramFestive), from 1 December to 7 January: one switch
+    // for snow, the hat and the colors (themes without Expressive design), which are listed only while any is on
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // between two groups
+    final boolean season = com.fahadali.xgram.appearance.XgramFestive.isSeason();
+    final boolean festive = season && com.fahadali.xgram.appearance.XgramFestive.anyOn();
+    final List<ListItem> feel = new ArrayList<>();
+    feel.add(tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion));
+    feel.add(toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub));
+    if (season) {
+      feel.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
     }
-    // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors (themes without
-    // Expressive design), which are listed only while any is on
-    if (com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
-      final boolean festive = com.fahadali.xgram.appearance.XgramFestive.anyOn();
-      final List<ListItem> holiday = new ArrayList<>();
-      holiday.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
-      if (festive) {
-        holiday.add(toggle(R.id.btn_xgramSnow, com.fahadali.xgram.appearance.XgramFestive.showerName(), com.fahadali.xgram.appearance.XgramFestive.showerInfo()));
-        holiday.add(toggle(R.id.btn_xgramSantaHat, com.fahadali.xgram.appearance.XgramFestive.hatName(), com.fahadali.xgram.appearance.XgramFestive.hatInfo()));
-        holiday.add(expressive ? toggle(R.id.btn_xgramChristmasColors, com.fahadali.xgram.appearance.XgramFestive.colorsName(), com.fahadali.xgram.appearance.XgramFestive.colorsInfo()) :
-          link(R.id.btn_xgramChristmasThemes, com.fahadali.xgram.appearance.XgramFestive.themesName()));
-      }
-      addRows(items, holiday.toArray(new ListItem[0]));
-      if (festive) {
-        items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
-      }
+    if (festive) {
+      feel.add(toggle(R.id.btn_xgramSnow, com.fahadali.xgram.appearance.XgramFestive.showerName(), com.fahadali.xgram.appearance.XgramFestive.showerInfo()));
+      feel.add(toggle(R.id.btn_xgramSantaHat, com.fahadali.xgram.appearance.XgramFestive.hatName(), com.fahadali.xgram.appearance.XgramFestive.hatInfo()));
+      feel.add(expressive ? toggle(R.id.btn_xgramChristmasColors, com.fahadali.xgram.appearance.XgramFestive.colorsName(), com.fahadali.xgram.appearance.XgramFestive.colorsInfo()) :
+        link(R.id.btn_xgramChristmasThemes, com.fahadali.xgram.appearance.XgramFestive.themesName()));
     }
-    items.add(header(R.string.XgramColors));
-    if (expressive) {
+    addRows(items, feel.toArray(new ListItem[0]));
+    if (festive) {
+      items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
+    }
+
+    if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
+      items.add(header(R.string.XgramHeaderMessagesAvatars));
+      final List<ListItem> chats = new ArrayList<>();
+      chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
+      chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
+      // How a message shows its time
+      chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
+      chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
+      chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
+      chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
+      chats.add(toggle(R.id.btn_xgramAvatarTint, R.string.XgramAvatarTint, R.string.XgramAvatarTintSub));
+      addRows(items, chats.toArray(new ListItem[0]));
+    }
+  }
+
+  /**
+   * Appearance › Colors and night mode: where the colors come from, the themes, and what night mode looks like and when it
+   * comes (compose.pages.ColorsNightPage).
+   */
+  private void buildColorsNight (List<ListItem> items) {
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // Expressive design's colors: the wallpaper's or a picked one (XgramColorSource). The Compose page is the one shown
       // then; these rows are what the settings search finds (the custom color rows: XgramSearchIndex.composeRows).
       addRows(items, link(R.id.btn_xgramColorSource, R.string.XgramColorsSource));
@@ -1109,37 +1135,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       items.add(description(R.string.XgramMaterialYouInfo));
     } else {
       addRows(items, link(R.id.btn_xgramThemes, R.string.XgramThemes), link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode));
-    }
-
-    if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
-      items.add(header(R.string.XgramHeaderMessagesAvatars));
-      final List<ListItem> chats = new ArrayList<>();
-      chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
-      chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
-      // How a message shows its time
-      chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
-      chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
-      chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
-      chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
-      chats.add(toggle(R.id.btn_xgramAvatarTint, R.string.XgramAvatarTint, R.string.XgramAvatarTintSub));
-      addRows(items, chats.toArray(new ListItem[0]));
-    }
-
-    items.add(header(R.string.XgramHeaderMotion));
-    // Reduce motion: Telegram X's (it was in Advanced), above Haptic feedback, whose note is under the two
-    // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's check
-    addRows(items,
-      tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion),
-      toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
-    );
-    items.add(description(R.string.XgramHapticsInfo));
-    if (expressive) {
-      addRows(items, link(R.id.btn_xgramLoadingShapes, R.string.XgramLoadingShapes)); // what loading and pull to refresh turn into
-      items.add(description(R.string.XgramLoadingShapesInfo));
-    }
-    if (expressive && !XgramSettings.instance().classicSettingsLayout()) {
-      addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
-      items.add(description(R.string.XgramSettingsHomeInfo));
     }
   }
 
@@ -1174,6 +1169,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, toggle(R.id.btn_xgramFrostedBars, R.string.XgramFrostedBars, R.string.XgramFrostedBarsSub));
       items.add(description(R.string.XgramFrostedBarsInfo));
     }
+    if (XgramSettingDeps.settingsHomeShown()) {
+      addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
+      items.add(description(R.string.XgramSettingsHomeInfo));
+    }
   }
 
   /**
@@ -1204,6 +1203,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
     text.add(toggle(R.id.btn_xgramMatchIconPack, R.string.XgramMatchIconPack, R.string.XgramMatchIconPackSub));
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      text.add(link(R.id.btn_xgramLoadingShapes, R.string.XgramLoadingShapes)); // what loading and pull to refresh turn into
       // XGram M3E: a bot button's leading emoji as a Material icon (only Expressive design draws M3 bot buttons)
       text.add(toggle(R.id.btn_xgramBotButtonIcons, R.string.XgramBotButtonIcons, R.string.XgramBotButtonIconsSub));
     }
@@ -3160,9 +3160,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       return;
     } else if (id == R.id.btn_xgramColorSource) {
-      // Only with Expressive design, whose settings are the Compose pages: Appearance there, at this row
+      // Only with Expressive design, whose settings are the Compose pages: Colors and night mode there, at this row
       if (com.fahadali.xgram.appearance.XgramColorSource.isAvailable()) {
-        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.APPEARANCE, R.id.btn_xgramColorSource));
+        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.COLORS_NIGHT, R.id.btn_xgramColorSource));
       }
       return;
     } else if (id == R.id.btn_xgramThemes) {
@@ -3245,6 +3245,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramLargeScreens) {
       navigateTo(section(context, tdlib, SECTION_LARGE_SCREENS));
+      return;
+    } else if (id == R.id.btn_xgramColorsNight) {
+      navigateTo(section(context, tdlib, SECTION_COLORS_NIGHT));
       return;
     } else if (id == R.id.btn_xgramTextIcons) {
       navigateTo(section(context, tdlib, SECTION_TEXT_ICONS));

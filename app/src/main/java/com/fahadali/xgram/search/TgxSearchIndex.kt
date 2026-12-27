@@ -144,6 +144,7 @@ internal object TgxSearchIndex {
   private lateinit var notifications: TgxPage
   private lateinit var calls: TgxPage
   private lateinit var appearance: TgxPage
+  private lateinit var colorsNight: TgxPage
   private lateinit var chatList: TgxPage
   private lateinit var messages: TgxPage
   private lateinit var archive: TgxPage
@@ -213,10 +214,14 @@ internal object TgxSearchIndex {
       )
     }
     // XGram's pages (both designs) that open a Telegram X page: only for the path and the way back to the row, their own
-    // rows are XGram's part of the index. Appearance: Telegram X's Themes page (the color theme and night mode), in Colors
+    // rows are XGram's part of the index. Appearance: Telegram X's Themes page (the color theme and night mode), on Colors and night mode
     appearance = page(
       "appearance", R.string.XgramAppearance, R.drawable.baseline_palette_24, settings, RowRef(R.id.btn_xgramSectionAppearance),
       open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_APPEARANCE) }
+    )
+    colorsNight = page(
+      "colorsNight", R.string.XgramColorsNight, R.drawable.baseline_palette_24, appearance, RowRef(R.id.btn_xgramColorsNight),
+      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_COLORS_NIGHT) }
     )
     // Chat list: Telegram X's Archive settings, in Archive
     chatList = page(
@@ -291,7 +296,7 @@ internal object TgxSearchIndex {
     }
     // Night mode's row on Appearance opens it, in both designs (the classic look's Themes page has a link to it too)
     themes = page(
-      "themes", R.string.Themes, R.drawable.baseline_palette_24, appearance, RowRef(R.id.btn_xgramAutoNightMode),
+      "themes", R.string.Themes, R.drawable.baseline_palette_24, colorsNight, RowRef(R.id.btn_xgramAutoNightMode),
       kw = kw(R.string.XgramSearchKwDark, R.string.XgramSearchKwCustomTheme), open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
     )
     tweaks = page(

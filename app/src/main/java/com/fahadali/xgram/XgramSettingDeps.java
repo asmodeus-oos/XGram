@@ -48,6 +48,25 @@ public final class XgramSettingDeps {
     return XgramExpressive.isEnabled();
   }
 
+  // What is on the pages of Appearance, under their names there
+
+  public static @StringRes int colorsNightInfo () {
+    return XgramExpressive.isEnabled() ? R.string.XgramColorsNightSub : R.string.XgramColorsNightSubClassic;
+  }
+
+  public static @StringRes int textIconsInfo () {
+    return XgramExpressive.isEnabled() ? R.string.XgramTextIconsSub : R.string.XgramTextIconsSubClassic;
+  }
+
+  public static @StringRes int menusBarsInfo () {
+    return !XgramExpressive.isEnabled() ? R.string.XgramMenusBarsSubClassic : settingsHomeShown() ? R.string.XgramMenusBarsSub : R.string.XgramMenusBarsSubFrosted;
+  }
+
+  /** Whether the first page of Settings comes as a list or as cards: Expressive design's, with one Settings. */
+  public static boolean settingsHomeShown () {
+    return XgramExpressive.isEnabled() && !s().classicSettingsLayout();
+  }
+
   /** Telegram X's auto night mode, as its Themes page names it. */
   public static @StringRes int autoNightModeName () {
     switch (Settings.instance().getNightMode()) {

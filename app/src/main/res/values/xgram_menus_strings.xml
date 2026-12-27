@@ -12,7 +12,8 @@
   <string name="XgramShortMenusNeeded">Turn on Short menus in Appearance › Menus and bars to use this</string>
   <!-- Appearance > Menus and bars (MenusBarsPage) and its small chat -->
   <string name="XgramMenusBars">Menus and bars</string>
-  <string name="XgramMenusBarsSub">Popups, short menus, frosted bars</string>
+  <string name="XgramMenusBarsSub">Popups, frosted bars, Settings page</string>
+  <string name="XgramMenusBarsSubFrosted">Popups, short menus, frosted bars</string>
   <string name="XgramMenusBarsSubClassic">Compact popups, short menus</string>
   <string name="XgramMenusBarsText1">Perfect, see you there</string>
   <string name="XgramMenusBarsText2">By the window?</string>

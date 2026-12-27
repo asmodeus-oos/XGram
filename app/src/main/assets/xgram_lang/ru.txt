@@ -1035,7 +1035,6 @@ XgramColorSky	Небесный
 XgramColorTeal	Морская волна
 XgramColorViolet	Фиолетовый
 XgramColorYellow	Жёлтый
-XgramColors	Цвета
 XgramColorsCustom	Свой
 XgramColorsCustomInfo	Дизайн Expressive создаёт все цвета не из обоев, а из выбранного вами цвета, с помощью палитр Google Material 3 Expressive.
 XgramColorsHue	Оттенок
@@ -1044,6 +1043,9 @@ XgramColorsMore	Другие цвета
 XgramColorsMoreInfo	Стиль задаёт, насколько яркой будет палитра.
 XgramColorsMoreSub	Любой оттенок, сразу видно результат
 XgramColorsNeedsExpressive	Свои цвета — часть дизайна Expressive. Включите его, чтобы их выбрать.
+XgramColorsNight	Цвета и ночной режим
+XgramColorsNightSub	Источник цвета, темы, чистый чёрный
+XgramColorsNightSubClassic	Темы и включение ночного режима
 XgramColorsOff	Нужен дизайн Expressive
 XgramColorsPicked	Ваш цвет
 XgramColorsPreview	Предпросмотр
@@ -1854,8 +1856,7 @@ XgramGuideWrite4Text	Удерживайте сообщение и выберит
 XgramGuideWrite5	Время на циферблате
 XgramGuideWrite5Text	Удерживайте «Отправить» и ведите в сторону: появится кольцо со временем. Наведите палец на нужное и отпустите. Верните палец на кнопку, и ничего не отправится.
 XgramHaptics	Виброотклик
-XgramHapticsInfo	Учитывается и настройка виброотклика самого телефона. У вибрации уведомлений и звонков свои настройки.
-XgramHapticsSub	Вибрация при касаниях и жестах
+XgramHapticsSub	Вибрация при касаниях и жестах, если отклик на касания включён в настройках телефона
 XgramHashtagPublicPosts	Публичные посты
 XgramHashtagYourChats	Ваши чаты
 XgramHdAllOff	Все выбранные фото уйдут в обычном качестве
@@ -1889,7 +1890,6 @@ XgramHeaderLock	Замок
 XgramHeaderLockInfo	Замок виден, если задан код-пароль. Без него XGram блокируется только автоматически.
 XgramHeaderMessagesAvatars	Сообщения и аватары
 XgramHeaderMoreNote	Кнопка ⋮ остаётся: пока боковое меню скрыто, его пункты находятся в ней.
-XgramHeaderMotion	Движение и касания
 XgramHeaderMusic	Музыка
 XgramHeaderNavigation	Навигация
 XgramHeaderOnlineStatus	Статус «в сети»
@@ -2282,7 +2282,6 @@ XgramLoadingMaterial	Material
 XgramLoadingOutlines	Контуры
 XgramLoadingPixels	Пиксели
 XgramLoadingShapes	Фигуры загрузки
-XgramLoadingShapesInfo	Их видно, пока что-то загружается или когда вы обновляете «Ленту» или «Активность», потянув вниз.
 XgramLoadingSquares	Квадраты
 XgramLoadingStars	Звёзды
 XgramLoadingSurprise	Сюрприз
@@ -2436,8 +2435,9 @@ XgramMenuTelegram	Telegram X
 XgramMenuUnderMore	Под «Ещё»
 XgramMenuXgram	XGram
 XgramMenusBars	Меню и панели
-XgramMenusBarsSub	Всплывающие и короткие меню, матовые панели
+XgramMenusBarsSub	Меню, матовые панели, страница настроек
 XgramMenusBarsSubClassic	Всплывающие и короткие меню
+XgramMenusBarsSubFrosted	Всплывающие и короткие меню, матовые панели
 XgramMenusBarsText1	Отлично, увидимся там
 XgramMenusBarsText2	У окна?
 XgramMenusBarsText3	Как всегда
@@ -4165,7 +4165,8 @@ XgramTextIconsName2	Планы на выходные
 XgramTextIconsPhone	На вашем телефоне
 XgramTextIconsPreview	Предпросмотр
 XgramTextIconsSizeInfo	У текста сообщений свой размер в разделе «Стиль чатов».
-XgramTextIconsSub	Шрифт, размер, набор иконок, эмодзи, иконка приложения
+XgramTextIconsSub	Шрифт, размер, иконки, фигуры загрузки, эмодзи
+XgramTextIconsSubClassic	Шрифт, размер, иконки, эмодзи, иконка приложения
 XgramTextIconsText1	Ужин в восемь? Столик уже заказан
 XgramTextIconsText2	Leo: Значит, едем на озеро
 XgramTextSize	Размер текста

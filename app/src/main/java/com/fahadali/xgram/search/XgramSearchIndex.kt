@@ -73,6 +73,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramAvatarCorners -> intArrayOf(R.string.XgramSearchKwAvatarShape)
     R.id.btn_xgramAvatarTint -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwProfile)
     R.id.btn_xgramShortMenus, R.id.btn_xgramMessageMenuIcons, R.id.btn_xgramChatMenuIcons -> intArrayOf(R.string.XgramSearchKwShortMenus)
+    R.id.btn_xgramColorsNight -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwDark, R.string.XgramSearchKwMaterialYou)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)
     R.id.btn_xgramChatListBigText -> intArrayOf(R.string.XgramSearchKwChatListView, R.string.XgramSearchKwFont)
@@ -180,21 +181,21 @@ internal object XgramSearchIndex {
   }
 
   /**
-   * Appearance > Colors' custom rows (the swatches, the style, More colors), drawn only by the Compose page and only
+   * Colors and night mode's custom rows (the swatches, the style, More colors), drawn only by the Compose page and only
    * while Custom is picked.
    */
   fun customColors(): List<Item> {
     if (!XgramColorSource.isAvailable() || XgramSettings.instance().colorSource() != XgramSettings.COLOR_SOURCE_CUSTOM) {
       return emptyList()
     }
-    val section = XgramSettingsController.SECTION_APPEARANCE
-    val pathParts = listOf(Lang.getString(R.string.XgramAppearance), Lang.getString(R.string.XgramColors))
+    val section = XgramSettingsController.SECTION_COLORS_NIGHT
+    val pathParts = listOf(Lang.getString(R.string.XgramAppearance), Lang.getString(R.string.XgramColorsNight))
     val path = Lang.getString(R.string.XgramSettingsSearchPath, pathParts[0], pathParts[1])
     val kw = intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou)
     // [key]: the custom row's key on the page (AppearanceColors.colorSource), so the result points at it
     fun item(name: String, id: Int, title: Int, key: String?): Item {
       val text = Lang.getString(title)
-      return Item("x:colors/$name", XgramSearchHit(XgramPage.APPEARANCE, section, 0, id, key, false, R.drawable.baseline_palette_24, text, text.lowercase(), path, pathParts = pathParts), kw)
+      return Item("x:colors/$name", XgramSearchHit(XgramPage.COLORS_NIGHT, section, 0, id, key, false, R.drawable.baseline_palette_24, text, text.lowercase(), path, pathParts = pathParts), kw)
     }
     val hasHue = !XgramColorSource.isMonochrome() // Monochrome hides the colors (AppearanceColors.kt)
     return listOfNotNull(

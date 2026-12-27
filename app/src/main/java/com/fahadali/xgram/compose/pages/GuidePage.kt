@@ -167,9 +167,9 @@ private val TOURS = listOf(
     Step(R.drawable.baseline_camera_alt_24, R.string.XgramGuideGhost4, R.string.XgramGuideGhost4Text, show = row(XgramSettingsController.SECTION_PRIVACY, R.id.btn_xgramGhostDontReadStories))
   ),
   Tour("look", R.drawable.baseline_palette_24, R.string.XgramGuideLook, XgramShapes.SOFT_BURST,
-    Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramColorSource)),
-    Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, isThere = { !XgramSettings.instance().classicSettingsLayout() }, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramSettingsHome)),
-    Step(R.drawable.baseline_sync_24, R.string.XgramGuideLook3, R.string.XgramGuideLook3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramLoadingShapes)),
+    Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_COLORS_NIGHT, R.id.btn_xgramColorSource)),
+    Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, isThere = { !XgramSettings.instance().classicSettingsLayout() }, show = row(XgramSettingsController.SECTION_MENUS_BARS, R.id.btn_xgramSettingsHome)),
+    Step(R.drawable.baseline_sync_24, R.string.XgramGuideLook3, R.string.XgramGuideLook3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_TEXT_ICONS, R.id.btn_xgramLoadingShapes)),
     Step(R.drawable.baseline_person_24, R.string.XgramGuideLook5, R.string.XgramGuideLook5Text, show = {
       if (XgramExpressive.isEnabled()) it.open(chatStyle(it.activity, it.tdlib, XgramChatStylePanel.AVATARS)) else it.open(XgramSettingsPages.open(it.activity, it.tdlib, XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramAvatarCorners))
     }),

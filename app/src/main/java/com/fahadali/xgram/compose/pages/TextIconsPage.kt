@@ -107,6 +107,7 @@ import com.fahadali.xgram.appearance.XgramAvatarShapes
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
+import com.fahadali.xgram.appearance.XgramLoadingShapes
 import com.fahadali.xgram.appearance.XgramPackLook
 import com.fahadali.xgram.appearance.XgramOwnFonts
 import com.fahadali.xgram.appearance.XgramR5Lists
@@ -115,8 +116,10 @@ import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.theme.XgramFontFamilies
+import com.fahadali.xgram.compose.ui.LoadingSample
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.XgramLoadingSample
+import com.fahadali.xgram.compose.ui.loadingClock
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
@@ -227,6 +230,7 @@ fun TextIconsPage() {
         XgramUi.invalidateAll(host.activity)
       }
       if (XgramExpressive.isEnabled()) {
+        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { LoadingRow(it, host) }
         // A bot button's leading emoji as a Material icon: the icon slot is the same either way (XgramBotButtonLabel),
         // so open chats only need a redraw
         switch(R.id.btn_xgramBotButtonIcons, s(R.string.XgramBotButtonIcons), s(R.string.XgramBotButtonIconsSub), checked = settings.botButtonIcons()) {
@@ -562,6 +566,24 @@ private fun PackRow(shapes: ListItemShapes, picks: Picks) {
 }
 
 private val PACK_SAMPLE = intArrayOf(R.drawable.baseline_chat_bubble_24, R.drawable.baseline_settings_24, R.drawable.baseline_camera_alt_24, R.drawable.baseline_notifications_24)
+
+/** What you see while something loads: the icon pack's own shape, or one picked here. Changed at once. */
+@Composable
+private fun LoadingRow(shapes: ListItemShapes, host: XgramComposeHost) {
+  host.version // Match the icon pack changes it too
+  val current = XgramLoadingShapes.current()
+  val time = loadingClock()
+  TileRow(R.id.btn_xgramLoadingShapes, shapes, s(R.string.XgramLoadingShapes), s(XgramLoadingShapes.name(current))) {
+    Tiles(remember { current }) {
+      items(XgramLoadingShapes.count(), key = { it }) { set ->
+        Tile(current == set, s(XgramLoadingShapes.name(set)), onPick = {
+          XgramSettings.instance().setLoadingShapes(set)
+          host.changed()
+        }) { color -> LoadingSample(set, if (current == set) color else MaterialTheme.colorScheme.primary, time) }
+      }
+    }
+  }
+}
 
 /** XGram's icon on the home screen: changed at once, no restart. */
 @Composable
