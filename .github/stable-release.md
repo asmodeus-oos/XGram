@@ -2,22 +2,21 @@ XGram is an unofficial Telegram client for Android, built on Telegram X. Free, o
 
 **Which file?** `arm64-v8a` for almost every phone, `armeabi-v7a` for old 32-bit ones. Android 13 or newer.
 
-From this version on XGram has a number of its own. The two numbers at the end of the file names are Telegram X's version and the XGram build.
+### New in 0.31.0
 
-### New in 0.30.0
-
-- **A new Settings page:** quick switches on top, as a list or as cards. A page grows out of its card.
-- **A new photo editor:** crop, colors, drawing, text, stickers and cut out on one card, with undo and redo.
-- **Pictures in the message box:** add them to your text, put them in order, then send one message.
-- **A new attach menu:** swipe between its tabs; polls are made right there.
-- **Chat style:** wallpaper, text size, stickers, bubbles and avatars on one page, with a live chat.
-- **Frosted bars:** chats shine through bars, menus and the message box (off at first).
-- **Shorter menus** you can arrange right where they are, and open, slide and pick in one motion.
-- **Shapes:** for profile photos, for loading, and for the change between light and dark.
-- **Feed and Activity** redrawn in Material 3 Expressive.
-- **Topics and communities:** many topics at once, bots with topics, communities to make and run.
-- **Schedule with a dial,** time wheels, swipe a chat left, stickers without their pack.
-- **Know XGram:** tours, and a list of everything XGram can do.
-- **Fixed:** crashes in Share as image and Approve new members, a clock that stayed on sent messages, people missing in a new group.
+- **Settings you can see:** almost every settings page has a small live picture on top that changes with every switch.
+- **Everything in its place:** Chats and messages, Privacy and security, and Notifications and sounds are tidy lists of pages now. Nothing was taken away.
+- **Gestures to try out:** a page of its own where you swipe and double tap messages to see what happens.
+- **Ghost mode, from both sides:** what you do, and what the other person sees.
+- **Colors and night mode:** light or dark by hand, on a schedule, at sunset or by the phone's light sensor.
+- **Your own fonts:** TTF, OTF or a whole ZIP. Font, size and icons need only one restart.
+- **Match the icon pack:** profile photos and loading take the shape of your icons.
+- **Photos in your colors:** profile photos can take on your theme's color.
+- **Switching accounts:** the photo you tap grows into its chat list.
+- **Hidden chats with your fingerprint** (off at first).
+- **Frosted bars:** much less work for the phone, and in more places.
+- **XGram in your language:** its own settings, menus and hints in 33 languages. **Urdu** is new, for the whole app.
+- **Support XGram:** what helps most, and more apps by the developer.
+- **Fixed:** the keyboard in chats and in XDrive, the navigation bar that came back white after scrolling, settings search.
 
 News and builds: [XGram News](https://t.me/XgramApps). Questions and bugs: the [XGram group](https://t.me/XGramTD).
