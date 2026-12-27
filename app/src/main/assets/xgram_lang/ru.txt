@@ -2281,7 +2281,7 @@ XgramLoadingShapesInfo	Их видно, пока что-то загружает�
 XgramLoadingSquares	Квадраты
 XgramLoadingStars	Звёзды
 XgramLoadingSurprise	Сюрприз
-XgramLoadingTwoCircles	Два круга
+XgramLoadingTwoCircles	Круги
 XgramLocalSpeechMic	Разрешите XGram использовать микрофон, чтобы распознавание речи на телефоне могло расшифровывать голос
 XgramLocalSpeechModel	Загружается речевая модель для вашего языка. Попробуйте ещё раз через минуту
 XgramLocalSpeechUnsupported	Этот телефон не может расшифровывать голос без Telegram Premium (нужен Android 13 или новее)
@@ -2389,7 +2389,7 @@ XgramMainPremium	Premium, звёзды и бизнес
 XgramMarkAllTopicsRead	Прочитать все темы
 XgramMarkTopicAsRead	Прочитать
 XgramMatchIconPack	Подстроиться под иконки
-XgramMatchIconPackSub	Фото профилей и анимация загрузки примут форму набора
+XgramMatchIconPackSub	Фото и загрузка в форме набора
 XgramMaterialYou	Material You
 XgramMaterialYouDay	Material You
 XgramMaterialYouExpressive	С дизайном Expressive включено всегда

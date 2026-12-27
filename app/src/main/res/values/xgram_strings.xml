@@ -225,7 +225,7 @@
   <string name="XgramStyleAvatarInside">In the bubble</string>
   <string name="XgramIconPack">Icon pack</string>
   <string name="XgramMatchIconPack">Match the icon pack</string>
-  <string name="XgramMatchIconPackSub">Profile photos and loading animations take its shape</string>
+  <string name="XgramMatchIconPackSub">Photos and loading take its shape</string>
   <string name="XgramIconPackClassic">Classic</string>
   <string name="XgramIconPackLine">XGram Line</string>
   <string name="XgramIconPackDuotone">XGram Duotone</string>

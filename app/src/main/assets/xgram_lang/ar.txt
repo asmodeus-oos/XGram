@@ -2281,7 +2281,7 @@ XgramLoadingShapesInfo	ما يظهر أثناء التحميل، وعند الس
 XgramLoadingSquares	مربعات
 XgramLoadingStars	نجوم
 XgramLoadingSurprise	مفاجأة
-XgramLoadingTwoCircles	دائرتان
+XgramLoadingTwoCircles	دوائر
 XgramLocalSpeechMic	يلزم السماح لـ XGram باستخدام الميكروفون ليتمكن التعرف على الكلام في الهاتف من تحويل الصوت إلى نص
 XgramLocalSpeechModel	جارٍ تنزيل نموذج الكلام للغتك. يرجى إعادة المحاولة بعد دقيقة
 XgramLocalSpeechUnsupported	لا يستطيع هذا الهاتف تحويل الصوت إلى نص دون Telegram Premium (يتطلب Android 13 أو أحدث)
@@ -2389,7 +2389,7 @@ XgramMainPremium	Premium والنجوم والأعمال
 XgramMarkAllTopicsRead	تعليم كل المواضيع كمقروءة
 XgramMarkTopicAsRead	تعليم كمقروء
 XgramMatchIconPack	مطابقة حزمة الأيقونات
-XgramMatchIconPackSub	تأخذ صور الملفات الشخصية وحركات التحميل شكل الحزمة
+XgramMatchIconPackSub	الصور والتحميل بشكل الحزمة
 XgramMaterialYou	Material You
 XgramMaterialYouDay	Material You
 XgramMaterialYouExpressive	مفعّل دائمًا مع التصميم التعبيري

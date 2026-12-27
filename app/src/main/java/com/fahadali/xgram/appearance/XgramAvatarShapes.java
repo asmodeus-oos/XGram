@@ -90,7 +90,10 @@ public final class XgramAvatarShapes {
   // Two circles and Ring: the photo is a circle, a little smaller, with a second circle behind it or a line around it
 
   private static final float SECOND_SCALE = .86f, RING_SCALE = .85f, RING_WIDTH = .036f;
+  private static final float SECOND_GAP = .035f;
   private static Paint extraPaint;
+  private static final Path crescent = new Path();
+  private static float crescentSize;
 
   public static boolean hasExtra (int index) {
     return index == TWO_CIRCLES || index == RING;
@@ -115,10 +118,21 @@ public final class XgramAvatarShapes {
       final float scale = 1f - (1f - RING_SCALE) * amount;
       c.scale(scale, scale, (left + right) / 2f, (top + bottom) / 2f);
     } else {
-      final float radius = size * SECOND_SCALE / 2f;
+      if (crescentSize != size) {
+        // What the photo leaves of the second circle, with a gap between them: a photo of the same color doesn't run into it
+        crescentSize = size;
+        final float radius = size * SECOND_SCALE / 2f;
+        final Path photo = new Path();
+        photo.addCircle(radius, radius, radius + size * SECOND_GAP, Path.Direction.CW);
+        crescent.rewind();
+        crescent.addCircle(size - radius, size - radius, radius, Path.Direction.CW);
+        crescent.op(photo, Path.Op.DIFFERENCE);
+      }
       extraPaint.setStyle(Paint.Style.FILL);
       extraPaint.setColor(XgramExpressive.withAlpha(color, amount * android.graphics.Color.alpha(color) / 255f));
-      c.drawCircle(right - radius, bottom - radius, radius, extraPaint);
+      c.translate(left, top);
+      c.drawPath(crescent, extraPaint);
+      c.translate(-left, -top);
       final float scale = 1f - (1f - SECOND_SCALE) * amount;
       c.scale(scale, scale, left, top);
     }

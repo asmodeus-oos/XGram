@@ -16,7 +16,7 @@
   <string name="XgramLoadingHexagons">Hexagons</string>
   <string name="XgramLoadingBlossoms">Blossoms</string>
   <string name="XgramLoadingPixels">Pixels</string>
-  <string name="XgramLoadingTwoCircles">Two circles</string>
+  <string name="XgramLoadingTwoCircles">Circles</string>
   <string name="XgramLoadingOutlines">Outlines</string>
   <string name="XgramSearchKwLoadingShapes">loading|spinner|refresh|pull to refresh|indicator|progress|shapes</string>
 </resources>
