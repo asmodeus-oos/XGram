@@ -12,5 +12,11 @@
   <string name="XgramLoadingGeometry">Geometry</string>
   <string name="XgramLoadingGhosts">Ghosts</string>
   <string name="XgramLoadingSurprise">Surprise</string>
+  <string name="XgramLoadingSquares">Squares</string>
+  <string name="XgramLoadingHexagons">Hexagons</string>
+  <string name="XgramLoadingBlossoms">Blossoms</string>
+  <string name="XgramLoadingPixels">Pixels</string>
+  <string name="XgramLoadingTwoCircles">Two circles</string>
+  <string name="XgramLoadingOutlines">Outlines</string>
   <string name="XgramSearchKwLoadingShapes">loading|spinner|refresh|pull to refresh|indicator|progress|shapes</string>
 </resources>

@@ -30,6 +30,14 @@ import java.util.List;
 public final class XgramLoadingShapes {
   private XgramLoadingShapes () { }
 
+  /** The places of those the icon packs have (XgramPackLook). Stored by their place: only add at the end. */
+  static final int MATERIAL = 0, SQUARES = 8, HEXAGONS = 9, BLOSSOMS = 10, PIXELS = 11, TWO_CIRCLES = 12, OUTLINES = 13;
+
+  /** {@link XgramLoadingIndicator} draws it in a way of its own; its shapes here are for who only has shapes. */
+  public static boolean isDrawn (int set) {
+    return set >= PIXELS && set <= OUTLINES;
+  }
+
   private static final RoundedPolygon[][] SETS = {
     XgramShapes.loadingSequence(),
     {XgramShapes.FLOWER, XgramShapes.CLOVER_4, XgramShapes.SUNNY, XgramShapes.CLOVER_8, XgramShapes.PUFFY},
@@ -38,12 +46,20 @@ public final class XgramLoadingShapes {
     {XgramShapes.SOFT_BURST, XgramShapes.BURST, XgramShapes.VERY_SUNNY, XgramShapes.SOFT_BOOM},
     {XgramShapes.CIRCLE, XgramShapes.SQUARE, XgramShapes.PENTAGON, XgramShapes.DIAMOND, XgramShapes.TRIANGLE, XgramShapes.GEM},
     {XgramShapes.GHOSTISH, XgramShapes.CIRCLE, XgramShapes.BUN, XgramShapes.ARCH},
-    surprise()
+    surprise(),
+    {XgramShapes.SOFT_SQUARE, XgramShapes.COOKIE_4, XgramShapes.CIRCLE, XgramShapes.SLANTED},
+    {XgramShapes.HEXAGON, XgramShapes.TRIANGLE, XgramShapes.HEXAGON, XgramShapes.COOKIE_6},
+    {XgramShapes.BLOSSOM, XgramShapes.HEART, XgramShapes.BLOSSOM, XgramShapes.BUN},
+    {XgramShapes.PIXEL_CIRCLE, XgramShapes.PIXEL_TRIANGLE},
+    {XgramShapes.CIRCLE, XgramShapes.OVAL},
+    XgramShapes.loadingSequence()
   };
   private static final int[] NAMES = {
     R.string.XgramLoadingMaterial, R.string.XgramLoadingFlowers, R.string.XgramLoadingCookies, R.string.XgramLoadingHearts,
     R.string.XgramLoadingStars, R.string.XgramLoadingGeometry, R.string.XgramLoadingGhosts,
-    R.string.XgramLoadingSurprise
+    R.string.XgramLoadingSurprise,
+    R.string.XgramLoadingSquares, R.string.XgramLoadingHexagons, R.string.XgramLoadingBlossoms, R.string.XgramLoadingPixels,
+    R.string.XgramLoadingTwoCircles, R.string.XgramLoadingOutlines
   };
 
   /** Ten of Material's shapes in any order, others each time XGram starts. */

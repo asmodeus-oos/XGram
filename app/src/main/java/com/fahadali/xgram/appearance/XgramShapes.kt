@@ -307,6 +307,17 @@ object XgramShapes {
     ), reps = 1, mirroring = true)
   }
 
+  // XGram's own, for the icon packs (XgramPackLook)
+
+  /** A square with the long, soft corners of an app icon. */
+  @JvmField val SOFT_SQUARE: RoundedPolygon = shape("SoftSquare") { RoundedPolygon.rectangle(width = 1f, height = 1f, rounding = round(.33f, .7f)) }
+  /** Standing on a corner, as Phosphor draws it. */
+  @JvmField val HEXAGON: RoundedPolygon = shape("Hexagon") { RoundedPolygon(numVertices = 6, rounding = round(.24f, .3f)).transformed(rotN90) }
+  /** Five round petals. */
+  @JvmField val BLOSSOM: RoundedPolygon = shape("Blossom") {
+    RoundedPolygon.star(numVerticesPerRadius = 5, innerRadius = .6f, rounding = round(.4f), innerRounding = round(.25f)).transformed(rotN90)
+  }
+
   // Loading indicator (Compose LoadingIndicatorDefaults.IndeterminateIndicatorPolygons)
 
   private val sequence: Array<RoundedPolygon> by lazy {

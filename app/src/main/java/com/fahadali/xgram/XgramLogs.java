@@ -606,6 +606,11 @@ public final class XgramLogs {
       callback.runWithInt(Tdlib.TesterLevel.TESTER);
       return;
     }
+    if (org.thunderdog.challegram.unsorted.Settings.instance().pmc().getBoolean("xgram_test_server", false)) {
+      // For testing, set by hand in the simulator: a second account on Telegram's test servers (hold Add account)
+      callback.runWithInt(Tdlib.TesterLevel.TRANSLATOR);
+      return;
+    }
     tdlib.chat(XGRAM_GROUP_CHAT_ID, chat -> {
       TdApi.ChatMemberStatus status = chat != null ? tdlib.chatStatus(chat.id) : null;
       int level;

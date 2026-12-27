@@ -45,6 +45,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
     R.id.btn_xgramSectionPrivacy -> intArrayOf(R.string.XgramSearchKwLastSeen) // the Ghost mode page
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
+    R.id.btn_xgramMatchIconPack -> intArrayOf(R.string.XgramSearchKwIcons, R.string.XgramSearchKwAvatarShape, R.string.XgramSearchKwLoadingShapes)
     R.id.btn_xgramFontAdd -> intArrayOf(R.string.XgramSearchKwOwnFont)
     R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
     R.id.btn_xgramAppIcon -> intArrayOf(R.string.XgramSearchKwAppIcon, R.string.XgramSearchKwIcons)

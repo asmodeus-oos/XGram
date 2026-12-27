@@ -107,6 +107,7 @@ import com.fahadali.xgram.appearance.XgramAvatarShapes
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
+import com.fahadali.xgram.appearance.XgramPackLook
 import com.fahadali.xgram.appearance.XgramOwnFonts
 import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.appicons.XgramAppIcons
@@ -115,6 +116,7 @@ import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.theme.XgramFontFamilies
 import com.fahadali.xgram.compose.ui.SettingsPage
+import com.fahadali.xgram.compose.ui.XgramLoadingSample
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
 import com.fahadali.xgram.compose.ui.str
@@ -191,7 +193,7 @@ fun TextIconsPage() {
       host.noSwipeBack(picks, null)
     }
   }
-  SettingsPage(title = str(R.string.XgramTextIcons), overlay = { Apply(picks, host) }, onBack = if (isNew) leave else null, pinnedHeight = PREVIEW_HEIGHT.dp, pinned = { Preview(picks) }) {
+  SettingsPage(title = str(R.string.XgramTextIcons), overlay = { Apply(picks, host) }, onBack = if (isNew) leave else null, pinnedHeight = PREVIEW_HEIGHT.dp, pinned = { Preview(picks, host) }) {
     val settings = XgramSettings.instance()
     group("font") {
       if (XgramFonts.isAvailable()) {
@@ -219,6 +221,11 @@ fun TextIconsPage() {
 
     group("icons") {
       custom("pack", R.id.btn_xgramIconPack) { PackRow(it, picks) }
+      // Changed at once: with the pack in use now, and with the one picked here once the app has started again
+      switch(R.id.btn_xgramMatchIconPack, s(R.string.XgramMatchIconPack), s(R.string.XgramMatchIconPackSub), checked = settings.matchIconPack()) {
+        settings.setMatchIconPack(it)
+        XgramUi.invalidateAll(host.activity)
+      }
       if (XgramExpressive.isEnabled()) {
         // A bot button's leading emoji as a Material icon: the icon slot is the same either way (XgramBotButtonLabel),
         // so open chats only need a redraw
@@ -294,7 +301,7 @@ private fun familyOf(font: Int, own: String?): FontFamily {
 }
 
 @Composable
-private fun Preview(picks: Picks) {
+private fun Preview(picks: Picks, host: XgramComposeHost) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val density = LocalDensity.current
@@ -302,6 +309,9 @@ private fun Preview(picks: Picks) {
   val scale by animateFloatAsState(picks.size / 100f / XgramAppSize.scale(), motion.defaultSpatialSpec(), label = "xgramPreviewSize")
   val family = familyOf(picks.font, picks.ownFont)
   val pack = picks.icons
+  host.version // the switch changes at once
+  val matches = XgramSettings.instance().matchIconPack()
+  val corners = if (matches) XgramPackLook.avatarOf(pack) else XgramSettings.instance().avatarCorners()
   Box(
     Modifier
       .fillMaxWidth()
@@ -316,15 +326,18 @@ private fun Preview(picks: Picks) {
       Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
           PackIcon(pack, R.drawable.xgram_menu_24, scheme.onSurface)
-          Text(s(R.string.Chats), color = scheme.onSurface, style = TextStyle(fontFamily = family, fontSize = 22.sp, lineHeight = 28.sp), maxLines = 1, modifier = Modifier.weight(1f).padding(horizontal = 16.dp))
+          Text(s(R.string.Chats), color = scheme.onSurface, style = TextStyle(fontFamily = family, fontSize = 22.sp, lineHeight = 28.sp), maxLines = 1, modifier = Modifier.padding(horizontal = 16.dp))
+          Box(Modifier.weight(1f)) {
+            if (matches) XgramLoadingSample(XgramPackLook.loadingOf(pack), scheme.primary, Modifier.size(28.dp))
+          }
           PackIcon(pack, R.drawable.baseline_search_24, scheme.onSurface)
         }
-        PreviewChat(1, family, R.string.XgramTextIconsName1, R.string.XgramTextIconsText1, "9:41") {
+        PreviewChat(1, corners, family, R.string.XgramTextIconsName1, R.string.XgramTextIconsText1, "9:41") {
           Box(Modifier.size(22.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
             Text("2", color = scheme.onPrimary, style = TextStyle(fontFamily = family, fontSize = 12.sp, fontWeight = FontWeight.Medium), maxLines = 1)
           }
         }
-        PreviewChat(2, family, R.string.XgramTextIconsName2, R.string.XgramTextIconsText2, "8:05") {
+        PreviewChat(2, corners, family, R.string.XgramTextIconsName2, R.string.XgramTextIconsText2, "8:05") {
           PackIcon(pack, R.drawable.baseline_notifications_off_24, scheme.onSurfaceVariant, 18.dp)
         }
       }
@@ -356,13 +369,17 @@ private fun PackIcon(pack: Int, @DrawableRes icon: Int, tint: Color, size: Dp = 
 }
 
 @Composable
-private fun PreviewChat(id: Int, family: FontFamily, name: Int, text: Int, time: String, end: @Composable () -> Unit) {
+private fun PreviewChat(id: Int, corners: Int, family: FontFamily, name: Int, text: Int, time: String, end: @Composable () -> Unit) {
   val scheme = MaterialTheme.colorScheme
   Row(Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
     val container = if (id == 1) scheme.primaryContainer else scheme.tertiaryContainer
     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-      AvatarShape(id, container)
-      Text(s(name).take(1), color = if (id == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer, style = TextStyle(fontFamily = family, fontSize = 18.sp, fontWeight = FontWeight.Medium))
+      AvatarShape(id, corners, container)
+      val middle = XgramAvatarShapes.middle(XgramAvatarShapes.indexOf(corners, id.toLong())).takeIf { XgramAvatarShapes.isShape(corners) } ?: 0f
+      Text(
+        s(name).take(1), color = if (id == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer, style = TextStyle(fontFamily = family, fontSize = 18.sp, fontWeight = FontWeight.Medium),
+        modifier = Modifier.padding(end = 96.dp * middle, bottom = 96.dp * middle)
+      )
     }
     Column(Modifier.weight(1f).padding(start = 14.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically) {
@@ -377,20 +394,18 @@ private fun PreviewChat(id: Int, family: FontFamily, name: Int, text: Int, time:
   }
 }
 
-/** An avatar in the shape that is set (Chat style > Avatars). */
+/** An avatar in the shape that is set (Chat style > Avatars), or in the icon pack's. */
 @Composable
-private fun AvatarShape(id: Int, color: Color) {
+private fun AvatarShape(id: Int, corners: Int, color: Color) {
   val path = remember { Path() }
   val rect = remember { RectF() }
   val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
-  val corners = XgramSettings.instance().avatarCorners()
   Canvas(Modifier.fillMaxSize()) {
     paint.color = color.toArgb()
     drawIntoCanvas {
       rect.set(0f, 0f, size.width, size.height)
-      if (corners == XgramAvatarShapes.EACH_ITS_OWN || XgramAvatarShapes.isShape(corners)) {
-        XgramAvatarShapes.build(XgramAvatarShapes.indexOf(corners, id.toLong()), rect, 1f, path)
-        it.nativeCanvas.drawPath(path, paint)
+      if (XgramAvatarShapes.isShape(corners)) {
+        XgramAvatarShapes.drawSample(it.nativeCanvas, XgramAvatarShapes.indexOf(corners, id.toLong()), rect, path, paint)
       } else {
         val radius = size.width / 2f * (if (corners < 0) 1f else corners / 100f)
         it.nativeCanvas.drawRoundRect(rect, radius, radius, paint)

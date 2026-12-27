@@ -534,6 +534,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(avatarCornersName(settings.avatarCorners()));
         } else if (id == R.id.btn_xgramChatFabsAvatarShape) {
           view.getToggler().setRadioEnabled(settings.chatFabsAvatarShape(), isUpdate);
+        } else if (id == R.id.btn_xgramMatchIconPack) {
+          view.getToggler().setRadioEnabled(settings.matchIconPack(), isUpdate);
         } else if (id == R.id.btn_xgramBotButtonIcons) {
           view.getToggler().setRadioEnabled(settings.botButtonIcons(), isUpdate);
         } else if (id == R.id.btn_xgramChatListView) {
@@ -1200,6 +1202,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     text.add(link(R.id.btn_xgramAppSize, R.string.XgramAppSize));
     text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
+    text.add(toggle(R.id.btn_xgramMatchIconPack, R.string.XgramMatchIconPack, R.string.XgramMatchIconPackSub));
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: a bot button's leading emoji as a Material icon (only Expressive design draws M3 bot buttons)
       text.add(toggle(R.id.btn_xgramBotButtonIcons, R.string.XgramBotButtonIcons, R.string.XgramBotButtonIconsSub));
@@ -2456,6 +2459,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setChatFabsAvatarShape(adapter.toggleView(v));
       // Open chats (the other pane) redraw now; their buttons take the shape before they draw (CircleButton.draw)
       com.fahadali.xgram.XgramUi.invalidateAll(context);
+      return;
+    } else if (id == R.id.btn_xgramMatchIconPack) {
+      settings.setMatchIconPack(adapter.toggleView(v));
+      com.fahadali.xgram.XgramUi.invalidateAll(context); // every avatar on screen
       return;
     } else if (id == R.id.btn_xgramBotButtonIcons) {
       settings.setBotButtonIcons(adapter.toggleView(v));

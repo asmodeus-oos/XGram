@@ -97,6 +97,7 @@
   <item type="id" name="btn_xgramAllChatsLabel" />
   <item type="id" name="btn_xgramChatLook" />
   <item type="id" name="btn_xgramIconPack" />
+  <item type="id" name="btn_xgramMatchIconPack" />
   <item type="id" name="controller_xgramIconPacks" />
   <item type="id" name="btn_xgramIconPackOption" />
   <item type="id" name="btn_xgramIconPackOption1" />

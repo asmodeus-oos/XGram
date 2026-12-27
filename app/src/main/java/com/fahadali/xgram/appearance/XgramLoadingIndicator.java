@@ -61,21 +61,78 @@ public final class XgramLoadingIndicator {
       return;
     }
     final long t = Math.max(0L, elapsedMs);
+    if (set == XgramLoadingShapes.PIXELS) {
+      drawPixels(c, cx, cy, activeSizePx, color, t);
+      return;
+    }
+    if (set == XgramLoadingShapes.TWO_CIRCLES) {
+      drawTwoCircles(c, cx, cy, activeSizePx, color, t);
+      return;
+    }
     final long cycle = t / MORPH_INTERVAL_MS;
     final float local = (float) (t % MORPH_INTERVAL_MS) / 1000f;
     final float progress = local >= MORPH_SETTLE_SECONDS ? 1f : XgramExpressive.springProgress(MORPH_STIFFNESS, MORPH_DAMPING, local);
     final Morph morph = morphs[(int) (cycle % morphs.length)];
     final float rotation = 90f * progress + (float) ((90L * cycle) % 360L) + 360f * ((float) (t % GLOBAL_ROTATION_MS) / (float) GLOBAL_ROTATION_MS);
 
+    final boolean outline = set == XgramLoadingShapes.OUTLINES;
+    final float line = outline ? Math.max(1f, activeSizePx * .09f) : 0f;
     XgramShapes.toPath(morph, progress, path);
-    XgramShapes.fit(path, cx, cy, activeSizePx * XgramLoadingShapes.scale(set), rotation, matrix);
+    XgramShapes.fit(path, cx, cy, activeSizePx * XgramLoadingShapes.scale(set) - line, rotation, matrix);
 
+    final Paint paint = paint(color);
+    if (outline) {
+      paint.setStyle(Paint.Style.STROKE);
+      paint.setStrokeWidth(line);
+      c.drawPath(path, paint);
+      paint.setStyle(Paint.Style.FILL);
+    } else {
+      c.drawPath(path, paint);
+    }
+  }
+
+  private static Paint paint (int color) {
     if (paint == null) {
       paint = new Paint(Paint.ANTI_ALIAS_FLAG);
       paint.setStyle(Paint.Style.FILL);
+      paint.setStrokeJoin(Paint.Join.ROUND);
     }
     paint.setColor(color);
-    c.drawPath(path, paint);
+    return paint;
+  }
+
+  // Pixels: eight of them in a ring, a bright one going round with a tail behind it. In steps, as pixels do
+
+  private static final long PIXEL_STEP_MS = 95L;
+  private static final int[] PIXEL_X = {0, 1, 2, 2, 2, 1, 0, 0}, PIXEL_Y = {0, 0, 0, 1, 2, 2, 2, 1};
+  private static final float[] PIXEL_TAIL = {1f, .8f, .62f, .46f, .32f, .22f, .22f, .22f};
+
+  private static void drawPixels (Canvas c, float cx, float cy, float size, int color, long t) {
+    final float whole = size * .84f; // three to a side
+    final float gap = Math.max(1f, Math.round(whole * .07f)), pixel = Math.max(1f, Math.round((whole - 2f * gap) / 3f));
+    final float left = Math.round(cx - (3f * pixel + 2f * gap) / 2f), top = Math.round(cy - (3f * pixel + 2f * gap) / 2f);
+    final int head = (int) (t / PIXEL_STEP_MS % PIXEL_X.length);
+    final float alpha = Color.alpha(color) / 255f;
+    for (int i = 0; i < PIXEL_X.length; i++) {
+      final int behind = (head - i + PIXEL_X.length) % PIXEL_X.length;
+      final float x = left + PIXEL_X[i] * (pixel + gap), y = top + PIXEL_Y[i] * (pixel + gap);
+      c.drawRect(x, y, x + pixel, y + pixel, paint(XgramExpressive.withAlpha(color, alpha * PIXEL_TAIL[behind])));
+    }
+  }
+
+  // Two circles: they trade places half a turn at a time, on the spring the shapes change on; the one behind is lighter
+
+  private static void drawTwoCircles (Canvas c, float cx, float cy, float size, int color, long t) {
+    final long cycle = t / MORPH_INTERVAL_MS;
+    final float local = (float) (t % MORPH_INTERVAL_MS) / 1000f;
+    final float progress = local >= MORPH_SETTLE_SECONDS ? 1f : XgramExpressive.springProgress(MORPH_STIFFNESS, MORPH_DAMPING, local);
+    final double angle = Math.toRadians(180f * progress + 180f * (cycle % 2) + 360f * ((float) (t % GLOBAL_ROTATION_MS) / (float) GLOBAL_ROTATION_MS) + 45f);
+    // Together in the middle of a turn, apart at its ends
+    final float apart = size * (.19f - .09f * (float) Math.sin(Math.PI * Math.max(0f, Math.min(1f, progress))));
+    final float dx = (float) Math.cos(angle) * apart, dy = (float) Math.sin(angle) * apart;
+    final float radius = size * .31f;
+    c.drawCircle(cx + dx, cy + dy, radius, paint(XgramExpressive.withAlpha(color, .45f * Color.alpha(color) / 255f)));
+    c.drawCircle(cx - dx, cy - dy, radius, paint(color));
   }
 
   /** Port of the under-damped branch of Compose's spring duration estimate (unit displacement, no velocity). */

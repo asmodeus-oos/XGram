@@ -442,6 +442,10 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
         int right = cx + radius;
         int bottom = cy + radius;
 
+        // XGram: a second circle behind the photo, or a ring around it
+        final int xgramIndex = xgramShape != null ? com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(xgramSettings.avatarShape(), userId) : 0;
+        final int xgramExtra = xgramShape != null && com.fahadali.xgram.appearance.XgramAvatarShapes.hasExtra(xgramIndex) ?
+          com.fahadali.xgram.appearance.XgramAvatarShapes.beginExtra(c, xgramIndex, left, top, right, bottom, 1f, ColorUtils.alphaColor(avatarAlphaFactor, com.fahadali.xgram.appearance.XgramAvatarShapes.extraColor(xgramIndex))) : -1;
         if (avatar == null) {
           if (avatarPlaceholder != null) {
             if (xgramShape != null) {
@@ -484,6 +488,9 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
               c.restore();
             }
           }
+        }
+        if (xgramExtra != -1) {
+          c.restoreToCount(xgramExtra);
         }
         if (avatarFactor <= .5f && com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
           com.fahadali.xgram.appearance.XgramFestive.drawHat(c, cx, cy, radius); // XGram: a Santa hat over the holidays

@@ -487,6 +487,7 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
 
   private final android.graphics.Path xgramAvatarPath = new android.graphics.Path();
   private final android.graphics.RectF xgramAvatarRect = new android.graphics.RectF();
+  private int xgramAvatarIndex;
 
   /** The photo's shape, {@code addSize} larger on every side. Null: it is a circle, or whole. */
   private @Nullable android.graphics.Path xgramAvatarShape (float addSize) {
@@ -496,7 +497,8 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
     }
     final long id = account != null ? account.getKnownUserId() : getUserId() != 0 ? getUserId() : getChatId();
     xgramAvatarRect.set(receiver.getLeft() - addSize, receiver.getTop() - addSize, receiver.getRight() + addSize, receiver.getBottom() + addSize);
-    com.fahadali.xgram.appearance.XgramAvatarShapes.build(com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, id), xgramAvatarRect, 1f, xgramAvatarPath);
+    xgramAvatarIndex = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, id);
+    com.fahadali.xgram.appearance.XgramAvatarShapes.build(xgramAvatarIndex, xgramAvatarRect, 1f, xgramAvatarPath);
     return xgramAvatarPath;
   }
 
@@ -528,6 +530,10 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
       xgramDrawPicker(c); // XGram M3E
       return;
     }
+    // XGram: a second circle behind the photo, or a ring around it
+    final int xgramExtra = xgramAvatarShape(0f) != null && com.fahadali.xgram.appearance.XgramAvatarShapes.hasExtra(xgramAvatarIndex) ?
+      com.fahadali.xgram.appearance.XgramAvatarShapes.beginExtra(c, xgramAvatarIndex, receiver.getLeft(), receiver.getTop(), receiver.getRight(), receiver.getBottom(), 1f,
+        com.fahadali.xgram.appearance.XgramAvatarShapes.extraColor(xgramAvatarIndex)) : -1;
     if (account != null || getUserId() != 0 || getChatId() != 0) {
       if (hasPhoto) {
         final android.graphics.Path xgramShape = xgramAvatarShape(0f);
@@ -564,6 +570,9 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
       }
       if (overlayIcon != null)
         Drawables.draw(c, overlayIcon, receiver.centerX() - overlayIcon.getMinimumWidth() / 2f, receiver.centerY() - overlayIcon.getMinimumHeight() / 2f, Paints.whitePorterDuffPaint());
+    }
+    if (xgramExtra != -1) {
+      c.restoreToCount(xgramExtra);
     }
   }
 }

@@ -1259,6 +1259,10 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     float displayRadius = getDisplayRadius();
     final android.graphics.Path xgramShape = xgramShape(displayRadius); // XGram
     float alpha = primaryReceiver().getPaintAlpha();
+    // XGram: a second circle behind the photo, or a ring around it; they go as the photo opens to all of the screen
+    final int xgramExtra = xgramShape != null && com.fahadali.xgram.appearance.XgramAvatarShapes.hasExtra(xgramShapeIndex) ?
+      com.fahadali.xgram.appearance.XgramAvatarShapes.beginExtra(c, xgramShapeIndex, getLeft(), getTop(), getRight(), getBottom(), 1f - isFullScreen.getFloatValue(),
+        ColorUtils.alphaColor(alpha, com.fahadali.xgram.appearance.XgramAvatarShapes.extraColor(xgramShapeIndex))) : -1;
     // XGram: Avatars in the theme's colors; a photo on its way to the whole screen gets its own back
     final float xgramTint = com.fahadali.xgram.appearance.XgramAvatarTint.isOn() ? 1f - isFullScreen.getFloatValue() : 0f;
     final int xgramTinted = xgramTint > 0f ? com.fahadali.xgram.appearance.XgramAvatarTint.begin(c, getLeft(), getTop(), getRight(), getBottom(), xgramTint) : -1;
@@ -1320,6 +1324,9 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
 
     if (xgramTinted != -1) {
       c.restoreToCount(xgramTinted);
+    }
+    if (xgramExtra != -1) {
+      c.restoreToCount(xgramExtra);
     }
 
     int contentCutOutColor = ColorUtils.alphaColor(alpha,

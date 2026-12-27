@@ -23,9 +23,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +35,7 @@ import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LoadingIndicatorDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -47,6 +50,7 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -66,14 +70,47 @@ import org.thunderdog.challegram.R
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun XgramLoading(modifier: Modifier = Modifier) {
-  LoadingIndicator(modifier, polygons = remember { XgramLoadingShapes.polygons(XgramLoadingShapes.current()).toList() })
+  val set = remember { XgramLoadingShapes.current() }
+  if (XgramLoadingShapes.isDrawn(set)) {
+    XgramLoadingSample(set, LoadingIndicatorDefaults.indicatorColor, modifier.progressSemantics().size(48.dp))
+  } else {
+    LoadingIndicator(modifier, polygons = remember { XgramLoadingShapes.polygons(set).toList() })
+  }
+}
+
+/** The loading animation of [set] at work, in the size [modifier] gives it. With Reduce motion it stands still. */
+@Composable
+fun XgramLoadingSample(set: Int, color: Color, modifier: Modifier) {
+  var time by remember { mutableLongStateOf(0L) }
+  if (!XgramMotion.reduce()) {
+    LaunchedEffect(Unit) {
+      val start = withFrameMillis { it }
+      while (true) {
+        withFrameMillis { time = it - start }
+      }
+    }
+  }
+  Canvas(modifier) {
+    val now = time
+    drawIntoCanvas {
+      XgramLoadingIndicator.draw(it.nativeCanvas, size.width / 2f, size.height / 2f, size.minDimension * XgramLoadingIndicator.ACTIVE_INDICATOR_SCALE, color.toArgb(), now, set)
+    }
+  }
 }
 
 /** [XgramLoading] in its round container. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun XgramContainedLoading(modifier: Modifier = Modifier) {
-  ContainedLoadingIndicator(modifier, polygons = remember { XgramLoadingShapes.polygons(XgramLoadingShapes.current()).toList() })
+  val set = remember { XgramLoadingShapes.current() }
+  if (XgramLoadingShapes.isDrawn(set)) {
+    XgramLoadingSample(
+      set, LoadingIndicatorDefaults.containedIndicatorColor,
+      modifier.progressSemantics().size(48.dp).background(LoadingIndicatorDefaults.containedContainerColor, LoadingIndicatorDefaults.containerShape)
+    )
+  } else {
+    ContainedLoadingIndicator(modifier, polygons = remember { XgramLoadingShapes.polygons(set).toList() })
+  }
 }
 
 /** Appearance › Loading shapes: every set at work, a tap picks one. */
@@ -94,10 +131,10 @@ internal fun LoadingShapesRow(shapes: ListItemShapes) {
   Column(Modifier.fillMaxWidth().clip(shapes.shape).background(MaterialTheme.colorScheme.surfaceBright).padding(horizontal = 16.dp, vertical = 14.dp)) {
     Text(s(R.string.XgramLoadingShapes), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-      // Eight sets: two full rows, or one where there is room
+      val columns = if (maxWidth >= 640.dp) 7 else 4
       FlowRow(
         Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = if (maxWidth >= 640.dp) 8 else 4
+        maxItemsInEachRow = columns
       ) {
         for (set in 0 until XgramLoadingShapes.count()) {
           LoadingTile(set, picked == set, Modifier.weight(1f), { time }) {
@@ -105,6 +142,7 @@ internal fun LoadingShapesRow(shapes: ListItemShapes) {
             XgramSettings.instance().setLoadingShapes(set)
           }
         }
+        repeat((columns - XgramLoadingShapes.count() % columns) % columns) { Spacer(Modifier.weight(1f)) } // the last row's tiles as wide as the others
       }
     }
   }

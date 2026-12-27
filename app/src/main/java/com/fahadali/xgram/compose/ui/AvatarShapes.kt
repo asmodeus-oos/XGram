@@ -153,8 +153,7 @@ private fun AvatarShapeTile(corners: Int, isPicked: Boolean, withName: Boolean =
         val c = canvas.nativeCanvas
         fun shape(index: Int, l: Float, t: Float, size: Float) {
           rect.set(l, t, l + size, t + size)
-          XgramAvatarShapes.build(index, rect, 1f, path)
-          c.drawPath(path, paint)
+          XgramAvatarShapes.drawSample(c, index, rect, path, paint)
         }
         when {
           corners == XgramAvatarShapes.EACH_ITS_OWN -> { // four of them

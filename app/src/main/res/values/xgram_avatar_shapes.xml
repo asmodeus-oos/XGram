@@ -18,5 +18,10 @@
   <string name="XgramAvatarGhost">Ghost</string>
   <string name="XgramAvatarPixels">Pixels</string>
   <string name="XgramAvatarHeart">Heart</string>
+  <string name="XgramAvatarSquircle">App icon</string>
+  <string name="XgramAvatarHexagon">Hexagon</string>
+  <string name="XgramAvatarBlossom">Blossom</string>
+  <string name="XgramAvatarTwoCircles">Two circles</string>
+  <string name="XgramAvatarRing">Ring</string>
   <string name="XgramSearchKwAvatarShape">avatar|profile photo|profile picture|corners|round|square|cookie|clover|heart|shapes</string>
 </resources>

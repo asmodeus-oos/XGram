@@ -1809,7 +1809,21 @@ public final class XgramSettings {
   private volatile int avatarShape = -1;
 
   public int avatarCorners () {
-    return pmc().getInt("xgram_avatar_corners", -1);
+    return matchIconPack() ? com.fahadali.xgram.appearance.XgramPackLook.avatarOf(com.fahadali.xgram.appearance.XgramIconPack.current()) : pmc().getInt("xgram_avatar_corners", -1);
+  }
+
+  /** Text and icons: the avatars' shape and the loading animation are the icon pack's (XgramPackLook). Off at first. */
+  public static final String KEY_MATCH_ICON_PACK = "xgram_match_icon_pack";
+
+  public boolean matchIconPack () {
+    return pmc().getBoolean(KEY_MATCH_ICON_PACK, false);
+  }
+
+  public void setMatchIconPack (boolean value) {
+    put(KEY_MATCH_ICON_PACK, value);
+    avatarRadiusFactor = Float.NaN;
+    avatarShape = -1;
+    loadingShapes = -1;
   }
 
   /** Cached for {@code AvatarReceiver.getDisplayRadius}, which runs on every avatar draw. Negative: theme default. */
@@ -1833,6 +1847,11 @@ public final class XgramSettings {
   }
 
   public void setAvatarCorners (int percent) {
+    if (matchIconPack()) { // one of their own: the loading animation stays as it was
+      final int loading = loadingShapes();
+      setMatchIconPack(false);
+      setLoadingShapes(loading);
+    }
     pmc().putInt("xgram_avatar_corners", percent);
     avatarRadiusFactor = Float.NaN;
     avatarShape = -1;
@@ -2217,12 +2236,17 @@ public final class XgramSettings {
 
   public int loadingShapes () {
     if (loadingShapes == -1) { // read as every frame of an indicator is drawn
-      loadingShapes = Math.max(0, pmc().getInt(KEY_LOADING_SHAPES, 0));
+      loadingShapes = matchIconPack() ? com.fahadali.xgram.appearance.XgramPackLook.loadingOf(com.fahadali.xgram.appearance.XgramIconPack.current()) : Math.max(0, pmc().getInt(KEY_LOADING_SHAPES, 0));
     }
     return loadingShapes;
   }
 
   public void setLoadingShapes (int set) {
+    if (matchIconPack()) { // one of their own: the avatars stay as they were
+      final int corners = avatarCorners();
+      setMatchIconPack(false);
+      setAvatarCorners(corners);
+    }
     loadingShapes = Math.max(0, set);
     putInt(KEY_LOADING_SHAPES, loadingShapes);
   }
