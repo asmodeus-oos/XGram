@@ -57,7 +57,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
-    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21;
+    SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21, SECTION_GESTURES = 22;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,15 +65,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
   /**
-   * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Message box and sending,
-   * Voice to text and XDrive are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
+   * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Gestures, Message box and
+   * sending, Voice to text and XDrive are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
    * Version and Telegram X's App updates open it).
    */
   static int sectionParent (int section) {
@@ -82,6 +82,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_TEXT_ICONS:
       case SECTION_MENUS_BARS:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
+      case SECTION_GESTURES:
       case SECTION_MESSAGE_BOX:
       case SECTION_VOICE_TO_TEXT:
       case SECTION_XDRIVE: return SECTION_MESSAGES;
@@ -216,6 +217,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_APPEARANCE: return R.string.XgramAppearance;
       case SECTION_CHAT_LIST: return R.string.XgramChatList;
       case SECTION_MESSAGES: return R.string.XgramMessages;
+      case SECTION_GESTURES: return R.string.XgramHeaderGestures;
       case SECTION_MESSAGE_BOX: return R.string.XgramMessageBoxPage;
       case SECTION_VOICE_TO_TEXT: return R.string.XgramSpeechTitle;
       case SECTION_XDRIVE: return R.string.XgramXDrive;
@@ -243,6 +245,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_APPEARANCE: return R.drawable.baseline_palette_24;
       case SECTION_CHAT_LIST: return R.drawable.baseline_forum_24;
       case SECTION_MESSAGES: return R.drawable.baseline_chat_bubble_24;
+      case SECTION_GESTURES: return R.drawable.baseline_gesture_24;
       case SECTION_MESSAGE_BOX: return R.drawable.deproko_baseline_send_24;
       case SECTION_VOICE_TO_TEXT: return R.drawable.baseline_mic_24;
       case SECTION_XDRIVE: return R.drawable.baseline_cloud_24;
@@ -921,6 +924,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_COLORS_NIGHT: buildColorsNight(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
+      case SECTION_GESTURES: buildGestures(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
       case SECTION_VOICE_TO_TEXT: buildVoiceToText(items); break;
       case SECTION_XDRIVE: buildXDrive(items); break;
@@ -1300,6 +1304,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   private void buildMessages (List<ListItem> items) {
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     List<ListItem> pages = new ArrayList<>();
+    pages.add(link(R.id.btn_xgramGestures, R.drawable.baseline_gesture_24, R.string.XgramHeaderGestures, R.string.XgramGesturesSub));
     pages.add(link(R.id.btn_xgramMessageBox, R.drawable.deproko_baseline_send_24, R.string.XgramMessageBoxPage, R.string.XgramMessageBoxPageSub));
     pages.add(link(R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions, R.string.XgramChatOptionsSub));
     pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
@@ -1314,23 +1319,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramChatMenu, R.string.XgramChatMenu),
       link(R.id.btn_xgramProfileMenu, R.string.XgramProfileMenu),
       toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
-    );
-
-    items.add(header(R.string.XgramHeaderGestures));
-    addRows(items,
-      link(R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft),
-      link(R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight),
-      // Telegram X's Swipe actions and Quick Reaction: what else the two swipes offer
-      link(R.id.btn_chatSwipes, R.string.XgramSwipeBuiltIn),
-      link(R.id.btn_quick_reaction, R.string.XgramSwipeReactions)
-    );
-    items.add(description(R.string.XgramSwipeInfo));
-    addRows(items,
-      link(R.id.btn_xgramDoubleTapReact, R.string.XgramDoubleTapReceived), // Double tap on received messages
-      link(R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn), // and on your own
-      link(R.id.btn_xgramDoubleTapReaction, R.string.XgramDoubleTapReaction), // the account's default reaction
-      toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
-      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub)
     );
 
     items.add(header(R.string.XgramHeaderForwardDelete));
@@ -1361,6 +1349,26 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderTelegramAi));
     addRows(items, toggle(R.id.btn_xgramAiTools, R.string.XgramAiTools, R.string.XgramAiToolsSub));
     items.add(description(R.string.XgramAiToolsInfo));
+  }
+
+  /** Chats and messages › Gestures: swipes and double taps on a message. The same rows as the Compose page (compose/pages/GesturesPage.kt). */
+  private void buildGestures (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items,
+      link(R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft),
+      link(R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight),
+      // Telegram X's Swipe actions and Quick Reaction: what else the two swipes offer
+      link(R.id.btn_chatSwipes, R.string.XgramSwipeBuiltIn),
+      link(R.id.btn_quick_reaction, R.string.XgramSwipeReactions)
+    );
+    items.add(description(R.string.XgramSwipeInfo));
+    addRows(items,
+      link(R.id.btn_xgramDoubleTapReact, R.string.XgramDoubleTapReceived), // Double tap on received messages
+      link(R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn), // and on your own
+      link(R.id.btn_xgramDoubleTapReaction, R.string.XgramDoubleTapReaction), // the account's default reaction
+      toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
+      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub)
+    );
   }
 
   /**
@@ -2902,6 +2910,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_mosaic) {
       Settings.instance().setRememberAlbumSetting(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramGestures) {
+      navigateTo(section(context, tdlib, SECTION_GESTURES));
       return;
     } else if (id == R.id.btn_xgramMessageBox) {
       navigateTo(section(context, tdlib, SECTION_MESSAGE_BOX));

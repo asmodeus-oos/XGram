@@ -4060,7 +4060,7 @@ public class TdlibUi extends Handler {
                 case "stickers-and-emoji/emoji/quick-reaction":
                 case "stickers-and-emoji/emoji/quick-reaction/choose": {
                   // XGram: Quick Reaction is on Chats and messages › Gestures
-                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_MESSAGES, R.id.btn_quick_reaction);
+                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_GESTURES, R.id.btn_quick_reaction);
                   break;
                 }
 

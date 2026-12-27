@@ -38,7 +38,7 @@ import org.thunderdog.challegram.unsorted.Settings
 @Composable
 fun MessageBoxPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramMessageBoxPage)) {
+  SettingsPage(title = str(R.string.XgramMessageBoxPage), pinnedHeight = MESSAGE_BOX_PREVIEW, pinned = { MessageBoxPreview() }) {
     val settings = XgramSettings.instance()
 
     header(R.string.XgramMessageBox)

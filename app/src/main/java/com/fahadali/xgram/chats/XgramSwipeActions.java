@@ -75,6 +75,24 @@ public final class XgramSwipeActions {
     return toRight ? FORWARD : REPLY;
   }
 
+  /** An action's icon, for the picture on the Gestures page. */
+  public static @DrawableRes int iconOf (int action) {
+    switch (action) {
+      case QUOTE: return R.drawable.baseline_format_quote_close_24;
+      case TRANSLATE: return R.drawable.baseline_translate_24;
+      case COPY: return R.drawable.baseline_content_copy_24;
+      case FORWARD: return R.drawable.baseline_forward_24;
+      case FORWARD_NO_SENDER: return XgramForwardOptions.ICON;
+      case SAVE: return R.drawable.baseline_bookmark_24;
+      case BOOKMARK: return R.drawable.baseline_star_border_24;
+      case REACT: return R.drawable.baseline_favorite_24;
+      case EDIT: return R.drawable.baseline_edit_24;
+      case NOTHING: return R.drawable.baseline_block_24;
+      case REPLY:
+      default: return R.drawable.baseline_reply_24;
+    }
+  }
+
   private static int indexOf (int action) {
     for (int i = 0; i < ACTIONS.length; i++) {
       if (ACTIONS[i] == action) {

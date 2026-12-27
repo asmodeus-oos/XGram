@@ -1,0 +1,310 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose.pages
+
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.chats.XgramInputButtonsController
+import com.fahadali.xgram.chats.XgramUndoSend
+import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.Picture
+import com.fahadali.xgram.compose.ui.bubbleShape
+import com.fahadali.xgram.compose.ui.chatBrush
+import com.fahadali.xgram.compose.ui.from
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.layout.XgramKeyboard
+import org.thunderdog.challegram.R
+
+internal val MESSAGE_BOX_PREVIEW = 268.dp
+internal val INPUT_BUTTONS_PREVIEW = 148.dp
+
+/** What was sent last in the picture: the setting that was just changed picks it. */
+private enum class Sent { PHOTO, VIDEO, LINK }
+
+/** The end of a chat as Message box and sending makes it: what was sent, what still waits, and the message box. */
+@Composable
+internal fun MessageBoxPreview() {
+  val host = LocalXgramHost.current
+  host.version // read: it follows every switch
+  val settings = XgramSettings.instance()
+  val motion = MaterialTheme.motionScheme
+  var sent by remember { mutableStateOf(Sent.PHOTO) }
+  var isTyping by remember { mutableStateOf(false) }
+  OnChange(settings.photosHd()) { sent = Sent.PHOTO }
+  OnChange(settings.silentVideosAsGifs()) { sent = Sent.VIDEO }
+  OnChange(settings.noLinkPreviews()) { sent = Sent.LINK }
+  OnChange(listOf(settings.wordEmoji(), settings.mentionComma(), XgramKeyboard.enterToSend())) { isTyping = true }
+  OnChange(settings.tapToRecord()) { isTyping = false }
+  val delay = settings.undoSendSeconds()
+  Picture(MESSAGE_BOX_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom), horizontalAlignment = Alignment.End) {
+      AnimatedContent(
+        sent, contentAlignment = Alignment.BottomEnd, label = "xgramSent",
+        transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .8f) + fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }
+      ) { it ->
+        when (it) {
+          Sent.LINK -> Link(!settings.noLinkPreviews())
+          Sent.PHOTO -> Media(R.drawable.baseline_image_24, if (settings.photosHd()) "HD" else null, R.id.btn_xgramPhotosHd)
+          Sent.VIDEO -> Media(if (settings.silentVideosAsGifs()) 0 else R.drawable.baseline_play_arrow_36_white, if (settings.silentVideosAsGifs()) "GIF" else "0:04", R.id.btn_xgramSilentVideoGif)
+        }
+      }
+      Appear(delay > 0 && settings.undoSendBubbles()) { Waiting() }
+      Appear(delay > 0) { UndoBar(delay) }
+      Appear(isTyping && settings.wordEmoji()) {
+        Box(Modifier.from(R.id.btn_xgramWordEmoji, CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 14.dp, vertical = 5.dp)) {
+          Text("\u2764\uFE0F", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+        }
+      }
+      Composer(isTyping, hasHint = true) { isTyping = !isTyping }
+      Appear(isTyping) { Keyboard() }
+    }
+  }
+}
+
+/** Only the message box, for the page of its buttons: empty and with something typed. */
+@Composable
+internal fun InputButtonsPreview() {
+  LocalXgramHost.current.version // read: it follows every switch
+  Picture(INPUT_BUTTONS_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+      Composer(false, hasHint = false, null)
+      Composer(true, hasHint = false, null)
+    }
+  }
+}
+
+/** Runs [then] when [value] changes, not when the page opens. */
+@Composable
+private fun OnChange(value: Any, then: () -> Unit) {
+  val before = remember { arrayOf(value) }
+  LaunchedEffect(value) {
+    if (before[0] != value) {
+      before[0] = value
+      then()
+    }
+  }
+}
+
+@Composable
+private fun Appear(isShown: Boolean, content: @Composable () -> Unit) {
+  val motion = MaterialTheme.motionScheme
+  AnimatedVisibility(
+    isShown, enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+    exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+  ) { content() }
+}
+
+@Composable
+private fun Media(@DrawableRes icon: Int, badge: String?, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  Box(Modifier.from(id, bubbleShape()).size(132.dp, 84.dp).background(Brush.linearGradient(listOf(scheme.tertiary, scheme.primary))), contentAlignment = Alignment.Center) {
+    if (icon != 0) Icon(tgxIcon(icon), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(30.dp))
+    androidx.compose.animation.AnimatedVisibility(
+      badge != null, Modifier.align(Alignment.TopStart).padding(7.dp),
+      enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+    ) {
+      Text(badge ?: "", style = MaterialTheme.typography.labelMedium, color = scheme.inverseOnSurface, maxLines = 1, modifier = Modifier.background(scheme.inverseSurface.copy(alpha = .8f), CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
+    }
+  }
+}
+
+@Composable
+private fun Link(hasPreview: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Column(Modifier.from(R.id.btn_xgramNoLinkPreviews, bubbleShape()).background(scheme.primary).padding(horizontal = 14.dp, vertical = 9.dp)) {
+    Text("example.com/lake", style = MaterialTheme.typography.bodyMedium, color = scheme.onPrimary, maxLines = 1)
+    Appear(hasPreview) {
+      Row(Modifier.padding(top = 6.dp).height(38.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.size(3.dp, 38.dp).background(scheme.onPrimary, CircleShape))
+        Column {
+          Text(s(R.string.XgramPreviewLink), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimary, maxLines = 1)
+          Text(s(R.string.XgramPreviewLinkText), style = MaterialTheme.typography.bodySmall, color = scheme.onPrimary.copy(alpha = .8f), maxLines = 1)
+        }
+      }
+    }
+  }
+}
+
+/** A message that can still be taken back, faded as in the chat. */
+@Composable
+private fun Waiting() {
+  val scheme = MaterialTheme.colorScheme
+  Text(
+    s(R.string.XgramMenusBarsText1), style = MaterialTheme.typography.bodyMedium, color = scheme.onPrimary, maxLines = 1,
+    modifier = Modifier.alpha(.55f).from(R.id.btn_xgramUndoSendBubbles, bubbleShape()).background(scheme.primary).padding(horizontal = 14.dp, vertical = 9.dp)
+  )
+}
+
+@Composable
+private fun UndoBar(delay: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.fillMaxWidth().from(R.id.btn_xgramUndoSend, RoundedCornerShape(18.dp)).background(scheme.surfaceContainerHigh).padding(start = 12.dp, end = 6.dp).height(44.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
+  ) {
+    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+      CircularProgressIndicator(progress = { .7f }, modifier = Modifier.fillMaxSize(), strokeWidth = 3.dp)
+      Text("$delay", style = MaterialTheme.typography.labelSmall, color = scheme.onSurface, maxLines = 1)
+    }
+    Text(
+      s(R.string.XgramUndoSendIn, XgramUndoSend.delayName(delay)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.weight(1f)
+    )
+    Text(s(R.string.XgramUndoSendUndo), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp))
+  }
+}
+
+/** The message box: empty with its buttons, or with something typed. [onTap] on its text types or clears it. */
+@Composable
+private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) {
+  val settings = XgramSettings.instance()
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val height by animateDpAsState(XgramSettings.composerRowDp().dp, motion.defaultSpatialSpec(), label = "xgramBox")
+  val tap = Modifier.clickable(enabled = onTap != null) { onTap?.invoke() }
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+      Modifier.weight(1f).height(height).clip(RoundedCornerShape(26.dp)).background(scheme.surfaceContainerHigh).padding(start = 12.dp, end = 4.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Icon(tgxIcon(R.drawable.baseline_emoticon_outline_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(23.dp))
+      Box(Modifier.weight(1f).height(height).then(tap).padding(start = 10.dp), contentAlignment = Alignment.CenterStart) {
+        val name = "@" + s(R.string.XgramTextIconsName1).lowercase()
+        Text(
+          if (isTyping) (if (settings.mentionComma()) "$name, " else "$name ") + s(R.string.XgramPreviewLove) else s(R.string.Message),
+          style = MaterialTheme.typography.bodyLarge, color = if (isTyping) scheme.onSurface else scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
+      }
+      XgramInputButtonsController.KEYS.forEachIndexed { i, key ->
+        // The last one is the button next to the box
+        if (key != XgramSettings.INPUT_BUTTON_VOICE) BoxButton(!isTyping && !settings.inputButtonHidden(key), XgramInputButtonsController.ICONS[i], R.id.btn_xgramInputButtons, key)
+      }
+      BoxButton(!isTyping || settings.inputAttachWhileTyping(), R.drawable.deproko_baseline_attach_26, R.id.btn_xgramAttachTabs, null)
+    }
+    val hasVoice = !settings.inputButtonHidden(XgramSettings.INPUT_BUTTON_VOICE)
+    AnimatedVisibility(
+      isTyping || hasVoice, enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+      exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+    ) {
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val press by animateFloatAsState(if (isTyping) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramSend")
+        Box(
+          Modifier.from(if (isTyping) R.id.btn_xgramEnterToSend else if (hasHint) R.id.btn_xgramTapToRecord else R.id.btn_xgramInputButton, RoundedCornerShape((24f - 8f * press).dp))
+            .size(height.coerceAtMost(56.dp)).background(scheme.primary),
+          contentAlignment = Alignment.Center
+        ) {
+          AnimatedContent(
+            isTyping, label = "xgramSendIcon", contentAlignment = Alignment.Center,
+            transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .5f) + fadeIn(motion.fastEffectsSpec()) togetherWith scaleOut(motion.fastSpatialSpec(), targetScale = .5f) + fadeOut(motion.fastEffectsSpec()) }
+          ) { typing ->
+            if (typing || !hasHint) {
+              Icon(tgxIcon(if (typing) R.drawable.deproko_baseline_send_24 else R.drawable.baseline_mic_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(23.dp))
+            } else {
+              // How a recording starts
+              Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(tgxIcon(R.drawable.baseline_mic_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(20.dp))
+                Text(s(if (settings.tapToRecord()) R.string.XgramPreviewTap else R.string.XgramPreviewHold), style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun BoxButton(isShown: Boolean, @DrawableRes icon: Int, id: Int, key: String?) {
+  val motion = MaterialTheme.motionScheme
+  AnimatedVisibility(
+    isShown, enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+    exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()), label = key ?: "attach"
+  ) {
+    Box(Modifier.from(id, CircleShape).size(31.dp), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(21.dp))
+    }
+  }
+}
+
+/** The keyboard's last row: what its Enter key does. */
+@Composable
+private fun Keyboard() {
+  val scheme = MaterialTheme.colorScheme
+  val isSending = XgramKeyboard.typedEnterSends(LocalXgramHost.current.activity)
+  Row(Modifier.fillMaxWidth().height(34.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Key("?123", 52.dp)
+    Key(",", 32.dp)
+    Box(Modifier.weight(1f).height(34.dp).background(scheme.surfaceContainerHighest, RoundedCornerShape(10.dp)))
+    Key(".", 32.dp)
+    Box(Modifier.from(R.id.btn_xgramEnterToSend, CircleShape).size(58.dp, 34.dp).background(if (isSending) scheme.primary else scheme.tertiaryContainer), contentAlignment = Alignment.Center) {
+      Icon(
+        tgxIcon(if (isSending) R.drawable.deproko_baseline_send_24 else R.drawable.xgram_keyboard_return_24), contentDescription = null,
+        tint = if (isSending) scheme.onPrimary else scheme.onTertiaryContainer, modifier = Modifier.size(19.dp)
+      )
+    }
+  }
+}
+
+@Composable
+private fun Key(text: String, width: Dp) {
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.width(width).height(34.dp).background(scheme.surfaceContainerHighest, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+    Text(text, style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+  }
+}

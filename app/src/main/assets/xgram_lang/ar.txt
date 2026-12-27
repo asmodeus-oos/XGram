@@ -1700,6 +1700,9 @@ XgramFwdSomeKeepSender	%1$d لا يمكن نسخها وسيظهر مرسلوها
 XgramFwdSwipe	دون المرسل
 XgramFwdWithoutSender	إعادة توجيه دون المرسل
 XgramGeneralTopic	عام
+XgramGesturesPreview	محادثة صغيرة لتجربة الإيماءات
+XgramGesturesSub	السحب والنقر المزدوج على رسالة
+XgramGesturesTry	اسحب رسالة أو انقر عليها مرتين أو اضغط مطولا
 XgramGhostAskStories	السؤال قبل مشاهدة القصص
 XgramGhostAskStoriesOff	معطّل ما دام «إخفاء مشاهدة القصص» مفعّلًا
 XgramGhostAskStoriesSub	قبل فتح قصص جديدة، يمكنك اختيار ما إذا كانت مشاهدتك ستظهر لصاحبها
@@ -2449,6 +2452,7 @@ XgramMergeCommunitiesSub	كما في التطبيقات الرسمية
 XgramMessageBox	مربع الكتابة
 XgramMessageBoxPage	مربع الكتابة والإرسال
 XgramMessageBoxPageSub	الأزرار والإرسال بزر Enter وصور HD والتراجع عن الإرسال
+XgramMessageBoxPreview	مربع الرسالة باختياراتك
 XgramMessageDetails	التفاصيل
 XgramMessageMenu	قائمة الرسالة
 XgramMessageMenuIcons	الأزرار العلوية
@@ -2458,6 +2462,7 @@ XgramMessagePopup	القائمة المنبثقة
 XgramMessagePopupInfo	قائمة صغيرة بجانب الرسالة وفوقها التفاعلات، كما في Telegram
 XgramMessages	المحادثات والرسائل
 XgramMessagesBySender	رسائل هذا المرسل
+XgramMessagesPreview	محادثة ومنشور قناة وملف شخصي باختياراتك
 XgramMessagesSummary	مربع الكتابة والوسائط والقوائم والإيماءات
 XgramMiniAppAllow	السماح
 XgramMiniAppBiometryAsk	السماح لـ %1$s باستخدام بصمتك؟ يمكنه عندها أن يطلب فتح القفل بها.
@@ -2858,6 +2863,7 @@ XgramPremiumTranslationInfo	ترجمة محادثات كاملة أثناء ال
 XgramPremiumVoice	الرسائل الصوتية والمرئية
 XgramPremiumVoiceInfo	من يمكنه إرسالها إليك
 XgramPremiumWhoCanMessage	من يمكنه مراسلتك
+XgramPreviewChannel	دليل المدينة
 XgramPreviewChatShared	تمت مشاركة محادثة
 XgramPreviewCommunity	نادي الكتاب
 XgramPreviewCommunityChats	عام ولقاءات و2 أخرى
@@ -2867,18 +2873,24 @@ XgramPreviewCommunityTwo	نادي الكتاب: لقاءات
 XgramPreviewFreeByLink	الرسائل مجانية مع هذا الرابط
 XgramPreviewGeneralHidden	تم إخفاء الموضوع العام
 XgramPreviewGeneralShown	تم إظهار الموضوع العام
+XgramPreviewHold	ضغط
+XgramPreviewLink	بيت البحيرة
+XgramPreviewLinkText	غرف وقوارب وفطور
+XgramPreviewLove	حب
 XgramPreviewMessagePrice	تم تغيير سعر الرسائل
 XgramPreviewNewOwner	المالك الجديد هو %1$s
 XgramPreviewOther	ليو
 XgramPreviewOwnerLeft	غادر المالك
 XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
+XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
 XgramPreviewSharingOff	تم تعطيل المشاركة
 XgramPreviewSharingOn	تم تفعيل المشاركة
 XgramPreviewSharingRequested	طلب لتفعيل المشاركة
 XgramPreviewStarsRefunded	تم استرداد نجوم
 XgramPreviewSuggestBirthday	اقتراح تاريخ ميلاد
 XgramPreviewSuggestPhoto	اقتراح صورة شخصية
+XgramPreviewTap	نقر
 XgramPreviewTasksAdded	تمت إضافة مهام إلى قائمة المهام
 XgramPreviewTasksDone	تم تحديث قائمة المهام
 XgramPreviewTopicClosed	تم إغلاق الموضوع
@@ -4328,6 +4340,15 @@ XgramTranslatingFrom	الترجمة من %1$s
 XgramTranslatingTo	الترجمة إلى %1$s
 XgramTranslation	الترجمة
 XgramTranslationSummary	الخدمة والترجمة التلقائية والأسلوب
+XgramTryDetails	تفاصيل الرسالة
+XgramTryDoubleTap	نقر مزدوج
+XgramTryDrag	ضغط مطول وسحب
+XgramTryMenu	قائمة الرسالة
+XgramTrySelected	تم تحديد النص
+XgramTrySwipeLeft	سحب لليسار
+XgramTrySwipeRight	سحب لليمين
+XgramTryTap	نقرة
+XgramTryTapTime	نقرة على الوقت
 XgramTwoPane	التخطيط بعمودين
 XgramTwoPaneInfo	على جهاز لوحي أو هاتف مفتوح، تبقى قائمة المحادثات على {r|اليمين|اليسار} وتُفتح المحادثات على {r|اليسار|اليمين}.
 XgramTwoPaneSub	الأجهزة اللوحية والهواتف المفتوحة

@@ -13,9 +13,35 @@
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
   <!-- Chats and messages: its own pages, linked at the top (with Voice to text, xgram_speech_strings.xml) -->
+  <item type="id" name="btn_xgramGestures" />
+  <string name="XgramGesturesSub">Swipes and double taps on a message</string>
+  <!-- Its picture: a small chat to try them on. First what the finger did, then what it does -->
+  <string name="XgramGesturesPreview">A small chat to try the gestures on</string>
+  <string name="XgramGesturesTry">Swipe, double tap or hold a message</string>
+  <string name="XgramTrySwipeLeft">Swipe left</string>
+  <string name="XgramTrySwipeRight">Swipe right</string>
+  <string name="XgramTryDoubleTap">Double tap</string>
+  <string name="XgramTryTap">Tap</string>
+  <string name="XgramTryTapTime">Tap on the time</string>
+  <string name="XgramTryDrag">Hold and drag</string>
+  <string name="XgramTryMenu">Message menu</string>
+  <string name="XgramTryDetails">Message details</string>
+  <string name="XgramTrySelected">Text selected</string>
   <string name="XgramMessageBoxPage">Message box and sending</string>
   <string name="XgramMessageBoxPageSub">Buttons, Enter to send, HD photos, Undo send</string>
   <item type="id" name="btn_xgramMessageBox" />
+  <!-- The pictures on Chats and messages and on Message box and sending -->
+  <string name="XgramMessagesPreview">A chat, a channel post and a profile with your choices</string>
+  <string name="XgramPreviewChannel">City guide</string>
+  <string name="XgramPreviewPost">The night market is back this weekend</string>
+  <string name="XgramMessageBoxPreview">A message box with your choices</string>
+  <string name="XgramPreviewLink">The lake house</string>
+  <string name="XgramPreviewLinkText">Rooms, boats and breakfast</string>
+  <!-- Typed in the message box, the word that suggests a heart: @emma, love -->
+  <string name="XgramPreviewLove">love</string>
+  <!-- On the microphone, very short: tap or hold it to record -->
+  <string name="XgramPreviewTap">Tap</string>
+  <string name="XgramPreviewHold">Hold</string>
   <!-- Media, links and camera: Telegram X's Tweaks, their chat part, with XGram's playback, music and link settings -->
   <string name="XgramChatOptions">Media, links and camera</string>
   <string name="XgramChatOptionsSub">Playback, voice and video messages, music, browser</string>

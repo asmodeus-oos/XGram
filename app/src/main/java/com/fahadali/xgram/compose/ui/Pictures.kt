@@ -29,15 +29,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAvatarShapes
 
 // The pictures at the top of settings pages (SettingsPage's pinned): a piece of the app as the page's settings make it, in
@@ -45,11 +48,11 @@ import com.fahadali.xgram.appearance.XgramAvatarShapes
 
 /** The piece of the app: a card with the page's own background inside. TalkBack reads the rows, not the picture. */
 @Composable
-internal fun Picture(height: Dp, description: String, content: @Composable BoxScope.() -> Unit) {
+internal fun Picture(height: Dp, description: String, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
   val scheme = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(28.dp)
   Box(
-    Modifier
+    modifier
       .fillMaxWidth()
       .height(height)
       .clip(shape)
@@ -66,6 +69,16 @@ internal fun Modifier.from(id: Int, shape: Shape = RoundedCornerShape(12.dp)): M
   val pointAt = LocalPointAt.current
   return clip(shape).clickable { pointAt(id) }
 }
+
+/** What a small chat is drawn on. */
+@Composable
+internal fun chatBrush(): Brush {
+  val scheme = MaterialTheme.colorScheme
+  return Brush.linearGradient(listOf(lerp(scheme.primaryContainer, scheme.surface, .25f), lerp(scheme.secondaryContainer, scheme.surface, .35f), lerp(scheme.tertiaryContainer, scheme.surface, .45f)))
+}
+
+/** A bubble with the corners that are set (Chat style > Bubbles). */
+internal fun bubbleShape(): Shape = RoundedCornerShape(XgramSettings.instance().bubbleRadius().let { if (it < 0) 18 else it.coerceAtMost(20) }.dp)
 
 /** An avatar in the shape that is set (Chat style > Avatars), or in the icon pack's. */
 @Composable

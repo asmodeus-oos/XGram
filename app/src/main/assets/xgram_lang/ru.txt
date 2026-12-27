@@ -1700,6 +1700,9 @@ XgramFwdSomeKeepSender	Нельзя скопировать: %1$d, их отпр�
 XgramFwdSwipe	Без отправителя
 XgramFwdWithoutSender	Переслать без отправителя
 XgramGeneralTopic	General
+XgramGesturesPreview	Небольшой чат, чтобы попробовать жесты
+XgramGesturesSub	Свайпы и двойные касания по сообщению
+XgramGesturesTry	Смахните, коснитесь дважды или удерживайте
 XgramGhostAskStories	Спрашивать перед просмотром историй
 XgramGhostAskStoriesOff	Не работает, пока включено «Не отмечать просмотр историй»
 XgramGhostAskStoriesSub	Прежде чем открыть новые истории, выберите, увидит ли автор ваш просмотр
@@ -2449,6 +2452,7 @@ XgramMergeCommunitiesSub	Как в официальных приложениях
 XgramMessageBox	Поле ввода
 XgramMessageBoxPage	Поле ввода и отправка
 XgramMessageBoxPageSub	Кнопки, отправка клавишей Enter, фото в HD, отмена отправки
+XgramMessageBoxPreview	Поле сообщения с вашими настройками
 XgramMessageDetails	Подробности
 XgramMessageMenu	Меню сообщения
 XgramMessageMenuIcons	Кнопки вверху
@@ -2458,6 +2462,7 @@ XgramMessagePopup	Всплывающее меню
 XgramMessagePopupInfo	Маленькое меню рядом с сообщением и реакции над ним, как в Telegram
 XgramMessages	Чаты и сообщения
 XgramMessagesBySender	Сообщения этого отправителя
+XgramMessagesPreview	Чат, пост канала и профиль с вашими настройками
 XgramMessagesSummary	Поле ввода, медиа, меню, жесты
 XgramMiniAppAllow	Разрешить
 XgramMiniAppBiometryAsk	Разрешить %1$s использовать ваш отпечаток пальца? Тогда мини-приложение сможет запрашивать его для разблокировки.
@@ -2858,6 +2863,7 @@ XgramPremiumTranslationInfo	Перевод целых чатов во время
 XgramPremiumVoice	Голосовые и видеосообщения
 XgramPremiumVoiceInfo	Кто может отправлять их вам
 XgramPremiumWhoCanMessage	Кто может вам писать
+XgramPreviewChannel	Гид по городу
 XgramPreviewChatShared	Отправлен чат
 XgramPreviewCommunity	Книжный клуб
 XgramPreviewCommunityChats	Общий, Встречи и ещё 2
@@ -2867,18 +2873,24 @@ XgramPreviewCommunityTwo	Книжный клуб: Встречи
 XgramPreviewFreeByLink	По этой ссылке сообщения бесплатны
 XgramPreviewGeneralHidden	Тема General скрыта
 XgramPreviewGeneralShown	Тема General снова видна
+XgramPreviewHold	Держать
+XgramPreviewLink	Домик у озера
+XgramPreviewLinkText	Комнаты, лодки и завтрак
+XgramPreviewLove	люблю
 XgramPreviewMessagePrice	Изменена стоимость сообщений
 XgramPreviewNewOwner	Новый владелец: %1$s
 XgramPreviewOther	Лео
 XgramPreviewOwnerLeft	Владелец ушёл
 XgramPreviewPollOptionAdded	Добавлен вариант в опрос
 XgramPreviewPollOptionDeleted	Удалён вариант из опроса
+XgramPreviewPost	В эти выходные снова ночной рынок
 XgramPreviewSharingOff	Копирование запрещено
 XgramPreviewSharingOn	Копирование разрешено
 XgramPreviewSharingRequested	Запрошено разрешение на копирование
 XgramPreviewStarsRefunded	Звёзды возвращены
 XgramPreviewSuggestBirthday	Предложен день рождения
 XgramPreviewSuggestPhoto	Предложено фото профиля
+XgramPreviewTap	Нажать
 XgramPreviewTasksAdded	Добавлены задачи в список
 XgramPreviewTasksDone	Обновлён список задач
 XgramPreviewTopicClosed	Тема закрыта
@@ -4328,6 +4340,15 @@ XgramTranslatingFrom	Перевод, исходный язык: %1$s
 XgramTranslatingTo	Перевод на %1$s
 XgramTranslation	Перевод
 XgramTranslationSummary	Сервис, автоперевод, вид
+XgramTryDetails	Сведения о сообщении
+XgramTryDoubleTap	Двойное касание
+XgramTryDrag	Удерживать и вести
+XgramTryMenu	Меню сообщения
+XgramTrySelected	Текст выделен
+XgramTrySwipeLeft	Свайп влево
+XgramTrySwipeRight	Свайп вправо
+XgramTryTap	Касание
+XgramTryTapTime	Касание времени
 XgramTwoPane	Две панели
 XgramTwoPaneInfo	На планшете или раскрытом складном телефоне список чатов остаётся слева, а чаты открываются справа.
 XgramTwoPaneSub	Планшеты и раскрытые складные телефоны

@@ -76,9 +76,9 @@ internal fun ChatListPreview() {
   val isBig = tile == XgramChatListMode.TILE_THREE_LINES && XgramChatListMode.isBigTextChecked()
   val rowHeight by animateDpAsState(
     when (tile) {
-      XgramChatListMode.TILE_ONE_LINE -> 40.dp
-      XgramChatListMode.TILE_TWO_LINES -> 56.dp
-      else -> if (isBig) 78.dp else 70.dp
+      XgramChatListMode.TILE_ONE_LINE -> 38.dp
+      XgramChatListMode.TILE_TWO_LINES -> 52.dp
+      else -> if (isBig) 70.dp else 62.dp
     }, motion.defaultSpatialSpec(), label = "xgramRow"
   )
   val hasBar = settings.bottomNav()
@@ -108,19 +108,19 @@ internal fun ChatListPreview() {
       }
       Chat(
         1, tile, isBig, rowHeight, s(R.string.XgramTextIconsName1), s(R.string.ChatContentPhoto), "9:41",
-        hasStory = settings.showStories(), hasPhoto = settings.chatListThumbs(), hasStatus = !settings.hideListEmojiStatus()
+        hasStory = settings.showStories(), hasPhoto = settings.chatListThumbs(), hasStatus = !settings.hideListEmojiStatus(), unread = 2
       )
-      Chat(2, tile, isBig, rowHeight, s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), "8:05", unread = 2)
       val isMerged = settings.mergeCommunities()
       Chat(
-        3, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
-        s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "7:20", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities
+        2, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
+        s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "8:05", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities
       )
       // Merged, the community's second chat is in the row above, and the next chat takes its place
       Chat(
-        4, tile, isBig, rowHeight, s(if (isMerged) R.string.XgramPreviewOther else R.string.XgramPreviewCommunityTwo), s(R.string.XgramMenusBarsText1), "7:02",
+        4, tile, isBig, rowHeight, s(if (isMerged) R.string.XgramPreviewOther else R.string.XgramPreviewCommunityTwo), s(R.string.XgramMenusBarsText1), "7:20",
         id = if (isMerged) R.id.btn_xgramChatListView else R.id.btn_xgramMergeCommunities
       )
+      Chat(5, tile, isBig, rowHeight, s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), "7:02")
     }
     Bottom(hasBar, newChat)
   }
@@ -141,7 +141,7 @@ private fun Chat(
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val isOneLine = tile == XgramChatListMode.TILE_ONE_LINE
-  val avatar by animateDpAsState(if (isOneLine) 26.dp else if (tile == XgramChatListMode.TILE_TWO_LINES) 40.dp else 50.dp, motion.defaultSpatialSpec(), label = "xgramAvatar")
+  val avatar by animateDpAsState(if (isOneLine) 26.dp else if (tile == XgramChatListMode.TILE_TWO_LINES) 40.dp else 48.dp, motion.defaultSpatialSpec(), label = "xgramAvatar")
   val ring by animateFloatAsState(if (hasStory) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramRing")
   val container = if (number % 2 == 1) scheme.primaryContainer else scheme.tertiaryContainer
   val content = if (number % 2 == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer

@@ -55,6 +55,22 @@ public final class XgramDoubleTapReaction {
     return TD.makeReactionKey(current(tdlib));
   }
 
+  /** A reaction's emoji alone (a custom one's alt, a heart until it is loaded), for the pictures in Settings. */
+  @UiThread
+  @NonNull
+  public static String emoji (@NonNull Tdlib tdlib, @NonNull TdApi.ReactionType reactionType) {
+    if (reactionType.getConstructor() == TdApi.ReactionTypeEmoji.CONSTRUCTOR) {
+      return ((TdApi.ReactionTypeEmoji) reactionType).emoji;
+    }
+    if (reactionType.getConstructor() == TdApi.ReactionTypeCustomEmoji.CONSTRUCTOR) {
+      final TdlibEmojiManager.Entry entry = tdlib.emoji().find(((TdApi.ReactionTypeCustomEmoji) reactionType).customEmojiId);
+      if (entry != null && entry.value != null && !StringUtils.isEmpty(entry.value.emoji)) {
+        return entry.value.emoji;
+      }
+    }
+    return "\u2764\uFE0F";
+  }
+
   /**
    * The settings row's value: the emoji and its name ("👍 Thumbs Up"; the emoji alone until the reaction is loaded),
    * or a custom emoji's alt ("😎, custom emoji"). Requests nothing: see {@link #load}.

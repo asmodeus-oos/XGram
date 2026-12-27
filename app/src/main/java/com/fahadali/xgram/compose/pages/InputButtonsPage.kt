@@ -25,7 +25,7 @@ import org.thunderdog.challegram.R
 @Composable
 fun InputButtonsPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramInputButtons)) {
+  SettingsPage(title = str(R.string.XgramInputButtons), pinnedHeight = INPUT_BUTTONS_PREVIEW, pinned = { InputButtonsPreview() }) {
     val settings = XgramSettings.instance()
 
     description(R.string.XgramInputButtonsInfo)
