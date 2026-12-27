@@ -16,7 +16,7 @@
   <string name="XgramFontPreview">The quick brown fox jumps over the lazy dog</string>
   <!-- Appearance > Text and icons (TextIconsPage) -->
   <string name="XgramTextIcons">Text and icons</string>
-  <string name="XgramTextIconsSub">Font, size, icon pack, loading shapes, emoji</string>
+  <string name="XgramTextIconsSub">Font, size, icon pack, loading shapes</string>
   <string name="XgramTextIconsSubClassic">Font, size, icon pack, emoji, app icon</string>
   <string name="XgramTextIconsApply">Restart to apply</string>
   <!-- Under a tile, where the whole name has no room -->

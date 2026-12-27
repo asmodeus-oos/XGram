@@ -26,7 +26,7 @@
   <string name="XgramHiddenChatsWrongPasswordHint">Wrong password. Hint: %1$s</string>
   <string name="XgramHiddenChatsPull">Pull down for hidden chats</string>
   <string name="XgramHiddenChatsRelease">Release for hidden chats</string>
-  <string name="XgramHiddenChatsFinger">Open hidden chats with your fingerprint</string>
+  <string name="XgramHiddenChatsFinger">Fingerprint for hidden chats</string>
   <string name="XgramHiddenChatsFingerSub">Your password still works too</string>
   <string name="XgramHiddenChatsUsePassword">Use password</string>
   <string name="XgramHiddenChatsFingerChanged">A fingerprint was added on this phone, so hidden chats ask for your password. You can turn the fingerprint on again in Privacy and security.</string>

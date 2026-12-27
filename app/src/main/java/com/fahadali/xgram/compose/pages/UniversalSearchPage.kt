@@ -203,9 +203,16 @@ fun UniversalSearchPage() {
       val hitEntries = remember(hits) { hits.map { it.entry } }
       val hitRanges = remember(hits) { hits.map { it.ranges } }
       val padding = remember(host, density) { SearchListPadding(host, density) }
+      val list = rememberXgramListState() // no prefetch, like the settings lists (XgramComposeFlags)
+      // Other words: from the best result again. The list held on to the row at its top, so better ones came in above the edge
+      val shownFor = remember { arrayOf(query) }
+      if (shownFor[0] != query) {
+        shownFor[0] = query
+        list.requestScrollToItem(0)
+      }
       LazyColumn(
         modifier = Modifier.weight(1f).fillMaxWidth().nestedScroll(scrollHidesKeyboard),
-        state = rememberXgramListState(), // no prefetch, like the settings lists (XgramComposeFlags)
+        state = list,
         contentPadding = padding,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
       ) {

@@ -1856,7 +1856,7 @@ XgramGuideWrite4Text	بالضغط المطوّل على رسالة واختيا�
 XgramGuideWrite5	الجدولة بالقرص
 XgramGuideWrite5Text	الضغط المطوّل على زر الإرسال والسحب جانبًا يفتح حلقة من الأوقات. يكفي التأشير إلى أحدها ثم الإفلات. والعودة إلى الزر تلغي الإرسال.
 XgramHaptics	الاهتزاز اللمسي
-XgramHapticsSub	اهتزاز عند اللمس والإيماءات إذا كان مفعّلًا في إعدادات الهاتف
+XgramHapticsSub	عند اللمس والإيماءات إذا كانت الاستجابة للمس مفعّلة في هاتفك
 XgramHashtagPublicPosts	المنشورات العامة
 XgramHashtagYourChats	محادثاتك
 XgramHdAllOff	ستُرسل كل الصور المحددة بالجودة العادية
@@ -1915,7 +1915,7 @@ XgramHeaderWords	الكلمات
 XgramHiddenChats	المحادثات المخفية
 XgramHiddenChatsEmpty	لا محادثات مخفية
 XgramHiddenChatsEnterPassword	كلمة مرور المحادثات المخفية
-XgramHiddenChatsFinger	فتح المحادثات المخفية ببصمة الإصبع
+XgramHiddenChatsFinger	بصمة الإصبع للمحادثات المخفية
 XgramHiddenChatsFingerChanged	أُضيفت بصمة جديدة إلى هذا الهاتف، لذلك تطلب المحادثات المخفية كلمة المرور. يمكنك إعادة تفعيل البصمة من «الخصوصية والأمان».
 XgramHiddenChatsFingerFailed	لا يمكن استخدام البصمة للمحادثات المخفية على هذا الهاتف
 XgramHiddenChatsFingerSub	كلمة المرور تبقى صالحة أيضًا
@@ -1997,7 +1997,7 @@ XgramHolidayPreview	معاينة الأعياد
 XgramHolidayPreviewAfter	بعد الأعياد
 XgramHolidayPreviewInfo	يتصرف XGram كأنه في ذلك اليوم، حتى إغلاقه.
 XgramHolidayPreviewToday	تاريخ اليوم
-XgramHolidaySub	ثلج وقبعة وألوان لعيد الميلاد ورأس السنة
+XgramHolidaySub	ثلج وقبعة وألوان احتفالية
 XgramHomeScreen	إضافة إلى الشاشة الرئيسية
 XgramHomeScreenUnsupported	مشغّل التطبيقات لديك لا يدعم إضافة اختصارات
 XgramHub	XGram
@@ -4165,7 +4165,7 @@ XgramTextIconsName2	خطط عطلة الأسبوع
 XgramTextIconsPhone	على هاتفك
 XgramTextIconsPreview	معاينة
 XgramTextIconsSizeInfo	لنص الرسائل حجم خاص به في «شكل المحادثة».
-XgramTextIconsSub	الخط والحجم والأيقونات وأشكال التحميل والرموز
+XgramTextIconsSub	الخط والحجم والأيقونات وأشكال التحميل
 XgramTextIconsSubClassic	الخط والحجم والأيقونات والرموز وأيقونة التطبيق
 XgramTextIconsText1	العشاء في الثامنة؟ حجزت طاولة
 XgramTextIconsText2	Leo: إلى البحيرة إذن

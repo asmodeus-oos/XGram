@@ -1856,7 +1856,7 @@ XgramGuideWrite4Text	Удерживайте сообщение и выберит
 XgramGuideWrite5	Время на циферблате
 XgramGuideWrite5Text	Удерживайте «Отправить» и ведите в сторону: появится кольцо со временем. Наведите палец на нужное и отпустите. Верните палец на кнопку, и ничего не отправится.
 XgramHaptics	Виброотклик
-XgramHapticsSub	Вибрация при касаниях и жестах, если отклик на касания включён в настройках телефона
+XgramHapticsSub	При касаниях и жестах, если в телефоне включён виброотклик
 XgramHashtagPublicPosts	Публичные посты
 XgramHashtagYourChats	Ваши чаты
 XgramHdAllOff	Все выбранные фото уйдут в обычном качестве
@@ -1915,7 +1915,7 @@ XgramHeaderWords	Слова
 XgramHiddenChats	Скрытые чаты
 XgramHiddenChatsEmpty	Скрытых чатов нет
 XgramHiddenChatsEnterPassword	Пароль для скрытых чатов
-XgramHiddenChatsFinger	Открывать скрытые чаты отпечатком
+XgramHiddenChatsFinger	Отпечаток для скрытых чатов
 XgramHiddenChatsFingerChanged	На телефон добавлен новый отпечаток, поэтому для скрытых чатов нужен пароль. Вход по отпечатку можно снова включить в разделе «Конфиденциальность».
 XgramHiddenChatsFingerFailed	На этом телефоне открывать скрытые чаты отпечатком нельзя
 XgramHiddenChatsFingerSub	Пароль тоже продолжает работать
@@ -1997,7 +1997,7 @@ XgramHolidayPreview	Предпросмотр праздников
 XgramHolidayPreviewAfter	После праздников
 XgramHolidayPreviewInfo	XGram ведёт себя так, будто наступил этот день, пока вы его не закроете.
 XgramHolidayPreviewToday	Сегодняшняя дата
-XgramHolidaySub	Снег, шапка и цвета на Рождество и Новый год
+XgramHolidaySub	Снег, шапка и праздничные цвета
 XgramHomeScreen	Добавить на главный экран
 XgramHomeScreenUnsupported	Ваш лаунчер не умеет добавлять ярлыки
 XgramHub	XGram
@@ -4165,7 +4165,7 @@ XgramTextIconsName2	Планы на выходные
 XgramTextIconsPhone	На вашем телефоне
 XgramTextIconsPreview	Предпросмотр
 XgramTextIconsSizeInfo	У текста сообщений свой размер в разделе «Стиль чатов».
-XgramTextIconsSub	Шрифт, размер, иконки, фигуры загрузки, эмодзи
+XgramTextIconsSub	Шрифт, размер, иконки, фигуры загрузки
 XgramTextIconsSubClassic	Шрифт, размер, иконки, эмодзи, иконка приложения
 XgramTextIconsText1	Ужин в восемь? Столик уже заказан
 XgramTextIconsText2	Leo: Значит, едем на озеро

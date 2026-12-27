@@ -366,7 +366,7 @@ internal object TgxSearchIndex {
     entry(s, "settings/privacy", privacy)
     entry(messages, "settings/stickers", stickers)
     // XGram's own Themes page (the theme pack) is "Themes" in its part of the index: this one by the link that opens it
-    entry(appearance, "settings/themes", themes, title = R.string.XgramAllThemes)
+    entry(colorsNight, "settings/themes", themes, title = R.string.XgramAllThemes)
     entry(messages, "settings/chatOptions", chatOptions)
     row(s, "settings/premium", R.string.XgramMainPremium, null, R.drawable.baseline_premium_star_24,
       open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.PREMIUM) })

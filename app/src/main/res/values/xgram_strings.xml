@@ -991,9 +991,9 @@
   <string name="XgramComposeTgxSub">Privacy, data, notifications, themes</string>
   <!-- Haptic feedback (Appearance): every haptic of the app -->
   <string name="XgramHaptics">Haptic feedback</string>
-  <string name="XgramHapticsSub">Vibrate on touches and gestures, if Touch feedback is on in your phone\'s settings</string>
+  <string name="XgramHapticsSub">On touches and gestures, if your phone\'s Touch feedback is on</string>
   <string name="XgramHoliday">Holiday look</string>
-  <string name="XgramHolidaySub">Snow, a hat and colors for Christmas and New Year</string>
+  <string name="XgramHolidaySub">Snow, a hat and festive colors</string>
   <string name="XgramChristmas">Christmas</string>
   <string name="XgramSantaHat">Santa hat</string>
   <string name="XgramSantaHatSub">On your photo. A party hat takes over on 1 January</string>
