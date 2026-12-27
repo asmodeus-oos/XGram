@@ -71,6 +71,7 @@ object XgramFeatureList {
       "@GUIDE" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.GUIDE))
       "@QUICK_RESULTS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.QUICK_RESULTS))
       "@STARS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.STARS))
+      "@SUPPORT" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.SUPPORT))
       "@PREMIUM" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.PREMIUM))
       else -> SettingsLinks.openFirst(from, target.split(','))
     }
@@ -84,6 +85,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_camera_alt_24, R.string.XgramAllPrivacy4, R.string.XgramAllPrivacy4Text, "GhostDontReadStories"),
       Feature(R.drawable.baseline_flash_on_24, R.string.XgramAllPrivacy5, R.string.XgramAllPrivacy5Text),
       Feature(R.drawable.baseline_eye_off_24, R.string.XgramAllPrivacy6, R.string.XgramAllPrivacy6Text, "privacy/hiddenChats"),
+      Feature(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText, "privacy/hiddenChatsFinger"),
       Feature(R.drawable.baseline_filter_variant_remove_24, R.string.XgramAllPrivacy7, R.string.XgramAllPrivacy7Text, "Filters"),
       Feature(R.drawable.baseline_block_24, R.string.XgramAllPrivacy8, R.string.XgramAllPrivacy8Text, "HiddenPeople"),
       Feature(R.drawable.baseline_block_24, R.string.XgramAllPrivacy9, R.string.XgramAllPrivacy9Text, "HideBlocked"),
@@ -220,13 +222,16 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_image_24, R.string.XgramAllLook3, R.string.XgramAllLook3Text, "x:look/wallpaper"),
       Feature(R.drawable.baseline_layers_24, R.string.XgramAllLook4, R.string.XgramAllLook4Text, "FrostedBars", expressiveOnly = true),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "x:look/avatarShape,AvatarCorners"),
+      Feature(R.drawable.baseline_palette_24, R.string.XgramWnTint, R.string.XgramWnTintText, "x:look/avatarTint", expressiveOnly = true),
       Feature(R.drawable.baseline_settings_24, R.string.XgramAllLook6, R.string.XgramAllLook6Text, "SettingsHome", expressiveOnly = true),
       Feature(R.drawable.baseline_sync_24, R.string.XgramAllLook7, R.string.XgramAllLook7Text, "LoadingShapes", expressiveOnly = true),
-      Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "PureBlack", expressiveOnly = true),
+      Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "NightLook", expressiveOnly = true),
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook9, R.string.XgramAllLook9Text, "Themes", classicOnly = true),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook10, R.string.XgramAllLook10Text, "AppIcon"),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllLook11, R.string.XgramAllLook11Text, "IconPack"),
+      Feature(R.drawable.baseline_apps_24, R.string.XgramWnMatch, R.string.XgramWnMatchText, "MatchIconPack"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllLook12, R.string.XgramAllLook12Text, "Font"),
+      Feature(R.drawable.baseline_format_text_24, R.string.XgramWnFonts, R.string.XgramWnFontsText, "FontAdd,Font"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllLook13, R.string.XgramAllLook13Text, "AppSize"),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook14, R.string.XgramAllLook14Text, "@NAME_COLORS"),
       Feature(R.drawable.baseline_flash_on_24, R.string.XgramAllLook15, R.string.XgramAllLook15Text, "Haptics"),

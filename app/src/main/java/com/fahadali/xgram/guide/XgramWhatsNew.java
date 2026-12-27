@@ -47,6 +47,21 @@ public final class XgramWhatsNew {
   }
 
   private static final Entry[] NOW = {
+    new Entry(R.drawable.baseline_visibility_24, R.string.XgramWnLive, R.string.XgramWnLiveText, "ChatListView", true),
+    new Entry(R.drawable.baseline_gesture_24, R.string.XgramWnGestures, R.string.XgramWnGesturesText, "SwipeLeft", true),
+    new Entry(R.drawable.baseline_ghost_24, R.string.XgramWnGhost, R.string.XgramWnGhostText, "GhostMode", true),
+    new Entry(R.drawable.baseline_brightness_2_24, R.string.XgramWnNight, R.string.XgramWnNightText, "AutoNightMode", true),
+    new Entry(R.drawable.baseline_format_text_24, R.string.XgramWnFonts, R.string.XgramWnFontsText, "FontAdd,Font", false),
+    new Entry(R.drawable.baseline_apps_24, R.string.XgramWnMatch, R.string.XgramWnMatchText, "MatchIconPack", false),
+    new Entry(R.drawable.baseline_palette_24, R.string.XgramWnTint, R.string.XgramWnTintText, "x:look/avatarTint", true),
+    new Entry(R.drawable.baseline_person_24, R.string.XgramWnAccounts, R.string.XgramWnAccountsText, null, true),
+    new Entry(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText, "privacy/hiddenChatsFinger", false),
+    new Entry(R.drawable.baseline_layers_24, R.string.XgramWnGlass, R.string.XgramWnGlassText, "FrostedBars", true),
+    new Entry(R.drawable.baseline_translate_24, R.string.XgramWnLanguages, R.string.XgramWnLanguagesText, null, false),
+    new Entry(R.drawable.baseline_favorite_24, R.string.XgramWnSupport, R.string.XgramWnSupportText, "@SUPPORT", false)
+  };
+
+  private static final Entry[] BEFORE = {
     new Entry(R.drawable.baseline_settings_24, R.string.XgramWnSettings, R.string.XgramWnSettingsText, "SettingsHome", true),
     new Entry(R.drawable.baseline_image_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText, "x:look/wallpaper", false),
     new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, true),
@@ -61,10 +76,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_archive_24, R.string.XgramWnSwipe, R.string.XgramWnSwipeText, "ChatSwipe", false),
     new Entry(R.drawable.baseline_sync_24, R.string.XgramWnLoading, R.string.XgramWnLoadingText, "LoadingShapes", true),
     new Entry(R.drawable.deproko_baseline_stickers_24, R.string.XgramWnStickers, R.string.XgramWnStickersText, "stickers/noPack", false),
-    new Entry(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText, "@GUIDE", false)
-  };
-
-  private static final Entry[] BEFORE = {
+    new Entry(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText, "@GUIDE", false),
     new Entry(R.drawable.baseline_image_24, R.string.XgramWnPreviews, R.string.XgramWnPreviewsText, "ChatListThumbs", false),
     new Entry(R.drawable.baseline_emoticon_outline_24, R.string.XgramWnFace, R.string.XgramWnFaceText, "stickers/myPacks", false),
     new Entry(R.drawable.baseline_grid_view_24, R.string.XgramWnGrid, R.string.XgramWnGridText, null, false),

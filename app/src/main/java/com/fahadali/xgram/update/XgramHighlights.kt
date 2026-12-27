@@ -38,7 +38,12 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
   CHAT_STYLE(R.drawable.baseline_palette_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText),
   AVATAR_SHAPE(R.drawable.baseline_person_24, R.string.XgramWnShapes, R.string.XgramWnShapesText),
   CHAT_SWIPE(R.drawable.baseline_archive_24, R.string.XgramWnSwipe, R.string.XgramWnSwipeText),
-  GUIDE(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText);
+  GUIDE(R.drawable.baseline_explore_24, R.string.XgramWnGuide, R.string.XgramWnGuideText),
+  LIVE(R.drawable.baseline_visibility_24, R.string.XgramWnLive, R.string.XgramWnLiveText),
+  GESTURES(R.drawable.baseline_gesture_24, R.string.XgramWnGestures, R.string.XgramWnGesturesText),
+  NIGHT(R.drawable.baseline_brightness_2_24, R.string.XgramWnNight, R.string.XgramWnNightText),
+  FONTS(R.drawable.baseline_format_text_24, R.string.XgramWnFonts, R.string.XgramWnFontsText),
+  HIDDEN_FINGER(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText);
 
   /**
    * Try it, from [from]: Activity (its tab when the navigation bar has one; its switch in Activity and reminders while
@@ -65,6 +70,11 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       AVATAR_SHAPE -> XgramFeatureList.open(from, "x:look/avatarShape,AvatarCorners")
       CHAT_SWIPE -> XgramFeatureList.open(from, "ChatSwipe")
       GUIDE -> XgramFeatureList.open(from, "@GUIDE")
+      LIVE -> XgramFeatureList.open(from, "ChatListView")
+      GESTURES -> XgramFeatureList.open(from, "SwipeLeft")
+      NIGHT -> XgramFeatureList.open(from, "AutoNightMode")
+      FONTS -> XgramFeatureList.open(from, "FontAdd,Font")
+      HIDDEN_FINGER -> XgramFeatureList.open(from, "privacy/hiddenChatsFinger")
     }
   }
 
@@ -101,11 +111,11 @@ internal object XgramWelcome {
   private const val KEY_HIGHLIGHTS = "xgram_welcome_highlights"
 
   /** Raise when [BUILT_IN] changes, so the next update shows the new set once. */
-  private const val HIGHLIGHTS_VERSION = 2
+  private const val HIGHLIGHTS_VERSION = 3
 
-  /** 0.30.0's highlights, the welcome's carousel: the first Settings page and its cards are Expressive design's. */
+  /** 0.31.0's highlights, the welcome's carousel: the settings' live pictures and the night page are Expressive design's. */
   val BUILT_IN: List<XgramFeature>
-    get() = listOf(if (XgramExpressive.isEnabled()) XgramFeature.SETTINGS else XgramFeature.CHAT_SWIPE, XgramFeature.CHAT_STYLE, XgramFeature.AVATAR_SHAPE, XgramFeature.GUIDE)
+    get() = if (XgramExpressive.isEnabled()) listOf(XgramFeature.LIVE, XgramFeature.GESTURES, XgramFeature.NIGHT, XgramFeature.FONTS) else listOf(XgramFeature.FONTS, XgramFeature.HIDDEN_FINGER, XgramFeature.GUIDE)
 
   private val pmc
     get() = Settings.instance().pmc()

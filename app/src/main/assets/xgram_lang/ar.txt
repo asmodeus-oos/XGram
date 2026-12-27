@@ -4651,6 +4651,8 @@ XgramWelcomeUndoSendInfo	تنتظر الرسالة بضع ثوانٍ بعد ال
 XgramWhatsNew	الجديد
 XgramWhatsNewIntro	معظم الصفوف تفتح الميزة. وكل ما يستطيع XGram فعله موجود في «دليل XGram».
 XgramWhatsNewOutro	هذه القائمة موجودة دائمًا في الإعدادات، تحت «حول التطبيق».
+XgramWnAccounts	حسابات تتحرك
+XgramWnAccountsText	الصورة التي تنقر عليها تكبر لتصبح قائمة محادثاتها.
 XgramWnAttach	قائمة إرفاق جديدة
 XgramWnAttachText	السحب بين تبويباتها. وتُنشأ الاستفتاءات هناك مباشرة، وقوائم المهام مع Telegram Premium.
 XgramWnBefore	في التحديثات السابقة
@@ -4662,23 +4664,41 @@ XgramWnFace	وجهك رمز تعبيري
 XgramWnFaceText	إنشاء حزم ملصقات ورموز تعبيرية من صورك. إرسال الرموز التعبيرية إلى الآخرين يتطلب Telegram Premium.
 XgramWnFeed	الموجز والنشاط بحلة جديدة
 XgramWnFeedText	صور أكبر، وألبومات تُتصفح بالسحب، ولون وشكل لكل ما هو جديد.
+XgramWnFinger	المحادثات المخفية ببصمتك
+XgramWnFingerText	متوقفة في البداية. وكلمة المرور تبقى تعمل.
+XgramWnFonts	خطوطك الخاصة
+XgramWnFontsText	أضف ملف TTF أو OTF أو ZIP كاملا.
 XgramWnFrame	تلك اللحظة بالذات
 XgramWnFrameText	عند إيقاف الفيديو، تتيح قائمة ⋮ نسخ اللقطة أو حفظها.
 XgramWnFrosted	الأشرطة الزجاجية
 XgramWnFrostedText	تلوح محادثاتك من وراء الأشرطة والقوائم ومربع الكتابة. معطّلة في البداية.
+XgramWnGestures	إيماءات تجربها
+XgramWnGesturesText	اسحب الرسائل وانقر عليها مرتين في الصفحة نفسها.
+XgramWnGhost	وضع الشبح من الجهتين
+XgramWnGhostText	ما تفعله أنت وما يراه الآخرون، جنبا إلى جنب.
+XgramWnGlass	أشرطة زجاجية أخف وفي أماكن أكثر
+XgramWnGlassText	محادثاتك تظهر أيضا عبر النوافذ والبطاقات وXDrive.
 XgramWnGrid	الصور بالحجم المناسب لك
 XgramWnGridText	إصبعان على شبكة الصور لتكبير مربعاتها أو تصغيرها.
 XgramWnGuide	دليل XGram
 XgramWnGuideText	جولات قصيرة، وقائمة بكل ما يستطيع XGram فعله.
 XgramWnHold	ضغط فسحب فإفلات
 XgramWnHoldText	تُفتح القوائم والمجلدات وأوقات الجدولة تحت إصبعك. يكفي السحب إلى أحدها ثم الإفلات.
+XgramWnLanguages	XGram بالروسية والعربية
+XgramWnLanguagesText	إعداداته وقوائمه وتلميحاته تتبع لغة التطبيق.
 XgramWnLinks	روابط إلى الإعدادات
 XgramWnLinksText	الضغط المطوّل على صف في إعدادات XGram لنسخ رابطه.
+XgramWnLive	إعدادات تراها
+XgramWnLiveText	صورة حية صغيرة أعلى الصفحة. غيّر أي خيار وستتغير أمامك.
 XgramWnLoading	أشكال تتحرك
 XgramWnLoadingText	ينفتح النمطان الفاتح والداكن داخل شكل، ويدور شكل أثناء التحميل.
+XgramWnMatch	مطابقة حزمة الأيقونات
+XgramWnMatchText	صور الملفات الشخصية والتحميل تأخذ شكل أيقوناتك.
 XgramWnMenus	قوائم أقصر وعلى ذوقك
 XgramWnMenusText	الأكثر استخدامًا في الأعلى. والضغط المطوّل على خيار في قائمة مفتوحة لنقله أو إخفائه.
-XgramWnNow	الجديد في 0.30.0
+XgramWnNight	الألوان والوضع الليلي
+XgramWnNightText	فاتح أو داكن يدويا أو بجدول أو عند الغروب أو حسب مستشعر الضوء.
+XgramWnNow	الجديد في 0.31.0
 XgramWnPictures	الصور في مربع الكتابة
 XgramWnPicturesText	إضافتها إلى نصك ورؤية الرسالة كاملة قبل إرسالها.
 XgramWnPreviews	معاينة الصور
@@ -4693,8 +4713,12 @@ XgramWnSing	الغناء مع الأغنية
 XgramWnSingText	كلمات الأغاني بلغتك، مع طريقة نطقها.
 XgramWnStickers	ملصقات دون حزمتها
 XgramWnStickersText	ويمكن للوقت على الملصق الصغير أن يتلاشى.
+XgramWnSupport	ادعم XGram
+XgramWnSupportText	ما يساعده أكثر، وتطبيقات أخرى من المطور.
 XgramWnSwipe	سحب المحادثة {r|لليمين|لليسار}
 XgramWnSwipeText	للأرشفة أو القراءة أو التثبيت أو الكتم أو الحذف. واختيار الإجراء لك.
+XgramWnTint	صور بألوانك
+XgramWnTintText	يمكن لصور الملفات الشخصية أن تأخذ لون سمتك.
 XgramWnTopics	المواضيع والمجتمعات
 XgramWnTopicsText	تحديد عدة مواضيع معًا، ورؤية المواضيع في البوتات أيضًا، وإدارة مجتمعات خاصة بك.
 XgramWordEmoji	اقتراح رموز تعبيرية للكلمات

@@ -4651,6 +4651,8 @@ XgramWelcomeUndoSendInfo	После нажатия на «Отправить» �
 XgramWhatsNew	Что нового
 XgramWhatsNewIntro	Большинство строк открывают функцию. Всё, что умеет XGram, есть в разделе «Знакомство с XGram».
 XgramWhatsNewOutro	Этот список всегда можно найти в настройках, в разделе «О приложении».
+XgramWnAccounts	Аккаунты в движении
+XgramWnAccountsText	Фото, которого вы коснулись, превращается в список чатов.
 XgramWnAttach	Новое меню вложений
 XgramWnAttachText	Листайте вкладки свайпом. Опросы создаются прямо там, а с Telegram Premium и списки задач.
 XgramWnBefore	В прошлых обновлениях
@@ -4662,23 +4664,41 @@ XgramWnFace	Ваше лицо как эмодзи
 XgramWnFaceText	Создавайте наборы стикеров и эмодзи из своих картинок. Чтобы отправлять эмодзи другим, нужен Telegram Premium.
 XgramWnFeed	«Лента» и «Активность» по-новому
 XgramWnFeedText	Картинки крупнее, альбомы листаются, а новое выделено цветом и формой.
+XgramWnFinger	Скрытые чаты по отпечатку пальца
+XgramWnFingerText	Сначала выключено. Пароль продолжает работать.
+XgramWnFonts	Свои шрифты
+XgramWnFontsText	Добавьте TTF, OTF или целый ZIP.
 XgramWnFrame	Тот самый момент
 XgramWnFrameText	Остановите видео, и меню ⋮ скопирует или сохранит кадр.
 XgramWnFrosted	Матовые панели
 XgramWnFrostedText	Чаты просвечивают сквозь панели, меню и поле ввода. По умолчанию выключено.
+XgramWnGestures	Жесты, которые можно попробовать
+XgramWnGesturesText	Смахивайте сообщения и касайтесь их дважды прямо на странице.
+XgramWnGhost	Режим призрака с двух сторон
+XgramWnGhostText	Слева то, что делаете вы, справа то, что видят другие.
+XgramWnGlass	Матовые панели легче и в новых местах
+XgramWnGlassText	Чаты просвечивают и через листы, карточки и XDrive.
 XgramWnGrid	Фото любого размера
 XgramWnGridText	Сведите или разведите два пальца на сетке с фото, чтобы изменить размер плиток.
 XgramWnGuide	Знакомство с XGram
 XgramWnGuideText	Короткие экскурсии и список всего, что умеет XGram.
 XgramWnHold	Удерживайте, ведите, отпустите
 XgramWnHoldText	Меню, папки и время для отправки открываются под пальцем. Ведите его на нужное и отпустите.
+XgramWnLanguages	XGram на русском и арабском
+XgramWnLanguagesText	Его настройки, меню и подсказки на языке приложения.
 XgramWnLinks	Ссылки на настройки
 XgramWnLinksText	Удерживайте строку в настройках XGram, чтобы скопировать ссылку на неё.
+XgramWnLive	Настройки, которые видно
+XgramWnLiveText	Живая картинка вверху страницы. Переключите что-нибудь, и она сразу изменится.
 XgramWnLoading	Фигуры в движении
 XgramWnLoadingText	Светлая и тёмная темы раскрываются фигурой, и фигура же кружится, пока что-то загружается.
+XgramWnMatch	В стиле набора значков
+XgramWnMatchText	Фото профиля и загрузка принимают форму ваших значков.
 XgramWnMenus	Меню короче и по-вашему
 XgramWnMenusText	Самое нужное вверху. Удерживайте пункт в открытом меню, чтобы передвинуть или скрыть его.
-XgramWnNow	Новое в 0.30.0
+XgramWnNight	Цвета и ночной режим
+XgramWnNightText	Светлая или тёмная тема вручную, по расписанию, на закате или по датчику света.
+XgramWnNow	Новое в 0.31.0
 XgramWnPictures	Картинки в поле ввода
 XgramWnPicturesText	Добавьте их к тексту, посмотрите на сообщение целиком и отправьте.
 XgramWnPreviews	Миниатюры фото
@@ -4693,8 +4713,12 @@ XgramWnSing	Подпевайте
 XgramWnSingText	Тексты песен на вашем языке и их произношение.
 XgramWnStickers	Стикеры без набора
 XgramWnStickersText	А время на маленьком стикере может исчезать.
+XgramWnSupport	Поддержать XGram
+XgramWnSupportText	Что помогает больше всего, и другие приложения разработчика.
 XgramWnSwipe	Свайп чата влево
 XgramWnSwipeText	Архивировать, прочитать, закрепить, отключить уведомления или удалить. Действие выбираете вы.
+XgramWnTint	Фото в ваших цветах
+XgramWnTintText	Фото профиля могут принять цвет вашей темы.
 XgramWnTopics	Темы и сообщества
 XgramWnTopicsText	Выбирайте сразу много тем, смотрите темы и в ботах, управляйте своими сообществами.
 XgramWordEmoji	Предлагать эмодзи к словам
