@@ -586,7 +586,7 @@ XgramAvatarTintSub	كأيقونات التطبيقات الملونة بألوا
 XgramBackup	النسخ الاحتياطي وإعادة الضبط
 XgramBackupExportFailed	تعذّر إنشاء ملف النسخة الاحتياطية
 XgramBackupImportConfirm	استيراد إعدادات XGram من %1$s؟ ستحل محل إعدادات XGram الحالية، ويُعاد تشغيل XGram.
-XgramBackupInfo	يحفظ التصدير كل إعدادات XGram، بما فيها الأسماء المحلية وعوامل التصفية والأشخاص المخفيون، في ملف .xgram داخل Downloads/XGram ويتيح إرساله إلى أي مكان، كالرسائل المحفوظة أو التخزين السحابي. وللاستعادة، يمكن النقر على «استيراد الإعدادات» واختيار الملف، أو النقر على الملف في محادثة.
+XgramBackupInfo	يحفظ التصدير كل إعدادات XGram، بما فيها الأسماء المحلية وعوامل التصفية والأشخاص المخفيون، في ملف .xgram داخل Download/XGram ويتيح إرساله إلى أي مكان، كالرسائل المحفوظة أو التخزين السحابي. وللاستعادة، يمكن النقر على «استيراد الإعدادات» واختيار الملف، أو النقر على الملف في محادثة.
 XgramBackupNotABackup	هذا ليس نسخة احتياطية من إعدادات XGram
 XgramBackupSavedTo	تم الحفظ في %1$s
 XgramBackupSummary	تصدير واستيراد وإعادة ضبط
@@ -1911,7 +1911,7 @@ XgramHiddenChatsEmpty	لا محادثات مخفية
 XgramHiddenChatsEnterPassword	كلمة مرور المحادثات المخفية
 XgramHiddenChatsForgot	نسيت كلمة المرور؟
 XgramHiddenChatsForgotInfo	لا يمكن استرداد كلمة المرور. يمكنك إظهار كل المحادثات المخفية في قائمة محادثاتك مجددًا وإزالة كلمة المرور. لا يُحذف شيء.
-XgramHiddenChatsHidden	تم إخفاء المحادثة. مكانها في الإعدادات، الخصوصية، المحادثات المخفية
+XgramHiddenChatsHidden	تم إخفاء المحادثة. مكانها في الإعدادات › الخصوصية والأمان › المحادثات المخفية
 XgramHiddenChatsHintIsPassword	لا يمكن أن يكون التلميح هو كلمة المرور نفسها
 XgramHiddenChatsHintPlaceholder	تلميح (اختياري)
 XgramHiddenChatsHintShown	كلمة المرور (التلميح: %1$s)
@@ -3889,7 +3889,7 @@ XgramSpeechGeminiKeyNone	غير مضاف
 XgramSpeechGeminiModel	النموذج
 XgramSpeechGeminiNoKey	يجب إضافة مفتاح Gemini API في الإعدادات › المحادثات والرسائل › تحويل الصوت إلى نص
 XgramSpeechGeminiRemove	إزالة المفتاح
-XgramSpeechGeminiRemoveInfo	إزالة مفتاح Gemini API من XGram؟ يستخدم «التنظيم» في XDrive المفتاح نفسه.
+XgramSpeechGeminiRemoveInfo	إزالة مفتاح Gemini API من XGram؟ يستخدم «التنظيم بالذكاء الاصطناعي» في XDrive المفتاح نفسه.
 XgramSpeechGeminiTooLong	هذه الرسالة الصوتية أطول من أن يعالجها Gemini
 XgramSpeechHeaderEngine	المحرك
 XgramSpeechModelFlash	Flash

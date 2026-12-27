@@ -327,7 +327,7 @@
   <string name="XgramImportSettings">Import settings</string>
   <string name="XgramResetSettings">Reset XGram settings</string>
   <string name="XgramResetSettingsConfirm">Reset every XGram setting to its default? Your chats, login and the deleted and edited messages XGram kept stay. The app restarts.</string>
-  <string name="XgramBackupInfo">Export saves every XGram setting, including local names, filters and hidden people, as a .xgram file in Downloads/XGram and lets you send it anywhere, such as Saved Messages or a cloud drive. To restore, tap Import settings and pick the file, or tap the file in a chat.</string>
+  <string name="XgramBackupInfo">Export saves every XGram setting, including local names, filters and hidden people, as a .xgram file in Download/XGram and lets you send it anywhere, such as Saved Messages or a cloud drive. To restore, tap Import settings and pick the file, or tap the file in a chat.</string>
   <string name="XgramBackupSavedTo">Saved to %1$s</string>
   <string name="XgramBackupExportFailed">Couldn\'t make the backup file</string>
   <string name="XgramBackupNotABackup">This isn\'t an XGram settings backup</string>
@@ -1304,7 +1304,7 @@
   <string name="XgramRevenueWithdrawOff">Withdrawals aren\'t available for this channel yet</string>
   <string name="XgramRevenueWithdrawIn">You can withdraw again in %1$s</string>
   <string name="XgramRevenueNone">No revenue information for this channel</string>
-  <string name="XgramRevenueNeedPassword">Set a two-step verification password first (Settings › Privacy and Security)</string>
+  <string name="XgramRevenueNeedPassword">Set a two-step verification password first (Settings › Privacy and security)</string>
   <string name="XgramRevenueInfo">Stars come from paid posts, paid reactions and subscriptions; TON from ads shown in the channel.</string>
   <string name="XgramMiniAppLocationAsk">Allow %1$s to see your location?</string>
   <string name="XgramMiniAppLocationAllow">Allow</string>

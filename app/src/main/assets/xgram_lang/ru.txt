@@ -586,7 +586,7 @@ XgramAvatarTintSub	Как тематические иконки приложен
 XgramBackup	Резервная копия и сброс
 XgramBackupExportFailed	Не удалось создать файл копии
 XgramBackupImportConfirm	Импортировать настройки XGram из %1$s? Они заменят текущие настройки, и XGram перезапустится.
-XgramBackupInfo	Экспорт сохраняет все настройки XGram, включая локальные имена, фильтры и скрытых пользователей, в файл .xgram в Downloads/XGram, и его можно отправить куда угодно, например в Избранное или на облачный диск. Чтобы восстановить их, нажмите «Импорт настроек» и выберите файл или нажмите на файл в чате.
+XgramBackupInfo	Экспорт сохраняет все настройки XGram, включая локальные имена, фильтры и скрытых пользователей, в файл .xgram в Download/XGram, и его можно отправить куда угодно, например в Избранное или на облачный диск. Чтобы восстановить их, нажмите «Импорт настроек» и выберите файл или нажмите на файл в чате.
 XgramBackupNotABackup	Это не копия настроек XGram
 XgramBackupSavedTo	Сохранено в %1$s
 XgramBackupSummary	Экспорт, импорт, сброс
@@ -1911,7 +1911,7 @@ XgramHiddenChatsEmpty	Скрытых чатов нет
 XgramHiddenChatsEnterPassword	Пароль для скрытых чатов
 XgramHiddenChatsForgot	Забыли пароль?
 XgramHiddenChatsForgotInfo	Восстановить пароль нельзя. Можно вернуть все скрытые чаты в список чатов и убрать пароль. Ничего не удалится.
-XgramHiddenChatsHidden	Чат скрыт. Он в разделе Настройки, Конфиденциальность, Скрытые чаты
+XgramHiddenChatsHidden	Чат скрыт. Он в разделе Настройки › Конфиденциальность › Скрытые чаты
 XgramHiddenChatsHintIsPassword	Подсказка не может совпадать с паролем
 XgramHiddenChatsHintPlaceholder	Подсказка (необязательно)
 XgramHiddenChatsHintShown	Пароль (подсказка: %1$s)

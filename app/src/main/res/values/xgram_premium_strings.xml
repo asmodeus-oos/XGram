@@ -131,7 +131,7 @@
   <string name="XgramPremiumFeatureChecklists">Checklists</string>
   <string name="XgramPremiumFeatureChecklistsWhere">Attach → Poll → Checklist</string>
   <string name="XgramPremiumFeaturePaidMessages">Paid messages</string>
-  <string name="XgramPremiumFeaturePaidMessagesWhere">Who can message you → Charge for Messages, above</string>
+  <string name="XgramPremiumFeaturePaidMessagesWhere">Who can message you → Charge for messages, above</string>
   <string name="XgramPremiumFeatureProtectPrivateChatContent">Protected private chats</string>
   <string name="XgramPremiumFeatureProtectPrivateChatContentWhere">A person\'s profile → More → Disable sharing</string>
   <string name="XgramPremiumFeatureTextComposition">AI writing</string>
