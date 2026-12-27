@@ -153,9 +153,6 @@ internal fun SettingsTopAppBar(
 
   // Dragging the bar itself collapses or expands it, then it settles as TopAppBar's own drag does.
   val dragState = rememberDraggableState { delta -> state.heightOffset += delta }
-  val rest = cs.surfaceContainer
-  // Pure black: the bar stays black when content scrolls under it
-  val scrolled = if (com.fahadali.xgram.appearance.XgramAmoled.isActive()) cs.surfaceContainer else cs.surfaceContainerHigh
 
   Layout(
     content = {
@@ -232,7 +229,7 @@ internal fun SettingsTopAppBar(
           Modifier
         }
       )
-      .drawBehind { drawRect(lerp(rest, scrolled, FastOutLinearInEasing.transform(state.collapsedFraction))) }
+      .drawBehind { drawRect(settingsBarColor(cs, state.collapsedFraction)) }
       .then(if (onBottom != null) Modifier.onGloballyPositioned { onBottom(it.boundsInRoot().bottom.roundToInt()) } else Modifier)
       // The bar takes the touches over it: the rows scrolled under it are not tapped through it.
       .pointerInput(Unit) { }
@@ -416,3 +413,12 @@ private val LargeTitleBottomPadding: Dp = 28.dp
 private val HeaderRowTrim: Dp = 8.dp
 private val ExpandedTrim: Dp = 6.dp
 private val MediumTitleBottomPadding: Dp = 24.dp
+
+/**
+ * The bar's color as it collapses, also for what is pinned under it (SettingsPage's picture): from the page's color to one
+ * tone above it. In pure black it stays black.
+ */
+internal fun settingsBarColor(cs: androidx.compose.material3.ColorScheme, collapsed: Float): androidx.compose.ui.graphics.Color {
+  val scrolled = if (com.fahadali.xgram.appearance.XgramAmoled.isActive()) cs.surfaceContainer else cs.surfaceContainerHigh
+  return lerp(cs.surfaceContainer, scrolled, FastOutLinearInEasing.transform(collapsed))
+}

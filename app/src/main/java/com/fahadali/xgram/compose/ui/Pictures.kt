@@ -134,7 +134,7 @@ internal fun Lake(modifier: Modifier) {
   // At night too the sun is the bright part and the hills are the dark one
   val isNight = scheme.surface.luminance() < .5f
   val near = if (isNight) scheme.onPrimary else scheme.primary
-  val far = lerp(near, scheme.primaryContainer, .45f)
+  val far = lerp(near, scheme.primaryContainer, if (isNight) .8f else .45f)
   Canvas(modifier.background(Brush.verticalGradient(listOf(scheme.primaryContainer, scheme.tertiaryContainer)))) {
     val w = size.width
     val h = size.height

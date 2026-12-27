@@ -63,7 +63,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
@@ -186,7 +185,7 @@ fun SettingsPage(
               .widthIn(max = MaxPageWidth)
               .fillMaxWidth()
               // One piece with the app bar: its color as it collapses
-              .drawBehind { drawRect(lerp(cs.surfaceContainer, cs.surfaceContainerHigh, scrollBehavior.state.collapsedFraction)) }
+              .drawBehind { drawRect(settingsBarColor(cs, scrollBehavior.state.collapsedFraction)) }
               .scrollable(listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
               .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
               .padding(horizontal = 16.dp, vertical = 8.dp)

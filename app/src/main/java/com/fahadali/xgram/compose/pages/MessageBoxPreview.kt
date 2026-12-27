@@ -95,10 +95,13 @@ internal fun MessageBoxPreview() {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
       // The older messages leave at the top when there is less room, as in a chat; the message box keeps its size
       Column(Modifier.weight(1f).fillMaxWidth().wrapContentHeight(Alignment.Bottom, unbounded = true), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
-        Text(
-          s(R.string.XgramMenusBarsText2), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
-          modifier = Modifier.align(Alignment.Start).background(MaterialTheme.colorScheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 9.dp)
-        )
+        // Gone with a message waiting: only a sliver of it would be left at the top
+        Appear(!(delay > 0 && settings.undoSendBubbles()), Modifier.align(Alignment.Start)) {
+          Text(
+            s(R.string.XgramMenusBarsText2), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
+            modifier = Modifier.background(MaterialTheme.colorScheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 9.dp)
+          )
+        }
         AnimatedContent(
           sent, contentAlignment = Alignment.BottomEnd, label = "xgramSent",
           transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .8f) + fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }
