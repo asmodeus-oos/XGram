@@ -267,6 +267,8 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   val note = TextFieldState(XDriveDrafts.get(tdlib, folderId))
   /** The message box has the cursor: it goes up with the keyboard. */
   var writing by mutableStateOf(false)
+  /** It is above the keyboard still, on its way down after the cursor has gone. */
+  var boxUp by mutableStateOf(false)
   /** The folder whose icon is being picked (the sheet), or null. */
   var iconPicker by mutableStateOf<String?>(null)
   /** Organize's hint over an XDrive without folders was closed. */

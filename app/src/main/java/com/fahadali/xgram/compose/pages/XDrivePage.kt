@@ -95,6 +95,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
@@ -108,8 +109,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
@@ -127,6 +129,8 @@ import com.fahadali.xgram.xdrive.XDriveIndex
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveView
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 
@@ -227,15 +231,24 @@ private fun XDriveScreen(folderId: String?) {
 
       // The message box, as a chat's: a note is written and saved right here
       val composing = !state.selecting && !state.searching && !state.gone
-      // With the cursor in it, it and its button go up with the keyboard
-      val boxInset = if (state.writing && composing) with(LocalDensity.current) { host.bottomInset.toDp() } else bottomInset
+      // With the cursor in it, it and its button go up with the keyboard. Read as they are laid out, so they are above it in
+      // the frame it comes in (XgramComposeRoot.layOutNow), and they come down with it, not before it
+      LaunchedEffect(state.writing) {
+        if (state.writing) {
+          state.boxUp = true
+        } else {
+          withTimeoutOrNull(700) { snapshotFlow { host.bottomInset <= host.navigationInset }.first { it } }
+          state.boxUp = false
+        }
+      }
+      val boxRoom = { if (composing && (state.writing || state.boxUp)) host.bottomInset else host.navigationInset }
       AnimatedVisibility(
         visible = composing,
         modifier = Modifier.align(Alignment.BottomCenter),
         enter = slideInVertically(motion.defaultSpatialSpec()) { it } + fadeIn(motion.defaultEffectsSpec()),
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it } + fadeOut(motion.defaultEffectsSpec())
       ) {
-        NoteBox(state, boxInset, frost)
+        NoteBox(state, boxRoom, frost)
       }
 
       // New: a note, photos and videos, files, a folder (into the folder shown); a scrim under it while open
@@ -244,7 +257,7 @@ private fun XDriveScreen(folderId: String?) {
       }
       NewMenu(
         state,
-        Modifier.align(Alignment.BottomEnd).padding(bottom = boxInset).animateFloatingActionButton(visible = composing, alignment = Alignment.BottomEnd)
+        Modifier.align(Alignment.BottomEnd).bottomRoom(boxRoom).animateFloatingActionButton(visible = composing, alignment = Alignment.BottomEnd)
       )
 
       // The selection's toolbar, once the finger is up: a drag that goes on brings the folders instead
@@ -258,7 +271,7 @@ private fun XDriveScreen(folderId: String?) {
       }
 
       // Above the button or the toolbar, whichever is there
-      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = boxInset + 88.dp))
+      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).bottomRoom(boxRoom).padding(bottom = 88.dp))
 
       // While dragging: the folders to drop on, and the items under the finger
       AnimatedVisibility(
@@ -486,12 +499,19 @@ private fun KindChips(state: XDriveState) {
   }
 }
 
+/** As padding at the bottom, [px] read while it is laid out: a change is there in the same frame, without composing anything. */
+private fun Modifier.bottomRoom(px: () -> Int): Modifier = layout { measurable, constraints ->
+  val room = px().coerceAtLeast(0)
+  val placeable = measurable.measure(constraints.offset(vertical = -room))
+  layout(placeable.width, constraints.constrainHeight(placeable.height + room)) { placeable.place(0, 0) }
+}
+
 /**
  * The message box at the bottom of XDrive and its folders, next to +: what is typed becomes a note, saved with the button
  * that comes in at its end ([XDriveState.sendNote]). The list fades out under it.
  */
 @Composable
-private fun NoteBox(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
+private fun NoteBox(state: XDriveState, bottomRoom: () -> Int, frost: FrostPage?) {
   val cs = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val motion = MaterialTheme.motionScheme
@@ -506,7 +526,8 @@ private fun NoteBox(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
       if (frost != null) Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer.copy(alpha = .7f)))
       else Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer), startY = 0f, endY = with(LocalDensity.current) { 24.dp.toPx() })
     )
-      .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp + bottomInset)
+      .bottomRoom(bottomRoom)
+      .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp)
   ) {
     Row(Modifier.fillMaxWidth().frosted(frost, RoundedCornerShape(28.dp), cs.surfaceContainerHighest).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {
       BasicTextField(

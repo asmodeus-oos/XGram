@@ -62,6 +62,33 @@ public final class XgramTestKeyboard {
     return isOn() && Settings.instance().pmc().getBoolean("xgram_test_keyboard_hold", false);
   }
 
+  /** To compare: pages make room a frame late, as they did up to 1838.652. */
+  public static boolean isLate () {
+    return isOn() && Settings.instance().pmc().getBoolean("xgram_test_keyboard_late", false);
+  }
+
+  /**
+   * With {@code xgram_test_keyboard_push}: Android sees the keyboard as lying over the window, not as room the window has
+   * made, and pushes the window up when the field with the cursor is under it (some phones do so in every mode). Only
+   * where private fields can be reached, as in the simulator.
+   */
+  private static void push (View root) {
+    if (!Settings.instance().pmc().getBoolean("xgram_test_keyboard_push", false)) {
+      return;
+    }
+    try {
+      final Object viewRoot = root.getRootView().getParent();
+      final java.lang.reflect.Field info = viewRoot.getClass().getDeclaredField("mAttachInfo");
+      info.setAccessible(true);
+      final Object attachInfo = info.get(viewRoot);
+      final java.lang.reflect.Field visible = attachInfo.getClass().getDeclaredField("mVisibleInsets");
+      visible.setAccessible(true);
+      ((android.graphics.Rect) visible.get(attachInfo)).bottom = height;
+    } catch (Throwable t) {
+      android.util.Log.i("XgramKeyboard", "can't push", t);
+    }
+  }
+
   /** The window's insets, with the stand-in in them while it is there. */
   public static Object apply (Object insets) {
     if (height == 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.R || insets == null) {
@@ -104,6 +131,7 @@ public final class XgramTestKeyboard {
     }
     window.dispatchWindowInsetsAnimationPrepare(animation);
     height = opens ? full : 0;
+    push(root);
     root.dispatchApplyWindowInsets(insets);
     root.requestLayout();
 
@@ -140,6 +168,9 @@ public final class XgramTestKeyboard {
             }
             root.postDelayed(() -> {
               root.getViewTreeObserver().removeOnDrawListener(drawn);
+              final int[] at = new int[2];
+              window.getLocationInWindow(at);
+              log.append(" window pushed up by ").append(-at[1]).append("px;");
               android.util.Log.i("XgramKeyboard", log.append(" glass: ").append(com.fahadali.xgram.appearance.XgramFrost.testReport()).toString());
             }, 120L);
           }

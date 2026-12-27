@@ -113,8 +113,12 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
   override fun onBottomInsetChanged(extraBottomInset: Int, extraBottomInsetWithoutIme: Int, isImeInset: Boolean) {
     super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset)
     // With the keyboard: fields and the end of the list stay above it.
+    val changed = bottomInsetState.intValue != extraBottomInset
     bottomInsetState.intValue = extraBottomInset
     navigationInsetState.intValue = extraBottomInsetWithoutIme
+    if (changed) {
+      (wrapUnchecked as? XgramComposeRoot)?.layOutNow()
+    }
   }
 
   override fun onCreateView(context: Context): View {

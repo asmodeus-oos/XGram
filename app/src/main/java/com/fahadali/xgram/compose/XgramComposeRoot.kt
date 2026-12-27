@@ -18,11 +18,13 @@ import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.fahadali.xgram.XgramTestKeyboard
 import me.vkryl.android.widget.FrameLayoutFix
 import org.thunderdog.challegram.config.Config
 import org.thunderdog.challegram.navigation.HeaderView
@@ -45,6 +47,11 @@ class XgramComposeRoot(
   private val pullUnderHeader: Boolean = true,
   content: @Composable () -> Unit
 ) : FrameLayoutFix(context), RootFrameLayout.InsetsChangeListener {
+  private companion object {
+    /** After the keyboard came: a few frames later, and once its slide and the window's are over (ms). */
+    val PUSH_CHECKS = longArrayOf(48L, 160L, 420L)
+  }
+
   private var rootFrame: RootFrameLayout? = null
 
   val composeView: ComposeView = run { XgramComposeFlags.ensure(); ComposeView(context) }.apply {
@@ -95,8 +102,41 @@ class XgramComposeRoot(
     UI.setSoftInputMode(UI.getContext(context), Config.DEFAULT_WINDOW_PARAMS)
   }
 
+  /**
+   * The room for the keyboard changed: what reads it while it is laid out (XDrive's message box) is in its new place in this
+   * same frame. A frame later was too late: Android had looked for the field with the cursor before, saw it under the
+   * keyboard and pushed the whole window up, on top of the room the page makes.
+   */
+  fun layOutNow() {
+    if (XgramTestKeyboard.isLate()) {
+      return
+    }
+    Snapshot.sendApplyNotifications()
+    composeView.getChildAt(0)?.requestLayout()
+    for (delay in PUSH_CHECKS) {
+      postDelayed(undoPush, delay)
+    }
+  }
+
+  private val undoPush = Runnable { undoPush() }
+
+  /** Pushed up all the same though the field is clear of the keyboard: Android looks again where it is, and lets go. */
+  private fun undoPush() {
+    val root = rootView ?: return
+    val at = IntArray(2)
+    root.getLocationInWindow(at)
+    val focused = if (isAttachedToWindow && at[1] < 0) findFocus() else null
+    if (focused == null || focused === this) {
+      return
+    }
+    val field = Rect()
+    focused.getFocusedRect(field)
+    focused.requestRectangleOnScreen(field, true)
+  }
+
   override fun onDetachedFromWindow() {
     super.onDetachedFromWindow()
+    removeCallbacks(undoPush)
     rootFrame?.removeInsetsChangeListener(this)
     rootFrame = null
   }
