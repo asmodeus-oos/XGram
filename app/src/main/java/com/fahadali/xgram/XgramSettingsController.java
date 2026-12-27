@@ -1874,7 +1874,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramUpdateCheck, R.drawable.baseline_system_update_24, R.string.CheckForUpdates),
       new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramUpdateInstalled, R.drawable.baseline_info_24, R.string.XgramUpdateInstalled)
     );
-    items.add(description(R.string.XgramUpdateCheckInfo));
+    items.add(description(XgramUpdates.channel() == XgramUpdates.CHANNEL_TEST ? R.string.XgramUpdateCheckInfoTest : R.string.XgramUpdateCheckInfo));
   }
 
   // Values

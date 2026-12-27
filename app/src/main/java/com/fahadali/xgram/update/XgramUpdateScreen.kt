@@ -2254,10 +2254,11 @@ private fun UpToDateTitle(model: UpdateModel, error: String?, previewTag: Boolea
     val status = when {
       error != null && isConnectionError(error) -> s(R.string.XgramUpdNoConnection)
       error != null -> s(R.string.XgramUpdCheckFailedReason, error)
-      channel == XgramUpdates.CHANNEL_OFF -> s(R.string.XgramUpdUpToDateOff, model.version)
-      channel == XgramUpdates.CHANNEL_CI -> s(R.string.XgramUpdUpToDateCi, model.version)
-      channel == XgramUpdates.CHANNEL_TEST -> s(R.string.XgramUpdUpToDateTest, model.version)
-      else -> s(R.string.XgramUpdUpToDateStable, model.version)
+      // CI and test builds share their version: with its number too, so it says which build is installed
+      channel == XgramUpdates.CHANNEL_OFF -> s(R.string.XgramUpdUpToDateOff, XgramVersion.shown())
+      channel == XgramUpdates.CHANNEL_CI -> s(R.string.XgramUpdUpToDateCi, XgramVersion.shown())
+      channel == XgramUpdates.CHANNEL_TEST -> s(R.string.XgramUpdUpToDateTest, XgramVersion.withBuild())
+      else -> s(R.string.XgramUpdUpToDateStable, XgramVersion.shown())
     }
     val intro = if (model.notes.isEmpty) status else status + " " + s(R.string.XgramUpdWhatsInIt)
     Text(

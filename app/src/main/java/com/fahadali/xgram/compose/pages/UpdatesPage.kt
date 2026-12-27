@@ -232,7 +232,7 @@ fun UpdatesPage() {
         )
       }
     }
-    description(R.string.XgramUpdateCheckInfo)
+    description(if (channel == XgramUpdates.CHANNEL_TEST) R.string.XgramUpdateCheckInfoTest else R.string.XgramUpdateCheckInfo)
   }
 }
 

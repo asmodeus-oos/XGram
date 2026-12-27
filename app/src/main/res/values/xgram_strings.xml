@@ -847,6 +847,7 @@
   <string name="XgramUpdateKindStable">Stable</string>
   <string name="XgramUpdateKindCi">CI build</string>
   <string name="XgramUpdateCheckInfo">With a channel on, XGram checks when it starts, at most every 6 hours. Each file is verified before it installs.</string>
+  <string name="XgramUpdateCheckInfoTest">With Test on, XGram checks when you come back to it, at most every 10 minutes, with whichever of your accounts is in the test channel. Each file is verified before it installs.</string>
   <string name="XgramUpdateLatest">You have the latest version</string>
   <string name="XgramUpdateCheckFailed">Couldn’t check for updates: %1$s</string>
   <string name="XgramUpdateWhatsNew">What’s new</string>

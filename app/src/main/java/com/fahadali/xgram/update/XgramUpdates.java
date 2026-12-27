@@ -23,8 +23,10 @@ import org.thunderdog.challegram.BuildConfig;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.telegram.TdlibAccount;
 import org.thunderdog.challegram.telegram.TdlibContext;
 import org.thunderdog.challegram.telegram.TdlibDelegate;
 import org.thunderdog.challegram.telegram.TdlibUi;
@@ -69,6 +71,7 @@ public final class XgramUpdates {
    */
   public static final String TEST_CHANNEL_TITLE = "XGramTesting";
   private static final String KEY_TEST_CHAT = "xgram_update_test_chat"; // local state, not exported
+  private static final String KEY_TEST_ACCOUNT = "xgram_update_test_account"; // local state: the account that is in it
 
   public static final String NEWS_CHANNEL = "XgramApps", STABLE_GROUP = "XGramTD", CI_CHANNEL = "XGramci";
   public static final int STABLE_TOPIC_ID = 3;
@@ -119,6 +122,8 @@ public final class XgramUpdates {
 
   private static final long CHECK_INTERVAL_MS = 6L * 60L * 60L * 1000L;
   private static final long RETRY_AFTER_ERROR_MS = 30L * 60L * 1000L;
+  /** Test builds come several times a day: they are looked for whenever the app comes back, this long after the last time. */
+  private static final long TEST_CHECK_INTERVAL_MS = 10L * 60L * 1000L;
   private static final int PAGE_SIZE = 50, MAX_PAGES = 3;
 
   private static volatile boolean checkRequested, checkedThisProcess, verifying;
@@ -163,6 +168,46 @@ public final class XgramUpdates {
     });
   }
 
+  /**
+   * The account the test channel can be read with. The check ran with the account on screen; with another one that isn't in
+   * the channel it found nothing. {@code onDone} gets {@code current} when it is in it, else the account that was, else any
+   * other one on this phone that is; {@code current} when none is.
+   */
+  private static void findTestAccount (@NonNull Tdlib current, @NonNull RunnableData<Tdlib> onDone) {
+    final List<TdlibAccount> accounts = new ArrayList<>();
+    accounts.add(current.account());
+    final int known = pmc().getInt(KEY_TEST_ACCOUNT, TdlibAccount.NO_ID);
+    for (TdlibAccount account : new ArrayList<>(current.context().getActiveAccounts())) {
+      if (account.id != current.id() && !account.isUnauthorized()) {
+        accounts.add(account.id == known ? 1 : accounts.size(), account);
+      }
+    }
+    findTestAccount(accounts, 0, onDone);
+  }
+
+  private static void findTestAccount (List<TdlibAccount> accounts, int index, RunnableData<Tdlib> onDone) {
+    if (index >= accounts.size()) {
+      onDone.runWithData(accounts.get(0).tdlib());
+      return;
+    }
+    final Tdlib tdlib = accounts.get(index).tdlib(); // only now: the others aren't started for nothing
+    tdlib.awaitReadyOrWaitingForData(() -> {
+      if (!tdlib.isAuthorized()) {
+        findTestAccount(accounts, index + 1, onDone);
+        return;
+      }
+      final long chatId = testChatId();
+      tdlib.send(new TdApi.GetChat(chatId), (chat, error) -> {
+        if (chat != null && TD.isMember(tdlib.chatStatus(chatId))) {
+          pmc().putInt(KEY_TEST_ACCOUNT, tdlib.id());
+          onDone.runWithData(tdlib);
+        } else {
+          findTestAccount(accounts, index + 1, onDone);
+        }
+      });
+    });
+  }
+
   private static boolean pickTestChannel (@NonNull Tdlib tdlib, @Nullable TdApi.Chats chats, @Nullable Runnable onFound) {
     if (chats == null) {
       return false;
@@ -172,6 +217,7 @@ public final class XgramUpdates {
       if (chat != null && chat.title != null && TEST_CHANNEL_TITLE.equalsIgnoreCase(chat.title.trim()) && tdlib.isChannel(chatId)) {
         final boolean isNew = testChatId() != chatId;
         pmc().putLong(KEY_TEST_CHAT, chatId);
+        pmc().putInt(KEY_TEST_ACCOUNT, tdlib.id());
         if (isNew && onFound != null) {
           org.thunderdog.challegram.tool.UI.post(onFound);
         }
@@ -245,10 +291,14 @@ public final class XgramUpdates {
     }
     long now = System.currentTimeMillis();
     long last = pmc().getLong(KEY_LAST_CHECK, 0);
-    if (last == 0 || now < last || now - last >= CHECK_INTERVAL_MS) {
+    if (last == 0 || now < last || now - last >= checkInterval()) {
       return true;
     }
     return !checkedThisProcess && pmc().getInt(KEY_FOUND_CODE, 0) > BuildConfig.ORIGINAL_VERSION_CODE;
+  }
+
+  private static long checkInterval () {
+    return channel() == CHANNEL_TEST ? TEST_CHECK_INTERVAL_MS : CHECK_INTERVAL_MS;
   }
 
   private static void onCheckDone (@Nullable Found found, @Nullable String error) {
@@ -256,7 +306,7 @@ public final class XgramUpdates {
     long now = System.currentTimeMillis();
     if (error != null) {
       // Try again in half an hour rather than in 6 hours.
-      pmc().putLong(KEY_LAST_CHECK, now - CHECK_INTERVAL_MS + RETRY_AFTER_ERROR_MS);
+      pmc().putLong(KEY_LAST_CHECK, now - Math.max(0L, checkInterval() - RETRY_AFTER_ERROR_MS));
     } else {
       pmc().putLong(KEY_LAST_CHECK, now);
       if (found != null) {
@@ -349,7 +399,7 @@ public final class XgramUpdates {
         findTestChannel(tdlib, null); // the owner's: Test builds shows in the update channels from then on
       }
       List<Source> sources = sources(channel);
-      new Search(tdlib, sources, false, (found, error) -> {
+      final RunnableData<Tdlib> search = account -> new Search(account, sources, false, (found, error) -> {
         if (channel() != channel) {
           // The channel changed during the check: check the new one instead (nothing when it is Off).
           find(tdlib, onDone);
@@ -361,6 +411,11 @@ public final class XgramUpdates {
         }
         onDone.runWithData(found);
       }).next();
+      if (channel == CHANNEL_TEST) {
+        findTestAccount(tdlib, search);
+      } else {
+        search.runWithData(tdlib);
+      }
     });
   }
 
@@ -383,7 +438,8 @@ public final class XgramUpdates {
 
   /**
    * The welcome after an update ({@link XgramUpdateScreen#welcomeIfNeeded}): the post of the installed build itself
-   * with its notes, any ABI's (they share the notes), from the Updates topic, then the CI channel. It keeps nothing
+   * with its notes, any ABI's (they share the notes), from the Updates topic, then the CI channel (then the test
+   * channel, for who gets test builds). It keeps nothing
    * but the installed build's kind. {@code onDone} gets null when there is none, when updates are Off, in recovery
    * mode, when logged out or on an error; it may run on any thread.
    */
@@ -396,7 +452,15 @@ public final class XgramUpdates {
       List<Source> sources = new ArrayList<>(3);
       sources.add(new Source(STABLE_GROUP, new TdApi.MessageTopicForum(STABLE_TOPIC_ID), false));
       sources.add(new Source(CI_CHANNEL, null, false));
-      new Search(tdlib, sources, BuildConfig.ORIGINAL_VERSION_CODE, (found, error) -> onDone.runWithData(found)).next();
+      final RunnableData<Tdlib> search = account ->
+        new Search(account, sources, BuildConfig.ORIGINAL_VERSION_CODE, (found, error) -> onDone.runWithData(found)).next();
+      if (channel() == CHANNEL_TEST) {
+        // A test build's post is only there: without it the card for this build had no notes and didn't know its kind
+        sources.add(new Source(TEST_CHANNEL_TITLE, null, false, testChatId()));
+        findTestAccount(tdlib, search);
+      } else {
+        search.runWithData(tdlib);
+      }
     });
   }
 

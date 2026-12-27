@@ -186,12 +186,18 @@ public class AppUpdater implements
     if (state != State.AVAILABLE) {
       return;
     }
+    forgetXgramUpdate();
+  }
+
+  private void forgetXgramUpdate () {
     if (telegramChannelTdlib != null) {
       telegramChannelTdlib.listeners().unsubscribeFromConnectivityUpdates(this);
+      telegramChannelTdlib.listeners().removeAuthorizationChangeListener(this); // another account may have the next one
       if (telegramChannelFile != null) {
         telegramChannelTdlib.listeners().removeFileListener(telegramChannelFile.document.document.id, this);
       }
     }
+    holdXgramTdlib(null);
     xgramUpdate = null;
     updateOffered = false;
     setState(State.NONE);
@@ -206,6 +212,10 @@ public class AppUpdater implements
     // XGram: XGram's own posts on Telegram (Settings → XGram → Updates), never Telegram X's. A new check runs on app
     // start and then at most every 6 hours, never when updates are Off (XgramUpdates.isCheckDue).
     if (state == State.NONE && !XgramUpdates.isCheckDue()) {
+      return;
+    }
+    if ((state == State.AVAILABLE || state == State.READY_TO_INSTALL) && flowType == FlowType.TELEGRAM_CHANNEL && XgramUpdates.isCheckDue()) {
+      lookForNewerUpdate(); // XGram: an even newer one may be there by now
       return;
     }
     if (state == State.NONE) {
@@ -370,32 +380,77 @@ public class AppUpdater implements
       return;
     }
     XgramUpdates.find(tdlib, found -> {
-      final Tdlib.UpdateFileInfo updateFile = found != null ? found.file : null;
-      RunnableBool act = updateFileLoadedAndExists -> tdlib.ui().post(() -> {
-        if (updateFile != null) {
-          this.xgramUpdate = found; // XGram
-          this.telegramChannelTdlib = tdlib;
-          this.telegramChannelFile = updateFile;
-          TdApi.File file = updateFile.document.document;
-          tdlib.listeners().addFileListener(file.id, this);
-          tdlib.listeners().addAuthorizationChangeListener(this);
-          onUpdateAvailable(FlowType.TELEGRAM_CHANNEL,
-            file.local.downloadedSize,
-            file.expectedSize,
-            updateFile.version,
-            updateFile.commit,
-            updateFileLoadedAndExists
-          );
-        } else {
-          onUpdateUnavailable();
-        }
-      });
-      if (updateFile != null) {
-        tdlib.files().isFileLoadedAndExists(updateFile.document.document, act);
+      if (found != null) {
+        setXgramUpdate(found, null);
       } else {
-        act.runWithBool(false);
+        tdlib.ui().post(this::onUpdateUnavailable);
       }
     });
+  }
+
+  // XGram: the update found, with the account that found it (a test build: the one in the test channel, not always the
+  // one on screen). Its files are its own, and it stays awake while the update waits, downloads or is installed
+
+  private @Nullable Tdlib xgramHeldTdlib;
+
+  private void holdXgramTdlib (@Nullable Tdlib tdlib) {
+    if (xgramHeldTdlib != tdlib) {
+      if (tdlib != null) {
+        tdlib.incrementFileReferenceCount();
+      }
+      if (xgramHeldTdlib != null) {
+        xgramHeldTdlib.decrementFileReferenceCount();
+      }
+      xgramHeldTdlib = tdlib;
+    }
+  }
+
+  /** {@code instead}: the older update it takes the place of; nothing happens when that isn't waiting any more. */
+  private void setXgramUpdate (@NonNull XgramUpdates.Found found, @Nullable XgramUpdates.Found instead) {
+    final Tdlib tdlib = found.tdlib;
+    final Tdlib.UpdateFileInfo updateFile = found.file;
+    tdlib.files().isFileLoadedAndExists(updateFile.document.document, updateFileLoadedAndExists -> tdlib.ui().post(() -> {
+      if (instead != null) {
+        if (xgramUpdate != instead || (state != State.AVAILABLE && state != State.READY_TO_INSTALL)) {
+          return;
+        }
+        forgetXgramUpdate();
+      }
+      this.xgramUpdate = found;
+      this.telegramChannelTdlib = tdlib;
+      this.telegramChannelFile = updateFile;
+      holdXgramTdlib(tdlib);
+      TdApi.File file = updateFile.document.document;
+      tdlib.listeners().addFileListener(file.id, this);
+      tdlib.listeners().addAuthorizationChangeListener(this);
+      onUpdateAvailable(FlowType.TELEGRAM_CHANNEL,
+        file.local.downloadedSize,
+        file.expectedSize,
+        updateFile.version,
+        updateFile.commit,
+        updateFileLoadedAndExists
+      );
+    }));
+  }
+
+  private boolean lookingForNewer;
+
+  /** An update waits already (Later, or downloaded and not installed): a newer one takes its place, else it is offered as before. */
+  private void lookForNewerUpdate () {
+    final Tdlib tdlib = context.hasTdlib() ? context.currentTdlib() : null;
+    final XgramUpdates.Found waiting = xgramUpdate;
+    if (tdlib == null || waiting == null || lookingForNewer) {
+      return;
+    }
+    lookingForNewer = true;
+    XgramUpdates.find(tdlib, found -> UI.post(() -> {
+      lookingForNewer = false;
+      if (found != null && found.versionCode > waiting.versionCode) {
+        setXgramUpdate(found, waiting);
+      } else if (state == State.AVAILABLE && xgramUpdate == waiting) {
+        offerUpdate();
+      }
+    }));
   }
 
   private boolean offerTelegramChannelUpdate () {
@@ -452,6 +507,7 @@ public class AppUpdater implements
       tdlib.listeners().removeFileListener(telegramChannelFile.document.document.id, this);
       if (state != State.READY_TO_INSTALL) {
         telegramChannelFile = null;
+        holdXgramTdlib(null); // XGram
         onUpdateUnavailable();
       }
     });
