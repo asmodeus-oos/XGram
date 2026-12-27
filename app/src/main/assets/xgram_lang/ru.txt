@@ -4116,7 +4116,7 @@ XgramSupportShareText	Я пользуюсь XGram, это приложение T
 XgramSupportStar	Поставить XGram звезду на GitHub
 XgramSupportStarSub	Так его находят и ему доверяют
 XgramSupportTranslate	Помочь с переводом
-XgramSupportTranslateSub	Нашли неверное слово? Напишите в группу
+XgramSupportTranslateSub	Напишите в группу о неверных словах
 XgramSvcBackground	%1$s установил(а) новый фон чата
 XgramSvcBackgroundOut	Вы установили новый фон чата
 XgramSvcBackgroundSelf	%1$s установил(а) новый фон для себя

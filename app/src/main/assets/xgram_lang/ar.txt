@@ -4116,7 +4116,7 @@ XgramSupportShareText	أستخدم XGram، تطبيق تيليجرام فيه م
 XgramSupportStar	امنح XGram نجمة على GitHub
 XgramSupportStarSub	ليجده الناس ويثقوا به أكثر
 XgramSupportTranslate	ساعد في الترجمة
-XgramSupportTranslateSub	وجدت كلمة خاطئة؟ أخبرنا في المجموعة
+XgramSupportTranslateSub	أخبر المجموعة بالكلمات الخاطئة
 XgramSvcBackground	عيّن %1$s خلفية جديدة للمحادثة
 XgramSvcBackgroundOut	عيّنت خلفية جديدة للمحادثة
 XgramSvcBackgroundSelf	عيّن %1$s خلفية جديدة لنفسه فقط

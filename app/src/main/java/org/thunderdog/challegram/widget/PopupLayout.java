@@ -222,6 +222,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     return needRootInsets;
   }
 
+  /** XGram: it stays while the screens change (the accounts' menu, until the account opens out of it): no navigation closes it. */
+  public boolean xgramIsHeld;
+
   private boolean xgramSheetInRoot;
 
   /** XGram: a sheet among the activity's own views that behaves as in a window: no touch outside it reaches the page. */

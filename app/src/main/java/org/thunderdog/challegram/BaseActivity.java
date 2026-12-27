@@ -2410,6 +2410,9 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
       final int size = windows.size();
       for (int i = size - 1; i >= 0; i--) {
         PopupLayout window = windows.get(i);
+        if (window.xgramIsHeld) {
+          continue;
+        }
         View boundView = window.getBoundView();
         ViewController<?> boundController = window.getBoundController();
         if (isContextual(boundView) || (byNavigation && (boundView instanceof StickerSetWrap || com.fahadali.xgram.appearance.XgramMenuEditor.isEditor(boundView))) || (boundView instanceof MediaLayout && !((navigation.getCurrentStackItem() instanceof MessagesController) || (((MediaLayout) boundView).getMode() == MediaLayout.MODE_AVATAR_PICKER))) || (byNavigation && isContextual(boundController)) ) {

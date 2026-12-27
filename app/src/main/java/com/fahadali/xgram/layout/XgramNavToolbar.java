@@ -1644,6 +1644,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final HeldMenu menu = heldMenu;
     if (menu != null) {
       heldMenu = null;
+      menu.popup.xgramIsHeld = false;
       UI.cancel(letMenuGo);
       if (!menu.popup.isWindowHidden()) {
         menu.popup.hideWindow(false); // it is in the picture
@@ -1674,8 +1675,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private final Runnable letMenuGo = () -> {
     final HeldMenu menu = heldMenu;
     heldMenu = null;
-    if (menu != null && !menu.popup.isWindowHidden()) {
-      menu.popup.hideWindow(true);
+    if (menu != null) {
+      menu.popup.xgramIsHeld = false;
+      if (!menu.popup.isWindowHidden()) {
+        menu.popup.hideWindow(true);
+      }
     }
   };
 
@@ -1696,6 +1700,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final int size = picture.getIntrinsicWidth();
     final float x = location[0] + (right ? row.getWidth() - row.getPaddingRight() - size : row.getPaddingLeft()), y = location[1] + (row.getHeight() - size) / 2f;
     heldMenu = new HeldMenu(popup, new RectF(x, y, x + size, y + size), picture);
+    popup.xgramIsHeld = true;
     UI.post(letMenuGo, HOLD_MENU_MS * com.fahadali.xgram.appearance.XgramReveal.slow());
     return true;
   }
