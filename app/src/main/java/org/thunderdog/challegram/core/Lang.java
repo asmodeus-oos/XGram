@@ -326,6 +326,9 @@ public class Lang {
       TdApi.LanguagePackStringValueOrdinary string = getStringValue(key, languagePackInfo);
       if (string != null)
         return com.fahadali.xgram.appearance.XgramSentenceCase.ofCloud(resId, string.value, languagePackInfo.id);
+      final String own = com.fahadali.xgram.XgramTranslations.get(key, languagePackInfo); // XGram: its own texts, Telegram's servers don't have them
+      if (own != null)
+        return own;
     }
     try {
       return !allowCloud ? getAndroidString(resId) : com.fahadali.xgram.appearance.XgramSentenceCase.of(resId, getAndroidString(resId)); // XGram M3E: "Copy version", not "Copy Version"
@@ -471,6 +474,15 @@ public class Lang {
           return formatString(applyFlags(com.fahadali.xgram.appearance.XgramSentenceCase.ofCloud(resId, string.value, languagePackInfo.id), flags), hasSpanned, creator, formatArgs);
         } catch (Throwable t) {
           warnResource(true, pluralCode(), resId);
+        }
+      } else { // XGram: its own texts, Telegram's servers don't have them
+        final String own = com.fahadali.xgram.XgramTranslations.get(key, languagePackInfo);
+        if (own != null) {
+          try {
+            return formatString(applyFlags(com.fahadali.xgram.XgramTranslations.withForms(own, pluralCode(), formatArgs), flags), hasSpanned, creator, formatArgs);
+          } catch (Throwable t) {
+            Log.e("XgramTranslations: broken format, %s in %s", t, key, languagePackInfo.id);
+          }
         }
       }
     }
