@@ -206,7 +206,11 @@
   <string name="XgramSupportApps">More apps by the developer</string>
   <string name="XgramSupportCscSub">Change a Samsung phone\'s region code over USB</string>
   <string name="XgramSupportKeySub">Decrypt official Samsung firmware</string>
-  <string name="XgramSupportAppsInfo">For Samsung phones, on Google Play.</string>
+  <string name="XgramSupportOneOsSub">Another Android next to One UI (needs root)</string>
+  <string name="XgramSupportFontsSub">Your own fonts in One UI, without root</string>
+  <string name="XgramSupportLumoraSub">IPTV and Stremio, with your own playlists</string>
+  <string name="XgramSupportAppsInfo">SamCSC Changer and SamKey are on Google Play, the others on GitHub.</string>
+  <string name="XgramSupportAppsInfoGitHub">On GitHub.</string>
   <string name="XgramLoginAppCodeOnly">No Telegram app with this number? Telegram doesn\'t send codes by SMS to unofficial apps, and new accounts have to be created in the official Telegram app first. After that, log in here and the code arrives in that app.</string>
   <string name="XgramAllChatsLabel">Show All chats label</string>
   <!-- Appearance: the wallpaper and what messages look like, on one page over a chat -->

@@ -4104,12 +4104,16 @@ XgramSuggestedDeclined	تم رفض المنشور
 XgramSuggestedPost	قبول أو رفض (المنشورات المقترحة)
 XgramSummarize	تلخيص
 XgramSupportApps	تطبيقات أخرى من المطوّر
-XgramSupportAppsInfo	لهواتف سامسونج، على Google Play.
+XgramSupportAppsInfo	SamCSC Changer وSamKey على Google Play، والبقية على GitHub.
+XgramSupportAppsInfoGitHub	على GitHub.
 XgramSupportCscSub	تغيير منطقة هاتف سامسونج (CSC) عبر USB
+XgramSupportFontsSub	خطوطك الخاصة في One UI بلا روت
 XgramSupportInfo	XGram مجاني وبلا إعلانات. وهذا أكثر ما يساعده.
 XgramSupportKeySub	فك تشفير برامج سامسونج الرسمية
+XgramSupportLumoraSub	IPTV وStremio بقوائم التشغيل الخاصة بك
 XgramSupportNews	أخبار XGram
 XgramSupportNewsSub	الجديد في كل إصدار مستقر
+XgramSupportOneOsSub	نظام أندرويد آخر بجانب One UI (يحتاج إلى روت)
 XgramSupportShare	شارك XGram
 XgramSupportShareSub	مع صديق أو في مجموعة
 XgramSupportShareText	أستخدم XGram، تطبيق تيليجرام فيه مزايا أكثر بكثير: %1$s

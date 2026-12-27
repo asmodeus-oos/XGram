@@ -94,6 +94,9 @@
   <item type="id" name="btn_xgramSupportTranslate" />
   <item type="id" name="btn_xgramSupportCsc" />
   <item type="id" name="btn_xgramSupportKey" />
+  <item type="id" name="btn_xgramSupportOneOs" />
+  <item type="id" name="btn_xgramSupportFonts" />
+  <item type="id" name="btn_xgramSupportLumora" />
   <item type="id" name="btn_xgramAboutGroup" />
   <item type="id" name="btn_xgramTextIcons" />
   <item type="id" name="btn_xgramMenusBars" />

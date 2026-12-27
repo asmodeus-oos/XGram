@@ -38,13 +38,15 @@ import com.fahadali.xgram.update.XgramUpdates
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.config.Device
 import org.thunderdog.challegram.telegram.TdlibUi
+import org.thunderdog.challegram.unsorted.Settings
 
-private const val GITHUB = "https://github.com/fahadalijaved/XGram"
+private const val DEVELOPER = "https://github.com/fahadalijaved/"
+private const val GITHUB = DEVELOPER + "XGram"
 private const val PLAY = "https://play.google.com/store/apps/details?id="
 
 /**
- * About > Support XGram, the same in both looks: what helps it without money, and the developer's other apps for who has a
- * phone they are for. Nothing here asks for a donation.
+ * About > Support XGram, the same in both looks: what helps it without money, and the developer's other apps, those for
+ * Samsung phones only there. Nothing here asks for a donation.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -73,13 +75,18 @@ fun SupportPage() {
       link(R.id.btn_xgramSupportNews, s(R.string.XgramSupportNews), s(R.string.XgramSupportNewsSub), icon = R.drawable.baseline_bullhorn_24) { open("https://t.me/" + XgramUpdates.NEWS_CHANNEL) }
       link(R.id.btn_xgramSupportTranslate, s(R.string.XgramSupportTranslate), s(R.string.XgramSupportTranslateSub), icon = R.drawable.baseline_translate_24) { open("https://t.me/" + XgramUpdates.STABLE_GROUP) }
     }
-    if (Device.IS_SAMSUNG) {
-      header(R.string.XgramSupportApps)
-      group("apps") {
+    // The two on Google Play first, then those on GitHub (the owner's order)
+    val isSamsung = Device.IS_SAMSUNG || Settings.instance().pmc().getBoolean("xgram_test_samsung", false) // the second: to see them on another phone, written there by hand
+    header(R.string.XgramSupportApps)
+    group("apps") {
+      if (isSamsung) {
         link(R.id.btn_xgramSupportCsc, "SamCSC Changer", s(R.string.XgramSupportCscSub), icon = R.drawable.baseline_public_24) { open(PLAY + "com.fahadali.samcsc") }
         link(R.id.btn_xgramSupportKey, "SamKey", s(R.string.XgramSupportKeySub), icon = R.drawable.baseline_vpn_key_24) { open(PLAY + "com.fahadali.samsungdecrypter") }
+        link(R.id.btn_xgramSupportOneOs, "OneOS", s(R.string.XgramSupportOneOsSub), icon = R.drawable.baseline_layers_24) { open(DEVELOPER + "OneOS") }
+        link(R.id.btn_xgramSupportFonts, "SamFonts", s(R.string.XgramSupportFontsSub), icon = R.drawable.baseline_format_text_24) { open(DEVELOPER + "SamFonts") }
       }
-      description(R.string.XgramSupportAppsInfo)
+      link(R.id.btn_xgramSupportLumora, "Lumora", s(R.string.XgramSupportLumoraSub), icon = R.drawable.baseline_movie_24) { open(DEVELOPER + "Lumora") }
     }
+    description(if (isSamsung) R.string.XgramSupportAppsInfo else R.string.XgramSupportAppsInfoGitHub)
   }
 }

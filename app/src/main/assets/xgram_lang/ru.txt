@@ -4104,12 +4104,16 @@ XgramSuggestedDeclined	Пост отклонён
 XgramSuggestedPost	Принять или отклонить (предложенные посты)
 XgramSummarize	Кратко пересказать
 XgramSupportApps	Другие приложения разработчика
-XgramSupportAppsInfo	Для телефонов Samsung, в Google Play.
+XgramSupportAppsInfo	SamCSC Changer и SamKey есть в Google Play, остальные на GitHub.
+XgramSupportAppsInfoGitHub	На GitHub.
 XgramSupportCscSub	Смена региона (CSC) телефона Samsung по USB
+XgramSupportFontsSub	Свои шрифты в One UI, без root
 XgramSupportInfo	XGram бесплатный и без рекламы. Вот что помогает ему больше всего.
 XgramSupportKeySub	Расшифровка официальных прошивок Samsung
+XgramSupportLumoraSub	IPTV и Stremio с вашими плейлистами
 XgramSupportNews	Новости XGram
 XgramSupportNewsSub	Что нового в каждой стабильной версии
+XgramSupportOneOsSub	Второй Android рядом с One UI (нужен root)
 XgramSupportShare	Рассказать об XGram
 XgramSupportShareSub	Другу или в группе
 XgramSupportShareText	Я пользуюсь XGram, это приложение Telegram, в котором намного больше возможностей: %1$s
