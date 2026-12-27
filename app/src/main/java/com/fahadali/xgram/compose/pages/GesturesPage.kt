@@ -50,8 +50,8 @@ fun GesturesPage() {
   SettingsPage(title = str(R.string.XgramHeaderGestures), pinnedHeight = GESTURES_PREVIEW, pinned = { GesturesPreview() }) {
     val settings = XgramSettings.instance()
     group {
-      swipe(host, settings, R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft, toRight = false)
-      swipe(host, settings, R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight, toRight = true)
+      swipe(host, R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft, toRight = false)
+      swipe(host, R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight, toRight = true)
       // Telegram X's Swipe actions and Quick Reaction: what else the two swipes offer
       val builtIn = XgramSwipeActions.builtIn()
       value(R.id.btn_chatSwipes, s(R.string.XgramSwipeBuiltIn), XgramSwipeActions.builtInName(builtIn)) {
@@ -114,8 +114,8 @@ private fun GroupScope.doubleTap(host: XgramComposeHost, settings: XgramSettings
 }
 
 /** Swipe left or right: the action a swipe on a message takes, picked in a sheet. */
-private fun GroupScope.swipe(host: XgramComposeHost, settings: XgramSettings, id: Int, @StringRes title: Int, toRight: Boolean) {
-  val current = settings.swipeAction(toRight)
+private fun GroupScope.swipe(host: XgramComposeHost, id: Int, @StringRes title: Int, toRight: Boolean) {
+  val current = XgramSwipeActions.current(host.tdlib, toRight)
   value(id, s(title), XgramSwipeActions.name(current)) {
     host.choose(
       ChoiceSpec(
@@ -123,7 +123,7 @@ private fun GroupScope.swipe(host: XgramComposeHost, settings: XgramSettings, id
         options = XgramSwipeActions.ACTIONS.map { XgramSwipeActions.name(it) to it },
         selected = current
       ) { action ->
-        settings.setSwipeAction(toRight, action)
+        XgramSwipeActions.set(toRight, action)
       }
     )
   }

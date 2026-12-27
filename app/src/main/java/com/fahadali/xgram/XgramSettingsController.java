@@ -592,7 +592,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramChatSwipe) {
           view.setData(com.fahadali.xgram.chats.XgramChatSwipe.name(settings.chatSwipe()));
         } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
-          view.setData(com.fahadali.xgram.chats.XgramSwipeActions.name(settings.swipeAction(id == R.id.btn_xgramSwipeRight)));
+          view.setData(com.fahadali.xgram.chats.XgramSwipeActions.name(com.fahadali.xgram.chats.XgramSwipeActions.current(tdlib, id == R.id.btn_xgramSwipeRight)));
         } else if (id == R.id.btn_chatSwipes) {
           view.setData(com.fahadali.xgram.chats.XgramSwipeActions.builtInName(com.fahadali.xgram.chats.XgramSwipeActions.builtIn()));
         } else if (id == R.id.btn_quick_reaction) {
@@ -3331,7 +3331,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       com.fahadali.xgram.chats.XgramChatSwipe.showPicker(this, () -> adapter.updateValuedSettingById(R.id.btn_xgramChatSwipe));
       return;
     } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
-      com.fahadali.xgram.chats.XgramSwipeActions.showPicker(this, id == R.id.btn_xgramSwipeRight, () -> adapter.updateValuedSettingById(id));
+      com.fahadali.xgram.chats.XgramSwipeActions.showPicker(this, id == R.id.btn_xgramSwipeRight, () -> {
+        adapter.updateValuedSettingById(id);
+        adapter.updateValuedSettingById(R.id.btn_chatSwipes); // Reply or Forward picked again brings it back there
+      });
       return;
     } else if (id == R.id.btn_chatSwipes) {
       final int[] choices = com.fahadali.xgram.chats.XgramSwipeActions.BUILT_IN_CHOICES;
@@ -3342,6 +3345,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       XgramChoice.show(this, Lang.getString(R.string.XgramSwipeBuiltInInfo), titles, XgramChoice.indexOf(choices, com.fahadali.xgram.chats.XgramSwipeActions.builtIn()), (itemView, optionId) -> {
         com.fahadali.xgram.chats.XgramSwipeActions.setBuiltIn(choices[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_chatSwipes);
+        adapter.updateValuedSettingById(R.id.btn_xgramSwipeLeft); // what they do depends on it
+        adapter.updateValuedSettingById(R.id.btn_xgramSwipeRight);
         return true;
       });
       return;

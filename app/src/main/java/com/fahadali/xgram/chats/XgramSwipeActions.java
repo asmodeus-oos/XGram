@@ -112,9 +112,33 @@ public final class XgramSwipeActions {
 
   // Settings
 
+  private static int builtInOf (boolean toRight) {
+    return toRight ? BUILT_IN_SHARE : BUILT_IN_REPLY;
+  }
+
+  /**
+   * What a plain swipe does now, for its row and its picker: Telegram X's usual action is gone while Reply and Share in
+   * swipes leaves it out. A swipe left lands on a quick reaction then, if there is one, a swipe right on nothing.
+   */
+  public static int current (Tdlib tdlib, boolean toRight) {
+    final int action = XgramSettings.instance().swipeAction(toRight);
+    if (action != defaultAction(toRight) || (builtIn() & builtInOf(toRight)) != 0) {
+      return action;
+    }
+    return !toRight && Settings.instance().getQuickReactions(tdlib).length > 0 ? REACT : NOTHING;
+  }
+
+  /** Sets what a plain swipe does. Picking the usual action brings it back if Reply and Share in swipes left it out. */
+  public static void set (boolean toRight, int action) {
+    XgramSettings.instance().setSwipeAction(toRight, action);
+    if (action == defaultAction(toRight) && (builtIn() & builtInOf(toRight)) == 0) {
+      setBuiltIn(builtIn() | builtInOf(toRight));
+    }
+  }
+
   public static void showPicker (ViewController<?> c, boolean toRight, @Nullable Runnable after) {
     final int groupId = toRight ? R.id.btn_xgramSwipeRight : R.id.btn_xgramSwipeLeft;
-    int current = XgramSettings.instance().swipeAction(toRight);
+    int current = current(c.tdlib(), toRight);
     ListItem[] items = new ListItem[ACTIONS.length];
     for (int i = 0; i < ACTIONS.length; i++) {
       items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, OPTION_IDS[i], 0, NAMES[i], groupId, ACTIONS[i] == current);
@@ -123,7 +147,7 @@ public final class XgramSwipeActions {
       int picked = result.get(groupId);
       for (int i = 0; i < OPTION_IDS.length; i++) {
         if (OPTION_IDS[i] == picked) {
-          XgramSettings.instance().setSwipeAction(toRight, ACTIONS[i]);
+          set(toRight, ACTIONS[i]);
           break;
         }
       }
