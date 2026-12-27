@@ -192,7 +192,21 @@
   <string name="XgramMediaCaption">Caption</string>
   <string name="XgramConnectionStatusStart">Status on the left</string>
   <string name="XgramAboutSupport">Support XGram</string>
-  <string name="XgramAboutSupportInfo">Donate via PayPal</string>
+  <string name="XgramAboutSupportInfo">Star it, share it, help translate</string>
+  <string name="XgramSupportInfo">XGram is free and has no ads. This is what helps it most.</string>
+  <string name="XgramSupportStar">Star XGram on GitHub</string>
+  <string name="XgramSupportStarSub">So more people find it and trust it</string>
+  <string name="XgramSupportShare">Share XGram</string>
+  <string name="XgramSupportShareSub">With a friend or in a group</string>
+  <string name="XgramSupportShareText">I use XGram, a Telegram app with a lot more in it: %1$s</string>
+  <string name="XgramSupportNews">XGram News</string>
+  <string name="XgramSupportNewsSub">What\'s new in every Stable</string>
+  <string name="XgramSupportTranslate">Help translate</string>
+  <string name="XgramSupportTranslateSub">Found a wrong word? Tell us in the group</string>
+  <string name="XgramSupportApps">More apps by the developer</string>
+  <string name="XgramSupportCscSub">Change a Samsung phone\'s region code over USB</string>
+  <string name="XgramSupportKeySub">Decrypt official Samsung firmware</string>
+  <string name="XgramSupportAppsInfo">For Samsung phones, on Google Play.</string>
   <string name="XgramLoginAppCodeOnly">No Telegram app with this number? Telegram doesn\'t send codes by SMS to unofficial apps, and new accounts have to be created in the official Telegram app first. After that, log in here and the code arrives in that app.</string>
   <string name="XgramAllChatsLabel">Show All chats label</string>
   <!-- Appearance: the wallpaper and what messages look like, on one page over a chat -->

@@ -5,7 +5,7 @@ XgramAboutCredits	XGram добавляет в Telegram X функции AyuGram,
 XgramAboutGroup	Вступить в группу XGram
 XgramAboutGroupInfo	Помощь и ваши идеи
 XgramAboutSupport	Поддержать XGram
-XgramAboutSupportInfo	Пожертвовать через PayPal
+XgramAboutSupportInfo	Звезда, друзья, перевод
 XgramAboutUpToDate	Последняя версия
 XgramAboutUpdateAvailable	Доступно обновление
 XgramAboutUpdateChecking	Проверка…
@@ -2616,6 +2616,7 @@ XgramNightSunBusy	Определяю, где вы…
 XgramNightText1	Ужин?
 XgramNightText2	В восемь
 XgramNightTo	До
+XgramNightWhen	Светлая или тёмная
 XgramNoLinkPreviews	Отправлять ссылки без предпросмотра
 XgramNoLinkPreviewsSub	Чтобы добавить его, удерживайте кнопку отправки и выберите «Показать предпросмотр ссылки»
 XgramNoTopics	Здесь пока нет тем
@@ -4102,6 +4103,20 @@ XgramSuggestedDeclineHint	Причина (необязательно)
 XgramSuggestedDeclined	Пост отклонён
 XgramSuggestedPost	Принять или отклонить (предложенные посты)
 XgramSummarize	Кратко пересказать
+XgramSupportApps	Другие приложения разработчика
+XgramSupportAppsInfo	Для телефонов Samsung, в Google Play.
+XgramSupportCscSub	Смена региона (CSC) телефона Samsung по USB
+XgramSupportInfo	XGram бесплатный и без рекламы. Вот что помогает ему больше всего.
+XgramSupportKeySub	Расшифровка официальных прошивок Samsung
+XgramSupportNews	Новости XGram
+XgramSupportNewsSub	Что нового в каждой стабильной версии
+XgramSupportShare	Рассказать об XGram
+XgramSupportShareSub	Другу или в группе
+XgramSupportShareText	Я пользуюсь XGram, это приложение Telegram, в котором намного больше возможностей: %1$s
+XgramSupportStar	Поставить XGram звезду на GitHub
+XgramSupportStarSub	Так его находят и ему доверяют
+XgramSupportTranslate	Помочь с переводом
+XgramSupportTranslateSub	Нашли неверное слово? Напишите в группу
 XgramSvcBackground	%1$s установил(а) новый фон чата
 XgramSvcBackgroundOut	Вы установили новый фон чата
 XgramSvcBackgroundSelf	%1$s установил(а) новый фон для себя
@@ -4175,7 +4190,7 @@ XgramTextFormatting	Форматирование
 XgramTextIcons	Текст и иконки
 XgramTextIconsApply	Перезапустить и применить
 XgramTextIconsDiscard	Сбросить
-XgramTextIconsFontInfo	Добавьте файлы TTF или OTF либо ZIP с ними. У текста сообщений свой размер в разделе «Стиль чатов».
+XgramTextIconsFontInfo	Чтобы взять свой шрифт, нажмите «Добавить шрифт» в конце ряда (TTF, OTF или ZIP). Размер текста сообщений задаётся в «Стиле чатов».
 XgramTextIconsLeave	Оставить выбранное?
 XgramTextIconsLeaveText	Новый шрифт, размер или набор иконок появится после перезапуска XGram.
 XgramTextIconsName1	Emma
@@ -4374,7 +4389,6 @@ XgramUpdCheckFailedReason	Что-то пошло не так (%1$s). Попро�
 XgramUpdCheckFailedTitle	Не удалось проверить обновления
 XgramUpdChecking	Проверка файла…
 XgramUpdCheckingInfo	Установится, только если его SHA-256 такой же, как в посте.
-XgramUpdDonate	Поддержать
 XgramUpdDone	Готово
 XgramUpdDownloadAgain	Загрузить снова
 XgramUpdDownloadedOf	%1$s из %2$s
@@ -4409,6 +4423,7 @@ XgramUpdStatusDownloading	Загрузка %1$s…
 XgramUpdStatusReady	Готово к установке: %1$s
 XgramUpdStatusUpToDate	Последняя версия · %1$s
 XgramUpdStopped	Загрузка прервалась. Попробуйте ещё раз.
+XgramUpdSupport	Поддержать
 XgramUpdTitle	Обновление приложения
 XgramUpdTryAgain	Повторить
 XgramUpdUpToDateCi	Сборки CI новее XGram %1$s нет.

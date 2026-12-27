@@ -40,7 +40,6 @@ import org.thunderdog.challegram.tool.UI
 import org.thunderdog.challegram.util.AppUpdater
 
 private const val URL_BASED_ON = "https://github.com/TGX-Android/Telegram-X"
-internal const val URL_SUPPORT = "https://paypal.me/fahadalijaved23"
 
 /**
  * Settings → XGram: search, What's new, the categories (the look and the everyday screens, XGram's own features, the
@@ -176,7 +175,7 @@ internal fun mainPageAction(host: XgramComposeHost, id: Int) {
       }
     )
     R.id.btn_xgramAboutBasedOn -> host.tdlib.ui().openUrl(host.controller, URL_BASED_ON, TdlibUi.UrlOpenParameters().disableInstantView())
-    R.id.btn_xgramAboutSupport -> host.tdlib.ui().openUrl(host.controller, URL_SUPPORT, TdlibUi.UrlOpenParameters().disableInstantView())
+    R.id.btn_xgramAboutSupport -> host.openPage(XgramPage.SUPPORT)
     else -> Unit
   }
 }

@@ -176,7 +176,7 @@ public class SettingsController extends ViewController<Void> implements
       tdlib.ui().openUrl(this, "https://t.me/" + com.fahadali.xgram.update.XgramUpdates.STABLE_GROUP, new TdlibUi.UrlOpenParameters());
       return true;
     } else if (viewId == R.id.btn_xgramAboutSupport) {
-      tdlib.ui().openUrl(this, com.fahadali.xgram.compose.pages.MainPageKt.URL_SUPPORT, new TdlibUi.UrlOpenParameters().disableInstantView());
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SUPPORT));
       return true;
     } else {
       return false;

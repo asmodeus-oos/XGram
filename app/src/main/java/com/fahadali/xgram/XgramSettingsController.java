@@ -1110,7 +1110,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // XgramSearchIndex.customColors). When it is dark, what dark looks like (Material, pure black, night blue), and
       // where the colors come from: the wallpaper or a picked one (XgramColorSource).
       addRows(items,
-        link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode),
+        link(R.id.btn_xgramAutoNightMode, R.string.XgramNightWhen),
         link(R.id.btn_xgramNightLook, R.string.XgramNightLook),
         link(R.id.btn_xgramColorSource, R.string.XgramColorsSource)
       );
@@ -2968,7 +2968,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       XgramBackupFile.pickAndImport(context); // Android's file picker, then a confirmation
       return;
     } else if (id == R.id.btn_xgramAboutSupport) {
-      tdlib.ui().openUrl(this, "https://paypal.me/fahadalijaved23", new org.thunderdog.challegram.telegram.TdlibUi.UrlOpenParameters().disableInstantView());
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SUPPORT));
       return;
     } else if (id == R.id.btn_xgramAboutBasedOn) {
       tdlib.ui().openUrl(this, "https://github.com/TGX-Android/Telegram-X", new org.thunderdog.challegram.telegram.TdlibUi.UrlOpenParameters().disableInstantView());

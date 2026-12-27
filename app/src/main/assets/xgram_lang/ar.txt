@@ -5,7 +5,7 @@ XgramAboutCredits	يضيف XGram إلى Telegram X ميزات من AyuGram وNag
 XgramAboutGroup	الانضمام إلى مجموعة XGram
 XgramAboutGroupInfo	للحصول على المساعدة ومشاركة أفكارك
 XgramAboutSupport	دعم XGram
-XgramAboutSupportInfo	التبرع عبر PayPal
+XgramAboutSupportInfo	نجمة ومشاركة ومساعدة في الترجمة
 XgramAboutUpToDate	أحدث إصدار
 XgramAboutUpdateAvailable	يتوفر تحديث
 XgramAboutUpdateChecking	جارٍ التحقق…
@@ -2616,6 +2616,7 @@ XgramNightSunBusy	جارٍ تحديد موقعك…
 XgramNightText1	عشاء؟
 XgramNightText2	في الثامنة
 XgramNightTo	حتى
+XgramNightWhen	فاتح أو داكن
 XgramNoLinkPreviews	إرسال الروابط دون معاينة
 XgramNoLinkPreviewsSub	لإضافتها: الضغط المطوّل على زر الإرسال ثم «إظهار معاينة الرابط»
 XgramNoTopics	لا مواضيع هنا بعد
@@ -4102,6 +4103,20 @@ XgramSuggestedDeclineHint	السبب (اختياري)
 XgramSuggestedDeclined	تم رفض المنشور
 XgramSuggestedPost	قبول أو رفض (المنشورات المقترحة)
 XgramSummarize	تلخيص
+XgramSupportApps	تطبيقات أخرى من المطوّر
+XgramSupportAppsInfo	لهواتف سامسونج، على Google Play.
+XgramSupportCscSub	تغيير منطقة هاتف سامسونج (CSC) عبر USB
+XgramSupportInfo	XGram مجاني وبلا إعلانات. وهذا أكثر ما يساعده.
+XgramSupportKeySub	فك تشفير برامج سامسونج الرسمية
+XgramSupportNews	أخبار XGram
+XgramSupportNewsSub	الجديد في كل إصدار مستقر
+XgramSupportShare	شارك XGram
+XgramSupportShareSub	مع صديق أو في مجموعة
+XgramSupportShareText	أستخدم XGram، تطبيق تيليجرام فيه مزايا أكثر بكثير: %1$s
+XgramSupportStar	امنح XGram نجمة على GitHub
+XgramSupportStarSub	ليجده الناس ويثقوا به أكثر
+XgramSupportTranslate	ساعد في الترجمة
+XgramSupportTranslateSub	وجدت كلمة خاطئة؟ أخبرنا في المجموعة
 XgramSvcBackground	عيّن %1$s خلفية جديدة للمحادثة
 XgramSvcBackgroundOut	عيّنت خلفية جديدة للمحادثة
 XgramSvcBackgroundSelf	عيّن %1$s خلفية جديدة لنفسه فقط
@@ -4175,7 +4190,7 @@ XgramTextFormatting	التنسيق
 XgramTextIcons	النص والأيقونات
 XgramTextIconsApply	إعادة التشغيل لتطبيق التغيير
 XgramTextIconsDiscard	تجاهل
-XgramTextIconsFontInfo	يمكن إضافة ملفات TTF أو OTF، أو ملف ZIP يحتويها. ولنص الرسائل حجم خاص به في «شكل المحادثة».
+XgramTextIconsFontInfo	لاستخدام خط خاص بك، اضغط «إضافة خط» في آخر الصف (TTF أو OTF أو ZIP). ولنص الرسائل حجم خاص في «شكل المحادثة».
 XgramTextIconsLeave	الاحتفاظ بما اخترته؟
 XgramTextIconsLeaveText	يظهر الخط أو الحجم أو حزمة الأيقونات الجديدة بعد إعادة تشغيل XGram.
 XgramTextIconsName1	Emma
@@ -4374,7 +4389,6 @@ XgramUpdCheckFailedReason	حدث خطأ (%1$s). يرجى إعادة المحاو
 XgramUpdCheckFailedTitle	تعذّر التحقق من التحديثات
 XgramUpdChecking	جارٍ فحص الملف…
 XgramUpdCheckingInfo	لا يُثبَّت إلا إذا طابقت بصمة SHA-256 ما في المنشور.
-XgramUpdDonate	تبرّع
 XgramUpdDone	تم
 XgramUpdDownloadAgain	إعادة التنزيل
 XgramUpdDownloadedOf	%1$s من %2$s
@@ -4409,6 +4423,7 @@ XgramUpdStatusDownloading	جارٍ تنزيل %1$s…
 XgramUpdStatusReady	جاهز للتثبيت: %1$s
 XgramUpdStatusUpToDate	أحدث إصدار · %1$s
 XgramUpdStopped	توقف التنزيل. يرجى إعادة المحاولة.
+XgramUpdSupport	ادعمنا
 XgramUpdTitle	تحديث التطبيق
 XgramUpdTryAgain	إعادة المحاولة
 XgramUpdUpToDateCi	لا إصدار CI أحدث من XGram %1$s.

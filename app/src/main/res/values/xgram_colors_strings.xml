@@ -8,6 +8,7 @@
   <string name="XgramColorsNight">Colors and night mode</string>
   <string name="XgramColorsNightSub">Color source, night mode, pure black</string>
   <string name="XgramColorsClassicThemes">The classic look has color themes of its own. They come back when Expressive design is off.</string>
+  <string name="XgramNightWhen">Light or dark</string>
   <string name="XgramNightLight">Light</string>
   <string name="XgramNightDark">Dark</string>
   <string name="XgramNightPhone">System</string>

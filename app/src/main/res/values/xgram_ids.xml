@@ -88,6 +88,12 @@
   <item type="id" name="btn_xgramConnectionStatusStart" />
   <item type="id" name="btn_xgramMediaCaption" />
   <item type="id" name="btn_xgramAboutSupport" />
+  <item type="id" name="btn_xgramSupportStar" />
+  <item type="id" name="btn_xgramSupportShare" />
+  <item type="id" name="btn_xgramSupportNews" />
+  <item type="id" name="btn_xgramSupportTranslate" />
+  <item type="id" name="btn_xgramSupportCsc" />
+  <item type="id" name="btn_xgramSupportKey" />
   <item type="id" name="btn_xgramAboutGroup" />
   <item type="id" name="btn_xgramTextIcons" />
   <item type="id" name="btn_xgramMenusBars" />

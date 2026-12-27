@@ -168,12 +168,13 @@ import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B3Shell
+import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeFlags
 import com.fahadali.xgram.compose.XgramComposeOwner
 import com.fahadali.xgram.compose.XgramDialogWindow
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.s
-import com.fahadali.xgram.compose.pages.URL_SUPPORT
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveThumbs
 import kotlinx.coroutines.CoroutineScope
@@ -1738,7 +1739,7 @@ private fun Paragraph(text: String) {
 }
 
 /**
- * Source code and Donate under the title, in view without scrolling (the post's footer lines about them become these
+ * Source code and Support under the title, in view without scrolling (the post's footer lines about them become these
  * buttons). Like Open post, the card closes first: a link that asks before opening would ask under it.
  */
 @Composable
@@ -1771,14 +1772,20 @@ private fun SupportLinks(controller: ViewController<*>, tdlib: Tdlib?, closeThen
       Text(s(R.string.XgramUpdSource))
     }
     FilledTonalButton(
-      onClick = { open(URL_SUPPORT) },
+      onClick = {
+        closeThen {
+          if (!controller.isDestroyed) {
+            controller.navigateTo(XgramComposeController.create(controller.context(), tdlib ?: controller.tdlib(), XgramPage.SUPPORT))
+          }
+        }
+      },
       shapes = ButtonDefaults.shapes(),
       colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.tertiaryContainer, contentColor = c.onTertiaryContainer),
       modifier = Modifier.weight(1f).heightIn(min = 48.dp)
     ) {
       Icon(tgxIcon(R.drawable.baseline_favorite_24), contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
       Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-      Text(s(R.string.XgramUpdDonate))
+      Text(s(R.string.XgramUpdSupport))
     }
   }
 }
