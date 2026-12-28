@@ -15,4 +15,15 @@
   <!-- Translation: the chat list -->
   <string name="XgramTrList">Translate the chat list</string>
   <string name="XgramTrListSub">The last message of the chats that are translated</string>
+  <!-- Urdu in Latin letters and back (Message box buttons, and a message's menu). The examples stay as they are -->
+  <string name="XgramUrduHeader">Urdu</string>
+  <string name="XgramUrduToUrdu">Roman Urdu to Urdu</string>
+  <string name="XgramUrduToUrduSub">Type kya haal hai, then tap کیا حال ہے above the message box</string>
+  <string name="XgramUrduToRoman">Urdu to Roman Urdu</string>
+  <string name="XgramUrduToRomanSub">Type کیا حال ہے, then tap Kya haal hai above the message box</string>
+  <string name="XgramUrduInfo">Made on your phone, nothing is sent anywhere. Messages you read can be changed too: hold one and tap In other letters.</string>
+  <string name="XgramUrduOther">In other letters</string>
+  <string name="XgramUrduRomanTitle">Roman Urdu</string>
+  <string name="XgramUrduNothing">This text can\'t be changed to other letters</string>
+  <string name="XgramSearchKwUrdu">Urdu, Roman Urdu, transliteration, script, letters, Hindi, keyboard</string>
 </resources>

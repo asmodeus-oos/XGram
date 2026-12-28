@@ -355,6 +355,24 @@ public final class XgramAiTools {
   }
 
   /** Inserted and replaced parts in bold, removed parts struck through (diffText holds both). */
+  /** A text with Copy. */
+  static void showText (ViewController<?> c, String title, String text) {
+    final TdApi.FormattedText body = new TdApi.FormattedText(text, new TdApi.TextEntity[0]);
+    showSheet(c, title, body, null, new ViewController.OptionItem[] {
+      item(R.id.btn_copyText, R.string.Copy, R.drawable.baseline_content_copy_24),
+      item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24)
+    }, (v, id) -> {
+      if (id == R.id.btn_copyText) {
+        if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+          com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(text);
+        } else {
+          UI.copyText(text, R.string.CopiedText);
+        }
+      }
+      return true;
+    });
+  }
+
   private static TdApi.FormattedText diffToText (TdApi.DiffText diff) {
     List<TdApi.TextEntity> entities = new ArrayList<>(diff.entities.length);
     int textLength = diff.text != null ? diff.text.length() : 0;

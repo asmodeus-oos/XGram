@@ -155,6 +155,11 @@ public final class XgramMessageActions {
       strings.append(R.string.XgramTranscribe);
       icons.append(R.drawable.baseline_format_text_24);
     }
+    if (XgramUrduText.canChange(msg)) {
+      ids.append(R.id.btn_xgramUrduOther);
+      strings.append(R.string.XgramUrduOther);
+      icons.append(R.drawable.baseline_translate_24);
+    }
     if (XgramAiTools.summarizable(msg) != null) {
       ids.append(R.id.btn_xgramSummarize);
       strings.append(R.string.XgramSummarize);
@@ -291,6 +296,10 @@ public final class XgramMessageActions {
     }
     if (id == R.id.btn_xgramTranscribe) {
       transcribe(m, msg.getMessage());
+      return true;
+    }
+    if (id == R.id.btn_xgramUrduOther) {
+      XgramUrduText.show(m, msg);
       return true;
     }
     if (id == R.id.btn_xgramSummarize) {

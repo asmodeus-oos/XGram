@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.chats.XgramUrduText
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramInputButtonsController
@@ -64,6 +65,18 @@ fun InputButtonsPage() {
         settings.setHoldQuickSend(it)
       }
     }
+    header(R.string.XgramUrduHeader)
+    group {
+      switch(R.id.btn_xgramUrduToUrdu, s(R.string.XgramUrduToUrdu), s(R.string.XgramUrduToUrduSub), checked = settings.urduToUrdu()) {
+        settings.setUrduToUrdu(it)
+        XgramUrduText.prepare()
+      }
+      switch(R.id.btn_xgramUrduToRoman, s(R.string.XgramUrduToRoman), s(R.string.XgramUrduToRomanSub), checked = settings.urduToRoman()) {
+        settings.setUrduToRoman(it)
+        XgramUrduText.prepare()
+      }
+    }
+    description(R.string.XgramUrduInfo)
     header(R.string.XgramComposerSize)
     group {
       val size = settings.composerSize()

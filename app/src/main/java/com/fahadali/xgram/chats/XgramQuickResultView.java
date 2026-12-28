@@ -218,6 +218,7 @@ public final class XgramQuickResultView extends LinearLayout {
     switch (kind) {
       case XgramQuickResults.KIND_UNIT: return R.drawable.baseline_swap_horiz_18;
       case XgramQuickResults.KIND_TIME: return R.drawable.baseline_schedule_24;
+      case XgramQuickResults.KIND_URDU: return R.drawable.baseline_translate_24;
       case XgramQuickResults.KIND_CURRENCY: return R.drawable.baseline_payments_24;
       default: return R.drawable.templarian_baseline_calculator_18;
     }

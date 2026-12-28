@@ -48,7 +48,7 @@ import java.util.regex.Pattern;
 public final class XgramQuickResults {
   private XgramQuickResults () { }
 
-  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2, KIND_CURRENCY = 3;
+  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2, KIND_CURRENCY = 3, KIND_URDU = 4;
 
   public static final class Result {
     public final int kind;

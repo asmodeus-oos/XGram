@@ -1069,6 +1069,25 @@ public final class XgramSettings {
     put(KEY_QUICK_RESULTS, value);
   }
 
+  /** Message box buttons › Urdu: what is typed in Latin letters is offered in Urdu's, and the other way round (XgramUrduText). */
+  public static final String KEY_URDU_TO_URDU = "xgram_urdu_to_urdu", KEY_URDU_TO_ROMAN = "xgram_urdu_to_roman";
+
+  public boolean urduToUrdu () {
+    return pmc().getBoolean(KEY_URDU_TO_URDU, false);
+  }
+
+  public void setUrduToUrdu (boolean value) {
+    put(KEY_URDU_TO_URDU, value);
+  }
+
+  public boolean urduToRoman () {
+    return pmc().getBoolean(KEY_URDU_TO_ROMAN, false);
+  }
+
+  public void setUrduToRoman (boolean value) {
+    put(KEY_URDU_TO_ROMAN, value);
+  }
+
   /** Hold to send recent (Message box buttons): hold 📎 or 😊, slide onto a recent photo or sticker and let go to send it. */
   public boolean holdQuickSend () {
     return pmc().getBoolean(KEY_HOLD_QUICK_SEND, true);

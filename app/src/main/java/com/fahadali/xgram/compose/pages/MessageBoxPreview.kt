@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.chats.XgramUrduText
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -72,7 +73,7 @@ import com.fahadali.xgram.layout.XgramKeyboard
 import org.thunderdog.challegram.R
 
 internal val MESSAGE_BOX_PREVIEW = 268.dp
-internal val INPUT_BUTTONS_PREVIEW = 148.dp
+internal val INPUT_BUTTONS_PREVIEW = 188.dp
 
 /** What was sent last in the picture: the setting that was just changed picks it. */
 private enum class Sent { PHOTO, VIDEO, LINK }
@@ -134,8 +135,24 @@ internal fun InputButtonsPreview() {
   Picture(INPUT_BUTTONS_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
       Composer(false, hasHint = false, null)
+      Appear(XgramUrduText.isOn()) { UrduChip() }
       Composer(true, hasHint = false, null)
     }
+  }
+}
+
+/** What the chip above the message box makes of Roman Urdu, or of Urdu. */
+@Composable
+private fun UrduChip() {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val isUrdu = XgramSettings.instance().urduToUrdu()
+  Row(
+    Modifier.from(if (isUrdu) R.id.btn_xgramUrduToUrdu else R.id.btn_xgramUrduToRoman, RoundedCornerShape(8.dp)).background(scheme.secondaryContainer).padding(horizontal = 10.dp).height(30.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)
+  ) {
+    Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(16.dp))
+    Text(if (isUrdu) "\u06A9\u06CC\u0627 \u062D\u0627\u0644 \u06C1\u06D2" else "Kya haal hai", style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
   }
 }
 

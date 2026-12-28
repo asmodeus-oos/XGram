@@ -1,0 +1,1195 @@
+# Urdu, then how it is written in Latin letters: the first spelling is the one used for Urdu to Roman Urdu. Of two
+# Urdu words with the same Roman spelling the first here wins. "v": a verb's stem that ends in a consonant, "w": in a
+# vowel; XgramUrdu makes their forms. "~": only from Urdu to Roman Urdu. "=": an English word,
+# which says nothing about the language of a message.
+ہے hai hy hay h
+ہیں hain hen hein
+ہوں hoon hun hu hoo
+ہو ho
+تھا tha
+تھی thi thee
+تھے thay the
+تھیں theen thin
+ہوا hua huwa howa
+ہوئی hui huwi hoi
+ہوئے huay huye hue
+ہونا hona
+ہونے honay hone
+ہونی honi
+ہوتا hota
+ہوتی hoti
+ہوتے hotay hote
+ہو|گا hoga
+ہو|گی hogi
+ہوں|گے hongay honge
+ہوں|گا hunga hoonga
+ہوں|گی hungi hoongi
+ہو|گیا hogaya hogya
+ہو|گئی hogai hogayi
+ہو|گئے hogaye hogae
+ہو|جائے hojaye hojae
+ہو|جاؤ hojao
+گیا gaya gya
+گئی gayi gai gaie
+گئے gaye gae gay
+گا ga
+گی gi
+گے ge gay
+کیا kya kia kiya
+کی ki
+کے ke kay k
+کا ka
+کو ko
+نے ne nay
+سے se say
+پر par pe pr
+پہ pe pay
+میں mein main mai men
+تک tak tk
+اور aur or awr
+یا ya
+لیکن lekin laikin likin lakin
+مگر magar mgr
+کیونکہ kyunke kyunkay kyunki kiunke kyuke
+کہ ke keh
+اگر agar agr
+تو to tou tu
+بھی bhi bi bhee
+ہی hi hee
+نہیں nahi nahin nai nhi nhin nahe
+نہ na nah
+مت mat mut
+جی ji jee g
+ہاں haan han ha
+نا naa
+کون kaun kon
+کب kab kb
+کہا kaha
+کہی kahi
+کہے kahe kahay
+کہنا kehna kahna
+کہاں kahan kahaan khn
+کیوں kyun kyu kiun kyoon kyn q
+کیسا kaisa kesa
+کیسی kaisi kesi
+کیسے kaise kese kaisay
+کتنا kitna
+کتنی kitni
+کتنے kitne kitnay
+کس kis
+کسے kise
+کسی kisi kisee
+کوئی koi koe
+کچھ kuch kuchh kch
+کونسا konsa kaunsa
+کونسی konsi kaunsi
+کدھر kidhar kidher
+ادھر idhar idher
+~اُدھر udhar
+جدھر jidhar
+یہاں yahan yahaan yhn
+وہاں wahan wahaan
+جہاں jahan jahaan
+یہ yeh ye yh
+وہ woh wo vo
+ان un in
+اس is us
+اسے use usay isay ise
+انہیں unhein unhe inhein unhen
+انہوں unhon inhon unhone
+اسی isi usi
+وہی wohi wahi
+یہی yehi yahi
+جو jo
+جس jis
+جسے jise jisay
+جب jab jb
+تب tab
+اب ab abb
+ابھی abhi abi
+کبھی kabhi kabi kbhi
+پھر phir fir phr
+جیسا jaisa jesa
+جیسی jaisi jesi
+جیسے jaise jese jaisay
+ایسا aisa esa
+ایسی aisi esi
+ایسے aise aisay ese
+ویسا waisa wesa
+ویسے waise waisay wese
+اتنا itna
+اتنی itni
+اتنے itne itnay
+~اُتنا utna
+جتنا jitna
+جتنی jitni
+سب sab sb
+سبھی sabhi
+ہر har hr
+میرا mera
+میری meri
+میرے mere meray
+تیرا tera
+تیری teri
+تیرے tere teray
+ہمارا hamara humara
+ہماری hamari humari
+ہمارے hamare hamaray humare
+تمہارا tumhara tumara
+تمہاری tumhari tumari
+تمہارے tumhare tumharay tumare
+آپ aap ap
+اپنا apna
+اپنی apni
+اپنے apne apnay
+ہم hum ham
+تم tum tm
+مجھے mujhe mujhay muje mjhe
+مجھ mujh mujhko
+تجھے tujhe tujhay
+ہمیں hamein hamen humein
+تمہیں tumhein tumhe tumhen tumhay
+خود khud khd
+ایک aik ek ik
+دو do
+تین teen tin
+چار char chaar
+پانچ paanch panch
+چھ chay chhe
+سات saat sat
+آٹھ aath ath
+نو nau
+دس das dus
+بیس bees
+پچاس pachas
+سو sau so
+ہزار hazar hazaar
+لاکھ lakh
+=کروڑ crore karor
+پہلا pehla pehla
+پہلی pehli
+پہلے pehle pehlay phle
+دوسرا doosra dusra
+دوسری doosri dusri
+دوسرے doosre dusre
+آخر aakhir akhir
+آخری aakhri akhri
+دونوں dono donon
+آدھا aadha adha
+پورا poora pura
+پوری poori puri
+پورے poore pure
+زیادہ zyada ziada zyda ziyada
+کم kam
+تھوڑا thora thoda thorha
+تھوڑی thori thodi
+تھوڑے thore thode
+بہت bohat bahut bohot buhat bht boht bahot
+بس bas bs
+صرف sirf srf
+بالکل bilkul blkul bilkull
+شاید shayad shyd
+ضرور zaroor zarur zror
+ضرورت zaroorat zarurat
+ضروری zaroori zaruri
+ٹھیک theek thik thk teek
+صحیح sahi sahih
+غلط ghalat galat ghlt
+سچ sach
+جھوٹ jhoot jhooth
+اچھا acha accha achha
+اچھی achi acchi achhi
+اچھے ache acche achay
+برا bura
+بری buri
+برے bure buray
+بڑا bara bada barra
+بڑی bari badi
+بڑے bare bade baray
+چھوٹا chota chhota
+چھوٹی choti chhoti
+چھوٹے chote chotay
+نیا naya
+نئی nayi nai
+نئے naye
+پرانا purana
+پرانی purani
+خوبصورت khoobsurat khubsurat khobsurat
+پیارا pyara piyara
+پیاری pyari piyari
+پیارے pyare pyaray
+پیار pyar piyar
+محبت mohabbat muhabbat mohabat
+عشق ishq
+دل dil
+جان jaan jan
+زندگی zindagi zindgi
+دنیا duniya dunya
+لوگ log loag
+لوگوں logon
+آدمی aadmi admi
+عورت aurat orat
+لڑکا larka ladka
+لڑکی larki ladki
+لڑکے larke ladke
+بچہ bacha bachha
+بچے bache bachay bachhe
+بچوں bachon
+بھائی bhai bhaiya
+بہن behan bhen behn bahan
+ماں maa
+باپ baap
+ابو abbu abu
+امی ammi ami
+بابا baba
+بیٹا beta baita
+بیٹی beti
+بیوی biwi bivi
+شوہر shohar shauhar
+دوست dost
+دوستوں doston
+دوستی dosti
+یار yaar yar
+یارو yaaro
+گھر ghar ghr
+گھرانہ gharana
+کمرہ kamra
+دروازہ darwaza
+کام kaam kam
+کاروبار karobar
+پیسہ paisa
+پیسے paise paisay pese
+روپے rupay rupaye rupees
+وقت waqt wakt waqat
+دن din
+رات raat rat
+صبح subah subha sbh
+شام shaam sham
+دوپہر dopehar dopahar
+آج aaj aj
+کل kal kl
+پرسوں parson
+ہفتہ hafta
+ہفتے hafte
+مہینہ mahina maheena
+مہینے mahine maheene
+سال saal
+سالگرہ saalgirah salgirah
+گھنٹہ ghanta
+گھنٹے ghante ghantay
+=منٹ minute mint
+بجے bajay baje
+جلدی jaldi jldi
+دیر dair der
+ابتک abtak
+ہمیشہ hamesha humesha hmesha
+روز roz
+روزانہ rozana
+اچانک achanak
+فوراً foran fauran
+آہستہ aahista ahista
+بات baat bat
+باتیں batein baatein baten
+باتوں baaton baton
+نام naam nam
+سوال sawal sawaal
+جواب jawab jawaab
+مسئلہ masla masala maslah
+مسئلے maslay masle
+حل hal
+حال haal hal
+حالت halat haalat
+حالات halaat
+خیال khayal khyal khiyal
+خیریت khairiyat kheriyat khairyat
+خیر khair kher
+خوش khush
+خوشی khushi
+غم gham
+دکھ dukh
+درد dard
+غصہ ghussa gussa
+ڈر dar
+مزہ maza mazaa
+مزے maze mazay
+مزاق mazaq mazak
+ہنسی hansi
+کھانا khana
+کھانے khane khanay
+پانی paani pani
+چائے chai chaye chae
+دودھ doodh dudh
+روٹی roti
+سالن salan
+بریانی biryani
+گوشت gosht
+چاول chawal
+پھل phal
+سبزی sabzi
+بازار bazar bazaar
+دکان dukan dukaan
+شہر shehar shahar
+گاؤں gaon gaaon
+ملک mulk
+پاکستان pakistan
+ہندوستان hindustan
+سعودی saudi
+عرب arab
+ریاض riyadh
+جدہ jeddah
+مکہ makkah
+مدینہ madina madinah
+لاہور lahore
+کراچی karachi
+اسلام|آباد islamabad
+اردو urdu
+انگریزی angrezi angraizi
+زبان zaban zubaan zuban
+راستہ rasta raasta
+سڑک sarak sadak
+گاڑی gaari gari gaadi
+بس|سٹاپ bus-stop
+طرف taraf trf
+ساتھ saath sath sth
+پاس paas pas
+دور door dur
+قریب qareeb kareeb qarib
+سامنے samne samnay saamne
+پیچھے peeche peechay piche pichay
+آگے aage aagay age
+اوپر oopar upar uper
+نیچے neeche neechay niche nechay
+اندر andar ander
+باہر bahar baahar bahir
+بیچ beech bich
+درمیان darmiyan
+بعد baad bad
+بغیر baghair bagair
+علاوہ ilawa
+لیے liye liay lye
+لئے liye
+مطلب matlab mtlb
+وجہ wajah waja
+طرح tarah trha trah
+طریقہ tareeqa tariqa
+قسم qisam kisam
+چیز cheez chez
+چیزیں cheezein cheezen
+جگہ jagah jaga
+حصہ hissa
+شروع shuru shuro
+ختم khatam khtm khatm
+بند band
+کھلا khula
+تیار tayyar tayar tyar
+تیاری tayyari tayari
+مشکل mushkil
+آسان aasan asan asaan
+ممکن mumkin
+پتا pata pta
+پتہ pata
+معلوم maloom malum
+یاد yaad yad
+امید umeed umid
+یقین yaqeen yakeen
+کوشش koshish
+مدد madad
+شکریہ shukriya shukria shukriyah
+مہربانی meharbani mehrbani
+معاف maaf maf
+معافی maafi mafi
+معذرت mazrat maazrat
+سلام salam salaam
+السلام assalam asalam assalamu asslam
+علیکم alaikum alikum walaikum
+وعلیکم walekum walikum
+اللہ allah
+خدا khuda
+حافظ hafiz
+رب rab
+رسول rasool
+نبی nabi
+قرآن quran
+نماز namaz
+روزہ roza
+رمضان ramzan ramadan
+عید eid
+مبارک mubarak mobarak
+دعا dua duaa
+دعائیں duaein duain
+انشاءاللہ inshallah insha'allah inshaallah inshaAllah
+ماشاءاللہ mashallah masha'allah mashaallah
+الحمدللہ alhamdulillah alhamdolillah
+سبحان subhan
+آمین ameen amin aameen
+مسجد masjid
+صاحب sahab sahib
+صاحبہ sahiba
+جناب janab
+حضرت hazrat
+بھلا bhala
+واقعی waqai waqae waqayi
+حقیقت haqeeqat haqiqat
+خواب khwab khawab
+نیند neend nend
+آنکھ aankh ankh
+آنکھیں aankhein ankhen
+ہاتھ haath hath
+پاؤں paon paaon
+سر sar
+منہ munh moun
+کان kaan
+ناک naak
+چہرہ chehra
+بال baal
+خون khoon
+بیمار beemar bimar
+طبیعت tabiyat tabiat tabyat
+صحت sehat sehet
+=ڈاکٹر doctor daktar
+=ہسپتال hospital haspatal
+دوا dawa dawai
+دوائی dawai
+موسم mausam mosam
+بارش barish baarish
+گرمی garmi
+سردی sardi
+گرم garam
+ٹھنڈا thanda
+ٹھنڈ thand
+ہوا|ہے hawa-hai
+دھوپ dhoop
+چاند chaand chand
+سورج sooraj suraj
+آسمان aasman asman
+زمین zameen zamin
+پھول phool phol
+درخت darakht
+رنگ rang
+کالا kala
+سفید safed safaid
+لال laal
+نیلا neela
+سبز sabz
+پیلا peela
+کتاب kitab kitaab
+=سکول school
+=کالج college
+=یونیورسٹی university
+امتحان imtihan imtehan
+سبق sabaq
+استاد ustad ustaad
+طالب talib
+علم ilm
+پڑھائی parhai padhai
+تعلیم taleem talim
+کپڑے kapre kapray kapde
+کپڑا kapra
+جوتے joote jootay
+شادی shadi shaadi
+منگنی mangni
+مہمان mehman
+تحفہ tohfa
+سفر safar
+چھٹی chutti chhutti
+چھٹیاں chuttiyan
+کھیل khel
+خبر khabar
+خبریں khabrein khabren
+تصویر tasveer tasvir
+تصویریں tasveerein tasveeren
+گانا gaana gana
+گانے gaane ganay
+آواز awaz awaaz aawaz
+=فلم film
+=ڈرامہ drama
+=فون phone fone
+=موبائل mobile
+=نمبر number nmbr
+=میسج message msg
+=میسجز messages
+=گروپ group
+=چینل channel
+=ویڈیو video
+=آڈیو audio
+=انٹرنیٹ internet
+=ایپ app
+=کمپیوٹر computer
+=لیپ|ٹاپ laptop
+=آفس office
+=میٹنگ meeting
+=پلیز please plz pls
+=سوری sorry
+=تھینکس thanks
+=ٹائم time
+=پلان plan
+=پارٹی party
+=ٹکٹ ticket
+=ہوٹل hotel
+=بینک bank
+=بل bill
+بجلی bijli
+=گیس gas
+مالک malik
+نوکری naukri nokri
+تنخواہ tankhwah tankha
+محنت mehnat
+قیمت qeemat qimat
+سستا sasta
+مہنگا mehnga mehenga
+مفت muft
+حساب hisab hisaab
+قرض qarz
+امیر ameer
+غریب ghareeb gareeb
+انسان insaan insan
+عزت izzat
+شرم sharam sharm
+فکر fikar fikr
+پریشان pareshan preshan
+پریشانی pareshani
+اکیلا akela
+اکیلی akeli
+اکیلے akele akelay
+مصروف masroof
+فارغ farigh
+تھکا thaka
+بھوک bhook bhuk
+پیاس pyas
+قسمت qismat kismat
+نصیب naseeb
+موت maut mout
+زندہ zinda
+بوڑھا boorha
+جوان jawan
+جوانی jawani
+بچپن bachpan
+حق haq
+قانون qanoon
+حکومت hukumat hakumat
+وزیراعظم wazir-e-azam
+سیاست siyasat
+جنگ jang
+امن aman
+آزادی azadi aazadi
+آزاد azad aazad
+وطن watan
+قوم qaum
+عوام awam
+=پولیس police
+چور chor
+خطرہ khatra
+خاص khaas khas
+خاموش khamosh
+خاموشی khamoshi
+خالی khali
+بھرا bhara
+صاف saaf saf
+گندا ganda
+گندی gandi
+لمبا lamba
+چوڑا chaura
+موٹا mota
+موٹی moti
+پتلا patla
+تیز tez taiz
+سیدھا seedha sidha
+الٹا ulta
+دائیں dayen daein
+بائیں bayen baein
+مزید mazeed
+بلکہ balke balkay balki
+حالانکہ halanke halankay
+چاہے chahe chahay
+چاہیے chahiye chahye chaiye chahie
+چاہتا chahta
+چاہتی chahti
+چاہتے chahte chahtay
+چاہا chaha
+چاہو chaho
+چاہوں chahun chahoon
+گزارش guzarish
+اجازت ijazat
+انتظار intezar intizar
+انتظام intezam
+بندوبست bandobast
+ملاقات mulaqat mulakat
+رشتہ rishta
+رشتے rishte rishtay
+خاندان khandan khandaan
+دادا dada
+دادی dadi
+نانا nana
+نانی nani
+چچا chacha
+چاچا chaacha
+چچی chachi
+ماموں mamu mamoon
+خالہ khala
+پھوپھو phupho
+سسر susar
+ساس saas
+بھابھی bhabhi bhabi
+بیگم begum begam
+پڑوسی parosi padosi
+سنو suno
+سن sun
+دیکھو dekho
+آؤ aao ao
+جاؤ jao jaao
+چلو chalo
+چلیں chalein chalen
+رہا raha rha
+رہی rahi rhi
+رہے rahe rahay rhe
+رہیں rahein rahen
+رہنا rehna rahna
+رہنے rehne rehnay
+رہتا rehta
+رہتی rehti
+رہتے rehte rehtay
+رہو raho
+رہوں rahun rahoon
+رہ reh
+رہ|گیا rehgaya
+رہے|گا rahega
+سکتا sakta skta
+سکتی sakti skti
+سکتے sakte saktay skte
+سکتیں saktein
+سکے sake sakay
+سکوں sakun sakoon
+سکا saka
+سکی saki
+کیا|ہے kiya-hai
+~کی|ہے ki-hai
+کیے kiye kiay
+کریں karein karen krein kren
+کر kar kr
+کرنا karna krna
+کرتا karta krta
+کرتی karti krti
+کرتے karte kartay krte
+کرو karo kro
+کروں karun karoon krun
+کرنے karne karnay krne
+کرنی karni krni
+کرے kare karay kre
+کرے|گا karega krega
+کریں|گے karenge karengay
+کروں|گا karunga karoonga
+کروں|گی karungi karoongi
+کرو|گے karoge
+کرو|گی karogi
+کروا karwa
+کروانا karwana
+کرایا karaya
+کر|لو karlo
+کر|دو kardo
+کر|دیا kardiya
+کر|لیا karliya
+دیا diya dia
+دی di dee
+دیے diye
+دیں dein den
+دو|نہ dona
+دیتا deta daita
+دیتی deti
+دیتے dete detay
+دینا dena daina
+دینے dene denay
+دینی deni
+دے de day
+دے|دو dedo
+دے|دیا dediya
+دوں dun doon
+دوں|گا dunga doonga
+دوں|گی dungi doongi
+دے|گا dega
+دیں|گے denge
+لیا liya lia
+لی li lee
+لیں lein len
+لیتا leta laita
+لیتی leti
+لیتے lete letay
+لینا lena laina
+لینے lene lenay
+لینی leni
+لے le lay
+لو lo
+لوں lun loon
+لوں|گا lunga loonga
+لوں|گی lungi loongi
+لے|گا lega
+لیں|گے lenge
+لے|لو lelo
+لے|آؤ leao
+لے|جاؤ lejao
+جانا jana jaana
+جانے jane janay jaane
+جانی jani
+جاتا jata jaata
+جاتی jati jaati
+جاتے jate jatay jaate
+جائے jaye jae jaaye
+جائیں jayen jaein jaen jayein
+جائے|گا jayega jaega jayga
+جائے|گی jayegi jaegi
+جائیں|گے jayenge jaenge
+جاؤں jaun jaoon jaon
+جاؤں|گا jaunga jaonga
+جاؤں|گی jaungi jaongi
+جاؤ|گے jaoge
+جا ja jaa
+آنا aana ana
+آنے aane anay
+آنی aani
+آتا aata ata
+آتی aati ati
+آتے aate atay
+آیا aaya aya
+آئی aayi aai ayi
+آئے aaye aye aae ae
+آئیں aayein aayen aaein ayen
+آئے|گا aayega ayega aega
+آئے|گی aayegi ayegi
+آئیں|گے aayenge ayenge
+آؤں aaun aoon
+آؤں|گا aaunga aonga
+آؤں|گی aaungi
+آؤ|گے aaoge aoge
+آ aa
+آ|رہا araha
+آ|جاؤ ajao aajao
+آ|جائے ajaye
+آ|گیا agaya aagaya
+آ|گئی agayi aagayi
+پیا piya
+پی pi pee
+پینا peena pina
+پیتا peeta
+پیو piyo
+v بول bol
+v سن sun
+v دیکھ dekh
+v چل chal
+v سمجھ samajh samjh smjh
+v پوچھ pooch poch puch
+v پڑھ parh padh
+v لکھ likh
+v کہ keh kah
+v مل mil
+v رک ruk
+v بیٹھ baith beth
+v اٹھ uth
+v رکھ rakh
+v بھیج bhej bhaij
+v کھول khol
+v کھیل khel
+v سوچ soch
+v مان maan
+v جان jaan jan
+v پہن pehan
+v پہنچ pohanch pahunch pohnch
+v نکل nikal
+v نکال nikaal
+v ڈال daal dal
+v مار maar
+v مر mar
+v گر gir
+v بچ bach
+v بدل badal
+v ڈھونڈ dhoond dhund
+v پکڑ pakar pakad
+v چھوڑ chor chhor chod
+v توڑ tor
+v جوڑ jor
+v ٹوٹ toot
+v خرید khareed kharid
+v بیچ bech
+v مانگ maang mang
+v ہنس hans
+v ناچ naach
+v بھول bhool bhul
+v لگ lag
+v گزر guzar
+v سنبھال sambhal
+v اتر utar
+v چڑھ charh chadh
+v ڈر dar
+v لڑ lar lad
+v کاٹ kaat
+v دوڑ dor daur
+v بھاگ bhaag bhag
+v جیت jeet
+v ہار haar
+v سیکھ seekh sikh
+v پال paal
+v بن ban
+v کر kar kr
+v رہ reh rah
+v پڑ par pad
+v ٹھہر thehar thahar
+v ملا mila
+w بتا bata
+w سنا suna
+w دکھا dikha
+w سمجھا samjha
+w بنا bana
+w لگا laga
+w کھا kha
+w لا la
+w چلا chala
+w ملا mila
+w بلا bula
+w پلا pila
+w کھلا khila
+w سکھا sikha
+w پڑھا parha
+w بٹھا bitha
+w اٹھا utha
+w جگا jaga
+w بچا bacha
+w ہٹا hata
+w چھپا chupa
+w منا mana
+w گھما ghuma
+w کما kama
+w گا gaa
+w نہا naha
+w رلا rula
+w ہنسا hansa
+w پہنچا pohancha pahuncha
+w سو so
+w رو ro
+w دھو dho
+w کھو kho
+=گیم game
+=کرکٹ cricket
+=میچ match
+=ٹیم team
+=سوشل social
+=لنک link
+=فائل file
+=پاسورڈ password
+=اکاؤنٹ account
+=آن|لائن online
+=آف|لائن offline
+=چیک check
+=ٹیسٹ test
+=اپڈیٹ update
+=سیٹنگ setting
+=سیٹنگز settings
+=ڈاؤن|لوڈ download
+=فیچر feature
+=بٹن button
+=سکرین screen
+=بیٹری battery
+=چارج charge
+=کال call
+=وائس voice
+=نوٹ note
+=سٹوری story
+=ریپلائی reply
+=بلاک block
+=ڈیلیٹ delete
+=ایڈ add
+=سینڈ send
+=مس miss
+=ٹرائی try
+=ریڈی ready
+=فری free
+=بزی busy
+=لیٹ late
+=اوکے ok okay
+=بائے bye
+=ہیلو hello
+سر|جی sirji
+=میڈم madam
+بھائی|جان bhaijan
+باجی baji
+آپی aapi
+سنیں suniye
+ارے are aray
+اوہ oh
+واہ wah waah
+افف uff
+چھوڑیں chorein
+پہلی|بار pehlibar
+بار baar bar
+بارے bare baare
+مرتبہ martaba
+دفعہ dafa
+موقع mauqa moqa
+موقعہ moqa
+فائدہ faida fayda
+نقصان nuqsan nuksan
+فرق farq
+فیصلہ faisla
+ارادہ irada
+وعدہ wada waada
+بھروسہ bharosa
+اعتبار aitbar
+یقیناً yaqeenan
+عموماً umooman
+مثلاً maslan
+تقریباً taqreeban taqriban
+خصوصاً khususan
+عام aam
+خراب kharab
+ٹھیک|ٹھاک theek-thaak
+زبردست zabardast
+کمال kamal
+شاندار shandar
+لاجواب lajawab
+حیران hairan
+عجیب ajeeb
+سادہ sada
+مکمل mukammal
+الگ alag
+برابر barabar
+کافی kaafi kafi
+مزیدار mazedar
+میٹھا meetha
+نمک namak
+چینی cheeni
+انڈا anda
+انڈے anday ande
+مرغی murghi
+مچھلی machli
+آم aam
+سیب saib
+ناشتہ nashta
+کرسی kursi
+میز maiz
+بستر bistar
+چابی chabi
+گھڑی ghari
+دیوار deewar
+کھڑکی khirki
+باغ bagh
+دریا darya
+سمندر samandar samundar
+پہاڑ pahar
+=جنگل jungle jangal
+کتا kutta
+بلی billi
+گائے gaaye
+بکرا bakra
+گھوڑا ghora
+شیر sher
+پرندہ parinda
+بھینس bhains
+میں|نے maine mene meine menay
+اس|نے usne isne usnay
+تم|نے tumne tumnay
+ہم|نے humne hamne
+آپ|نے apne aapne
+کس|نے kisne
+جس|نے jisne
+سب|نے sabne
+انہوں|نے unhone inhone unhonay
+اس|کو usko isko
+ان|کو unko inko
+مجھ|کو mujhko
+تم|کو tumko
+ہم|کو humko
+آپ|کو apko aapko
+سب|کو sabko
+کس|کو kisko
+آپ|کا apka aapka
+آپ|کی apki aapki
+آپ|کے apke aapke
+اس|کا uska iska
+اس|کی uski iski
+اس|کے uske iske
+ان|کا unka inka
+ان|کی unki inki
+ان|کے unke inke
+کس|کا kiska
+کس|کی kiski
+کس|کے kiske
+جس|کا jiska
+جس|کی jiski
+جس|کے jiske
+اس|سے usse isse
+مجھ|سے mujhse
+تم|سے tumse
+آپ|سے apse aapse
+ان|سے unse inse
+کس|سے kisse
+السلام|علیکم assalam-o-alaikum assalam-u-alaikum asalam-o-alaikum assalamualaikum assalamoalaikum asalamualaikum assalamalaikum salamalaikum aoa
+وعلیکم|السلام walaikumassalam walaikumsalam
+جزاک|اللہ jazakallah jazakaallah
+بسم|اللہ bismillah
+استغفراللہ astaghfirullah
+پسند pasand
+خلاف khilaf
+وزیر wazir
+خارجہ kharja
+مذاکرات muzakrat
+جاری jari jaari
+شوق shauq shoq
+ذرا zara
+واپس wapas wapis
+واپسی wapsi
+فوج fauj
+گواہ gawah
+امتیاز imtiaz
+تھک thak
+بھر bhar
+سوائے siwaye
+ورنہ warna
+چونکہ chunke
+تاکہ taake taakay taki
+اگرچہ agarche
+البتہ albatta
+مثال misaal misal
+سمجھدار samajhdar
+بیوقوف bewaqoof bewakoof
+پاگل pagal paagal
+بدتمیز badtameez
+شریف shareef
+ایماندار imandar
+بہادر bahadur
+کمزور kamzor
+مضبوط mazboot
+طاقت taqat
+ہمت himmat
+صبر sabar sabr
+شکر shukar shukr
+گناہ gunah
+ثواب sawab
+جنت jannat
+جہنم jahannam
+فرشتہ farishta
+شیطان shaitan shetan
+انصاف insaf insaaf
+ظلم zulm
+قتل qatal
+سزا saza
+جرم jurm
+کوشاں koshan
+دلچسپ dilchasp
+ضد zid
+عادت aadat adat
+مرضی marzi
+پسندیدہ pasandeeda
+ناراض naraz naaraz
+راضی razi raazi
+مطمئن mutmain
+افسوس afsos
+حادثہ haadsa hadsa
+علاج ilaj ilaaj
+مریض mareez
+بخار bukhar
+کھانسی khansi
+پیٹ pait
+دانت daant
+گلا gala
+ہڈی haddi
+رویہ rawaiya
+سلوک sulook
+احترام ehtiram
+ادب adab
+تمیز tameez
+محفل mehfil
+شعر shair
+شاعر shayar
+شاعری shayari shairi
+غزل ghazal
+کہانی kahani
+قصہ qissa
+لطیفہ lateefa
+بادشاہ badshah
+ملکہ malika
+گڑیا guriya
+کھلونا khilona
+کپ cup
+چمچ chamach
+پلیٹ plate
+چولہا choolha
+آگ aag
+برف barf
+ریت rait
+پتھر pathar patthar
+لوہا loha
+سونا sona
+چاندی chandi
+زیور zewar
+انگوٹھی angoothi
+احمد ahmed ahmad
+محمد muhammad mohammad mohammed
+علی ali
+حسن hassan hasan
+حسین hussain husain hussein
+عمر umar umer omar
+عثمان usman osman
+ابراہیم ibrahim
+اسماعیل ismail
+یوسف yousuf yusuf yousaf
+عبداللہ abdullah
+عبدالرحمن abdulrehman abdurrahman
+خالد khalid
+طارق tariq
+اکرم akram
+اسلم aslam
+عمران imran
+کامران kamran
+سلمان salman
+عرفان irfan
+رضوان rizwan
+فیصل faisal
+شاہد shahid
+زاہد zahid
+وقاص waqas
+حمزہ hamza
+سعد saad
+زین zain
+عاطف atif
+آصف asif
+کاشف kashif
+ناصر nasir
+یاسر yasir
+جاوید javed javaid
+اقبال iqbal
+خان khan
+ملک malik
+شیخ sheikh shaikh
+بٹ butt
+چوہدری chaudhry chaudhary choudhary
+عائشہ ayesha aisha
+فاطمہ fatima
+خدیجہ khadija
+مریم maryam mariam
+زینب zainab
+سارہ sara sarah
+ثنا sana
+حنا hina
+صدف sadaf
+ندا nida
+اقرا iqra
+ماریہ maria
+بنگلہ|دیش bangladesh
+~بنگلہ bangla
+~دیش desh
+انڈیا india
+دبئی dubai
+راولپنڈی rawalpindi
+پشاور peshawar
+کوئٹہ quetta
+ملتان multan
+فیصل|آباد faisalabad
+پنجاب punjab
+سندھ sindh
+بلوچستان balochistan
+کشمیر kashmir
+پنجابی punjabi
+پشتو pashto
+عربی arabi
+فارسی farsi
+مسلمان musalman
+اسلام islam
+=پروگرام program
+=مسلم muslim

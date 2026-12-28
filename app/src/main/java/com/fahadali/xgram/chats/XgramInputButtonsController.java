@@ -63,6 +63,12 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
         } else if (item.getId() == R.id.btn_xgramQuickResults) {
           view.setData(item.getCharSequenceValue());
           view.getToggler().setRadioEnabled(XgramSettings.instance().quickResults(), isUpdate);
+        } else if (item.getId() == R.id.btn_xgramUrduToUrdu) {
+          view.setData(item.getCharSequenceValue());
+          view.getToggler().setRadioEnabled(XgramSettings.instance().urduToUrdu(), isUpdate);
+        } else if (item.getId() == R.id.btn_xgramUrduToRoman) {
+          view.setData(item.getCharSequenceValue());
+          view.getToggler().setRadioEnabled(XgramSettings.instance().urduToRoman(), isUpdate);
         } else if (item.getId() == R.id.btn_xgramQuickResultsHelp) {
           view.setData(item.getCharSequenceValue());
         } else if (item.getId() == R.id.btn_xgramHoldQuickSend) {
@@ -104,6 +110,16 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHoldQuickSend, R.drawable.baseline_gesture_24, R.string.XgramHoldQuickSend)
       .setStringValue(Lang.getString(R.string.XgramHoldQuickSendInfo)));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    // Urdu in Latin letters and back
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramUrduHeader));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramUrduToUrdu, 0, R.string.XgramUrduToUrdu)
+      .setStringValue(Lang.getString(R.string.XgramUrduToUrduSub)));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramUrduToRoman, 0, R.string.XgramUrduToRoman)
+      .setStringValue(Lang.getString(R.string.XgramUrduToRomanSub)));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramUrduInfo));
     // Message box size
     final int size = XgramSettings.instance().composerSize();
     items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramComposerSize));
@@ -144,6 +160,16 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     }
     if (v.getId() == R.id.btn_xgramQuickResults) {
       XgramSettings.instance().setQuickResults(adapter.toggleView(v));
+      return;
+    }
+    if (v.getId() == R.id.btn_xgramUrduToUrdu) {
+      XgramSettings.instance().setUrduToUrdu(adapter.toggleView(v));
+      XgramUrduText.prepare();
+      return;
+    }
+    if (v.getId() == R.id.btn_xgramUrduToRoman) {
+      XgramSettings.instance().setUrduToRoman(adapter.toggleView(v));
+      XgramUrduText.prepare();
       return;
     }
     if (v.getId() == R.id.btn_xgramQuickResultsHelp) {

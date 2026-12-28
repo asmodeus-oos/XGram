@@ -2039,6 +2039,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
       });
       addThemeInvalidateListener(xgramQuickResult);
+      com.fahadali.xgram.chats.XgramUrduText.prepare(); // XGram: its words, before a menu asks
       contentView.addView(xgramQuickResult);
     }
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (previewMode == PREVIEW_MODE_NONE || previewMode == PREVIEW_MODE_SEARCH) && !isInForceTouchMode()) {
@@ -13728,11 +13729,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
     boolean halfTyped = false;
     if (!isDestroyed() && inputView != null && bottomWrap != null
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
-      && com.fahadali.xgram.XgramSettings.instance().quickResults()
+      && (com.fahadali.xgram.XgramSettings.instance().quickResults() || com.fahadali.xgram.chats.XgramUrduText.isOn())
       && !inSearchMode() && !inSelectMode() // the search bar covers the message box, the selection toolbar takes the chip's row
       && !xgramPanelExpanded // nor with the panel pulled up over the chat: above the message box is the pinned message then
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
-      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
+      if (com.fahadali.xgram.XgramSettings.instance().quickResults()) {
+        result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
+      }
+      if (result == null && com.fahadali.xgram.chats.XgramUrduText.isOn()) { // XGram: Roman Urdu in Urdu, and back
+        result = com.fahadali.xgram.chats.XgramUrduText.suggest(inputView.getOutputText(false), this::xgramPostQuickResultRefresh);
+      }
       // A sum half typed ("=12*") keeps the last answer up for a moment: the next key usually makes it a sum again
       final String typed = inputView.getText().toString().trim();
       halfTyped = result == null && typed.startsWith("=") && !typed.equals(xgramQuickResultDismissed);

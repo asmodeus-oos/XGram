@@ -39,6 +39,7 @@ public final class XgramBackup {
     XgramSettings.KEY_INLINE_VIDEO, XgramSettings.KEY_VIDEO_AUTO_HIDE,
     // Lyrics in the music player (Media, links and camera): on by default, so turning it off is kept too
     XgramSettings.KEY_PLAYER_LYRICS,
+    XgramSettings.KEY_URDU_TO_URDU, XgramSettings.KEY_URDU_TO_ROMAN, // Urdu (Message box buttons)
     XgramSettings.KEY_SKIP_SILENCE, // Skip silence (Media, links and camera)
     // Foldables (Appearance > Large screens and foldables)
     XgramSettings.KEY_FOLD_HINGE_SPLIT, XgramSettings.KEY_FOLD_TABLETOP,

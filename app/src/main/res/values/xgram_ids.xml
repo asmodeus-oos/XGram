@@ -464,4 +464,7 @@
   <item type="id" name="btn_xgramSkipSilence" />
   <item type="id" name="btn_xgramMusicLinks" />
   <item type="id" name="btn_xgramTrList" />
+  <item type="id" name="btn_xgramUrduToUrdu" />
+  <item type="id" name="btn_xgramUrduToRoman" />
+  <item type="id" name="btn_xgramUrduOther" />
 </resources>
