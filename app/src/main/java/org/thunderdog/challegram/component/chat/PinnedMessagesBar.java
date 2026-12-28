@@ -275,6 +275,17 @@ public class PinnedMessagesBar extends ViewGroup implements Destroyable, Message
     setWillNotDraw(false);
   }
 
+  private boolean xgramNoBackground;
+
+  /** XGram: what it lies on (the message box's reply bar) has the colour, and in a floating box a shape of its own. */
+  public void xgramSetNoBackground () {
+    xgramNoBackground = true;
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      me.vkryl.android.ViewUtils.setBackground(this, null);
+      me.vkryl.android.ViewUtils.setBackground(recyclerView, null);
+    }
+  }
+
   private boolean ignoreAlbums;
 
   public void setIgnoreAlbums (boolean ignoreAlbums) {
@@ -305,7 +316,7 @@ public class PinnedMessagesBar extends ViewGroup implements Destroyable, Message
 
   @Override
   protected void onDraw (Canvas c) {
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+    if (xgramNoBackground || com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       return; // XGram: the Material 3 Expressive card is the background
     }
     c.drawRect(0, getRecyclerHeight(), getMeasuredWidth(), getMeasuredHeight(), Paints.fillingPaint(Theme.fillingColor()));
