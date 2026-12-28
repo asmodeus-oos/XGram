@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	확인하는 중…
 XgramAboutUpdateReady	설치 준비 완료
 XgramAboutUpdatesOff	업데이트 꺼짐
 XgramAboutVersion	버전
+XgramAccentSecond	두 번째 강조색
+XgramAccentThird	세 번째 강조색
 XgramAccountSwipe	프로필 사진을 스와이프해 계정 전환
 XgramAccountSwipeDone	계정 전환됨: %1$s
 XgramAccountSwipeNext	다음 계정으로 전환
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	휴대전화와 커버 화면의 아래쪽에 표시
 XgramBottomNavSaved	저장됨
 XgramBubbleCorner	한쪽 각
 XgramBubbleCorners	말풍선 모서리
-XgramBubbleLineAccent	강조 색상 테두리
+XgramBubbleLineIn	다른 사람 메시지의 윤곽선
+XgramBubbleLineOut	내 메시지의 윤곽선
 XgramBubbleMergedCorners	말풍선 사이의 모서리
 XgramBubbleOutline	말풍선 테두리
 XgramBubbleOwn	직접 설정
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	그룹에서 표시되는 위치
 XgramStyleBubbles	말풍선
 XgramStyleCorners	모서리
 XgramStyleCornersBetween	이어지는 메시지 사이의 모서리
-XgramStyleCornersInRow	연속
 XgramStyleDemoFirst	배경 바꿨어요?
 XgramStyleDemoSecond	멋지네요!
 XgramStyleEmoji	이모지
-XgramStyleInChannels	채널에서
-XgramStyleInChats	대화방에서
+XgramStyleLineIn	다른 사람의 메시지
+XgramStyleLineOut	내 메시지
 XgramStylePlainTimeInfo	말풍선이 없는 메시지는 끝에 조회수와 함께 시간이 표시됩니다
 XgramStyleShape	모양
 XgramStyleSizes	크기

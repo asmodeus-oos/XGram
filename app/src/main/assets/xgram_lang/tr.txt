@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Denetleniyor…
 XgramAboutUpdateReady	Yüklenmeye hazır
 XgramAboutUpdatesOff	Güncellemeler kapalı
 XgramAboutVersion	Sürüm
+XgramAccentSecond	İkinci vurgu
+XgramAccentThird	Üçüncü vurgu
 XgramAccountSwipe	Hesap değiştirmek için profil fotoğrafını kaydır
 XgramAccountSwipeDone	%1$s hesabına geçildi
 XgramAccountSwipeNext	Sonraki hesaba geç
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Telefonlarda ve kapak ekranında altta
 XgramBottomNavSaved	Kayıtlı
 XgramBubbleCorner	Köşe
 XgramBubbleCorners	Balon köşeleri
-XgramBubbleLineAccent	Vurgu renginde çerçeve
+XgramBubbleLineIn	Başkalarının mesajlarının kenarlığı
+XgramBubbleLineOut	Mesajlarınızın kenarlığı
 XgramBubbleMergedCorners	Balonlar arasındaki köşeler
 XgramBubbleOutline	Balon çerçevesi
 XgramBubbleOwn	Kendi ayarın
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Gruplardaki yerleri
 XgramStyleBubbles	Balonlar
 XgramStyleCorners	Köşeler
 XgramStyleCornersBetween	Arka arkaya gelen mesajların arasındaki köşeler
-XgramStyleCornersInRow	Art arda
 XgramStyleDemoFirst	Duvar kâğıdını mı değiştirdin?
 XgramStyleDemoSecond	Güzel olmuş!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	Kanallarda
-XgramStyleInChats	Sohbetlerde
+XgramStyleLineIn	Başkalarının mesajları
+XgramStyleLineOut	Mesajlarınız
 XgramStylePlainTimeInfo	Balonsuz mesajlarda en sonda, görüntülenme sayısıyla birlikte görünür
 XgramStyleShape	Şekil
 XgramStyleSizes	Boyutlar

@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Тексерілуде…
 XgramAboutUpdateReady	Орнатуға дайын
 XgramAboutUpdatesOff	Жаңартулар өшірулі
 XgramAboutVersion	Нұсқа
+XgramAccentSecond	Екінші екпін түсі
+XgramAccentThird	Үшінші екпін түсі
 XgramAccountSwipe	Аккаунт ауыстыру үшін профиль фотосын сырғыту
 XgramAccountSwipeDone	Қазіргі аккаунт: %1$s
 XgramAccountSwipeNext	Келесі аккаунтқа ауысу
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Телефондарда және сыртқы экра�
 XgramBottomNavSaved	Сақталған
 XgramBubbleCorner	Бұрыш
 XgramBubbleCorners	Көпіршік бұрыштары
-XgramBubbleLineAccent	Жиегі негізгі түспен
+XgramBubbleLineIn	Басқалардың хабарларының контуры
+XgramBubbleLineOut	Хабарларыңыздың контуры
 XgramBubbleMergedCorners	Көпіршіктер арасындағы бұрыштар
 XgramBubbleOutline	Көпіршік жиегі
 XgramBubbleOwn	Өзіңіздікі
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Олардың топтардағы орны
 XgramStyleBubbles	Көпіршіктер
 XgramStyleCorners	Бұрыштар
 XgramStyleCornersBetween	Қатар келген хабарламалар арасындағы бұрыштар
-XgramStyleCornersInRow	Қатар
 XgramStyleDemoFirst	Тұсқағазды өзгерттің бе?
 XgramStyleDemoSecond	Әдемі көрінеді!
 XgramStyleEmoji	Эмодзи
-XgramStyleInChannels	Арналарда
-XgramStyleInChats	Чаттарда
+XgramStyleLineIn	Басқалардың хабарлары
+XgramStyleLineOut	Сіздің хабарларыңыз
 XgramStylePlainTimeInfo	Көпіршіксіз хабарламаларда ол соңында, көрілімдермен бірге тұрады
 XgramStyleShape	Пішін
 XgramStyleSizes	Өлшемдер

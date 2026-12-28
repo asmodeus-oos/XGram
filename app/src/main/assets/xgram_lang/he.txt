@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	מתבצעת בדיקה…
 XgramAboutUpdateReady	מוכן להתקנה
 XgramAboutUpdatesOff	העדכונים כבויים
 XgramAboutVersion	גרסה
+XgramAccentSecond	צבע הדגשה שני
+XgramAccentThird	צבע הדגשה שלישי
 XgramAccountSwipe	החלפת חשבון בהחלקה על התמונה
 XgramAccountSwipeDone	החשבון הפעיל: %1$s
 XgramAccountSwipeNext	מעבר לחשבון הבא
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	בתחתית המסך בטלפונים ובמסך החי
 XgramBottomNavSaved	שמורות
 XgramBubbleCorner	פינה
 XgramBubbleCorners	פינות הבועה
-XgramBubbleLineAccent	קו מתאר בצבע ההדגשה
+XgramBubbleLineIn	קו מתאר להודעות של אחרים
+XgramBubbleLineOut	קו מתאר להודעות שלך
 XgramBubbleMergedCorners	פינות בין בועות
 XgramBubbleOutline	קו מתאר לבועה
 XgramBubbleOwn	משלך
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	היכן הן מוצגות בקבוצות
 XgramStyleBubbles	בועות
 XgramStyleCorners	פינות
 XgramStyleCornersBetween	פינות בין הודעות רצופות
-XgramStyleCornersInRow	ברצף
 XgramStyleDemoFirst	החלפת את הטפט?
 XgramStyleDemoSecond	נראה טוב!
 XgramStyleEmoji	אימוג'י
-XgramStyleInChannels	בערוצים
-XgramStyleInChats	בצ'אטים
+XgramStyleLineIn	הודעות של אחרים
+XgramStyleLineOut	ההודעות שלך
 XgramStylePlainTimeInfo	בהודעות בלי בועות היא מוצגת בסוף, עם הצפיות
 XgramStyleShape	צורה
 XgramStyleSizes	גדלים

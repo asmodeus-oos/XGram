@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Controllo…
 XgramAboutUpdateReady	Pronto da installare
 XgramAboutUpdatesOff	Aggiornamenti disattivati
 XgramAboutVersion	Versione
+XgramAccentSecond	Secondo accento
+XgramAccentThird	Terzo accento
 XgramAccountSwipe	Scorri sulla foto per cambiare account
 XgramAccountSwipeDone	Account attuale: %1$s
 XgramAccountSwipeNext	Passa all'account successivo
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	In basso su telefoni e schermo esterno
 XgramBottomNavSaved	Salvati
 XgramBubbleCorner	Angolo
 XgramBubbleCorners	Angoli delle bolle
-XgramBubbleLineAccent	Contorno nel colore principale
+XgramBubbleLineIn	Contorno dei messaggi degli altri
+XgramBubbleLineOut	Contorno dei tuoi messaggi
 XgramBubbleMergedCorners	Angoli tra le bolle
 XgramBubbleOutline	Contorno delle bolle
 XgramBubbleOwn	Personalizzata
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Dove si trovano nei gruppi
 XgramStyleBubbles	Bolle
 XgramStyleCorners	Angoli
 XgramStyleCornersBetween	Angoli tra messaggi di seguito
-XgramStyleCornersInRow	Di seguito
 XgramStyleDemoFirst	Hai cambiato lo sfondo?
 XgramStyleDemoSecond	Che bello!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	Nei canali
-XgramStyleInChats	Nelle chat
+XgramStyleLineIn	Messaggi degli altri
+XgramStyleLineOut	I tuoi messaggi
 XgramStylePlainTimeInfo	I messaggi senza bolle lo mostrano alla fine, con le visualizzazioni
 XgramStyleShape	Forma
 XgramStyleSizes	Dimensioni

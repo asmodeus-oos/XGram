@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	പരിശോധിക്കുന്നു…
 XgramAboutUpdateReady	ഇൻസ്റ്റാൾ ചെയ്യാൻ തയ്യാർ
 XgramAboutUpdatesOff	അപ്‌ഡേറ്റുകൾ ഓഫാണ്
 XgramAboutVersion	വേർഷൻ
+XgramAccentSecond	രണ്ടാമത്തെ ആക്സന്റ്
+XgramAccentThird	മൂന്നാമത്തെ ആക്സന്റ്
 XgramAccountSwipe	അക്കൗണ്ട് മാറാൻ പ്രൊഫൈൽ ഫോട്ടോ സ്വൈപ്പ് ചെയ്യുക
 XgramAccountSwipeDone	%1$s എന്നതിലേക്ക് മാറി
 XgramAccountSwipeNext	അടുത്ത അക്കൗണ്ടിലേക്ക് മാറുക
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	ഫോണുകളിലും കവർ സ്ക്ര
 XgramBottomNavSaved	സേവ്ഡ്
 XgramBubbleCorner	കോൺ
 XgramBubbleCorners	ബബിളിന്റെ കോണുകൾ
-XgramBubbleLineAccent	ആക്സന്റ് നിറത്തിൽ അരികുവര
+XgramBubbleLineIn	മറ്റുള്ളവരുടെ സന്ദേശങ്ങളുടെ ഔട്ട്‌ലൈൻ
+XgramBubbleLineOut	നിങ്ങളുടെ സന്ദേശങ്ങളുടെ ഔട്ട്‌ലൈൻ
 XgramBubbleMergedCorners	ബബിളുകൾക്കിടയിലെ കോണുകൾ
 XgramBubbleOutline	ബബിളിന്റെ അരികുവര
 XgramBubbleOwn	നിങ്ങളുടേത്
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	ഗ്രൂപ്പുകളിൽ അവയുടെ �
 XgramStyleBubbles	ബബിളുകൾ
 XgramStyleCorners	കോണുകൾ
 XgramStyleCornersBetween	തുടർച്ചയായ മെസേജുകൾക്കിടയിലെ കോണുകൾ
-XgramStyleCornersInRow	തുടർച്ചയായി
 XgramStyleDemoFirst	വാൾപേപ്പർ മാറ്റിയോ?
 XgramStyleDemoSecond	കൊള്ളാം!
 XgramStyleEmoji	ഇമോജി
-XgramStyleInChannels	ചാനലുകളിൽ
-XgramStyleInChats	ചാറ്റുകളിൽ
+XgramStyleLineIn	മറ്റുള്ളവരുടെ സന്ദേശങ്ങൾ
+XgramStyleLineOut	നിങ്ങളുടെ സന്ദേശങ്ങൾ
 XgramStylePlainTimeInfo	ബബിളില്ലാത്ത മെസേജുകളിൽ അത് അവസാനം കാണിക്കും, കണ്ടവരുടെ എണ്ണത്തിനൊപ്പം
 XgramStyleShape	ആകൃതി
 XgramStyleSizes	വലുപ്പങ്ങൾ

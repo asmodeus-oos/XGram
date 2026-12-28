@@ -347,7 +347,7 @@ private fun SwatchGrid(
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ColorSwatch(colors: List<Color>?, selected: Boolean, enabled: Boolean, size: Dp, description: String, onClick: () -> Unit) {
+internal fun ColorSwatch(colors: List<Color>?, selected: Boolean, enabled: Boolean, size: Dp, description: String, empty: Color = MaterialTheme.colorScheme.surfaceContainerHighest, onClick: () -> Unit) {
   val cs = MaterialTheme.colorScheme
   val still = remember { XgramMotion.reduce() }
   val progress by animateFloatAsState(
@@ -356,7 +356,7 @@ private fun ColorSwatch(colors: List<Color>?, selected: Boolean, enabled: Boolea
     label = "xgramNameSwatch"
   )
   val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
-  val parts = if (colors.isNullOrEmpty()) listOf(cs.surfaceContainerHighest) else colors
+  val parts = if (colors.isNullOrEmpty()) listOf(empty) else colors
   Box(
     Modifier
       .size(size)

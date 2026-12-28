@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	S'està comprovant…
 XgramAboutUpdateReady	A punt per instal·lar
 XgramAboutUpdatesOff	Actualitzacions desactivades
 XgramAboutVersion	Versió
+XgramAccentSecond	Segon accent
+XgramAccentThird	Tercer accent
 XgramAccountSwipe	Llisca sobre la foto de perfil per canviar de compte
 XgramAccountSwipeDone	S'ha canviat a %1$s
 XgramAccountSwipeNext	Canvia al compte següent
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	A la part de baix en telèfons i a la pantalla exterior
 XgramBottomNavSaved	Desats
 XgramBubbleCorner	Cantonada
 XgramBubbleCorners	Cantonades de les bombolles
-XgramBubbleLineAccent	Contorn amb el color d'èmfasi
+XgramBubbleLineIn	Contorn dels missatges dels altres
+XgramBubbleLineOut	Contorn dels teus missatges
 XgramBubbleMergedCorners	Cantonades entre bombolles
 XgramBubbleOutline	Contorn de la bombolla
 XgramBubbleOwn	Personalitzada
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	On són als grups
 XgramStyleBubbles	Bombolles
 XgramStyleCorners	Cantonades
 XgramStyleCornersBetween	Cantonades entre missatges seguits
-XgramStyleCornersInRow	Seguits
 XgramStyleDemoFirst	Que has canviat el fons?
 XgramStyleDemoSecond	Fa goig!
 XgramStyleEmoji	Emojis
-XgramStyleInChannels	Als canals
-XgramStyleInChats	Als xats
+XgramStyleLineIn	Missatges dels altres
+XgramStyleLineOut	Els teus missatges
 XgramStylePlainTimeInfo	Els missatges sense bombolla la mostren al final, amb les visualitzacions
 XgramStyleShape	Forma
 XgramStyleSizes	Mides

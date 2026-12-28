@@ -67,7 +67,7 @@ public final class XgramChatLook {
   /** In dp. */
   public static final int[] BUBBLE_RADII = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28};
 
-  private static final int VALUE_PERCENT = 0, VALUE_RADIUS = 1, VALUE_EMOJI = 2, VALUE_SHAPE = 3, VALUE_LINE = 4;
+  private static final int VALUE_PERCENT = 0, VALUE_RADIUS = 1, VALUE_EMOJI = 2, VALUE_SHAPE = 3, VALUE_LINE = 4, VALUE_LINE_COLOR = 5;
 
   /** Bubble shape: a ready shape with other corners, or another tail. */
   private static final int SHAPE_OWN = -1;
@@ -168,28 +168,27 @@ public final class XgramChatLook {
     bottomWrap.addView(tail);
     shapeRows.add(() -> tail.getToggler().setRadioEnabled(settings.bubbleTail(), true));
 
-    SettingView accent = new SettingView(context, c.tdlib());
-    addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
+    final Runnable outlineRow = addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
       @Override public int get () { return settings.bubbleLine(); }
-      @Override
-      public void set (int value) {
-        settings.setBubbleLine(value);
-        accent.setEnabledAnimated(value > 0);
-      }
+      @Override public void set (int value) { settings.setBubbleLine(value); }
     }, VALUE_LINE, rebuild);
+    // Its color on everyone else's bubbles and on yours; the outline comes on with it
+    for (int side = 0; side < 2; side++) {
+      final boolean isOutgoing = side == 1;
+      addSlider(c, bottomWrap, isOutgoing ? R.string.XgramBubbleLineOut : R.string.XgramBubbleLineIn, XgramBubbleShape.LINE_COLORS_CLASSIC, new IntSetting() {
+        @Override
+        public int get () {
+          final int color = settings.bubbleLineColor(isOutgoing);
+          return color == XgramBubbleShape.LINE_SECOND || color == XgramBubbleShape.LINE_THIRD ? XgramBubbleShape.LINE_ACCENT : color; // Expressive has more of them
+        }
 
-    accent.setId(R.id.btn_xgramBubbleLineAccent);
-    accent.setType(SettingView.TYPE_RADIO);
-    accent.setName(R.string.XgramBubbleLineAccent);
-    accent.getToggler().setRadioEnabled(settings.bubbleLineAccent(), false);
-    accent.setEnabledAnimated(settings.bubbleLine() > 0, false);
-    accent.addThemeListeners(c);
-    accent.setOnClickListener(v -> {
-      settings.setBubbleLineAccent(accent.getToggler().toggle(true));
-      rebuild.run();
-    });
-    accent.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
-    bottomWrap.addView(accent);
+        @Override
+        public void set (int value) {
+          XgramBubbleShape.pickLineColor(isOutgoing, value);
+          outlineRow.run();
+        }
+      }, VALUE_LINE_COLOR, rebuild);
+    }
 
     // The sender's avatar next to the last message of a group (Telegram, Google Messages) instead of the first
     SettingView avatar = new SettingView(context, c.tdlib());
@@ -283,6 +282,8 @@ public final class XgramChatLook {
         return value < 0 ? Lang.getString(R.string.XgramLookTheme) : Lang.getString(R.string.XgramLookDp, value);
       case VALUE_SHAPE:
         return Lang.getString(value == SHAPE_OWN ? R.string.XgramBubbleOwn : XgramBubbleShape.nameOf(value));
+      case VALUE_LINE_COLOR:
+        return Lang.getString(XgramBubbleShape.nameOfLine(value));
       case VALUE_LINE:
         if (value == 0) {
           return Lang.getString(R.string.XgramStateOff);

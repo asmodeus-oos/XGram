@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Kontrolado…
 XgramAboutUpdateReady	Preta por instalo
 XgramAboutUpdatesOff	Ĝisdatigoj malŝaltitaj
 XgramAboutVersion	Versio
+XgramAccentSecond	Dua akcento
+XgramAccentThird	Tria akcento
 XgramAccountSwipe	Ŝanĝi konton per ŝovo sur la profilbildo
 XgramAccountSwipeDone	Nun vi uzas %1$s
 XgramAccountSwipeNext	Ŝanĝi al la sekva konto
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Malsupre en telefonoj kaj sur la ekstera ekrano
 XgramBottomNavSaved	Konservitaj
 XgramBubbleCorner	Angulo
 XgramBubbleCorners	Anguloj de bobeloj
-XgramBubbleLineAccent	Konturo en la akcenta koloro
+XgramBubbleLineIn	Konturo de mesaĝoj de aliaj
+XgramBubbleLineOut	Konturo de viaj mesaĝoj
 XgramBubbleMergedCorners	Anguloj inter bobeloj
 XgramBubbleOutline	Konturo de bobelo
 XgramBubbleOwn	Propra
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Kie ili estas en grupoj
 XgramStyleBubbles	Bobeloj
 XgramStyleCorners	Anguloj
 XgramStyleCornersBetween	Anguloj inter sinsekvaj mesaĝoj
-XgramStyleCornersInRow	Sinsekve
 XgramStyleDemoFirst	Ĉu vi ŝanĝis la fonbildon?
 XgramStyleDemoSecond	Bele aspektas!
 XgramStyleEmoji	Emoĝioj
-XgramStyleInChannels	En kanaloj
-XgramStyleInChats	En babilejoj
+XgramStyleLineIn	Mesaĝoj de aliaj
+XgramStyleLineOut	Viaj mesaĝoj
 XgramStylePlainTimeInfo	Mesaĝoj sen bobeloj montras ĝin ĉe la fino, kun la vidoj
 XgramStyleShape	Formo
 XgramStyleSizes	Grandoj

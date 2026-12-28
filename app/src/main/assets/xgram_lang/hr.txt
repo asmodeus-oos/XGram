@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Provjera…
 XgramAboutUpdateReady	Spremno za instalaciju
 XgramAboutUpdatesOff	Ažuriranja su isključena
 XgramAboutVersion	Verzija
+XgramAccentSecond	Drugi naglasak
+XgramAccentThird	Treći naglasak
 XgramAccountSwipe	Povuci fotografiju profila za promjenu računa
 XgramAccountSwipeDone	Trenutačni račun: %1$s
 XgramAccountSwipeNext	Prijeđi na sljedeći račun
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Na dnu, na telefonima i vanjskom zaslonu
 XgramBottomNavSaved	Spremljeno
 XgramBubbleCorner	Kut
 XgramBubbleCorners	Kutovi oblačića
-XgramBubbleLineAccent	Obrub u boji naglaska
+XgramBubbleLineIn	Obrub tuđih poruka
+XgramBubbleLineOut	Obrub vaših poruka
 XgramBubbleMergedCorners	Kutovi između oblačića
 XgramBubbleOutline	Obrub oblačića
 XgramBubbleOwn	Vlastiti
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Gdje se nalaze u grupama
 XgramStyleBubbles	Oblačići
 XgramStyleCorners	Kutovi
 XgramStyleCornersBetween	Kutovi između uzastopnih poruka
-XgramStyleCornersInRow	U nizu
 XgramStyleDemoFirst	To je nova pozadina?
 XgramStyleDemoSecond	Izgleda odlično!
 XgramStyleEmoji	Emojiji
-XgramStyleInChannels	Na kanalima
-XgramStyleInChats	U razgovorima
+XgramStyleLineIn	Tuđe poruke
+XgramStyleLineOut	Vaše poruke
 XgramStylePlainTimeInfo	Poruke bez oblačića prikazuju ga na kraju, uz broj prikaza
 XgramStyleShape	Oblik
 XgramStyleSizes	Veličine

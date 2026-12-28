@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Ellenőrzés…
 XgramAboutUpdateReady	Telepítésre kész
 XgramAboutUpdatesOff	Frissítések kikapcsolva
 XgramAboutVersion	Verzió
+XgramAccentSecond	Második kiemelőszín
+XgramAccentThird	Harmadik kiemelőszín
 XgramAccountSwipe	Fiókváltás a profilkép húzásával
 XgramAccountSwipeDone	Átváltva erre: %1$s
 XgramAccountSwipeNext	Váltás a következő fiókra
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Alul, telefonokon és a külső kijelzőn
 XgramBottomNavSaved	Mentett
 XgramBubbleCorner	Sarok
 XgramBubbleCorners	Buborékok sarkai
-XgramBubbleLineAccent	Körvonal a kiemelőszínnel
+XgramBubbleLineIn	Mások üzeneteinek körvonala
+XgramBubbleLineOut	Az üzeneteid körvonala
 XgramBubbleMergedCorners	Buborékok közti sarkok
 XgramBubbleOutline	Buborék körvonala
 XgramBubbleOwn	Saját
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Hol legyenek a csoportokban
 XgramStyleBubbles	Buborékok
 XgramStyleCorners	Sarkok
 XgramStyleCornersBetween	Egymást követő üzenetek közti sarkok
-XgramStyleCornersInRow	Egymás után
 XgramStyleDemoFirst	Lecserélted a háttérképet?
 XgramStyleDemoSecond	Jól néz ki!
 XgramStyleEmoji	Emodzsik
-XgramStyleInChannels	Csatornákban
-XgramStyleInChats	Csevegésekben
+XgramStyleLineIn	Mások üzenetei
+XgramStyleLineOut	A te üzeneteid
 XgramStylePlainTimeInfo	A buborék nélküli üzeneteken a végén látszik, a megtekintésekkel
 XgramStyleShape	Alak
 XgramStyleSizes	Méretek

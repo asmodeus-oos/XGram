@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Перевіряємо…
 XgramAboutUpdateReady	Готово до встановлення
 XgramAboutUpdatesOff	Оновлення вимкнено
 XgramAboutVersion	Версія
+XgramAccentSecond	Другий акцент
+XgramAccentThird	Третій акцент
 XgramAccountSwipe	Змінювати акаунт свайпом по фото профілю
 XgramAccountSwipeDone	Поточний акаунт: %1$s
 XgramAccountSwipeNext	Перейти до наступного акаунта
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Унизу на телефонах і зовнішньо
 XgramBottomNavSaved	Збережене
 XgramBubbleCorner	Кут
 XgramBubbleCorners	Кути бульбашок
-XgramBubbleLineAccent	Контур акцентного кольору
+XgramBubbleLineIn	Контур чужих повідомлень
+XgramBubbleLineOut	Контур ваших повідомлень
 XgramBubbleMergedCorners	Кути між бульбашками
 XgramBubbleOutline	Контур бульбашки
 XgramBubbleOwn	Своя
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Де вони розташовані в групах
 XgramStyleBubbles	Бульбашки
 XgramStyleCorners	Кути
 XgramStyleCornersBetween	Кути між повідомленнями поспіль
-XgramStyleCornersInRow	Поспіль
 XgramStyleDemoFirst	У тебе нові шпалери?
 XgramStyleDemoSecond	Гарно!
 XgramStyleEmoji	Емодзі
-XgramStyleInChannels	У каналах
-XgramStyleInChats	У чатах
+XgramStyleLineIn	Чужі повідомлення
+XgramStyleLineOut	Ваші повідомлення
 XgramStylePlainTimeInfo	Повідомлення без бульбашок показують час у кінці, разом із переглядами
 XgramStyleShape	Форма
 XgramStyleSizes	Розміри

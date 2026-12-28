@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Tarkistetaan…
 XgramAboutUpdateReady	Valmis asennettavaksi
 XgramAboutUpdatesOff	Päivitykset pois
 XgramAboutVersion	Versio
+XgramAccentSecond	Toinen korostusväri
+XgramAccentThird	Kolmas korostusväri
 XgramAccountSwipe	Vaihda tiliä pyyhkäisemällä kuvaa
 XgramAccountSwipeDone	Tili vaihdettu: %1$s
 XgramAccountSwipeNext	Vaihda seuraavaan tiliin
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Alareunassa puhelimissa ja kansinäytöllä
 XgramBottomNavSaved	Tallennetut
 XgramBubbleCorner	Kulma
 XgramBubbleCorners	Kuplien kulmat
-XgramBubbleLineAccent	Ääriviiva korostusvärillä
+XgramBubbleLineIn	Muiden viestien ääriviiva
+XgramBubbleLineOut	Omien viestien ääriviiva
 XgramBubbleMergedCorners	Kulmat kuplien välissä
 XgramBubbleOutline	Kuplan ääriviiva
 XgramBubbleOwn	Oma
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Missä ne ovat ryhmissä
 XgramStyleBubbles	Kuplat
 XgramStyleCorners	Kulmat
 XgramStyleCornersBetween	Kulmat peräkkäisten viestien välissä
-XgramStyleCornersInRow	Peräkkäin
 XgramStyleDemoFirst	Vaihdoitko taustakuvan?
 XgramStyleDemoSecond	Hyvältä näyttää!
 XgramStyleEmoji	Emojit
-XgramStyleInChannels	Kanavissa
-XgramStyleInChats	Keskusteluissa
+XgramStyleLineIn	Muiden viestit
+XgramStyleLineOut	Omat viestit
 XgramStylePlainTimeInfo	Ilman kuplia se näkyy viestin lopussa näyttökertojen kanssa
 XgramStyleShape	Muoto
 XgramStyleSizes	Koot

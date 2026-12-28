@@ -225,8 +225,6 @@
   <string name="XgramStyleTime">Time</string>
   <string name="XgramAvatarTint">Avatars in your theme\'s colors</string>
   <string name="XgramAvatarTintSub">Like themed app icons on Android</string>
-  <string name="XgramStyleInChats">In chats</string>
-  <string name="XgramStyleInChannels">In channels</string>
   <string name="XgramStylePlainTimeInfo">Messages without bubbles show it at the end, with the views</string>
   <string name="XgramTextSize">Text size</string>
   <!-- Sizes: what each slider is for -->
@@ -236,8 +234,9 @@
   <!-- Bubbles -->
   <string name="XgramStyleCorners">Corners</string>
   <string name="XgramStyleShape">Shape</string>
-  <string name="XgramStyleCornersInRow">In a row</string>
   <string name="XgramStyleAccentLine">Accent color</string>
+  <string name="XgramStyleLineIn">Other people\'s messages</string>
+  <string name="XgramStyleLineOut">Your messages</string>
   <string name="XgramStyleCornersBetween">Corners between messages in a row</string>
   <!-- Avatars -->
   <string name="XgramStyleAvatarsInfo">Where they are in groups</string>
@@ -280,7 +279,10 @@
   <string name="XgramBubbleMergedCorners">Corners between bubbles</string>
   <string name="XgramBubbleTail">Bubble tail</string>
   <string name="XgramBubbleOutline">Bubble outline</string>
-  <string name="XgramBubbleLineAccent">Outline in accent color</string>
+  <string name="XgramBubbleLineIn">Outline of other people\'s messages</string>
+  <string name="XgramBubbleLineOut">Outline of your messages</string>
+  <string name="XgramAccentSecond">Second accent</string>
+  <string name="XgramAccentThird">Third accent</string>
   <string name="XgramAvatarAtLast">Avatar next to the last message</string>
   <string name="XgramAvatarInline">Avatar next to the name, in the bubble</string>
   <string name="XgramLockButton">Lock button in the chat list</string>

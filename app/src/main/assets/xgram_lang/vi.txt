@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Đang kiểm tra…
 XgramAboutUpdateReady	Sẵn sàng cài đặt
 XgramAboutUpdatesOff	Đã tắt cập nhật
 XgramAboutVersion	Phiên bản
+XgramAccentSecond	Màu nhấn thứ hai
+XgramAccentThird	Màu nhấn thứ ba
 XgramAccountSwipe	Vuốt ảnh đại diện để đổi tài khoản
 XgramAccountSwipeDone	Đã chuyển sang %1$s
 XgramAccountSwipeNext	Chuyển sang tài khoản sau
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Ở cuối màn hình trên điện thoại và màn hì
 XgramBottomNavSaved	Đã lưu
 XgramBubbleCorner	Góc
 XgramBubbleCorners	Góc bong bóng
-XgramBubbleLineAccent	Viền bằng màu nhấn
+XgramBubbleLineIn	Đường viền tin nhắn của người khác
+XgramBubbleLineOut	Đường viền tin nhắn của bạn
 XgramBubbleMergedCorners	Góc giữa các bong bóng
 XgramBubbleOutline	Viền bong bóng
 XgramBubbleOwn	Tùy chỉnh
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Vị trí trong nhóm
 XgramStyleBubbles	Bong bóng
 XgramStyleCorners	Góc bo
 XgramStyleCornersBetween	Góc giữa các tin nhắn liên tiếp
-XgramStyleCornersInRow	Liên tiếp
 XgramStyleDemoFirst	Bạn đổi hình nền à?
 XgramStyleDemoSecond	Trông đẹp đấy!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	Trong kênh
-XgramStyleInChats	Trong chat
+XgramStyleLineIn	Tin nhắn của người khác
+XgramStyleLineOut	Tin nhắn của bạn
 XgramStylePlainTimeInfo	Tin nhắn không có bong bóng hiện giờ ở cuối, cùng số lượt xem
 XgramStyleShape	Hình dạng
 XgramStyleSizes	Kích thước

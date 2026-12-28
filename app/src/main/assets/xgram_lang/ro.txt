@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Se verifică…
 XgramAboutUpdateReady	Gata de instalare
 XgramAboutUpdatesOff	Actualizări dezactivate
 XgramAboutVersion	Versiune
+XgramAccentSecond	Al doilea accent
+XgramAccentThird	Al treilea accent
 XgramAccountSwipe	Glisează pe fotografia de profil ca să schimbi contul
 XgramAccountSwipeDone	Cont activ: %1$s
 XgramAccountSwipeNext	Treci la contul următor
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Jos, pe telefoane și pe ecranul exterior
 XgramBottomNavSaved	Salvate
 XgramBubbleCorner	Colț
 XgramBubbleCorners	Colțurile baloanelor
-XgramBubbleLineAccent	Contur în culoarea de accent
+XgramBubbleLineIn	Conturul mesajelor altora
+XgramBubbleLineOut	Conturul mesajelor tale
 XgramBubbleMergedCorners	Colțurile dintre baloane
 XgramBubbleOutline	Conturul balonului
 XgramBubbleOwn	Personalizat
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Unde apar în grupuri
 XgramStyleBubbles	Baloane
 XgramStyleCorners	Colțuri
 XgramStyleCornersBetween	Colțurile dintre mesajele consecutive
-XgramStyleCornersInRow	La rând
 XgramStyleDemoFirst	Ai schimbat fundalul?
 XgramStyleDemoSecond	Arată bine!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	În canale
-XgramStyleInChats	În conversații
+XgramStyleLineIn	Mesajele altora
+XgramStyleLineOut	Mesajele tale
 XgramStylePlainTimeInfo	Mesajele fără baloane o arată la sfârșit, lângă vizualizări
 XgramStyleShape	Formă
 XgramStyleSizes	Dimensiuni

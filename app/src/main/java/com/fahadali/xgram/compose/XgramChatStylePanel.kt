@@ -30,6 +30,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -47,7 +48,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -80,6 +80,8 @@ import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -91,6 +93,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -123,6 +126,7 @@ import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramBubbleShape
 import com.fahadali.xgram.appearance.XgramChatLook
+import com.fahadali.xgram.compose.pages.ColorSwatch
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.AvatarShapeStrip
 import com.fahadali.xgram.compose.ui.ConnectedButtons
@@ -173,8 +177,15 @@ class XgramChatStylePanel(
     const val BUBBLES = 2
     const val AVATARS = 3
     const val TIME = 4
+    // Where the bubbles' card opens (Settings' search)
+    const val BUBBLES_OUTLINE = 5
+    const val BUBBLES_MORE = 6
 
-    private const val CARD = 288f
+    private const val PART_SHAPE = 0
+    private const val PART_OUTLINE = 1
+    private const val PART_MORE = 2
+
+    private const val CARD = 304f
     /** What is over and under the card: the bars, the toolbar, their gaps and a little of the chat. */
     private const val AROUND = 250f
     private const val BAR = 64f
@@ -191,7 +202,9 @@ class XgramChatStylePanel(
     Tool(TIME, R.drawable.baseline_access_time_24, R.string.XgramStyleTime)
   )
 
-  private var tool by mutableIntStateOf(if (isOneChat) WALLPAPER else startTool)
+  private var tool by mutableIntStateOf(if (isOneChat) WALLPAPER else if (startTool > TIME) BUBBLES else startTool)
+  /** What the bubbles' card shows. */
+  private var part by mutableIntStateOf(if (startTool == BUBBLES_OUTLINE) PART_OUTLINE else if (startTool == BUBBLES_MORE) PART_MORE else PART_SHAPE)
   /** The settings were changed elsewhere (Reset in the menu). */
   private var version by mutableIntStateOf(0)
   private var tiles by mutableStateOf<List<TGBackground>>(emptyList())
@@ -547,7 +560,7 @@ class XgramChatStylePanel(
   @Composable
   private fun Stops(
     name: String, @DrawableRes icon: Int, count: Int, get: () -> Int, text: (Int) -> String,
-    modifier: Modifier = Modifier, fullName: String = name, version: Int = this.version, onPick: (Int) -> Unit
+    modifier: Modifier = Modifier, version: Int = this.version, onPick: (Int) -> Unit
   ) {
     val view = LocalView.current
     var at by remember(version) { mutableIntStateOf(get()) }
@@ -559,7 +572,7 @@ class XgramChatStylePanel(
       }
       ThickSlider(
         key = name.hashCode(), value = position, range = 0f..(count - 1).toFloat(), isCentered = false, height = 28.dp, iconRes = icon,
-        modifier = Modifier.fillMaxWidth().semantics { stateDescription = text(at) }, label = fullName
+        modifier = Modifier.fillMaxWidth().semantics { stateDescription = text(at) }, label = name
       ) { value, isDone ->
         val index = value.roundToInt().coerceIn(0, count - 1)
         position = if (isDone) index.toFloat() else value
@@ -574,8 +587,56 @@ class XgramChatStylePanel(
 
   // The bubbles
 
+  /** Their shape, the line around them, and where they are: one at a time, each with room. */
   @Composable
   private fun Bubbles() {
+    val view = LocalView.current
+    val motion = MaterialTheme.motionScheme
+    Column(Modifier.fillMaxSize().padding(top = 10.dp)) {
+      ConnectedButtons(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        intArrayOf(PART_SHAPE, PART_OUTLINE, PART_MORE).forEach {
+          ToggleButton(
+            checked = part == it,
+            onCheckedChange = { _ ->
+              if (part != it) {
+                part = it
+                XgramHaptics.segmentTick(view)
+              }
+            },
+            modifier = Modifier.semantics { role = Role.Tab },
+            contentPadding = PaddingValues(horizontal = 6.dp),
+            colors = ToggleButtonDefaults.colors(containerColor = tileColor), // the card has the other one's
+            shapes = when (it) {
+              PART_SHAPE -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+              PART_OUTLINE -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+              else -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+            }
+          ) {
+            Text(s(when (it) {
+              PART_SHAPE -> R.string.XgramStyleShape
+              PART_OUTLINE -> R.string.XgramEditorStyleOutline
+              else -> R.string.XgramSelMore
+            }), maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+      AnimatedContent(
+        targetState = part,
+        modifier = Modifier.fillMaxWidth().weight(1f),
+        transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
+        label = "xgramBubblePart"
+      ) { shown ->
+        when (shown) {
+          PART_SHAPE -> BubbleShapes()
+          PART_OUTLINE -> BubbleOutline()
+          else -> BubblePlaces()
+        }
+      }
+    }
+  }
+
+  @Composable
+  private fun BubbleShapes() {
     val settings = XgramSettings.instance()
     var picked by remember(version) { mutableIntStateOf(XgramBubbleShape.picked()) }
     var corners by remember { mutableIntStateOf(0) }
@@ -583,113 +644,165 @@ class XgramChatStylePanel(
       picked = XgramBubbleShape.picked()
       onBubble()
     }
-    Column(Modifier.fillMaxSize().padding(top = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
+    Column(Modifier.fillMaxSize().padding(top = 8.dp, bottom = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
       ShapeStrip(picked) {
         XgramBubbleShape.pick(it)
         version++ // the corners, and whether there is a tail, are the shape's
         onBubble()
       }
       val radii = XgramChatLook.BUBBLE_RADII
-      Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-        Stops(
-          s(R.string.XgramStyleCorners), 0, radii.size, { radii.indexOfClosest(XgramBubbleShape.radius().roundToInt()) }, { XgramChatLook.radiusText(radii[it]) },
-          Modifier.weight(1f)
-        ) {
-          settings.setBubbleRadius(radii[it])
-          corners++ // the ones between messages follow in some shapes
-          onShape()
-        }
-        Stops(
-          s(R.string.XgramStyleCornersInRow), 0, radii.size, { radii.indexOfClosest(XgramBubbleShape.merged().roundToInt()) }, { XgramChatLook.radiusText(radii[it]) },
-          Modifier.weight(1f), fullName = s(R.string.XgramStyleCornersBetween), version = version * 1000 + corners
-        ) {
-          settings.setBubbleMergeRadius(radii[it])
-          onShape()
-        }
+      Stops(
+        s(R.string.XgramStyleCorners), 0, radii.size, { radii.indexOfClosest(XgramBubbleShape.radius().roundToInt()) }, { XgramChatLook.radiusText(radii[it]) },
+        Modifier.padding(horizontal = 20.dp)
+      ) {
+        settings.setBubbleRadius(radii[it])
+        corners++ // the ones between messages follow in some shapes
+        onShape()
       }
+      Stops(
+        s(R.string.XgramStyleCornersBetween), 0, radii.size, { radii.indexOfClosest(XgramBubbleShape.merged().roundToInt()) }, { XgramChatLook.radiusText(radii[it]) },
+        Modifier.padding(horizontal = 20.dp), version = version * 1000 + corners
+      ) {
+        settings.setBubbleMergeRadius(radii[it])
+        onShape()
+      }
+    }
+  }
+
+  @Composable
+  private fun BubbleOutline() {
+    val settings = XgramSettings.instance()
+    Column(Modifier.fillMaxSize().padding(top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
       val lines = XgramBubbleShape.LINES
-      var hasLine by remember(version) { mutableStateOf(settings.bubbleLine() > 0) }
-      Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Bottom) {
-        Stops(
-          s(R.string.XgramBubbleOutline), 0, lines.size, { lines.indexOfClosest(settings.bubbleLine()) }, { XgramChatLook.lineText(lines[it]) },
-          Modifier.weight(1f)
-        ) {
-          settings.setBubbleLine(lines[it])
-          hasLine = lines[it] > 0
-          onBubble()
-        }
-        // In the middle of the slider beside it: a chip takes more height than that for a finger
-        Box(Modifier.height(40.dp), contentAlignment = Alignment.Center) {
-          Chip(R.string.XgramStyleAccentLine, { settings.bubbleLineAccent() }, Modifier.widthIn(max = 160.dp).wrapContentHeight(unbounded = true), isEnabled = hasLine) {
-            settings.setBubbleLineAccent(it)
-            onBubble()
-          }
-        }
+      Stops(
+        s(R.string.XgramBubbleOutline), 0, lines.size, { lines.indexOfClosest(settings.bubbleLine()) }, { XgramChatLook.lineText(lines[it]) },
+        Modifier.padding(horizontal = 20.dp)
+      ) {
+        settings.setBubbleLine(lines[it])
+        onBubble()
       }
-      Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Chip(R.string.XgramBubbleTailed, { settings.bubbleTail() }) {
-          settings.setBubbleTail(it)
-          onShape()
-        }
-        Chip(R.string.XgramStyleInChats, { inChats }) {
-          inChats = it
-          host.onPreviewBubbles(it)
-        }
-        Chip(R.string.XgramStyleInChannels, { inChannels }) {
-          inChannels = it
-          host.onPreviewBubbles(it)
+      LineColors(R.string.XgramStyleLineIn, false)
+      LineColors(R.string.XgramStyleLineOut, true)
+    }
+  }
+
+  /** The outline's colors, for your messages or everyone else's; the picked one's name is beside the title. */
+  @Composable
+  private fun LineColors(@StringRes title: Int, isOutgoing: Boolean) {
+    val view = LocalView.current
+    val scheme = MaterialTheme.colorScheme
+    var picked by remember(version) { mutableIntStateOf(XgramSettings.instance().bubbleLineColor(isOutgoing)) }
+    val colors = XgramBubbleShape.LINE_COLORS
+    Column(Modifier.fillMaxWidth()) {
+      Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(s(title), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(s(XgramBubbleShape.nameOfLine(picked)), style = MaterialTheme.typography.labelLarge, color = scheme.primary)
+      }
+      val scroll = rememberScrollState()
+      ScrollToPicked(scroll, colors.indexOf(picked), 40f + 8f)
+      Row(Modifier.fillMaxWidth().horizontalScroll(scroll).padding(start = 20.dp, end = 20.dp, top = 6.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        colors.forEach { color ->
+          key(color) {
+            val shown = when (color) {
+              XgramBubbleShape.LINE_NONE -> null
+              XgramBubbleShape.LINE_PLAIN -> listOf(scheme.onSurface.copy(alpha = .3f).compositeOver(tileColor))
+              else -> listOf(Color(XgramBubbleShape.lineColor(color, isOutgoing, 0)))
+            }
+            ColorSwatch(shown, picked == color, true, 40.dp, s(XgramBubbleShape.nameOfLine(color)), tileColor) {
+              if (picked != color) {
+                val wasOff = XgramSettings.instance().bubbleLine() == 0
+                picked = color
+                XgramHaptics.segmentTick(view)
+                XgramBubbleShape.pickLineColor(isOutgoing, color)
+                if (wasOff) {
+                  version++ // the outline came on
+                }
+                onBubble()
+              }
+            }
+          }
         }
       }
     }
   }
 
-  /** The ready shapes, each as two messages in a row; the picked one's name is beside the title, as on the avatars' card. */
+  /** A row that is longer than the card opens where the picked one shows. [step]: how far apart they are, in dp. */
+  @Composable
+  private fun ScrollToPicked(scroll: ScrollState, index: Int, step: Float) {
+    val density = LocalDensity.current.density
+    LaunchedEffect(Unit) {
+      if (index > 2) {
+        scroll.scrollTo(((index - 2) * step * density).roundToInt())
+      }
+    }
+  }
+
+  @Composable
+  private fun BubblePlaces() {
+    val settings = XgramSettings.instance()
+    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 10.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+      SwitchLine(R.string.XgramBubbleTail, 0, 52, { settings.bubbleTail() }) {
+        settings.setBubbleTail(it)
+        onBubble()
+      }
+      SwitchLine(R.string.XgramBubblesChats, 0, 52, { inChats }) {
+        inChats = it
+        host.onPreviewBubbles(it)
+      }
+      SwitchLine(R.string.XgramBubblesChannels, 0, 52, { inChannels }) {
+        inChannels = it
+        host.onPreviewBubbles(it)
+      }
+    }
+  }
+
+  /** The ready shapes, each as two messages in a row with its name; the row scrolls. */
   @Composable
   private fun ShapeStrip(picked: Int, onPick: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
-      Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(s(R.string.XgramStyleShape), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        Text(s(XgramBubbleShape.nameOf(picked)), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-      }
-      Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        XgramBubbleShape.ALL.forEach { shape ->
-          key(shape) { ShapeTile(shape, picked == shape, Modifier.weight(1f)) { onPick(shape) } }
-        }
+    val scroll = rememberScrollState()
+    ScrollToPicked(scroll, XgramBubbleShape.ALL.indexOf(picked), 88f + 8f)
+    Row(Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = 16.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      XgramBubbleShape.ALL.forEach { shape ->
+        key(shape) { ShapeTile(shape, picked == shape) { onPick(shape) } }
       }
     }
   }
 
   /** As the tile of an avatar shape: rounder when it is picked, less round under a finger. */
   @Composable
-  private fun ShapeTile(shape: Int, isPicked: Boolean, modifier: Modifier, onPick: () -> Unit) {
+  private fun ShapeTile(shape: Int, isPicked: Boolean, onPick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val view = LocalView.current
     val source = remember { MutableInteractionSource() }
     val isPressed by source.collectIsPressedAsState()
-    val corner by animateDpAsState(if (isPressed) 10.dp else if (isPicked) 22.dp else 14.dp, motion.fastSpatialSpec(), label = "xgramBubbleCorner")
-    val container by animateColorAsState(if (isPicked) scheme.primaryContainer else scheme.surfaceContainerHighest, motion.fastEffectsSpec(), label = "xgramBubbleTile")
+    val corner by animateDpAsState(if (isPressed) 12.dp else if (isPicked) 28.dp else 18.dp, motion.fastSpatialSpec(), label = "xgramBubbleCorner")
+    val container by animateColorAsState(if (isPicked) scheme.primaryContainer else tileColor, motion.fastEffectsSpec(), label = "xgramBubbleTile")
     val content by animateColorAsState(if (isPicked) scheme.onPrimaryContainer else scheme.primary, motion.fastEffectsSpec(), label = "xgramBubbleShape")
-    val name = s(XgramBubbleShape.nameOf(shape))
+    val text by animateColorAsState(if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramBubbleName")
     val path = remember { Path() }
     val rect = remember { RectF() }
     val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
-    Box(
-      modifier
-        .height(58.dp)
+    val words = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
+    Column(
+      Modifier
+        .width(88.dp)
         .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
         .background(container)
         .selectable(isPicked, source, ripple(), role = Role.RadioButton) {
           XgramHaptics.segmentTick(view)
           onPick()
         }
-        .semantics { contentDescription = name },
-      contentAlignment = Alignment.Center
+        .padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 7.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-      Canvas(Modifier.fillMaxWidth().height(38.dp)) {
+      Canvas(Modifier.fillMaxWidth().height(60.dp)) {
         paint.color = content.toArgb()
-        XgramBubbleShape.drawSample(drawContext.canvas.nativeCanvas, shape, size.width, size.height, path, rect, paint)
+        words.color = container.toArgb()
+        XgramBubbleShape.drawSample(drawContext.canvas.nativeCanvas, shape, size.width, size.height, path, rect, paint, words)
       }
+      Text(s(XgramBubbleShape.nameOf(shape)), style = MaterialTheme.typography.labelMedium, color = text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
   }
 
@@ -697,28 +810,6 @@ class XgramChatStylePanel(
   private fun onBubble() {
     host.onPreviewBubbles(true)
     host.onStyleChanged(false)
-  }
-
-  @Composable
-  private fun Chip(@StringRes name: Int, get: () -> Boolean, modifier: Modifier = Modifier, isEnabled: Boolean = true, onChange: (Boolean) -> Unit) {
-    val view = LocalView.current
-    var isOn by remember(version) { mutableStateOf(get()) }
-    FilterChip(
-      selected = isOn,
-      onClick = {
-        isOn = !isOn
-        XgramHaptics.toggle(view, isOn)
-        onChange(isOn)
-      },
-      modifier = modifier,
-      enabled = isEnabled,
-      label = { Text(s(name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-      leadingIcon = if (isOn) {
-        { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-      } else {
-        null
-      }
-    )
   }
 
   /** A switch and what it does; [info] 0: the name says it. */
@@ -774,7 +865,7 @@ class XgramChatStylePanel(
             },
             modifier = Modifier.semantics { role = Role.RadioButton },
             contentPadding = PaddingValues(horizontal = 6.dp),
-            colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest), // the card has the other one's
+            colors = ToggleButtonDefaults.colors(containerColor = tileColor), // the card has the other one's
             shapes = when (it) {
               AT_FIRST -> ButtonGroupDefaults.connectedLeadingButtonShapes()
               AT_LAST -> ButtonGroupDefaults.connectedMiddleButtonShapes()
@@ -837,6 +928,14 @@ internal fun chatStyle(context: Context, tdlib: Tdlib, tool: Int): MessagesContr
 }
 
 private val TILE = RoundedCornerShape(24.dp)
+
+/** What is picked from on the card. The card has the highest container on the black theme already: a step over it there. */
+private val tileColor: Color
+  @Composable @ReadOnlyComposable get() {
+    val scheme = MaterialTheme.colorScheme
+    val card = menuContainerColor
+    return if (card == scheme.surfaceContainerHighest) scheme.onSurface.copy(alpha = .1f).compositeOver(card) else scheme.surfaceContainerHighest
+  }
 
 private const val AT_FIRST = 0
 private const val AT_LAST = 1

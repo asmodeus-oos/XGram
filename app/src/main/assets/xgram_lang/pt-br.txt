@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Verificando…
 XgramAboutUpdateReady	Pronto para instalar
 XgramAboutUpdatesOff	Atualizações desativadas
 XgramAboutVersion	Versão
+XgramAccentSecond	Segundo destaque
+XgramAccentThird	Terceiro destaque
 XgramAccountSwipe	Deslizar a foto de perfil para trocar de conta
 XgramAccountSwipeDone	Agora em %1$s
 XgramAccountSwipeNext	Ir para a próxima conta
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Na parte de baixo em telefones e na tela externa
 XgramBottomNavSaved	Salvas
 XgramBubbleCorner	Canto
 XgramBubbleCorners	Cantos dos balões
-XgramBubbleLineAccent	Contorno na cor de destaque
+XgramBubbleLineIn	Contorno das mensagens de outros
+XgramBubbleLineOut	Contorno das suas mensagens
 XgramBubbleMergedCorners	Cantos entre balões
 XgramBubbleOutline	Contorno do balão
 XgramBubbleOwn	Personalizado
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Onde ficam em grupos
 XgramStyleBubbles	Balões
 XgramStyleCorners	Cantos
 XgramStyleCornersBetween	Cantos entre mensagens seguidas
-XgramStyleCornersInRow	Seguidas
 XgramStyleDemoFirst	Você mudou o papel de parede?
 XgramStyleDemoSecond	Ficou ótimo!
 XgramStyleEmoji	Emojis
-XgramStyleInChannels	Em canais
-XgramStyleInChats	Em chats
+XgramStyleLineIn	Mensagens de outros
+XgramStyleLineOut	Suas mensagens
 XgramStylePlainTimeInfo	Mensagens sem balão mostram o horário no fim, com as visualizações
 XgramStyleShape	Forma
 XgramStyleSizes	Tamanhos

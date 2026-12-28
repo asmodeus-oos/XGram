@@ -2371,12 +2371,12 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       }
       final float xgramLine = useCircleBubble() ? 0f : com.fahadali.xgram.appearance.XgramBubbleShape.line();
       if (xgramLine > 0f) {
-        // XGram: a line along the bubble's edge, over a photo that reaches it. In the text's color, only fainter: a
-        // theme's own outline color is often the one of its background, where nobody would see it. Or in the accent color.
-        final int xgramLineColor = com.fahadali.xgram.XgramSettings.instance().bubbleLineAccent() ?
-          com.fahadali.xgram.appearance.XgramBubbleShape.accent(isOutgoingBubble()) : ColorUtils.alphaColor(.22f, getTextColor());
-        synchronized (bubblePath) {
-          c.drawPath(xgramLinePath, Paints.getProgressPaint(xgramLineColor, Screen.dpf(xgramLine)));
+        // XGram: a line along the bubble's edge, over a photo that reaches it
+        final int xgramLineColor = com.fahadali.xgram.appearance.XgramBubbleShape.lineColor(isOutgoingBubble(), getTextColor());
+        if (xgramLineColor != 0) {
+          synchronized (bubblePath) {
+            c.drawPath(xgramLinePath, Paints.getProgressPaint(xgramLineColor, Screen.dpf(xgramLine)));
+          }
         }
       }
     }

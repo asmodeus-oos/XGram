@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Праверка…
 XgramAboutUpdateReady	Гатова да ўсталявання
 XgramAboutUpdatesOff	Абнаўленні выключаны
 XgramAboutVersion	Версія
+XgramAccentSecond	Другі акцэнт
+XgramAccentThird	Трэці акцэнт
 XgramAccountSwipe	Свайп па фота профілю мяняе ўліковы запіс
 XgramAccountSwipeDone	Цяпер вы ва ўліковым запісе %1$s
 XgramAccountSwipeNext	Наступны ўліковы запіс
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Унізе на тэлефонах і знешнім э�
 XgramBottomNavSaved	Захаваныя
 XgramBubbleCorner	Вугал
 XgramBubbleCorners	Вуглы бурбалак
-XgramBubbleLineAccent	Контур колеру акцэнту
+XgramBubbleLineIn	Контур паведамленняў іншых
+XgramBubbleLineOut	Контур вашых паведамленняў
 XgramBubbleMergedCorners	Вуглы паміж бурбалкамі
 XgramBubbleOutline	Контур бурбалкі
 XgramBubbleOwn	Свая
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Дзе яны ў групах
 XgramStyleBubbles	Бурбалкі
 XgramStyleCorners	Вуглы
 XgramStyleCornersBetween	Вуглы паміж паведамленнямі запар
-XgramStyleCornersInRow	Запар
 XgramStyleDemoFirst	Гэта новыя шпалеры?
 XgramStyleDemoSecond	Выглядае добра!
 XgramStyleEmoji	Эмодзі
-XgramStyleInChannels	У каналах
-XgramStyleInChats	У чатах
+XgramStyleLineIn	Паведамленні іншых
+XgramStyleLineOut	Вашы паведамленні
 XgramStylePlainTimeInfo	У паведамленнях без бурбалак час стаіць у канцы, разам з праглядамі
 XgramStyleShape	Форма
 XgramStyleSizes	Памеры

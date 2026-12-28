@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	சரிபார்க்கிறது…
 XgramAboutUpdateReady	இன்ஸ்டால் செய்யத் தயார்
 XgramAboutUpdatesOff	அப்டேட்கள் ஆஃப்
 XgramAboutVersion	பதிப்பு
+XgramAccentSecond	இரண்டாவது அழுத்த நிறம்
+XgramAccentThird	மூன்றாவது அழுத்த நிறம்
 XgramAccountSwipe	கணக்கை மாற்ற புரொஃபைல் ஃபோட்டோவில் ஸ்வைப் செய்
 XgramAccountSwipeDone	%1$s கணக்கிற்கு மாறிவிட்டீர்கள்
 XgramAccountSwipeNext	அடுத்த கணக்கிற்கு மாறு
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	ஃபோன்களிலும் கவர் ஸ்
 XgramBottomNavSaved	சேமித்தவை
 XgramBubbleCorner	மூலை
 XgramBubbleCorners	பபிள் மூலைகள்
-XgramBubbleLineAccent	முதன்மை நிறத்தில் விளிம்புக் கோடு
+XgramBubbleLineIn	பிறர் செய்திகளின் வெளிக்கோடு
+XgramBubbleLineOut	உங்கள் செய்திகளின் வெளிக்கோடு
 XgramBubbleMergedCorners	பபிள்களுக்கு இடையே மூலைகள்
 XgramBubbleOutline	பபிளின் விளிம்புக் கோடு
 XgramBubbleOwn	உங்களுடையது
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	குழுக்களில் அவை எங்க�
 XgramStyleBubbles	பபிள்கள்
 XgramStyleCorners	மூலைகள்
 XgramStyleCornersBetween	தொடர்ச்சியான செய்திகளுக்கு இடையே மூலைகள்
-XgramStyleCornersInRow	தொடர்ச்சியாக
 XgramStyleDemoFirst	வால்பேப்பர் மாத்தினீங்களா?
 XgramStyleDemoSecond	நல்லா இருக்கு!
 XgramStyleEmoji	எமோஜி
-XgramStyleInChannels	சேனல்களில்
-XgramStyleInChats	அரட்டைகளில்
+XgramStyleLineIn	பிறர் செய்திகள்
+XgramStyleLineOut	உங்கள் செய்திகள்
 XgramStylePlainTimeInfo	பபிள் இல்லாத செய்திகளில் இது கடைசியில், பார்வைகளுடன் தெரியும்
 XgramStyleShape	வடிவம்
 XgramStyleSizes	அளவுகள்

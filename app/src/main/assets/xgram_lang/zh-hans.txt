@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	正在检查…
 XgramAboutUpdateReady	可以安装
 XgramAboutUpdatesOff	更新已关闭
 XgramAboutVersion	版本
+XgramAccentSecond	第二强调色
+XgramAccentThird	第三强调色
 XgramAccountSwipe	滑动头像切换账号
 XgramAccountSwipeDone	已切换到 %1$s
 XgramAccountSwipeNext	切换到下一个账号
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	在手机和外屏上显示于底部
 XgramBottomNavSaved	收藏夹
 XgramBubbleCorner	单角
 XgramBubbleCorners	气泡圆角
-XgramBubbleLineAccent	用强调色描边
+XgramBubbleLineIn	他人消息的轮廓
+XgramBubbleLineOut	你的消息的轮廓
 XgramBubbleMergedCorners	气泡之间的圆角
 XgramBubbleOutline	气泡描边
 XgramBubbleOwn	自定义
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	在群组中的显示位置
 XgramStyleBubbles	气泡
 XgramStyleCorners	圆角
 XgramStyleCornersBetween	连续消息之间的圆角
-XgramStyleCornersInRow	连续
 XgramStyleDemoFirst	你换壁纸了？
 XgramStyleDemoSecond	真好看！
 XgramStyleEmoji	表情
-XgramStyleInChannels	在频道中
-XgramStyleInChats	在聊天中
+XgramStyleLineIn	他人的消息
+XgramStyleLineOut	你的消息
 XgramStylePlainTimeInfo	不带气泡的消息会在末尾显示时间和浏览次数
 XgramStyleShape	形状
 XgramStyleSizes	大小

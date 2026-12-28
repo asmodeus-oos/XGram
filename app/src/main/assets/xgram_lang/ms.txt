@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Menyemak…
 XgramAboutUpdateReady	Sedia untuk dipasang
 XgramAboutUpdatesOff	Kemas kini dimatikan
 XgramAboutVersion	Versi
+XgramAccentSecond	Aksen kedua
+XgramAccentThird	Aksen ketiga
 XgramAccountSwipe	Leret foto profil untuk tukar akaun
 XgramAccountSwipeDone	Sudah bertukar ke %1$s
 XgramAccountSwipeNext	Tukar ke akaun seterusnya
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Di bawah pada telefon dan skrin luar
 XgramBottomNavSaved	Tersimpan
 XgramBubbleCorner	Penjuru
 XgramBubbleCorners	Penjuru gelembung
-XgramBubbleLineAccent	Garis luar dalam warna aksen
+XgramBubbleLineIn	Garis luar mesej orang lain
+XgramBubbleLineOut	Garis luar mesej anda
 XgramBubbleMergedCorners	Penjuru antara gelembung
 XgramBubbleOutline	Garis luar gelembung
 XgramBubbleOwn	Tersendiri
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Kedudukannya dalam kumpulan
 XgramStyleBubbles	Gelembung
 XgramStyleCorners	Penjuru
 XgramStyleCornersBetween	Penjuru antara mesej berturut-turut
-XgramStyleCornersInRow	Berturutan
 XgramStyleDemoFirst	Awak tukar kertas dinding ke?
 XgramStyleDemoSecond	Nampak cantik!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	Dalam saluran
-XgramStyleInChats	Dalam sembang
+XgramStyleLineIn	Mesej orang lain
+XgramStyleLineOut	Mesej anda
 XgramStylePlainTimeInfo	Mesej tanpa gelembung menunjukkannya di hujung, bersama tontonan
 XgramStyleShape	Bentuk
 XgramStyleSizes	Saiz

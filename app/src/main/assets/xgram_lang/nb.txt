@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Sjekker…
 XgramAboutUpdateReady	Klar til å installeres
 XgramAboutUpdatesOff	Oppdateringer er av
 XgramAboutVersion	Versjon
+XgramAccentSecond	Andre aksentfarge
+XgramAccentThird	Tredje aksentfarge
 XgramAccountSwipe	Sveip på profilbildet for å bytte konto
 XgramAccountSwipeDone	Byttet til %1$s
 XgramAccountSwipeNext	Bytt til neste konto
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Nederst på telefoner og på ytterskjermen
 XgramBottomNavSaved	Lagret
 XgramBubbleCorner	Hjørne
 XgramBubbleCorners	Hjørner på bobler
-XgramBubbleLineAccent	Omriss i aksentfargen
+XgramBubbleLineIn	Omriss rundt andres meldinger
+XgramBubbleLineOut	Omriss rundt dine meldinger
 XgramBubbleMergedCorners	Hjørner mellom bobler
 XgramBubbleOutline	Omriss rundt boblen
 XgramBubbleOwn	Egen
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Hvor de står i grupper
 XgramStyleBubbles	Bobler
 XgramStyleCorners	Hjørner
 XgramStyleCornersBetween	Hjørner mellom meldinger på rad
-XgramStyleCornersInRow	På rad
 XgramStyleDemoFirst	Har du byttet bakgrunn?
 XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	I kanaler
-XgramStyleInChats	I chatter
+XgramStyleLineIn	Andres meldinger
+XgramStyleLineOut	Dine meldinger
 XgramStylePlainTimeInfo	Meldinger uten bobler viser det på slutten, sammen med visningene
 XgramStyleShape	Form
 XgramStyleSizes	Størrelser

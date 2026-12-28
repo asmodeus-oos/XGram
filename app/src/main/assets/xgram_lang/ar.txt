@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	جارٍ التحقق…
 XgramAboutUpdateReady	جاهز للتثبيت
 XgramAboutUpdatesOff	التحديثات معطّلة
 XgramAboutVersion	الإصدار
+XgramAccentSecond	لون مميز ثانٍ
+XgramAccentThird	لون مميز ثالث
 XgramAccountSwipe	السحب على الصورة الشخصية لتبديل الحساب
 XgramAccountSwipeDone	تم التبديل إلى %1$s
 XgramAccountSwipeNext	التبديل إلى الحساب التالي
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	في الأسفل على الهواتف والشاشة �
 XgramBottomNavSaved	المحفوظة
 XgramBubbleCorner	زاوية
 XgramBubbleCorners	زوايا الفقاعات
-XgramBubbleLineAccent	إطار بلون التمييز
+XgramBubbleLineIn	إطار رسائل الآخرين
+XgramBubbleLineOut	إطار رسائلك
 XgramBubbleMergedCorners	الزوايا بين الفقاعات
 XgramBubbleOutline	إطار الفقاعة
 XgramBubbleOwn	من اختيارك
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	مكانها في المجموعات
 XgramStyleBubbles	الفقاعات
 XgramStyleCorners	الزوايا
 XgramStyleCornersBetween	الزوايا بين الرسائل المتتالية
-XgramStyleCornersInRow	متتالية
 XgramStyleDemoFirst	هل غيّرت الخلفية؟
 XgramStyleDemoSecond	تبدو رائعة!
 XgramStyleEmoji	الرموز التعبيرية
-XgramStyleInChannels	في القنوات
-XgramStyleInChats	في المحادثات
+XgramStyleLineIn	رسائل الآخرين
+XgramStyleLineOut	رسائلك
 XgramStylePlainTimeInfo	الرسائل دون فقاعات تعرضه في نهايتها، مع المشاهدات
 XgramStyleShape	الشكل
 XgramStyleSizes	الأحجام

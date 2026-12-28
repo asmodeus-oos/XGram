@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Comprobando…
 XgramAboutUpdateReady	Lista para instalar
 XgramAboutUpdatesOff	Actualizaciones desactivadas
 XgramAboutVersion	Versión
+XgramAccentSecond	Segundo acento
+XgramAccentThird	Tercer acento
 XgramAccountSwipe	Deslizar la foto de perfil para cambiar de cuenta
 XgramAccountSwipeDone	Cuenta actual: %1$s
 XgramAccountSwipeNext	Cambiar a la cuenta siguiente
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Abajo, en teléfonos y en la pantalla exterior
 XgramBottomNavSaved	Guardados
 XgramBubbleCorner	Esquina
 XgramBubbleCorners	Esquinas de las burbujas
-XgramBubbleLineAccent	Contorno con el color de acento
+XgramBubbleLineIn	Contorno de los mensajes de otros
+XgramBubbleLineOut	Contorno de tus mensajes
 XgramBubbleMergedCorners	Esquinas entre burbujas
 XgramBubbleOutline	Contorno de la burbuja
 XgramBubbleOwn	Personalizada
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Dónde están en los grupos
 XgramStyleBubbles	Burbujas
 XgramStyleCorners	Esquinas
 XgramStyleCornersBetween	Esquinas entre mensajes seguidos
-XgramStyleCornersInRow	Seguidos
 XgramStyleDemoFirst	¿Cambiaste el fondo?
 XgramStyleDemoSecond	¡Se ve bien!
 XgramStyleEmoji	Emojis
-XgramStyleInChannels	En canales
-XgramStyleInChats	En chats
+XgramStyleLineIn	Mensajes de otros
+XgramStyleLineOut	Tus mensajes
 XgramStylePlainTimeInfo	Los mensajes sin burbuja la muestran al final, con las vistas
 XgramStyleShape	Forma
 XgramStyleSizes	Tamaños

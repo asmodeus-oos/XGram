@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Kontrollerar…
 XgramAboutUpdateReady	Redo att installeras
 XgramAboutUpdatesOff	Uppdateringar av
 XgramAboutVersion	Version
+XgramAccentSecond	Andra accentfärgen
+XgramAccentThird	Tredje accentfärgen
 XgramAccountSwipe	Svep på profilbilden för att byta konto
 XgramAccountSwipeDone	Bytte till %1$s
 XgramAccountSwipeNext	Byt till nästa konto
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Längst ned på telefoner och den yttre skärmen
 XgramBottomNavSaved	Sparat
 XgramBubbleCorner	Hörn
 XgramBubbleCorners	Bubblornas hörn
-XgramBubbleLineAccent	Kontur i accentfärgen
+XgramBubbleLineIn	Kontur runt andras meddelanden
+XgramBubbleLineOut	Kontur runt dina meddelanden
 XgramBubbleMergedCorners	Hörn mellan bubblor
 XgramBubbleOutline	Kontur runt bubblan
 XgramBubbleOwn	Egen
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Var de finns i grupper
 XgramStyleBubbles	Bubblor
 XgramStyleCorners	Hörn
 XgramStyleCornersBetween	Hörn mellan meddelanden i följd
-XgramStyleCornersInRow	I följd
 XgramStyleDemoFirst	Har du bytt bakgrund?
 XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emojier
-XgramStyleInChannels	I kanaler
-XgramStyleInChats	I chattar
+XgramStyleLineIn	Andras meddelanden
+XgramStyleLineOut	Dina meddelanden
 XgramStylePlainTimeInfo	Meddelanden utan bubblor visar den i slutet, med visningarna
 XgramStyleShape	Form
 XgramStyleSizes	Storlekar

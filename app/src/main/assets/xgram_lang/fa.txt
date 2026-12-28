@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	در حال بررسی…
 XgramAboutUpdateReady	آمادهٔ نصب
 XgramAboutUpdatesOff	به‌روزرسانی‌ها خاموش است
 XgramAboutVersion	نسخه
+XgramAccentSecond	رنگ تأکیدی دوم
+XgramAccentThird	رنگ تأکیدی سوم
 XgramAccountSwipe	تعویض حساب با کشیدن عکس نمایه
 XgramAccountSwipeDone	حساب فعال: %1$s
 XgramAccountSwipeNext	رفتن به حساب بعدی
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	پایین صفحه در گوشی و صفحهٔ بیرو
 XgramBottomNavSaved	ذخیره‌شده
 XgramBubbleCorner	گوشه
 XgramBubbleCorners	گوشه‌های حباب
-XgramBubbleLineAccent	خط دور با رنگ تأکیدی
+XgramBubbleLineIn	دورخط پیام‌های دیگران
+XgramBubbleLineOut	دورخط پیام‌های شما
 XgramBubbleMergedCorners	گوشه‌های بین حباب‌ها
 XgramBubbleOutline	خط دور حباب
 XgramBubbleOwn	دلخواه
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	جای آن‌ها در گروه‌ها
 XgramStyleBubbles	حباب‌ها
 XgramStyleCorners	گوشه‌ها
 XgramStyleCornersBetween	گوشه‌های بین پیام‌های پشت سر هم
-XgramStyleCornersInRow	پشت سر هم
 XgramStyleDemoFirst	کاغذدیواری را عوض کردی؟
 XgramStyleDemoSecond	قشنگ شده!
 XgramStyleEmoji	ایموجی
-XgramStyleInChannels	در کانال‌ها
-XgramStyleInChats	در گفتگوها
+XgramStyleLineIn	پیام‌های دیگران
+XgramStyleLineOut	پیام‌های شما
 XgramStylePlainTimeInfo	پیام‌های بدون حباب آن را در انتها، همراه بازدیدها، نشان می‌دهند
 XgramStyleShape	شکل
 XgramStyleSizes	اندازه‌ها

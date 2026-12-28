@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Проверка…
 XgramAboutUpdateReady	Готово к установке
 XgramAboutUpdatesOff	Обновления выключены
 XgramAboutVersion	Версия
+XgramAccentSecond	Второй акцент
+XgramAccentThird	Третий акцент
 XgramAccountSwipe	Менять аккаунт свайпом по фото
 XgramAccountSwipeDone	Открыт аккаунт %1$s
 XgramAccountSwipeNext	Перейти к следующему аккаунту
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Внизу на телефонах и на внешне�
 XgramBottomNavSaved	Избранное
 XgramBubbleCorner	Угол
 XgramBubbleCorners	Углы блоков
-XgramBubbleLineAccent	Контур основного цвета
+XgramBubbleLineIn	Контур чужих сообщений
+XgramBubbleLineOut	Контур ваших сообщений
 XgramBubbleMergedCorners	Углы между блоками
 XgramBubbleOutline	Контур блока
 XgramBubbleOwn	Своя
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Где они в группах
 XgramStyleBubbles	Блоки
 XgramStyleCorners	Углы
 XgramStyleCornersBetween	Углы между сообщениями подряд
-XgramStyleCornersInRow	Подряд
 XgramStyleDemoFirst	У тебя новые обои?
 XgramStyleDemoSecond	Красота!
 XgramStyleEmoji	Эмодзи
-XgramStyleInChannels	В каналах
-XgramStyleInChats	В чатах
+XgramStyleLineIn	Чужие сообщения
+XgramStyleLineOut	Ваши сообщения
 XgramStylePlainTimeInfo	В сообщениях без блоков оно в конце, вместе с просмотрами
 XgramStyleShape	Форма
 XgramStyleSizes	Размеры

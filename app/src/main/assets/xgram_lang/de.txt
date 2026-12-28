@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Wird geprüft…
 XgramAboutUpdateReady	Bereit zur Installation
 XgramAboutUpdatesOff	Updates aus
 XgramAboutVersion	Version
+XgramAccentSecond	Zweiter Akzent
+XgramAccentThird	Dritter Akzent
 XgramAccountSwipe	Zum Kontowechsel über das Profilbild wischen
 XgramAccountSwipeDone	Zu %1$s gewechselt
 XgramAccountSwipeNext	Zum nächsten Konto wechseln
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Unten auf Handys und dem Außendisplay
 XgramBottomNavSaved	Gespeichertes
 XgramBubbleCorner	Ecke
 XgramBubbleCorners	Ecken der Sprechblasen
-XgramBubbleLineAccent	Umriss in der Akzentfarbe
+XgramBubbleLineIn	Kontur der Nachrichten anderer
+XgramBubbleLineOut	Kontur deiner Nachrichten
 XgramBubbleMergedCorners	Ecken zwischen Sprechblasen
 XgramBubbleOutline	Umriss der Sprechblase
 XgramBubbleOwn	Eigene
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Wo sie in Gruppen sitzen
 XgramStyleBubbles	Sprechblasen
 XgramStyleCorners	Ecken
 XgramStyleCornersBetween	Ecken zwischen aufeinanderfolgenden Nachrichten
-XgramStyleCornersInRow	In Folge
 XgramStyleDemoFirst	Hast du den Hintergrund geändert?
 XgramStyleDemoSecond	Sieht gut aus!
 XgramStyleEmoji	Emojis
-XgramStyleInChannels	In Kanälen
-XgramStyleInChats	In Chats
+XgramStyleLineIn	Nachrichten anderer
+XgramStyleLineOut	Deine Nachrichten
 XgramStylePlainTimeInfo	Nachrichten ohne Sprechblase zeigen sie am Ende, bei den Aufrufen
 XgramStyleShape	Form
 XgramStyleSizes	Größen

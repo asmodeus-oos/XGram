@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Kontroluje sa…
 XgramAboutUpdateReady	Pripravené na inštaláciu
 XgramAboutUpdatesOff	Aktualizácie sú vypnuté
 XgramAboutVersion	Verzia
+XgramAccentSecond	Druhý akcent
+XgramAccentThird	Tretí akcent
 XgramAccountSwipe	Prepínať účty potiahnutím po fotke
 XgramAccountSwipeDone	Prepnuté na účet %1$s
 XgramAccountSwipeNext	Prepnúť na ďalší účet
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Dole v telefónoch a na vonkajšom displeji
 XgramBottomNavSaved	Uložené
 XgramBubbleCorner	Roh
 XgramBubbleCorners	Rohy bublín
-XgramBubbleLineAccent	Obrys vo farbe zvýraznenia
+XgramBubbleLineIn	Obrys správ ostatných
+XgramBubbleLineOut	Obrys vašich správ
 XgramBubbleMergedCorners	Rohy medzi bublinami
 XgramBubbleOutline	Obrys bubliny
 XgramBubbleOwn	Vlastný
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Kde sú v skupinách
 XgramStyleBubbles	Bubliny
 XgramStyleCorners	Rohy
 XgramStyleCornersBetween	Rohy medzi správami za sebou
-XgramStyleCornersInRow	Za sebou
 XgramStyleDemoFirst	Máš novú tapetu?
 XgramStyleDemoSecond	Vyzerá skvele!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	V kanáloch
-XgramStyleInChats	V chatoch
+XgramStyleLineIn	Správy ostatných
+XgramStyleLineOut	Vaše správy
 XgramStylePlainTimeInfo	Správy bez bublín ho zobrazia na konci spolu s počtom zobrazení
 XgramStyleShape	Tvar
 XgramStyleSizes	Veľkosti

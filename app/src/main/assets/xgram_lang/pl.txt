@@ -12,6 +12,8 @@ XgramAboutUpdateChecking	Sprawdzanie…
 XgramAboutUpdateReady	Gotowe do instalacji
 XgramAboutUpdatesOff	Aktualizacje wyłączone
 XgramAboutVersion	Wersja
+XgramAccentSecond	Drugi akcent
+XgramAccentThird	Trzeci akcent
 XgramAccountSwipe	Przesuń zdjęcie profilowe, by zmienić konto
 XgramAccountSwipeDone	Przełączono na: %1$s
 XgramAccountSwipeNext	Przełącz na następne konto
@@ -686,7 +688,8 @@ XgramBottomNavOptionSub	Na dole, w telefonach i na ekranie zewnętrznym
 XgramBottomNavSaved	Zapisane
 XgramBubbleCorner	Róg
 XgramBubbleCorners	Rogi dymków
-XgramBubbleLineAccent	Obrys w kolorze akcentu
+XgramBubbleLineIn	Obrys wiadomości innych osób
+XgramBubbleLineOut	Obrys Twoich wiadomości
 XgramBubbleMergedCorners	Rogi między dymkami
 XgramBubbleOutline	Obrys dymka
 XgramBubbleOwn	Własny
@@ -4302,12 +4305,11 @@ XgramStyleAvatarsInfo	Gdzie są w grupach
 XgramStyleBubbles	Dymki
 XgramStyleCorners	Rogi
 XgramStyleCornersBetween	Rogi między wiadomościami w serii
-XgramStyleCornersInRow	W serii
 XgramStyleDemoFirst	To nowa tapeta?
 XgramStyleDemoSecond	Dobrze wygląda!
 XgramStyleEmoji	Emoji
-XgramStyleInChannels	W kanałach
-XgramStyleInChats	W czatach
+XgramStyleLineIn	Wiadomości innych osób
+XgramStyleLineOut	Twoje wiadomości
 XgramStylePlainTimeInfo	Wiadomości bez dymków pokazują ją na końcu, przy wyświetleniach
 XgramStyleShape	Kształt
 XgramStyleSizes	Rozmiary

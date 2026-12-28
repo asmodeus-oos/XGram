@@ -20,6 +20,7 @@ import android.graphics.drawable.Drawable;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import com.fahadali.xgram.XgramSettings;
 
@@ -29,6 +30,8 @@ import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.DrawAlgorithms;
 import org.thunderdog.challegram.tool.Screen;
+
+import me.vkryl.core.ColorUtils;
 
 /**
  * The shape of message bubbles (Chat style > Bubbles): six ready ones, each with its corners, how softly these run into
@@ -65,6 +68,23 @@ public final class XgramBubbleShape {
 
   /** The outline's widths, in tenths of a dp; 0: none. */
   public static final int[] LINES = {0, 5, 10, 15, 20, 25, 30};
+  /** The width the outline comes on with when its color is picked first. */
+  public static final int LINE_START = 10;
+
+  // The outline's color. Saved in the settings: new ones go to the end
+  public static final int LINE_PLAIN = 0, LINE_NONE = 1, LINE_ACCENT = 2, LINE_SECOND = 3, LINE_THIRD = 4,
+    LINE_RED = 5, LINE_ORANGE = 6, LINE_YELLOW = 7, LINE_GREEN = 8, LINE_CYAN = 9, LINE_BLUE = 10, LINE_VIOLET = 11, LINE_PINK = 12;
+
+  /** In the order they are offered. */
+  public static final int[] LINE_COLORS = {
+    LINE_NONE, LINE_PLAIN, LINE_ACCENT, LINE_SECOND, LINE_THIRD,
+    LINE_RED, LINE_ORANGE, LINE_YELLOW, LINE_GREEN, LINE_CYAN, LINE_BLUE, LINE_VIOLET, LINE_PINK
+  };
+  /** The same in the classic look, whose themes have one accent. */
+  public static final int[] LINE_COLORS_CLASSIC = {
+    LINE_NONE, LINE_PLAIN, LINE_ACCENT,
+    LINE_RED, LINE_ORANGE, LINE_YELLOW, LINE_GREEN, LINE_CYAN, LINE_BLUE, LINE_VIOLET, LINE_PINK
+  };
 
   public static int current () {
     final int shape = XgramSettings.instance().bubbleShape();
@@ -162,8 +182,8 @@ public final class XgramBubbleShape {
    * Two messages in a row as bubbles of {@code shape}, in the middle of {@code width} and as tall as {@code height}.
    * On the UI thread; the path and the rect are the caller's, for use over and over.
    */
-  public static void drawSample (Canvas c, int shape, float width, float height, Path path, RectF rect, Paint paint) {
-    final float dp = Screen.dpf(1f), first = 34f * dp, gap = (shape == PILL ? 3f : 2f) * dp, last = 52f * dp, wide = 72f * dp;
+  public static void drawSample (Canvas c, int shape, float width, float height, Path path, RectF rect, Paint paint, Paint text) {
+    final float dp = Screen.dpf(1f), first = 36f * dp, gap = (shape == PILL ? 3f : 2f) * dp, last = 52f * dp, wide = 84f * dp;
     final float scale = height / (first + gap + last);
     final float r = RADIUS[shape] * dp, merged = MERGED[shape] * dp, end = LAST[shape] < 0f ? r : LAST[shape] * dp;
     final int save = c.save();
@@ -173,13 +193,23 @@ public final class XgramBubbleShape {
     c.translate((width - wide * scale) / 2f, 0f);
     c.scale(scale, scale);
     path.reset();
-    rect.set(16f * dp, 0f, wide, first);
+    rect.set(0f, 0f, wide, first);
     build(path, rect, r, r, merged, r, SMOOTH[shape], NO_TAIL);
     c.drawPath(path, paint);
     path.reset();
-    rect.set(0f, first + gap, wide, first + gap + last);
+    final float narrow = 14f * dp, line = 5f * dp;
+    rect.set(narrow, first + gap, wide, first + gap + last);
     build(path, rect, r, merged, end, r, SMOOTH[shape], shape == TAIL ? TAIL_RIGHT : NO_TAIL);
     c.drawPath(path, paint);
+    // The words
+    rect.set(17f * dp, (first - line) / 2f, wide - 24f * dp, (first + line) / 2f);
+    c.drawRoundRect(rect, line / 2f, line / 2f, text);
+    rect.offsetTo(narrow + 17f * dp, first + gap + 17f * dp);
+    rect.right = wide - 17f * dp;
+    c.drawRoundRect(rect, line / 2f, line / 2f, text);
+    rect.offset(0f, 13f * dp);
+    rect.right = wide - 34f * dp;
+    c.drawRoundRect(rect, line / 2f, line / 2f, text);
     c.restoreToCount(save);
   }
 
@@ -244,9 +274,86 @@ public final class XgramBubbleShape {
     return XgramSettings.instance().bubbleLine() / 10f;
   }
 
-  /** The outline in the accent color: the one of the line beside a reply, which is made to be seen on each bubble. */
-  public static int accent (boolean isOutgoing) {
-    return Theme.getColor(isOutgoing ? ColorId.bubbleOut_chatVerticalLine : ColorId.messageVerticalLine);
+  /**
+   * The outline's color on your bubbles or on the others; 0: none there. {@link #LINE_PLAIN} is the text's, only fainter: a
+   * theme's own outline color is often the one of its background, where nobody would see it.
+   */
+  public static int lineColor (boolean isOutgoing, int textColor) {
+    return lineColor(XgramSettings.instance().bubbleLineColor(isOutgoing), isOutgoing, textColor);
+  }
+
+  public static int lineColor (int color, boolean isOutgoing, int textColor) {
+    switch (color) {
+      case LINE_NONE:
+        return 0;
+      case LINE_SECOND:
+      case LINE_THIRD:
+        if (XgramExpressive.isEnabled()) {
+          return XgramExpressive.color(color == LINE_SECOND ? XgramExpressive.SECONDARY : XgramExpressive.TERTIARY);
+        }
+        // the classic look has one accent
+      case LINE_ACCENT:
+        // the line beside a reply, which is made to be seen on each bubble
+        return Theme.getColor(isOutgoing ? ColorId.bubbleOut_chatVerticalLine : ColorId.messageVerticalLine);
+      case LINE_RED:
+        return Theme.getColor(ColorId.nameRed);
+      case LINE_ORANGE:
+        return Theme.getColor(ColorId.nameOrange);
+      case LINE_YELLOW:
+        return Theme.getColor(ColorId.nameYellow);
+      case LINE_GREEN:
+        return Theme.getColor(ColorId.nameGreen);
+      case LINE_CYAN:
+        return Theme.getColor(ColorId.nameCyan);
+      case LINE_BLUE:
+        return Theme.getColor(ColorId.nameBlue);
+      case LINE_VIOLET:
+        return Theme.getColor(ColorId.nameViolet);
+      case LINE_PINK:
+        return Theme.getColor(ColorId.namePink);
+      default:
+        return ColorUtils.alphaColor(.22f, textColor);
+    }
+  }
+
+  public static @StringRes int nameOfLine (int color) {
+    switch (color) {
+      case LINE_NONE:
+        return R.string.XgramNone;
+      case LINE_ACCENT:
+        return R.string.XgramStyleAccentLine;
+      case LINE_SECOND:
+        return R.string.XgramAccentSecond;
+      case LINE_THIRD:
+        return R.string.XgramAccentThird;
+      case LINE_RED:
+        return R.string.XgramColorRed;
+      case LINE_ORANGE:
+        return R.string.XgramColorOrange;
+      case LINE_YELLOW:
+        return R.string.XgramColorYellow;
+      case LINE_GREEN:
+        return R.string.XgramColorGreen;
+      case LINE_CYAN:
+        return R.string.XgramColorCyan;
+      case LINE_BLUE:
+        return R.string.XgramColorBlue;
+      case LINE_VIOLET:
+        return R.string.XgramColorViolet;
+      case LINE_PINK:
+        return R.string.XgramColorPink;
+      default:
+        return R.string.XgramNavBarStyleStandard;
+    }
+  }
+
+  /** Picks the color; an outline that is off comes on with it. */
+  public static void pickLineColor (boolean isOutgoing, int color) {
+    final XgramSettings settings = XgramSettings.instance();
+    settings.setBubbleLineColor(isOutgoing, color);
+    if (color != LINE_NONE && settings.bubbleLine() == 0) {
+      settings.setBubbleLine(LINE_START);
+    }
   }
 
   /** Changes with everything about the shape that the corners alone don't tell. */
