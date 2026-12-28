@@ -53,6 +53,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -122,7 +125,16 @@ internal fun MessageBoxPreview() {
           Text("\u2764\uFE0F", style = MaterialTheme.typography.titleMedium, maxLines = 1)
         }
       }
-      Composer(isTyping, hasHint = true) { isTyping = !isTyping }
+      // The bar behind the box, over the picture's own margins; gone with Floating message box
+      val bar by animateFloatAsState(if (settings.floatingBox()) 0f else 1f, motion.defaultEffectsSpec(), label = "xgramBar")
+      val surface = MaterialTheme.colorScheme.surface
+      Box(Modifier.drawBehind {
+        val side = 10.dp.toPx()
+        drawRect(surface, Offset(-side, -5.dp.toPx()), Size(size.width + side * 2f, size.height + 5.dp.toPx() + side), alpha = bar)
+      }) {
+        Box(Modifier.matchParentSize().from(R.id.btn_xgramFloatingBox))
+        Composer(isTyping, hasHint = true) { isTyping = !isTyping }
+      }
       Appear(isTyping) { Keyboard() }
     }
   }

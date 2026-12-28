@@ -888,16 +888,66 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   /** The list lies under the message box's views in this chat (always then, see-through or not), so it can go on below it. */
   private boolean xgramListBelowBox () {
-    return previewMode == PREVIEW_MODE_NONE && !isInForceTouchMode() && com.fahadali.xgram.appearance.XgramFrost.isAvailable();
+    return previewMode == PREVIEW_MODE_NONE && !isInForceTouchMode();
   }
 
   private boolean xgramBoxFrosted () {
-    return xgramListBelowBox() && com.fahadali.xgram.XgramSettings.instance().frostedBars();
+    return xgramListBelowBox() && com.fahadali.xgram.appearance.XgramFrost.isAvailable() && com.fahadali.xgram.XgramSettings.instance().frostedBars();
+  }
+
+  // Floating message box (Message box and sending, both looks): the list goes on under the box in the same way, and the box
+  // is only its field and buttons, without the bar behind them (com.fahadali.xgram.chats.XgramFloatingBox).
+
+  /** The bar isn't drawn now. It is while something stands above the field in it: a search, what is being dictated. */
+  private boolean xgramIsBoxFloating () {
+    if (xgramUnderBox <= 0 || inputView == null || !com.fahadali.xgram.XgramSettings.instance().floatingBox()) {
+      return false;
+    }
+    for (int i = 0; i < bottomWrap.getChildCount(); i++) {
+      final View child = bottomWrap.getChildAt(i);
+      if (child == inputView) {
+        return true;
+      }
+      if (child.getVisibility() == View.VISIBLE) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  /** Where what is under the field (the emoji panel, a bot's keyboard) starts in the box, or its end without any. */
+  private float xgramBelowFieldTop () {
+    float top = bottomWrap.getHeight();
+    for (int i = bottomWrap.indexOfChild(inputView) + 1; i < bottomWrap.getChildCount(); i++) {
+      final View child = bottomWrap.getChildAt(i);
+      if (child.getVisibility() == View.VISIBLE && child.getHeight() > 0) {
+        top = Math.min(top, child.getTop() + child.getTranslationY());
+      }
+    }
+    return top;
+  }
+
+  private boolean xgramBoxFloated;
+
+  private void xgramSyncFloating () {
+    final boolean floating = xgramIsBoxFloating();
+    if (xgramBoxFloated != floating) {
+      xgramBoxFloated = floating;
+      bottomWrap.invalidate();
+      inputView.invalidate();
+      if (replyBarView != null) {
+        replyBarView.invalidate();
+      }
+      if (bottomShadowView != null) {
+        bottomShadowView.setAlpha(floating ? 0f : 1f); // classic: the line over the bar
+      }
+      xgramSyncReplyBarAlpha();
+    }
   }
 
   private int xgramUnderBoxRoom () {
     // The row, what is under it, and a few more lines of text: a taller box shows the chat's background further down
-    return xgramBoxFrosted() ? Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()) + xgramBarInsetWithoutIme() + Screen.dp(72f) : 0;
+    return xgramBoxFrosted() || (xgramListBelowBox() && com.fahadali.xgram.XgramSettings.instance().floatingBox()) ? Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()) + xgramBarInsetWithoutIme() + Screen.dp(72f) : 0;
   }
 
   private boolean xgramSetUnderBox (int px) {
@@ -916,21 +966,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (bottomSpace != null) {
       bottomSpace.setAlpha(xgramUnderBox > 0 ? 0f : 1f); // the row's background covers its place
     }
+    if (bottomWrap != null) {
+      xgramSyncFloating();
+    }
     xgramSyncReplyBarAlpha();
   }
 
   /** The reply bar waits behind the message box, which shows it when it is see-through. */
   private void xgramSyncReplyBarAlpha () {
     if (replyBarView != null) {
-      final float alpha = xgramUnderBox > 0 && getReplyOffset() <= 0f ? 0f : 1f;
+      final float offset = getReplyOffset();
+      // Without the bar in front of it, it comes in over the field's own edge
+      final float alpha = xgramUnderBox > 0 && offset <= 0f ? 0f : xgramBoxFloated ? MathUtils.clamp(offset / (float) Screen.dp(24f)) : 1f;
       if (replyBarView.getAlpha() != alpha) {
         replyBarView.setAlpha(alpha);
       }
     }
   }
 
-  /** The message box's surface: solid, or with Frosted bars on what is behind it. */
-  private static final class XgramBoxBackground extends android.graphics.drawable.Drawable {
+  /** The message box's surface: solid, or with Frosted bars on what is behind it; a floating box only has it under a panel. */
+  private final class XgramBoxBackground extends android.graphics.drawable.Drawable {
     private final com.fahadali.xgram.appearance.XgramFrost.Panel frost;
     private final android.graphics.RectF rect = new android.graphics.RectF();
     private final android.graphics.Path path = new android.graphics.Path();
@@ -941,8 +996,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     @Override
     public void draw (@NonNull Canvas c) {
-      final int color = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE);
+      final boolean classic = !com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+      if (classic && xgramUnderBox <= 0) {
+        return; // its views have the colour themselves
+      }
+      final int color = classic ? Theme.fillingColor() : com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE);
       rect.set(getBounds());
+      if (xgramIsBoxFloating()) {
+        rect.top = Math.max(rect.top, xgramBelowFieldTop());
+        if (rect.top >= rect.bottom) {
+          frost.rest();
+          return;
+        }
+      }
       path.rewind();
       path.addRect(rect, android.graphics.Path.Direction.CW);
       if (!frost.draw(c, path, rect, color)) {
@@ -1090,6 +1156,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       protected void onLayout (boolean changed, int l, int t, int r, int b) {
         super.onLayout(changed, l, t, r, b);
         updateButtonsY();
+        xgramSyncFloating();
       }
 
       @Override
@@ -1144,8 +1211,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
         inputView.setBackground(new XgramInputFieldBackground()); // XGram: Material 3 Expressive input field
         addThemeInvalidateListener(inputView);
         inputView.xgramSetM3Composer(); // bodyLarge, centred line, 16dp end gap, primary cursor
-      } else
-      ViewSupport.setThemedBackground(inputView, ColorId.filling, this);
+      } else {
+        inputView.setBackground(new XgramClassicBoxPart(true)); // XGram: Telegram X's plain colour, or the floating box's card
+        addThemeInvalidateListener(inputView);
+      }
       inputView.setHighlightColor(Theme.fillingTextSelectionColor());
       addThemeHighlightColorListener(inputView, ColorId.textSelectionHighlight);
       bindLocaleChanger(inputView.setController(this));
@@ -1175,12 +1244,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
           public float fieldEndPx () {
             return xgramFieldEndPx();
           }
+
+          @Override
+          public boolean isFloating () {
+            return xgramIsBoxFloating();
+          }
         }));
         int blockInset = com.fahadali.xgram.appearance.XgramM3Chat.composerBlockEndInset();
         replyBarView.setPadding(Lang.rtl() ? blockInset : 0, 0, Lang.rtl() ? 0 : blockInset, 0);
         addThemeInvalidateListener(replyBarView);
-      } else
-      ViewSupport.setThemedBackground(replyBarView, ColorId.filling, this);
+      } else {
+        replyBarView.setBackground(new XgramClassicBoxPart(false)); // XGram
+        addThemeInvalidateListener(replyBarView);
+      }
       replyBarView.setId(R.id.msg_bottomReply);
       replyBarView.setAnimationsDisabled(true);
       replyBarView.initWithCallback(this, this);
@@ -11253,14 +11329,62 @@ public class MessagesController extends ViewController<MessagesController.Argume
   // centred, and keeps 16dp from the field's end (XgramM3Composer). The trailing record or send
   // button is a 40dp filled circle outside the field; the record button morphs into the send one.
 
+  /** Classic look: the message box's row or the reply above it, in Telegram X's plain colour; a card when the box floats. */
+  private final class XgramClassicBoxPart extends android.graphics.drawable.Drawable {
+    private final boolean isField;
+    private final android.graphics.RectF rect = new android.graphics.RectF();
+    private final android.graphics.Path path = new android.graphics.Path();
+    private final float[] radii = new float[8];
+
+    XgramClassicBoxPart (boolean isField) {
+      this.isField = isField;
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      final Rect b = getBounds();
+      if (!xgramIsBoxFloating()) {
+        c.drawRect(b, Paints.fillingPaint(Theme.fillingColor()));
+        return;
+      }
+      final float side = Screen.dp(6f), gap = Screen.dp(3f), joined = Screen.dp(4f);
+      final float connect = isField && replyBarView != null ? MathUtils.clamp(getReplyOffset() / (float) Screen.dp(48f)) : 0f;
+      rect.set(b.left + side, b.top + (isField ? gap - (gap - Screen.dp(1f)) * connect : gap), b.right - side, b.bottom - (isField ? gap : Screen.dp(1f)));
+      if (rect.width() <= 0f || rect.height() <= 0f) {
+        return;
+      }
+      final float radius = Math.min(Screen.dp(22f), rect.height() / 2f);
+      radii[0] = radii[1] = radii[2] = radii[3] = isField ? radius + (Math.min(joined, radius) - radius) * connect : radius;
+      radii[4] = radii[5] = radii[6] = radii[7] = isField ? radius : Math.min(joined, radius);
+      path.rewind();
+      path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
+      com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, Theme.fillingColor(), null);
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
+    }
+  }
+
   private final class XgramInputFieldBackground extends android.graphics.drawable.Drawable {
     private final android.graphics.RectF rect = new android.graphics.RectF();
+    private final @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel frost =
+      com.fahadali.xgram.appearance.XgramFrost.isAvailable() ? new com.fahadali.xgram.appearance.XgramFrost.Panel(inputView).insidePopup() : null;
 
     @Override
     public void draw (@NonNull Canvas c) {
       Rect bounds = getBounds();
-      final boolean frosted = xgramUnderBox > 0; // the row draws the surface (XgramBoxBackground)
-      if (!frosted) {
+      final boolean floating = xgramIsBoxFloating();
+      final boolean frosted = !floating && xgramUnderBox > 0; // the row draws the surface (XgramBoxBackground)
+      if (!frosted && !floating) {
         c.drawRect(bounds, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE)));
       }
       final float verticalInset = (Screen.dp(49f) - Screen.dp(com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX)) / 2f;
@@ -11282,6 +11406,17 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       // 20dp corners: a full pill on one line (40dp), the same 20dp corners as the field grows, not a stretched pill
       final float radius = Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC), rect.height() / 2f);
+      if (floating) {
+        final float topRadius = radius + (Math.min(Screen.dp(4f), radius) - radius) * connect;
+        radii[0] = radii[1] = radii[2] = radii[3] = topRadius;
+        radii[4] = radii[5] = radii[6] = radii[7] = radius;
+        path.rewind();
+        path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
+        // A disabled field's colour is see-through: over the surface it had behind it
+        fieldColor = me.vkryl.core.ColorUtils.compositeColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE), fieldColor);
+        com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, fieldColor, frost);
+        return;
+      }
       if (connect <= 0f) {
         c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(fieldColor));
       } else {

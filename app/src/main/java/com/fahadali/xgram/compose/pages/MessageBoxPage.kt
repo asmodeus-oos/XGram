@@ -57,6 +57,9 @@ fun MessageBoxPage() {
       ) {
         host.openPage(XgramPage.ATTACH_TABS)
       }
+      switch(R.id.btn_xgramFloatingBox, s(R.string.XgramFloatingBox), s(R.string.XgramFloatingBoxSub), checked = settings.floatingBox()) {
+        settings.setFloatingBox(it)
+      }
       // Changes the voice and video button, which the buttons above can hide.
       val recordReason = XgramSettingDeps.tapToRecordReason()
       switch(

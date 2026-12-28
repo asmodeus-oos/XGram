@@ -1758,6 +1758,23 @@ public final class XgramSettings {
     put(KEY_FROSTED_BARS, value);
   }
 
+  public static final String KEY_FLOATING_BOX = "xgram_floating_box";
+  private int floatingBox = -1;
+
+  /** The message box has no bar behind it: the messages go on under its field (chats/XgramFloatingBox). Off at first. */
+  public boolean floatingBox () {
+    int value = floatingBox;
+    if (value == -1) {
+      floatingBox = value = pmc().getBoolean(KEY_FLOATING_BOX, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setFloatingBox (boolean value) {
+    floatingBox = value ? 1 : 0;
+    put(KEY_FLOATING_BOX, value);
+  }
+
   public static final String KEY_HIDE_MEDIA_TIME = "xgram_hide_media_time";
   private int hideMediaTime = -1;
 

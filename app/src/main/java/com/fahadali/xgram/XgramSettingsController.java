@@ -858,6 +858,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.silentVideosAsGifs(), isUpdate);
         } else if (id == R.id.btn_xgramStayOnSend) {
           view.getToggler().setRadioEnabled(settings.stayOnSend(), isUpdate);
+        } else if (id == R.id.btn_xgramFloatingBox) {
+          view.getToggler().setRadioEnabled(settings.floatingBox(), isUpdate);
         } else if (id == R.id.btn_xgramTapToRecord) {
           view.getToggler().setRadioEnabled(settings.tapToRecord(), isUpdate);
           setReason(view, XgramSettingDeps.tapToRecordReason());
@@ -1397,6 +1399,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       link(R.id.btn_xgramInputButtons, R.string.XgramInputButtons),
       link(R.id.btn_xgramAttachTabs, R.string.XgramAttachTabs),
+      toggle(R.id.btn_xgramFloatingBox, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub),
       toggle(R.id.btn_xgramTapToRecord, R.string.XgramTapToRecord, R.string.XgramTapToRecordSub)
     );
     items.add(description(R.string.XgramTapToRecordInfo));
@@ -2658,6 +2661,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setSilentVideosAsGifs(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramStayOnSend) {
       settings.setStayOnSend(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramFloatingBox) {
+      settings.setFloatingBox(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTapToRecord) {
       if (XgramSettingDeps.tapToRecordEnabled()) {
         settings.setTapToRecord(adapter.toggleView(v));

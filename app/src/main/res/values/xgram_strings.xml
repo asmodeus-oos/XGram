@@ -807,6 +807,8 @@
   <string name="XgramCleanLinksSub">Remove tracking parameters</string>
   <string name="XgramFixLinkPreviewsSub">For X, Instagram, TikTok</string>
   <string name="XgramTapToRecordSub">Tap the microphone to start</string>
+  <string name="XgramFloatingBox">Floating message box</string>
+  <string name="XgramFloatingBoxSub">No bar behind it, messages go on under it</string>
   <string name="XgramAiToolsSub">Summarize, fix, rewrite</string>
   <string name="XgramTrFallbackSub">Telegram translates the message instead</string>
   <string name="XgramTrAlwaysSub">Even in your language</string>

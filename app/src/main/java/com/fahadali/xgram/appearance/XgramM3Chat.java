@@ -302,6 +302,11 @@ public final class XgramM3Chat {
     default float fieldEndPx () {
       return fieldEnd(hasTrailingButton());
     }
+
+    /** Floating message box: no bar behind the field and this block. */
+    default boolean isFloating () {
+      return false;
+    }
   }
 
   /** Start margin of the composer field. */
@@ -326,18 +331,26 @@ public final class XgramM3Chat {
     private final float[] radii = new float[8];
     private final TrailingSource trailing;
 
+    private final View host;
     private final @Nullable XgramFrost.Panel frost;
     private final Path surface = new Path();
 
     /** {@code host}: the view it is the background of. */
     public ComposerBlockDrawable (@NonNull View host, TrailingSource trailing) {
       this.trailing = trailing;
+      this.host = host;
       this.frost = XgramFrost.isAvailable() ? new XgramFrost.Panel(host).insidePopup() : null;
     }
 
     @Override
     public void draw (@NonNull Canvas c) {
       Rect b = getBounds();
+      if (trailing.isFloating()) {
+        if (setBlock(b)) {
+          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), frost);
+        }
+        return;
+      }
       // The composer panel is one surface: the preview row shares it with the field row below.
       final int surfaceColor = XgramExpressive.color(XgramExpressive.SURFACE);
       boolean frosted = false;
@@ -351,12 +364,22 @@ public final class XgramM3Chat {
         paint.setColor(surfaceColor);
         c.drawRect(b, paint);
       }
+      if (!setBlock(b)) {
+        return;
+      }
+      final int blockColor = XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST);
+      paint.setColor(frosted ? XgramExpressive.withAlpha(blockColor, .72f) : blockColor);
+      c.drawPath(path, paint);
+    }
+
+    /** The block's place and shape in {@link #rect} and {@link #path}; false: there is no room for it. */
+    private boolean setBlock (Rect b) {
       boolean rtl = Lang.rtl();
       // The block follows the field's end, also while the field makes room for the send button.
       float start = fieldStart(), end = trailing.fieldEndPx();
       rect.set(b.left + (rtl ? end : start), b.top + Screen.dp(4f), b.right - (rtl ? start : end), b.bottom);
       if (rect.width() <= 0f || rect.height() <= 0f) {
-        return;
+        return false;
       }
       float max = Math.min(rect.width(), rect.height()) / 2f;
       float top = Math.min(max, Screen.dpf(XgramExpressive.CORNER_L_INC));
@@ -364,9 +387,7 @@ public final class XgramM3Chat {
       setRadii(radii, top, top, bottom, bottom);
       path.rewind();
       path.addRoundRect(rect, radii, Path.Direction.CW);
-      final int blockColor = XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST);
-      paint.setColor(frosted ? XgramExpressive.withAlpha(blockColor, .72f) : blockColor);
-      c.drawPath(path, paint);
+      return true;
     }
 
     @Override
