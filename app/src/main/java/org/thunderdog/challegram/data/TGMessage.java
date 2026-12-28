@@ -2393,7 +2393,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
               pillRight += Screen.dp(6f) + hAdminNameT.getWidth();
             }
             RectF pill = Paints.getRectF();
-            pill.set(pillLeft, pillTop, pillRight, pillTop + hAuthorNameT.getLineHeight(false) + Screen.dp(8f));
+            final int pillX = xgramHeaderX(pillLeft, pillRight - pillLeft);
+            pill.set(pillX, pillTop, pillX + pillRight - pillLeft, pillTop + hAuthorNameT.getLineHeight(false) + Screen.dp(8f));
             c.drawRoundRect(pill, pill.height() / 2f, pill.height() / 2f, Paints.fillingPaint(Theme.getColor(ColorId.bubbleIn_background)));
           }
           xgramLayoutInlineAvatar(avatarReceiver);
@@ -2423,16 +2424,19 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         if (hAuthorNameT != null) {
           int newTop = useBubbles ? topContentEdge + Screen.dp(9f) : getHeaderPadding() + Screen.dp(1f);
           if (isPsa && hPsaTextT != null) {
-            hPsaTextT.draw(c, left, left + hPsaTextT.getWidth(), 0, newTop);
+            final int psaX = xgramHeaderX(left, hPsaTextT.getWidth());
+            hPsaTextT.draw(c, psaX, psaX + hPsaTextT.getWidth(), 0, newTop);
             newTop += getPsaTitleHeight();
           }
-          hAuthorNameT.draw(c, left, left + hAuthorNameT.getWidth(), 0, newTop);
+          final int nameX = xgramHeaderX(left, hAuthorNameT.getWidth()); // XGram: right to left, from the right
+          hAuthorNameT.draw(c, nameX, nameX + hAuthorNameT.getWidth(), 0, newTop);
           if (hAuthorEmojiStatus != null) {
-            hAuthorEmojiStatus.draw(c, left + hAuthorNameT.getWidth() + Screen.dp(3), newTop, 1f, view.getEmojiStatusReceiver());
+            hAuthorEmojiStatus.draw(c, xgramHeaderX(left + hAuthorNameT.getWidth() + Screen.dp(3), hAuthorEmojiStatus.getWidth(0)), newTop, 1f, view.getEmojiStatusReceiver());
           }
           if (sender.hasChatMark() && hAuthorChatMark != null) {
             int cmLeft = left + hAuthorNameT.getWidth() + Screen.dp(3f)
               + (hAuthorEmojiStatus != null ? hAuthorEmojiStatus.getWidth(Screen.dp(3)) : 0);
+            cmLeft = xgramHeaderX(cmLeft, hAuthorChatMark.getWidth() + Screen.dp(8f));
             RectF rct = Paints.getRectF();
             rct.set(cmLeft, newTop, cmLeft + hAuthorChatMark.getWidth() + Screen.dp(8f), newTop + hAuthorNameT.getLineHeight(false));
             c.drawRoundRect(rct, Screen.dp(2f), Screen.dp(2f), Paints.getProgressPaint(Theme.getColor(ColorId.textNegative), Screen.dp(1.5f)));
@@ -2443,14 +2447,14 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         int right = getActualRightContentEdge() - xBubblePadding - xBubblePaddingSmall;
         if (useBubbles && needAdminSign() && hAdminNameT != null && xgramNameOverContent()) {
           // XGram: no bubble to align it to: right after the name, inside the pill
-          hAdminNameT.draw(c, left - (hAuthorNameT != null ? xgramInlineAvatarRoom() : 0) + getAuthorWidth() + Screen.dp(6f), top - Screen.dp(12f));
+          hAdminNameT.draw(c, xgramHeaderX(left - (hAuthorNameT != null ? xgramInlineAvatarRoom() : 0) + getAuthorWidth() + Screen.dp(6f), hAdminNameT.getWidth()), top - Screen.dp(12f));
         } else if (useBubbles && needAdminSign() && hAdminNameT != null) {
           right -= hAdminNameT.getWidth();
           int y = top - Screen.dp(1.5f);
-          hAdminNameT.draw(c, right, top - Screen.dp(12f));
+          hAdminNameT.draw(c, xgramHeaderX(right, hAdminNameT.getWidth()), top - Screen.dp(12f));
         }
         if (useBubbles && needDrawChannelIconInHeader() && hAuthorNameT != null) {
-          isChannelHeaderCounter.draw(c, (right - Screen.dp(6)), (top - Screen.dp(5)), Gravity.RIGHT | Gravity.BOTTOM, 1f, view, isOutgoing() ? ColorId.bubbleOut_time : ColorId.bubbleIn_time, isChannelHeaderCounterLastDrawRect);
+          isChannelHeaderCounter.draw(c, xgramHeaderX(right - Screen.dp(6), 0), (top - Screen.dp(5)), (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT) | Gravity.BOTTOM, 1f, view, isOutgoing() ? ColorId.bubbleOut_time : ColorId.bubbleIn_time, isChannelHeaderCounterLastDrawRect);
         }
       }
     }
@@ -4274,7 +4278,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return useBubbles() && useBubbleTime() ? bubbleTimePartWidth : 0;
   }
 
-  protected final boolean moveBubbleTimePartToLeft () {
+  // XGram: not final: a voice message, a file and a place keep their own left to right row, so the time stays at its end
+  protected boolean moveBubbleTimePartToLeft () {
     return Lang.rtl();
   }
 
@@ -4915,6 +4920,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return xgramNameOverContent() ? xgramPillLeft() + Screen.dp(4f) : getActualLeftContentEdge() + xBubblePadding + xBubblePaddingSmall;
   }
 
+  /** Right to left, the name line starts at the bubble's right edge: where something {@code width} wide at {@code x} goes. */
+  private int xgramHeaderX (int x, int width) {
+    return useBubbles() && Lang.rtl() ? getActualLeftContentEdge() + getActualRightContentEdge() - x - width : x;
+  }
+
   /** The pill's left edge: the reply's box (it reaches 12dp past its text) or the sticker's edge. */
   private int xgramPillLeft () {
     return replyData != null && !alignReplyHorizontally() ? getInternalBubbleStartX() - Screen.dp(12f) : getActualLeftContentEdge();
@@ -4952,7 +4962,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   /** Where the name line starts (the avatar sits at its start, the name after it): see the header drawing. */
   private void xgramLayoutInlineAvatar (AvatarReceiver receiver) {
     final int size = Screen.dp(XGRAM_INLINE_AVATAR_DP);
-    final int left = xgramNameLeft();
+    final int left = xgramHeaderX(xgramNameLeft(), size);
     int top = topContentEdge + Screen.dp(9f);
     if (isPsa() && forceForwardOrImportInfo() && hPsaTextT != null) {
       top += getPsaTitleHeight();

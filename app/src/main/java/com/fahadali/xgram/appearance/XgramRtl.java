@@ -12,6 +12,7 @@
 package com.fahadali.xgram.appearance;
 
 import android.graphics.Canvas;
+import android.text.TextDirectionHeuristics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,6 +38,13 @@ public final class XgramRtl {
       text.draw(c, x, y, null, alpha, receiver);
     }
   }
+
+  /** A left to right text inside an Urdu line: its first and last sign ("@", "!", "?") stay on their own side. */
+  public static @NonNull String mark (@NonNull String text) {
+    return Lang.rtl() && !text.isEmpty() && !TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(text, 0, text.length()) ? LRM + text + LRM : text;
+  }
+
+  private static final String LRM = "\u200E";
 
   /** From here on everything is drawn mirrored; {@link #unflip} each text and picture. The caller restores the canvas. */
   public static boolean flip (@NonNull Canvas c, int viewWidth) {

@@ -108,6 +108,7 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
 import com.fahadali.xgram.compose.chatStyle
+import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.readVersions
 import com.fahadali.xgram.compose.ui.s
@@ -399,7 +400,7 @@ fun GuideTourPage() {
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-      IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack), tint = cs.onSurface) }
+      IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramComposeBack), tint = cs.onSurface) }
       Text(s(tour.title), style = MaterialTheme.typography.titleLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp, end = 16.dp).semantics { heading() })
     }
     LinearWavyProgressIndicator(

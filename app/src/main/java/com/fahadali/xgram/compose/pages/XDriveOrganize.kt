@@ -61,6 +61,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
+import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -147,7 +148,7 @@ fun XDriveOrganizePage() {
       TopAppBar(
         title = { Text(str(R.string.XgramXDriveOrganize), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
-          IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramXDriveBack)) }
+          IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
         },
         windowInsets = WindowInsets(0),
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

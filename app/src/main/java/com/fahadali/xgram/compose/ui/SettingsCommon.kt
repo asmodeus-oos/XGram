@@ -36,6 +36,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
@@ -48,9 +49,11 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.appearance.XgramComposeSettingsIcons
 import com.fahadali.xgram.appearance.XgramM3Colors
@@ -79,6 +82,13 @@ fun str(@StringRes id: Int, vararg args: Any): String {
  */
 @Composable
 fun tgxIcon(@DrawableRes id: Int): Painter = painterResource(XgramComposeSettingsIcons.map(id))
+
+/** The arrow of a page's back button; right to left it points to the right. */
+@Composable
+fun BackArrow(description: String, tint: Color = LocalContentColor.current) {
+  val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+  Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = description, modifier = if (isRtl) Modifier.scale(-1f, 1f) else Modifier, tint = tint)
+}
 
 /**
  * Keeps Telegram X's swipe-back from starting on this element (sliders, drag handles, horizontal scrollers). The

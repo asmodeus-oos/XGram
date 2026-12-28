@@ -3850,6 +3850,10 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
       if (lineMarginProvider != null) {
         for (int i = 0; i < getLineCount(); i++) {
           lineMargin = Math.max(getLineStartMargin(i, 0/*FIXME*/), lineMargin);
+          if (Lang.rtl()) {
+            // XGram: the room at the line's end is on its left then (TextPart.makeX): the end of a name was cut off
+            lineMargin = Math.max(lineMargin, maxWidth - getLineMaxWidth(i, 0) + getLineStartMargin(i, 0));
+          }
         }
       }
       if ((isFullyRtl() || alignRight()) && startX != endX) { // XGram: a text aligned to the right was clipped away at the left

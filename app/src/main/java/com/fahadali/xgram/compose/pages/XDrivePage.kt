@@ -116,6 +116,7 @@ import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.FrostPage
 import com.fahadali.xgram.compose.ui.frostSource
 import com.fahadali.xgram.compose.ui.frosted
@@ -322,7 +323,7 @@ private fun TopBar(state: XDriveState, modifier: Modifier) {
 
 @Composable
 private fun BackButton(onClick: () -> Unit) {
-  IconButton(onClick = onClick) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramXDriveBack)) }
+  IconButton(onClick = onClick) { BackArrow(str(R.string.XgramXDriveBack)) }
 }
 
 /** The search bar, where the search is typed as well: it doesn't move or change its size when tapped. */

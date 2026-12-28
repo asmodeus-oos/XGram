@@ -235,6 +235,12 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
     return msg.editDate > msg.date;
   }*/
 
+  /** XGram: a place's address starts at the left in every language, and the time shares its line. */
+  @Override
+  protected boolean moveBubbleTimePartToLeft () {
+    return super.moveBubbleTimePartToLeft() && venue == null;
+  }
+
   @Override
   protected int getBottomLineContentWidth () {
     return venue == null ? BOTTOM_LINE_EXPAND_HEIGHT : BOTTOM_LINE_KEEP_WIDTH;

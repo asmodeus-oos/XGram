@@ -591,6 +591,9 @@ public class TGMessageRichMessage extends TGMessage {
   /** The time goes into the last line when that is plain text, as in text messages. */
   @Override
   protected int getBottomLineContentWidth () {
+    if (Lang.rtl()) {
+      return BOTTOM_LINE_EXPAND_HEIGHT; // the time goes to the left, where the last line may start
+    }
     final Entry last = needOpenRow() || entries.isEmpty() ? null : entries.get(entries.size() - 1);
     final int end = last != null && last.depth == 0 && last.block instanceof PageBlockRichText ? ((PageBlockRichText) last.block).xgramLastLineEnd() : -1;
     return end != -1 ? leftOf(last, 0) + end : BOTTOM_LINE_EXPAND_HEIGHT;

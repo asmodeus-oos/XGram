@@ -704,6 +704,12 @@ public class TGMessageFile extends TGMessage {
     return Math.round(filesList.get(filesList.size() - 1).lastLineWidth.get());
   }
 
+  /** XGram: without a caption the last line is the player's or the file's own, which starts at the left in every language. */
+  @Override
+  protected boolean moveBubbleTimePartToLeft () {
+    return super.moveBubbleTimePartToLeft() && (useForward() || hasFooter() || filesList.get(filesList.size() - 1).hasCaption());
+  }
+
   @Override
   protected int getBottomLineContentWidth () {
     return BOTTOM_LINE_DEFINE_BY_FACTOR;

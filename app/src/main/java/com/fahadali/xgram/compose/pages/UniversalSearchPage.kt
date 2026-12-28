@@ -86,6 +86,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.rememberXgramListState
+import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.IconStyle
 import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.RowIcon
@@ -173,7 +174,7 @@ fun UniversalSearchPage() {
               keyboard?.hide()
               host.back()
             }) {
-              Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack))
+              BackArrow(str(R.string.XgramComposeBack))
             }
           },
           trailingIcon = if (textState.text.isNotEmpty()) {

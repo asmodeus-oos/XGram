@@ -45,6 +45,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -247,7 +248,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
   }
   var menu by remember { mutableStateOf(false) }
   NoteFrame(host, bar = {
-    IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramXDriveBack)) }
+    IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
     NoteTitle(str(R.string.XgramXDriveNote), subtitle, Modifier.weight(1f))
     if (message != null && text != null && !gone) {
       IconButton(onClick = { UI.copyText(text.text, R.string.CopiedText) }) { Icon(tgxIcon(R.drawable.baseline_content_copy_24), contentDescription = str(R.string.Copy)) }

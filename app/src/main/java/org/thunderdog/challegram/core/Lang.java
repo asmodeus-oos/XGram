@@ -2156,7 +2156,8 @@ public class Lang {
   }
   public static String time (long unixTime, TimeUnit unit) {
     long timeMs = unit.toMillis(unixTime);
-    return systemTime(timeMs, STYLE_SHORT, "h:mm a", "H:mm");
+    final String time = systemTime(timeMs, STYLE_SHORT, "h:mm a", "H:mm");
+    return UI.needAmPm() ? com.fahadali.xgram.appearance.XgramRtl.mark(time) : time; // XGram: "4:17 AM" inside an Urdu line
   }
 
   public static String hour (long unixTime, TimeUnit unit) {

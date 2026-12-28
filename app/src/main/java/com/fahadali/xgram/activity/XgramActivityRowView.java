@@ -88,7 +88,7 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     layoutEpoch++;
   }
 
-  @Nullable private Text titleText, contextText, bodyText, quoteText, badgeText;
+  @Nullable private Text titleText, contextDot, contextText, bodyText, quoteText, badgeText;
   @Nullable private String time;
   private float timeWidth;
   private int layoutWidth = -1;
@@ -379,7 +379,7 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
   /** Lays every text out for {@code width}. */
   private void layoutTexts (int width) {
     XgramActivityRows.Row row = this.row;
-    titleText = contextText = bodyText = quoteText = badgeText = null;
+    titleText = contextDot = contextText = bodyText = quoteText = badgeText = null;
     textMedia.clear();
     if (row == null || width <= 0) {
       return;
@@ -403,8 +403,13 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
       titleText = new Text.Builder(sender, titleWidth, titleProvider(true, isNew), XgramM3Profile.TEXT_ON_SURFACE)
         .singleLine().ignoreNewLines().noClickable().build();
       int rest = titleWidth - titleText.getWidth();
+      if (Lang.rtl() && !chat.isEmpty()) {
+        // A text of its own: in front of an English name it went to the name's other end
+        contextDot = new Text.Builder("·", rest, bodyProvider(true), XgramM3Profile.TEXT_ON_SURFACE_VARIANT).singleLine().noClickable().build();
+        rest -= contextDot.getWidth() + Screen.dp(4f) * 2;
+      }
       if (!chat.isEmpty() && rest > Screen.dp(24f)) {
-        contextText = new Text.Builder(" · " + chat, rest, bodyProvider(true), XgramM3Profile.TEXT_ON_SURFACE_VARIANT)
+        contextText = new Text.Builder(contextDot != null ? chat : " · " + chat, rest, bodyProvider(true), XgramM3Profile.TEXT_ON_SURFACE_VARIANT)
           .singleLine().ignoreNewLines().noClickable().build();
       }
     } else {
@@ -436,8 +441,9 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
       int at = format.indexOf(MARKER);
       String prefix = at > 0 ? format.substring(0, at) : "";
       String after = at >= 0 ? format.substring(at + MARKER.length()) : "";
-      prefixLength = prefix.length();
-      value = prefix + text + after;
+      final String marked = com.fahadali.xgram.appearance.XgramRtl.mark(text);
+      prefixLength = prefix.length() + (marked.length() > text.length() ? 1 : 0);
+      value = prefix + marked + after;
       if (item.isMention() && item.mentionFrom >= 0 && item.mentionLength > 0 && item.mentionFrom + item.mentionLength <= text.length()) {
         // Your @ in primary, Medium
         entities.add(new TdApi.TextEntity(prefixLength + item.mentionFrom, item.mentionLength, new TdApi.TextEntityTypeMentionName(tdlib.myUserId())));
@@ -475,7 +481,7 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     // The quote of your message
     String quote = quoteOf(item);
     if (quote != null) {
-      String you = Lang.getString(R.string.XgramActivityYou, quote);
+      String you = Lang.getString(R.string.XgramActivityYou, com.fahadali.xgram.appearance.XgramRtl.mark(quote));
       int quoteWidth = expressive ? available - Screen.dp(12f + 3f + 8f) : available - Screen.dp(8f);
       quoteText = new Text.Builder(you, Math.max(0, quoteWidth), quoteProvider(expressive), expressive ? XgramM3Profile.TEXT_ON_SURFACE_VARIANT : CLASSIC_BODY)
         .singleLine().ignoreNewLines().noClickable().build();
@@ -688,7 +694,11 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
       titleText.draw(c, titleX, titleTop);
       if (contextText != null) {
         final int contextTop = lineTop + (lineHeight - contextText.getHeight()) / 2;
-        final int contextX = rtl ? titleX - contextText.getWidth() : titleX + titleText.getWidth();
+        int contextX = rtl ? titleX - contextText.getWidth() : titleX + titleText.getWidth();
+        if (contextDot != null && rtl) {
+          contextDot.draw(c, titleX - Screen.dp(4f) - contextDot.getWidth(), contextTop);
+          contextX -= contextDot.getWidth() + Screen.dp(4f) * 2;
+        }
         contextText.draw(c, contextX, contextTop);
       }
     }

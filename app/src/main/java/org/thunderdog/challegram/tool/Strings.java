@@ -1066,7 +1066,8 @@ public class Strings {
         value = ByteUnit.BYTE.toGiB(size);
       }
     }
-    return Lang.getString(stringRes, (allowFloat ? Lang.formatNumber(value) : Strings.buildCounter((long) value)));
+    // XGram: in an Urdu line "2.39 KiB" came out as "KiB 2.39"
+    return com.fahadali.xgram.appearance.XgramRtl.mark(Lang.getString(stringRes, (allowFloat ? Lang.formatNumber(value) : Strings.buildCounter((long) value))));
   }
 
   public static CharSequence setSpanColorId (CharSequence str, @ColorId int colorId) {

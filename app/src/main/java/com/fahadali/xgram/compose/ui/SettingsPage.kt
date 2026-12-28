@@ -267,7 +267,7 @@ fun XgramComposeHost.readVersions(): Int = version + langVersion
 private fun BackButton(host: XgramComposeHost, onBack: (() -> Unit)? = null) {
   if (host.canGoBack) {
     IconButton(onClick = { onBack?.invoke() ?: host.back() }) {
-      Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramComposeBack))
+      BackArrow(str(R.string.XgramComposeBack))
     }
   }
 }

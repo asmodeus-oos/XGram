@@ -110,13 +110,18 @@ internal fun FittedText(text: String, style: TextStyle, color: Color, maxLines: 
     val limits = Constraints(maxWidth = width)
     var fitted = base
     if (width != Constraints.Infinity) {
-      val longest = text.split(' ', '\u00a0', '-').maxOfOrNull { measurer.measure(it, base, softWrap = false, maxLines = 1).size.width } ?: 0
-      if (longest > width) {
-        val scale = width.toFloat() / (longest + 1)
-        val size = base.fontSize * scale.coerceAtLeast(.75f)
-        fitted = base.copy(fontSize = size, lineHeight = base.lineHeight * scale.coerceAtLeast(.75f))
-        if (scale < .75f) fitted = fitted.forLongWords(text)
+      // (a hyphen is no place for a new line: "Milchglas-Leis|ten"; and measured again, as the gaps between the letters
+      // don't shrink with them: "Datensparmodu|s")
+      val words = text.split(' ', '\u00a0')
+      fun longest(style: TextStyle) = words.maxOfOrNull { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width } ?: 0
+      var scale = 1f
+      var widest = longest(base)
+      while (widest > width && scale > .75f) {
+        scale = (scale * minOf(width.toFloat() / (widest + 1), .98f)).coerceAtLeast(.75f)
+        fitted = base.copy(fontSize = base.fontSize * scale, lineHeight = base.lineHeight * scale)
+        widest = longest(fitted)
       }
+      if (widest > width) fitted = fitted.forLongWords(text)
     }
     return measurer.measure(text, fitted, TextOverflow.Ellipsis, maxLines = maxLines, constraints = limits)
   }
