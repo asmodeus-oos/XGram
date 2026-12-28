@@ -3965,6 +3965,9 @@ XgramSelAll	Zaznacz wszystko
 XgramSelBack	Wstecz
 XgramSelCopied	Skopiowano
 XgramSelForward	Przekaż
+XgramSelMenu	Menu zaznaczonego tekstu
+XgramSelMenuInfo	Co pojawia się po przytrzymaniu słowa w wiadomości i zaznaczeniu tekstu oraz w jakiej kolejności. Możesz też przytrzymać dowolną opcję w samym menu i ułożyć ją od razu tam.
+XgramSelMenuPreview	Wiadomość z zaznaczonym słowem i menu obok
 XgramSelMore	Więcej
 XgramSelShareApps	Udostępnij innym aplikacjom
 XgramSelText	Zaznacz tekst

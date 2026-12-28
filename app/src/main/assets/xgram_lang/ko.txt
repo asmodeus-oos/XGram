@@ -3965,6 +3965,9 @@ XgramSelAll	모두 선택
 XgramSelBack	뒤로
 XgramSelCopied	복사했습니다
 XgramSelForward	전달
+XgramSelMenu	선택한 텍스트 메뉴
+XgramSelMenuInfo	메시지의 단어를 길게 눌러 텍스트를 선택할 때 무엇이 어떤 순서로 표시될지 정합니다. 메뉴에서 옵션을 길게 눌러 바로 그 자리에서 정리할 수도 있습니다.
+XgramSelMenuPreview	단어가 선택된 메시지와 옆의 메뉴
 XgramSelMore	더보기
 XgramSelShareApps	다른 앱으로 공유
 XgramSelText	텍스트 선택

@@ -3965,6 +3965,9 @@ XgramSelAll	Valitse kaikki
 XgramSelBack	Takaisin
 XgramSelCopied	Kopioitu
 XgramSelForward	Välitä
+XgramSelMenu	Valitun tekstin valikko
+XgramSelMenuInfo	Mitä näkyy, kun painat viestin sanaa pitkään ja valitset tekstiä, ja missä järjestyksessä. Voit myös painaa mitä tahansa valikon kohtaa pitkään ja järjestää sen suoraan siellä.
+XgramSelMenuPreview	Viesti, jossa on valittu sana ja valikko sen vieressä
 XgramSelMore	Lisää
 XgramSelShareApps	Jaa muihin sovelluksiin
 XgramSelText	Valitse tekstiä

@@ -3965,6 +3965,9 @@ XgramSelAll	Selectează tot
 XgramSelBack	Înapoi
 XgramSelCopied	Copiat
 XgramSelForward	Redirecționează
+XgramSelMenu	Meniul textului selectat
+XgramSelMenuInfo	Ce apare când ții apăsat un cuvânt dintr-un mesaj și selectezi text, și în ce ordine. Poți ține apăsată și orice opțiune chiar în meniu și s-o aranjezi acolo.
+XgramSelMenuPreview	Un mesaj cu un cuvânt selectat și meniul de lângă el
 XgramSelMore	Mai multe
 XgramSelShareApps	Distribuie în alte aplicații
 XgramSelText	Selectează text

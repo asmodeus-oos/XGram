@@ -3965,6 +3965,9 @@ XgramSelAll	Vybrat vše
 XgramSelBack	Zpět
 XgramSelCopied	Zkopírováno
 XgramSelForward	Přeposlat
+XgramSelMenu	Nabídka vybraného textu
+XgramSelMenuInfo	Co se zobrazí, když podržíte slovo ve zprávě a vyberete text, a v jakém pořadí. Můžete také podržet kteroukoli možnost přímo v nabídce a uspořádat ji tam.
+XgramSelMenuPreview	Zpráva s vybraným slovem a nabídkou u něj
 XgramSelMore	Více
 XgramSelShareApps	Sdílet do jiných aplikací
 XgramSelText	Vybrat text

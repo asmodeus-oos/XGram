@@ -3965,6 +3965,9 @@ XgramSelAll	Selecciona-ho tot
 XgramSelBack	Enrere
 XgramSelCopied	Copiat
 XgramSelForward	Reenvia
+XgramSelMenu	Menú del text seleccionat
+XgramSelMenuInfo	Què es mostra quan mantens premuda una paraula d’un missatge i selecciones text, i en quin ordre. També pots mantenir premuda qualsevol opció del mateix menú i organitzar-la allà mateix.
+XgramSelMenuPreview	Un missatge amb una paraula seleccionada i el menú al costat
 XgramSelMore	Més
 XgramSelShareApps	Comparteix amb altres apps
 XgramSelText	Selecciona text

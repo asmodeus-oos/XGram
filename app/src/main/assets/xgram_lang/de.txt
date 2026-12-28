@@ -3965,6 +3965,9 @@ XgramSelAll	Alles auswählen
 XgramSelBack	Zurück
 XgramSelCopied	Kopiert
 XgramSelForward	Weiterleiten
+XgramSelMenu	Menü für markierten Text
+XgramSelMenuInfo	Was erscheint, wenn du ein Wort in einer Nachricht gedrückt hältst und Text markierst, und in welcher Reihenfolge. Du kannst auch eine Option im Menü selbst gedrückt halten und sie direkt dort anordnen.
+XgramSelMenuPreview	Eine Nachricht mit einem markierten Wort und dem Menü daneben
 XgramSelMore	Mehr
 XgramSelShareApps	Mit anderen Apps teilen
 XgramSelText	Text auswählen

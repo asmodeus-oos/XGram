@@ -3965,6 +3965,9 @@ XgramSelAll	Elekti ĉion
 XgramSelBack	Reen
 XgramSelCopied	Kopiita
 XgramSelForward	Plusendi
+XgramSelMenu	Menuo por elektita teksto
+XgramSelMenuInfo	Kio aperas, kiam vi longe premas vorton en mesaĝo kaj elektas tekston, kaj en kiu ordo. Vi ankaŭ povas longe premi iun opcion en la menuo mem kaj aranĝi ĝin tuj tie.
+XgramSelMenuPreview	Mesaĝo kun elektita vorto kaj la menuo apud ĝi
 XgramSelMore	Pli
 XgramSelShareApps	Kunhavigi al aliaj aplikaĵoj
 XgramSelText	Elekti tekston

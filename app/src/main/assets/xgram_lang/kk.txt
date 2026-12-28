@@ -3965,6 +3965,9 @@ XgramSelAll	Барлығын таңдау
 XgramSelBack	Артқа
 XgramSelCopied	Көшірілді
 XgramSelForward	Қайта жіберу
+XgramSelMenu	Белгіленген мәтін мәзірі
+XgramSelMenuInfo	Хабардағы сөзді басып тұрып, мәтінді белгілегенде не көрінетіні және қандай ретпен. Мәзірдің өзінде кез келген тармақты басып тұрып, оны сол жерде реттеуге де болады.
+XgramSelMenuPreview	Белгіленген сөзі бар хабар және оның жанындағы мәзір
 XgramSelMore	Тағы
 XgramSelShareApps	Басқа қолданбалармен бөлісу
 XgramSelText	Мәтінді таңдау

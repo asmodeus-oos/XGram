@@ -3965,6 +3965,9 @@ XgramSelAll	انتخاب همه
 XgramSelBack	بازگشت
 XgramSelCopied	کپی شد
 XgramSelForward	هدایت
+XgramSelMenu	منوی متن انتخاب‌شده
+XgramSelMenuInfo	وقتی کلمه‌ای را در پیام نگه می‌دارید و متن انتخاب می‌کنید چه چیزی و به چه ترتیبی نمایش داده شود. می‌توانید هر گزینه را در خود منو هم نگه دارید و همان‌جا مرتب کنید.
+XgramSelMenuPreview	پیامی با یک کلمهٔ انتخاب‌شده و منوی کنار آن
 XgramSelMore	بیشتر
 XgramSelShareApps	اشتراک‌گذاری با برنامه‌های دیگر
 XgramSelText	انتخاب متن

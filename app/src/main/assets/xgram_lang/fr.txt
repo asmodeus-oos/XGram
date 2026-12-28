@@ -3965,6 +3965,9 @@ XgramSelAll	Tout sélectionner
 XgramSelBack	Retour
 XgramSelCopied	Copié
 XgramSelForward	Transférer
+XgramSelMenu	Menu du texte sélectionné
+XgramSelMenuInfo	Ce qui s’affiche quand vous maintenez un mot d’un message et sélectionnez du texte, et dans quel ordre. Vous pouvez aussi maintenir une option dans le menu même et l’organiser sur place.
+XgramSelMenuPreview	Un message avec un mot sélectionné et le menu à côté
 XgramSelMore	Plus
 XgramSelShareApps	Partager avec d'autres apps
 XgramSelText	Sélectionner le texte

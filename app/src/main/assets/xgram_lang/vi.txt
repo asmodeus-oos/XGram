@@ -3965,6 +3965,9 @@ XgramSelAll	Chọn tất cả
 XgramSelBack	Quay lại
 XgramSelCopied	Đã sao chép
 XgramSelForward	Chuyển tiếp
+XgramSelMenu	Menu cho văn bản đã chọn
+XgramSelMenuInfo	Những gì hiện ra khi bạn giữ một từ trong tin nhắn và chọn văn bản, và theo thứ tự nào. Bạn cũng có thể giữ một tùy chọn ngay trong menu và sắp xếp nó tại đó.
+XgramSelMenuPreview	Một tin nhắn có từ được chọn và menu bên cạnh
 XgramSelMore	Xem thêm
 XgramSelShareApps	Chia sẻ sang ứng dụng khác
 XgramSelText	Chọn văn bản

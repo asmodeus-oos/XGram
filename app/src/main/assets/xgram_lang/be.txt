@@ -3965,6 +3965,9 @@ XgramSelAll	Вылучыць усё
 XgramSelBack	Назад
 XgramSelCopied	Скапіявана
 XgramSelForward	Пераслаць
+XgramSelMenu	Меню вылучанага тэксту
+XgramSelMenuInfo	Што паказваецца, калі ўтрымліваць слова ў паведамленні і вылучыць тэкст, і ў якім парадку. Можна таксама ўтрымліваць любы пункт у самім меню і наладзіць яго прама там.
+XgramSelMenuPreview	Паведамленне з вылучаным словам і меню каля яго
 XgramSelMore	Яшчэ
 XgramSelShareApps	Падзяліцца ў іншых праграмах
 XgramSelText	Вылучыць тэкст

@@ -3965,6 +3965,9 @@ XgramSelAll	Pilih semua
 XgramSelBack	Kembali
 XgramSelCopied	Disalin
 XgramSelForward	Majukan
+XgramSelMenu	Menu untuk teks dipilih
+XgramSelMenuInfo	Apa yang dipaparkan apabila anda menekan lama perkataan dalam mesej dan memilih teks, dan mengikut urutan apa. Anda juga boleh menekan lama mana-mana pilihan dalam menu itu sendiri dan menyusunnya di situ.
+XgramSelMenuPreview	Mesej dengan perkataan dipilih dan menu di sebelahnya
 XgramSelMore	Lagi
 XgramSelShareApps	Kongsi ke aplikasi lain
 XgramSelText	Pilih teks

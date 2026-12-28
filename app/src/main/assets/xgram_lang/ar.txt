@@ -3965,6 +3965,9 @@ XgramSelAll	تحديد الكل
 XgramSelBack	رجوع
 XgramSelCopied	تم النسخ
 XgramSelForward	إعادة توجيه
+XgramSelMenu	قائمة النص المحدد
+XgramSelMenuInfo	ما يظهر عند الضغط مطولًا على كلمة في رسالة وتحديد النص، وبأي ترتيب. يمكنك أيضًا الضغط مطولًا على أي خيار في القائمة نفسها وترتيبه هناك مباشرة.
+XgramSelMenuPreview	رسالة فيها كلمة محددة والقائمة بجانبها
 XgramSelMore	المزيد
 XgramSelShareApps	مشاركة مع تطبيقات أخرى
 XgramSelText	تحديد النص

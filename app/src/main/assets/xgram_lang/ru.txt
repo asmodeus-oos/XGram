@@ -3965,6 +3965,9 @@ XgramSelAll	Выбрать все
 XgramSelBack	Назад
 XgramSelCopied	Скопировано
 XgramSelForward	Переслать
+XgramSelMenu	Меню выделенного текста
+XgramSelMenuInfo	Что появляется, когда вы удерживаете слово в сообщении и выделяете текст, и в каком порядке. Можно также удерживать любой пункт в самом меню и настроить его прямо там.
+XgramSelMenuPreview	Сообщение с выделенным словом и меню рядом с ним
 XgramSelMore	Ещё
 XgramSelShareApps	Поделиться в другие приложения
 XgramSelText	Выделить текст

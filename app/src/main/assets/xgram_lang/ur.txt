@@ -8636,6 +8636,9 @@ XgramSelAll	سب منتخب کریں
 XgramSelBack	واپس
 XgramSelCopied	کاپی ہو گیا
 XgramSelForward	فارورڈ کریں
+XgramSelMenu	منتخب متن کا مینو
+XgramSelMenuInfo	جب آپ پیغام میں کسی لفظ کو دبا کر رکھیں اور متن منتخب کریں تو کیا اور کس ترتیب سے نظر آئے۔ آپ خود مینو میں بھی کسی آپشن کو دبا کر رکھ سکتے ہیں اور اسے وہیں ترتیب دے سکتے ہیں۔
+XgramSelMenuPreview	ایک پیغام جس کا ایک لفظ منتخب ہے اور ساتھ اس کا مینو
 XgramSelMore	مزید
 XgramSelShareApps	دوسری ایپس میں شیئر کریں
 XgramSelText	ٹیکسٹ منتخب کریں

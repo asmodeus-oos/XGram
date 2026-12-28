@@ -3965,6 +3965,9 @@ XgramSelAll	Seleziona tutto
 XgramSelBack	Indietro
 XgramSelCopied	Copiato
 XgramSelForward	Inoltra
+XgramSelMenu	Menu del testo selezionato
+XgramSelMenuInfo	Cosa appare quando tieni premuta una parola in un messaggio e selezioni del testo, e in quale ordine. Puoi anche tenere premuta un’opzione nel menu stesso e sistemarla lì.
+XgramSelMenuPreview	Un messaggio con una parola selezionata e il menu accanto
 XgramSelMore	Altro
 XgramSelShareApps	Condividi con altre app
 XgramSelText	Seleziona testo

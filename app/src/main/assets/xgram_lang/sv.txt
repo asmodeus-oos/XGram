@@ -3965,6 +3965,9 @@ XgramSelAll	Markera alla
 XgramSelBack	Tillbaka
 XgramSelCopied	Kopierat
 XgramSelForward	Vidarebefordra
+XgramSelMenu	Meny för markerad text
+XgramSelMenuInfo	Vad som visas när du håller på ett ord i ett meddelande och markerar text, och i vilken ordning. Du kan också hålla på ett alternativ i själva menyn och ordna det där.
+XgramSelMenuPreview	Ett meddelande med ett markerat ord och menyn bredvid
 XgramSelMore	Mer
 XgramSelShareApps	Dela till andra appar
 XgramSelText	Markera text

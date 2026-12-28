@@ -3965,6 +3965,9 @@ XgramSelAll	בחירת הכול
 XgramSelBack	חזרה
 XgramSelCopied	הועתק
 XgramSelForward	העברה
+XgramSelMenu	תפריט הטקסט המסומן
+XgramSelMenuInfo	מה מופיע כשמחזיקים מילה בהודעה ומסמנים טקסט, ובאיזה סדר. אפשר גם להחזיק כל אפשרות בתפריט עצמו ולסדר אותה שם.
+XgramSelMenuPreview	הודעה עם מילה מסומנת והתפריט לידה
 XgramSelMore	עוד
 XgramSelShareApps	שיתוף לאפליקציות אחרות
 XgramSelText	בחירת טקסט

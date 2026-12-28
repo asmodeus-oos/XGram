@@ -3965,6 +3965,9 @@ XgramSelAll	Marker alt
 XgramSelBack	Tilbake
 XgramSelCopied	Kopiert
 XgramSelForward	Videresend
+XgramSelMenu	Meny for valgt tekst
+XgramSelMenuInfo	Hva som vises når du holder på et ord i en melding og velger tekst, og i hvilken rekkefølge. Du kan også holde på et valg i selve menyen og ordne det der.
+XgramSelMenuPreview	En melding med et valgt ord og menyen ved siden av
 XgramSelMore	Mer
 XgramSelShareApps	Del med andre apper
 XgramSelText	Marker tekst

@@ -3965,6 +3965,9 @@ XgramSelAll	全選
 XgramSelBack	返回
 XgramSelCopied	已複製
 XgramSelForward	轉傳
+XgramSelMenu	所選文字的選單
+XgramSelMenuInfo	長按訊息中的詞語並選取文字時顯示哪些選項，以及它們的順序。您也可以在選單中長按任一選項，直接在那裡調整。
+XgramSelMenuPreview	選取一個詞語的訊息和旁邊的選單
 XgramSelMore	更多
 XgramSelShareApps	分享到其他應用程式
 XgramSelText	選取文字

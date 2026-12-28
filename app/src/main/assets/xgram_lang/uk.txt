@@ -3965,6 +3965,9 @@ XgramSelAll	Виділити все
 XgramSelBack	Назад
 XgramSelCopied	Скопійовано
 XgramSelForward	Переслати
+XgramSelMenu	Меню виділеного тексту
+XgramSelMenuInfo	Що з’являється, коли ви утримуєте слово в повідомленні й виділяєте текст, і в якому порядку. Можна також утримувати будь-який пункт у самому меню та впорядкувати його просто там.
+XgramSelMenuPreview	Повідомлення з виділеним словом і меню поруч
 XgramSelMore	Ще
 XgramSelShareApps	Поділитися в інших застосунках
 XgramSelText	Виділити текст

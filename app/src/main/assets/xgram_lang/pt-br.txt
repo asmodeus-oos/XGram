@@ -3965,6 +3965,9 @@ XgramSelAll	Selecionar tudo
 XgramSelBack	Voltar
 XgramSelCopied	Copiado
 XgramSelForward	Encaminhar
+XgramSelMenu	Menu do texto selecionado
+XgramSelMenuInfo	O que aparece quando você segura uma palavra de uma mensagem e seleciona texto, e em que ordem. Você também pode segurar qualquer opção no próprio menu e organizá-la ali mesmo.
+XgramSelMenuPreview	Uma mensagem com uma palavra selecionada e o menu ao lado
 XgramSelMore	Mais
 XgramSelShareApps	Compartilhar com outros apps
 XgramSelText	Selecionar texto

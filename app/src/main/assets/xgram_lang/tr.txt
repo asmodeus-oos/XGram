@@ -3965,6 +3965,9 @@ XgramSelAll	Tümünü seç
 XgramSelBack	Geri
 XgramSelCopied	Kopyalandı
 XgramSelForward	İlet
+XgramSelMenu	Seçili metin menüsü
+XgramSelMenuInfo	Bir mesajdaki kelimeye basılı tutup metin seçtiğinizde nelerin, hangi sırayla görüneceği. Menünün kendisinde de bir seçeneğe basılı tutup orada düzenleyebilirsiniz.
+XgramSelMenuPreview	Bir kelimesi seçili mesaj ve yanındaki menü
 XgramSelMore	Diğer
 XgramSelShareApps	Diğer uygulamalarla paylaş
 XgramSelText	Metin seç

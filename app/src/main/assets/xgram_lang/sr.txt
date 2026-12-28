@@ -3965,6 +3965,9 @@ XgramSelAll	Изабери све
 XgramSelBack	Назад
 XgramSelCopied	Копирано
 XgramSelForward	Проследи
+XgramSelMenu	Мени изабраног текста
+XgramSelMenuInfo	Шта се приказује када задржите реч у поруци и изаберете текст, и којим редом. Можете и да задржите било коју опцију у самом менију и распоредите је тамо.
+XgramSelMenuPreview	Порука са изабраном речју и менијем поред ње
 XgramSelMore	Још
 XgramSelShareApps	Подели у друге апликације
 XgramSelText	Изабери текст

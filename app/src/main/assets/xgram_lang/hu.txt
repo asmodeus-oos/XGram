@@ -3965,6 +3965,9 @@ XgramSelAll	Összes kijelölése
 XgramSelBack	Vissza
 XgramSelCopied	Másolva
 XgramSelForward	Továbbítás
+XgramSelMenu	A kijelölt szöveg menüje
+XgramSelMenuInfo	Mi jelenik meg, ha lenyomva tartasz egy szót egy üzenetben és szöveget jelölsz ki, és milyen sorrendben. Magában a menüben is lenyomva tarthatsz egy lehetőséget, és ott helyben átrendezheted.
+XgramSelMenuPreview	Üzenet kijelölt szóval és a mellette lévő menüvel
 XgramSelMore	Továbbiak
 XgramSelShareApps	Megosztás más alkalmazásokkal
 XgramSelText	Szöveg kijelölése

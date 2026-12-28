@@ -3965,6 +3965,9 @@ XgramSelAll	Odaberi sve
 XgramSelBack	Natrag
 XgramSelCopied	Kopirano
 XgramSelForward	Proslijedi
+XgramSelMenu	Izbornik odabranog teksta
+XgramSelMenuInfo	Što se prikazuje kad zadržite riječ u poruci i odaberete tekst te kojim redoslijedom. Možete i zadržati bilo koju opciju u samom izborniku i rasporediti je ondje.
+XgramSelMenuPreview	Poruka s odabranom riječi i izbornikom uz nju
 XgramSelMore	Više
 XgramSelShareApps	Podijeli u druge aplikacije
 XgramSelText	Odaberi tekst

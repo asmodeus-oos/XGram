@@ -3965,6 +3965,9 @@ XgramSelAll	Seleccionar todo
 XgramSelBack	Atrás
 XgramSelCopied	Copiado
 XgramSelForward	Reenviar
+XgramSelMenu	Menú del texto seleccionado
+XgramSelMenuInfo	Qué aparece al mantener pulsada una palabra de un mensaje y seleccionar texto, y en qué orden. También puedes mantener pulsada una opción en el propio menú y ordenarla ahí mismo.
+XgramSelMenuPreview	Un mensaje con una palabra seleccionada y el menú al lado
 XgramSelMore	Más
 XgramSelShareApps	Compartir con otras apps
 XgramSelText	Seleccionar texto
