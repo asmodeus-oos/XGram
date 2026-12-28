@@ -100,6 +100,12 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
 
   override fun getFloatingButtonId(): Int = 0
 
+  /** A PDF from a chat that doesn't allow screenshots. */
+  override fun shouldDisallowScreenshots(): Boolean {
+    val args = arguments
+    return (args != null && args.page == XgramPage.PDF && com.fahadali.xgram.files.XgramPdf.isProtected(args.data)) || super.shouldDisallowScreenshots()
+  }
+
   override fun useDropShadow(): Boolean = false
 
   // No ongoing audio or call bar over the page's own app bar.

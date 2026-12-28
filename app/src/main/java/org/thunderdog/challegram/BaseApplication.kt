@@ -15,6 +15,8 @@
 package org.thunderdog.challegram
 
 import android.content.Context
+import android.os.Build
+import android.os.Process
 import androidx.work.Configuration
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.CoroutineScope
@@ -37,6 +39,10 @@ class BaseApplication : TgxApplication(), Configuration.Provider {
 
   override fun onCreate() {
     super.onCreate()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && Process.isIsolated()) {
+      // XGram: the process PDF files are read in (androidx.pdf). It has no access to XGram's files, and needs none of this
+      return
+    }
     scope = MainScope()
 
     PushManagerBridge.initialize(

@@ -351,6 +351,8 @@ XgramAllMedia12	Filer fra hvor som helst
 XgramAllMedia12Text	En server (SFTP), Google Disk eller OneDrive, i Fil-fanen i vedleggsmenyen
 XgramAllMedia13	Vedleggsmenyen din
 XgramAllMedia13Text	Hold inne en fane og dra den. Den midterste åpnes først
+XgramAllMedia14	PDF-filer
+XgramAllMedia14Text	Les dem i XGram: søk, kopier tekst, gå til en side
 XgramAllMedia1Text	Beskjæring, farger, tegning, tekst og klistremerker, med angreknapp
 XgramAllMedia2	Klipp ut
 XgramAllMedia2Text	Tryllestav og bakgrunnsviskelær, i bilderedigeringen
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Del likt
 XgramPaneSplitEvenlySub	Halve skjermen hver, ved bretten
 XgramPartyHat	Festhatt
 XgramPartyHatSub	På bildet ditt, til 7. januar
+XgramPdf	Åpne PDF-filer i XGram
+XgramPdfFailed	Kan ikke vise denne PDF-en
+XgramPdfFailedInfo	Den kan være skadet, eller laget på en måte denne telefonen ikke kan lese. En annen app kan kanskje åpne den.
+XgramPdfGoTo	Gå til side
+XgramPdfHidePassword	Skjul passord
+XgramPdfInfo	Delen av XGram som leser PDF-filer, kan ikke se chattene dine eller noe annet i appen. Når dette er av, åpnes PDF-filer i en annen app.
+XgramPdfLocked	Denne PDF-en har passord
+XgramPdfNext	Neste resultat
+XgramPdfPage	Side %1$s av %2$s
+XgramPdfPrevious	Forrige resultat
+XgramPdfShowPassword	Vis passord
+XgramPdfSub	Med søk og kopiering av tekst
+XgramPdfWrong	Feil passord
 XgramPeerIdJoined	%1$s, ble med rundt %2$s
 XgramPeopleCount	%1$d {1|person|personer}
 XgramPeopleCountOne	1 person

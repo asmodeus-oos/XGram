@@ -48,6 +48,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.compose.ChoiceSpec
@@ -203,12 +204,15 @@ fun PromptDialog(spec: PromptSpec, onDismiss: () -> Unit) {
       val keyboard = LocalSoftwareKeyboardController.current
       OutlinedTextField(
         value = value,
-        onValueChange = { value = it },
+        onValueChange = { if (!spec.number || it.text.all { c -> c.isDigit() }) value = it },
         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
         placeholder = spec.hint?.let { hint -> { Text(hint) } },
         singleLine = !spec.multiLine,
         maxLines = if (spec.multiLine) 8 else 1,
-        keyboardOptions = KeyboardOptions(imeAction = if (spec.multiLine) ImeAction.Default else ImeAction.Done),
+        keyboardOptions = KeyboardOptions(
+          keyboardType = if (spec.number) KeyboardType.Number else KeyboardType.Unspecified,
+          imeAction = if (spec.multiLine) ImeAction.Default else ImeAction.Done
+        ),
         keyboardActions = KeyboardActions(onDone = { done() })
       )
       // In the dialog's own composition, so the field is attached when this runs.

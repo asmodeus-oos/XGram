@@ -1378,6 +1378,10 @@ public class U {
       return;
     }
 
+    if (com.fahadali.xgram.files.XgramPdf.open(context, displayName, file, mimeType)) { // XGram: PDF files in XGram
+      return;
+    }
+
     if (Intents.openFile(context.context(), file, mimeType)) {
       return;
     }

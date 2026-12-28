@@ -701,6 +701,8 @@ internal object TgxSearchIndex {
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), kw = kw(R.string.XgramSearchKwSizeUnit))
     row(chatOptions, "ui/pictureText", R.string.XgramPictureText, RowRef(R.id.btn_xgramPictureText), group = R.string.XgramHeaderPictures, kw = kw(R.string.XgramSearchKwPictureText))
+    row(chatOptions, "ui/pdf", R.string.XgramPdf, RowRef(R.id.btn_xgramPdf), group = R.string.Files, kw = kw(R.string.XgramSearchKwMedia),
+      visible = { com.fahadali.xgram.files.XgramPdf.isSupported() })
     row(chatOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/skipSilence", R.string.XgramSkipSilence, RowRef(R.id.btn_xgramSkipSilence), group = voiceVideo, kw = kw(R.string.XgramSearchKwSkipSilence))

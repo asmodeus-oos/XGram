@@ -351,6 +351,8 @@ XgramAllMedia12	Кез келген жерден файлдар
 XgramAllMedia12Text	Сервер (SFTP), Drive не OneDrive, тіркеу мәзірінің «Файл» қойындысында
 XgramAllMedia13	Өз тіркеу мәзіріңіз
 XgramAllMedia13Text	Қойындыны басып тұрып сүйреңіз. Бірінші болып ортадағысы ашылады
+XgramAllMedia14	PDF файлдары
+XgramAllMedia14Text	Оларды XGram ішінде оқыңыз: іздеу, мәтінді көшіру, бетке өту
 XgramAllMedia1Text	Қию, түстер, сурет салу, мәтін мен стикерлер, қайтаруға да болады
 XgramAllMedia2	Қиып алу
 XgramAllMedia2Text	Фото өңдегіштегі сиқырлы таяқша және фон өшіргіші
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Тең бөлу
 XgramPaneSplitEvenlySub	Әрқайсысына экранның жартысы, бүгілген жерден
 XgramPartyHat	Мерекелік қалпақ
 XgramPartyHatSub	Фотоңызда, 7 қаңтарға дейін
+XgramPdf	PDF файлдарын XGram ішінде ашу
+XgramPdfFailed	Бұл PDF көрсетілмейді
+XgramPdfFailedInfo	Ол бүлінген немесе бұл телефон оқи алмайтындай жасалған болуы мүмкін. Басқа қолданба аша алуы мүмкін.
+XgramPdfGoTo	Бетке өту
+XgramPdfHidePassword	Құпиясөзді жасыру
+XgramPdfInfo	XGram-ның PDF оқитын бөлігі чаттарыңызды да, қолданбадағы басқа ештеңені де көрмейді. Бұл өшірулі болса, PDF файлдары басқа қолданбада ашылады.
+XgramPdfLocked	Бұл PDF құпиясөзбен қорғалған
+XgramPdfNext	Келесі нәтиже
+XgramPdfPage	%2$s беттің %1$s-беті
+XgramPdfPrevious	Алдыңғы нәтиже
+XgramPdfShowPassword	Құпиясөзді көрсету
+XgramPdfSub	Іздеу және мәтінді көшіру бар
+XgramPdfWrong	Құпиясөз қате
 XgramPeerIdJoined	%1$s, қосылған уақыты шамамен: %2$s
 XgramPeopleCount	%1$d адам
 XgramPeopleCountOne	1 адам

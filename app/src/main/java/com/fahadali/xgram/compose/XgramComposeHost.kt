@@ -163,6 +163,8 @@ class PromptSpec(
   val initial: String = "",
   /** A message rather than a name: several lines, Enter makes a new line. */
   val multiLine: Boolean = false,
+  /** Only digits. */
+  val number: Boolean = false,
   val onDone: (String) -> Unit
 )
 

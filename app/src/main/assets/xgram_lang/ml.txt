@@ -351,6 +351,8 @@ XgramAllMedia12	എവിടെനിന്നും ഫയലുകൾ
 XgramAllMedia12Text	സെർവർ (SFTP), Drive, OneDrive എന്നിവ, അറ്റാച്ച് മെനുവിലെ ഫയൽ ടാബിൽ
 XgramAllMedia13	നിങ്ങളുടെ അറ്റാച്ച് മെനു
 XgramAllMedia13Text	ടാബ് അമർത്തിപ്പിടിച്ച് വലിക്കുക. നടുവിലുള്ളതാണ് ആദ്യം തുറക്കുക
+XgramAllMedia14	PDF ഫയലുകൾ
+XgramAllMedia14Text	XGram-ൽ തന്നെ വായിക്കുക: തിരയുക, വാചകം പകർത്തുക, പേജിലേക്ക് പോകുക
 XgramAllMedia1Text	ക്രോപ്പ്, നിറങ്ങൾ, വര, ടെക്സ്റ്റ്, സ്റ്റിക്കറുകൾ, അൺഡു സഹിതം
 XgramAllMedia2	കട്ട് ഔട്ട്
 XgramAllMedia2Text	മാജിക് വാൻഡും ബാക്ക്ഗ്രൗണ്ട് ഇറേസറും, ഫോട്ടോ എഡിറ്ററിൽ
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	തുല്യമായി പകുക്കുക
 XgramPaneSplitEvenlySub	സ്ക്രീനിന്റെ പകുതി വീതം, മടക്കിൽ
 XgramPartyHat	പാർട്ടി തൊപ്പി
 XgramPartyHatSub	നിങ്ങളുടെ ഫോട്ടോയിൽ, ജനുവരി 7 വരെ
+XgramPdf	PDF ഫയലുകൾ XGram-ൽ തുറക്കുക
+XgramPdfFailed	ഈ PDF കാണിക്കാനാവില്ല
+XgramPdfFailedInfo	ഇത് കേടായതോ ഈ ഫോണിന് വായിക്കാനാവാത്ത രീതിയിൽ ഉണ്ടാക്കിയതോ ആകാം. മറ്റൊരു ആപ്പിന് ഇത് തുറക്കാനായേക്കും.
+XgramPdfGoTo	പേജിലേക്ക് പോകുക
+XgramPdfHidePassword	പാസ്‌വേഡ് മറയ്ക്കുക
+XgramPdfInfo	PDF ഫയലുകൾ വായിക്കുന്ന XGram-ന്റെ ഭാഗത്തിന് നിങ്ങളുടെ ചാറ്റുകളോ ആപ്പിലെ മറ്റെന്തെങ്കിലുമോ കാണാനാവില്ല. ഇത് ഓഫാണെങ്കിൽ PDF ഫയലുകൾ മറ്റൊരു ആപ്പിൽ തുറക്കും.
+XgramPdfLocked	ഈ PDF-ന് പാസ്‌വേഡ് ഉണ്ട്
+XgramPdfNext	അടുത്ത ഫലം
+XgramPdfPage	പേജ് %1$s / %2$s
+XgramPdfPrevious	മുൻ ഫലം
+XgramPdfShowPassword	പാസ്‌വേഡ് കാണിക്കുക
+XgramPdfSub	തിരയലും വാചകം പകർത്തലും സഹിതം
+XgramPdfWrong	തെറ്റായ പാസ്‌വേഡ്
 XgramPeerIdJoined	%1$s, ചേർന്നത് ഏകദേശം %2$s
 XgramPeopleCount	%1$d {1|ആൾ|പേർ}
 XgramPeopleCountOne	1 ആൾ

@@ -351,6 +351,8 @@ XgramAllMedia12	Фајлови одасвуд
 XgramAllMedia12Text	Сервер (SFTP), Drive или OneDrive, на картици Фајл у менију за прилоге
 XgramAllMedia13	Ваш мени за прилоге
 XgramAllMedia13Text	Дуго притисните картицу и превуците је. Средња се отвара прва
+XgramAllMedia14	PDF датотеке
+XgramAllMedia14Text	Читајте их у XGram-у: претрага, копирање текста, одлазак на страницу
 XgramAllMedia1Text	Исецање, боје, цртање, текст и налепнице, уз опозив
 XgramAllMedia2	Издвајање
 XgramAllMedia2Text	Чаробни штапић и гумица за позадину, у уређивачу фотографија
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Подели једнако
 XgramPaneSplitEvenlySub	По пола екрана, на прегибу
 XgramPartyHat	Парти капа
 XgramPartyHatSub	На вашој слици, до 7. јануара
+XgramPdf	Отварај PDF датотеке у XGram-у
+XgramPdfFailed	Овај PDF не може да се прикаже
+XgramPdfFailedInfo	Можда је оштећен или направљен на начин који овај телефон не може да прочита. Друга апликација можда може да га отвори.
+XgramPdfGoTo	Иди на страницу
+XgramPdfHidePassword	Сакриј лозинку
+XgramPdfInfo	Део XGram-а који чита PDF датотеке не види ваша ћаскања нити било шта друго у апликацији. Када је ово искључено, PDF датотеке се отварају у другој апликацији.
+XgramPdfLocked	Овај PDF има лозинку
+XgramPdfNext	Следећи резултат
+XgramPdfPage	Страница %1$s од %2$s
+XgramPdfPrevious	Претходни резултат
+XgramPdfShowPassword	Прикажи лозинку
+XgramPdfSub	Са претрагом и копирањем текста
+XgramPdfWrong	Погрешна лозинка
 XgramPeerIdJoined	%1$s, регистрација: %2$s
 XgramPeopleCount	%1$d {1|особа|особе|особа}
 XgramPeopleCountOne	1 особа

@@ -1348,6 +1348,9 @@ dependencies {
   implementation(libs.jsch)
   // AndroidSVG: https://bigbadaboom.github.io/androidsvg/ (XGram: SVG file previews)
   implementation(libs.androidsvg)
+  // PDF: https://developer.android.com/jetpack/androidx/releases/pdf (XGram: PDF files in XGram)
+  implementation(libs.androidx.pdf.viewer)
+  implementation(libs.androidx.pdf.document.service)
   // Transcoder: https://github.com/natario1/Transcoder/blob/master/docs/_about/changelog.md
   legacyImplementation(libs.transcoder)
   // https://github.com/mikereedell/sunrisesunsetlib-java

@@ -44,6 +44,7 @@ relinker = "1.4.5"
 konfetti = "2.0.5"
 jsch = "2.28.8" # XGram: SFTP in the File tab (mwiede fork, BSD)
 androidsvg = "1.4" # XGram: SVG file previews (Apache-2.0)
+androidx-pdf = "1.0.0-beta01" # XGram: PDF files in XGram (reads them in a process of its own; minSdk 28)
 transcoder = "ba8f098c94"
 sunrise-sunset-calculator = "1.2"
 subsampling-scale-image-view = "3.10.0"
@@ -348,6 +349,8 @@ relinker = { module = "com.getkeepsafe.relinker:relinker", version.ref = "relink
 konfetti = { module = "nl.dionsegijn:konfetti-xml", version.ref = "konfetti" }
 jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
 androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
+androidx-pdf-viewer = { module = "androidx.pdf:pdf-viewer", version.ref = "androidx-pdf" }
+androidx-pdf-document-service = { module = "androidx.pdf:pdf-document-service", version.ref = "androidx-pdf" }
 transcoder = { module = "com.github.natario1:Transcoder", version.ref = "transcoder" }
 sunriseSunsetCalculator = { module = "com.luckycatlabs:SunriseSunsetCalculator", version.ref = "sunrise-sunset-calculator" }
 subsamplingScaleImageView = { module = "com.davemorrissey.labs:subsampling-scale-image-view-androidx", version.ref = "subsampling-scale-image-view" }

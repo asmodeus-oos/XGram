@@ -487,6 +487,15 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramPictureTextInfo));
 
+        // XGram: files that open in XGram itself
+        if (com.fahadali.xgram.files.XgramPdf.isSupported()) {
+          items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Files));
+          items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+          items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramPdf, 0, R.string.XgramPdf));
+          items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+          items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramPdfInfo));
+        }
+
         // Telegram X's Playback through earpiece, for each kind of message; the camera rows are the video messages'
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderVoiceVideo));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -1250,6 +1259,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramPictureText) {
       v.setData(R.string.XgramPictureTextSub);
       v.getToggler().setRadioEnabled(settings.pictureText(), isUpdate);
+    } else if (itemId == R.id.btn_xgramPdf) {
+      v.setData(R.string.XgramPdfSub);
+      v.getToggler().setRadioEnabled(settings.pdfFiles(), isUpdate);
     } else if (itemId == R.id.btn_xgramReadAloudSetting) {
       v.setData(R.string.XgramReadAloudSettingSub);
       v.getToggler().setRadioEnabled(settings.readAloud(), isUpdate);
@@ -1307,6 +1319,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setSpoilerNoBlur(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramKeepScreenOn) {
       xgramShowKeepScreenOnOptions();
+    } else if (viewId == R.id.btn_xgramPdf) {
+      settings.setPdfFiles(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPictureText) {
       settings.setPictureText(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramReadAloudSetting) {

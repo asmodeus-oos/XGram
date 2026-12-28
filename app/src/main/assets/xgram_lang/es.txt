@@ -351,6 +351,8 @@ XgramAllMedia12	Archivos de cualquier parte
 XgramAllMedia12Text	Un servidor (SFTP), Drive u OneDrive, en la pestaña Archivo del menú de adjuntar
 XgramAllMedia13	Tu menú de adjuntar
 XgramAllMedia13Text	Mantén pulsada una pestaña y arrástrala. La del medio se abre primero
+XgramAllMedia14	Archivos PDF
+XgramAllMedia14Text	Léelos dentro de XGram: busca, copia texto, ve a una página
 XgramAllMedia1Text	Recortar, colores, dibujo, texto y stickers, con deshacer
 XgramAllMedia2	Quitar fondo
 XgramAllMedia2Text	Varita mágica y borrador de fondo, en el editor de fotos
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Dividir por igual
 XgramPaneSplitEvenlySub	Media pantalla para cada uno, en el pliegue
 XgramPartyHat	Gorro de fiesta
 XgramPartyHatSub	En tu foto, hasta el 7 de enero
+XgramPdf	Abrir archivos PDF en XGram
+XgramPdfFailed	No se puede mostrar este PDF
+XgramPdfFailedInfo	Puede estar dañado o hecho de una forma que este teléfono no puede leer. Quizá otra aplicación pueda abrirlo.
+XgramPdfGoTo	Ir a la página
+XgramPdfHidePassword	Ocultar contraseña
+XgramPdfInfo	La parte de XGram que lee los PDF no puede ver tus chats ni nada más de la aplicación. Si lo desactivas, los PDF se abren en otra aplicación.
+XgramPdfLocked	Este PDF tiene contraseña
+XgramPdfNext	Resultado siguiente
+XgramPdfPage	Página %1$s de %2$s
+XgramPdfPrevious	Resultado anterior
+XgramPdfShowPassword	Mostrar contraseña
+XgramPdfSub	Con búsqueda y copia de texto
+XgramPdfWrong	Contraseña incorrecta
 XgramPeerIdJoined	%1$s, se unió hacia %2$s
 XgramPeopleCount	%1$d {1|persona|personas}
 XgramPeopleCountOne	1 persona

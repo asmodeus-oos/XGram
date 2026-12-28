@@ -59,10 +59,12 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.files.XgramPdf
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val MEDIA_PREVIEW = 303.dp
+/** The PDF file is only in it where XGram can open one. */
+internal val MEDIA_PREVIEW = if (XgramPdf.isSupported()) 354.dp else 303.dp
 
 /** A chat with a GIF, a video, a hidden photo, a voice message and a link, and the player, as Media, links and camera makes them. */
 @Composable
@@ -83,6 +85,7 @@ internal fun MediaPreview() {
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence(), settings.voiceHq(), settings.voiceNoiseFilter())
       Link(settings.cleanLinks())
+      if (XgramPdf.isSupported()) PdfFile(settings.pdfFiles())
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MusicLink(settings.musicLinks())
         Appear(settings.readAloud()) { ReadAloud() }
@@ -198,6 +201,29 @@ private fun ReadAloud() {
   ) {
     Icon(tgxIcon(R.drawable.baseline_volume_up_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
     Text(s(R.string.XgramReadAloud), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+  }
+}
+
+/** A PDF file, read in XGram or handed to another app. */
+@Composable
+private fun PdfFile(isInXgram: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.from(R.id.btn_xgramPdf, bubbleShape()).background(scheme.surface).padding(start = 8.dp, end = 8.dp).height(44.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    Box(Modifier.size(30.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(R.drawable.baseline_description_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(17.dp))
+    }
+    Text("Lake.pdf", style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+    Row(
+      Modifier.background(if (isInXgram) scheme.primaryContainer else scheme.surfaceContainerHighest, CircleShape).padding(horizontal = 10.dp, vertical = 4.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+      val color = if (isInXgram) scheme.onPrimaryContainer else scheme.onSurfaceVariant
+      Icon(tgxIcon(if (isInXgram) R.drawable.baseline_search_24 else R.drawable.baseline_open_in_browser_24), contentDescription = null, tint = color, modifier = Modifier.size(15.dp))
+      Text(if (isInXgram) s(R.string.XgramPdfPage, 1, 3) else s(R.string.OpenInExternalApp), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
+    }
   }
 }
 

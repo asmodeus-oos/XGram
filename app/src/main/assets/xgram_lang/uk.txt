@@ -351,6 +351,8 @@ XgramAllMedia12	Файли звідусіль
 XgramAllMedia12Text	Сервер (SFTP), Drive або OneDrive, на вкладці «Файл» меню вкладень
 XgramAllMedia13	Ваше меню вкладень
 XgramAllMedia13Text	Утримуйте вкладку й перетягніть її. Середня відкривається першою
+XgramAllMedia14	Файли PDF
+XgramAllMedia14Text	Читайте їх у XGram: пошук, копіювання тексту, перехід до сторінки
 XgramAllMedia1Text	Обрізання, кольори, малювання, текст і стікери, зі скасуванням дій
 XgramAllMedia2	Вирізання
 XgramAllMedia2Text	Чарівна паличка й гумка для фону, у фоторедакторі
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Ділити порівну
 XgramPaneSplitEvenlySub	Кожній по половині екрана, на згині
 XgramPartyHat	Святковий ковпак
 XgramPartyHatSub	На вашому фото, до 7 січня
+XgramPdf	Відкривати файли PDF у XGram
+XgramPdfFailed	Не вдалося показати цей PDF
+XgramPdfFailedInfo	Можливо, він пошкоджений або створений так, що цей телефон не може його прочитати. Інший застосунок може його відкрити.
+XgramPdfGoTo	Перейти до сторінки
+XgramPdfHidePassword	Сховати пароль
+XgramPdfInfo	Частина XGram, яка читає файли PDF, не бачить ваших чатів і нічого іншого в застосунку. Якщо вимкнути, файли PDF відкриваються в іншому застосунку.
+XgramPdfLocked	Цей PDF захищено паролем
+XgramPdfNext	Наступний результат
+XgramPdfPage	Сторінка %1$s із %2$s
+XgramPdfPrevious	Попередній результат
+XgramPdfShowPassword	Показати пароль
+XgramPdfSub	З пошуком і копіюванням тексту
+XgramPdfWrong	Неправильний пароль
 XgramPeerIdJoined	%1$s, реєстрація: %2$s (приблизно)
 XgramPeopleCount	%1$d {1|людина|людини|людей}
 XgramPeopleCountOne	1 людина

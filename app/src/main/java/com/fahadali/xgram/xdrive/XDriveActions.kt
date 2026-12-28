@@ -28,6 +28,7 @@ import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.files.XgramPdf
 import com.fahadali.xgram.layout.XgramDragDrop
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
@@ -174,7 +175,12 @@ object XDriveActions {
     wanted = file.id
     XDriveTransfers.of(host.tdlib).download(file) { loaded ->
       if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) {
-        U.openFile(c, document.fileName, File(loaded.local.path), document.mimeType ?: "", 0)
+        val copy = File(loaded.local.path)
+        if (XgramPdf.isPdf(document.fileName, copy, document.mimeType)) {
+          XgramPdf.openOutside(c.context(), copy)
+        } else {
+          U.openFile(c, document.fileName, copy, document.mimeType ?: "", 0)
+        }
       }
     }
   }

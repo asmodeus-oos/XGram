@@ -351,6 +351,8 @@ XgramAllMedia12	Her yerden dosyalar
 XgramAllMedia12Text	Sunucu (SFTP), Drive veya OneDrive; ek menüsünün Dosya sekmesinde
 XgramAllMedia13	Size özel ek menüsü
 XgramAllMedia13Text	Bir sekmeyi basılı tutup sürükleyin. İlk olarak ortadaki açılır
+XgramAllMedia14	PDF dosyaları
+XgramAllMedia14Text	XGram içinde oku: ara, metin kopyala, sayfaya git
 XgramAllMedia1Text	Kırpma, renkler, çizim, metin ve çıkartmalar; geri alınabilir
 XgramAllMedia2	Kesip çıkarma
 XgramAllMedia2Text	Fotoğraf düzenleyicide sihirli değnek ve arka plan silgisi
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Eşit böl
 XgramPaneSplitEvenlySub	Her birine ekranın yarısı, katlama çizgisinden
 XgramPartyHat	Parti şapkası
 XgramPartyHatSub	Fotoğrafınızda, 7 Ocak'a kadar
+XgramPdf	PDF dosyalarını XGram'da aç
+XgramPdfFailed	Bu PDF gösterilemiyor
+XgramPdfFailedInfo	Hasarlı olabilir veya bu telefonun okuyamadığı bir şekilde hazırlanmış olabilir. Başka bir uygulama açabilir.
+XgramPdfGoTo	Sayfaya git
+XgramPdfHidePassword	Parolayı gizle
+XgramPdfInfo	XGram'ın PDF dosyalarını okuyan bölümü sohbetlerini veya uygulamadaki başka bir şeyi göremez. Bu kapalıyken PDF dosyaları başka bir uygulamada açılır.
+XgramPdfLocked	Bu PDF parolalı
+XgramPdfNext	Sonraki sonuç
+XgramPdfPage	Sayfa %1$s / %2$s
+XgramPdfPrevious	Önceki sonuç
+XgramPdfShowPassword	Parolayı göster
+XgramPdfSub	Arama ve metin kopyalama ile
+XgramPdfWrong	Yanlış parola
 XgramPeerIdJoined	%1$s, kayıt: yaklaşık %2$s
 XgramPeopleCount	%1$d kişi
 XgramPeopleCountOne	1 kişi

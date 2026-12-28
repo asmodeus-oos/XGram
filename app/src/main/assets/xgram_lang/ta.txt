@@ -351,6 +351,8 @@ XgramAllMedia12	எங்கிருந்தும் ஃபைல்கள்
 XgramAllMedia12Text	சர்வர் (SFTP), Drive அல்லது OneDrive, அட்டாச் மெனுவின் ‘ஃபைல்’ டேபில்
 XgramAllMedia13	உங்கள் அட்டாச் மெனு
 XgramAllMedia13Text	ஒரு டேபை அழுத்திப் பிடித்து இழுங்கள். நடுவில் உள்ளது முதலில் திறக்கும்
+XgramAllMedia14	PDF கோப்புகள்
+XgramAllMedia14Text	XGram-இலேயே படியுங்கள்: தேடுங்கள், உரையை நகலெடுங்கள், பக்கத்திற்குச் செல்லுங்கள்
 XgramAllMedia1Text	கிராப், நிறங்கள், வரைதல், எழுத்து, ஸ்டிக்கர்கள், செயல்தவிர்க்கும் வசதியுடன்
 XgramAllMedia2	கட்அவுட்
 XgramAllMedia2Text	மந்திரக்கோலும் பின்னணி அழிப்பானும், ஃபோட்டோ எடிட்டரில்
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	சமமாகப் பிரி
 XgramPaneSplitEvenlySub	இரண்டுக்கும் பாதித் திரை, மடிப்பில்
 XgramPartyHat	பார்ட்டி தொப்பி
 XgramPartyHatSub	உங்கள் ஃபோட்டோவின் மேல், ஜனவரி 7 வரை
+XgramPdf	PDF கோப்புகளை XGram-இல் திற
+XgramPdfFailed	இந்த PDF-ஐக் காட்ட முடியவில்லை
+XgramPdfFailedInfo	இது சேதமடைந்திருக்கலாம், அல்லது இந்த ஃபோனால் படிக்க முடியாத விதத்தில் உருவாக்கப்பட்டிருக்கலாம். வேறு பயன்பாடு திறக்கக்கூடும்.
+XgramPdfGoTo	பக்கத்திற்குச் செல்
+XgramPdfHidePassword	கடவுச்சொல்லை மறை
+XgramPdfInfo	PDF கோப்புகளைப் படிக்கும் XGram-இன் பகுதியால் உங்கள் அரட்டைகளையோ பயன்பாட்டில் உள்ள வேறு எதையுமோ பார்க்க முடியாது. இது அணைக்கப்பட்டால், PDF கோப்புகள் வேறு பயன்பாட்டில் திறக்கும்.
+XgramPdfLocked	இந்த PDF-க்கு கடவுச்சொல் உள்ளது
+XgramPdfNext	அடுத்த முடிவு
+XgramPdfPage	பக்கம் %1$s / %2$s
+XgramPdfPrevious	முந்தைய முடிவு
+XgramPdfShowPassword	கடவுச்சொல்லைக் காட்டு
+XgramPdfSub	தேடல் மற்றும் உரை நகலெடுப்புடன்
+XgramPdfWrong	தவறான கடவுச்சொல்
 XgramPeerIdJoined	%1$s, சேர்ந்தது சுமார் %2$s
 XgramPeopleCount	%1$d {1|நபர்|பேர்}
 XgramPeopleCountOne	1 நபர்

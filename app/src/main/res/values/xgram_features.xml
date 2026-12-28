@@ -201,6 +201,8 @@
   <string name="XgramAllMedia12Text">A server (SFTP), Drive or OneDrive, in the attach menu’s File tab</string>
   <string name="XgramAllMedia13">Your attach menu</string>
   <string name="XgramAllMedia13Text">Hold a tab and drag it. The middle one opens first</string>
+  <string name="XgramAllMedia14">PDF files</string>
+  <string name="XgramAllMedia14Text">Read them inside XGram: search, copy text, go to a page</string>
 
   <string name="XgramAllStickers">Stickers and emoji</string>
   <string name="XgramAllStickers1">Your own sticker packs</string>

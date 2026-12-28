@@ -351,6 +351,8 @@ XgramAllMedia12	קבצים מכל מקום
 XgramAllMedia12Text	שרת (SFTP), Drive או OneDrive, בלשונית "קובץ" בתפריט הצירוף
 XgramAllMedia13	תפריט הצירוף שלך
 XgramAllMedia13Text	לחיצה ארוכה על לשונית וגרירה. האמצעית נפתחת ראשונה
+XgramAllMedia14	קובצי PDF
+XgramAllMedia14Text	לקרוא אותם בתוך XGram: חיפוש, העתקת טקסט, מעבר לעמוד
 XgramAllMedia1Text	חיתוך, צבעים, ציור, טקסט ומדבקות, עם אפשרות ביטול
 XgramAllMedia2	גזירה
 XgramAllMedia2Text	מטה קסם ומחק רקע, בעורך התמונות
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	חלוקה שווה
 XgramPaneSplitEvenlySub	חצי מסך לכל אחת, בקו הקיפול
 XgramPartyHat	כובע מסיבה
 XgramPartyHatSub	על התמונה שלך, עד 7 בינואר
+XgramPdf	פתיחת קובצי PDF ב-XGram
+XgramPdfFailed	אי אפשר להציג את ה-PDF הזה
+XgramPdfFailedInfo	ייתכן שהוא פגום, או נוצר בדרך שהטלפון הזה לא יודע לקרוא. אולי אפליקציה אחרת תוכל לפתוח אותו.
+XgramPdfGoTo	מעבר לעמוד
+XgramPdfHidePassword	הסתרת הסיסמה
+XgramPdfInfo	החלק של XGram שקורא קובצי PDF לא רואה את הצ'אטים שלך או כל דבר אחר באפליקציה. כשזה כבוי, קובצי PDF נפתחים באפליקציה אחרת.
+XgramPdfLocked	ל-PDF הזה יש סיסמה
+XgramPdfNext	התוצאה הבאה
+XgramPdfPage	עמוד %1$s מתוך %2$s
+XgramPdfPrevious	התוצאה הקודמת
+XgramPdfShowPassword	הצגת הסיסמה
+XgramPdfSub	עם חיפוש והעתקת טקסט
+XgramPdfWrong	סיסמה שגויה
 XgramPeerIdJoined	‏%1$s, הצטרפות בסביבות %2$s
 XgramPeopleCount	%1$d {1|אדם|אנשים|אנשים|אנשים}
 XgramPeopleCountOne	אדם אחד

@@ -351,6 +351,8 @@ XgramAllMedia12	Fitxers de qualsevol lloc
 XgramAllMedia12Text	Un servidor (SFTP), Drive o OneDrive, a la pestanya Fitxer del menú d'adjuncions
 XgramAllMedia13	El teu menú d'adjuncions
 XgramAllMedia13Text	Mantén premuda una pestanya i arrossega-la. La del mig s'obre primer
+XgramAllMedia14	Fitxers PDF
+XgramAllMedia14Text	Llegeix-los dins de XGram: cerca, copia text, ves a una pàgina
 XgramAllMedia1Text	Retalla, colors, dibuix, text i adhesius, amb opció de desfer
 XgramAllMedia2	Treu el fons
 XgramAllMedia2Text	Vareta màgica i goma de fons, a l'editor de fotos
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Divideix a parts iguals
 XgramPaneSplitEvenlySub	Mitja pantalla per a cadascun, pel plec
 XgramPartyHat	Barret de festa
 XgramPartyHatSub	A la teva foto, fins al 7 de gener
+XgramPdf	Obre els fitxers PDF a XGram
+XgramPdfFailed	No es pot mostrar aquest PDF
+XgramPdfFailedInfo	Pot estar malmès o fet d'una manera que aquest telèfon no pot llegir. Potser una altra aplicació el pot obrir.
+XgramPdfGoTo	Ves a la pàgina
+XgramPdfHidePassword	Amaga la contrasenya
+XgramPdfInfo	La part de XGram que llegeix els PDF no pot veure els teus xats ni res més de l'aplicació. Si ho desactives, els PDF s'obren en una altra aplicació.
+XgramPdfLocked	Aquest PDF té contrasenya
+XgramPdfNext	Resultat següent
+XgramPdfPage	Pàgina %1$s de %2$s
+XgramPdfPrevious	Resultat anterior
+XgramPdfShowPassword	Mostra la contrasenya
+XgramPdfSub	Amb cerca i còpia de text
+XgramPdfWrong	Contrasenya incorrecta
 XgramPeerIdJoined	%1$s, registre cap a: %2$s
 XgramPeopleCount	%1$d {1|persona|persones}
 XgramPeopleCountOne	1 persona

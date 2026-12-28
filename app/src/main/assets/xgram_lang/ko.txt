@@ -351,6 +351,8 @@ XgramAllMedia12	어디서든 파일 첨부
 XgramAllMedia12Text	첨부 메뉴의 파일 탭에서 서버(SFTP), Drive, OneDrive
 XgramAllMedia13	나만의 첨부 메뉴
 XgramAllMedia13Text	탭을 길게 누르고 끌어 보세요. 가운데 탭이 먼저 열립니다
+XgramAllMedia14	PDF 파일
+XgramAllMedia14Text	XGram 안에서 읽기: 검색, 텍스트 복사, 페이지 이동
 XgramAllMedia1Text	자르기, 색상, 그리기, 텍스트, 스티커. 실행 취소도 됩니다
 XgramAllMedia2	오려내기
 XgramAllMedia2Text	사진 편집기의 마술봉과 배경 지우개
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	똑같이 나누기
 XgramPaneSplitEvenlySub	접히는 부분을 기준으로 화면을 절반씩
 XgramPartyHat	파티 모자
 XgramPartyHatSub	1월 7일까지 내 사진에 표시
+XgramPdf	XGram에서 PDF 파일 열기
+XgramPdfFailed	이 PDF를 표시할 수 없습니다
+XgramPdfFailedInfo	파일이 손상되었거나 이 휴대전화가 읽을 수 없는 방식으로 만들어졌을 수 있습니다. 다른 앱에서는 열릴 수도 있습니다.
+XgramPdfGoTo	페이지로 이동
+XgramPdfHidePassword	비밀번호 숨기기
+XgramPdfInfo	PDF 파일을 읽는 XGram의 부분은 채팅이나 앱의 다른 내용을 볼 수 없습니다. 끄면 PDF 파일이 다른 앱에서 열립니다.
+XgramPdfLocked	이 PDF에는 비밀번호가 있습니다
+XgramPdfNext	다음 결과
+XgramPdfPage	%2$s페이지 중 %1$s페이지
+XgramPdfPrevious	이전 결과
+XgramPdfShowPassword	비밀번호 표시
+XgramPdfSub	검색과 텍스트 복사 지원
+XgramPdfWrong	비밀번호가 틀렸습니다
 XgramPeerIdJoined	%1$s, %2$s경 가입
 XgramPeopleCount	%1$d명
 XgramPeopleCountOne	1명

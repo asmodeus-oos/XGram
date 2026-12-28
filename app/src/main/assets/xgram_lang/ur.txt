@@ -5022,6 +5022,8 @@ XgramAllMedia12	کہیں سے بھی فائلیں
 XgramAllMedia12Text	سرور (SFTP)، Drive یا OneDrive، اٹیچ مینیو کے فائل ٹیب میں
 XgramAllMedia13	آپ کا اٹیچ مینیو
 XgramAllMedia13Text	کسی ٹیب کو دبا کر گھسیٹیں۔ درمیان والا سب سے پہلے کھلتا ہے
+XgramAllMedia14	‏PDF فائلیں
+XgramAllMedia14Text	انہیں XGram میں ہی پڑھیں: تلاش کریں، متن کاپی کریں، صفحے پر جائیں
 XgramAllMedia1Text	کراپ، رنگ، ڈرائنگ، ٹیکسٹ اور اسٹیکرز، واپس لینے کے آپشن کے ساتھ
 XgramAllMedia2	کٹ آؤٹ
 XgramAllMedia2Text	میجک وینڈ اور بیک گراؤنڈ مٹانا، فوٹو ایڈیٹر میں
@@ -7441,6 +7443,19 @@ XgramPaneSplitEvenly	برابر تقسیم
 XgramPaneSplitEvenlySub	دونوں کو آدھی آدھی اسکرین، فولڈ کی جگہ سے
 XgramPartyHat	پارٹی ہیٹ
 XgramPartyHatSub	آپ کی فوٹو پر، 7 جنوری تک
+XgramPdf	‏PDF فائلیں XGram میں کھولیں
+XgramPdfFailed	یہ PDF نہیں دکھائی جا سکتی
+XgramPdfFailedInfo	ہو سکتا ہے یہ خراب ہو، یا ایسے بنائی گئی ہو کہ یہ فون اسے پڑھ نہ سکے۔ شاید کوئی اور ایپ اسے کھول سکے۔
+XgramPdfGoTo	صفحے پر جائیں
+XgramPdfHidePassword	پاس ورڈ چھپائیں
+XgramPdfInfo	‏XGram کا وہ حصہ جو PDF فائلیں پڑھتا ہے، آپ کی چیٹس یا ایپ کی کوئی اور چیز نہیں دیکھ سکتا۔ یہ بند ہو تو PDF فائلیں کسی اور ایپ میں کھلتی ہیں۔
+XgramPdfLocked	اس PDF پر پاس ورڈ لگا ہے
+XgramPdfNext	اگلا نتیجہ
+XgramPdfPage	صفحہ %1$s از %2$s
+XgramPdfPrevious	پچھلا نتیجہ
+XgramPdfShowPassword	پاس ورڈ دکھائیں
+XgramPdfSub	تلاش اور متن کاپی کرنے کے ساتھ
+XgramPdfWrong	غلط پاس ورڈ
 XgramPeerIdJoined	‏%1$s، شمولیت تقریباً %2$s
 XgramPeopleCount	%1$d {1|شخص|لوگ}
 XgramPeopleCountOne	1 شخص

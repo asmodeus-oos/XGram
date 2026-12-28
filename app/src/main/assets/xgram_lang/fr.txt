@@ -351,6 +351,8 @@ XgramAllMedia12	Des fichiers de partout
 XgramAllMedia12Text	Un serveur (SFTP), Drive ou OneDrive, dans l'onglet Fichier du menu des pièces jointes
 XgramAllMedia13	Votre menu des pièces jointes
 XgramAllMedia13Text	Maintenez un onglet et faites-le glisser. Celui du milieu s'ouvre en premier
+XgramAllMedia14	Fichiers PDF
+XgramAllMedia14Text	Lisez-les dans XGram : cherchez, copiez du texte, allez à une page
 XgramAllMedia1Text	Rognage, couleurs, dessin, texte et stickers, avec annulation
 XgramAllMedia2	Détourer
 XgramAllMedia2Text	Baguette magique et gomme d'arrière-plan, dans l'éditeur de photos
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Partage égal
 XgramPaneSplitEvenlySub	La moitié de l'écran chacun, au pli
 XgramPartyHat	Chapeau de fête
 XgramPartyHatSub	Sur votre photo, jusqu'au 7 janvier
+XgramPdf	Ouvrir les fichiers PDF dans XGram
+XgramPdfFailed	Impossible d'afficher ce PDF
+XgramPdfFailedInfo	Il est peut-être endommagé, ou créé d'une façon que ce téléphone ne sait pas lire. Une autre application pourra peut-être l'ouvrir.
+XgramPdfGoTo	Aller à la page
+XgramPdfHidePassword	Masquer le mot de passe
+XgramPdfInfo	La partie de XGram qui lit les PDF ne voit ni vos discussions ni rien d'autre dans l'application. Si c'est désactivé, les PDF s'ouvrent dans une autre application.
+XgramPdfLocked	Ce PDF a un mot de passe
+XgramPdfNext	Résultat suivant
+XgramPdfPage	Page %1$s sur %2$s
+XgramPdfPrevious	Résultat précédent
+XgramPdfShowPassword	Afficher le mot de passe
+XgramPdfSub	Avec recherche et copie de texte
+XgramPdfWrong	Mot de passe incorrect
 XgramPeerIdJoined	%1$s, inscription vers %2$s
 XgramPeopleCount	%1$d {1|personne|personnes}
 XgramPeopleCountOne	1 personne

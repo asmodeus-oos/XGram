@@ -351,6 +351,8 @@ XgramAllMedia12	来自任何地方的文件
 XgramAllMedia12Text	服务器（SFTP）、Drive 或 OneDrive，在附件菜单的“文件”标签页中
 XgramAllMedia13	您的附件菜单
 XgramAllMedia13Text	长按标签页并拖动。中间的标签页会首先打开
+XgramAllMedia14	PDF 文件
+XgramAllMedia14Text	在 XGram 中阅读：搜索、复制文字、转到页面
 XgramAllMedia1Text	裁剪、调色、涂鸦、文字和贴纸，支持撤销
 XgramAllMedia2	抠图
 XgramAllMedia2Text	照片编辑器中的魔棒和背景橡皮擦
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	平均分栏
 XgramPaneSplitEvenlySub	各占半个屏幕，以折痕为界
 XgramPartyHat	派对帽
 XgramPartyHatSub	戴在您的头像上，直到 1 月 7 日
+XgramPdf	在 XGram 中打开 PDF 文件
+XgramPdfFailed	无法显示此 PDF
+XgramPdfFailedInfo	文件可能已损坏，或其制作方式是这部手机无法读取的。其他应用也许能打开。
+XgramPdfGoTo	转到页面
+XgramPdfHidePassword	隐藏密码
+XgramPdfInfo	XGram 中读取 PDF 文件的部分看不到你的聊天，也看不到应用里的其他内容。关闭后，PDF 文件会在其他应用中打开。
+XgramPdfLocked	此 PDF 有密码
+XgramPdfNext	下一个结果
+XgramPdfPage	第 %1$s 页，共 %2$s 页
+XgramPdfPrevious	上一个结果
+XgramPdfShowPassword	显示密码
+XgramPdfSub	支持搜索和复制文字
+XgramPdfWrong	密码错误
 XgramPeerIdJoined	%1$s，约 %2$s 加入
 XgramPeopleCount	%1$d 人
 XgramPeopleCountOne	1 人

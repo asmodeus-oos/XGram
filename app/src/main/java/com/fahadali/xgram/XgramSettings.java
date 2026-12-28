@@ -3748,6 +3748,17 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_STAY_ON_SEND, stay).apply();
   }
 
+  // PDF files open in XGram (Media, links and camera, XgramPdf)
+  public static final String KEY_PDF = "xgram_pdf_files";
+
+  public boolean pdfFiles () {
+    return pmc().getBoolean(KEY_PDF, true);
+  }
+
+  public void setPdfFiles (boolean inXgram) {
+    pmc().edit().putBoolean(KEY_PDF, inXgram).apply();
+  }
+
   // Ask before sending (Message box and sending): a tapped sticker or GIF is shown first with Cancel and Send
   // (XgramAskSend); a voice or video message waits in its preview after letting go. All off by default.
   public static final String KEY_ASK_SEND_STICKERS = "xgram_ask_send_stickers";

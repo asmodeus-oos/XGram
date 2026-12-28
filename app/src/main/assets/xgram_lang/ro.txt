@@ -351,6 +351,8 @@ XgramAllMedia12	Fișiere de oriunde
 XgramAllMedia12Text	Un server (SFTP), Drive sau OneDrive, în fila Fișier din meniul de atașare
 XgramAllMedia13	Meniul tău de atașare
 XgramAllMedia13Text	Ține apăsat pe o filă și trage-o. Cea din mijloc se deschide prima
+XgramAllMedia14	Fișiere PDF
+XgramAllMedia14Text	Citește-le în XGram: caută, copiază text, mergi la o pagină
 XgramAllMedia1Text	Tăiere, culori, desen, text și stickere, cu anulare
 XgramAllMedia2	Decupaj
 XgramAllMedia2Text	Baghetă magică și radieră de fundal, în editorul foto
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Împarte egal
 XgramPaneSplitEvenlySub	Câte jumătate de ecran, la pliu
 XgramPartyHat	Coif de petrecere
 XgramPartyHatSub	Pe fotografia ta, până pe 7 ianuarie
+XgramPdf	Deschide fișierele PDF în XGram
+XgramPdfFailed	Acest PDF nu poate fi afișat
+XgramPdfFailedInfo	Poate fi deteriorat sau făcut într-un fel pe care acest telefon nu îl poate citi. Poate îl deschide altă aplicație.
+XgramPdfGoTo	Mergi la pagină
+XgramPdfHidePassword	Ascunde parola
+XgramPdfInfo	Partea din XGram care citește fișierele PDF nu vede conversațiile tale și nimic altceva din aplicație. Dacă e oprit, fișierele PDF se deschid în altă aplicație.
+XgramPdfLocked	Acest PDF are parolă
+XgramPdfNext	Rezultatul următor
+XgramPdfPage	Pagina %1$s din %2$s
+XgramPdfPrevious	Rezultatul anterior
+XgramPdfShowPassword	Arată parola
+XgramPdfSub	Cu căutare și copierea textului
+XgramPdfWrong	Parolă greșită
 XgramPeerIdJoined	%1$s, înregistrare: %2$s
 XgramPeopleCount	%1$d {1|persoană|persoane|de persoane}
 XgramPeopleCountOne	1 persoană

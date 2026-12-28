@@ -351,6 +351,8 @@ XgramAllMedia12	Pliki z każdego miejsca
 XgramAllMedia12Text	Serwer (SFTP), Dysk lub OneDrive, w menu załączników na karcie Plik
 XgramAllMedia13	Twoje menu załączników
 XgramAllMedia13Text	Przytrzymaj kartę i przeciągnij. Środkowa otwiera się pierwsza
+XgramAllMedia14	Pliki PDF
+XgramAllMedia14Text	Czytaj je w XGram: szukaj, kopiuj tekst, przejdź do strony
 XgramAllMedia1Text	Kadrowanie, kolory, rysowanie, tekst i naklejki, z cofaniem
 XgramAllMedia2	Wytnij tło
 XgramAllMedia2Text	Magiczna różdżka i gumka tła, w edytorze zdjęć
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	Podziel po równo
 XgramPaneSplitEvenlySub	Po połowie ekranu, na zgięciu
 XgramPartyHat	Czapeczka imprezowa
 XgramPartyHatSub	Na twoim zdjęciu, do 7 stycznia
+XgramPdf	Otwieraj pliki PDF w XGram
+XgramPdfFailed	Nie można pokazać tego pliku PDF
+XgramPdfFailedInfo	Może być uszkodzony lub utworzony w sposób, którego ten telefon nie potrafi odczytać. Inna aplikacja może go otworzyć.
+XgramPdfGoTo	Przejdź do strony
+XgramPdfHidePassword	Ukryj hasło
+XgramPdfInfo	Część XGram, która czyta pliki PDF, nie widzi twoich czatów ani niczego innego w aplikacji. Gdy to jest wyłączone, pliki PDF otwierają się w innej aplikacji.
+XgramPdfLocked	Ten PDF ma hasło
+XgramPdfNext	Następny wynik
+XgramPdfPage	Strona %1$s z %2$s
+XgramPdfPrevious	Poprzedni wynik
+XgramPdfShowPassword	Pokaż hasło
+XgramPdfSub	Z wyszukiwaniem i kopiowaniem tekstu
+XgramPdfWrong	Błędne hasło
 XgramPeerIdJoined	%1$s, rejestracja około %2$s
 XgramPeopleCount	%1$d {1|osoba|osoby|osób}
 XgramPeopleCountOne	1 osoba

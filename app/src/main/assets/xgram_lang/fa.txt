@@ -351,6 +351,8 @@ XgramAllMedia12	فایل از هر جایی
 XgramAllMedia12Text	سرور (SFTP)، Drive یا OneDrive، در زبانهٔ فایل منوی پیوست
 XgramAllMedia13	منوی پیوست شما
 XgramAllMedia13Text	زبانه‌ای را نگه دارید و جابه‌جا کنید. زبانهٔ وسطی اول باز می‌شود
+XgramAllMedia14	فایل‌های PDF
+XgramAllMedia14Text	آن‌ها را داخل XGram بخوانید: جستجو، کپی متن، رفتن به صفحه
 XgramAllMedia1Text	برش، رنگ‌ها، نقاشی، متن و استیکر، با واگرد
 XgramAllMedia2	برش دور سوژه
 XgramAllMedia2Text	عصای جادویی و پاک‌کن پس‌زمینه، در ویرایشگر عکس
@@ -2770,6 +2772,19 @@ XgramPaneSplitEvenly	تقسیم مساوی
 XgramPaneSplitEvenlySub	هر کدام نیمی از صفحه، روی خط تاشدگی
 XgramPartyHat	کلاه جشن
 XgramPartyHatSub	روی عکس شما، تا ۷ ژانویه
+XgramPdf	باز کردن فایل‌های PDF در XGram
+XgramPdfFailed	نمایش این PDF ممکن نیست
+XgramPdfFailedInfo	شاید خراب باشد یا طوری ساخته شده که این گوشی نمی‌تواند آن را بخواند. شاید برنامهٔ دیگری بتواند بازش کند.
+XgramPdfGoTo	رفتن به صفحه
+XgramPdfHidePassword	پنهان کردن رمز عبور
+XgramPdfInfo	بخشی از XGram که فایل‌های PDF را می‌خواند، گفتگوها و هیچ چیز دیگری از برنامه را نمی‌بیند. اگر خاموش باشد، فایل‌های PDF در برنامهٔ دیگری باز می‌شوند.
+XgramPdfLocked	این PDF رمز عبور دارد
+XgramPdfNext	نتیجهٔ بعدی
+XgramPdfPage	صفحهٔ %1$s از %2$s
+XgramPdfPrevious	نتیجهٔ قبلی
+XgramPdfShowPassword	نمایش رمز عبور
+XgramPdfSub	با جستجو و کپی متن
+XgramPdfWrong	رمز عبور نادرست است
 XgramPeerIdJoined	‏%1$s، پیوستن حدود %2$s
 XgramPeopleCount	%1$d نفر
 XgramPeopleCountOne	۱ نفر

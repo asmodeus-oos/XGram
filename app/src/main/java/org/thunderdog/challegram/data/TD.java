@@ -4713,11 +4713,16 @@ public class TD {
     if (!sourceFile.exists()) {
       return;
     }
+    final String name = !StringUtils.isEmpty(displayName) ? displayName : sourceFile.getName();
+    final String xgramFolder = com.fahadali.xgram.files.XgramSaveFolder.save(com.fahadali.xgram.files.XgramSaveFolder.FILES, sourceFile, name); // XGram: a folder picked in Data and storage
+    if (xgramFolder != null) {
+      com.fahadali.xgram.files.XgramSaveFolder.sayDone(xgramFolder);
+      return;
+    }
     final File destDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
     if (!FileUtils.createDirectory(destDir)) {
       return;
     }
-    final String name = !StringUtils.isEmpty(displayName) ? displayName : sourceFile.getName();
     String extension = U.getExtension(name);
     final File destFile = StringUtils.isEmpty(extension) ? U.newFile(destDir, name, TGMimeType.mimeTypeForExtension(extension)) : U.newFile(destDir, name);
     if (!FileUtils.copy(sourceFile, destFile))

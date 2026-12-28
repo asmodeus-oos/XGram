@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: PDF files in XGram (Media, links and camera, com.fahadali.xgram.files.XgramPdf, compose/pages/PdfPage.kt) -->
+  <string name="XgramPdf">Open PDF files in XGram</string>
+  <string name="XgramPdfSub">With search and copying text</string>
+  <string name="XgramPdfInfo">The part of XGram that reads PDF files can\'t see your chats or anything else in the app. With this off, PDF files open in another app.</string>
+  <string name="XgramPdfPage">Page %1$s of %2$s</string>
+  <string name="XgramPdfGoTo">Go to page</string>
+  <string name="XgramPdfLocked">This PDF has a password</string>
+  <string name="XgramPdfWrong">Wrong password</string>
+  <string name="XgramPdfShowPassword">Show password</string>
+  <string name="XgramPdfHidePassword">Hide password</string>
+  <string name="XgramPdfFailed">Can\'t show this PDF</string>
+  <string name="XgramPdfFailedInfo">It may be damaged, or made in a way this phone can\'t read. Another app may be able to open it.</string>
+  <string name="XgramPdfPrevious">Previous result</string>
+  <string name="XgramPdfNext">Next result</string>
+
+  <!-- Google's PDF view needs a theme of its own kind. Only its text colors are used: XGram draws the rest -->
+  <style name="XgramPdfLight" parent="Theme.Material3.Light.NoActionBar" />
+  <style name="XgramPdfDark" parent="Theme.Material3.Dark.NoActionBar" />
+</resources>
