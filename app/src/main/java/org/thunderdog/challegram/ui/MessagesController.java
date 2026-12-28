@@ -6629,6 +6629,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private boolean isMessageOptionsVisible;
 
+  public boolean xgramIsMenuOpen () {
+    return isMessageOptionsVisible;
+  }
+
   private PopupLayout showMessageOptions (Options options, TGMessage message, @Nullable TdApi.ReactionType reactionType, OptionDelegate optionsDelegate) {
     if (isMessageOptionsVisible) {
       return null;

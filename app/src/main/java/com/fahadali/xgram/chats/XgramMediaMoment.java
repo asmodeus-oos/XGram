@@ -58,18 +58,23 @@ public final class XgramMediaMoment {
   }
 
   /** Right after Reply, while something of this message plays or is paused past its first second. */
-  public static void fill (@NonNull TGMessage msg, @NonNull IntList ids, @NonNull IntList icons, @NonNull StringList strings) {
-    offered = null;
-    for (TdApi.Message message : msg.getAllMessages()) {
-      final long position = positionOf(msg, message);
-      if (position >= 1000L) {
-        offered = message;
-        offeredSecond = (int) (position / 1000L);
-        ids.append(R.id.btn_xgramReplyAtMoment);
-        strings.append(label(offeredSecond));
-        icons.append(R.drawable.deproko_baseline_clock_24);
-        return;
+  public static void fill (@NonNull MessagesController m, @NonNull TGMessage msg, @NonNull IntList ids, @NonNull IntList icons, @NonNull StringList strings) {
+    // An open menu is asked for its options again (More): the moment stays the one it shows, though the message plays on
+    if (!(m.xgramIsMenuOpen() && offered != null && offered.chatId == msg.getChatId() && msg.getMessage(offered.id) != null)) {
+      offered = null;
+      for (TdApi.Message message : msg.getAllMessages()) {
+        final long position = positionOf(msg, message);
+        if (position >= 1000L) {
+          offered = message;
+          offeredSecond = (int) (position / 1000L);
+          break;
+        }
       }
+    }
+    if (offered != null) {
+      ids.append(R.id.btn_xgramReplyAtMoment);
+      strings.append(label(offeredSecond));
+      icons.append(R.drawable.deproko_baseline_clock_24);
     }
   }
 
