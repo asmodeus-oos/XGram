@@ -268,6 +268,7 @@
   <string name="XgramBubbleCorners">Bubble corners</string>
   <string name="XgramBubbleMergedCorners">Corners between bubbles</string>
   <string name="XgramBubbleTail">Bubble tail</string>
+  <string name="XgramBubbleOutline">Bubble outline</string>
   <string name="XgramAvatarAtLast">Avatar next to the last message</string>
   <string name="XgramAvatarInline">Avatar next to the name, in the bubble</string>
   <string name="XgramLockButton">Lock button in the chat list</string>

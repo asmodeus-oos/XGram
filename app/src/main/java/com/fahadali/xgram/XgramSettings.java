@@ -1583,11 +1583,12 @@ public final class XgramSettings {
   public static final String KEY_BUBBLE_RADIUS = "xgram_look_bubble";
   public static final String KEY_BUBBLE_MERGE_RADIUS = "xgram_look_bubble_merged";
   public static final String KEY_BUBBLE_TAIL = "xgram_bubble_tail";
+  public static final String KEY_BUBBLE_OUTLINE = "xgram_bubble_outline";
   public static final String KEY_AVATAR_AT_LAST = "xgram_avatar_last_message";
   public static final String KEY_AVATAR_INLINE = "xgram_avatar_inline";
 
   // Cached: read on every message layout.
-  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, avatarAtLast = -1, avatarInline = -1;
+  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, bubbleOutline = -1, avatarAtLast = -1, avatarInline = -1;
 
   /** Stickers in messages, percent of Telegram X's size. */
   public int stickerScale () {
@@ -1657,6 +1658,20 @@ public final class XgramSettings {
   public void setBubbleTail (boolean value) {
     bubbleTail = value ? 1 : 0;
     put(KEY_BUBBLE_TAIL, value);
+  }
+
+  /** A thin line around every bubble. */
+  public boolean bubbleOutline () {
+    int value = bubbleOutline;
+    if (value < 0) {
+      bubbleOutline = value = pmc().getBoolean(KEY_BUBBLE_OUTLINE, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setBubbleOutline (boolean value) {
+    bubbleOutline = value ? 1 : 0;
+    put(KEY_BUBBLE_OUTLINE, value);
   }
 
   // Stories (official Telegram's): the ring on chat list photos, the photo tap and the profile item; on by default

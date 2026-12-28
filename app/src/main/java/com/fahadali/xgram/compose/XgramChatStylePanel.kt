@@ -578,9 +578,15 @@ class XgramChatStylePanel(
         settings.setBubbleMergeRadius(radii[it])
         onBubble()
       }
-      SwitchLine(R.string.XgramBubbleTail, 0, 40, { settings.bubbleTail() }) {
-        settings.setBubbleTail(it)
-        onBubble()
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Chip(R.string.XgramBubbleTail, { settings.bubbleTail() }, Modifier.weight(1f, fill = false)) {
+          settings.setBubbleTail(it)
+          onBubble()
+        }
+        Chip(R.string.XgramBubbleOutline, { settings.bubbleOutline() }, Modifier.weight(1f, fill = false)) {
+          settings.setBubbleOutline(it)
+          onBubble()
+        }
       }
     }
   }
@@ -592,7 +598,7 @@ class XgramChatStylePanel(
   }
 
   @Composable
-  private fun Chip(@StringRes name: Int, get: () -> Boolean, onChange: (Boolean) -> Unit) {
+  private fun Chip(@StringRes name: Int, get: () -> Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
     val view = LocalView.current
     var isOn by remember(version) { mutableStateOf(get()) }
     FilterChip(
@@ -602,7 +608,8 @@ class XgramChatStylePanel(
         XgramHaptics.toggle(view, isOn)
         onChange(isOn)
       },
-      label = { Text(s(name)) },
+      modifier = modifier,
+      label = { Text(s(name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       leadingIcon = if (isOn) {
         { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
       } else {

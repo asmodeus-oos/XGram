@@ -115,6 +115,19 @@ public final class XgramChatLook {
     tail.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
     bottomWrap.addView(tail);
 
+    SettingView outline = new SettingView(context, c.tdlib());
+    outline.setId(R.id.btn_xgramBubbleOutline);
+    outline.setType(SettingView.TYPE_RADIO);
+    outline.setName(R.string.XgramBubbleOutline);
+    outline.getToggler().setRadioEnabled(settings.bubbleOutline(), false);
+    outline.addThemeListeners(c);
+    outline.setOnClickListener(v -> {
+      settings.setBubbleOutline(outline.getToggler().toggle(true));
+      rebuild.run();
+    });
+    outline.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
+    bottomWrap.addView(outline);
+
     // The sender's avatar next to the last message of a group (Telegram, Google Messages) instead of the first
     SettingView avatar = new SettingView(context, c.tdlib());
     avatar.setId(R.id.btn_xgramAvatarAtLast);

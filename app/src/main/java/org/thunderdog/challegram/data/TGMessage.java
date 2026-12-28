@@ -2360,6 +2360,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         }
         commentButton.draw(view, c, view, left, top, right, bottom);
       }
+      if (!useCircleBubble() && com.fahadali.xgram.XgramSettings.instance().bubbleOutline()) {
+        // XGram: a thin line along the bubble's edge, over a photo that reaches it. In the text's color, only fainter: a
+        // theme's own outline color is often the one of its background, where nobody would see it.
+        synchronized (bubblePath) {
+          c.drawPath(bubblePath, Paints.getProgressPaint(ColorUtils.alphaColor(.22f, getTextColor()), Screen.dpf(1f)));
+        }
+      }
     }
 
     if (hasFooter()) {
