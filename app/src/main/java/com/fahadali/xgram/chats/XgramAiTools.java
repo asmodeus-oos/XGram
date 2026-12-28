@@ -656,6 +656,9 @@ public final class XgramAiTools {
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .5f);
     c.showPopup(title, true, Text.LINE_COUNT_UNLIMITED, (popupLayout, optionsLayout) -> {
       Context context = optionsLayout.getContext();
+      if (isSelectable) {
+        com.fahadali.xgram.appearance.XgramR5SheetsInfo.openForSelection(popupLayout, c.context());
+      }
       View.OnClickListener onClick = v -> {
         if (delegate.onOptionItemPressed(v, v.getId())) {
           popupLayout.hideWindow(true);

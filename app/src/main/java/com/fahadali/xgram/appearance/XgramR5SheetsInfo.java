@@ -217,7 +217,7 @@ public final class XgramR5SheetsInfo {
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .6f);
     return c.showPopup(title, true, Text.LINE_COUNT_UNLIMITED, (popupLayout, optionsLayout) -> {
       final Context context = optionsLayout.getContext();
-      XgramFrost.openSheetInPage(popupLayout, c.context());
+      openForSelection(popupLayout, c.context());
       optionsLayout.xgramSetSolid(false);
       final int width = XgramM3Sheets.sheetWidth(c.context().getControllerWidth(optionsLayout));
 
@@ -261,6 +261,17 @@ public final class XgramR5SheetsInfo {
       height += addActions(context, popupLayout, optionsLayout, actions);
       return height;
     }, null, XgramExpressive.TS_TITLE_L);
+  }
+
+  /**
+   * A sheet whose text can be selected opens among the page's own views, with Frosted bars on or off: Android has no
+   * selection in a popup window, holding a word did nothing there. Over a popup that is a window itself it can't.
+   */
+  public static void openForSelection (@NonNull PopupLayout popup, @NonNull org.thunderdog.challegram.BaseActivity activity) {
+    if (!activity.xgramHasWindowPopup(false)) {
+      popup.xgramSetSheetInRoot();
+      popup.setHideKeyboard(); // it would lie under it
+    }
   }
 
   private static java.lang.ref.WeakReference<TextView> shownText;
