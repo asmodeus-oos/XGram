@@ -34,6 +34,7 @@ import me.vkryl.core.MathUtils;
 
 public class ReactionsSelectorRecyclerView extends RecyclerView {
   private final GradientDrawable gradientDrawableRight;
+  private final GradientDrawable xgramGradientLeft; // XGram: the pill's start, once the row is scrolled
   private final MessageOptionsPagerController.State state;
   private boolean needDrawBorderGradient;
   private ReactionsAdapter adapter;
@@ -42,6 +43,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
     super(context);
     this.state = state;
     this.gradientDrawableRight = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{ 0, lastColor = Theme.backgroundColor() });
+    this.xgramGradientLeft = new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, new int[]{ 0, lastColor });
 
     LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false) {
       @Override
@@ -72,7 +74,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
 
   private boolean xgramSeeThrough;
 
-  /** XGram: Frosted bars: what the row lies on is blurred through, so it has no pill of its own and its ends fade out. */
+  /** XGram: the row lies on a pill (which may be glass), so it has none of its own, and its reactions fade out at both ends. */
   public void xgramSetSeeThrough () {
     this.xgramSeeThrough = true;
     this.needDrawBorderGradient = false;
@@ -81,13 +83,53 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
     invalidate();
   }
 
+  // XGram: the reactions scroll through the padding too, so they fade out at the row's own ends: Android fades inside the
+  // padding, and what went on beyond it showed in full again
+
+  @Override
+  protected boolean isPaddingOffsetRequired () {
+    return xgramSeeThrough || super.isPaddingOffsetRequired();
+  }
+
+  @Override
+  protected int getLeftPaddingOffset () {
+    return xgramSeeThrough ? -getPaddingLeft() : super.getLeftPaddingOffset();
+  }
+
+  @Override
+  protected int getTopPaddingOffset () {
+    return xgramSeeThrough ? -getPaddingTop() : super.getTopPaddingOffset();
+  }
+
+  @Override
+  protected int getRightPaddingOffset () {
+    return xgramSeeThrough ? getPaddingRight() : super.getRightPaddingOffset();
+  }
+
+  @Override
+  protected int getBottomPaddingOffset () {
+    return xgramSeeThrough ? getPaddingBottom() : super.getBottomPaddingOffset();
+  }
+
+  // XGram: the fades grow with the way there is to scroll, instead of being there at once
+
+  @Override
+  protected float getLeftFadingEdgeStrength () {
+    return MathUtils.clamp(computeHorizontalScrollOffset() / (float) Math.max(1, getHorizontalFadingEdgeLength()));
+  }
+
+  @Override
+  protected float getRightFadingEdgeStrength () {
+    return MathUtils.clamp((computeHorizontalScrollRange() - computeHorizontalScrollOffset() - computeHorizontalScrollExtent()) / (float) Math.max(1, getHorizontalFadingEdgeLength()));
+  }
+
   // XGram: Material 3 Expressive: the reactions sit in a surfaceContainerHigh pill row
   private final android.graphics.Path xgramPill = new android.graphics.Path();
   private final android.graphics.RectF xgramPillRect = new android.graphics.RectF();
 
   @Override
   protected void dispatchDraw (Canvas canvas) {
-    final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !xgramSeeThrough;
     int xgramPillRight = getMeasuredWidth();
     if (xgramM3) {
       int inset = Screen.dp(4f);
@@ -106,7 +148,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
       float r = xgramPillRect.height() / 2f;
       xgramPill.rewind();
       xgramPill.addRoundRect(xgramPillRect, r, r, android.graphics.Path.Direction.CW);
-      if (!xgramSeeThrough) canvas.drawPath(xgramPill, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH)));
+      canvas.drawPath(xgramPill, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH)));
       canvas.save();
       canvas.clipPath(xgramPill);
     }
@@ -126,6 +168,9 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
     gradientDrawableRight.setBounds(xgramPillRight - Screen.dp(35), 0, xgramPillRight, getMeasuredHeight()); // XGram: the pill's end
     gradientDrawableRight.draw(canvas);
     if (xgramM3) {
+      xgramGradientLeft.setAlpha((int) (MathUtils.clamp(computeHorizontalScrollOffset() / (float) Screen.dp(20f)) * 255));
+      xgramGradientLeft.setBounds(0, 0, Screen.dp(35f), getMeasuredHeight());
+      xgramGradientLeft.draw(canvas);
       canvas.restore();
     }
   }
@@ -133,7 +178,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
   @Override
   public void onScrolled (int dx, int dy) {
     super.onScrolled(dx, dy);
-    if (needDrawBorderGradient) {
+    if (needDrawBorderGradient || xgramSeeThrough) {
       invalidate();
     }
   }
@@ -144,6 +189,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
     int color = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.backgroundColor(); // XGram: fade into the pill
     if (color != lastColor) {
       gradientDrawableRight.setColors(new int[]{ 0, lastColor = color });
+      xgramGradientLeft.setColors(new int[]{ 0, color }); // XGram
     }
   }
 

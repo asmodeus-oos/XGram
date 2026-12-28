@@ -736,12 +736,7 @@ public final class XgramMessagePopup {
     };
     final ReactionsSelectorRecyclerView strip = new ReactionsSelectorRecyclerView(context, state);
     strip.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(PILL_HEIGHT)));
-    // The end fade goes into the pill's color: the strip's own pill with Expressive design (Telegram X's strip fades
-    // into the page background, not the popup's)
-    strip.setNeedDrawBorderGradient(m3);
-    if (m3 && com.fahadali.xgram.appearance.XgramFrost.on(context)) {
-      strip.xgramSetSeeThrough(); // the pill under it is see-through (applyContainer)
-    }
+    strip.xgramSetSeeThrough(); // the pill under it (applyContainer) has the color or the glass, and cuts to its round ends
     if (m3) {
       strip.addItemDecoration(new RecyclerView.ItemDecoration() {
         @Override
