@@ -294,6 +294,9 @@
   <item type="id" name="btn_xgramAiEditor" />
   <item type="id" name="btn_xgramAiFix" />
   <item type="id" name="btn_xgramAiStyle" />
+  <item type="id" name="btn_xgramAiOwn" />
+  <item type="id" name="btn_xgramAiOwnNew" />
+  <item type="id" name="btn_xgramAiOwnEdit" />
   <item type="id" name="btn_xgramAiTranslate" />
   <item type="id" name="btn_xgramAiEmojify" />
   <item type="id" name="btn_xgramAiApply" />

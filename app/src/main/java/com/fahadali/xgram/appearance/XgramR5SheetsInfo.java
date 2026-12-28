@@ -232,6 +232,7 @@ public final class XgramR5SheetsInfo {
       textView.setTextIsSelectable(true);
       textView.setText(text);
       selectOnceShown(textView);
+      shownText = new java.lang.ref.WeakReference<>(textView);
 
       ScrollView scrollView = new ScrollView(context) {
         @Override
@@ -260,6 +261,19 @@ public final class XgramR5SheetsInfo {
       height += addActions(context, popupLayout, optionsLayout, actions);
       return height;
     }, null, XgramExpressive.TS_TITLE_L);
+  }
+
+  private static java.lang.ref.WeakReference<TextView> shownText;
+
+  /** A text sheet's Copy: the part that is selected in it, or all of {@code text}. */
+  public static void copyShown (@NonNull String text) {
+    final TextView textView = shownText != null ? shownText.get() : null;
+    if (textView != null && textView.isAttachedToWindow() && textView.hasSelection() && text.contentEquals(textView.getText())) {
+      final int a = textView.getSelectionStart(), b = textView.getSelectionEnd();
+      copy(text.substring(Math.min(a, b), Math.max(a, b)));
+    } else {
+      copy(text);
+    }
   }
 
   /** A text starts at its own side: an Urdu one at the right in an English app too. */

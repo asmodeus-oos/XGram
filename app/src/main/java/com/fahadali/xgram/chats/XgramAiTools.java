@@ -164,7 +164,13 @@ public final class XgramAiTools {
       UI.showToast(R.string.XgramAiAlwaysStopped, Toast.LENGTH_SHORT);
     } else {
       Settings.instance().putString(alwaysKey(m), style);
-      UI.showToast(Lang.getString(R.string.XgramAiAlwaysStarted, style), Toast.LENGTH_LONG);
+      String title = style;
+      for (TdApi.TextCompositionStyle s : styles(m.tdlib())) {
+        if (style.equals(s.name)) {
+          title = styleTitle(s); // an own style's name is only a code
+        }
+      }
+      UI.showToast(Lang.getString(R.string.XgramAiAlwaysStarted, title), Toast.LENGTH_LONG);
     }
   }
 
@@ -237,6 +243,7 @@ public final class XgramAiTools {
     if (styles.length > 0) {
       items.add(item(R.id.btn_xgramAiStyle, R.string.XgramAiStyle, R.drawable.baseline_brush_24));
     }
+    items.add(item(R.id.btn_xgramAiOwn, R.string.XgramAiOwn, R.drawable.baseline_edit_24));
     items.add(item(R.id.btn_xgramAiTranslate, R.string.XgramAiTranslate, R.drawable.baseline_translate_24));
     items.add(item(R.id.btn_xgramAiEmojify, R.string.XgramAiEmojify, R.drawable.baseline_emoticon_outline_24));
     if (alwaysStyle(m) != null) {
@@ -248,6 +255,8 @@ public final class XgramAiTools {
         fix(m, text);
       } else if (id == R.id.btn_xgramAiStyle) {
         pickStyle(m, text, styles);
+      } else if (id == R.id.btn_xgramAiOwn) {
+        openOwnStyles(m, text);
       } else if (id == R.id.btn_xgramAiTranslate) {
         pickLanguage(m, language -> compose(m, text, language, "", false, Lang.getString(R.string.XgramAiTranslatedTo, Lang.getLanguageName(language, language))));
       } else if (id == R.id.btn_xgramAiAlwaysOff) {
@@ -269,11 +278,122 @@ public final class XgramAiTools {
     }, (v, id) -> {
       int index = id - STYLE_ID_BASE;
       if (index >= 0 && index < styles.length) {
-        xgramLastStyle = styles[index].name; // XGram: offered as "Always use this style in this chat" with the result
-        compose(m, text, "", styles[index].name, false, styleTitle(styles[index]));
+        useStyle(m, text, styles[index]);
       }
       return true;
     });
+  }
+
+  private static void useStyle (MessagesController m, TdApi.FormattedText text, TdApi.TextCompositionStyle style) {
+    xgramLastStyle = style.name; // XGram: offered as "Always use this style in this chat" with the result
+    compose(m, text, "", style.name, false, styleTitle(style));
+  }
+
+  // Your own instruction: a style of the account that the user wrote (Telegram's own styles, TextCompositionStyle.prompt).
+  // It is among the styles of the list above too, in every app that has them.
+
+  private static List<TdApi.TextCompositionStyle> ownStyles (Tdlib tdlib) {
+    final List<TdApi.TextCompositionStyle> own = new ArrayList<>();
+    for (TdApi.TextCompositionStyle style : styles(tdlib)) {
+      if (style.isCreator) {
+        own.add(style);
+      }
+    }
+    return own;
+  }
+
+  /** The own instructions to pick from, or the dialog for the first one. */
+  private static void openOwnStyles (MessagesController m, TdApi.FormattedText text) {
+    final List<TdApi.TextCompositionStyle> own = ownStyles(m.tdlib());
+    if (own.isEmpty()) {
+      openOwnStyle(m, text, null);
+      return;
+    }
+    showSheet(m, Lang.getString(R.string.XgramAiOwn), null, styleRows(own), new ViewController.OptionItem[] {
+      item(R.id.btn_xgramAiOwnNew, R.string.XgramAiOwnNew, R.drawable.baseline_add_24),
+      item(R.id.btn_xgramAiOwnEdit, R.string.XgramAiOwnEdit, R.drawable.baseline_edit_24),
+      item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24)
+    }, (v, id) -> {
+      final int index = id - STYLE_ID_BASE;
+      if (id == R.id.btn_xgramAiOwnNew) {
+        openOwnStyle(m, text, null);
+      } else if (id == R.id.btn_xgramAiOwnEdit) {
+        if (own.size() == 1) {
+          openOwnStyle(m, text, own.get(0));
+        } else {
+          showSheet(m, Lang.getString(R.string.XgramAiOwnEdit), null, styleRows(own), new ViewController.OptionItem[] {
+            item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24)
+          }, (row, rowId) -> {
+            final int edited = rowId - STYLE_ID_BASE;
+            if (edited >= 0 && edited < own.size()) {
+              openOwnStyle(m, text, own.get(edited));
+            }
+            return true;
+          });
+        }
+      } else if (index >= 0 && index < own.size()) {
+        useStyle(m, text, own.get(index));
+      }
+      return true;
+    });
+  }
+
+  private static ViewController.OptionItem[] styleRows (List<TdApi.TextCompositionStyle> styles) {
+    final ViewController.OptionItem[] rows = new ViewController.OptionItem[styles.size()];
+    for (int i = 0; i < rows.length; i++) {
+      rows[i] = new ViewController.OptionItem(STYLE_ID_BASE + i, styleTitle(styles.get(i)), ViewController.OptionColor.NORMAL, R.drawable.baseline_brush_24);
+    }
+    return rows;
+  }
+
+  /** The dialog for a new instruction ({@code style} null) or one there is; saved, it is used on {@code text} at once. */
+  private static void openOwnStyle (MessagesController m, TdApi.FormattedText text, @Nullable TdApi.TextCompositionStyle style) {
+    final Tdlib tdlib = m.tdlib();
+    tdlib.send(new TdApi.GetOption("text_composition_style_title_length_max"), (titleMax, titleError) ->
+      tdlib.send(new TdApi.GetOption("text_composition_style_prompt_length_max"), (promptMax, promptError) -> tdlib.ui().post(() -> {
+        if (m.isDestroyed()) {
+          return;
+        }
+        com.fahadali.xgram.compose.XgramAiStyleDialog.show(m.context(), style, limit(titleMax, 12), limit(promptMax, 1024),
+          (name, instruction) -> saveOwnStyle(m, text, style, name, instruction),
+          style == null ? null : () -> tdlib.send(new TdApi.DeleteTextCompositionStyle(style.name), (ok, error) -> tdlib.ui().post(() -> {
+            if (error != null) {
+              UI.showError(error);
+            } else if (!m.isDestroyed() && style.name.equals(alwaysStyle(m))) {
+              setAlwaysStyle(m, null);
+            }
+          })));
+      }))
+    );
+  }
+
+  private static int limit (@Nullable TdApi.OptionValue value, int otherwise) {
+    final long max = value instanceof TdApi.OptionValueInteger ? ((TdApi.OptionValueInteger) value).value : 0;
+    return max > 0 && max < Integer.MAX_VALUE ? (int) max : otherwise;
+  }
+
+  private static void saveOwnStyle (MessagesController m, TdApi.FormattedText text, @Nullable TdApi.TextCompositionStyle style, String name, String instruction) {
+    final Tdlib tdlib = m.tdlib();
+    long emojiId = style != null ? style.customEmojiId : 0;
+    for (TdApi.TextCompositionStyle other : styles(tdlib)) {
+      if (emojiId == 0) {
+        emojiId = other.customEmojiId; // Telegram shows one next to every style
+      }
+    }
+    final TdApi.Function<TdApi.TextCompositionStyle> save = style != null ?
+      new TdApi.EditTextCompositionStyle(style.name, name, emojiId, instruction, false) :
+      new TdApi.CreateTextCompositionStyle(name, emojiId, instruction, false);
+    tdlib.send(save, (saved, error) -> tdlib.ui().post(() -> {
+      if (error != null) {
+        if ("TONES_SAVED_TOO_MANY".equals(error.message)) {
+          UI.showToast(R.string.XgramAiOwnTooMany, Toast.LENGTH_LONG);
+        } else {
+          UI.showError(error);
+        }
+      } else if (saved != null && !m.isDestroyed()) {
+        useStyle(m, text, saved);
+      }
+    }));
   }
 
   private static void fix (MessagesController m, TdApi.FormattedText original) {
@@ -360,7 +480,7 @@ public final class XgramAiTools {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // Its text can be selected: a part of it to copy
       com.fahadali.xgram.appearance.XgramR5SheetsInfo.showText(c, title, text,
-        new com.fahadali.xgram.appearance.XgramR5SheetsInfo.Action(Lang.getString(R.string.Copy), com.fahadali.xgram.appearance.XgramR5SheetsInfo.ACTION_TONAL, () -> com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(text)));
+        new com.fahadali.xgram.appearance.XgramR5SheetsInfo.Action(Lang.getString(R.string.Copy), com.fahadali.xgram.appearance.XgramR5SheetsInfo.ACTION_TONAL, () -> com.fahadali.xgram.appearance.XgramR5SheetsInfo.copyShown(text)));
       return;
     }
     final TdApi.FormattedText body = new TdApi.FormattedText(text, new TdApi.TextEntity[0]);

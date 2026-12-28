@@ -570,6 +570,15 @@
   <string name="XgramAiNothingToFix">No mistakes found</string>
   <string name="XgramAiStyle">Rewrite in a style</string>
   <string name="XgramAiChooseStyle">Choose a style</string>
+  <string name="XgramAiOwn">Your own instruction</string>
+  <string name="XgramAiOwnPrompt">What should the AI do?</string>
+  <string name="XgramAiOwnPromptHint">For example: make it short and polite</string>
+  <string name="XgramAiOwnName">Name</string>
+  <string name="XgramAiOwnNameHint">For example: Work</string>
+  <string name="XgramAiOwnInfo">Telegram keeps it in your account, with the other styles.</string>
+  <string name="XgramAiOwnNew">New instruction</string>
+  <string name="XgramAiOwnEdit">Edit or delete</string>
+  <string name="XgramAiOwnTooMany">Telegram doesn\'t allow more styles. Delete one first</string>
   <string name="XgramAiTranslate">Translate to…</string>
   <string name="XgramAiTranslatedTo">Translated to %1$s</string>
   <string name="XgramAiEmojify">Add emoji</string>
