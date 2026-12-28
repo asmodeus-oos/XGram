@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Teks dalam gambar
 XgramPictureTextInfo	Gambar dibaca pada telefon anda dan kekal di situ: gambar pada skrin anda, dan gambar terkini dalam sembang yang anda cari, jika sudah dimuat turun. Hanya huruf Rumi dapat dibaca, bukan tulisan Urdu atau Arab.
 XgramPictureTextNone	Tiada teks yang dapat dibaca dalam gambar ini
 XgramPictureTextSub	Carian dalam sembang turut menemui perkataan di dalam gambar
+XgramPictureTextWait	Pembaca teks datang daripada perkhidmatan Google Play dan belum ada lagi. Cuba lagi sebentar lagi
 XgramPicturesAdd	Tambah ke mesej
 XgramPicturesMore	Tambah lagi foto atau video
 XgramPicturesPhoto	Foto %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk mengalih.

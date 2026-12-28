@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	사진 속 텍스트
 XgramPictureTextInfo	사진은 휴대전화에서만 읽으며 밖으로 나가지 않습니다. 화면에 보이는 사진과, 검색하는 대화방의 최근 사진 중 다운로드된 것을 읽습니다. 로마자만 읽을 수 있으며 우르두어나 아랍어는 읽지 못합니다.
 XgramPictureTextNone	이 사진에는 읽을 수 있는 텍스트가 없습니다
 XgramPictureTextSub	대화방에서 검색하면 사진 속 단어도 찾습니다
+XgramPictureTextWait	텍스트 인식기는 Google Play 서비스에서 받으며 아직 준비되지 않았습니다. 1분 뒤에 다시 시도하세요
 XgramPicturesAdd	메시지에 추가
 XgramPicturesMore	사진 또는 동영상 더 추가
 XgramPicturesPhoto	사진 %2$s개 중 %1$s번째. 누르면 편집하고, 길게 누르면 옮길 수 있습니다.

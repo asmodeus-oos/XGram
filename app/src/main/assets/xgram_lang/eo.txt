@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Teksto en la bildo
 XgramPictureTextInfo	Bildoj estas legataj en via telefono kaj restas en ĝi: tiuj sur via ekrano kaj la lastaj de babilejo, en kiu vi serĉas, se ili estas elŝutitaj. XGram legas latinajn literojn, ne la urduan aŭ la araban.
 XgramPictureTextNone	En ĉi tiu bildo ne estas legebla teksto
 XgramPictureTextSub	Serĉo en babilejo trovas ankaŭ vortojn en ĝiaj bildoj
+XgramPictureTextWait	La tekstolegilo venas de la servoj Google Play kaj ankoraŭ ne alvenis. Provu denove post minuto
 XgramPicturesAdd	Aldoni al la mesaĝo
 XgramPicturesMore	Aldoni pliajn fotojn aŭ videojn
 XgramPicturesPhoto	Foto %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por movi ĝin.

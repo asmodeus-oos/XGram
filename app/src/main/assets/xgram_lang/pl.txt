@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Tekst na zdjęciu
 XgramPictureTextInfo	Zdjęcia są odczytywane w telefonie i w nim zostają: te widoczne na ekranie oraz ostatnie z czatu, w którym szukasz, jeśli są pobrane. Rozpoznawany jest alfabet łaciński, a nie pismo urdu czy arabskie.
 XgramPictureTextNone	Na tym zdjęciu nie ma tekstu do odczytania
 XgramPictureTextSub	Wyszukiwanie w czacie znajduje też słowa na zdjęciach
+XgramPictureTextWait	Czytnik tekstu pochodzi z Usług Google Play i jeszcze go nie ma. Spróbuj ponownie za minutę
 XgramPicturesAdd	Dodaj do wiadomości
 XgramPicturesMore	Dodaj więcej zdjęć lub filmów
 XgramPicturesPhoto	Zdjęcie %1$s z %2$s. Dotknij, aby edytować, przytrzymaj, aby przenieść.

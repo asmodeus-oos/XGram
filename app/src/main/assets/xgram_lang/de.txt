@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Text im Bild
 XgramPictureTextInfo	Bilder werden auf deinem Handy gelesen und bleiben dort: die auf deinem Bildschirm und die letzten eines Chats, in dem du suchst, wenn sie heruntergeladen sind. Erkannt werden lateinische Buchstaben, kein Urdu oder Arabisch.
 XgramPictureTextNone	In diesem Bild gibt es keinen Text zu lesen
 XgramPictureTextSub	Die Suche in einem Chat findet auch Wörter in seinen Bildern
+XgramPictureTextWait	Der Textleser kommt von den Google Play-Diensten und ist noch nicht da. Versuche es in einer Minute noch einmal
 XgramPicturesAdd	Zur Nachricht hinzufügen
 XgramPicturesMore	Weitere Fotos oder Videos hinzufügen
 XgramPicturesPhoto	Foto %1$s von %2$s. Zum Bearbeiten tippen, zum Verschieben gedrückt halten.

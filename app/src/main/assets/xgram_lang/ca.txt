@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Text de la imatge
 XgramPictureTextInfo	Les imatges es llegeixen al teu telèfon i no en surten: les que tens a la pantalla i les últimes del xat on cerques, si estan baixades. Reconeix lletres llatines, no urdú ni àrab.
 XgramPictureTextNone	No hi ha cap text per llegir en aquesta imatge
 XgramPictureTextSub	La cerca en un xat també troba paraules dins de les seves imatges
+XgramPictureTextWait	El lector de text ve dels serveis de Google Play i encara no hi és. Torna-ho a provar d'aquí a un minut
 XgramPicturesAdd	Afegeix al missatge
 XgramPicturesMore	Afegeix més fotos o vídeos
 XgramPicturesPhoto	Foto %1$s de %2$s. Toca-la per editar-la, mantén-la premuda per moure-la.

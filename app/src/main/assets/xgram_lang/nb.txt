@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Tekst i bildet
 XgramPictureTextInfo	Bildene leses på telefonen din og blir der: de som vises på skjermen, og de siste i en chat du søker i, hvis de er lastet ned. XGram leser latinske bokstaver, ikke urdu eller arabisk.
 XgramPictureTextNone	Det er ingen tekst å lese i dette bildet
 XgramPictureTextSub	Søk i en chat finner også ord i bildene
+XgramPictureTextWait	Tekstleseren kommer fra Google Play-tjenester og er ikke her ennå. Prøv igjen om et minutt
 XgramPicturesAdd	Legg til i meldingen
 XgramPicturesMore	Legg til flere bilder eller videoer
 XgramPicturesPhoto	Bilde %1$s av %2$s. Trykk for å redigere, hold inne for å flytte.

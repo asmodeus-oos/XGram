@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	הטקסט שבתמונה
 XgramPictureTextInfo	התמונות נקראות בטלפון שלך ונשארות בו: אלה שעל המסך, והאחרונות בצ'אט שבו מחפשים, אם הן כבר ירדו לטלפון. נקראות רק אותיות לטיניות, לא עברית, ערבית או אורדו.
 XgramPictureTextNone	אין בתמונה הזאת טקסט לקריאה
 XgramPictureTextSub	החיפוש בצ'אט מוצא גם מילים שמופיעות בתמונות שלו
+XgramPictureTextWait	קורא הטקסט מגיע משירותי Google Play ועדיין לא כאן. אפשר לנסות שוב בעוד דקה
 XgramPicturesAdd	הוספה להודעה
 XgramPicturesMore	הוספת עוד תמונות או סרטונים
 XgramPicturesPhoto	תמונה %1$s מתוך %2$s. הקשה לעריכה, לחיצה ארוכה להזזה.

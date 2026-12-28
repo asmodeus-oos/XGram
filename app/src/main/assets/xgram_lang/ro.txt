@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Textul din imagine
 XgramPictureTextInfo	Imaginile se citesc pe telefonul tău și rămân pe el: cele de pe ecran și ultimele din conversația în care cauți, dacă sunt descărcate. Se recunosc literele latine, nu și scrierea urdu sau arabă.
 XgramPictureTextNone	Nu există text de citit în această imagine
 XgramPictureTextSub	Căutarea într-o conversație găsește și cuvintele din imagini
+XgramPictureTextWait	Cititorul de text vine din Serviciile Google Play și încă nu este aici. Încearcă din nou într-un minut
 XgramPicturesAdd	Adaugă la mesaj
 XgramPicturesMore	Adaugă mai multe fotografii sau videoclipuri
 XgramPicturesPhoto	Fotografia %1$s din %2$s. Atinge-o ca s-o editezi, ține apăsat ca s-o muți.

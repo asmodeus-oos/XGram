@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Kuvan teksti
 XgramPictureTextInfo	Kuvat luetaan puhelimessasi, eivätkä ne lähde siitä: näytölläsi olevat sekä viimeisimmät siitä keskustelusta, josta etsit, jos ne on ladattu. XGram lukee latinalaisia kirjaimia, ei urdua eikä arabiaa.
 XgramPictureTextNone	Tässä kuvassa ei ole luettavaa tekstiä
 XgramPictureTextSub	Keskustelun haku löytää sanat myös kuvien sisältä
+XgramPictureTextWait	Tekstinlukija tulee Google Play Palveluista eikä ole vielä valmis. Yritä uudelleen minuutin kuluttua
 XgramPicturesAdd	Lisää viestiin
 XgramPicturesMore	Lisää kuvia tai videoita
 XgramPicturesPhoto	Kuva %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä painettuna.

@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Text na obrázku
 XgramPictureTextInfo	Obrázky sa čítajú vo vašom telefóne a zostávajú v ňom: tie na obrazovke a posledné z chatu, v ktorom hľadáte, ak sú stiahnuté. Rozpozná sa latinka, nie urdské ani arabské písmo.
 XgramPictureTextNone	Na tomto obrázku nie je žiadny čitateľný text
 XgramPictureTextSub	Hľadanie v chate nájde aj slová na obrázkoch
+XgramPictureTextWait	Čítačka textu je zo Služieb Google Play a ešte tu nie je. Skúste to znova o minútu
 XgramPicturesAdd	Pridať k správe
 XgramPicturesMore	Pridať ďalšie fotky alebo videá
 XgramPicturesPhoto	Fotka %1$s z %2$s. Klepnutím ju upravíte, podržaním presuniete.

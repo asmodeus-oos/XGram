@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Texto na imagem
 XgramPictureTextInfo	As imagens são lidas no seu telefone e não saem dele: as que estão na sua tela e as últimas do chat em que você faz uma busca, se já foram baixadas. O XGram lê letras latinas, não urdu nem árabe.
 XgramPictureTextNone	Não há texto para ler nesta imagem
 XgramPictureTextSub	A busca no chat também encontra palavras dentro das imagens
+XgramPictureTextWait	O leitor de texto vem do Google Play Services e ainda não está aqui. Tente de novo em um minuto
 XgramPicturesAdd	Adicionar à mensagem
 XgramPicturesMore	Adicionar mais fotos ou vídeos
 XgramPicturesPhoto	Foto %1$s de %2$s. Toque para editar, segure para mover.

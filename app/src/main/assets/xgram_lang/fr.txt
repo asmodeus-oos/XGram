@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Texte de l'image
 XgramPictureTextInfo	Les images sont lues sur votre téléphone et y restent : celles affichées à l'écran et les dernières de l'échange où vous cherchez, si elles sont téléchargées. Seules les lettres latines sont reconnues, pas l'ourdou ni l'arabe.
 XgramPictureTextNone	Il n'y a pas de texte à lire dans cette image
 XgramPictureTextSub	La recherche dans un échange trouve aussi les mots présents dans ses images
+XgramPictureTextWait	Le lecteur de texte vient des services Google Play et n'est pas encore là. Réessayez dans une minute
 XgramPicturesAdd	Ajouter au message
 XgramPicturesMore	Ajouter d'autres photos ou vidéos
 XgramPicturesPhoto	Photo %1$s sur %2$s. Appuyez pour la modifier, maintenez pour la déplacer.

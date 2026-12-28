@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Resimdeki metin
 XgramPictureTextInfo	Resimler telefonunuzda okunur ve orada kalır: ekranınızdakiler ve arama yaptığınız sohbetin indirilmiş son resimleri. Latin harflerini okur, Urduca veya Arapça okumaz.
 XgramPictureTextNone	Bu resimde okunacak metin yok
 XgramPictureTextSub	Sohbette arama, resimlerin içindeki sözcükleri de bulur
+XgramPictureTextWait	Metin okuyucu Google Play Hizmetleri'nden gelir ve henüz hazır değil. Bir dakika sonra tekrar deneyin
 XgramPicturesAdd	Mesaja ekle
 XgramPicturesMore	Daha fazla fotoğraf veya video ekle
 XgramPicturesPhoto	Fotoğraf %1$s / %2$s. Düzenlemek için dokunun, taşımak için basılı tutun.

@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Chữ trong ảnh
 XgramPictureTextInfo	Ảnh được đọc ngay trên điện thoại và không rời khỏi máy: ảnh đang hiện trên màn hình và những ảnh gần nhất của chat bạn đang tìm, nếu đã tải xuống. Chỉ đọc được chữ Latinh, không đọc được chữ Urdu hay Ả Rập.
 XgramPictureTextNone	Ảnh này không có chữ nào đọc được
 XgramPictureTextSub	Tìm kiếm trong chat cũng tìm ra những từ có trong ảnh
+XgramPictureTextWait	Trình đọc văn bản đến từ Dịch vụ Google Play và chưa có sẵn. Hãy thử lại sau một phút
 XgramPicturesAdd	Thêm vào tin nhắn
 XgramPicturesMore	Thêm ảnh hoặc video
 XgramPicturesPhoto	Ảnh %1$s trên %2$s. Chạm để chỉnh sửa, nhấn giữ để di chuyển.

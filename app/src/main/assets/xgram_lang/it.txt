@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Testo nell'immagine
 XgramPictureTextInfo	Le immagini vengono lette sul tuo telefono e restano lì: quelle sullo schermo e le ultime della chat in cui cerchi, se sono scaricate. Riconosce le lettere latine, non l'urdu o l'arabo.
 XgramPictureTextNone	In questa immagine non c'è testo da leggere
 XgramPictureTextSub	La ricerca in una chat trova anche le parole nelle sue immagini
+XgramPictureTextWait	Il lettore di testo arriva da Google Play Services e non c'è ancora. Riprova tra un minuto
 XgramPicturesAdd	Aggiungi al messaggio
 XgramPicturesMore	Aggiungi altre foto o video
 XgramPicturesPhoto	Foto %1$s di %2$s. Tocca per modificarla, tieni premuto per spostarla.

@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Szöveg a képen
 XgramPictureTextInfo	A telefonod maga olvassa el a képeket, és azok rajta is maradnak: a képernyőn láthatókat, és annak a csevegésnek a legutóbbi képeit, amelyben keresel, ha le vannak töltve. A latin betűket ismeri fel, az urdu és az arab írást nem.
 XgramPictureTextNone	Ezen a képen nincs olvasható szöveg
 XgramPictureTextSub	A csevegésen belüli keresés a képeken lévő szavakat is megtalálja
+XgramPictureTextWait	A szövegolvasó a Google Play-szolgáltatásokból jön, és még nincs itt. Próbáld újra egy perc múlva
 XgramPicturesAdd	Hozzáadás az üzenethez
 XgramPicturesMore	Több fotó vagy videó hozzáadása
 XgramPicturesPhoto	Fotó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyomva a mozgatásához.

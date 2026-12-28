@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	图片中的文字
 XgramPictureTextInfo	图片在您的手机上识别，不会离开手机。识别范围包括屏幕上的图片，以及您搜索的聊天中最近的图片（需已下载）。只能识别拉丁字母，不能识别乌尔都文或阿拉伯文。
 XgramPictureTextNone	此图片中没有可识别的文字
 XgramPictureTextSub	在聊天中搜索时，也会查找图片里的文字
+XgramPictureTextWait	文字识别组件由 Google Play 服务提供，目前还没有下载好。请一分钟后再试
 XgramPicturesAdd	添加到消息
 XgramPicturesMore	添加更多照片或视频
 XgramPicturesPhoto	第 %1$s 张照片，共 %2$s 项。点按编辑，长按移动。

@@ -2736,6 +2736,7 @@ XgramPictureTextCopy	Tekst na slici
 XgramPictureTextInfo	Slike se čitaju na telefonu i ostaju na njemu: one na zaslonu i zadnje iz razgovora u kojem tražite, ako su preuzete. Čita se latinica, ali ne i urdu ili arapski.
 XgramPictureTextNone	Na ovoj slici nema teksta koji se može pročitati
 XgramPictureTextSub	Pretraživanje razgovora pronalazi i riječi na slikama
+XgramPictureTextWait	Čitač teksta dolazi iz Usluga za Google Play i još nije tu. Pokušajte ponovno za minutu
 XgramPicturesAdd	Dodaj u poruku
 XgramPicturesMore	Dodaj još fotografija ili videozapisa
 XgramPicturesPhoto	Fotografija %1$s od %2$s. Dodirnite je za uređivanje, dugo pritisnite za premještanje.
