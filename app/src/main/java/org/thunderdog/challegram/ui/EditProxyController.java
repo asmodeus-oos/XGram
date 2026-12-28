@@ -242,7 +242,8 @@ public class EditProxyController extends EditBaseController<EditProxyController.
           .setInputFilters(new InputFilter[] {new AcceptFilter() {
             @Override
             protected boolean accept (char c) {
-              return Strings.isHex(c);
+              // XGram: secrets come in base64 too, all letters: only the hexadecimal ones among them were left of a pasted one
+              return StringUtils.isNumeric(c) || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '-' || c == '_' || c == '+' || c == '/' || c == '=';
             }
           }})
           .setStringValue(secretValue));
@@ -428,6 +429,24 @@ public class EditProxyController extends EditBaseController<EditProxyController.
     setStackLocked(inProgress);
   }
 
+  /** XGram: TDLib takes a secret in hexadecimal; one written in base64 (either alphabet, with or without its =) is turned into that. */
+  private static String xgramHexSecret (String secret) {
+    if (StringUtils.isEmpty(secret) || Strings.isHex(secret)) {
+      return secret;
+    }
+    try {
+      final String url = secret.replace('+', '-').replace('/', '_').replace("=", "");
+      final byte[] bytes = android.util.Base64.decode(url, android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
+      final StringBuilder b = new StringBuilder(bytes.length * 2);
+      for (byte value : bytes) {
+        b.append(Character.forDigit((value >> 4) & 0xF, 16)).append(Character.forDigit(value & 0xF, 16));
+      }
+      return b.length() > 0 ? b.toString() : secret;
+    } catch (IllegalArgumentException e) {
+      return secret; // TDLib says what is wrong with it
+    }
+  }
+
   @Override
   protected boolean onDoneClick () {
     final String server = this.server.getStringValue().trim();
@@ -450,7 +469,7 @@ public class EditProxyController extends EditBaseController<EditProxyController.
         type = new TdApi.ProxyTypeSocks5(this.username.getStringValue(), this.password.getStringValue());
         break;
       case MODE_MTPROTO:
-        type = new TdApi.ProxyTypeMtproto(this.secret.getStringValue());
+        type = new TdApi.ProxyTypeMtproto(xgramHexSecret(this.secret.getStringValue()));
         break;
       case MODE_HTTP:
         type = new TdApi.ProxyTypeHttp(this.username.getStringValue(), this.password.getStringValue(), !this.tcpOnly.getBoolValue());
@@ -458,7 +477,7 @@ public class EditProxyController extends EditBaseController<EditProxyController.
       case MODE_WEB:
         type = new TdApi.ProxyTypeWeb(
           this.path.getStringValue().trim(),
-          this.secret.getStringValue()
+          xgramHexSecret(this.secret.getStringValue())
         );
         break;
       default:
