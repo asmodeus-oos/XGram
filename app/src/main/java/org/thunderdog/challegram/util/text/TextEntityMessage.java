@@ -345,10 +345,10 @@ public class TextEntityMessage extends TextEntity {
            TdApi.TextEntityTypeMentionName.CONSTRUCTOR,
            TdApi.TextEntityTypeCode.CONSTRUCTOR,
            TdApi.TextEntityTypePreCode.CONSTRUCTOR,
-           TdApi.TextEntityTypePre.CONSTRUCTOR ->
+           TdApi.TextEntityTypePre.CONSTRUCTOR,
+           TdApi.TextEntityTypeMediaTimestamp.CONSTRUCTOR -> // XGram: plays the media from there
         true;
-      case TdApi.TextEntityTypeMediaTimestamp.CONSTRUCTOR, // TODO
-           TdApi.TextEntityTypeBlockQuote.CONSTRUCTOR,
+      case TdApi.TextEntityTypeBlockQuote.CONSTRUCTOR,
            TdApi.TextEntityTypeExpandableBlockQuote.CONSTRUCTOR,
            TdApi.TextEntityTypeBold.CONSTRUCTOR,
            TdApi.TextEntityTypeCustomEmoji.CONSTRUCTOR,
@@ -668,10 +668,15 @@ public class TextEntityMessage extends TextEntity {
         }
         break;
       }
+      case TdApi.TextEntityTypeMediaTimestamp.CONSTRUCTOR: { // XGram: plays the video, voice message or song from there
+        if (callback != null) {
+          callback.onMediaTimestampClick(((TdApi.TextEntityTypeMediaTimestamp) clickableEntity.type).mediaTimestamp);
+        }
+        break;
+      }
       case TdApi.TextEntityTypeBold.CONSTRUCTOR:
       case TdApi.TextEntityTypeCustomEmoji.CONSTRUCTOR:
       case TdApi.TextEntityTypeItalic.CONSTRUCTOR:
-      case TdApi.TextEntityTypeMediaTimestamp.CONSTRUCTOR:
       case TdApi.TextEntityTypePre.CONSTRUCTOR:
       case TdApi.TextEntityTypePreCode.CONSTRUCTOR:
       case TdApi.TextEntityTypeBlockQuote.CONSTRUCTOR:

@@ -4748,6 +4748,7 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
     default TdApi.LinkPreview findLinkPreview (String link) { return null; }
     default boolean onCommandClick (View view, Text text, TextPart part, String command, boolean isLongPress) { return false; }
     default boolean onDateClick (View view, Text text, TextPart part, String date, TdApi.TextEntityTypeDateTime entity, boolean isLongPress) { return false; }
+    default void onMediaTimestampClick (int second) { } // XGram
     default boolean onUsernameClick (String username) { return false; }
     default boolean onUserClick (long userId) { return false; }
     default boolean onEmailClick (String email) { return false; }

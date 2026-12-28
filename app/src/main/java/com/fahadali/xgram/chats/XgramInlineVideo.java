@@ -417,6 +417,19 @@ public final class XgramInlineVideo {
   private static int pendingFileId;
   private static long pendingPositionMs, pendingUntil;
 
+  /** The media viewer opens this video next: from {@code positionMs} on (a time tapped in a message, XgramMediaMoment). */
+  public static void startViewerAt (@Nullable TdApi.File file, long positionMs) {
+    pendingFileId = file != null && positionMs > 0 ? file.id : 0;
+    pendingPositionMs = positionMs;
+    pendingUntil = SystemClock.uptimeMillis() + 10_000;
+  }
+
+  /** Where the video of this message plays (or is paused) in the chat, -1 when it doesn't. */
+  public static long positionOf (@NonNull TdApi.Message message) {
+    final Session s = current;
+    return s != null && !s.released && s.message.getChatId() == message.chatId && s.wrapper.getSourceMessageId() == message.id ? s.position() : -1;
+  }
+
   /** Asked by the media viewer's player when it gets a video: where the chat's player left it, once. */
   public static long takeStartPosition (@Nullable TdApi.File file) {
     if (file == null || pendingFileId == 0 || file.id != pendingFileId) {

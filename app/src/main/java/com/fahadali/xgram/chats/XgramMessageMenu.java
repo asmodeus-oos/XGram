@@ -89,6 +89,7 @@ public final class XgramMessageMenu {
     // In the order Telegram X (and XGram, in between) usually shows them: the default order of the list in settings.
     new Option("thread", R.string.ViewThread, R.drawable.outline_forum_24, false, R.id.btn_messageReplies),
     new Option("reply", R.string.Reply, R.drawable.baseline_reply_24, false, R.id.btn_messageReply),
+    new Option("reply_at_moment", R.string.XgramReplyAtMomentOption, R.drawable.deproko_baseline_clock_24, true, R.id.btn_xgramReplyAtMoment),
     new Option("quote", R.string.XgramQuote, R.drawable.baseline_format_quote_close_24, true, R.id.btn_xgramQuote),
     new Option("share", R.string.Share, R.drawable.baseline_forward_24, false, R.id.btn_messageShare),
     new Option("forward_no_sender", R.string.XgramFwdWithoutSender, XgramForwardOptions.ICON, true, R.id.btn_xgramForwardNoSender),
@@ -734,7 +735,7 @@ public final class XgramMessageMenu {
     if (id == R.id.btn_xgramMessageQuick) {
       return GROUP_QUICK;
     }
-    if (id == R.id.btn_messageReplies || id == R.id.btn_messageReply || id == R.id.btn_xgramQuote ||
+    if (id == R.id.btn_messageReplies || id == R.id.btn_messageReply || id == R.id.btn_xgramReplyAtMoment || id == R.id.btn_xgramQuote ||
       id == R.id.btn_messageShare || id == R.id.btn_xgramForwardNoSender || id == R.id.btn_messagePin || id == R.id.btn_messageUnpin ||
       id == R.id.btn_messageEdit || id == R.id.btn_xgramReplyPrivately || id == R.id.btn_xgramReplyElsewhere) {
       return GROUP_PRIMARY;

@@ -491,4 +491,5 @@
   <item type="id" name="btn_xgramReadAloudSetting" />
   <item type="id" name="btn_xgramPictureText" />
   <item type="id" name="btn_xgramPictureTextCopy" />
+  <item type="id" name="btn_xgramReplyAtMoment" />
 </resources>

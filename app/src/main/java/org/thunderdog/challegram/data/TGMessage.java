@@ -9115,6 +9115,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       }
 
       @Override
+      public void onMediaTimestampClick (int second) { // XGram
+        com.fahadali.xgram.chats.XgramMediaMoment.open(TGMessage.this, second);
+      }
+
+      @Override
       public TdApi.LinkPreview findLinkPreview (String link) {
         return TGMessage.this.findLinkPreview(link);
       }

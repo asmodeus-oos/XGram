@@ -2100,6 +2100,13 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         strings.append(R.string.XgramPictureTextCopy);
       }
     }
+    // XGram: a reply to the video at the moment it was at when the menu opened
+    xgramMoment = message != null && xgramReplyChat(item, message) != null ? xgramCurrentSecond(item) : 0;
+    if (xgramMoment > 0) {
+      ids.append(R.id.btn_xgramReplyAtMoment);
+      strings.append(com.fahadali.xgram.chats.XgramMediaMoment.label(xgramMoment));
+    }
+
     // XGram: the frame on the screen now, as the video goes on behind the menu
     xgramFrame = item.canBeSaved() && mode != MODE_SECRET && (item.isVideo() || item.isGifType()) ? xgramCurrentFrame(item) : null;
     if (xgramFrame != null) {
@@ -2163,6 +2170,26 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private @Nullable Bitmap xgramFrame; // XGram: of the video or GIF whose menu is open
+
+  private int xgramMoment;
+
+  private int xgramCurrentSecond (MediaItem item) {
+    final MediaCellView cell = mediaView.findCellForItem(item);
+    return cell != null ? (int) (Math.max(0L, cell.getTimeNow()) / 1000L) : 0;
+  }
+
+  /** XGram: the chat under the viewer when a reply to this video can be written in it, null otherwise. */
+  private @Nullable MessagesController xgramReplyChat (MediaItem item, TdApi.Message message) {
+    if (mode != MODE_MESSAGES || !item.isVideo() || item.isGifType() || context.navigation() == null) {
+      return null;
+    }
+    final ViewController<?> c = context.navigation().getCurrentStackItem();
+    if (!(c instanceof MessagesController) || !((MessagesController) c).compareChat(item.getSourceChatId(), topicId) || !((MessagesController) c).canWriteMessages()) {
+      return null;
+    }
+    final TdApi.MessageProperties properties = tdlib.getMessagePropertiesSync(message);
+    return properties != null && properties.canBeReplied ? (MessagesController) c : null;
+  }
 
   private @Nullable Bitmap xgramCurrentFrame (MediaItem item) {
     final MediaCellView cell = mediaView.findCellForItem(item);
@@ -2267,6 +2294,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           });
         }
       });
+    } else if (id == R.id.btn_xgramReplyAtMoment) {
+      final TdApi.Message message = item.getMessage();
+      final MessagesController chat = message != null ? xgramReplyChat(item, message) : null;
+      if (chat != null) {
+        forceAnimationType = ANIMATION_TYPE_FADE; // the keyboard opens under it and moves the video in the chat
+        close();
+        com.fahadali.xgram.chats.XgramMediaMoment.reply(chat, message, xgramMoment, 350L);
+      }
     } else if (id == R.id.btn_xgramCopyPhoto) {
       com.fahadali.xgram.chats.XgramMessageActions.copyPhoto(item.getShareFile());
     } else if (id == R.id.btn_xgramPictureTextCopy) {

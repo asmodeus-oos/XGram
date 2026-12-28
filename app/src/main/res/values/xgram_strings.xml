@@ -1471,4 +1471,6 @@
   <string name="XgramLyricsTranslating">Translating…</string>
   <string name="XgramLyricsSameLanguage">These lyrics are already in your language</string>
   <string name="XgramShareFolderEmpty">You can\'t write to any chat in this folder</string>
+  <string name="XgramReplyAtMoment">Reply at %1$s</string>
+  <string name="XgramReplyAtMomentOption">Reply at the moment that plays</string>
 </resources>

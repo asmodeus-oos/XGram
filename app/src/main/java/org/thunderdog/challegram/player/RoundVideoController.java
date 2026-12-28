@@ -244,8 +244,28 @@ public class RoundVideoController extends BasePlaybackController implements
     if (source != null) {
       exoPlayer.setMediaSource(source);
       exoPlayer.prepare();
+      if (xgramStartFileId == fileId && xgramStartAt > 0) {
+        exoPlayer.seekTo(xgramStartAt);
+      }
+      xgramStartAt = 0;
     }
     setPlayProgress(0f, -1, -1);
+  }
+
+  private long xgramStartAt;
+  private int xgramStartFileId;
+
+  /** XGram: a time tapped in a message (XgramMediaMoment), right after this video was started; one still downloading begins there. */
+  public void xgramSeekTo (long positionMs) {
+    if (exoPlayer == null || file == null) {
+      return;
+    }
+    if (source != null) {
+      exoPlayer.seekTo(positionMs);
+    } else {
+      xgramStartFileId = file.id;
+      xgramStartAt = positionMs;
+    }
   }
 
   @Override

@@ -331,6 +331,10 @@ public final class XgramMessageActions {
       }
       return true;
     }
+    if (id == R.id.btn_xgramReplyAtMoment) {
+      XgramMediaMoment.replyFromMenu(m);
+      return true;
+    }
     if (id == R.id.btn_xgramReplyElsewhere) {
       XgramReplyElsewhere.start(m, msg.getMessage());
       return true;
