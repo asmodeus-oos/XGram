@@ -4441,8 +4441,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           dr = mr = bubbleWidth / 2;
           topContentEdge = bottomContentEdge - bubbleWidth;
         } else {
-          dr = bubbleDefaultRadius;
-          mr = bubbleMergeRadius;
+          // XGram: two corners never take more than the side they share (as RoundedCornerShape does): on a one-line
+          // bubble large corners ran into each other, and its side came to a point with a stray line beside it
+          final int xgramFits = Math.max(0, Math.min(rightContentEdge - leftContentEdge, bottomContentEdge - topContentEdge) / 2);
+          dr = Math.min(bubbleDefaultRadius, xgramFits);
+          mr = Math.min(bubbleMergeRadius, xgramFits);
         }
         // XGram: with Material 3 Expressive only a message joined to the one above gets the small top corner
         final boolean mergeTop = !headerDisabled() && (!xgramM3 || (flags & FLAG_HEADER_ENABLED) == 0); /* && !drawBubbleTimeOverContent()*/ // !hasHeader() && !headerDisabled();
@@ -4480,6 +4483,9 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
             dr /= 1.5;
             dr = Math.max(dr, xgramClipRadius);
             mr /= 1.5;
+            final int xgramClipFits = Math.max(0, (int) (Math.min(bubbleClipPathRect.width(), bubbleClipPathRect.height()) / 2f)); // XGram: as above
+            dr = Math.min(dr, xgramClipFits);
+            mr = Math.min(mr, xgramClipFits);
             // XGram: the tail corner is square, so media clipped by this path fills it too
             DrawAlgorithms.buildPath(bubbleClipPath, bubbleClipPathRect, mergeTop && !alignContentRight ? mr : dr, mergeTop && alignContentRight ? mr : dr, xgramTail && alignContentRight ? 0 : (mergeBottom && alignContentRight ? mr : dr), xgramTail && !alignContentRight ? 0 : (mergeBottom && !alignContentRight ? mr : dr));
           }
