@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/xgram_widget_row"
+  android:layout_width="match_parent"
+  android:layout_height="60dp"
+  android:paddingBottom="4dp">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/xgram_widget_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="12dp">
+
+    <ImageView
+      android:id="@+id/xgram_widget_avatar"
+      android:layout_width="40dp"
+      android:layout_height="40dp"
+      android:importantForAccessibility="no"
+      android:scaleType="fitCenter" />
+
+    <LinearLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="12dp"
+      android:layout_marginEnd="8dp"
+      android:layout_weight="1"
+      android:orientation="vertical">
+
+      <TextView
+        android:id="@+id/xgram_widget_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:singleLine="true"
+        android:textColor="@color/xgram_widget_text"
+        android:textSize="14sp" />
+
+      <TextView
+        android:id="@+id/xgram_widget_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/xgram_widget_subtext"
+        android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="end"
+      android:orientation="vertical">
+
+      <TextView
+        android:id="@+id/xgram_widget_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:textColor="@color/xgram_widget_subtext"
+        android:textSize="11sp" />
+
+      <TextView
+        android:id="@+id/xgram_widget_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="18dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/xgram_widget_badge"
+        android:gravity="center"
+        android:minWidth="18dp"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:textColor="@color/xgram_widget_on_accent"
+        android:textSize="11sp" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: home screen widgets, dark -->
+<resources>
+  <color name="xgram_widget_background">#131318</color>
+  <color name="xgram_widget_card">#1F1F25</color>
+  <color name="xgram_widget_text">#E4E1E9</color>
+  <color name="xgram_widget_subtext">#C5C6D0</color>
+  <color name="xgram_widget_accent">#AEC6FF</color>
+  <color name="xgram_widget_on_accent">#142F60</color>
+</resources>

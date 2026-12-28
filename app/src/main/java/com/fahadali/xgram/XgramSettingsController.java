@@ -568,6 +568,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.liveCaptions(), isUpdate);
         } else if (id == R.id.btn_xgramSpeechEngine || id == R.id.btn_xgramSpeech) { // the row that opens the page shows it too
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
+        } else if (id == R.id.btn_xgramWidgets) {
+          view.setData(R.string.XgramWidgetsSub);
         } else if (id == R.id.btn_xgramSpeechLanguages) {
           view.setData(com.fahadali.xgram.chats.XgramSpeechPacks.summary());
         } else if (id == R.id.btn_xgramSpeechGeminiKey) {
@@ -1289,6 +1291,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Only the status bar text reads it, and Expressive design shows the connection in the app instead.
       navigation.add(toggle(R.id.btn_xgramConnectionStatusStart, R.string.XgramConnectionStatusStart, R.string.XgramConnectionStatusStartSub));
     }
+    navigation.add(link(R.id.btn_xgramWidgets, R.string.XgramWidgets));
     addRows(items, navigation.toArray(new ListItem[0]));
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
@@ -3075,6 +3078,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         }
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramWidgets) {
+      com.fahadali.xgram.widget.XgramWidgets.add(this);
       return;
     } else if (id == R.id.btn_xgramSpeechLanguages) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SPEECH_LANGUAGES));

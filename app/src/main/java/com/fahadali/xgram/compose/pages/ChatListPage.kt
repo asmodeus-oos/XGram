@@ -13,6 +13,7 @@
 
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.widget.XgramWidgets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -151,6 +152,10 @@ fun ChatListPage() {
         ) {
           settings.setConnectionStatusAtStart(it)
         }
+      }
+      // On the phone's home screen: unread or pinned chats
+      link(R.id.btn_xgramWidgets, s(R.string.XgramWidgets), s(R.string.XgramWidgetsSub)) {
+        XgramWidgets.add(host.controller)
       }
     }
 

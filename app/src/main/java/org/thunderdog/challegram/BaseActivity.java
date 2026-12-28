@@ -1217,6 +1217,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     setActivityState(UI.State.PAUSED);
     com.fahadali.xgram.ghost.XgramLocalRead.flushNow(); // XGram: pending local reads survive a kill
     com.fahadali.xgram.topics.XgramForumUnread.flushNow();
+    com.fahadali.xgram.widget.XgramWidgets.refreshSoon(); // XGram: what was pinned, read or hidden
     if (camera != null) {
       camera.onActivityPause();
     }

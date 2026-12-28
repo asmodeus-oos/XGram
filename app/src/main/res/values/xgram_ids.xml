@@ -469,4 +469,18 @@
   <item type="id" name="btn_xgramUrduOther" />
   <item type="id" name="btn_xgramSpeechLanguages" />
   <item type="id" name="btn_xgramSpeechLanguage" />
+  <item type="id" name="btn_xgramWidgets" />
+  <item type="id" name="xgram_widget_header" />
+  <item type="id" name="xgram_widget_avatar" />
+  <item type="id" name="xgram_widget_badge" />
+  <item type="id" name="xgram_widget_cell" />
+  <item type="id" name="xgram_widget_count" />
+  <item type="id" name="xgram_widget_line" />
+  <item type="id" name="xgram_widget_name" />
+  <item type="id" name="xgram_widget_note" />
+  <item type="id" name="xgram_widget_row" />
+  <item type="id" name="xgram_widget_rows" />
+  <item type="id" name="xgram_widget_text" />
+  <item type="id" name="xgram_widget_time" />
+  <item type="id" name="xgram_widget_title" />
 </resources>

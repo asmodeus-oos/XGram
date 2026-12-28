@@ -592,6 +592,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     com.fahadali.xgram.later.XgramLater.attach(this); // XGram: Later
     com.fahadali.xgram.alerts.XgramKeywordAlerts.attach(this); // XGram: Keyword alerts
     com.fahadali.xgram.checkin.XgramCheckIn.attach(this); // XGram
+    UI.post(com.fahadali.xgram.widget.XgramWidgets::start); // XGram: home screen widgets
     if (needMeasure) {
       Log.v("INITIALIZATION: Tdlib.listeners -> %dms", SystemClock.uptimeMillis() - ms);
       ms = SystemClock.uptimeMillis();

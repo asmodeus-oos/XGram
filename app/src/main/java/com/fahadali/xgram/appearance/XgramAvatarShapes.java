@@ -167,6 +167,18 @@ public final class XgramAvatarShapes {
   private static final RectF to = new RectF();
   private static final Matrix matrix = new Matrix();
 
+  /** The shape as large as {@code rect}, away from the main thread (home screen widgets): shares nothing with {@link #build}. */
+  public static Path build (int index, @NonNull RectF rect) {
+    final Path unit = new Path(), out = new Path();
+    final RectF bounds = new RectF();
+    XgramShapes.toPath(Shapes.ALL[index], unit);
+    unit.computeBounds(bounds, true);
+    final Matrix matrix = new Matrix();
+    matrix.setRectToRect(bounds, rect, Matrix.ScaleToFit.FILL);
+    unit.transform(matrix, out);
+    return out;
+  }
+
   /** The shape as large as {@code rect}, times {@code scale} around its middle (from about 1.7 on it covers all of it). */
   public static void build (int index, @NonNull RectF rect, float scale, @NonNull Path out) {
     if (UNIT[index] == null) {
