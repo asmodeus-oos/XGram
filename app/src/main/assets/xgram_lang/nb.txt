@@ -4873,7 +4873,7 @@ XgramWnMenus	Kortere menyer, slik du vil ha dem
 XgramWnMenusText	Det du bruker mest, er øverst. Hold inne et valg i en åpen meny for å flytte eller skjule det.
 XgramWnMoment	Svar på akkurat det øyeblikket
 XgramWnMomentText	Mens en video eller talemelding spilles, har menyen Svar på 0:34. Trykk på tiden for å spille derfra.
-XgramWnMusicText	Spill dem her, eller åpne appen du liker.
+XgramWnMusicText	Spill dem her, eller åpne appen du liker. Sveip spilleren bort, så fortsetter sangen i en linje øverst.
 XgramWnNight	Farger og nattmodus
 XgramWnNightText	Lyst eller mørkt manuelt, etter en tidsplan, ved solnedgang eller med telefonens lyssensor.
 XgramWnNow	Nytt i 0.32.0

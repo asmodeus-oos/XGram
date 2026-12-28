@@ -4873,7 +4873,7 @@ XgramWnMenus	Krótsze menu, po twojemu
 XgramWnMenusText	To, czego używasz najczęściej, jest u góry. Przytrzymaj opcję w otwartym menu, aby ją przenieść lub ukryć.
 XgramWnMoment	Odpowiedź na ten moment
 XgramWnMomentText	Gdy odtwarzasz film lub głosówkę, ich menu ma „Odpowiedz na 0:34”. Dotknięcie czasu odtwarza od tego miejsca.
-XgramWnMusicText	Odtwórz je tutaj albo otwórz ulubioną aplikację.
+XgramWnMusicText	Odtwórz je tutaj albo otwórz ulubioną aplikację. Zamknij odtwarzacz przesunięciem, a utwór gra dalej na pasku u góry.
 XgramWnNight	Kolory i tryb nocny
 XgramWnNightText	Jasny lub ciemny ręcznie, według harmonogramu, o zachodzie słońca albo według czujnika światła w telefonie.
 XgramWnNow	Nowości w 0.32.0

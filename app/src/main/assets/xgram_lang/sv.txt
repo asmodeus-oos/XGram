@@ -4873,7 +4873,7 @@ XgramWnMenus	Kortare menyer, på ditt sätt
 XgramWnMenusText	Det du använder mest finns högst upp. Håll ned ett alternativ i en öppen meny för att flytta eller dölja det.
 XgramWnMoment	Svara på just det ögonblicket
 XgramWnMomentText	Medan en video eller ett röstmeddelande spelas finns Svara på 0:34 i menyn. Tryck på tiden för att spela därifrån.
-XgramWnMusicText	Spela dem här, eller öppna appen du gillar.
+XgramWnMusicText	Spela dem här, eller öppna appen du gillar. Svep bort spelaren så fortsätter låten i ett fält högst upp.
 XgramWnNight	Färger och nattläge
 XgramWnNightText	Ljust eller mörkt för hand, efter schema, vid solnedgången eller med telefonens ljussensor.
 XgramWnNow	Nytt i 0.32.0

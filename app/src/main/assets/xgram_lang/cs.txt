@@ -4873,7 +4873,7 @@ XgramWnMenus	Kratší nabídky podle vás
 XgramWnMenusText	Co používáte nejčastěji, je nahoře. Podržte možnost v otevřené nabídce a přesuňte ji nebo skryjte.
 XgramWnMoment	Odpověď na daný okamžik
 XgramWnMomentText	Když se přehrává video nebo hlasová zpráva, jejich nabídka má Odpovědět na 0:34. Klepnutí na čas přehraje od toho místa.
-XgramWnMusicText	Přehrajte je tady, nebo otevřete aplikaci, kterou máte rádi.
+XgramWnMusicText	Přehrajte je tady, nebo otevřete aplikaci, kterou máte rádi. Když přehrávač zavřete přejetím, skladba hraje dál v liště nahoře.
 XgramWnNight	Barvy a noční režim
 XgramWnNightText	Světlý nebo tmavý ručně, podle času, se západem slunce nebo podle senzoru světla v telefonu.
 XgramWnNow	Nové ve verzi 0.32.0

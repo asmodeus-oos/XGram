@@ -4873,7 +4873,7 @@ XgramWnMenus	Rövidebb menük, a te módodon
 XgramWnMenusText	A legtöbbet használtak vannak felül. Tarts nyomva egy lehetőséget a nyitott menüben az áthelyezéséhez vagy elrejtéséhez.
 XgramWnMoment	Válasz pont arra a pillanatra
 XgramWnMomentText	Amíg egy videó vagy hangüzenet szól, a menüjében ott van: Válasz erre: 0:34. Az időre koppintva onnan indul a lejátszás.
-XgramWnMusicText	Játszd le itt, vagy nyisd meg a kedvenc appodban.
+XgramWnMusicText	Játszd le itt, vagy nyisd meg a kedvenc appodban. Húzd el a lejátszót, és a dal egy felső sávban szól tovább.
 XgramWnNight	Színek és éjszakai mód
 XgramWnNightText	Világos vagy sötét kézzel, időzítve, napnyugtakor vagy a telefonod fényérzékelője szerint.
 XgramWnNow	Új a 0.32.0 verzióban

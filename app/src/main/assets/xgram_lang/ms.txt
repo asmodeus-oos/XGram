@@ -4873,7 +4873,7 @@ XgramWnMenus	Menu lebih pendek, cara anda
 XgramWnMenusText	Yang paling kerap anda gunakan berada di atas. Tahan pilihan dalam menu yang terbuka untuk mengalih atau menyembunyikannya.
 XgramWnMoment	Balas pada saat itu
 XgramWnMomentText	Semasa video atau mesej suara dimainkan, menunya menawarkan Balas pada 0:34. Ketik masanya untuk main dari situ.
-XgramWnMusicText	Mainkan di sini, atau buka aplikasi yang anda suka.
+XgramWnMusicText	Mainkan di sini, atau buka aplikasi yang anda suka. Leret pemain untuk menutupnya dan lagu diteruskan dalam bar di atas.
 XgramWnNight	Warna dan mod malam
 XgramWnNightText	Cerah atau gelap secara manual, ikut jadual, waktu matahari terbenam atau penderia cahaya telefon anda.
 XgramWnNow	Baharu dalam 0.32.0

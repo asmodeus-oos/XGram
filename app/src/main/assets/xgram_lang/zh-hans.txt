@@ -4873,7 +4873,7 @@ XgramWnMenus	更精简的菜单，随您定制
 XgramWnMenusText	最常用的在顶部。在打开的菜单中长按选项，即可移动或隐藏。
 XgramWnMoment	回复那一刻
 XgramWnMomentText	播放视频或语音消息时，菜单中会出现“回复 0:34 处”。点按时间即可从那里开始播放。
-XgramWnMusicText	在这里播放，或打开你喜欢的应用。
+XgramWnMusicText	在这里播放，或打开你喜欢的应用。划掉播放器后，歌曲会在顶部的播放栏中继续。
 XgramWnNight	颜色和夜间模式
 XgramWnNightText	浅色或深色可以手动选择，也可以按时间表、日落时间或手机的光线传感器切换。
 XgramWnNow	0.32.0 新功能

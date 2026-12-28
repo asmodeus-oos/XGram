@@ -28,6 +28,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
 import org.thunderdog.challegram.BaseActivity;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.data.EmbeddedService;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.player.TGPlayerController;
@@ -64,9 +65,12 @@ public class WebViewPreviewLayout extends PreviewLayout {
   @SuppressLint("SetJavaScriptEnabled")
   @Override
   public boolean setPreview (EmbeddedService nativeEmbed) {
+    xgramIsSong = com.fahadali.xgram.chats.XgramWebMusic.isSong(nativeEmbed);
+    final WebView playing = com.fahadali.xgram.chats.XgramWebMusic.take(nativeEmbed); // XGram: the song of the bar on top, back in its player
+    xgramIsPlaying = playing != null;
     TdlibManager.instance().player().setPauseReason(TGPlayerController.PAUSE_REASON_OPEN_WEB_VIDEO, true);
 
-    preview = new WebView(getContext());
+    preview = playing != null ? playing : new WebView(getContext());
     ViewSupport.setThemedBackground(preview, ColorId.placeholder);
     preview.getSettings().setDomStorageEnabled(true);
     preview.getSettings().setJavaScriptEnabled(true);
@@ -135,6 +139,9 @@ public class WebViewPreviewLayout extends PreviewLayout {
       previewProgress.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(48f), Screen.dp(48f), Gravity.CENTER));
     } else
     previewProgress = Views.simpleProgressView(getContext(), FrameLayoutFix.newParams(Screen.dp(48f), Screen.dp(48f), Gravity.CENTER));
+    if (xgramIsPlaying) {
+      previewProgress.setAlpha(0f);
+    } else
     progressVisibility.setValue(true, false);
 
     containerFullscreen = new FrameLayout(getContext());
@@ -235,7 +242,28 @@ public class WebViewPreviewLayout extends PreviewLayout {
 
   @Override
   protected void onDestroyPopupInternal () {
+    if (xgramIsSong && !xgramIsEnded) {
+      // XGram: a song of YouTube Music goes on in the bar on top
+      if (customViewCallback != null) {
+        customViewCallback.onCustomViewHidden();
+      }
+      container.removeView(preview);
+      com.fahadali.xgram.chats.XgramWebMusic.keep(UI.getContext(getContext()), preview, nativeEmbed);
+      return;
+    }
     preview.destroy();
+    if (xgramIsSong) {
+      TdlibManager.instance().player().setPauseReason(TGPlayerController.PAUSE_REASON_OPEN_WEB_VIDEO, false);
+    }
+  }
+
+  /** XGram: a song of YouTube Music, one that was playing already, and one that the browser goes on with. */
+  private boolean xgramIsSong, xgramIsPlaying, xgramIsEnded;
+
+  @Override
+  public void onClick (View v) {
+    xgramIsEnded = v.getId() == R.id.btn_openLink;
+    super.onClick(v);
   }
 
   @Override
@@ -245,6 +273,7 @@ public class WebViewPreviewLayout extends PreviewLayout {
 
   @Override
   public void onPopupDismissPrepare (PopupLayout popup) {
+    if (!xgramIsSong) // XGram: Telegram's music waits until the song is over
     TdlibManager.instance().player().setPauseReason(TGPlayerController.PAUSE_REASON_OPEN_WEB_VIDEO, false);
     if (inFullScreen()) {
       processFullscreen(false);
@@ -253,6 +282,9 @@ public class WebViewPreviewLayout extends PreviewLayout {
 
   @Override
   public void onPopupCompletelyShown (PopupLayout popup) {
+    if (xgramIsPlaying) {
+      return; // XGram: its page is loaded
+    }
     if (nativeEmbed.hasAdditionalHttpHeaders()) {
       preview.loadUrl(nativeEmbed.embedUrl, nativeEmbed.additionalHttpHeaders);
     } else {

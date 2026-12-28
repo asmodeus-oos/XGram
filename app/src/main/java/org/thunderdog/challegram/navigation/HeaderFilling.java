@@ -172,6 +172,10 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         .build();
 
       TdlibManager.instance().player().addTrackChangeListener(this);
+      com.fahadali.xgram.chats.XgramWebMusic.addListener(xgramWebMusic); // XGram
+      if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
+        xgramWebMusic.onWebMusicChanged();
+      }
       TdlibManager.instance().dateManager().addListener(timeFormatListener);
       initCallListeners();
       updateSpeedCounter(TdlibManager.instance().player().getSpeed(), false);
@@ -563,13 +567,14 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     if (this.playingMessageTdlib != tdlib || this.playingMessage != newMessage) {
       this.playingMessageTdlib = tdlib;
       this.playingMessage = newMessage;
-      boolean show = newMessage != null;
+      boolean show = newMessage != null || com.fahadali.xgram.chats.XgramWebMusic.isInFront(); // XGram: or a song of YouTube Music
       setShowOngoingSection(SECTION_AUDIO, show, true, false);
-      updatePlay = show;
+      updatePlay = newMessage != null;
     } else {
       updatePlay = newTrack != null && TGPlayerController.compareTracks(newTrack, playingMessage);
     }
     if (updatePlay) {
+      if (!com.fahadali.xgram.chats.XgramWebMusic.isInFront()) // XGram: the button is the song's then
       setIsPlaying(isPlaying, hasVisibleOngoingBar());
       if (changedTrack) {
         TdlibManager.instance().player().addTrackListener(tdlib, newTrack, this);
@@ -599,6 +604,8 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   @Override
   public void onTrackPlayProgress (Tdlib tdlib, long chatId, long messageId, int fileId, float progress, long playPosition, long playDuration, boolean isBuffering) {
     if (currentTrack != null && !Td.isVideoNote(currentTrack.content)) {
+      xgramTrackProgress = progress;
+      if (!com.fahadali.xgram.chats.XgramWebMusic.isInFront()) // XGram
       setSeekFactor(progress);
     }
   }
@@ -606,6 +613,10 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   // Audio
 
   public boolean playPause () {
+    if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) { // XGram
+      com.fahadali.xgram.chats.XgramWebMusic.playPause();
+      return true;
+    }
     if (playingMessage != null) {
       TdlibManager.instance().player().playPauseMessage(playingMessageTdlib, playingMessage, null);
       return true;
@@ -614,6 +625,10 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   }
 
   public void openPlayer () {
+    if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) { // XGram: the song's own player, over the page that is open
+      com.fahadali.xgram.chats.XgramWebMusic.open(navigationController != null ? navigationController.getCurrentStackItem() : null);
+      return;
+    }
     if (navigationController == null || playingMessageTdlib == null || playingMessage == null) {
       return;
     }
@@ -684,7 +699,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   private final DateChangeListener timeFormatListener = new DateChangeListener() {
     @Override
     public void onTimeFormatChanged () {
-      if (playingMessage != null && !Td.isAudio(playingMessage.content) &&
+      if (playingMessage != null && !xgramIsWeb && !Td.isAudio(playingMessage.content) &&
         isCurrentSection(SECTION_AUDIO) && !isCurrentSection(SECTION_CALL)) {
         final float seekFactor = HeaderFilling.this.seekFactor;
         buildAudio();
@@ -694,9 +709,50 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     }
   };
 
+  // XGram: a song of YouTube Music that goes on after its player was closed (XgramWebMusic). The bar is the one of
+  // Telegram's music, without what the song doesn't have: another speed and a next track
+
+  /** What the bar was last built for: it keeps its look while it goes away. */
+  private boolean xgramIsWeb;
+  private float xgramTrackProgress;
+
+  private final com.fahadali.xgram.chats.XgramWebMusic.Listener xgramWebMusic = new com.fahadali.xgram.chats.XgramWebMusic.Listener() {
+    @Override
+    public void onWebMusicChanged () {
+      final boolean isWeb = com.fahadali.xgram.chats.XgramWebMusic.isInFront();
+      final boolean show = isWeb || playingMessage != null;
+      final boolean inCall = BitwiseUtils.hasFlag(ongoingSections, SECTION_CALL); // it builds the audio bar when it ends
+      setShowOngoingSection(SECTION_AUDIO, show, show && !inCall, false);
+      if (isWeb) {
+        setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
+      } else if (playingMessage != null) {
+        setIsPlaying(false, hasVisibleOngoingBar()); // the player says when it goes on
+        setSeekFactor(xgramTrackProgress);
+      }
+    }
+
+    @Override
+    public void onWebMusicProgress () {
+      if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
+        setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
+        setSeekFactor(com.fahadali.xgram.chats.XgramWebMusic.progress());
+      }
+    }
+  };
+
   private void buildAudio () {
     if (playPausePath == null) {
       playPausePath = new Path();
+    }
+
+    xgramIsWeb = com.fahadali.xgram.chats.XgramWebMusic.isInFront();
+    if (xgramIsWeb) { // XGram
+      this.seekFactor = com.fahadali.xgram.chats.XgramWebMusic.progress();
+      final String song = com.fahadali.xgram.chats.XgramWebMusic.title(), artist = com.fahadali.xgram.chats.XgramWebMusic.artist();
+      xgramAudioVoice = false;
+      xgramSetAudioText(song, StringUtils.isEmpty(artist) ? null : artist);
+      setText(song, StringUtils.isEmpty(artist) ? null : " — " + artist, Screen.dp(67 + SIZE + GAP + OFFSET));
+      return;
     }
 
     this.seekFactor = 0f;
@@ -760,13 +816,14 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
       c.drawRect(0, playerBottom - (Screen.dp(1f) + 1), (int) (width * seekFactor), playerBottom, Paints.fillingPaint(ColorUtils.alphaColor(dropShadowAlpha, Theme.getColor(ColorId.headerBarCallActive))));
     }
 
-    if (speedCounter != null) {
+    if (speedCounter != null && !xgramIsWeb) {
       speedCounter.draw(c, getRightButtonCenter(width, 2), (playerBottom + playerTop) / 2f, Gravity.CENTER, 1f);
     }
 
-    TdApi.File file = TD.getFile(playingMessage);
+    TdApi.File file = xgramIsWeb ? null : TD.getFile(playingMessage);
     DrawAlgorithms.drawPlayPause(c, getRightButtonCenter(width, 0), playerBottom - Size.getHeaderPlayerSize() / 2, Screen.dp(12f), playPausePath, playPauseDrawFactor, playPauseDrawFactor = playPauseFactor, file != null ? TD.getFileProgress(file) : 1f, ColorUtils.alphaColor(dropShadowAlpha, Theme.iconColor()));
 
+    if (!xgramIsWeb) // XGram: no next song
     Drawables.draw(c, forwardIcon, getRightButtonLeft(width, 1), playerBottom - Size.getHeaderPlayerSize() / 2 - forwardIcon.getMinimumHeight() / 2, dropShadowAlpha == 1f ? Paints.getIconGrayPorterDuffPaint() : Paints.getPorterDuffPaint(ColorUtils.alphaColor(dropShadowAlpha, Theme.iconColor())));
     drawCloseIcon(c, playerTop, width, playerBottom, false);
 
@@ -1379,7 +1436,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     }
     if (BitwiseUtils.hasFlag(ongoingSections, SECTION_AUDIO)) {
       int rIndex = getRightButtonIndex(width, x);
-      return rIndex == 2;
+      return rIndex == 2 && !xgramIsWeb;
     }
     return false;
   }
@@ -1427,7 +1484,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     if (!isAudio && x <= width && x >= width - buttonSize - Screen.dp(24f)) {
       int index = x >= width - buttonSize ? 0 : (int) (width - x - buttonSize) / Screen.dp(24f) + 1;
       onRightClick(index);
-    } else if (isAudio && x <= width && rIndex <= 2) {
+    } else if (isAudio && x <= width && rIndex <= (xgramIsWeb ? 0 : 2)) {
       onRightClick(rIndex);
     } else if (x >= 0 && x <= buttonSize) {
       onLeftClick();
@@ -1507,7 +1564,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         }
       }
     } else if (BitwiseUtils.hasFlag(ongoingSections, SECTION_AUDIO)) {
-      TdlibManager.instance().player().stopPlayback(true);
+      xgramStopPlayback.run();
     }
   }
 
@@ -1533,7 +1590,13 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   private @Nullable Drawable xgramPhoneIcon, xgramMusicIcon, xgramVideoIcon;
   private @Nullable com.fahadali.xgram.appearance.XgramM3Chat.DrawnIconButton xgramClose;
   private boolean xgramCloseVisible;
-  private final Runnable xgramStopPlayback = () -> TdlibManager.instance().player().stopPlayback(true);
+  private final Runnable xgramStopPlayback = () -> {
+    if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
+      com.fahadali.xgram.chats.XgramWebMusic.stop();
+    } else {
+      TdlibManager.instance().player().stopPlayback(true);
+    }
+  };
   private final android.graphics.RectF xgramRect = new android.graphics.RectF();
 
   private int xgramSpeed;
@@ -1691,6 +1754,9 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   }
 
   private boolean xgramInSpeedChip (float x) {
+    if (xgramIsWeb) {
+      return false;
+    }
     xgramBox(true, playerTop, playerBottom, width);
     final float right = xgramSpeedChipRight() + Screen.dp(4f), left = xgramSpeedChipRight() - xgramSpeedChipWidth() - Screen.dp(4f);
     final float a = xgramMx(left), b = xgramMx(right);
@@ -1843,7 +1909,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     final float corner = half + (Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M) - half) * Math.max(0f, Math.min(1.2f, xgramPlayShape));
     com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, playCx - half, contentCy - half, playCx + half, contentCy + half, MathUtils.clamp(corner, 0f, half),
       com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER), alpha));
-    final TdApi.File file = playingMessage != null ? TD.getFile(playingMessage) : null;
+    final TdApi.File file = playingMessage != null && !xgramIsWeb ? TD.getFile(playingMessage) : null;
     if (playPausePath == null) {
       playPausePath = new Path();
     }
@@ -1865,14 +1931,16 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     final float cl = rtl ? xgramMx(chipRight) : chipLeft, cr = rtl ? xgramMx(chipLeft) : chipRight;
     final boolean fast = xgramSpeed != TGPlayerController.PLAY_SPEED_NORMAL;
     final float chipCorner = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_S);
-    if (fast) {
+    if (xgramIsWeb) {
+      // a song of YouTube Music: its page has the speed
+    } else if (fast) {
       com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
         com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha));
     } else {
       com.fahadali.xgram.appearance.XgramR5Calls.drawOutline(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
         com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT), alpha));
     }
-    if (xgramSpeedText != null) {
+    if (xgramSpeedText != null && !xgramIsWeb) {
       final android.text.TextPaint paint = com.fahadali.xgram.appearance.XgramR5Calls.labelMediumPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(
         com.fahadali.xgram.appearance.XgramExpressive.color(fast ? com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT), alpha));
       c.drawText(xgramSpeedText, (cl + cr) / 2f - xgramSpeedTextWidth / 2f, com.fahadali.xgram.appearance.XgramR5Calls.baseline(paint, contentCy), paint);
@@ -1880,7 +1948,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
 
     // Title (titleSmall) over the supporting line (bodySmall, onSurfaceVariant)
     final float textStart = tileLeft + tile + Screen.dp(12f);
-    final float textEnd = chipLeft - Screen.dp(8f);
+    final float textEnd = xgramIsWeb ? xgramPlayCenter() - Screen.dp(XGRAM_BUTTON / 2f + 8f) : chipLeft - Screen.dp(8f);
     final int available = (int) Math.max(0f, textEnd - textStart);
     if (xgramAudioLayoutWidth != available) {
       xgramAudioLayoutWidth = available;

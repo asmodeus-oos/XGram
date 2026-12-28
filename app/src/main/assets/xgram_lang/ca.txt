@@ -4873,7 +4873,7 @@ XgramWnMenus	Menús més curts, a la teva manera
 XgramWnMenusText	El que més fas servir és a dalt. Mantén premuda una opció d'un menú obert per moure-la o ocultar-la.
 XgramWnMoment	Respon a un moment concret
 XgramWnMomentText	Mentre sona un vídeo o un missatge de veu, el seu menú ofereix «Respon al minut 0:34». Toca el temps i es reprodueix des d'allà.
-XgramWnMusicText	Reprodueix-los aquí o obre l'aplicació que t'agradi.
+XgramWnMusicText	Reprodueix-los aquí o obre l'aplicació que t'agradi. Llisca el reproductor per tancar-lo i la cançó continua en una barra a dalt.
 XgramWnNight	Colors i mode nocturn
 XgramWnNightText	Clar o fosc a mà, amb un horari, a la posta de sol o amb el sensor de llum del telèfon.
 XgramWnNow	Novetats de la 0.32.0

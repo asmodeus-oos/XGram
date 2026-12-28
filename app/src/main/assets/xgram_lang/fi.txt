@@ -4873,7 +4873,7 @@ XgramWnMenus	Lyhyemmät valikot mieleisiksesi
 XgramWnMenusText	Eniten käyttämäsi ovat ylhäällä. Siirrä tai piilota kohta pitämällä sitä painettuna avoimessa valikossa.
 XgramWnMoment	Vastaa juuri siihen kohtaan
 XgramWnMomentText	Kun video tai ääniviesti soi, sen valikossa on Vastaa kohtaan 0:34. Ajan napautus toistaa siitä eteenpäin.
-XgramWnMusicText	Kuuntele ne täällä tai avaa mieluisesi sovellus.
+XgramWnMusicText	Kuuntele ne täällä tai avaa mieluisesi sovellus. Pyyhkäise soitin pois, niin kappale jatkuu yläreunan palkissa.
 XgramWnNight	Värit ja yötila
 XgramWnNightText	Vaalea tai tumma käsin, aikataululla, auringonlaskun mukaan tai puhelimesi valoanturilla.
 XgramWnNow	Uutta versiossa 0.32.0

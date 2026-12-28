@@ -759,6 +759,7 @@ public class TGPlayerController implements GlobalMessageListener, ProximityManag
   }
 
   private static void notifyTrackChange (ReferenceList<TrackChangeListener> list, Tdlib tdlib, @Nullable TdApi.Message message, int fileId, int state, float progress, boolean byUser) {
+    com.fahadali.xgram.chats.XgramWebMusic.onPlayerChanged(message != null && state != STATE_NONE, state == STATE_PLAYING); // XGram: first, the bar on top asks it
     for (TrackChangeListener listener : list) {
       listener.onTrackChanged(tdlib, message, fileId, state, progress, byUser);
     }
@@ -1898,6 +1899,7 @@ public class TGPlayerController implements GlobalMessageListener, ProximityManag
   private int pauseReasons;
 
   public void setPauseReason (int reason, boolean active) {
+    com.fahadali.xgram.chats.XgramWebMusic.onPauseReason(reason, active); // XGram
     synchronized (this) {
       int reasons = BitwiseUtils.setFlag(pauseReasons, reason, active);
       if (this.pauseReasons == reasons) {
@@ -1919,6 +1921,7 @@ public class TGPlayerController implements GlobalMessageListener, ProximityManag
   }
 
   public void pauseWithReason (int reason) {
+    com.fahadali.xgram.chats.XgramWebMusic.onPauseReason(reason, true); // XGram
     synchronized (this) {
       if (message != null && playState == STATE_PLAYING) {
         Log.i(Log.TAG_PLAYER, "pausing message because of external event, reason:%d", reason);

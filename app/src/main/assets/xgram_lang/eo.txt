@@ -4873,7 +4873,7 @@ XgramWnMenus	Pli mallongaj menuoj, laŭ via plaĉo
 XgramWnMenusText	Kion vi plej uzas, tio estas supre. Longe premu opcion en malfermita menuo por movi aŭ kaŝi ĝin.
 XgramWnMoment	Respondi al tiu momento
 XgramWnMomentText	Dum filmeto aŭ voĉmesaĝo ludas, ĝia menuo proponas «Respondi al 0:34». Tuŝo de la tempo ludas de tie.
-XgramWnMusicText	Ludu ilin ĉi tie, aŭ malfermu la aplikaĵon, kiun vi ŝatas.
+XgramWnMusicText	Ludu ilin ĉi tie, aŭ malfermu la aplikaĵon, kiun vi ŝatas. Forŝovu la ludilon, kaj la kanto daŭras en breto supre.
 XgramWnNight	Koloroj kaj nokta reĝimo
 XgramWnNightText	Hela aŭ malhela permane, laŭ horaro, ĉe sunsubiro aŭ laŭ la lumsensilo de via telefono.
 XgramWnNow	Kio novas en 0.32.0

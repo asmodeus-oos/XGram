@@ -326,6 +326,9 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
 
   public static boolean show (ViewController<?> parent, EmbeddedService service, boolean needConfirmation) {
     if (service != null) {
+      if (com.fahadali.xgram.chats.XgramWebMusic.isSong(service) && parent.tdlib().context().calls().promptActiveCall()) {
+        return true; // XGram: before the player takes the song from the bar on top
+      }
       BaseActivity context = parent.context();
 
       SparseArrayCompat<PopupLayout> popups = context.getForgottenWindows();

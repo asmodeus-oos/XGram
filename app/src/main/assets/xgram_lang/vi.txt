@@ -4873,7 +4873,7 @@ XgramWnMenus	Menu ngắn hơn, theo ý bạn
 XgramWnMenusText	Thứ bạn dùng nhiều nhất ở trên cùng. Nhấn giữ một tùy chọn trong menu đang mở để di chuyển hoặc ẩn.
 XgramWnMoment	Trả lời đúng khoảnh khắc đó
 XgramWnMomentText	Khi video hoặc tin nhắn thoại đang phát, menu của nó có “Trả lời tại 0:34”. Chạm vào thời gian để phát từ đó.
-XgramWnMusicText	Phát ngay tại đây, hoặc mở ứng dụng bạn thích.
+XgramWnMusicText	Phát ngay tại đây, hoặc mở ứng dụng bạn thích. Vuốt trình phát đi và bài hát vẫn phát tiếp trên thanh ở trên cùng.
 XgramWnNight	Màu sắc và chế độ ban đêm
 XgramWnNightText	Sáng hay tối do bạn chọn, theo lịch, lúc mặt trời lặn hoặc theo cảm biến ánh sáng của điện thoại.
 XgramWnNow	Mới trong 0.32.0

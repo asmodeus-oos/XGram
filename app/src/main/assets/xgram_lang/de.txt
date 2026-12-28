@@ -4873,7 +4873,7 @@ XgramWnMenus	Kürzere Menüs, wie du sie willst
 XgramWnMenusText	Was du am meisten nutzt, steht oben. Halte eine Option im offenen Menü gedrückt, um sie zu verschieben oder auszublenden.
 XgramWnMoment	Auf genau diesen Moment antworten
 XgramWnMomentText	Während ein Video oder eine Sprachnachricht läuft, bietet das Menü „Auf 0:34 antworten“ an. Ein Tipp auf die Zeit spielt ab dort.
-XgramWnMusicText	Spiel sie hier ab oder öffne die App, die du magst.
+XgramWnMusicText	Spiel sie hier ab oder öffne die App, die du magst. Wisch den Player weg, und das Lied läuft in einer Leiste oben weiter.
 XgramWnNight	Farben und Nachtmodus
 XgramWnNightText	Hell oder dunkel von Hand, nach Zeitplan, bei Sonnenuntergang oder über den Lichtsensor deines Handys.
 XgramWnNow	Neu in 0.32.0

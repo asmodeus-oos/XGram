@@ -4873,7 +4873,7 @@ XgramWnMenus	Daha kısa menüler, istediğiniz gibi
 XgramWnMenusText	En çok kullandıklarınız üstte. Taşımak veya gizlemek için açık menüde bir seçeneği basılı tutun.
 XgramWnMoment	Tam o ana yanıt
 XgramWnMomentText	Bir video veya sesli mesaj oynarken menüsünde “0:34 anını yanıtla” çıkar. Süreye dokununca oradan oynar.
-XgramWnMusicText	Burada çalın ya da sevdiğiniz uygulamayı açın.
+XgramWnMusicText	Burada çalın ya da sevdiğiniz uygulamayı açın. Oynatıcıyı kaydırıp kapatın, şarkı üstteki çubukta devam eder.
 XgramWnNight	Renkler ve gece modu
 XgramWnNightText	Açık veya koyu; elle, saate göre, gün batımında veya telefonunuzun ışık sensörüyle.
 XgramWnNow	0.32.0 sürümündeki yenilikler

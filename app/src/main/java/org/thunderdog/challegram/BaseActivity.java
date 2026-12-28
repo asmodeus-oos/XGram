@@ -1391,6 +1391,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     setOrientationLockFlags(0);
     xgramCallOverLock.destroy(); // XGram
     xgramCallPip.destroy();
+    com.fahadali.xgram.chats.XgramWebMusic.onActivityDestroy(this);
     if (xgramTwoPane != null) {
       xgramTwoPane.destroy(); // XGram
     }
@@ -2629,7 +2630,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
       final ViewGroup group = (ViewGroup) content;
       for (int i = 0; i < group.getChildCount(); i++) {
         final View child = group.getChildAt(i);
-        if (child != rootView) {
+        if (child != rootView && !com.fahadali.xgram.chats.XgramWebMusic.isPage(child)) { // the song goes on, as Telegram's music does
           xgramHideViewForLock(child, View.INVISIBLE);
         }
       }

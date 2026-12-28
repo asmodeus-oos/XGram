@@ -4873,7 +4873,7 @@ XgramWnMenus	Menu più brevi, come vuoi tu
 XgramWnMenusText	Ciò che usi di più è in cima. Tieni premuta un'opzione in un menu aperto per spostarla o nasconderla.
 XgramWnMoment	Rispondi a quel momento
 XgramWnMomentText	Mentre un video o un messaggio vocale è in riproduzione, il suo menu offre «Rispondi a 0:34». Tocca il tempo per ascoltare da lì.
-XgramWnMusicText	Ascoltali qui o apri l'app che preferisci.
+XgramWnMusicText	Ascoltali qui o apri l'app che preferisci. Scorri via il lettore e il brano continua in una barra in alto.
 XgramWnNight	Colori e modalità notte
 XgramWnNightText	Chiaro o scuro a mano, a orario, al tramonto o con il sensore di luce del telefono.
 XgramWnNow	Novità della 0.32.0

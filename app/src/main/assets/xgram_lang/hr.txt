@@ -4873,7 +4873,7 @@ XgramWnMenus	Kraći izbornici, po vašoj mjeri
 XgramWnMenusText	Najčešće korišteno je na vrhu. Dugo pritisnite opciju u otvorenom izborniku da je premjestite ili sakrijete.
 XgramWnMoment	Odgovor na taj trenutak
 XgramWnMomentText	Dok svira video ili glasovna poruka, njihov izbornik nudi Odgovori na 0:34. Dodir na vrijeme pušta odande.
-XgramWnMusicText	Slušajte ih ovdje ili otvorite aplikaciju koju volite.
+XgramWnMusicText	Slušajte ih ovdje ili otvorite aplikaciju koju volite. Povucite svirač da ga zatvorite i pjesma se nastavlja u traci na vrhu.
 XgramWnNight	Boje i noćni način
 XgramWnNightText	Svijetlo ili tamno ručno, po rasporedu, sa zalaskom sunca ili prema senzoru svjetla vašeg telefona.
 XgramWnNow	Novo u 0.32.0

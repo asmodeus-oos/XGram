@@ -4873,7 +4873,7 @@ XgramWnMenus	Meniuri mai scurte, după gustul tău
 XgramWnMenusText	Ce folosești cel mai des e sus. Ține apăsat pe o opțiune dintr-un meniu deschis ca s-o muți sau s-o ascunzi.
 XgramWnMoment	Răspunde la acel moment
 XgramWnMomentText	Cât timp rulează un videoclip sau un mesaj vocal, meniul lui oferă „Răspunde la 0:34”. Atinge timpul ca să pornească de acolo.
-XgramWnMusicText	Ascultă-le aici sau deschide aplicația preferată.
+XgramWnMusicText	Ascultă-le aici sau deschide aplicația preferată. Glisează playerul ca să-l închizi, iar melodia continuă într-o bară de sus.
 XgramWnNight	Culori și mod noapte
 XgramWnNightText	Luminos sau întunecat manual, după program, la apus sau după senzorul de lumină al telefonului.
 XgramWnNow	Nou în 0.32.0

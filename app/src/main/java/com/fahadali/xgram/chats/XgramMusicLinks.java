@@ -26,7 +26,6 @@ import com.fahadali.xgram.XgramSettings;
 import org.thunderdog.challegram.BuildConfig;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.R;
-import org.thunderdog.challegram.component.preview.PreviewLayout;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.SettingsWrapBuilder;
 import org.thunderdog.challegram.navigation.ViewController;
@@ -132,7 +131,7 @@ public final class XgramMusicLinks {
   private static boolean open (ViewController<?> c, Uri uri, String choice) {
     switch (choice) {
       case HERE:
-        return canPlayHere(uri) && PreviewLayout.show(c, uri.toString(), false);
+        return canPlayHere(uri) && XgramWebMusic.open(c, uri);
       case BROWSER:
         return Intents.xgramOpenInBrowser(c.context(), uri);
       default: {
