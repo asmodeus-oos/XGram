@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Musik
 XgramHeaderNavigation	Navigation
 XgramHeaderOnlineStatus	Online-Status
 XgramHeaderPeople	Personen
+XgramHeaderPictures	Bilder
 XgramHeaderPlayback	Wiedergabe
 XgramHeaderProfiles	Profile
 XgramHeaderReading	Lesen
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Diese Nachrichten können nicht als Bild geteilt werden
 XgramMsgImageSave	Speichern
 XgramMsgImageSend	An Chat senden
 XgramMsgImageTitle	Nachrichten als Bild
+XgramMusicLinks	YouTube-Music-Links
+XgramMusicLinksAlways	Immer das Gleiche tun…
+XgramMusicLinksAsk	Jedes Mal fragen
+XgramMusicLinksBrowser	Im Browser öffnen
+XgramMusicLinksHere	Hier abspielen
+XgramMusicLinksInfo	Was passiert, wenn du auf einen Link zu YouTube Music tippst
 XgramMuteFor	Für %1$s stummschalten
 XgramMuteForever	Für immer stummschalten
 XgramMuteTopic	Stummschalten
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Fotos in HD senden
 XgramPhotosHdSub	Bis zu 2560 px statt 1280: schärfer, etwa dreimal so groß
 XgramPickCount	Ausgewählt: %1$s. Anzeigen
 XgramPickThis	Dieses senden
+XgramPictureText	Text in Bildern finden
+XgramPictureTextCopy	Text im Bild
+XgramPictureTextInfo	Bilder werden auf deinem Handy gelesen und bleiben dort: die auf deinem Bildschirm und die letzten eines Chats, in dem du suchst, wenn sie heruntergeladen sind. Erkannt werden lateinische Buchstaben, kein Urdu oder Arabisch.
+XgramPictureTextNone	In diesem Bild gibt es keinen Text zu lesen
+XgramPictureTextSub	Die Suche in einem Chat findet auch Wörter in seinen Bildern
 XgramPicturesAdd	Zur Nachricht hinzufügen
 XgramPicturesMore	Weitere Fotos oder Videos hinzufügen
 XgramPicturesPhoto	Foto %1$s von %2$s. Zum Bearbeiten tippen, zum Verschieben gedrückt halten.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Wo die Schnellreaktionen erscheinen, wenn du eine Nachricht
 XgramReactionBarOff	Aus
 XgramReactionBarPopupInfo	Im Popup-Menü erscheinen die Schnellreaktionen über der Nachricht. Bei „Aus“ bleibt am Ende des Menüs stehen, wer reagiert und wer die Nachricht gesehen hat.
 XgramReactionBarTop	Oben
+XgramReadAloud	Vorlesen
+XgramReadAloudFailed	Die Stimme deines Handys hat nicht reagiert
+XgramReadAloudNoVoice	Dein Handy hat keine Stimme für %s. Du kannst eine in den Einstellungen des Handys unter „Text-in-Sprache-Ausgabe“ hinzufügen
+XgramReadAloudSetting	Nachrichten vorlesen
+XgramReadAloudSettingSub	Halte eine Nachricht gedrückt und tippe auf „Vorlesen“: Die Stimme deines Handys liest sie vor
+XgramReadAloudStop	Vorlesen beenden
 XgramReadDateHidden	Durch Privatsphäre-Einstellungen verborgen
 XgramReadDateTooOld	Unbekannt: vor zu langer Zeit gesendet
 XgramReadDateUnknown	Unbekannt
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	formatierung|fett|markdown
 XgramSearchKwMaterialYou	farben|dynamische farben|monet|farben vom hintergrundbild
 XgramSearchKwMedia	medien|foto|video|gif|automatisch abspielen|musik|stimme
 XgramSearchKwMenuStyle	menü, menüs, popup, popups, pop-up, kontextmenü, kompakt, schwebend, von unten, gedrückt halten, optionen
+XgramSearchKwMusicLinks	musik, song, lied, YouTube Music, OneMusic, player, öffnen mit, link
 XgramSearchKwMute	stumm|stummschalten|laut|ein|aus
 XgramSearchKwNavBar	tabs|untere leiste|navigationsleiste|werkzeugleiste|navigation
 XgramSearchKwNavScroll	scrollen|minimieren|verkleinern|einklappen|beim scrollen ausblenden|kompakt
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	pincode|pin|app-sperre|sperrcode|fingerabdruck|biometrie|s
 XgramSearchKwPayments	zahlungen|bezahlen|karten|versand|bots
 XgramSearchKwPeek	vorschau|hineinschauen|gedrückt halten
 XgramSearchKwPhone	telefon|telefonnummer|handynummer|nummer|handy|sim
+XgramSearchKwPictureText	OCR, text in fotos, texterkennung, scannen, kassenbon, quittung, lesen, bilder durchsuchen, erkennen
 XgramSearchKwPower	energie sparen|energiesparmodus|akku|strom|leistung|animationen|flüssig
 XgramSearchKwPrivacyRule	privatsphäre|wer kann|ausnahmen|immer erlauben|niemals erlauben|immer teilen|niemals teilen|alle|niemand|meine kontakte
 XgramSearchKwProfile	profil|name|vorname|nachname|foto|avatar|profilbild
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|socks|mtproto|vpn|zensur|verbindung
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	rechner|taschenrechner|mathe|rechnen|umrechnen|umrechner|einheiten|meilen|währung|wechselkurs|zeitzone
 XgramSearchKwReactions	reaktionen|schnellreaktion|herz|gefällt mir
+XgramSearchKwReadAloud	vorlesen, anhören, stimme, sprachausgabe, text in sprache, TTS, sprechen
 XgramSearchKwRtl	rtl|richtung|arabisch|hebräisch|rechts nach links
 XgramSearchKwScreenshot	screenshot|bildschirmfoto|bildschirmaufnahme|geschützte inhalte|geschütztes speichern
 XgramSearchKwSecret	geheime chats|verschlüsselt|ende-zu-ende|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	geteilte medien
 XgramSearchKwShortMenus	menü, menüs, kurz, lang, kompakt, einklappen, zuklappen, mehr, symbole, buttons, optionen
 XgramSearchKwSizeLimit	größengrenze|limit|große dateien
 XgramSearchKwSizeUnit	mb|mib|bytes
+XgramSearchKwSkipSilence	stille überspringen, pause, lücke, ruhe, schneller, sprachnachricht
 XgramSearchKwSnow	schnee|schneeflocken|winter|weihnachten|weihnachtsmann|partyhut|feuerwerk|neujahr|silvester|feiertage|festlich
 XgramSearchKwSource	github|open source|code|quellcode
+XgramSearchKwSpeechTiny	offline, TinyASR, auf diesem handy, sprachen, herunterladen, download, transkribieren, urdu, privat
 XgramSearchKwSpeed	geschwindigkeit|tempo|schneller
 XgramSearchKwStickers	sticker|stickerpakete|gif|animiert
 XgramSearchKwStorage	speicher|speicherplatz|cache|platz|leeren|aufräumen|freigeben|dateien
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	übersetzungsstil|in der nachricht|pop-up|popup
 XgramSearchKwTwoPane	tablet|foldable|faltbar|falten|teilen|zwei spalten|seitenleiste
 XgramSearchKwUnsend	senden rückgängig, zurücknehmen, zurückrufen, zurückholen
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
+XgramSearchKwUrdu	urdu, roman urdu, romanisiert, transliteration, umschrift, schrift, alphabet, buchstaben, hindi, tastatur
 XgramSearchKwUsername	benutzername|@|link|t.me
 XgramSearchKwVersion	version|build|info|über|update|änderungen
 XgramSearchKwWallpaper	hintergrund|hintergrundbild|wallpaper
 XgramSearchKwWebsites	websites|webseiten|bots|anmeldung
+XgramSearchKwWidgets	widget, startbildschirm, homescreen, launcher, ungelesen, angeheftet, favoriten
 XgramSearchKwXDrive	gespeichertes|gespeicherte nachrichten|laufwerk|cloud|ordner|dateien|speicher|ordnen
 XgramSearchKwXgram	xgram|mod|extra|funktionen
 XgramSearchNightModeToggle	Nachtmodus ein- oder ausschalten
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Videos ohne Ton als GIFs senden
 XgramSilentVideoGifSub	Kurze Videos ohne Ton werden als GIFs gesendet. Ist das aus, bleiben sie Videos. Ein Video, das du vor dem Senden stummschaltest, ist immer ein GIF.
 XgramSimilarChannels	Ähnliche Kanäle
 XgramSimilarClose	Ähnliche Kanäle schließen
+XgramSkipSilence	Stille überspringen
+XgramSkipSilenceSub	Pausen in Sprachnachrichten werden übersprungen
 XgramSnow	Schnee
 XgramSnowInfo	Der Schnee pausiert, solange „Bewegung reduzieren“ oder der Energiesparmodus deines Handys an ist.
 XgramSnowSub	Oben in der Chatliste und im Seitenmenü. Feuerwerk am 1. Januar
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Schlüssel entfernen
 XgramSpeechGeminiRemoveInfo	Deinen Gemini-API-Schlüssel aus XGram entfernen? „Mit KI ordnen“ in XDrive nutzt denselben Schlüssel.
 XgramSpeechGeminiTooLong	Diese Sprachnachricht ist zu lang für Gemini
 XgramSpeechHeaderEngine	Umwandlung
+XgramSpeechLanguages	Offline-Sprachen
+XgramSpeechLanguagesInfo	Wähle die Sprachen, in denen du Sprachnachrichten bekommst. Bei mehreren hört XGram heraus, welche es ist. Je weniger Sprachen, desto weniger Fehler. Die Downloads kommen von huggingface.co, wo Telegram sie veröffentlicht.
+XgramSpeechLanguagesNone	Noch keine
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Schnell und genau
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Am schnellsten
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Am genauesten, aber langsamer. Braucht Abrechnung im Google-Projekt deines Schlüssels: Pro hat kein kostenloses Kontingent
+XgramSpeechPackFailed	Download fehlgeschlagen. Zum Wiederholen tippen
+XgramSpeechPackHere	Auf diesem Handy, %s
+XgramSpeechPackLoading	Wird heruntergeladen, %s%%
+XgramSpeechPackSize	%s zum Herunterladen
 XgramSpeechPhone	Dieses Handy
 XgramSpeechPhoneInfo	Kostenlos und unbegrenzt, auf diesem Handy. Weniger genau, und manche Handys können es nicht.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Am schnellsten. Ohne Premium gibt Telegram nur ein paar kostenlose Versuche pro Woche.
+XgramSpeechTiny	Offline (TinyASR)
+XgramSpeechTinyInfo	Auf diesem Handy mit TinyASR, dem Sprachmodell von Telegram. Kostenlos, unbegrenzt, und keine Sprachnachricht verlässt das Handy. Jede Sprache ist ein Download von 30 bis 40 MB.
+XgramSpeechTinyMissing	TinyASR läuft auf diesem Handy nicht
+XgramSpeechTinyNoLanguage	Wähle zuerst eine Sprache: Einstellungen › Chats und Nachrichten › Sprache zu Text › Offline-Sprachen
+XgramSpeechTinyOff	TinyASR hat die App auf diesem Handy zweimal beendet und wurde deshalb ausgeschaltet. Wähle es unter „Sprache zu Text“ wieder aus, um es noch einmal zu versuchen
+XgramSpeechTinyWait	Die Sprache wird noch heruntergeladen
 XgramSpeechTitle	Sprache zu Text
 XgramSpoilerNoBlur	Spoiler ohne Unschärfe
 XgramSpoilerNoBlurSub	Fotos und Videos unter einem Spoiler erscheinen abgedunkelt mit dem Glitzern statt unscharf. Tippe wie gewohnt darauf, um sie zu zeigen.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Der Text der Nachricht wird mit deinem API-Schlüssel an Googl
 XgramTrGoogle	Google Übersetzer
 XgramTrKey	API-Schlüssel
 XgramTrKeyNone	Nicht festgelegt
+XgramTrList	Chatliste übersetzen
+XgramTrListSub	Die letzte Nachricht der Chats, die übersetzt werden
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Modell
 XgramTrNeedsKey	füge deinen API-Schlüssel unter Einstellungen › Sprache und Übersetzung › Übersetzung hinzu
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Senden von Dateien
 XgramUploadFiles	%1$d {1|Datei|Dateien} · %2$s
 XgramUploadSizes	%1$s von %2$s
 XgramUploadTitle	Dateien werden gesendet…
+XgramUrduHeader	Urdu
+XgramUrduInfo	Das passiert auf deinem Handy, es wird nichts verschickt. Auch Nachrichten, die du liest, lassen sich umwandeln: Halte eine gedrückt und tippe auf „Alphabet wechseln“.
+XgramUrduNothing	Dieser Text lässt sich nicht in ein anderes Alphabet umwandeln
+XgramUrduOther	Alphabet wechseln
+XgramUrduRomanTitle	Romanisiertes Urdu
+XgramUrduToRoman	Urdu zu romanisiertem Urdu
+XgramUrduToRomanSub	Schreibe کیا حال ہے und tippe dann über dem Nachrichtenfeld auf Kya haal hai
+XgramUrduToUrdu	Romanisiertes Urdu zu Urdu
+XgramUrduToUrduSub	Schreibe kya haal hai und tippe dann über dem Nachrichtenfeld auf کیا حال ہے
 XgramVideoAllowCamera	Kamerazugriff erlauben
 XgramVideoAllowCameraText	Um Video einzuschalten, erlaube XGram in den Einstellungen die Kamera.
 XgramVideoAnswerWith	Mit Video annehmen
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Eine Nachricht wartet nach „Senden“ ein paar Sekund
 XgramWhatsNew	Neuigkeiten
 XgramWhatsNewIntro	Die meisten Zeilen öffnen die Funktion. Alles, was XGram kann, steht unter „XGram kennenlernen“.
 XgramWhatsNewOutro	Du findest diese Liste in den Einstellungen unter „Info“ wieder.
+XgramWidgetLocked	Deine Pincode-Sperre verbirgt hier deine Chats
+XgramWidgetLogin	Melde dich zuerst bei XGram an
+XgramWidgetNoPinned	Hefte in XGram einen Chat an, dann erscheint er hier
+XgramWidgetNoUnread	Alles gelesen
+XgramWidgetPinned	Angeheftete Chats
+XgramWidgetPinnedInfo	Deine angehefteten Chats, nur einen Tipp entfernt
+XgramWidgetUnread	Ungelesene Chats
+XgramWidgetUnreadInfo	Wer dir geschrieben hat, mit der letzten Nachricht
+XgramWidgets	Widgets für den Startbildschirm
+XgramWidgetsByHand	Halte eine freie Stelle auf deinem Startbildschirm gedrückt, tippe auf „Widgets“ und suche nach XGram
+XgramWidgetsInfo	Versteckte Chats erscheinen nie in einem Widget, und beim Ansehen wird nichts als gelesen markiert. Mit einer Pincode-Sperre sind die Chats nur zu sehen, wenn die Sperre sie auch in Benachrichtigungen erlaubt.
+XgramWidgetsSub	Ungelesene oder angeheftete Chats auf dem Startbildschirm deines Handys
 XgramWnAccounts	Konten in Bewegung
 XgramWnAccountsText	Das Foto, auf das du tippst, wächst zu seiner Chatliste.
 XgramWnAttach	Ein neues Anhangsmenü

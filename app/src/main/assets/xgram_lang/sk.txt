@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Hudba
 XgramHeaderNavigation	Navigácia
 XgramHeaderOnlineStatus	Stav online
 XgramHeaderPeople	Ľudia
+XgramHeaderPictures	Obrázky
 XgramHeaderPlayback	Prehrávanie
 XgramHeaderProfiles	Profily
 XgramHeaderReading	Čítanie
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Tieto správy sa nedajú zdieľať ako obrázok
 XgramMsgImageSave	Uložiť
 XgramMsgImageSend	Poslať do chatu
 XgramMsgImageTitle	Správy ako obrázok
+XgramMusicLinks	Odkazy na YouTube Music
+XgramMusicLinksAlways	Robiť vždy to isté…
+XgramMusicLinksAsk	Zakaždým sa opýtať
+XgramMusicLinksBrowser	Otvoriť v prehliadači
+XgramMusicLinksHere	Prehrať tu
+XgramMusicLinksInfo	Čo sa stane po klepnutí na odkaz na YouTube Music
 XgramMuteFor	Stlmiť (%1$s)
 XgramMuteForever	Stlmiť natrvalo
 XgramMuteTopic	Stlmiť
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Posielať fotky v HD
 XgramPhotosHdSub	Až 2560 px namiesto 1280: ostrejšie, asi trikrát väčšie
 XgramPickCount	Vybrané: %1$s. Zobraziť
 XgramPickThis	Vybrať na odoslanie
+XgramPictureText	Hľadať text na obrázkoch
+XgramPictureTextCopy	Text na obrázku
+XgramPictureTextInfo	Obrázky sa čítajú vo vašom telefóne a zostávajú v ňom: tie na obrazovke a posledné z chatu, v ktorom hľadáte, ak sú stiahnuté. Rozpozná sa latinka, nie urdské ani arabské písmo.
+XgramPictureTextNone	Na tomto obrázku nie je žiadny čitateľný text
+XgramPictureTextSub	Hľadanie v chate nájde aj slová na obrázkoch
 XgramPicturesAdd	Pridať k správe
 XgramPicturesMore	Pridať ďalšie fotky alebo videá
 XgramPicturesPhoto	Fotka %1$s z %2$s. Klepnutím ju upravíte, podržaním presuniete.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Kde sa zobrazia rýchle reakcie, keď podržíte správu. D
 XgramReactionBarOff	Vypnuté
 XgramReactionBarPopupInfo	Vo vyskakovacom menu sú rýchle reakcie nad správou. S možnosťou Vypnuté zostane na konci menu, kto reagoval a kto správu videl.
 XgramReactionBarTop	Hore
+XgramReadAloud	Prečítať nahlas
+XgramReadAloudFailed	Hlas telefónu sa neozval
+XgramReadAloudNoVoice	Telefón nemá hlas pre jazyk %s. Môžete ho pridať v nastaveniach telefónu v časti Prevod textu na reč
+XgramReadAloudSetting	Čítať správy nahlas
+XgramReadAloudSettingSub	Podržte správu a klepnite na Prečítať nahlas: prečíta ju hlas vášho telefónu
+XgramReadAloudStop	Prestať čítať
 XgramReadDateHidden	Skryté nastaveniami súkromia
 XgramReadDateTooOld	Neznáme: odoslané príliš dávno
 XgramReadDateUnknown	Neznáme
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	formátovanie|tučné|markdown
 XgramSearchKwMaterialYou	farby|dynamická farba|monet|farby tapety
 XgramSearchKwMedia	médiá|fotka|video|gif|automatické prehrávanie|hudba|hlas
 XgramSearchKwMenuStyle	menu, vyskakovacie okno, vyskakovacie menu, popup, kontextové menu, kompaktné, plávajúce, panel zdola, vysúvací panel, podržanie, možnosti
+XgramSearchKwMusicLinks	hudba, pesnička, skladba, YouTube Music, OneMusic, prehrávač, otvoriť v, odkaz
 XgramSearchKwMute	stlmiť|zrušiť stlmenie|zapnúť|vypnúť
 XgramSearchKwNavBar	karty|dolná lišta|navigačná lišta|panel|navigácia
 XgramSearchKwNavScroll	posúvanie|rolovanie|minimalizovať|zmenšiť|zbaliť|skryť pri posúvaní|kompaktné
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	prístupový kód|pin|zámok aplikácie|kód|odtlačok prs
 XgramSearchKwPayments	platby|karty|doručenie|boty
 XgramSearchKwPeek	nahliadnuť|náhľad|podržanie
 XgramSearchKwPhone	telefón|číslo|mobil|sim
+XgramSearchKwPictureText	OCR, text na fotkách, sken, skenovať, účtenka, blok, čítať, hľadať na obrázkoch, rozpoznať text
 XgramSearchKwPower	šetrenie energie|batéria|energia|výkon|animácie|slabá batéria|plynulé
 XgramSearchKwPrivacyRule	súkromie|kto môže|výnimky|vždy povoliť|nikdy nepovoliť|vždy zdieľať|nikdy nezdieľať|všetci|nikto|moje kontakty
 XgramSearchKwProfile	profil|meno|krstné meno|priezvisko|fotka|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|pripojenie
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulačka|výpočet|matematika|prevod|prevodník|jednotky|míle|mena|kurz|časové pásmo
 XgramSearchKwReactions	reakcie|rýchla reakcia|srdce|páči sa mi
+XgramSearchKwReadAloud	čítať nahlas, prečítať, predčítanie, počúvať, hlas, prevod textu na reč, TTS, hovoriť
 XgramSearchKwRtl	rtl|smer|arabčina|hebrejčina
 XgramSearchKwScreenshot	snímka obrazovky|screenshot|nahrávanie obrazovky|snímanie obrazovky|chránený obsah|uložiť chránené
 XgramSearchKwSecret	tajné chaty|šifrované|šifrovanie|end-to-end|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	zdieľané médiá
 XgramSearchKwShortMenus	menu, krátke, dlhé, kompaktné, zbaliť, viac, ikony, tlačidlá, možnosti
 XgramSearchKwSizeLimit	limit veľkosti|limit|veľké súbory
 XgramSearchKwSizeUnit	mb|mib|bajty
+XgramSearchKwSkipSilence	preskočiť ticho, ticho, pauza, medzera, rýchlejšie, hlasová správa, hlasovka
 XgramSearchKwSnow	sneh|snehové vločky|zima|vianoce|santa|mikuláš|čiapka|ohňostroj|nový rok|silvester|sviatky|sviatočný
 XgramSearchKwSource	github|open source|kód|zdrojový kód
+XgramSearchKwSpeechTiny	offline, TinyASR, v telefóne, jazyky, stiahnuť, prepis, previesť na text, urdčina, súkromie
 XgramSearchKwSpeed	rýchlosť|rýchlejšie
 XgramSearchKwStickers	nálepky|balíky nálepiek|gif|animované
 XgramSearchKwStorage	úložisko|vyrovnávacia pamäť|cache|miesto|vyčistiť|vymazať|pamäť|disk|uvoľniť|súbory
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	štýl prekladu|v správe|vyskakovacie okno
 XgramSearchKwTwoPane	tablet|skladací|skladačka|fold|rozdeliť|dva panely|dvojpanelové|bočná lišta
 XgramSearchKwUnsend	vrátiť odoslanie, zrušiť odoslanie, vziať späť, vrátiť
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanál
+XgramSearchKwUrdu	urdčina, urdu, Roman Urdu, prepis, transliterácia, latinka, písmo, abeceda, písmená, hindčina, klávesnica
 XgramSearchKwUsername	používateľské meno|@|prezývka|odkaz|t.me
 XgramSearchKwVersion	verzia|zostava|o aplikácii|aktualizácia|zoznam zmien
 XgramSearchKwWallpaper	tapeta|pozadie
 XgramSearchKwWebsites	webové stránky|boty|prihlásenie
+XgramSearchKwWidgets	widget, widgety, miniaplikácia, plocha, domovská obrazovka, launcher, neprečítané, pripnuté, obľúbené
 XgramSearchKwXDrive	uložené správy|disk|cloud|priečinky|súbory|úložisko|usporiadať
 XgramSearchKwXgram	xgram|mod|extra|funkcie
 XgramSearchNightModeToggle	Zapnúť alebo vypnúť nočný režim
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Posielať videá bez zvuku ako GIFy
 XgramSilentVideoGifSub	Krátke videá bez zvuku sa posielajú ako GIFy. Keď je to vypnuté, posielajú sa ako videá. Video, ktoré pred odoslaním stlmíte, je vždy GIF.
 XgramSimilarChannels	Podobné kanály
 XgramSimilarClose	Zavrieť podobné kanály
+XgramSkipSilence	Preskakovať ticho
+XgramSkipSilenceSub	Hlasové správy preskočia pauzy
 XgramSnow	Sneh
 XgramSnowInfo	Sneh sa zastaví, kým je zapnuté Obmedziť pohyb alebo šetrič batérie telefónu.
 XgramSnowSub	V hornej časti zoznamu chatov a bočného menu. 1. januára ohňostroj
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Odstrániť kľúč
 XgramSpeechGeminiRemoveInfo	Odstrániť z XGramu váš kľúč Gemini API? Rovnaký kľúč používa aj Usporiadať s AI v XDrive.
 XgramSpeechGeminiTooLong	Táto hlasová správa je pre Gemini pridlhá
 XgramSpeechHeaderEngine	Nástroj
+XgramSpeechLanguages	Jazyky offline
+XgramSpeechLanguagesInfo	Vyberte jazyky, v ktorých vám ľudia posielajú hlasové správy. Keď ich bude viac, XGram podľa sluchu zistí, ktorý to je. Čím menej jazykov, tým menej chýb. Súbory sa sťahujú z huggingface.co, kde ich zverejňuje Telegram.
+XgramSpeechLanguagesNone	Zatiaľ žiadne
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rýchly a presný
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Najrýchlejší
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Najpresnejší a pomalší. Vyžaduje fakturáciu v projekte Google, ku ktorému kľúč patrí: Pro nemá bezplatnú kvótu
+XgramSpeechPackFailed	Nepodarilo sa stiahnuť. Klepnutím to skúsite znova
+XgramSpeechPackHere	V tomto telefóne, %s
+XgramSpeechPackLoading	Sťahuje sa: %s %%
+XgramSpeechPackSize	Na stiahnutie: %s
 XgramSpeechPhone	Tento telefón
 XgramSpeechPhoneInfo	Bezplatne a bez obmedzení, v tomto telefóne. Menej presné a niektoré telefóny to nedokážu.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Najrýchlejšie. Bez Premium dáva Telegram iba niekoľko bezplatných pokusov týždenne.
+XgramSpeechTiny	Offline (TinyASR)
+XgramSpeechTinyInfo	V tomto telefóne cez TinyASR, vlastný rečový model Telegramu. Bezplatne, bez obmedzení a žiadna hlasová správa neopustí telefón. Pre každý jazyk sa stiahne 30 až 40 MB.
+XgramSpeechTinyMissing	TinyASR v tomto telefóne nefunguje
+XgramSpeechTinyNoLanguage	Najprv vyberte jazyk: Nastavenia › Chaty a správy › Hlas na text › Jazyky offline
+XgramSpeechTinyOff	TinyASR v tomto telefóne dvakrát zhodil aplikáciu, preto sa vypol. Ak to s ním chcete skúsiť ešte raz, vyberte ho znova v časti Hlas na text
+XgramSpeechTinyWait	Jazyk sa ešte sťahuje
 XgramSpeechTitle	Hlas na text
 XgramSpoilerNoBlur	Spoilery bez rozmazania
 XgramSpoilerNoBlurSub	Fotky a videá pod spoilerom sú namiesto rozmazania stmavené s iskričkami. Odkryjete ich klepnutím ako zvyčajne.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Text správy sa odošle do Gemini od Googlu s vaším kľúčo
 XgramTrGoogle	Prekladač Google
 XgramTrKey	Kľúč API
 XgramTrKeyNone	Nenastavený
+XgramTrList	Prekladať zoznam chatov
+XgramTrListSub	Posledná správa v chatoch, ktoré sa prekladajú
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Model
 XgramTrNeedsKey	pridajte svoj kľúč API v časti Nastavenia › Jazyk a preklad › Preklad
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Odosielanie súborov
 XgramUploadFiles	%1$d {1|súbor|súbory|súborov} · %2$s
 XgramUploadSizes	%1$s z %2$s
 XgramUploadTitle	Odosielajú sa súbory…
+XgramUrduHeader	Urdčina
+XgramUrduInfo	Prevod prebieha vo vašom telefóne, nič sa nikam neposiela. Previesť sa dajú aj správy, ktoré čítate: podržte správu a klepnite na „V inej abecede“.
+XgramUrduNothing	Tento text sa nedá previesť do inej abecedy
+XgramUrduOther	V inej abecede
+XgramUrduRomanTitle	Urdčina latinkou
+XgramUrduToRoman	Z urdského písma do latinky
+XgramUrduToRomanSub	Napíšte کیا حال ہے a klepnite na Kya haal hai nad poľom správy
+XgramUrduToUrdu	Z latinky do urdského písma
+XgramUrduToUrduSub	Napíšte kya haal hai a klepnite na کیا حال ہے nad poľom správy
 XgramVideoAllowCamera	Povoliť prístup ku kamere
 XgramVideoAllowCameraText	Ak chcete zapnúť video, povoľte XGramu v Nastaveniach používať kameru.
 XgramVideoAnswerWith	Prijať s videom
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Správa po odoslaní niekoľko sekúnd počká, takže 
 XgramWhatsNew	Čo je nové
 XgramWhatsNewIntro	Väčšina riadkov otvorí danú funkciu. Všetko, čo XGram dokáže, je v časti Spoznajte XGram.
 XgramWhatsNewOutro	Tento zoznam nájdete znova v Nastaveniach v časti O aplikácii.
+XgramWidgetLocked	Uzamknutie kódom tu skrýva vaše chaty
+XgramWidgetLogin	Najprv sa prihláste do XGramu
+XgramWidgetNoPinned	Pripnite si v XGrame chat a zobrazí sa tu
+XgramWidgetNoUnread	Všetko prečítané
+XgramWidgetPinned	Pripnuté chaty
+XgramWidgetPinnedInfo	Pripnuté chaty na jedno klepnutie
+XgramWidgetUnread	Neprečítané chaty
+XgramWidgetUnreadInfo	Kto vám napísal, aj s poslednou správou
+XgramWidgets	Widgety na ploche
+XgramWidgetsByHand	Podržte prázdne miesto na ploche, klepnite na Widgety (Miniaplikácie) a nájdite XGram
+XgramWidgetsInfo	Skryté chaty sa vo widgete nikdy neukážu a pohľad naň nič neoznačí ako prečítané. Ak používate uzamknutie kódom, chaty sa zobrazia, iba keď ich toto uzamknutie povoľuje aj v oznámeniach.
+XgramWidgetsSub	Neprečítané alebo pripnuté chaty na ploche telefónu
 XgramWnAccounts	Účty v pohybe
 XgramWnAccountsText	Fotka, na ktorú klepnete, sa rozrastie do zoznamu chatov daného účtu.
 XgramWnAttach	Nové menu príloh

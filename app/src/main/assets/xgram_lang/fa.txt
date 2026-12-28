@@ -1915,6 +1915,7 @@ XgramHeaderMusic	موسیقی
 XgramHeaderNavigation	پیمایش
 XgramHeaderOnlineStatus	وضعیت آنلاین
 XgramHeaderPeople	افراد
+XgramHeaderPictures	عکس‌ها
 XgramHeaderPlayback	پخش
 XgramHeaderProfiles	نمایه‌ها
 XgramHeaderReading	خواندن
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	این پیام‌ها را نمی‌توان به‌ص�
 XgramMsgImageSave	ذخیره
 XgramMsgImageSend	ارسال به گفتگو
 XgramMsgImageTitle	پیام‌ها به‌صورت تصویر
+XgramMusicLinks	لینک‌های YouTube Music
+XgramMusicLinksAlways	انتخاب همیشگی…
+XgramMusicLinksAsk	هر بار بپرس
+XgramMusicLinksBrowser	باز کردن در مرورگر
+XgramMusicLinksHere	پخش همین‌جا
+XgramMusicLinksInfo	کاری که با ضربه روی لینک YouTube Music انجام می‌شود
 XgramMuteFor	بی‌صدا به مدت %1$s
 XgramMuteForever	بی‌صدا برای همیشه
 XgramMuteTopic	بی‌صدا کردن
@@ -2724,6 +2731,11 @@ XgramPhotosHd	ارسال عکس‌ها به‌صورت HD
 XgramPhotosHdSub	تا ۲۵۶۰ پیکسل به‌جای ۱۲۸۰: واضح‌تر، با حجم حدود سه برابر
 XgramPickCount	انتخاب‌شده: %1$s. نمایش آن‌ها
 XgramPickThis	ارسال این یکی
+XgramPictureText	پیدا کردن متن در عکس‌ها
+XgramPictureTextCopy	متن داخل عکس
+XgramPictureTextInfo	عکس‌ها روی گوشی شما خوانده می‌شوند و همان‌جا می‌مانند: عکس‌های روی صفحه و آخرین عکس‌های گفتگویی که در آن جستجو می‌کنید، اگر دانلود شده باشند. فقط حروف لاتین خوانده می‌شود، نه فارسی، عربی یا اردو.
+XgramPictureTextNone	در این عکس متنی برای خواندن نیست
+XgramPictureTextSub	جستجو در گفتگو، نوشته‌های داخل عکس‌ها را هم پیدا می‌کند
 XgramPicturesAdd	افزودن به پیام
 XgramPicturesMore	افزودن عکس یا ویدیوی بیشتر
 XgramPicturesPhoto	عکس %1$s از %2$s. برای ویرایش ضربه بزنید، برای جابه‌جایی نگه دارید.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	جای نمایش واکنش‌های سریع هنگام �
 XgramReactionBarOff	خاموش
 XgramReactionBarPopupInfo	در منوی بازشو، واکنش‌های سریع بالای پیام دیده می‌شوند. با «خاموش»، اینکه چه کسی واکنش داده و چه کسی دیده در انتهای منو می‌ماند.
 XgramReactionBarTop	بالا
+XgramReadAloud	خواندن با صدای بلند
+XgramReadAloudFailed	صدای گوشی پاسخی نداد
+XgramReadAloudNoVoice	گوشی شما صدایی برای زبان %s ندارد. می‌توانید آن را در تنظیمات گوشی، بخش «تبدیل متن به گفتار»، اضافه کنید
+XgramReadAloudSetting	خواندن پیام‌ها با صدای بلند
+XgramReadAloudSettingSub	پیامی را نگه دارید و روی «خواندن با صدای بلند» ضربه بزنید تا گوشی آن را برایتان بخواند
+XgramReadAloudStop	توقف خواندن
 XgramReadDateHidden	پنهان بر اساس تنظیمات حریم خصوصی
 XgramReadDateTooOld	نامعلوم: خیلی وقت پیش ارسال شده
 XgramReadDateUnknown	نامعلوم
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	قالب‌بندی|پررنگ|بولد|markdown
 XgramSearchKwMaterialYou	رنگ‌ها|رنگ پویا|monet|رنگ کاغذدیواری
 XgramSearchKwMedia	رسانه|عکس|ویدیو|فیلم|gif|گیف|پخش خودکار|موسیقی|صدا
 XgramSearchKwMenuStyle	منو|منوها|بازشو|پاپ‌آپ|منوی زمینه|فشرده|شناور|برگه|نگه داشتن|گزینه‌ها
+XgramSearchKwMusicLinks	موسیقی, آهنگ, موزیک, یوتیوب موزیک, YouTube Music, OneMusic, پخش‌کننده, پلیر, باز کردن با, لینک
 XgramSearchKwMute	بی‌صدا|باصدا|میوت|روشن|خاموش
 XgramSearchKwNavBar	زبانه‌ها|تب|نوار پایین|نوار پیمایش|نوار ابزار|پیمایش
 XgramSearchKwNavScroll	پیمایش|اسکرول|کوچک شدن|جمع شدن|پنهان شدن هنگام پیمایش|فشرده
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	رمز قفل|پین|قفل برنامه|رمز عبور|�
 XgramSearchKwPayments	پرداخت|کارت‌ها|ارسال کالا|ربات‌ها
 XgramSearchKwPeek	نگاه سریع|نگه داشتن
 XgramSearchKwPhone	تلفن|شماره|موبایل|سیم‌کارت
+XgramSearchKwPictureText	‏OCR, متن در عکس, نوشتهٔ عکس, اسکن, رسید, فاکتور, خواندن, جستجوی عکس, تشخیص متن
 XgramSearchKwPower	ذخیره باتری|باتری|انرژی|عملکرد|پویانمایی|کم‌مصرف|روان
 XgramSearchKwPrivacyRule	حریم خصوصی|چه کسی|استثناها|همیشه اجازه|هرگز اجازه|همه|هیچ‌کس|مخاطبین من
 XgramSearchKwProfile	نمایه|پروفایل|نام|نام خانوادگی|عکس|آواتار
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	پروکسی|پراکسی|socks|mtproto|vpn|فیلترشکن|
 XgramSearchKwPush	‏fcm|firebase|push|پوش
 XgramSearchKwQuickResults	ماشین حساب|محاسبه|ریاضی|جمع|تبدیل واحد|واحدها|مایل|ارز|نرخ ارز|دلار|منطقه زمانی
 XgramSearchKwReactions	واکنش|واکنش‌ها|ری‌اکشن|واکنش سریع|قلب|لایک
+XgramSearchKwReadAloud	خواندن با صدای بلند, بلندخوانی, گوش دادن, شنیدن, صدا, متن به گفتار, متن به صدا, گوینده, TTS
 XgramSearchKwRtl	‏rtl|راست‌به‌چپ|جهت|فارسی|عربی|عبری
 XgramSearchKwScreenshot	اسکرین‌شات|نماگرفت|ضبط صفحه|محتوای محافظت‌شده|ذخیره محدود
 XgramSearchKwSecret	گفتگوی محرمانه|سکرت چت|رمزگذاری‌شده|سرتاسری|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	رسانه‌های اشتراکی
 XgramSearchKwShortMenus	منو|منوها|کوتاه|بلند|فشرده|جمع کردن|بیشتر|آیکون‌ها|دکمه‌ها|گزینه‌ها
 XgramSearchKwSizeLimit	حد اندازه|محدودیت|فایل‌های بزرگ
 XgramSearchKwSizeUnit	‏mb|mib|بایت|مگابایت
+XgramSearchKwSkipSilence	رد شدن از سکوت, سکوت, مکث, وقفه, فاصله, سریع‌تر, پیام صوتی, ویس
 XgramSearchKwSnow	برف|دانه برف|زمستان|کریسمس|بابانوئل|کلاه جشن|آتش‌بازی|سال نو|تعطیلات|جشن
 XgramSearchKwSource	گیت‌هاب|github|متن‌باز|کد|منبع|سورس
+XgramSearchKwSpeechTiny	آفلاین, بدون اینترنت, TinyASR, روی همین گوشی, زبان‌ها, دانلود, تبدیل به متن, پیاده کردن صدا, اردو, خصوصی
 XgramSearchKwSpeed	سرعت|سریع‌تر
 XgramSearchKwStickers	استیکر|استیکرها|بسته استیکر|برچسب|gif|گیف|متحرک
 XgramSearchKwStorage	حافظه|فضا|کش|حافظه نهان|پاک کردن|دیسک|آزاد کردن|فایل‌ها
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	سبک ترجمه|در پیام|بازشو
 XgramSearchKwTwoPane	تبلت|تاشو|فولد|تقسیم|دو بخش|ریل
 XgramSearchKwUnsend	لغو ارسال|پس گرفتن|بازپس‌گیری|واگرد
 XgramSearchKwUpdateChannel	بتا|آزمایشی|ci|کانال به‌روزرسانی
+XgramSearchKwUrdu	اردو, اردوی لاتین, رومن اردو, Roman Urdu, فینگلیش, نویسه‌گردانی, خط, حروف, هندی, صفحه‌کلید, کیبورد
 XgramSearchKwUsername	نام کاربری|یوزرنیم|@|آیدی|لینک|t.me
 XgramSearchKwVersion	نسخه|بیلد|درباره|به‌روزرسانی|آپدیت|تغییرات
 XgramSearchKwWallpaper	کاغذدیواری|والپیپر|پس‌زمینه|تصویر زمینه
 XgramSearchKwWebsites	وب‌سایت‌ها|ربات‌ها|ورود
+XgramSearchKwWidgets	ویجت, ابزارک, ابزاره, صفحهٔ اصلی, لانچر, خوانده‌نشده, سنجاق‌شده, علاقه‌مندی‌ها, widget
 XgramSearchKwXDrive	پیام‌های ذخیره‌شده|سیو مسیج|درایو|فضای ابری|پوشه‌ها|فایل‌ها|حافظه|سازمان‌دهی
 XgramSearchKwXgram	‏xgram|ایکس‌گرام|مود|اضافه|قابلیت‌ها
 XgramSearchNightModeToggle	روشن یا خاموش کردن حالت شب
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	ارسال ویدیوی بی‌صدا به‌صورت GIF
 XgramSilentVideoGifSub	ویدیوهای کوتاه بدون صدا به‌صورت GIF ارسال می‌شوند. وقتی خاموش باشد، به‌صورت ویدیو ارسال می‌شوند. ویدیویی که پیش از ارسال بی‌صدا کنید همیشه GIF است.
 XgramSimilarChannels	کانال‌های مشابه
 XgramSimilarClose	بستن کانال‌های مشابه
+XgramSkipSilence	رد شدن از سکوت
+XgramSkipSilenceSub	پیام‌های صوتی از روی مکث‌ها رد می‌شوند
 XgramSnow	برف
 XgramSnowInfo	تا وقتی «کاهش حرکت» یا ذخیرهٔ باتری گوشی روشن باشد، برف متوقف است.
 XgramSnowSub	بالای فهرست گفتگوها و منوی کناری. ۱ ژانویه آتش‌بازی
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	حذف کلید
 XgramSpeechGeminiRemoveInfo	کلید API شما برای Gemini از XGram حذف شود؟ «سازمان‌دهی با هوش مصنوعی» در XDrive هم از همین کلید استفاده می‌کند.
 XgramSpeechGeminiTooLong	این پیام صوتی برای Gemini بیش از حد طولانی است
 XgramSpeechHeaderEngine	موتور
+XgramSpeechLanguages	زبان‌های آفلاین
+XgramSpeechLanguagesInfo	زبان‌هایی را انتخاب کنید که به آن‌ها برایتان پیام صوتی می‌فرستند. اگر چند زبان باشد، XGram از روی صدا تشخیص می‌دهد کدام است. هرچه زبان‌ها کمتر باشند، اشتباه هم کمتر است. دانلودها از huggingface.co می‌آیند، جایی که Telegram آن‌ها را منتشر می‌کند.
+XgramSpeechLanguagesNone	هنوز هیچ‌کدام
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	سریع و دقیق
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	سریع‌ترین
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	دقیق‌ترین و کندتر. باید در پروژهٔ Google کلیدتان صورت‌حساب فعال باشد: Pro سهمیهٔ رایگان ندارد
+XgramSpeechPackFailed	دانلود نشد. برای تلاش دوباره ضربه بزنید
+XgramSpeechPackHere	روی همین گوشی، %s
+XgramSpeechPackLoading	در حال دانلود، %s%%
+XgramSpeechPackSize	حجم دانلود: %s
 XgramSpeechPhone	این گوشی
 XgramSpeechPhoneInfo	رایگان و نامحدود، روی همین گوشی. دقت کمتری دارد و بعضی گوشی‌ها نمی‌توانند.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	سریع‌ترین. بدون پریمیوم، Telegram فقط هفته‌ای چند بار رایگان می‌دهد.
+XgramSpeechTiny	آفلاین (TinyASR)
+XgramSpeechTinyInfo	روی همین گوشی با TinyASR، مدل گفتار خود Telegram. رایگان و نامحدود است و هیچ پیام صوتی از گوشی بیرون نمی‌رود. حجم دانلود هر زبان ۳۰ تا ۴۰ مگابایت است.
+XgramSpeechTinyMissing	این گوشی TinyASR را اجرا نمی‌کند
+XgramSpeechTinyNoLanguage	اول یک زبان انتخاب کنید: تنظیمات › گفتگوها و پیام‌ها › تبدیل صدا به متن › زبان‌های آفلاین
+XgramSpeechTinyOff	برنامه روی این گوشی دو بار به‌خاطر TinyASR بسته شد، برای همین TinyASR متوقف شد. اگر می‌خواهید دوباره امتحانش کنید، آن را در «تبدیل صدا به متن» انتخاب کنید
+XgramSpeechTinyWait	این زبان هنوز در حال دانلود است
 XgramSpeechTitle	تبدیل صدا به متن
 XgramSpoilerNoBlur	اسپویلر بدون محو شدن
 XgramSpoilerNoBlurSub	عکس‌ها و ویدیوهای زیر اسپویلر به‌جای محو، کم‌نور و با ذره‌های درخشان دیده می‌شوند. مثل همیشه برای آشکار شدن ضربه بزنید.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	متن پیام با کلید API شما به Gemini از Goog
 XgramTrGoogle	Google Translate
 XgramTrKey	کلید API
 XgramTrKeyNone	تنظیم نشده
+XgramTrList	ترجمهٔ فهرست گفتگوها
+XgramTrListSub	آخرین پیام گفتگوهایی که ترجمه می‌شوند
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	مدل
 XgramTrNeedsKey	کلید API خود را در «تنظیمات › زبان و ترجمه › ترجمه» اضافه کنید
@@ -4602,6 +4644,15 @@ XgramUploadChannel	ارسال فایل‌ها
 XgramUploadFiles	%1$d فایل · %2$s
 XgramUploadSizes	‏%1$s از %2$s
 XgramUploadTitle	در حال ارسال فایل‌ها…
+XgramUrduHeader	اردو
+XgramUrduInfo	روی گوشی خودتان انجام می‌شود و چیزی به جایی فرستاده نمی‌شود. پیام‌هایی را که می‌خوانید هم می‌توانید تبدیل کنید: پیام را نگه دارید و روی «با حروف دیگر» ضربه بزنید.
+XgramUrduNothing	این متن را نمی‌شود با حروف دیگر نوشت
+XgramUrduOther	با حروف دیگر
+XgramUrduRomanTitle	اردوی لاتین
+XgramUrduToRoman	اردو به اردوی لاتین
+XgramUrduToRomanSub	بنویسید «کیا حال ہے»، بعد بالای کادر پیام روی Kya haal hai ضربه بزنید
+XgramUrduToUrdu	اردوی لاتین به اردو
+XgramUrduToUrduSub	بنویسید kya haal hai، بعد بالای کادر پیام روی «کیا حال ہے» ضربه بزنید
 XgramVideoAllowCamera	اجازهٔ دسترسی به دوربین
 XgramVideoAllowCameraText	برای روشن کردن ویدیو، در تنظیمات به XGram اجازهٔ استفاده از دوربین بدهید.
 XgramVideoAnswerWith	پاسخ با ویدیو
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	پیام پس از «ارسال» چند ثانیه م�
 XgramWhatsNew	تازه‌ها
 XgramWhatsNewIntro	بیشتر ردیف‌ها قابلیت را باز می‌کنند. هر کاری که XGram می‌تواند بکند در «آشنایی با XGram» است.
 XgramWhatsNewOutro	این فهرست را دوباره در تنظیمات، زیر «درباره» پیدا می‌کنید.
+XgramWidgetLocked	قفل با رمز، گفتگوهایتان را اینجا پنهان می‌کند
+XgramWidgetLogin	اول وارد XGram شوید
+XgramWidgetNoPinned	گفتگویی را در XGram سنجاق کنید تا اینجا دیده شود
+XgramWidgetNoUnread	همه خوانده شده‌اند
+XgramWidgetPinned	گفتگوهای سنجاق‌شده
+XgramWidgetPinnedInfo	گفتگوهایی که سنجاق کرده‌اید، با یک ضربه
+XgramWidgetUnread	گفتگوهای خوانده‌نشده
+XgramWidgetUnreadInfo	چه کسی به شما پیام داده، همراه با آخرین پیام
+XgramWidgets	ویجت‌های صفحهٔ اصلی
+XgramWidgetsByHand	جای خالی صفحهٔ اصلی را نگه دارید، روی «ویجت‌ها» یا «ابزارک‌ها» ضربه بزنید و XGram را پیدا کنید
+XgramWidgetsInfo	گفتگوهای پنهان هیچ‌وقت در ویجت دیده نمی‌شوند و با نگاه کردن به ویجت چیزی خوانده‌شده به حساب نمی‌آید. اگر قفل با رمز روشن باشد، گفتگوها فقط وقتی دیده می‌شوند که قفل نمایششان را در اعلان‌ها هم مجاز کرده باشد.
+XgramWidgetsSub	گفتگوهای خوانده‌نشده یا سنجاق‌شده در صفحهٔ اصلی گوشی
 XgramWnAccounts	حساب‌ها در حرکت
 XgramWnAccountsText	عکسی که رویش ضربه می‌زنید بزرگ می‌شود و به فهرست گفتگوهایش تبدیل می‌شود.
 XgramWnAttach	منوی پیوست جدید

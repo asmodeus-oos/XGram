@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Musiikki
 XgramHeaderNavigation	Navigointi
 XgramHeaderOnlineStatus	Paikallaolo
 XgramHeaderPeople	Henkilöt
+XgramHeaderPictures	Kuvat
 XgramHeaderPlayback	Toisto
 XgramHeaderProfiles	Profiilit
 XgramHeaderReading	Lukeminen
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Näitä viestejä ei voi jakaa kuvana
 XgramMsgImageSave	Tallenna
 XgramMsgImageSend	Lähetä keskusteluun
 XgramMsgImageTitle	Viestit kuvana
+XgramMusicLinks	YouTube Music -linkit
+XgramMusicLinksAlways	Tee aina samoin…
+XgramMusicLinksAsk	Kysy joka kerta
+XgramMusicLinksBrowser	Avaa selaimessa
+XgramMusicLinksHere	Toista tässä
+XgramMusicLinksInfo	Mitä tapahtuu, kun napautat YouTube Music -linkkiä
 XgramMuteFor	Mykistä: %1$s
 XgramMuteForever	Mykistä pysyvästi
 XgramMuteTopic	Mykistä
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Lähetä kuvat HD-laadulla
 XgramPhotosHdSub	Jopa 2560 px eikä vain 1280: terävämpiä, noin kolme kertaa suurempia
 XgramPickCount	Valittu: %1$s. Näytä ne
 XgramPickThis	Lähetä tämä
+XgramPictureText	Etsi tekstiä kuvista
+XgramPictureTextCopy	Kuvan teksti
+XgramPictureTextInfo	Kuvat luetaan puhelimessasi, eivätkä ne lähde siitä: näytölläsi olevat sekä viimeisimmät siitä keskustelusta, josta etsit, jos ne on ladattu. XGram lukee latinalaisia kirjaimia, ei urdua eikä arabiaa.
+XgramPictureTextNone	Tässä kuvassa ei ole luettavaa tekstiä
+XgramPictureTextSub	Keskustelun haku löytää sanat myös kuvien sisältä
 XgramPicturesAdd	Lisää viestiin
 XgramPicturesMore	Lisää kuvia tai videoita
 XgramPicturesPhoto	Kuva %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä painettuna.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Missä pikareaktiot näkyvät, kun pidät viestiä painettu
 XgramReactionBarOff	Pois
 XgramReactionBarPopupInfo	Ponnahdusvalikossa pikareaktiot näkyvät viestin yläpuolella. Kun valittuna on Pois, reagoineet ja katsoneet näkyvät yhä valikon lopussa.
 XgramReactionBarTop	Ylhäällä
+XgramReadAloud	Lue ääneen
+XgramReadAloudFailed	Puhelimesi ääni ei vastannut
+XgramReadAloudNoVoice	Puhelimessasi ei ole ääntä tälle kielelle: %s. Voit lisätä sen puhelimen asetuksissa kohdassa Tekstistä puheeksi
+XgramReadAloudSetting	Lue viestit ääneen
+XgramReadAloudSettingSub	Pidä viestiä painettuna ja napauta Lue ääneen: puhelimesi ääni lukee sen
+XgramReadAloudStop	Lopeta lukeminen
 XgramReadDateHidden	Piilotettu yksityisyysasetuksilla
 XgramReadDateTooOld	Tuntematon: lähetetty liian kauan sitten
 XgramReadDateUnknown	Tuntematon
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	muotoilu|lihavointi|markdown
 XgramSearchKwMaterialYou	värit|dynaaminen väri|monet|taustakuvan värit
 XgramSearchKwMedia	media|kuva|video|gif|automaattinen toisto|musiikki|ääni
 XgramSearchKwMenuStyle	valikko, valikot, ponnahdusvalikko, ponnahdusikkuna, tiivis, alavalikko, pitkä painallus, kohdat
+XgramSearchKwMusicLinks	musiikki, kappale, biisi, YouTube Music, OneMusic, soitin, avaa sovelluksessa, linkki
 XgramSearchKwMute	mykistä|poista mykistys|päälle|pois
 XgramSearchKwNavBar	välilehdet|alapalkki|navigointipalkki|työkalupalkki|navigointi
 XgramSearchKwNavScroll	vieritys|vieritä|pienennä|kutista|tiivistä|piilota vieritettäessä|tiivis
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	pääsykoodi|pin|sovelluslukitus|lukituskoodi|sormenjälki
 XgramSearchKwPayments	maksut|kortit|toimitus|botit
 XgramSearchKwPeek	kurkista|esikatselu|pitkä painallus
 XgramSearchKwPhone	puhelin|numero|puhelinnumero|sim
+XgramSearchKwPictureText	OCR, tekstintunnistus, teksti kuvissa, skannaa, kuitti, lue, etsi kuvista, tunnista
 XgramSearchKwPower	virransäästö|akku|energia|suorituskyky|animaatiot|vähävirtainen|sujuvuus
 XgramSearchKwPrivacyRule	yksityisyys|kuka voi|poikkeukset|salli aina|älä koskaan salli|jaa aina|älä koskaan jaa|kaikki|ei kukaan|yhteystietoni
 XgramSearchKwProfile	profiili|nimi|etunimi|sukunimi|kuva|profiilikuva|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	välityspalvelin|proxy|socks|mtproto|vpn|sensuuri|yhteys
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksiköt|mailit|valuutta|valuuttakurssi|aikavyöhyke
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
+XgramSearchKwReadAloud	lue ääneen, kuuntele, ääni, tekstistä puheeksi, puhesynteesi, TTS, puhe
 XgramSearchKwRtl	rtl|suunta|arabia|heprea|oikealta vasemmalle
 XgramSearchKwScreenshot	kuvakaappaus|näytön tallennus|näyttökuva|suojattu sisältö|tallennus estetty
 XgramSearchKwSecret	salaiset keskustelut|salattu|päästä päähän|salaus|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	jaettu media
 XgramSearchKwShortMenus	valikko, valikot, lyhyt, pitkä, tiivis, lisää, kuvakkeet, painikkeet, kohdat
 XgramSearchKwSizeLimit	kokoraja|raja|suuret tiedostot
 XgramSearchKwSizeUnit	mt|mb|mib|tavut
+XgramSearchKwSkipSilence	ohita hiljaisuus, hiljaisuus, tauko, hiljainen kohta, nopeammin, ääniviesti
 XgramSearchKwSnow	lumi|lumihiutaleet|talvi|joulu|tonttulakki|joulupukki|juhlahattu|ilotulitus|uusivuosi|juhla|juhlapyhät
 XgramSearchKwSource	github|avoin lähdekoodi|koodi|lähdekoodi
+XgramSearchKwSpeechTiny	offline, ilman nettiä, TinyASR, tässä puhelimessa, kielet, lataa, litteroi, urdu, yksityinen
 XgramSearchKwSpeed	nopeus|nopeammin
 XgramSearchKwStickers	tarrat|tarrapaketit|gif|animoidut|stickerit
 XgramSearchKwStorage	tallennustila|välimuisti|tila|tyhjennä|siivoa|muisti|levy|vapauta tilaa|tiedostot
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	käännöksen tyyli|viestissä|ponnahdusikkuna
 XgramSearchKwTwoPane	tabletti|taittuva|taitettava|jaettu|kaksiosainen|kaksi osaa|sivupalkki
 XgramSearchKwUnsend	kumoa lähetys, peru lähetys, ota takaisin, kumoa, peruuta
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanava|testi
+XgramSearchKwUrdu	urdu, latinisoitu urdu, roman urdu, translitterointi, kirjaimet, kirjoitusjärjestelmä, hindi, näppäimistö
 XgramSearchKwUsername	käyttäjänimi|@|tunnus|linkki|t.me
 XgramSearchKwVersion	versio|koontiversio|tietoja|päivitys|muutosloki
 XgramSearchKwWallpaper	taustakuva|tausta
 XgramSearchKwWebsites	sivustot|verkkosivustot|botit|kirjautuminen
+XgramSearchKwWidgets	widget, pienoisohjelma, aloitusnäyttö, kotinäyttö, launcher, lukemattomat, kiinnitetyt, suosikit
 XgramSearchKwXDrive	tallennetut viestit|levy|pilvi|kansiot|tiedostot|tallennustila|järjestä|drive
 XgramSearchKwXgram	xgram|modi|lisäominaisuudet|ominaisuudet
 XgramSearchNightModeToggle	Yötila päälle tai pois
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Lähetä äänettömät videot GIF-kuvina
 XgramSilentVideoGifSub	Lyhyet äänettömät videot lähetetään GIF-kuvina. Kun tämä on pois päältä, ne lähetetään videoina. Ennen lähetystä mykistämäsi video on aina GIF-kuva.
 XgramSimilarChannels	Samankaltaiset kanavat
 XgramSimilarClose	Sulje samankaltaiset kanavat
+XgramSkipSilence	Ohita hiljaisuus
+XgramSkipSilenceSub	Ääniviestit hyppäävät taukojen yli
 XgramSnow	Lumisade
 XgramSnowInfo	Lumisade pysähtyy, kun Vähennä liikettä tai puhelimesi virransäästö on päällä.
 XgramSnowSub	Keskustelulistan ja sivuvalikon yläreunassa. Ilotulitusta 1. tammikuuta
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Poista avain
 XgramSpeechGeminiRemoveInfo	Poistetaanko Gemini API -avaimesi XGramista? XDriven Järjestä tekoälyllä käyttää samaa avainta.
 XgramSpeechGeminiTooLong	Tämä ääniviesti on liian pitkä Geminille
 XgramSpeechHeaderEngine	Puheentunnistus
+XgramSpeechLanguages	Offline-kielet
+XgramSpeechLanguagesInfo	Valitse kielet, joilla sinulle lähetetään ääniviestejä. Jos kieliä on useita, XGram kuuntelee, mikä niistä on kyseessä. Mitä vähemmän kieliä, sitä vähemmän virheitä. Lataukset tulevat osoitteesta huggingface.co, jossa Telegram julkaisee ne.
+XgramSpeechLanguagesNone	Ei vielä yhtään
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Nopea ja tarkka
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Nopein
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Tarkin ja hitaampi. Vaatii laskutuksen avaimesi Google-projektissa: Pro-mallilla ei ole ilmaista kiintiötä
+XgramSpeechPackFailed	Lataus epäonnistui. Yritä uudelleen napauttamalla
+XgramSpeechPackHere	Tässä puhelimessa, %s
+XgramSpeechPackLoading	Ladataan, %s %%
+XgramSpeechPackSize	Ladattavaa %s
 XgramSpeechPhone	Tämä puhelin
 XgramSpeechPhoneInfo	Ilmainen ja rajaton, tässä puhelimessa. Epätarkempi, eivätkä kaikki puhelimet pysty siihen.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Nopein. Ilman Premiumia Telegram antaa vain muutaman ilmaisen kerran viikossa.
+XgramSpeechTiny	Offline (TinyASR)
+XgramSpeechTinyInfo	Tässä puhelimessa TinyASR:llä, Telegramin omalla puhemallilla. Ilmainen ja rajaton, eikä yksikään ääniviesti lähde puhelimesta. Jokainen kieli on 30–40 Mt:n lataus.
+XgramSpeechTinyMissing	TinyASR ei toimi tässä puhelimessa
+XgramSpeechTinyNoLanguage	Valitse ensin kieli: Asetukset › Keskustelut ja viestit › Puhe tekstiksi › Offline-kielet
+XgramSpeechTinyOff	TinyASR sulki sovelluksen kahdesti tässä puhelimessa, joten se pysäytettiin. Jos haluat yrittää uudelleen, valitse se taas kohdassa Puhe tekstiksi
+XgramSpeechTinyWait	Kieltä ladataan vielä
 XgramSpeechTitle	Puhe tekstiksi
 XgramSpoilerNoBlur	Spoilerit ilman sumennusta
 XgramSpoilerNoBlurSub	Spoilerin alla olevat kuvat ja videot näkyvät himmennettyinä ja kimalteen kanssa eivätkä sumennettuina. Paljasta ne napauttamalla kuten ennenkin.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Viestin teksti lähetetään Googlen Geminille API-avaimellasi
 XgramTrGoogle	Google Kääntäjä
 XgramTrKey	API-avain
 XgramTrKeyNone	Ei asetettu
+XgramTrList	Käännä keskustelulista
+XgramTrListSub	Viimeisin viesti niistä keskusteluista, joita käännetään
 XgramTrMicrosoft	Microsoft-kääntäjä
 XgramTrModel	Malli
 XgramTrNeedsKey	lisää API-avaimesi kohdassa Asetukset › Kieli ja kääntäminen › Kääntäminen
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Tiedostojen lähetys
 XgramUploadFiles	%1$d {1|tiedosto|tiedostoa} · %2$s
 XgramUploadSizes	%1$s/%2$s
 XgramUploadTitle	Lähetetään tiedostoja…
+XgramUrduHeader	Urdu
+XgramUrduInfo	Kaikki tapahtuu puhelimessasi, mitään ei lähetetä minnekään. Myös lukemasi viestit voi muuntaa: pidä viestiä painettuna ja napauta Toisilla kirjaimilla.
+XgramUrduNothing	Tätä tekstiä ei voi muuntaa toisille kirjaimille
+XgramUrduOther	Toisilla kirjaimilla
+XgramUrduRomanTitle	Latinisoitu urdu
+XgramUrduToRoman	Urdu latinisoiduksi urduksi
+XgramUrduToRomanSub	Kirjoita کیا حال ہے ja napauta sitten viestikentän yläpuolelta Kya haal hai
+XgramUrduToUrdu	Latinisoitu urdu urduksi
+XgramUrduToUrduSub	Kirjoita kya haal hai ja napauta sitten viestikentän yläpuolelta کیا حال ہے
 XgramVideoAllowCamera	Salli kameran käyttö
 XgramVideoAllowCameraText	Jos haluat käyttää videota, salli XGramin käyttää kameraa Asetuksissa.
 XgramVideoAnswerWith	Vastaa videolla
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Viesti odottaa muutaman sekunnin lähettämisen jälkee
 XgramWhatsNew	Uutuudet
 XgramWhatsNewIntro	Useimmat rivit avaavat ominaisuuden. Kaikki, mihin XGram pystyy, on kohdassa Tutustu XGramiin.
 XgramWhatsNewOutro	Löydät tämän luettelon myöhemmin Asetuksista kohdasta Tietoja.
+XgramWidgetLocked	Pääsykoodilukitus piilottaa keskustelusi tästä
+XgramWidgetLogin	Kirjaudu ensin XGramiin
+XgramWidgetNoPinned	Kiinnitä keskustelu XGramissa, niin se näkyy tässä
+XgramWidgetNoUnread	Kaikki luettu
+XgramWidgetPinned	Kiinnitetyt keskustelut
+XgramWidgetPinnedInfo	Kiinnittämäsi keskustelut yhden napautuksen päässä
+XgramWidgetUnread	Lukemattomat keskustelut
+XgramWidgetUnreadInfo	Sinulle kirjoittaneet ja viimeisin viesti
+XgramWidgets	Aloitusnäytön widgetit
+XgramWidgetsByHand	Pidä aloitusnäytön tyhjää kohtaa painettuna, napauta Widgetit ja etsi XGram
+XgramWidgetsInfo	Piilotetut keskustelut eivät koskaan näy widgetissä, eikä widgetin katsominen merkitse mitään luetuksi. Jos pääsykoodilukitus on käytössä, keskustelut näkyvät vain, jos lukitus sallii ne myös ilmoituksissa.
+XgramWidgetsSub	Lukemattomat tai kiinnitetyt keskustelut puhelimesi aloitusnäytöllä
 XgramWnAccounts	Tilit liikkeessä
 XgramWnAccountsText	Napauttamasi kuva kasvaa tilin keskustelulistaksi.
 XgramWnAttach	Uusi liitevalikko

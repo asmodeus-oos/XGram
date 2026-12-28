@@ -1915,6 +1915,7 @@ XgramHeaderMusic	מוזיקה
 XgramHeaderNavigation	ניווט
 XgramHeaderOnlineStatus	סטטוס החיבור
 XgramHeaderPeople	אנשים
+XgramHeaderPictures	תמונות
 XgramHeaderPlayback	הפעלה
 XgramHeaderProfiles	פרופילים
 XgramHeaderReading	קריאה
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	לא ניתן לשתף את ההודעות האלה כת
 XgramMsgImageSave	שמירה
 XgramMsgImageSend	שליחה לצ'אט
 XgramMsgImageTitle	הודעות כתמונה
+XgramMusicLinks	קישורים ל-YouTube Music
+XgramMusicLinksAlways	בחירה קבועה…
+XgramMusicLinksAsk	לשאול בכל פעם
+XgramMusicLinksBrowser	פתיחה בדפדפן
+XgramMusicLinksHere	השמעה כאן
+XgramMusicLinksInfo	מה קורה בהקשה על קישור ל-YouTube Music
 XgramMuteFor	השתקה למשך %1$s
 XgramMuteForever	השתקה לתמיד
 XgramMuteTopic	השתקה
@@ -2724,6 +2731,11 @@ XgramPhotosHd	שליחת תמונות ב-HD
 XgramPhotosHdSub	עד 2560 פיקסלים במקום 1280: חדות יותר, וגדולות בערך פי שלושה
 XgramPickCount	נבחרו: %1$s. הצגה
 XgramPickThis	בחירת הפריט הזה לשליחה
+XgramPictureText	חיפוש טקסט בתמונות
+XgramPictureTextCopy	הטקסט שבתמונה
+XgramPictureTextInfo	התמונות נקראות בטלפון שלך ונשארות בו: אלה שעל המסך, והאחרונות בצ'אט שבו מחפשים, אם הן כבר ירדו לטלפון. נקראות רק אותיות לטיניות, לא עברית, ערבית או אורדו.
+XgramPictureTextNone	אין בתמונה הזאת טקסט לקריאה
+XgramPictureTextSub	החיפוש בצ'אט מוצא גם מילים שמופיעות בתמונות שלו
 XgramPicturesAdd	הוספה להודעה
 XgramPicturesMore	הוספת עוד תמונות או סרטונים
 XgramPicturesPhoto	תמונה %1$s מתוך %2$s. הקשה לעריכה, לחיצה ארוכה להזזה.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	איפה התגובות המהירות מוצגות בלח�
 XgramReactionBarOff	כבוי
 XgramReactionBarPopupInfo	בתפריט הקופץ התגובות המהירות מוצגות מעל ההודעה. באפשרות "כבוי", מי הגיב ומי צפה נשארים בסוף התפריט.
 XgramReactionBarTop	למעלה
+XgramReadAloud	הקראה
+XgramReadAloudFailed	הקול של הטלפון לא הגיב
+XgramReadAloudNoVoice	אין בטלפון שלך קול עבור %s. אפשר להוסיף אחד בהגדרות הטלפון, תחת "המרת טקסט לדיבור"
+XgramReadAloudSetting	הקראת הודעות
+XgramReadAloudSettingSub	לחיצה ארוכה על הודעה ואז "הקראה", והקול של הטלפון מקריא אותה
+XgramReadAloudStop	עצירת ההקראה
 XgramReadDateHidden	מוסתר לפי הגדרות הפרטיות
 XgramReadDateTooOld	לא ידוע: נשלחה לפני זמן רב מדי
 XgramReadDateUnknown	לא ידוע
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	עיצוב טקסט|מודגש|markdown
 XgramSearchKwMaterialYou	צבעים|צבע דינמי|צבעי הטפט|monet
 XgramSearchKwMedia	מדיה|תמונה|סרטון|הפעלה אוטומטית|מוזיקה|קול|gif
 XgramSearchKwMenuStyle	תפריט, תפריטים, קופץ, חלון קופץ, תפריט הקשר, קומפקטי, צף, חלון תחתון, לחיצה ארוכה, אפשרויות, popup
+XgramSearchKwMusicLinks	מוזיקה, שיר, שירים, יוטיוב מיוזיק, YouTube Music, OneMusic, נגן, פתיחה באמצעות, קישור
 XgramSearchKwMute	השתקה|ביטול השתקה|הפעלה|כיבוי
 XgramSearchKwNavBar	לשוניות|טאבים|סרגל תחתון|סרגל ניווט|ניווט
 XgramSearchKwNavScroll	גלילה|מזעור|כיווץ|קיפול|הסתרה בגלילה|קומפקטי
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	קוד נעילה|קוד גישה|נעילת אפליקצ�
 XgramSearchKwPayments	תשלומים|כרטיסי אשראי|משלוח|בוטים
 XgramSearchKwPeek	הצצה|לחיצה ארוכה
 XgramSearchKwPhone	טלפון|מספר|נייד|סים|sim
+XgramSearchKwPictureText	‏OCR, טקסט בתמונות, סריקה, קבלה, חשבונית, קריאה, חיפוש בתמונות, זיהוי טקסט
 XgramSearchKwPower	חיסכון בסוללה|סוללה|אנרגיה|ביצועים|אנימציות|חלק
 XgramSearchKwPrivacyRule	פרטיות|מי יכול|חריגים|לאפשר תמיד|לא לאפשר|לשתף תמיד|לא לשתף|כולם|אף אחד|אנשי הקשר שלי
 XgramSearchKwProfile	פרופיל|שם|שם פרטי|שם משפחה|תמונה|תמונת פרופיל
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	פרוקסי|צנזורה|חיבור|proxy|socks|mtproto|vpn
 XgramSearchKwPush	‏fcm|firebase|push|התראות
 XgramSearchKwQuickResults	מחשבון|חישוב|מתמטיקה|סכום|המרה|יחידות|מטבע|שער חליפין|אזור זמן|calculator
 XgramSearchKwReactions	תגובות|תגובה מהירה|לב|לייק
+XgramSearchKwReadAloud	הקראה, להקריא, הקראה בקול, האזנה, לשמוע, קול, טקסט לדיבור, דיבור, TTS
 XgramSearchKwRtl	‏rtl|כיוון|ימין לשמאל|ערבית|עברית
 XgramSearchKwScreenshot	צילום מסך|הקלטת מסך|תוכן מוגן|שמירה מוגבלת
 XgramSearchKwSecret	צ'אטים סודיים|מוצפן|הצפנה|מקצה לקצה|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	מדיה משותפת
 XgramSearchKwShortMenus	תפריט, תפריטים, קצר, ארוך, קומפקטי, קיפול, עוד, סמלים, כפתורים, אפשרויות
 XgramSearchKwSizeLimit	מגבלת גודל|מגבלה|קבצים גדולים
 XgramSearchKwSizeUnit	‏mb|mib|בייטים
+XgramSearchKwSkipSilence	דילוג על שקט, שקט, שתיקה, הפסקה, רווח, מהיר יותר, הודעה קולית
 XgramSearchKwSnow	שלג|פתיתי שלג|חורף|חג המולד|סנטה|כובע מסיבה|זיקוקים|שנה חדשה|סילבסטר|חג|חגיגי
 XgramSearchKwSource	קוד פתוח|קוד מקור|קוד|github
+XgramSearchKwSpeechTiny	אופליין, בלי אינטרנט, לא מקוון, TinyASR, בטלפון הזה, שפות, הורדה, תמלול, אורדו, פרטי
 XgramSearchKwSpeed	מהירות|מהיר יותר
 XgramSearchKwStickers	מדבקות|סטיקרים|חבילות מדבקות|מונפש|gif
 XgramSearchKwStorage	אחסון|מטמון|מקום|ניקוי|זיכרון|דיסק|לפנות מקום|קבצים|cache
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	סגנון תרגום|בתוך ההודעה|חלון
 XgramSearchKwTwoPane	טאבלט|מתקפל|fold|פיצול|שתי חלוניות|סרגל צדי
 XgramSearchKwUnsend	ביטול שליחה, לקחת בחזרה, חרטה, מחיקת הודעה שנשלחה, unsend, undo
 XgramSearchKwUpdateChannel	בטא|beta|nightly|ci|ערוץ
+XgramSearchKwUrdu	אורדו, אורדו באותיות לטיניות, Roman Urdu, תעתיק, כתב, אותיות, הינדי, מקלדת
 XgramSearchKwUsername	שם משתמש|@|קישור|t.me
 XgramSearchKwVersion	גרסה|אודות|עדכון|מה חדש|version
 XgramSearchKwWallpaper	טפט|רקע
 XgramSearchKwWebsites	אתרים|בוטים|התחברות
+XgramSearchKwWidgets	ווידג'ט, ווידג'טים, וידג'ט, מסך הבית, לאנצ'ר, לא נקראו, מוצמדים, מועדפים, widget
 XgramSearchKwXDrive	הודעות שמורות|כונן|ענן|תיקיות|קבצים|אחסון|סידור|drive
 XgramSearchKwXgram	‏xgram|מוד|תוספות|תכונות
 XgramSearchNightModeToggle	הפעלה או כיבוי של מצב לילה
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	שליחת סרטונים שקטים כ-GIF
 XgramSilentVideoGifSub	סרטונים קצרים בלי קול נשלחים כ-GIF. כשהאפשרות כבויה, הם נשלחים כסרטונים. סרטון שהושתק לפני השליחה הוא תמיד GIF.
 XgramSimilarChannels	ערוצים דומים
 XgramSimilarClose	סגירת הערוצים הדומים
+XgramSkipSilence	דילוג על שקט
+XgramSkipSilenceSub	הודעות קוליות מדלגות על ההפסקות
 XgramSnow	שלג
 XgramSnowInfo	השלג נעצר כש"הפחתת תנועה" או החיסכון בסוללה של הטלפון פעילים.
 XgramSnowSub	בראש רשימת הצ'אטים ותפריט הצד. זיקוקים ב-1 בינואר
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	הסרת המפתח
 XgramSpeechGeminiRemoveInfo	להסיר את מפתח ה-API ל-Gemini מ-XGram? גם "סידור עם AI" ב-XDrive משתמש באותו מפתח.
 XgramSpeechGeminiTooLong	ההודעה הקולית הזאת ארוכה מדי ל-Gemini
 XgramSpeechHeaderEngine	מנוע
+XgramSpeechLanguages	שפות אופליין
+XgramSpeechLanguagesInfo	יש לבחור את השפות שבהן שולחים לך הודעות קוליות. אם נבחרו כמה, XGram מזהה לפי הקול באיזו שפה מדברים. ככל שיש פחות שפות, יש פחות טעויות. ההורדות מגיעות מ-huggingface.co, שם Telegram מפרסמת אותן.
+XgramSpeechLanguagesNone	עדיין אין
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	מהיר ומדויק
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	הכי מהיר
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	הכי מדויק ואיטי יותר. נדרש חיוב בפרויקט Google של המפתח שלך: ל-Pro אין מכסה בחינם
+XgramSpeechPackFailed	ההורדה נכשלה. אפשר להקיש כדי לנסות שוב
+XgramSpeechPackHere	בטלפון הזה, %s
+XgramSpeechPackLoading	בהורדה, %s%%
+XgramSpeechPackSize	‏%s להורדה
 XgramSpeechPhone	הטלפון הזה
 XgramSpeechPhoneInfo	בחינם וללא הגבלה, בטלפון הזה. פחות מדויק, ויש טלפונים שלא יכולים לעשות זאת.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	הכי מהיר. בלי Premium, ב-Telegram יש רק כמה ניסיונות בחינם בשבוע.
+XgramSpeechTiny	אופליין (TinyASR)
+XgramSpeechTinyInfo	בטלפון הזה, עם TinyASR, מודל הדיבור של Telegram. בחינם וללא הגבלה, ושום הודעה קולית לא יוצאת מהטלפון. כל שפה היא הורדה של 30 עד 40 MB.
+XgramSpeechTinyMissing	המודל TinyASR לא פועל בטלפון הזה
+XgramSpeechTinyNoLanguage	צריך קודם לבחור שפה: הגדרות › צ'אטים והודעות › קול לטקסט › שפות אופליין
+XgramSpeechTinyOff	האפליקציה נסגרה פעמיים בטלפון הזה בגלל TinyASR, ולכן הוא הופסק. כדי לנסות אותו שוב, צריך לבחור בו מחדש תחת "קול לטקסט"
+XgramSpeechTinyWait	השפה עדיין בהורדה
 XgramSpeechTitle	קול לטקסט
 XgramSpoilerNoBlur	ספוילרים בלי טשטוש
 XgramSpoilerNoBlurSub	תמונות וסרטונים מאחורי ספוילר מוצגים מעומעמים עם הנצנוצים במקום מטושטשים. הקשה חושפת אותם כרגיל.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	טקסט ההודעה נשלח אל Gemini של Google עם מ
 XgramTrGoogle	Google Translate
 XgramTrKey	מפתח API
 XgramTrKeyNone	לא הוגדר
+XgramTrList	תרגום רשימת הצ'אטים
+XgramTrListSub	ההודעה האחרונה בצ'אטים שמתורגמים
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	מודל
 XgramTrNeedsKey	צריך להוסיף את מפתח ה-API שלך תחת הגדרות › שפה ותרגום › תרגום
@@ -4602,6 +4644,15 @@ XgramUploadChannel	שליחת קבצים
 XgramUploadFiles	%1$d {1|קובץ|קבצים|קבצים|קבצים} · %2$s
 XgramUploadSizes	‏%1$s מתוך %2$s
 XgramUploadTitle	הקבצים נשלחים…
+XgramUrduHeader	אורדו
+XgramUrduInfo	ההמרה נעשית בטלפון שלך, ושום דבר לא נשלח לשום מקום. אפשר להמיר גם הודעות שקוראים: לחיצה ארוכה על הודעה והקשה על "באותיות אחרות".
+XgramUrduNothing	אי אפשר להמיר את הטקסט הזה לאותיות אחרות
+XgramUrduOther	באותיות אחרות
+XgramUrduRomanTitle	אורדו באותיות לטיניות
+XgramUrduToRoman	מאורדו לאותיות לטיניות
+XgramUrduToRomanSub	מקלידים "کیا حال ہے" ומקישים על Kya haal hai מעל תיבת ההודעה
+XgramUrduToUrdu	מאותיות לטיניות לאורדו
+XgramUrduToUrduSub	מקלידים kya haal hai ומקישים על "کیا حال ہے" מעל תיבת ההודעה
 XgramVideoAllowCamera	אישור גישה למצלמה
 XgramVideoAllowCameraText	כדי להפעיל וידאו, צריך לאשר ל-XGram גישה למצלמה בהגדרות.
 XgramVideoAnswerWith	מענה עם וידאו
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	ההודעה ממתינה כמה שניות אחרי "�
 XgramWhatsNew	מה חדש
 XgramWhatsNewIntro	רוב השורות פותחות את התכונה. כל מה ש-XGram יודעת לעשות נמצא תחת "היכרות עם XGram".
 XgramWhatsNewOutro	אפשר למצוא את הרשימה הזאת שוב בהגדרות, תחת "אודות".
+XgramWidgetLocked	הנעילה בקוד מסתירה כאן את הצ'אטים שלך
+XgramWidgetLogin	צריך קודם להתחבר ל-XGram
+XgramWidgetNoPinned	צ'אט שמצמידים ב-XGram יופיע כאן
+XgramWidgetNoUnread	הכול נקרא
+XgramWidgetPinned	צ'אטים מוצמדים
+XgramWidgetPinnedInfo	הצ'אטים שהצמדת, במרחק הקשה
+XgramWidgetUnread	צ'אטים שלא נקראו
+XgramWidgetUnreadInfo	מי כתב לך, עם ההודעה האחרונה
+XgramWidgets	ווידג'טים למסך הבית
+XgramWidgetsByHand	לוחצים לחיצה ארוכה על מקום ריק במסך הבית, מקישים על "ווידג'טים" ומחפשים את XGram
+XgramWidgetsInfo	צ'אטים מוסתרים אף פעם לא מופיעים בווידג'ט, והצצה בו לא מסמנת שום דבר כנקרא. כשיש נעילה בקוד, הצ'אטים מופיעים רק אם הנעילה מאפשרת להציג אותם גם בהתראות.
+XgramWidgetsSub	צ'אטים שלא נקראו או צ'אטים מוצמדים במסך הבית של הטלפון
 XgramWnAccounts	חשבונות בתנועה
 XgramWnAccountsText	התמונה שמקישים עליה גדלה והופכת לרשימת הצ'אטים שלה.
 XgramWnAttach	תפריט צירוף חדש

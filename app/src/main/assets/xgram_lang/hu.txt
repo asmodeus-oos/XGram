@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Zene
 XgramHeaderNavigation	Navigáció
 XgramHeaderOnlineStatus	Online állapot
 XgramHeaderPeople	Emberek
+XgramHeaderPictures	Képek
 XgramHeaderPlayback	Lejátszás
 XgramHeaderProfiles	Profilok
 XgramHeaderReading	Olvasás
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Ezek az üzenetek nem oszthatók meg képként
 XgramMsgImageSave	Mentés
 XgramMsgImageSend	Küldés csevegésbe
 XgramMsgImageTitle	Üzenetek képként
+XgramMusicLinks	YouTube Music-linkek
+XgramMusicLinksAlways	Mindig ugyanazt tegye…
+XgramMusicLinksAsk	Kérdezzen minden alkalommal
+XgramMusicLinksBrowser	Megnyitás böngészőben
+XgramMusicLinksHere	Lejátszás itt
+XgramMusicLinksInfo	Mi történjen, ha egy YouTube Music-linkre koppintasz
 XgramMuteFor	Némítás ennyi időre: %1$s
 XgramMuteForever	Némítás örökre
 XgramMuteTopic	Némítás
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Fotók küldése HD-ben
 XgramPhotosHdSub	1280 helyett akár 2560 képpont: élesebb, nagyjából háromszor nagyobb
 XgramPickCount	Kiválasztva: %1$s. Megjelenítés
 XgramPickThis	Ennek elküldése
+XgramPictureText	Szöveg keresése a képeken
+XgramPictureTextCopy	Szöveg a képen
+XgramPictureTextInfo	A telefonod maga olvassa el a képeket, és azok rajta is maradnak: a képernyőn láthatókat, és annak a csevegésnek a legutóbbi képeit, amelyben keresel, ha le vannak töltve. A latin betűket ismeri fel, az urdu és az arab írást nem.
+XgramPictureTextNone	Ezen a képen nincs olvasható szöveg
+XgramPictureTextSub	A csevegésen belüli keresés a képeken lévő szavakat is megtalálja
 XgramPicturesAdd	Hozzáadás az üzenethez
 XgramPicturesMore	Több fotó vagy videó hozzáadása
 XgramPicturesPhoto	Fotó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyomva a mozgatásához.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Hol legyenek a gyors reakciók, amikor hosszan nyomsz egy �
 XgramReactionBarOff	Ki
 XgramReactionBarPopupInfo	A felugró menüben a gyors reakciók az üzenet fölött látszanak. Kikapcsolva a menü végén marad, hogy ki reagált, és ki látta.
 XgramReactionBarTop	Felül
+XgramReadAloud	Felolvasás
+XgramReadAloudFailed	A telefon felolvasója nem válaszolt
+XgramReadAloudNoVoice	A telefonodon nincs hang ehhez a nyelvhez: %s. A telefon beállításaiban, a Szövegfelolvasás résznél adhatsz hozzá
+XgramReadAloudSetting	Üzenetek felolvasása
+XgramReadAloudSettingSub	Tarts nyomva egy üzenetet, és koppints a Felolvasásra: a telefonod felolvassa
+XgramReadAloudStop	Felolvasás leállítása
 XgramReadDateHidden	Adatvédelmi beállítások miatt rejtett
 XgramReadDateTooOld	Ismeretlen: túl régen ment el
 XgramReadDateUnknown	Ismeretlen
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	formázás|félkövér|markdown
 XgramSearchKwMaterialYou	színek|dinamikus szín|monet|háttérkép színei
 XgramSearchKwMedia	média|fotó|kép|videó|gif|automatikus lejátszás|zene|hang
 XgramSearchKwMenuStyle	menü, menük, felugró, felugró menü, popup, helyi menü, kompakt, lebegő, alsó panel, panel, hosszú nyomás, lehetőségek
+XgramSearchKwMusicLinks	zene, dal, szám, YouTube Music, OneMusic, lejátszó, megnyitás ezzel, link
 XgramSearchKwMute	némítás|némítás feloldása|be|ki
 XgramSearchKwNavBar	fülek|alsó sáv|navigációs sáv|eszköztár|navigáció
 XgramSearchKwNavScroll	görgetés|kicsinyítés|zsugorítás|összecsukás|elrejtés görgetéskor|kompakt
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	zárkód|kódzár|pin|jelkód|alkalmazászár|ujjlenyomat|
 XgramSearchKwPayments	fizetések|kártyák|szállítás|botok
 XgramSearchKwPeek	bepillantás|hosszú nyomás|előnézet
 XgramSearchKwPhone	telefon|telefonszám|szám|mobil|sim
+XgramSearchKwPictureText	OCR, szöveg a fotón, szkennelés, beolvasás, nyugta, blokk, olvasás, keresés képeken, szövegfelismerés
 XgramSearchKwPower	energiatakarékosság|akkumulátor|energia|teljesítmény|animációk|akkukímélő|folyamatos
 XgramSearchKwPrivacyRule	adatvédelem|ki láthatja|kivételek|mindig engedélyezd|soha ne engedélyezd|mindig oszd meg|soha ne oszd meg|mindenki|senki|névjegyeim
 XgramSearchKwProfile	profil|név|keresztnév|vezetéknév|fotó|profilkép|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|kapcsolat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltás|átváltó|mértékegységek|mérföld|pénznem|valuta|árfolyam|időzóna
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
+XgramSearchKwReadAloud	felolvasás, hangosan, meghallgatás, hang, szövegfelolvasó, beszéd, TTS
 XgramSearchKwRtl	rtl|irány|jobbról balra|arab|héber
 XgramSearchKwScreenshot	képernyőkép|képernyőfelvétel|képernyőfotó|védett tartalom|korlátozott mentés
 XgramSearchKwSecret	titkos csevegések|titkosított|végpontok közötti|titkosítás|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	megosztott média
 XgramSearchKwShortMenus	menü, menük, rövid, hosszú, kompakt, összecsukás, összehajtás, továbbiak, ikonok, gombok, lehetőségek
 XgramSearchKwSizeLimit	mérethatár|korlát|nagy fájlok
 XgramSearchKwSizeUnit	mb|mib|bájt
+XgramSearchKwSkipSilence	csend átugrása, csend kihagyása, csend, szünet, gyorsabb, hangüzenet
 XgramSearchKwSnow	hó|hópelyhek|tél|karácsony|mikulás|partisapka|tűzijáték|újév|szilveszter|ünnep|ünnepi
 XgramSearchKwSource	github|nyílt forráskód|kód|forráskód
+XgramSearchKwSpeechTiny	offline, TinyASR, ezen a telefonon, nyelvek, letöltés, leirat, hangból szöveg, urdu, privát
 XgramSearchKwSpeed	sebesség|gyorsabb|gyorsítás
 XgramSearchKwStickers	matricák|matricacsomagok|gif|animált|sticker
 XgramSearchKwStorage	tárhely|gyorsítótár|hely|törlés|tisztítás|memória|felszabadítás|fájlok|cache
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	fordítás stílusa|szövegben|felugró
 XgramSearchKwTwoPane	táblagép|tablet|hajtható|fold|osztott|két oszlop|oldalsáv
 XgramSearchKwUnsend	küldés visszavonása, visszavonás, visszahívás, visszaszívás
 XgramSearchKwUpdateChannel	béta|nightly|ci|csatorna
+XgramSearchKwUrdu	urdu, Roman Urdu, átírás, transzliteráció, írás, betűk, latin betűk, hindi, billentyűzet
 XgramSearchKwUsername	felhasználónév|@|név|link|t.me
 XgramSearchKwVersion	verzió|build|névjegy|frissítés|változások
 XgramSearchKwWallpaper	háttérkép|háttér|tapéta
 XgramSearchKwWebsites	webhelyek|botok|bejelentkezés
+XgramSearchKwWidgets	widget, widgetek, modul, kezdőképernyő, indító, launcher, olvasatlan, kitűzött, kedvencek
 XgramSearchKwXDrive	mentett üzenetek|meghajtó|felhő|mappák|fájlok|tárhely|rendezés|drive
 XgramSearchKwXgram	xgram|mod|extra|funkciók
 XgramSearchNightModeToggle	Éjszakai mód be vagy ki
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Néma videók küldése GIF-ként
 XgramSilentVideoGifSub	A rövid, hang nélküli videók GIF-ként mennek el. Kikapcsolva videóként. Ha küldés előtt némítasz egy videót, mindig GIF lesz belőle.
 XgramSimilarChannels	Hasonló csatornák
 XgramSimilarClose	Hasonló csatornák bezárása
+XgramSkipSilence	Csend átugrása
+XgramSkipSilenceSub	A hangüzenetek átugorják a szüneteket
 XgramSnow	Hó
 XgramSnowInfo	A hó szünetel, amíg a Mozgás csökkentése vagy a telefon akkumulátorkímélő módja be van kapcsolva.
 XgramSnowSub	A csevegéslista és az oldalsó menü tetején. Január 1-jén tűzijáték
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Kulcs eltávolítása
 XgramSpeechGeminiRemoveInfo	Eltávolítod a Gemini API-kulcsodat az XGramból? Az XDrive AI-rendezése is ezt a kulcsot használja.
 XgramSpeechGeminiTooLong	Ez a hangüzenet túl hosszú a Gemininek
 XgramSpeechHeaderEngine	Motor
+XgramSpeechLanguages	Offline nyelvek
+XgramSpeechLanguagesInfo	Válaszd ki, milyen nyelveken szoktál hangüzenetet kapni. Ha több is van, az XGram hallás után ismeri fel, melyik az. Kevesebb nyelv kevesebb hibával jár. A letöltések a huggingface.co oldalról jönnek, ahol a Telegram közzéteszi őket.
+XgramSpeechLanguagesNone	Még nincs
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Gyors és pontos
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	A leggyorsabb
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	A legpontosabb, de lassabb. A kulcsod Google-projektjében számlázás kell: a Prónak nincs ingyenes kerete
+XgramSpeechPackFailed	Nem sikerült letölteni. Koppints az újrapróbáláshoz
+XgramSpeechPackHere	Ezen a telefonon, %s
+XgramSpeechPackLoading	Letöltés: %s%%
+XgramSpeechPackSize	Letöltendő: %s
 XgramSpeechPhone	Ez a telefon
 XgramSpeechPhoneInfo	Ingyenes és korlátlan, ezen a telefonon. Kevésbé pontos, és nem minden telefon képes rá.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	A leggyorsabb. Premium nélkül a Telegram hetente csak néhány ingyenes próbát ad.
+XgramSpeechTiny	Offline (TinyASR)
+XgramSpeechTinyInfo	Ezen a telefonon, a TinyASR-rel, a Telegram saját beszédmodelljével. Ingyenes, korlátlan, és egyetlen hangüzenet sem hagyja el a telefont. Nyelvenként 30–40 MB-ot kell letölteni.
+XgramSpeechTinyMissing	A TinyASR nem fut ezen a telefonon
+XgramSpeechTinyNoLanguage	Előbb válassz nyelvet: Beállítások › Csevegések és üzenetek › Hangból szöveg › Offline nyelvek
+XgramSpeechTinyOff	A TinyASR kétszer is bezárta az alkalmazást ezen a telefonon, ezért leállt. Ha adnál neki még egy esélyt, válaszd ki újra a Hangból szöveg oldalon
+XgramSpeechTinyWait	A nyelv letöltése még tart
 XgramSpeechTitle	Hangból szöveg
 XgramSpoilerNoBlur	Spoilerek elmosás nélkül
 XgramSpoilerNoBlurSub	A spoiler alatti fotók és videók elmosás helyett elsötétítve, csillámokkal látszanak. A felfedéshez koppints rájuk a szokott módon.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Az üzenet szövege az API-kulcsoddal a Google Geminihez kerü
 XgramTrGoogle	Google Fordító
 XgramTrKey	API-kulcs
 XgramTrKeyNone	Nincs megadva
+XgramTrList	Csevegéslista fordítása
+XgramTrListSub	Az utolsó üzenet azokban a csevegésekben, amelyeket fordítasz
 XgramTrMicrosoft	Microsoft Fordító
 XgramTrModel	Modell
 XgramTrNeedsKey	add meg az API-kulcsodat itt: Beállítások › Nyelv és fordítás › Fordítás
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Fájlok küldése
 XgramUploadFiles	%1$d fájl · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	Fájlok küldése…
+XgramUrduHeader	Urdu
+XgramUrduInfo	Az átírás a telefonodon történik, semmi sem megy el sehova. Az olvasott üzenetek is átírhatók: tarts nyomva egyet, és koppints a „Más betűkkel” lehetőségre.
+XgramUrduNothing	Ez a szöveg nem írható át más betűkre
+XgramUrduOther	Más betűkkel
+XgramUrduRomanTitle	Urdu latin betűkkel
+XgramUrduToRoman	Urdu írásról latin betűkre
+XgramUrduToRomanSub	Írd be, hogy کیا حال ہے, majd koppints a Kya haal hai szövegre az üzenetmező felett
+XgramUrduToUrdu	Latin betűkről urdu írásra
+XgramUrduToUrduSub	Írd be, hogy kya haal hai, majd koppints a کیا حال ہے szövegre az üzenetmező felett
 XgramVideoAllowCamera	Kamerahozzáférés engedélyezése
 XgramVideoAllowCameraText	A videó bekapcsolásához engedélyezd a Beállításokban, hogy az XGram használja a kamerát.
 XgramVideoAnswerWith	Fogadás videóval
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Az üzenet a Küldés után vár pár másodpercet, íg
 XgramWhatsNew	Újdonságok
 XgramWhatsNewIntro	A legtöbb sor megnyitja a funkciót. Mindent, amit az XGram tud, az „Ismerd meg az XGramot” oldalon találsz.
 XgramWhatsNewOutro	Ezt a listát később a Beállításokban, „Az alkalmazásról” részben találod.
+XgramWidgetLocked	A kódzár itt elrejti a csevegéseidet
+XgramWidgetLogin	Előbb jelentkezz be az XGramba
+XgramWidgetNoPinned	Tűzz ki egy csevegést az XGramban, és itt megjelenik
+XgramWidgetNoUnread	Minden elolvasva
+XgramWidgetPinned	Kitűzött csevegések
+XgramWidgetPinnedInfo	A kitűzött csevegéseid egy koppintásra
+XgramWidgetUnread	Olvasatlan csevegések
+XgramWidgetUnreadInfo	Ki írt neked, az utolsó üzenettel együtt
+XgramWidgets	Widgetek a kezdőképernyőn
+XgramWidgetsByHand	Tarts nyomva egy üres helyet a kezdőképernyőn, koppints a Widgetek (Modulok) gombra, és keresd meg az XGramot
+XgramWidgetsInfo	A rejtett csevegések sosem jelennek meg widgetben, és attól, hogy ránézel, semmi sem lesz olvasottnak jelölve. Kódzár mellett a csevegések csak akkor látszanak, ha a kódzár az értesítésekben is engedi őket.
+XgramWidgetsSub	Olvasatlan vagy kitűzött csevegések a telefonod kezdőképernyőjén
 XgramWnAccounts	Fiókok mozgásban
 XgramWnAccountsText	A megkoppintott profilképből kinő a csevegéslistája.
 XgramWnAttach	Új csatolási menü

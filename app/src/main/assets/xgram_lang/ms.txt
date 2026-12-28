@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Muzik
 XgramHeaderNavigation	Navigasi
 XgramHeaderOnlineStatus	Status dalam talian
 XgramHeaderPeople	Orang
+XgramHeaderPictures	Gambar
 XgramHeaderPlayback	Main balik
 XgramHeaderProfiles	Profil
 XgramHeaderReading	Membaca
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Mesej ini tidak boleh dikongsi sebagai imej
 XgramMsgImageSave	Simpan
 XgramMsgImageSend	Hantar ke sembang
 XgramMsgImageTitle	Mesej sebagai imej
+XgramMusicLinks	Pautan YouTube Music
+XgramMusicLinksAlways	Sentiasa buat perkara yang sama…
+XgramMusicLinksAsk	Tanya setiap kali
+XgramMusicLinksBrowser	Buka dalam pelayar
+XgramMusicLinksHere	Mainkan di sini
+XgramMusicLinksInfo	Apa yang berlaku apabila anda mengetik pautan YouTube Music
 XgramMuteFor	Senyapkan selama %1$s
 XgramMuteForever	Senyapkan selamanya
 XgramMuteTopic	Senyapkan
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Hantar foto dalam HD
 XgramPhotosHdSub	Sehingga 2560 px berbanding 1280: lebih tajam, kira-kira tiga kali lebih besar
 XgramPickCount	Dipilih: %1$s. Tunjukkan
 XgramPickThis	Hantar yang ini
+XgramPictureText	Cari teks dalam gambar
+XgramPictureTextCopy	Teks dalam gambar
+XgramPictureTextInfo	Gambar dibaca pada telefon anda dan kekal di situ: gambar pada skrin anda, dan gambar terkini dalam sembang yang anda cari, jika sudah dimuat turun. Hanya huruf Rumi dapat dibaca, bukan tulisan Urdu atau Arab.
+XgramPictureTextNone	Tiada teks yang dapat dibaca dalam gambar ini
+XgramPictureTextSub	Carian dalam sembang turut menemui perkataan di dalam gambar
 XgramPicturesAdd	Tambah ke mesej
 XgramPicturesMore	Tambah lagi foto atau video
 XgramPicturesPhoto	Foto %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk mengalih.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Di mana reaksi pantas muncul apabila anda menekan lama mese
 XgramReactionBarOff	Mati
 XgramReactionBarPopupInfo	Dalam menu timbul, reaksi pantas muncul di atas mesej. Dengan “Mati”, siapa yang memberi reaksi dan yang melihat kekal di hujung menu.
 XgramReactionBarTop	Atas
+XgramReadAloud	Bacakan
+XgramReadAloudFailed	Suara telefon anda tidak memberi respons
+XgramReadAloudNoVoice	Telefon anda tiada suara untuk %s. Anda boleh menambahnya dalam tetapan telefon, di bawah “Teks kepada pertuturan”
+XgramReadAloudSetting	Bacakan mesej
+XgramReadAloudSettingSub	Tahan mesej dan ketik “Bacakan”: suara telefon anda akan membacanya
+XgramReadAloudStop	Berhenti membaca
 XgramReadDateHidden	Disembunyikan oleh tetapan privasi
 XgramReadDateTooOld	Tidak diketahui: sudah terlalu lama dihantar
 XgramReadDateUnknown	Tidak diketahui
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	pemformatan|tebal|markdown
 XgramSearchKwMaterialYou	warna|warna dinamik|monet|warna kertas dinding
 XgramSearchKwMedia	media|foto|video|gif|automain|muzik|suara
 XgramSearchKwMenuStyle	menu, menu timbul, timbul, popup, menu konteks, padat, terapung, helaian bawah, helaian, tekan lama, pilihan
+XgramSearchKwMusicLinks	muzik, lagu, YouTube Music, OneMusic, pemain, buka dengan, pautan
 XgramSearchKwMute	senyapkan|nyahsenyap|mute|hidup|mati
 XgramSearchKwNavBar	tab|bar bawah|bar navigasi|bar alat|navigasi
 XgramSearchKwNavScroll	tatal|menatal|kecilkan|mengecil|berlipat|sembunyi semasa menatal|padat
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	kod laluan|pin|kunci aplikasi|kod kunci|cap jari|biometrik
 XgramSearchKwPayments	bayaran|pembayaran|kad|penghantaran|bot
 XgramSearchKwPeek	jenguk|intai|tekan lama
 XgramSearchKwPhone	telefon|nombor|mudah alih|sim
+XgramSearchKwPictureText	OCR, teks dalam foto, tulisan dalam gambar, imbas, resit, baca, cari gambar, cam teks
 XgramSearchKwPower	jimat kuasa|penjimatan kuasa|bateri|tenaga|prestasi|animasi|kuasa rendah|lancar
 XgramSearchKwPrivacyRule	privasi|siapa boleh|pengecualian|sentiasa benarkan|jangan benarkan|sentiasa kongsi|jangan kongsi|semua orang|tiada sesiapa|kenalan saya
 XgramSearchKwProfile	profil|nama|nama pertama|nama keluarga|foto|gambar|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proksi|proxy|socks|mtproto|vpn|penapisan|sambungan
 XgramSearchKwPush	fcm|firebase|push|pemberitahuan tolak
 XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|mata wang|kadar pertukaran|zon waktu
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
+XgramSearchKwReadAloud	bacakan, baca kuat, dengar, suara, teks kepada pertuturan, TTS, sebut, read aloud
 XgramSearchKwRtl	rtl|arah|arab|ibrani|kanan ke kiri
 XgramSearchKwScreenshot	tangkapan skrin|screenshot|rakaman skrin|kandungan dilindungi|simpan yang dihadkan
 XgramSearchKwSecret	sembang rahsia|disulitkan|penyulitan|hujung ke hujung|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	media dikongsi
 XgramSearchKwShortMenus	menu, pendek, panjang, padat, runtuh, lipat, lagi, ikon, butang, pilihan
 XgramSearchKwSizeLimit	had saiz|had|fail besar
 XgramSearchKwSizeUnit	mb|mib|bait
+XgramSearchKwSkipSilence	langkau senyap, senyap, jeda, sunyi, kosong, lebih laju, mesej suara
 XgramSearchKwSnow	salji|emping salji|musim sejuk|krismas|santa|topi parti|bunga api|tahun baharu|cuti|perayaan
 XgramSearchKwSource	github|sumber terbuka|kod|sumber
+XgramSearchKwSpeechTiny	luar talian, offline, TinyASR, pada telefon ini, bahasa, muat turun, transkripsi, urdu, peribadi
 XgramSearchKwSpeed	kelajuan|laju|lebih pantas
 XgramSearchKwStickers	pelekat|sticker|pek pelekat|gif|beranimasi
 XgramSearchKwStorage	storan|cache|ruang|kosongkan|bersihkan|memori|cakera|fail|penuh
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	gaya terjemahan|sebaris|timbul
 XgramSearchKwTwoPane	tablet|boleh lipat|lipat|pisah|dua panel|rel
 XgramSearchKwUnsend	batal hantar, tarik balik, unsend, undo, buat asal
 XgramSearchKwUpdateChannel	beta|nightly|ci|saluran
+XgramSearchKwUrdu	urdu, urdu rumi, roman urdu, transliterasi, tulisan, huruf, hindi, papan kekunci
 XgramSearchKwUsername	nama pengguna|username|@|pautan|t.me
 XgramSearchKwVersion	versi|binaan|perihal|kemas kini|log perubahan|update
 XgramSearchKwWallpaper	kertas dinding|wallpaper|latar|latar belakang
 XgramSearchKwWebsites	laman web|bot|log masuk
+XgramSearchKwWidgets	widget, skrin utama, pelancar, launcher, belum dibaca, disemat, kegemaran
 XgramSearchKwXDrive	mesej tersimpan|saved messages|storan awan|awan|drive|folder|fail|storan|susun
 XgramSearchKwXgram	xgram|mod|tambahan|ciri
 XgramSearchNightModeToggle	Hidupkan atau matikan mod malam
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Hantar video senyap sebagai GIF
 XgramSilentVideoGifSub	Video pendek tanpa bunyi dihantar sebagai GIF. Apabila dimatikan, ia dihantar sebagai video. Video yang anda senyapkan sebelum menghantar sentiasa menjadi GIF.
 XgramSimilarChannels	Saluran serupa
 XgramSimilarClose	Tutup saluran serupa
+XgramSkipSilence	Langkau bahagian senyap
+XgramSkipSilenceSub	Jeda dalam mesej suara dilangkau
 XgramSnow	Salji
 XgramSnowInfo	Salji berhenti semasa Kurangkan gerakan atau penjimat bateri telefon anda dihidupkan.
 XgramSnowSub	Di bahagian atas senarai sembang dan menu sisi. Bunga api pada 1 Januari
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Buang kunci
 XgramSpeechGeminiRemoveInfo	Buang kunci API Gemini anda daripada XGram? Susun dengan AI dalam XDrive menggunakan kunci yang sama.
 XgramSpeechGeminiTooLong	Mesej suara ini terlalu panjang untuk Gemini
 XgramSpeechHeaderEngine	Enjin
+XgramSpeechLanguages	Bahasa luar talian
+XgramSpeechLanguagesInfo	Pilih bahasa yang digunakan orang dalam mesej suara kepada anda. Jika anda memilih beberapa bahasa, XGram mendengar untuk mengenal pasti bahasanya. Lebih sedikit bahasa, lebih sedikit kesilapan. Muat turun datang dari huggingface.co, tempat Telegram menerbitkannya.
+XgramSpeechLanguagesNone	Belum ada
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Pantas dan tepat
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Paling pantas
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Paling tepat dan lebih perlahan. Memerlukan pengebilan pada projek Google kunci anda: Pro tiada kuota percuma
+XgramSpeechPackFailed	Tidak dapat dimuat turun. Ketik untuk mencuba lagi
+XgramSpeechPackHere	Pada telefon ini, %s
+XgramSpeechPackLoading	Memuat turun, %s%%
+XgramSpeechPackSize	%s untuk dimuat turun
 XgramSpeechPhone	Telefon ini
 XgramSpeechPhoneInfo	Percuma dan tanpa had, pada telefon ini. Kurang tepat, dan sesetengah telefon tidak menyokongnya.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Paling pantas. Tanpa Premium, Telegram hanya memberikan beberapa cubaan percuma seminggu.
+XgramSpeechTiny	Luar talian (TinyASR)
+XgramSpeechTinyInfo	Pada telefon ini dengan TinyASR, model pertuturan Telegram sendiri. Percuma, tanpa had, dan tiada mesej suara keluar dari telefon. Setiap bahasa memerlukan muat turun 30 hingga 40 MB.
+XgramSpeechTinyMissing	TinyASR tidak dapat berjalan pada telefon ini
+XgramSpeechTinyNoLanguage	Pilih bahasa dahulu: Tetapan › Sembang dan mesej › Suara kepada teks › Bahasa luar talian
+XgramSpeechTinyOff	TinyASR menyebabkan aplikasi tertutup dua kali pada telefon ini, jadi ia dihentikan. Pilih semula di “Suara kepada teks” untuk mencubanya sekali lagi
+XgramSpeechTinyWait	Bahasa ini masih dimuat turun
 XgramSpeechTitle	Suara kepada teks
 XgramSpoilerNoBlur	Spoiler tanpa kabur
 XgramSpoilerNoBlurSub	Foto dan video di bawah spoiler ditunjukkan malap dengan kerlipan, bukannya kabur. Ketik untuk mendedahkannya seperti biasa.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Teks mesej dihantar ke Gemini Google dengan kunci API anda, ku
 XgramTrGoogle	Google Translate
 XgramTrKey	Kunci API
 XgramTrKeyNone	Belum ditetapkan
+XgramTrList	Terjemah senarai sembang
+XgramTrListSub	Mesej terakhir dalam sembang yang diterjemah
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Model
 XgramTrNeedsKey	tambah kunci API anda di Tetapan › Bahasa dan terjemahan › Terjemahan
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Penghantaran fail
 XgramUploadFiles	%1$d fail · %2$s
 XgramUploadSizes	%1$s daripada %2$s
 XgramUploadTitle	Menghantar fail…
+XgramUrduHeader	Urdu
+XgramUrduInfo	Ditukar pada telefon anda, tiada apa-apa dihantar ke mana-mana. Mesej yang anda baca juga boleh ditukar: tahan mesej dan ketik “Dalam tulisan lain”.
+XgramUrduNothing	Teks ini tidak dapat ditukar kepada tulisan lain
+XgramUrduOther	Dalam tulisan lain
+XgramUrduRomanTitle	Urdu Rumi
+XgramUrduToRoman	Tulisan Urdu kepada Urdu Rumi
+XgramUrduToRomanSub	Taip کیا حال ہے, kemudian ketik Kya haal hai di atas kotak mesej
+XgramUrduToUrdu	Urdu Rumi kepada tulisan Urdu
+XgramUrduToUrduSub	Taip kya haal hai, kemudian ketik کیا حال ہے di atas kotak mesej
 XgramVideoAllowCamera	Benarkan akses kamera
 XgramVideoAllowCameraText	Untuk menghidupkan video, benarkan XGram menggunakan kamera di Tetapan.
 XgramVideoAnswerWith	Jawab dengan video
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Mesej menunggu beberapa saat selepas Hantar, supaya and
 XgramWhatsNew	Apa yang baharu
 XgramWhatsNewIntro	Kebanyakan baris membuka cirinya. Semua yang boleh dilakukan oleh XGram ada dalam Kenali XGram.
 XgramWhatsNewOutro	Cari senarai ini semula di Tetapan, di bawah Perihal.
+XgramWidgetLocked	Kunci kod laluan menyembunyikan sembang anda di sini
+XgramWidgetLogin	Log masuk ke XGram dahulu
+XgramWidgetNoPinned	Semat sembang dalam XGram dan ia akan muncul di sini
+XgramWidgetNoUnread	Semua sudah dibaca
+XgramWidgetPinned	Sembang disemat
+XgramWidgetPinnedInfo	Sembang yang anda sematkan, dengan satu ketikan
+XgramWidgetUnread	Sembang belum dibaca
+XgramWidgetUnreadInfo	Siapa yang menghantar mesej kepada anda, dengan mesej terakhirnya
+XgramWidgets	Widget skrin utama
+XgramWidgetsByHand	Tahan ruang kosong pada skrin utama anda, ketik “Widget” dan cari XGram
+XgramWidgetsInfo	Sembang tersembunyi tidak akan muncul dalam widget, dan melihat widget tidak menandai apa-apa sebagai dibaca. Dengan kunci kod laluan, sembang hanya muncul jika kunci itu membenarkannya dalam pemberitahuan juga.
+XgramWidgetsSub	Sembang belum dibaca atau disemat pada skrin utama telefon anda
 XgramWnAccounts	Akaun yang bergerak
 XgramWnAccountsText	Foto yang anda ketik membesar menjadi senarai sembangnya.
 XgramWnAttach	Menu lampiran baharu

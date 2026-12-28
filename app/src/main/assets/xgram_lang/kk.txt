@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Музыка
 XgramHeaderNavigation	Навигация
 XgramHeaderOnlineStatus	Желідегі күй
 XgramHeaderPeople	Адамдар
+XgramHeaderPictures	Суреттер
 XgramHeaderPlayback	Ойнату
 XgramHeaderProfiles	Профильдер
 XgramHeaderReading	Оқу
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Бұл хабарламаларды сурет реті�
 XgramMsgImageSave	Сақтау
 XgramMsgImageSend	Чатқа жіберу
 XgramMsgImageTitle	Хабарламалар сурет ретінде
+XgramMusicLinks	YouTube Music сілтемелері
+XgramMusicLinksAlways	Тұрақты таңдау…
+XgramMusicLinksAsk	Әр жолы сұрау
+XgramMusicLinksBrowser	Браузерде ашу
+XgramMusicLinksHere	Осында ойнату
+XgramMusicLinksInfo	YouTube Music сілтемесін түрткенде не болатыны
 XgramMuteFor	Дыбысын өшіру: %1$s
 XgramMuteForever	Дыбысын біржола өшіру
 XgramMuteTopic	Дыбысын өшіру
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Фотоны HD сапасында жіберу
 XgramPhotosHdSub	1280 орнына 2560 пиксельге дейін: анығырақ, көлемі шамамен үш есе үлкен
 XgramPickCount	Таңдалды: %1$s. Оларды көрсету
 XgramPickThis	Осыны жіберу
+XgramPictureText	Суреттерден мәтін іздеу
+XgramPictureTextCopy	Суреттегі мәтін
+XgramPictureTextInfo	Суреттер телефоныңызда оқылады және сонда қалады: экраныңызда тұрғандары мен өзіңіз іздеп жатқан чаттың соңғы суреттері, егер жүктеп алынған болса. Тек латын әріптері оқылады, кирилл, араб және урду жазуы оқылмайды.
+XgramPictureTextNone	Бұл суретте оқитын мәтін жоқ
+XgramPictureTextSub	Чаттан іздегенде суреттердегі сөздер де табылады
 XgramPicturesAdd	Хабарламаға қосу
 XgramPicturesMore	Тағы фото не бейне қосу
 XgramPicturesPhoto	Фото %1$s/%2$s. Өзгерту үшін түртіңіз, жылжыту үшін басып тұрыңыз.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Хабарламаны басып тұрғанда жылд
 XgramReactionBarOff	Өшірулі
 XgramReactionBarPopupInfo	Қалқымалы мәзірде жылдам реакциялар хабарламаның үстінде көрінеді. «Өшірулі» болса, реакция қойғандар мен көргендер мәзірдің соңында қалады.
 XgramReactionBarTop	Жоғарыда
+XgramReadAloud	Дауыстап оқу
+XgramReadAloudFailed	Телефоныңыздың дауысы жауап бермеді
+XgramReadAloudNoVoice	Телефоныңызда мына тілге арналған дауыс жоқ: %s. Оны телефон параметрлеріндегі мәтінді дыбыстау (TTS) бөлімінен қосуға болады
+XgramReadAloudSetting	Хабарламаларды дауыстап оқу
+XgramReadAloudSettingSub	Хабарламаны басып тұрып, «Дауыстап оқу» дегенді түртіңіз: телефон оны оқып береді
+XgramReadAloudStop	Оқуды тоқтату
 XgramReadDateHidden	Құпиялық параметрлерімен жасырылған
 XgramReadDateTooOld	Белгісіз: тым бұрын жіберілген
 XgramReadDateUnknown	Белгісіз
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	пішімдеу|қалың|markdown
 XgramSearchKwMaterialYou	түстер|динамикалық түс|monet|тұсқағаз түстері
 XgramSearchKwMedia	медиа|фото|бейне|видео|gif|автоматты ойнату|музыка|дауыс
 XgramSearchKwMenuStyle	мәзір, мәзірлер, қалқымалы мәзір, қалқымалы терезе, контекстік мәзір, шағын, панель, төменгі панель, ұзақ басу, опциялар, меню
+XgramSearchKwMusicLinks	музыка, ән, әндер, YouTube Music, ютуб музыка, OneMusic, ойнатқыш, плеер, немен ашу, сілтеме, песня
 XgramSearchKwMute	дыбысын өшіру|дыбысын қосу|қосулы|өшірулі
 XgramSearchKwNavBar	қойындылар|төменгі жолақ|навигация жолағы|навигация
 XgramSearchKwNavScroll	айналдыру|кішірейту|жию|айналдырғанда жасыру|шағын
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	құлып коды|pin|қолданбаны құлыпт�
 XgramSearchKwPayments	төлемдер|карталар|жеткізу|боттар
 XgramSearchKwPeek	көз салу|алдын ала көру|басып тұру
 XgramSearchKwPhone	телефон|нөмір|мобильдік|sim
+XgramSearchKwPictureText	OCR, суреттегі мәтін, фотодағы мәтін, сканерлеу, чек, түбіртек, оқу, суреттерден іздеу, мәтінді тану, текст на фото
 XgramSearchKwPower	қуат үнемдеу|батарея|энергия|өнімділік|анимация|үнемдеу|жатықтық
 XgramSearchKwPrivacyRule	құпиялық|кім көреді|ерекшеліктер|әрқашан рұқсат|ешқашан|барлығы|ешкім|контактілерім
 XgramSearchKwProfile	профиль|аты|есімі|тегі|фото|аватар
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	прокси|socks|mtproto|vpn|цензура|байланы�
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	калькулятор|математика|есептеу|түрлендіру|айналдыру|өлшем бірліктері|миль|валюта|валюта бағамы|курс|уақыт белдеуі
 XgramSearchKwReactions	реакциялар|жылдам реакция|жүрек|лайк|ұнату
+XgramSearchKwReadAloud	дауыстап оқу, оқып беру, тыңдау, дауыс, мәтінді дыбыстау, сөйлеу, TTS, озвучка, читать вслух
 XgramSearchKwRtl	rtl|бағыт|арабша|иврит
 XgramSearchKwScreenshot	скриншот|экранды жазу|экранды түсіру|қорғалған мазмұн|шектелгенді сақтау
 XgramSearchKwSecret	құпия чаттар|шифрланған|өтпелі шифрлау|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	ортақ медиа
 XgramSearchKwShortMenus	мәзір, мәзірлер, қысқа, ұзын, шағын, жинақы, тағы, белгішелер, түймелер, опциялар, меню
 XgramSearchKwSizeLimit	өлшем шегі|шек|үлкен файлдар
 XgramSearchKwSizeUnit	мб|миб|байт
+XgramSearchKwSkipSilence	үнсіздікті өткізіп жіберу, үнсіздік, үзіліс, кідіріс, пауза, жылдамырақ, дауыстық хабарлама, тишина
 XgramSearchKwSnow	қар|қар ұшқындары|қыс|рождество|аяз ата|қалпақ|отшашу|жаңа жыл|мереке|мерекелік
 XgramSearchKwSource	github|ашық код|код|бастапқы код
+XgramSearchKwSpeechTiny	офлайн, интернетсіз, TinyASR, осы телефонда, тілдер, жүктеп алу, мәтінге айналдыру, урду, құпия, расшифровка
 XgramSearchKwSpeed	жылдамдық|жылдамырақ
 XgramSearchKwStickers	стикерлер|стикер жинақтары|gif|анимациялық
 XgramSearchKwStorage	жад|кэш|орын|тазалау|жадты босату|диск|файлдар|память
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	аударма стилі|мәтін ішінде|қ
 XgramSearchKwTwoPane	планшет|бүктелмелі|fold|бөлу|екі баған|екі терезе|бүйірлік навигация
 XgramSearchKwUnsend	жіберуді қайтару, қайтарып алу, кері алу, болдырмау, отмена отправки
 XgramSearchKwUpdateChannel	бета|nightly|ci|арна
+XgramSearchKwUrdu	урду, латын әрпіндегі урду, Roman Urdu, транслитерация, жазу, әріптер, латын, хинди, пернетақта
 XgramSearchKwUsername	пайдаланушы аты|@|юзернейм|сілтеме|t.me
 XgramSearchKwVersion	нұсқа|құрастыру|туралы|жаңарту|өзгерістер|версия
 XgramSearchKwWallpaper	тұсқағаз|фон|обои
 XgramSearchKwWebsites	веб-сайттар|боттар|кіру
+XgramSearchKwWidgets	виджет, виджеттер, негізгі экран, лаунчер, оқылмаған, бекітілген, таңдаулы, widget, главный экран
 XgramSearchKwXDrive	сақталған хабарламалар|диск|бұлт|қалталар|файлдар|жад|реттеу|избранное
 XgramSearchKwXgram	xgram|мод|қосымша|мүмкіндіктер|функциялар
 XgramSearchNightModeToggle	Түнгі режимді қосу не өшіру
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Дыбыссыз бейнені GIF етіп жіберу
 XgramSilentVideoGifSub	Дыбысы жоқ қысқа бейнелер GIF ретінде жіберіледі. Өшірулі болса, бейне болып жіберіледі. Жіберер алдында дыбысын өшірген бейне әрқашан GIF болады.
 XgramSimilarChannels	Ұқсас арналар
 XgramSimilarClose	Ұқсас арналарды жабу
+XgramSkipSilence	Үнсіздікті өткізіп жіберу
+XgramSkipSilenceSub	Дауыстық хабарламалар үзілістерді аттап өтеді
 XgramSnow	Қар
 XgramSnowInfo	«Қозғалысты азайту» немесе телефонның батареяны үнемдеу режимі қосулы кезде қар тоқтайды.
 XgramSnowSub	Чаттар тізімі мен бүйірлік мәзірдің жоғарғы жағында. 1 қаңтарда отшашу
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Кілтті алып тастау
 XgramSpeechGeminiRemoveInfo	Gemini API кілтіңізді XGram-нан алып тастау керек пе? XDrive-тағы «ЖИ арқылы реттеу» де осы кілтті қолданады.
 XgramSpeechGeminiTooLong	Бұл дауыстық хабарлама Gemini үшін тым ұзын
 XgramSpeechHeaderEngine	Қызмет
+XgramSpeechLanguages	Офлайн тілдер
+XgramSpeechLanguagesInfo	Сізге дауыстық хабарламалар қай тілдерде келсе, соларды таңдаңыз. Бірнешеуін таңдасаңыз, XGram қай тіл екенін дауысынан ажыратады. Тіл азайған сайын қате де азаяды. Тілдер huggingface.co сайтынан жүктеледі, оларды сонда Telegram жариялайды.
+XgramSpeechLanguagesNone	Әзірге жоқ
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Жылдам әрі дәл
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Ең жылдам
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Ең дәл, бірақ баяуырақ. Кілтіңіздің Google жобасында төлем қосулы болуы керек: Pro үшін тегін квота жоқ
+XgramSpeechPackFailed	Жүктеп алынбады. Қайталау үшін түртіңіз
+XgramSpeechPackHere	Осы телефонда, %s
+XgramSpeechPackLoading	Жүктеп алынуда, %s%%
+XgramSpeechPackSize	Жүктеу көлемі: %s
 XgramSpeechPhone	Осы телефон
 XgramSpeechPhoneInfo	Тегін және шексіз, осы телефонда. Дәлдігі төменірек, кейбір телефондар мұны істей алмайды.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Ең жылдамы. Premium болмаса, Telegram аптасына бірнеше ғана тегін әрекет береді.
+XgramSpeechTiny	Офлайн (TinyASR)
+XgramSpeechTinyInfo	Осы телефонда, Telegram-ның өз сөйлеу моделі TinyASR арқылы. Тегін әрі шексіз, бірде-бір дауыстық хабарлама телефоннан шықпайды. Әр тілдің жүктеу көлемі 30-40 МБ.
+XgramSpeechTinyMissing	TinyASR бұл телефонда жұмыс істемейді
+XgramSpeechTinyNoLanguage	Алдымен тіл таңдаңыз: Параметрлер › Чаттар мен хабарламалар › Дауысты мәтінге айналдыру › Офлайн тілдер
+XgramSpeechTinyOff	Бұл телефонда қолданба TinyASR кесірінен екі рет жабылды, сондықтан ол тоқтатылды. Қайта байқап көру үшін оны «Дауысты мәтінге айналдыру» бөлімінде қайта таңдаңыз
+XgramSpeechTinyWait	Тіл әлі жүктеп алынуда
 XgramSpeechTitle	Дауысты мәтінге айналдыру
 XgramSpoilerNoBlur	Бұлдыратусыз спойлерлер
 XgramSpoilerNoBlurSub	Спойлер астындағы фото мен бейне бұлдырдың орнына күңгірт және жылтырақпен көрінеді. Ашу үшін әдеттегідей түртіңіз.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Хабарлама мәтіні API кілтіңізбен Goo
 XgramTrGoogle	Google Translate
 XgramTrKey	API кілті
 XgramTrKeyNone	Орнатылмаған
+XgramTrList	Чаттар тізімін аудару
+XgramTrListSub	Аударылатын чаттардың соңғы хабарламасы
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Модель
 XgramTrNeedsKey	API кілтіңізді «Параметрлер › Тіл және аударма › Аударма» бөлімінде қосыңыз
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Файлдарды жіберу
 XgramUploadFiles	%1$d файл · %2$s
 XgramUploadSizes	%1$s/%2$s
 XgramUploadTitle	Файлдар жіберілуде…
+XgramUrduHeader	Урду
+XgramUrduInfo	Бәрі телефоныңызда жасалады, ештеңе ешқайда жіберілмейді. Оқитын хабарламаларды да ауыстыруға болады: хабарламаны басып тұрып, «Басқа әріппен» дегенді түртіңіз.
+XgramUrduNothing	Бұл мәтінді басқа әріпке ауыстыру мүмкін емес
+XgramUrduOther	Басқа әріппен
+XgramUrduRomanTitle	Латын әрпіндегі урду
+XgramUrduToRoman	Урдудан латын әрпіне
+XgramUrduToRomanSub	Алдымен کیا حال ہے деп теріп, хабарлама өрісінің үстіндегі Kya haal hai дегенді түртіңіз
+XgramUrduToUrdu	Латын әрпінен урдуға
+XgramUrduToUrduSub	Алдымен kya haal hai деп теріп, хабарлама өрісінің үстіндегі کیا حال ہے дегенді түртіңіз
 XgramVideoAllowCamera	Камераға рұқсат беру
 XgramVideoAllowCameraText	Бейнені қосу үшін параметрлерде XGram-ға камераны пайдалануға рұқсат беріңіз.
 XgramVideoAnswerWith	Бейнемен жауап беру
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	«Жіберу» түймесінен кейін хаб
 XgramWhatsNew	Не жаңалық
 XgramWhatsNewIntro	Жолдардың көбі функцияның өзін ашады. XGram-ның бар мүмкіндігі «XGram-мен танысу» бөлімінде.
 XgramWhatsNewOutro	Бұл тізімді параметрлердегі «Қолданба туралы» бөлімінен қайта табасыз.
+XgramWidgetLocked	Құлып коды чаттарыңызды мұнда жасырады
+XgramWidgetLogin	Алдымен XGram-ға кіріңіз
+XgramWidgetNoPinned	XGram-да чатты бекітсеңіз, осында көрінеді
+XgramWidgetNoUnread	Бәрі оқылған
+XgramWidgetPinned	Бекітілген чаттар
+XgramWidgetPinnedInfo	Өзіңіз бекіткен чаттар, бір түртсеңіз ашылады
+XgramWidgetUnread	Оқылмаған чаттар
+XgramWidgetUnreadInfo	Сізге кім жазғаны және соңғы хабарлама
+XgramWidgets	Негізгі экран виджеттері
+XgramWidgetsByHand	Негізгі экранның бос жерін басып тұрып, «Виджеттер» дегенді түртіңіз де, XGram-ды табыңыз
+XgramWidgetsInfo	Жасырын чаттар виджетте ешқашан көрінбейді, ал виджетке қарау ештеңені оқылды деп белгілемейді. Құлып коды орнатылса, чаттар оларды хабарландыруларда да көрсетуге құлып рұқсат бергенде ғана көрінеді.
+XgramWidgetsSub	Телефонның негізгі экранында оқылмаған не бекітілген чаттар
 XgramWnAccounts	Аккаунттар қозғалыста
 XgramWnAccountsText	Түрткен фотоңыз үлкейіп, сол аккаунттың чаттар тізіміне айналады.
 XgramWnAttach	Жаңа тіркеу мәзірі

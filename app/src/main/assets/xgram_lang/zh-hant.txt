@@ -1915,6 +1915,7 @@ XgramHeaderMusic	音樂
 XgramHeaderNavigation	導覽
 XgramHeaderOnlineStatus	上線狀態
 XgramHeaderPeople	使用者
+XgramHeaderPictures	圖片
 XgramHeaderPlayback	播放
 XgramHeaderProfiles	個人檔案
 XgramHeaderReading	已讀
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	這些訊息無法以圖片分享
 XgramMsgImageSave	儲存
 XgramMsgImageSend	傳送到對話
 XgramMsgImageTitle	將訊息變成圖片
+XgramMusicLinks	YouTube Music 連結
+XgramMusicLinksAlways	一律使用同一種方式…
+XgramMusicLinksAsk	每次都詢問
+XgramMusicLinksBrowser	在瀏覽器中開啟
+XgramMusicLinksHere	在這裡播放
+XgramMusicLinksInfo	點一下 YouTube Music 連結時的動作
 XgramMuteFor	靜音 %1$s
 XgramMuteForever	永久靜音
 XgramMuteTopic	靜音
@@ -2724,6 +2731,11 @@ XgramPhotosHd	以 HD 傳送相片
 XgramPhotosHdSub	最高 2560 px，而非 1280：更清晰，檔案約為三倍大
 XgramPickCount	已選取：%1$s。點一下顯示
 XgramPickThis	傳送這個
+XgramPictureText	尋找圖片中的文字
+XgramPictureTextCopy	圖片中的文字
+XgramPictureTextInfo	圖片在您的手機上辨識，不會離開手機。辨識範圍包括螢幕上的圖片，以及您搜尋的對話中最近的圖片（須已下載）。只能辨識拉丁字母，無法辨識烏爾都文或阿拉伯文。
+XgramPictureTextNone	這張圖片中沒有可辨識的文字
+XgramPictureTextSub	在對話中搜尋時，也會尋找圖片裡的文字
 XgramPicturesAdd	加入訊息
 XgramPicturesMore	新增更多相片或影片
 XgramPicturesPhoto	第 %1$s 張相片，共 %2$s 張。點一下可編輯，長按可移動。
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	長按訊息時，快速表情回應的顯示位置。「�
 XgramReactionBarOff	關閉
 XgramReactionBarPopupInfo	在彈出選單中，快速表情回應會顯示在訊息上方。選擇「關閉」時，誰回應過和誰看過仍會顯示在選單最後。
 XgramReactionBarTop	頂端
+XgramReadAloud	朗讀
+XgramReadAloudFailed	手機的朗讀語音沒有回應
+XgramReadAloudNoVoice	您的手機沒有可朗讀%s的語音。您可以在手機設定的「文字轉語音」中新增
+XgramReadAloudSetting	朗讀訊息
+XgramReadAloudSettingSub	長按訊息，再點「朗讀」，手機就會唸出來
+XgramReadAloudStop	停止朗讀
 XgramReadDateHidden	因隱私設定而隱藏
 XgramReadDateTooOld	未知：傳送時間已太久
 XgramReadDateUnknown	未知
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	格式|粗體|markdown
 XgramSearchKwMaterialYou	色彩|顏色|動態色彩|monet|桌布色彩
 XgramSearchKwMedia	媒體|相片|照片|影片|gif|自動播放|音樂|語音
 XgramSearchKwMenuStyle	選單|彈出選單|彈出|快顯選單|精簡|小型|底部面板|面板|長按|選項
+XgramSearchKwMusicLinks	音樂, 歌曲, YouTube Music, OneMusic, 播放器, 開啟方式, 連結
 XgramSearchKwMute	靜音|取消靜音|開啟|關閉
 XgramSearchKwNavBar	分頁|底部列|導覽列|工具列|導覽
 XgramSearchKwNavScroll	捲動|縮小|收合|捲動時隱藏|精簡
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	鎖定密碼|pin|應用程式鎖|解鎖密碼|密碼|指�
 XgramSearchKwPayments	付款|信用卡|運送|機器人
 XgramSearchKwPeek	偷看|預覽|長按
 XgramSearchKwPhone	電話|號碼|手機|門號|sim
+XgramSearchKwPictureText	OCR, 圖片文字, 相片文字, 擷取文字, 掃描, 收據, 發票, 辨識, 搜尋圖片
 XgramSearchKwPower	省電|電池|電量|效能|動畫|低耗電|流暢
 XgramSearchKwPrivacyRule	隱私|誰可以|例外|一律允許|永不允許|一律分享|永不分享|所有人|沒有人|我的聯絡人
 XgramSearchKwProfile	個人檔案|名稱|名字|姓氏|相片|大頭貼|頭像
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	代理|代理伺服器|proxy|socks|mtproto|vpn|審查|翻牆|
 XgramSearchKwPush	推播|fcm|firebase|push
 XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|英里|貨幣|匯率|時區
 XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
+XgramSearchKwReadAloud	朗讀, 唸出來, 聽, 語音, 文字轉語音, TTS, 說話
 XgramSearchKwRtl	rtl|方向|由右至左|阿拉伯文|希伯來文
 XgramSearchKwScreenshot	螢幕截圖|截圖|螢幕錄影|螢幕擷取|受保護的內容|限制儲存
 XgramSearchKwSecret	私密對話|私密聊天|加密|端對端|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	共享媒體|分享的媒體
 XgramSearchKwShortMenus	選單|精簡選單|精簡|收合|展開|更多|圖示|按鈕|選項
 XgramSearchKwSizeLimit	大小限制|上限|大型檔案
 XgramSearchKwSizeUnit	mb|mib|位元組
+XgramSearchKwSkipSilence	略過靜音, 跳過, 無聲, 停頓, 空白, 間隔, 安靜, 加快, 語音訊息
 XgramSearchKwSnow	雪|雪花|下雪|冬天|聖誕|聖誕節|聖誕老人|派對帽|煙火|新年|跨年|節慶|節日
 XgramSearchKwSource	github|開源|開放原始碼|程式碼|原始碼
+XgramSearchKwSpeechTiny	離線, TinyASR, 這部手機, 裝置端, 語言, 下載, 轉為文字, 語音辨識, 烏爾都語, 隱私
 XgramSearchKwSpeed	速度|加速|更快
 XgramSearchKwStickers	貼圖|貼圖包|貼紙|gif|動態
 XgramSearchKwStorage	儲存空間|快取|空間|清除|清理|記憶體|釋出空間|檔案
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	翻譯樣式|顯示方式|內嵌|彈出
 XgramSearchKwTwoPane	平板|摺疊手機|摺疊|分割|雙欄|側邊導覽列
 XgramSearchKwUnsend	取消傳送|收回|撤回|復原|反悔
 XgramSearchKwUpdateChannel	測試版|beta|nightly|ci|更新管道
+XgramSearchKwUrdu	烏爾都語, 烏爾都文, 羅馬烏爾都語, 拉丁字母, 轉寫, 音譯, 文字, 字母, 印地語, 鍵盤
 XgramSearchKwUsername	使用者名稱|用戶名|@|帳號|連結|t.me
 XgramSearchKwVersion	版本|關於|更新|更新紀錄|build
 XgramSearchKwWallpaper	背景|桌布|背景圖片
 XgramSearchKwWebsites	網站|機器人|登入
+XgramSearchKwWidgets	小工具, widget, 主畫面, 桌面, 啟動器, 未讀, 置頂, 我的最愛
 XgramSearchKwXDrive	儲存的訊息|雲端硬碟|雲端|資料夾|檔案|儲存空間|整理|drive
 XgramSearchKwXgram	xgram|模組|額外|功能
 XgramSearchNightModeToggle	開啟或關閉夜間模式
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	將無聲影片以 GIF 傳送
 XgramSilentVideoGifSub	沒有聲音的短片會以 GIF 傳送。關閉後則以影片傳送。傳送前設為靜音的影片一律是 GIF。
 XgramSimilarChannels	類似頻道
 XgramSimilarClose	關閉類似頻道
+XgramSkipSilence	略過無聲片段
+XgramSkipSilenceSub	播放語音訊息時略過停頓
 XgramSnow	雪花
 XgramSnowInfo	開啟「減少動態效果」或手機的省電模式時，雪花會停止。
 XgramSnowSub	在對話列表和側邊選單的頂端。1 月 1 日換成煙火
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	移除金鑰
 XgramSpeechGeminiRemoveInfo	要從 XGram 移除您的 Gemini API 金鑰嗎？XDrive 的「用 AI 整理」也使用同一個金鑰。
 XgramSpeechGeminiTooLong	這則語音訊息太長，Gemini 無法處理
 XgramSpeechHeaderEngine	引擎
+XgramSpeechLanguages	離線語言
+XgramSpeechLanguagesInfo	選擇別人傳語音訊息給您時使用的語言。選了多種語言時，XGram 會聽出是哪一種。語言越少，出錯越少。語言從 huggingface.co 下載，由 Telegram 在那裡發布。
+XgramSpeechLanguagesNone	尚無
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	快速又準確
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	最快
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	最準確，但較慢。您金鑰的 Google 專案需要啟用計費：Pro 沒有免費額度
+XgramSpeechPackFailed	無法下載。點一下再試一次
+XgramSpeechPackHere	已在這部手機上，%s
+XgramSpeechPackLoading	正在下載，%s%%
+XgramSpeechPackSize	需下載 %s
 XgramSpeechPhone	這部手機
 XgramSpeechPhoneInfo	免費且無限次，在這部手機上處理。準確度較低，部分手機不支援。
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	最快。沒有 Premium 時，Telegram 每週只提供幾次免費額度。
+XgramSpeechTiny	離線（TinyASR）
+XgramSpeechTinyInfo	在這部手機上使用 Telegram 自家的語音模型 TinyASR 轉為文字。免費且無限次，語音訊息不會離開手機。每種語言需要下載 30 到 40 MB。
+XgramSpeechTinyMissing	TinyASR 無法在這部手機上執行
+XgramSpeechTinyNoLanguage	請先選擇一種語言：設定 › 對話與訊息 › 語音轉文字 › 離線語言
+XgramSpeechTinyOff	TinyASR 在這部手機上兩度導致應用程式關閉，因此已停用。想再試一次，請在「語音轉文字」中重新選擇它
+XgramSpeechTinyWait	語言仍在下載中
 XgramSpeechTitle	語音轉文字
 XgramSpoilerNoBlur	防雷內容不模糊
 XgramSpoilerNoBlurSub	防雷的相片和影片會變暗並顯示閃爍效果，而不是模糊。照常點一下即可顯示。
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	訊息文字會以您的 API 金鑰傳送給 Google 的 Gemini
 XgramTrGoogle	Google 翻譯
 XgramTrKey	API 金鑰
 XgramTrKeyNone	未設定
+XgramTrList	翻譯對話列表
+XgramTrListSub	已開啟翻譯的對話，最後一則訊息也會翻譯
 XgramTrMicrosoft	Microsoft 翻譯
 XgramTrModel	模型
 XgramTrNeedsKey	請在「設定 › 語言與翻譯 › 翻譯」中新增您的 API 金鑰
@@ -4602,6 +4644,15 @@ XgramUploadChannel	傳送檔案
 XgramUploadFiles	%1$d 個檔案 · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	正在傳送檔案…
+XgramUrduHeader	烏爾都語
+XgramUrduInfo	轉換在您的手機上完成，不會將任何內容傳送到別處。您收到的訊息也可以轉換：長按訊息，再點「轉換字母」。
+XgramUrduNothing	這段文字無法轉換成其他字母
+XgramUrduOther	轉換字母
+XgramUrduRomanTitle	拉丁字母烏爾都語
+XgramUrduToRoman	烏爾都文轉拉丁字母
+XgramUrduToRomanSub	輸入 کیا حال ہے，再點輸入框上方的 Kya haal hai
+XgramUrduToUrdu	拉丁字母轉烏爾都文
+XgramUrduToUrduSub	輸入 kya haal hai，再點輸入框上方的 کیا حال ہے
 XgramVideoAllowCamera	允許存取相機
 XgramVideoAllowCameraText	要開啟視訊，請在「設定」中允許 XGram 使用相機。
 XgramVideoAnswerWith	以視訊接聽
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	按下傳送後，訊息會等待幾秒，讓您在對�
 XgramWhatsNew	新功能
 XgramWhatsNewIntro	點大部分的項目會開啟該功能。XGram 的所有功能都在「認識 XGram」中。
 XgramWhatsNewOutro	之後可以在「設定」的「關於」中再次找到這份列表。
+XgramWidgetLocked	密碼鎖定已開啟，這裡不會顯示您的對話
+XgramWidgetLogin	請先登入 XGram
+XgramWidgetNoPinned	在 XGram 中置頂對話，就會顯示在這裡
+XgramWidgetNoUnread	全部已讀
+XgramWidgetPinned	置頂對話
+XgramWidgetPinnedInfo	您置頂的對話，點一下就能開啟
+XgramWidgetUnread	未讀對話
+XgramWidgetUnreadInfo	誰傳了訊息給您，以及最後一則訊息
+XgramWidgets	主畫面小工具
+XgramWidgetsByHand	長按主畫面的空白處，點一下「小工具」，再找到 XGram
+XgramWidgetsInfo	隱藏的對話絕不會出現在小工具中，查看小工具也不會將任何訊息標示為已讀。使用密碼鎖定時，只有密碼鎖定也允許在通知中顯示對話，小工具才會顯示對話。
+XgramWidgetsSub	在手機主畫面上顯示未讀或置頂對話
 XgramWnAccounts	帳號切換動畫
 XgramWnAccountsText	您點的大頭貼會放大成它的對話列表。
 XgramWnAttach	全新的附件選單

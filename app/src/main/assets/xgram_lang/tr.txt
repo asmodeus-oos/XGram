@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Müzik
 XgramHeaderNavigation	Gezinme
 XgramHeaderOnlineStatus	Çevrimiçi durumu
 XgramHeaderPeople	Kişiler
+XgramHeaderPictures	Resimler
 XgramHeaderPlayback	Oynatma
 XgramHeaderProfiles	Profiller
 XgramHeaderReading	Okuma
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Bu mesajlar görsel olarak paylaşılamaz
 XgramMsgImageSave	Kaydet
 XgramMsgImageSend	Sohbete gönder
 XgramMsgImageTitle	Görsel olarak mesajlar
+XgramMusicLinks	YouTube Music bağlantıları
+XgramMusicLinksAlways	Her zaman aynısını yap…
+XgramMusicLinksAsk	Her seferinde sor
+XgramMusicLinksBrowser	Tarayıcıda aç
+XgramMusicLinksHere	Burada çal
+XgramMusicLinksInfo	Bir YouTube Music bağlantısına dokunduğunuzda ne olacağı
 XgramMuteFor	%1$s sessize al
 XgramMuteForever	Süresiz sessize al
 XgramMuteTopic	Sessize al
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Fotoğrafları HD gönder
 XgramPhotosHdSub	1280 yerine 2560 piksele kadar: daha net, yaklaşık üç kat büyük
 XgramPickCount	Seçilen: %1$s. Göster
 XgramPickThis	Bunu gönder
+XgramPictureText	Resimlerdeki metinleri bul
+XgramPictureTextCopy	Resimdeki metin
+XgramPictureTextInfo	Resimler telefonunuzda okunur ve orada kalır: ekranınızdakiler ve arama yaptığınız sohbetin indirilmiş son resimleri. Latin harflerini okur, Urduca veya Arapça okumaz.
+XgramPictureTextNone	Bu resimde okunacak metin yok
+XgramPictureTextSub	Sohbette arama, resimlerin içindeki sözcükleri de bulur
 XgramPicturesAdd	Mesaja ekle
 XgramPicturesMore	Daha fazla fotoğraf veya video ekle
 XgramPicturesPhoto	Fotoğraf %1$s / %2$s. Düzenlemek için dokunun, taşımak için basılı tutun.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Bir mesajı basılı tutunca hızlı tepkilerin nerede gör
 XgramReactionBarOff	Kapalı
 XgramReactionBarPopupInfo	Açılır menüde hızlı tepkiler mesajın üstünde görünür. Kapalıyken kimlerin tepki verdiği ve gördüğü menünün sonunda kalır.
 XgramReactionBarTop	Üstte
+XgramReadAloud	Sesli oku
+XgramReadAloudFailed	Telefonunuzun sesi yanıt vermedi
+XgramReadAloudNoVoice	Telefonunuzda bu dil için ses yok: %s. Telefonun ayarlarındaki Metin okuma bölümünden ekleyebilirsiniz
+XgramReadAloudSetting	Mesajları sesli oku
+XgramReadAloudSettingSub	Bir mesajı basılı tutup Sesli oku'ya dokunun, telefonunuzun sesi okusun
+XgramReadAloudStop	Okumayı durdur
 XgramReadDateHidden	Gizlilik ayarları nedeniyle gizli
 XgramReadDateTooOld	Bilinmiyor: çok önce gönderilmiş
 XgramReadDateUnknown	Bilinmiyor
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	biçimlendirme|kalın|markdown
 XgramSearchKwMaterialYou	renkler|dinamik renk|monet|duvar kağıdı renkleri
 XgramSearchKwMedia	medya|fotoğraf|video|gif|otomatik oynatma|müzik|ses
 XgramSearchKwMenuStyle	menü, menüler, açılır menü, popup, bağlam menüsü, küçük, kayan, alt panel, uzun basma, basılı tut, seçenekler
+XgramSearchKwMusicLinks	müzik, şarkı, YouTube Music, OneMusic, oynatıcı, birlikte aç, bağlantı
 XgramSearchKwMute	sessize al|sesi aç|aç|kapat
 XgramSearchKwNavBar	sekmeler|alt çubuk|gezinme çubuğu|araç çubuğu|gezinme
 XgramSearchKwNavScroll	kaydır|kaydırma|küçült|daralt|kaydırınca gizle|gizle
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	geçiş kodu|pin|uygulama kilidi|kilit kodu|parola|parmak 
 XgramSearchKwPayments	ödemeler|kartlar|teslimat|kargo|botlar
 XgramSearchKwPeek	göz atma|önizleme|basılı tutma|uzun basma
 XgramSearchKwPhone	telefon|numara|cep|sim
+XgramSearchKwPictureText	OCR, fotoğraftaki yazı, resimdeki metin, tara, fiş, fatura, oku, resimlerde ara, metin tanıma
 XgramSearchKwPower	güç tasarrufu|pil tasarrufu|pil|batarya|enerji|performans|animasyonlar|akıcı
 XgramSearchKwPrivacyRule	gizlilik|kimler|istisnalar|her zaman izin ver|asla izin verme|her zaman paylaş|asla paylaşma|herkes|hiç kimse|kişilerim
 XgramSearchKwProfile	profil|ad|isim|soyadı|fotoğraf|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|vekil sunucu|socks|mtproto|vpn|sansür|bağlantı
 XgramSearchKwPush	fcm|firebase|anlık bildirim|push
 XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönüştür|dönüştürücü|birimler|mil|para birimi|döviz kuru|saat dilimi
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
+XgramSearchKwReadAloud	sesli oku, dinle, ses, metin okuma, metinden sese, TTS, seslendir, konuş
 XgramSearchKwRtl	rtl|yön|sağdan sola|arapça|ibranice
 XgramSearchKwScreenshot	ekran görüntüsü|ekran kaydı|ekran yakalama|korumalı içerik|kısıtlı kaydetme
 XgramSearchKwSecret	gizli sohbetler|şifreli|uçtan uca|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	paylaşılan medya
 XgramSearchKwShortMenus	menü, menüler, kısa, uzun, küçük, daralt, katla, diğer, daha fazla, simgeler, düğmeler, seçenekler
 XgramSearchKwSizeLimit	boyut sınırı|sınır|limit|büyük dosyalar
 XgramSearchKwSizeUnit	mb|mib|bayt
+XgramSearchKwSkipSilence	sessizliği atla, sessizlik, duraklama, boşluk, daha hızlı, sesli mesaj
 XgramSearchKwSnow	kar|kar taneleri|kış|noel|yılbaşı|noel baba|parti şapkası|havai fişek|yeni yıl|kutlama
 XgramSearchKwSource	github|açık kaynak|kod|kaynak
+XgramSearchKwSpeechTiny	çevrimdışı, internetsiz, TinyASR, bu telefonda, diller, indir, metne dönüştür, Urduca, gizli
 XgramSearchKwSpeed	hız|daha hızlı
 XgramSearchKwStickers	çıkartma|çıkartmalar|çıkartma paketleri|sticker|gif|hareketli
 XgramSearchKwStorage	depolama|önbellek|alan|temizle|boşalt|bellek|hafıza|disk|yer aç|dosyalar
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	çeviri stili|satır içi|açılır pencere
 XgramSearchKwTwoPane	tablet|katlanabilir|katlama|bölünmüş|iki bölme|çift panel|yan çubuk
 XgramSearchKwUnsend	göndermeyi geri al, geri çek, geri al, iptal et
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
+XgramSearchKwUrdu	Urduca, Latin harfleriyle Urduca, roman urdu, harf çevirisi, transliterasyon, alfabe, harfler, Hintçe, klavye
 XgramSearchKwUsername	kullanıcı adı|@|bağlantı|link|t.me
 XgramSearchKwVersion	sürüm|versiyon|derleme|hakkında|güncelleme|yenilikler
 XgramSearchKwWallpaper	duvar kağıdı|duvar kâğıdı|arka plan
 XgramSearchKwWebsites	web siteleri|siteler|botlar|giriş
+XgramSearchKwWidgets	widget, ana ekran, launcher, okunmamış, sabitlenen, favoriler
 XgramSearchKwXDrive	kayıtlı mesajlar|sürücü|bulut|klasörler|dosyalar|depolama|düzenle
 XgramSearchKwXgram	xgram|mod|ek|özellikler
 XgramSearchNightModeToggle	Gece modunu aç veya kapat
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Sessiz videoları GIF olarak gönder
 XgramSilentVideoGifSub	Sesi olmayan kısa videolar GIF olarak gönderilir. Kapalıyken video olarak gönderilir. Göndermeden önce sesini kapattığınız video her zaman GIF olur.
 XgramSimilarChannels	Benzer kanallar
 XgramSimilarClose	Benzer kanalları kapat
+XgramSkipSilence	Sessizliği atla
+XgramSkipSilenceSub	Sesli mesajlardaki duraklamalar atlanır
 XgramSnow	Kar
 XgramSnowInfo	Animasyonları azalt veya telefonunuzun pil tasarrufu açıkken kar durur.
 XgramSnowSub	Sohbet listesinin ve yan menünün üstünde. 1 Ocak'ta havai fişekler
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Anahtarı kaldır
 XgramSpeechGeminiRemoveInfo	Gemini API anahtarınız XGram'dan kaldırılsın mı? XDrive'daki Yapay zekâ ile düzenle de aynı anahtarı kullanır.
 XgramSpeechGeminiTooLong	Bu sesli mesaj Gemini için çok uzun
 XgramSpeechHeaderEngine	Dönüştürücü
+XgramSpeechLanguages	Çevrimdışı diller
+XgramSpeechLanguagesInfo	Size hangi dillerde sesli mesaj geliyorsa onları seçin. Birden fazla dil seçerseniz XGram hangisi olduğunu dinleyerek anlar. Ne kadar az dil, o kadar az hata. İndirmeler huggingface.co adresinden gelir; Telegram onları orada yayımlar.
+XgramSpeechLanguagesNone	Henüz yok
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Hızlı ve doğru
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	En hızlı
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	En doğru ama daha yavaş. Anahtarınızın Google projesinde faturalandırma gerekir: Pro'nun ücretsiz kotası yok
+XgramSpeechPackFailed	İndirilemedi. Tekrar denemek için dokunun
+XgramSpeechPackHere	Bu telefonda, %s
+XgramSpeechPackLoading	İndiriliyor, %%%s
+XgramSpeechPackSize	İndirme boyutu: %s
 XgramSpeechPhone	Bu telefon
 XgramSpeechPhoneInfo	Ücretsiz ve sınırsız, bu telefonda. Daha az doğrudur ve bazı telefonlar yapamaz.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	En hızlısı. Premium olmadan Telegram haftada yalnızca birkaç ücretsiz hak verir.
+XgramSpeechTiny	Çevrimdışı (TinyASR)
+XgramSpeechTinyInfo	Bu telefonda, Telegram'ın kendi konuşma modeli TinyASR ile. Ücretsiz ve sınırsızdır, hiçbir sesli mesaj telefondan çıkmaz. Her dil 30-40 MB'lık bir indirmedir.
+XgramSpeechTinyMissing	TinyASR bu telefonda çalışmıyor
+XgramSpeechTinyNoLanguage	Önce bir dil seçin: Ayarlar › Sohbetler ve mesajlar › Sesten metne › Çevrimdışı diller
+XgramSpeechTinyOff	TinyASR bu telefonda uygulamayı iki kez kapattığı için durduruldu. Yeniden denemek için Sesten metne bölümünde tekrar seçin
+XgramSpeechTinyWait	Dil hâlâ indiriliyor
 XgramSpeechTitle	Sesten metne
 XgramSpoilerNoBlur	Bulanıklık olmadan spoiler
 XgramSpoilerNoBlurSub	Spoiler altındaki fotoğraf ve videolar bulanık yerine, parıltılarla karartılmış görünür. Her zamanki gibi görmek için dokunun.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Mesajın metni API anahtarınızla Google'ın Gemini'sine gön
 XgramTrGoogle	Google Çeviri
 XgramTrKey	API anahtarı
 XgramTrKeyNone	Ayarlanmadı
+XgramTrList	Sohbet listesini çevir
+XgramTrListSub	Çevrilen sohbetlerin son mesajı
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Model
 XgramTrNeedsKey	API anahtarınızı Ayarlar › Dil ve çeviri › Çeviri bölümünde ekleyin
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Dosya gönderme
 XgramUploadFiles	%1$d dosya · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	Dosyalar gönderiliyor…
+XgramUrduHeader	Urduca
+XgramUrduInfo	Her şey telefonunuzda yapılır, hiçbir yere bir şey gönderilmez. Okuduğunuz mesajlar da dönüştürülebilir: birini basılı tutup Başka harflerle'ye dokunun.
+XgramUrduNothing	Bu metin başka harflere dönüştürülemiyor
+XgramUrduOther	Başka harflerle
+XgramUrduRomanTitle	Latin harfleriyle Urduca
+XgramUrduToRoman	Urducadan Latin harflerine
+XgramUrduToRomanSub	Mesaj kutusuna کیا حال ہے yazın, ardından üstünde çıkan Kya haal hai yazısına dokunun
+XgramUrduToUrdu	Latin harflerinden Urducaya
+XgramUrduToUrduSub	Mesaj kutusuna kya haal hai yazın, ardından üstünde çıkan کیا حال ہے yazısına dokunun
 XgramVideoAllowCamera	Kamera erişimine izin verin
 XgramVideoAllowCameraText	Görüntüyü açmak için Ayarlar'da XGram'ın kamerayı kullanmasına izin verin.
 XgramVideoAnswerWith	Görüntülü yanıtla
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Mesaj, Gönder'den sonra birkaç saniye bekler; kimseye
 XgramWhatsNew	Yenilikler
 XgramWhatsNewIntro	Çoğu satır özelliği açar. XGram'ın yapabildiği her şey XGram'ı tanıyın sayfasında.
 XgramWhatsNewOutro	Bu listeyi Ayarlar'da, Hakkında bölümünde yeniden bulabilirsiniz.
+XgramWidgetLocked	Geçiş kodu kilidiniz sohbetlerinizi burada gizliyor
+XgramWidgetLogin	Önce XGram'a giriş yapın
+XgramWidgetNoPinned	XGram'da bir sohbet sabitleyin, burada görünsün
+XgramWidgetNoUnread	Hepsi okundu
+XgramWidgetPinned	Sabitlenen sohbetler
+XgramWidgetPinnedInfo	Sabitlediğiniz sohbetler bir dokunuş uzağınızda
+XgramWidgetUnread	Okunmamış sohbetler
+XgramWidgetUnreadInfo	Size kimlerin yazdığı ve son mesaj
+XgramWidgets	Ana ekran widget'ları
+XgramWidgetsByHand	Ana ekranınızda boş bir yeri basılı tutun, Widget'lar'a dokunun ve XGram'ı bulun
+XgramWidgetsInfo	Gizlenen sohbetler widget'larda asla görünmez ve bir widget'a bakmak hiçbir şeyi okundu olarak işaretlemez. Geçiş kodu kilidi açıkken sohbetler, yalnızca kilit bildirimlerde de görünmelerine izin veriyorsa görünür.
+XgramWidgetsSub	Okunmamış veya sabitlenen sohbetler telefonunuzun ana ekranında
 XgramWnAccounts	Hesaplar hareket hâlinde
 XgramWnAccountsText	Dokunduğunuz fotoğraf büyüyüp o hesabın sohbet listesine dönüşür.
 XgramWnAttach	Yeni bir ek menüsü

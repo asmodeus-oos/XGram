@@ -1915,6 +1915,7 @@ XgramHeaderMusic	இசை
 XgramHeaderNavigation	நேவிகேஷன்
 XgramHeaderOnlineStatus	ஆன்லைன் நிலை
 XgramHeaderPeople	நபர்கள்
+XgramHeaderPictures	படங்கள்
 XgramHeaderPlayback	பிளேபேக்
 XgramHeaderProfiles	புரொஃபைல்கள்
 XgramHeaderReading	படித்தல்
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	இந்தச் செய்திகளைப் ப
 XgramMsgImageSave	சேமி
 XgramMsgImageSend	அரட்டைக்கு அனுப்பு
 XgramMsgImageTitle	செய்திகள் ஒரு படமாக
+XgramMusicLinks	YouTube Music லிங்க்குகள்
+XgramMusicLinksAlways	எப்போதும் ஒரே மாதிரி செய்…
+XgramMusicLinksAsk	ஒவ்வொரு முறையும் என்னிடம் கேள்
+XgramMusicLinksBrowser	பிரவுசரில் திற
+XgramMusicLinksHere	இங்கேயே இயக்கு
+XgramMusicLinksInfo	YouTube Music லிங்க்கைத் தட்டினால் என்ன நடக்க வேண்டும்
 XgramMuteFor	மியூட் செய்: %1$s
 XgramMuteForever	நிரந்தரமாக மியூட் செய்
 XgramMuteTopic	மியூட் செய்
@@ -2724,6 +2731,11 @@ XgramPhotosHd	ஃபோட்டோக்களை HD-இல் அனுப்�
 XgramPhotosHdSub	1280-க்குப் பதில் 2560 px வரை: தெளிவானது, சுமார் மூன்று மடங்கு பெரியது
 XgramPickCount	தேர்ந்தெடுத்தவை: %1$s. அவற்றைக் காட்டு
 XgramPickThis	இதை அனுப்பு
+XgramPictureText	படங்களில் உள்ள எழுத்தைத் தேடு
+XgramPictureTextCopy	படத்தில் உள்ள எழுத்து
+XgramPictureTextInfo	படங்கள் உங்கள் ஃபோனிலேயே படிக்கப்படும், ஃபோனை விட்டு வெளியே செல்லாது: திரையில் உள்ள படங்களும், நீங்கள் தேடும் அரட்டையின் கடைசிப் படங்களும், அவை டவுன்லோட் ஆகியிருந்தால். லத்தீன் எழுத்துகளை (A-Z) மட்டுமே படிக்கும், உருது அல்லது அரபியைப் படிக்காது.
+XgramPictureTextNone	இந்தப் படத்தில் படிக்கக்கூடிய எழுத்து எதுவும் இல்லை
+XgramPictureTextSub	அரட்டையில் தேடும்போது படங்களில் உள்ள சொற்களும் கிடைக்கும்
 XgramPicturesAdd	செய்தியில் சேர்
 XgramPicturesMore	மேலும் ஃபோட்டோக்கள் அல்லது வீடியோக்களைச் சேர்
 XgramPicturesPhoto	ஃபோட்டோ %1$s / %2$s. திருத்த தட்டுங்கள், நகர்த்த அழுத்திப் பிடியுங்கள்.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	செய்தியை அழுத்திப் பி
 XgramReactionBarOff	ஆஃப்
 XgramReactionBarPopupInfo	பாப்அப் மெனுவில் விரைவு ரியாக்ஷன்கள் செய்தியின் மேலே தெரியும். ‘ஆஃப்’ என்றால், யார் ரியாக்ட் செய்தார்கள், யார் பார்த்தார்கள் என்பது மெனுவின் கடைசியில் இருக்கும்.
 XgramReactionBarTop	மேலே
+XgramReadAloud	வாசித்துக் காட்டு
+XgramReadAloudFailed	ஃபோனின் குரல் பதிலளிக்கவில்லை
+XgramReadAloudNoVoice	இந்த மொழிக்கான குரல் உங்கள் ஃபோனில் இல்லை: %s. ஃபோனின் அமைப்புகளில், ‘உரையிலிருந்து பேச்சு’ பகுதியில் சேர்க்கலாம்
+XgramReadAloudSetting	செய்திகளை வாசித்துக் காட்டு
+XgramReadAloudSettingSub	செய்தியை அழுத்திப் பிடித்து, ‘வாசித்துக் காட்டு’ என்பதைத் தட்டுங்கள்: ஃபோனின் குரல் அதை வாசிக்கும்
+XgramReadAloudStop	வாசிப்பதை நிறுத்து
 XgramReadDateHidden	தனியுரிமை அமைப்புகளால் மறைக்கப்பட்டது
 XgramReadDateTooOld	தெரியவில்லை: அனுப்பி நீண்ட நாட்கள் ஆகிவிட்டன
 XgramReadDateUnknown	தெரியவில்லை
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	எழுத்து வடிவமைப்பு|த�
 XgramSearchKwMaterialYou	நிறங்கள்|வால்பேப்பர் நிறங்கள்|dynamic color|monet|material you
 XgramSearchKwMedia	மீடியா|ஃபோட்டோ|வீடியோ|தானாக இயங்குதல்|இசை|குரல்|media|gif|autoplay
 XgramSearchKwMenuStyle	மெனு, மெனுக்கள், பாப்அப், கச்சிதம், ஷீட், அழுத்திப் பிடி, விருப்பங்கள், menu, popup, pop-up, compact, sheet, long press
+XgramSearchKwMusicLinks	இசை, பாடல், பாட்டு, YouTube Music, OneMusic, பிளேயர், லிங்க், music, song, open with
 XgramSearchKwMute	மியூட்|மியூட் நீக்கு|ஆன்|ஆஃப்|mute|unmute
 XgramSearchKwNavBar	டேப்கள்|கீழ் பார்|நேவிகேஷன் பார்|நேவிகேஷன்|tabs|bottom bar|navigation
 XgramSearchKwNavScroll	ஸ்க்ரோல்|சிறிதாக்கு|சுருக்கு|ஸ்க்ரோல் செய்யும்போது மறை|scroll|shrink|collapse
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	பாஸ்கோடு|பின்|ஆப்ஸ் ல�
 XgramSearchKwPayments	பணம் செலுத்துதல்|கார்டுகள்|டெலிவரி|பாட்கள்|payments|cards|shipping
 XgramSearchKwPeek	எட்டிப் பார்|அழுத்திப் பிடி|peek|long press
 XgramSearchKwPhone	ஃபோன்|போன்|எண்|நம்பர்|மொபைல்|சிம்|phone|number
+XgramSearchKwPictureText	OCR, படத்தில் உள்ள எழுத்து, ஃபோட்டோ, ஸ்கேன், ரசீது, பில், படங்களைத் தேடு, text in photos, scan, receipt
 XgramSearchKwPower	பேட்டரி|மின்சக்தி|வேகம்|அனிமேஷன்கள்|battery|power saving|performance
 XgramSearchKwPrivacyRule	தனியுரிமை|யார்|விதிவிலக்குகள்|எப்போதும் அனுமதி|ஒருபோதும் அனுமதிக்காதே|அனைவரும்|யாரும் இல்லை|என் தொடர்புகள்|privacy
 XgramSearchKwProfile	புரொஃபைல்|பெயர்|முதல் பெயர்|கடைசிப் பெயர்|ஃபோட்டோ|profile|name|avatar|dp
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	ப்ராக்ஸி|இணைப்பு|தடை|prox
 XgramSearchKwPush	புஷ்|fcm|firebase|push
 XgramSearchKwQuickResults	கால்குலேட்டர்|கணக்கு|கணக்கீடு|கூட்டல்|மாற்று|அலகுகள்|நாணயம்|மாற்று விகிதம்|நேர மண்டலம்|calculator|convert|currency
 XgramSearchKwReactions	ரியாக்ஷன்கள்|விரைவு ரியாக்ஷன்|இதயம்|லைக்|reaction|like
+XgramSearchKwReadAloud	வாசித்துக் காட்டு, சத்தமாகப் படி, கேட்க, குரல், பேச்சு, read aloud, listen, text to speech, TTS
 XgramSearchKwRtl	வலமிருந்து இடம்|திசை|அரபு|ஹீப்ரு|rtl
 XgramSearchKwScreenshot	ஸ்கிரீன்ஷாட்|ஸ்கிரீன் ரெக்கார்டிங்|பாதுகாக்கப்பட்ட உள்ளடக்கம்|screenshot|screen recording|protected content
 XgramSearchKwSecret	ரகசிய அரட்டைகள்|ரகசியம்|என்கிரிப்ஷன்|secret|encrypted|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	பகிர்ந்த மீடியா|shared medi
 XgramSearchKwShortMenus	மெனு, மெனுக்கள், சுருக்கம், நீளம், கச்சிதம், மேலும், ஐகான்கள், பட்டன்கள், விருப்பங்கள், menu, short, compact, more
 XgramSearchKwSizeLimit	அளவு வரம்பு|வரம்பு|பெரிய ஃபைல்கள்|size limit
 XgramSearchKwSizeUnit	mb|mib|bytes|பைட்
+XgramSearchKwSkipSilence	நிசப்தத்தைத் தவிர், நிசப்தம், மௌனம், இடைவெளி, வேகமாக, குரல் செய்தி, skip silence, pause
 XgramSearchKwSnow	பனி|குளிர்காலம்|கிறிஸ்துமஸ்|சான்டா|பார்ட்டி தொப்பி|வாணவேடிக்கை|பட்டாசு|புத்தாண்டு|பண்டிகை|snow|christmas|new year
 XgramSearchKwSource	சோர்ஸ் கோட்|github|open source|code|source
+XgramSearchKwSpeechTiny	ஆஃப்லைன், TinyASR, இந்த ஃபோன், மொழிகள், டவுன்லோட், எழுத்தாக்கு, உருது, தனியுரிமை, offline, transcribe
 XgramSearchKwSpeed	வேகம்|வேகமாக|speed|faster
 XgramSearchKwStickers	ஸ்டிக்கர்கள்|ஸ்டிக்கர் பேக்|அசையும்|stickers|gif
 XgramSearchKwStorage	ஸ்டோரேஜ்|சேமிப்பகம்|கேஷ்|இடம்|அழி|மெமரி|காலி செய்|ஃபைல்கள்|storage|cache|memory
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	மொழிபெயர்ப்பு ஸ்டை
 XgramSearchKwTwoPane	டேப்லெட்|ஃபோல்டபிள்|மடிக்கும் ஃபோன்|இரண்டு பகுதிகள்|பக்க நேவிகேஷன்|tablet|fold|split|rail
 XgramSearchKwUnsend	அனுப்பியதைத் திரும்பப் பெறு, திரும்ப எடு, ரத்து, செயல்தவிர், unsend, recall, undo
 XgramSearchKwUpdateChannel	பீட்டா|சேனல்|beta|nightly|ci|channel
+XgramSearchKwUrdu	உருது, ரோமன் உருது, எழுத்துப்பெயர்ப்பு, எழுத்து, இந்தி, ஹிந்தி, கீபோர்டு, Urdu, Roman Urdu, transliteration
 XgramSearchKwUsername	யூசர்நேம்|பயனர்பெயர்|லிங்க்|username|@|t.me
 XgramSearchKwVersion	பதிப்பு|அறிமுகம்|அப்டேட்|புதியது என்ன|version|build|update|changelog
 XgramSearchKwWallpaper	வால்பேப்பர்|பின்னணி|wallpaper|background
 XgramSearchKwWebsites	இணையதளங்கள்|பாட்கள்|உள்நுழைவு|websites|bots|login
+XgramSearchKwWidgets	விட்ஜெட், முகப்புத் திரை, ஹோம் ஸ்கிரீன், லாஞ்சர், படிக்காதவை, பின் செய்தவை, பிடித்தவை, widget, home screen
 XgramSearchKwXDrive	சேமித்த செய்திகள்|டிரைவ்|கிளவுட்|ஃபோல்டர்கள்|ஃபைல்கள்|ஸ்டோரேஜ்|ஒழுங்குபடுத்து|saved messages|drive|cloud|xdrive
 XgramSearchKwXgram	xgram|கூடுதல்|அம்சங்கள்|mod|extra|features
 XgramSearchNightModeToggle	நைட் மோட் ஆன் அல்லது ஆஃப்
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	ஒலியில்லா வீடியோக்கள�
 XgramSilentVideoGifSub	ஒலி இல்லாத குறுகிய வீடியோக்கள் GIFகளாக அனுப்பப்படும். ஆஃபில் இருந்தால், வீடியோக்களாகவே அனுப்பப்படும். அனுப்பும் முன் நீங்கள் மியூட் செய்யும் வீடியோ எப்போதும் GIF தான்.
 XgramSimilarChannels	ஒத்த சேனல்கள்
 XgramSimilarClose	ஒத்த சேனல்களை மூடு
+XgramSkipSilence	நிசப்தத்தைத் தவிர்
+XgramSkipSilenceSub	குரல் செய்திகளில் பேச்சில்லாத இடைவெளிகளைத் தாண்டிச் செல்லும்
 XgramSnow	பனி
 XgramSnowInfo	‘அசைவைக் குறை’ அல்லது உங்கள் ஃபோனின் பேட்டரி சேமிப்பான் ஆனில் இருந்தால் பனி நிற்கும்.
 XgramSnowSub	அரட்டைப் பட்டியல், பக்க மெனுவின் மேலே. ஜனவரி 1 அன்று வாணவேடிக்கை
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	கீயை அகற்று
 XgramSpeechGeminiRemoveInfo	XGram-இலிருந்து உங்கள் Gemini API கீயை அகற்றவா? XDrive-இல் உள்ள ‘AI மூலம் ஒழுங்குபடுத்து’ வசதியும் இதே கீயைப் பயன்படுத்துகிறது.
 XgramSpeechGeminiTooLong	இந்தக் குரல் செய்தி Gemini-க்கு மிக நீளமானது
 XgramSpeechHeaderEngine	இன்ஜின்
+XgramSpeechLanguages	ஆஃப்லைன் மொழிகள்
+XgramSpeechLanguagesInfo	மற்றவர்கள் உங்களுக்குக் குரல் செய்திகள் அனுப்பும் மொழிகளைத் தேர்வு செய்யுங்கள். பல மொழிகள் இருந்தால், எந்த மொழி என்பதை XGram கேட்டுக் கண்டறியும். மொழிகள் குறைந்தால் பிழைகளும் குறையும். Telegram வெளியிடும் huggingface.co தளத்திலிருந்து இவை டவுன்லோட் ஆகும்.
+XgramSpeechLanguagesNone	இன்னும் எதுவும் இல்லை
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	வேகமானது, துல்லியமானது
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	மிக வேகமானது
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	மிகத் துல்லியமானது, ஆனால் மெதுவானது. உங்கள் கீயின் Google project-இல் பில்லிங் தேவை: Pro-விற்கு இலவச வரம்பு இல்லை
+XgramSpeechPackFailed	டவுன்லோட் ஆகவில்லை. மீண்டும் முயற்சி செய்ய தட்டுங்கள்
+XgramSpeechPackHere	இந்த ஃபோனில் உள்ளது, %s
+XgramSpeechPackLoading	டவுன்லோட் ஆகிறது, %s%%
+XgramSpeechPackSize	டவுன்லோட் அளவு: %s
 XgramSpeechPhone	இந்த ஃபோன்
 XgramSpeechPhoneInfo	இந்த ஃபோனிலேயே, இலவசம், வரம்பில்லை. துல்லியம் குறைவு, சில ஃபோன்களில் இது வேலை செய்யாது.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	மிக வேகமானது. Premium இல்லாவிட்டால், வாரத்திற்குச் சில இலவச முயற்சிகளை மட்டுமே Telegram தரும்.
+XgramSpeechTiny	ஆஃப்லைன் (TinyASR)
+XgramSpeechTinyInfo	இந்த ஃபோனிலேயே, Telegram-இன் சொந்தப் பேச்சு மாடலான TinyASR மூலம். இலவசம், வரம்பில்லை, எந்தக் குரல் செய்தியும் ஃபோனை விட்டு வெளியே செல்லாது. ஒவ்வொரு மொழிக்கும் 30 முதல் 40 MB டவுன்லோட் தேவை.
+XgramSpeechTinyMissing	TinyASR இந்த ஃபோனில் இயங்காது
+XgramSpeechTinyNoLanguage	முதலில் ஒரு மொழியைத் தேர்வு செய்யுங்கள்: அமைப்புகள் › அரட்டைகள் மற்றும் செய்திகள் › குரலை எழுத்தாக்கு › ஆஃப்லைன் மொழிகள்
+XgramSpeechTinyOff	TinyASR காரணமாக இந்த ஃபோனில் ஆப்ஸ் இரண்டு முறை மூடப்பட்டது, அதனால் TinyASR நிறுத்தப்பட்டது. மீண்டும் முயற்சி செய்ய, ‘குரலை எழுத்தாக்கு’ பக்கத்தில் அதை மறுபடியும் தேர்வு செய்யுங்கள்
+XgramSpeechTinyWait	மொழி இன்னும் டவுன்லோட் ஆகிறது
 XgramSpeechTitle	குரலை எழுத்தாக்கு
 XgramSpoilerNoBlur	மங்கல் இல்லாத ஸ்பாய்லர்கள்
 XgramSpoilerNoBlurSub	ஸ்பாய்லரின் கீழ் உள்ள ஃபோட்டோக்களும் வீடியோக்களும் மங்கலாகாமல், மின்னும் புள்ளிகளுடன் இருட்டாகத் தெரியும். வழக்கம்போல் காண தட்டுங்கள்.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	செய்தியின் எழுத்து உங்
 XgramTrGoogle	Google Translate
 XgramTrKey	API கீ
 XgramTrKeyNone	அமைக்கவில்லை
+XgramTrList	அரட்டைப் பட்டியலை மொழிபெயர்
+XgramTrListSub	மொழிபெயர்க்கப்படும் அரட்டைகளின் கடைசிச் செய்தி
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	மாடல்
 XgramTrNeedsKey	உங்கள் API கீயை இங்கே சேருங்கள்: அமைப்புகள் › மொழி மற்றும் மொழிபெயர்ப்பு › மொழிபெயர்ப்பு
@@ -4602,6 +4644,15 @@ XgramUploadChannel	ஃபைல்களை அனுப்புதல்
 XgramUploadFiles	%1$d {1|ஃபைல்|ஃபைல்கள்} · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	ஃபைல்களை அனுப்புகிறது…
+XgramUrduHeader	உருது
+XgramUrduInfo	உங்கள் ஃபோனிலேயே மாற்றப்படும், எதுவும் எங்கும் அனுப்பப்படாது. நீங்கள் படிக்கும் செய்திகளையும் மாற்றலாம்: ஒரு செய்தியை அழுத்திப் பிடித்து, ‘வேறு எழுத்தில்’ என்பதைத் தட்டுங்கள்.
+XgramUrduNothing	இதை வேறு எழுத்தில் மாற்ற முடியாது
+XgramUrduOther	வேறு எழுத்தில்
+XgramUrduRomanTitle	ரோமன் உருது
+XgramUrduToRoman	உருதுவை ரோமன் உருதுவாக மாற்று
+XgramUrduToRomanSub	உருதுவில் کیا حال ہے என டைப் செய்து, செய்திப் பெட்டிக்கு மேலே வரும் Kya haal hai என்பதைத் தட்டுங்கள்
+XgramUrduToUrdu	ரோமன் உருதுவை உருதுவாக மாற்று
+XgramUrduToUrduSub	kya haal hai என டைப் செய்து, செய்திப் பெட்டிக்கு மேலே வரும் کیا حال ہے என்பதைத் தட்டுங்கள்
 XgramVideoAllowCamera	கேமரா அனுமதி கொடுங்கள்
 XgramVideoAllowCameraText	வீடியோவை ஆன் செய்ய, அமைப்புகளில் கேமராவைப் பயன்படுத்த XGram-ஐ அனுமதியுங்கள்.
 XgramVideoAnswerWith	வீடியோவுடன் ஏற்றுக்கொள்
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	‘அனுப்பு’ தட்டிய பி�
 XgramWhatsNew	புதியது என்ன
 XgramWhatsNewIntro	பெரும்பாலான வரிசைகள் அந்த அம்சத்தைத் திறக்கும். XGram செய்யக்கூடிய அனைத்தும் ‘XGram வழிகாட்டி’யில் உள்ளன.
 XgramWhatsNewOutro	இந்தப் பட்டியலை மீண்டும் அமைப்புகளில் ‘அறிமுகம்’ கீழ் காணலாம்.
+XgramWidgetLocked	பாஸ்கோடு லாக் உங்கள் அரட்டைகளை இங்கே மறைக்கிறது
+XgramWidgetLogin	முதலில் XGram-இல் உள்நுழையுங்கள்
+XgramWidgetNoPinned	XGram-இல் ஒரு அரட்டையைப் பின் செய்தால் இங்கே தெரியும்
+XgramWidgetNoUnread	எல்லாம் படித்தாயிற்று
+XgramWidgetPinned	பின் செய்த அரட்டைகள்
+XgramWidgetPinnedInfo	நீங்கள் பின் செய்த அரட்டைகள், ஒரே தட்டலில்
+XgramWidgetUnread	படிக்காத அரட்டைகள்
+XgramWidgetUnreadInfo	உங்களுக்குச் செய்தி அனுப்பியவர்கள், கடைசிச் செய்தியுடன்
+XgramWidgets	முகப்புத் திரை விட்ஜெட்கள்
+XgramWidgetsByHand	முகப்புத் திரையில் காலியான இடத்தை அழுத்திப் பிடித்து, ‘விட்ஜெட்கள்’ என்பதைத் தட்டி, XGram-ஐத் தேடுங்கள்
+XgramWidgetsInfo	மறைத்த அரட்டைகள் விட்ஜெட்டில் ஒருபோதும் தெரியாது, விட்ஜெட்டைப் பார்ப்பதால் எதுவும் படித்ததாகக் குறிக்கப்படாது. பாஸ்கோடு லாக் இருந்தால், அறிவிப்புகளிலும் அரட்டைகளைக் காட்ட அது அனுமதித்தால் மட்டுமே அவை இங்கே தெரியும்.
+XgramWidgetsSub	படிக்காத அல்லது பின் செய்த அரட்டைகள், ஃபோனின் முகப்புத் திரையிலேயே
 XgramWnAccounts	அசைவுடன் கணக்குகள்
 XgramWnAccountsText	நீங்கள் தட்டும் ஃபோட்டோ அதன் அரட்டைப் பட்டியலாக விரியும்.
 XgramWnAttach	புதிய அட்டாச் மெனு

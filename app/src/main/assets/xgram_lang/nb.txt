@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Musikk
 XgramHeaderNavigation	Navigasjon
 XgramHeaderOnlineStatus	Nettstatus
 XgramHeaderPeople	Personer
+XgramHeaderPictures	Bilder
 XgramHeaderPlayback	Avspilling
 XgramHeaderProfiles	Profiler
 XgramHeaderReading	Lesing
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Disse meldingene kan ikke deles som bilde
 XgramMsgImageSave	Lagre
 XgramMsgImageSend	Send til chat
 XgramMsgImageTitle	Meldinger som bilde
+XgramMusicLinks	Lenker til YouTube Music
+XgramMusicLinksAlways	Gjør alltid det samme…
+XgramMusicLinksAsk	Spør hver gang
+XgramMusicLinksBrowser	Åpne i nettleseren
+XgramMusicLinksHere	Spill av her
+XgramMusicLinksInfo	Hva som skjer når du trykker på en lenke til YouTube Music
 XgramMuteFor	Demp i %1$s
 XgramMuteForever	Demp for alltid
 XgramMuteTopic	Demp
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Send bilder i HD
 XgramPhotosHdSub	Opptil 2560 px i stedet for 1280: skarpere, omtrent tre ganger så store
 XgramPickCount	Valgt: %1$s. Vis dem
 XgramPickThis	Send denne
+XgramPictureText	Finn tekst i bilder
+XgramPictureTextCopy	Tekst i bildet
+XgramPictureTextInfo	Bildene leses på telefonen din og blir der: de som vises på skjermen, og de siste i en chat du søker i, hvis de er lastet ned. XGram leser latinske bokstaver, ikke urdu eller arabisk.
+XgramPictureTextNone	Det er ingen tekst å lese i dette bildet
+XgramPictureTextSub	Søk i en chat finner også ord i bildene
 XgramPicturesAdd	Legg til i meldingen
 XgramPicturesMore	Legg til flere bilder eller videoer
 XgramPicturesPhoto	Bilde %1$s av %2$s. Trykk for å redigere, hold inne for å flytte.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Hvor hurtigreaksjonene vises når du holder inne en melding
 XgramReactionBarOff	Av
 XgramReactionBarPopupInfo	I popup-menyen vises hurtigreaksjonene over meldingen. Med Av blir de som har reagert og sett, stående på slutten av menyen.
 XgramReactionBarTop	Øverst
+XgramReadAloud	Les høyt
+XgramReadAloudFailed	Telefonens stemme svarte ikke
+XgramReadAloudNoVoice	Telefonen har ingen stemme for %s. Du kan legge til en i telefonens innstillinger, under Tekst til tale
+XgramReadAloudSetting	Les meldinger høyt
+XgramReadAloudSettingSub	Hold inne en melding og trykk på Les høyt, så leser telefonens stemme den for deg
+XgramReadAloudStop	Stopp opplesingen
 XgramReadDateHidden	Skjult av personverninnstillinger
 XgramReadDateTooOld	Ukjent: sendt for lenge siden
 XgramReadDateUnknown	Ukjent
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	formatering|fet|markdown
 XgramSearchKwMaterialYou	farger|dynamiske farger|monet|farger fra bakgrunnsbildet
 XgramSearchKwMedia	medier|bilde|foto|video|gif|automatisk avspilling|musikk|tale
 XgramSearchKwMenuStyle	meny, menyer, popup, popup-meny, hurtigmeny, sprettopp, kompakt, flytende, panel, nedenfra, langt trykk, valg
+XgramSearchKwMusicLinks	musikk, sang, låt, YouTube Music, OneMusic, spiller, åpne med, lenke
 XgramSearchKwMute	demp|opphev demping|på|av
 XgramSearchKwNavBar	faner|linjen nederst|navigasjonslinje|verktøylinje|navigasjon
 XgramSearchKwNavScroll	rull|rulling|skroll|minimer|krymp|slå sammen|skjul ved rulling|kompakt
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	tilgangskode|kode|pin|applås|kodelås|fingeravtrykk|biome
 XgramSearchKwPayments	betaling|betalinger|kort|levering|boter
 XgramSearchKwPeek	titt|forhåndsvis|langt trykk|hold inne
 XgramSearchKwPhone	telefon|nummer|mobil|sim|telefonnummer
+XgramSearchKwPictureText	OCR, tekst i bilder, skann, kvittering, les, søk i bilder, tekstgjenkjenning
 XgramSearchKwPower	strømsparing|batteri|energi|ytelse|animasjoner|lavt strømforbruk|jevn
 XgramSearchKwPrivacyRule	personvern|hvem kan|unntak|tillat alltid|tillat aldri|del alltid|del aldri|alle|ingen|kontaktene mine
 XgramSearchKwProfile	profil|navn|fornavn|etternavn|bilde|profilbilde|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|mellomtjener|socks|mtproto|vpn|sensur|tilkobling
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|enheter|miles|valuta|valutakurs|tidssone
 XgramSearchKwReactions	reaksjoner|hurtigreaksjon|hjerte|lik
+XgramSearchKwReadAloud	les høyt, les opp, opplesing, lytt, stemme, tekst til tale, TTS, snakk
 XgramSearchKwRtl	rtl|retning|høyre til venstre|arabisk|hebraisk
 XgramSearchKwScreenshot	skjermbilde|skjermopptak|beskyttet innhold|begrenset lagring
 XgramSearchKwSecret	hemmelige chatter|kryptert|ende-til-ende|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	delte medier
 XgramSearchKwShortMenus	meny, menyer, kort, lang, kompakt, brett sammen, mer, ikoner, knapper, valg
 XgramSearchKwSizeLimit	størrelsesgrense|grense|store filer
 XgramSearchKwSizeUnit	mb|mib|byte
+XgramSearchKwSkipSilence	hopp over stillhet, stillhet, pause, stille, raskere, talemelding
 XgramSearchKwSnow	snø|snøfnugg|vinter|jul|nisse|nisselue|festhatt|fyrverkeri|nyttår|høytid|pynt
 XgramSearchKwSource	github|åpen kildekode|kode|kilde
+XgramSearchKwSpeechTiny	uten nett, frakoblet, offline, TinyASR, på denne telefonen, språk, last ned, transkriber, urdu, privat
 XgramSearchKwSpeed	hastighet|fart|raskere
 XgramSearchKwStickers	klistremerker|klistremerkepakker|stickers|gif|animert
 XgramSearchKwStorage	lagring|buffer|cache|plass|tøm|rydd|minne|disk|frigjør|filer
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	oversettelsesstil|i meldingen|popup|vindu
 XgramSearchKwTwoPane	nettbrett|brettbar|brettetelefon|fold|delt|to kolonner|sidepanel
 XgramSearchKwUnsend	angre, angre sending, trekk tilbake, ta tilbake, usend
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
+XgramSearchKwUrdu	urdu, romanisert urdu, roman urdu, translitterasjon, skrift, bokstaver, hindi, tastatur
 XgramSearchKwUsername	brukernavn|@|lenke|t.me
 XgramSearchKwVersion	versjon|bygg|om|oppdatering|endringslogg
 XgramSearchKwWallpaper	bakgrunn|bakgrunnsbilde|tapet
 XgramSearchKwWebsites	nettsteder|boter|innlogging
+XgramSearchKwWidgets	modul, widget, startskjerm, hjemskjerm, launcher, uleste, festede, favoritter
 XgramSearchKwXDrive	lagrede meldinger|xdrive|disk|sky|mapper|filer|lagring|organiser|sorter
 XgramSearchKwXgram	xgram|mod|ekstra|funksjoner
 XgramSearchNightModeToggle	Nattmodus på eller av
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Send videoer uten lyd som GIF
 XgramSilentVideoGifSub	Korte videoer uten lyd sendes som GIF-er. Når dette er av, sendes de som videoer. En video du slår av lyden på før du sender den, blir alltid en GIF.
 XgramSimilarChannels	Lignende kanaler
 XgramSimilarClose	Lukk lignende kanaler
+XgramSkipSilence	Hopp over stillhet
+XgramSkipSilenceSub	Talemeldinger hopper over pausene
 XgramSnow	Snø
 XgramSnowInfo	Snøen stopper mens Reduser bevegelse eller telefonens strømsparing er på.
 XgramSnowSub	Øverst i chatlisten og sidemenyen. Fyrverkeri 1. januar
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Fjern nøkkelen
 XgramSpeechGeminiRemoveInfo	Fjerne Gemini API-nøkkelen din fra XGram? Organiser med KI i XDrive bruker den samme nøkkelen.
 XgramSpeechGeminiTooLong	Denne talemeldingen er for lang for Gemini
 XgramSpeechHeaderEngine	Motor
+XgramSpeechLanguages	Språk uten nett
+XgramSpeechLanguagesInfo	Velg språkene du får talemeldinger på. Velger du flere, lytter XGram seg frem til hvilket det er. Færre språk gir færre feil. Nedlastingene kommer fra huggingface.co, der Telegram publiserer dem.
+XgramSpeechLanguagesNone	Ingen ennå
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rask og nøyaktig
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Raskest
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Mest nøyaktig og tregere. Krever at fakturering er slått på i Google-prosjektet til nøkkelen din: Pro har ingen gratis kvote
+XgramSpeechPackFailed	Kunne ikke laste ned. Trykk for å prøve igjen
+XgramSpeechPackHere	På denne telefonen, %s
+XgramSpeechPackLoading	Laster ned, %s%%
+XgramSpeechPackSize	%s å laste ned
 XgramSpeechPhone	Denne telefonen
 XgramSpeechPhoneInfo	Gratis og ubegrenset, på denne telefonen. Mindre nøyaktig, og noen telefoner kan ikke gjøre det.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Raskest. Uten Premium gir Telegram bare noen få gratisforsøk i uken.
+XgramSpeechTiny	Uten nett (TinyASR)
+XgramSpeechTinyInfo	På denne telefonen med TinyASR, Telegrams egen talemodell. Gratis og ubegrenset, og ingen talemeldinger forlater telefonen. Hvert språk er en nedlasting på 30 til 40 MB.
+XgramSpeechTinyMissing	TinyASR fungerer ikke på denne telefonen
+XgramSpeechTinyNoLanguage	Velg et språk først: Innstillinger › Chatter og meldinger › Tale til tekst › Språk uten nett
+XgramSpeechTinyOff	TinyASR lukket appen to ganger på denne telefonen og ble derfor stoppet. Velg TinyASR på nytt i Tale til tekst for å gi den en ny sjanse
+XgramSpeechTinyWait	Språket lastes fortsatt ned
 XgramSpeechTitle	Tale til tekst
 XgramSpoilerNoBlur	Spoilere uten uskarphet
 XgramSpoilerNoBlurSub	Bilder og videoer under en spoiler vises nedtonet med glitter i stedet for uskarpt. Trykk for å vise dem som vanlig.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Meldingsteksten sendes til Googles Gemini med API-nøkkelen di
 XgramTrGoogle	Google Oversetter
 XgramTrKey	API-nøkkel
 XgramTrKeyNone	Ikke angitt
+XgramTrList	Oversett chatlisten
+XgramTrListSub	Den siste meldingen i chatter som oversettes
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Modell
 XgramTrNeedsKey	legg til API-nøkkelen din i Innstillinger › Språk og oversettelse › Oversettelse
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Sender filer
 XgramUploadFiles	%1$d {1|fil|filer} · %2$s
 XgramUploadSizes	%1$s av %2$s
 XgramUploadTitle	Sender filer…
+XgramUrduHeader	Urdu
+XgramUrduInfo	Alt skjer på telefonen din, ingenting sendes noe sted. Meldinger du leser, kan også skrives om: Hold inne en melding og trykk på Med andre bokstaver.
+XgramUrduNothing	Denne teksten kan ikke skrives med andre bokstaver
+XgramUrduOther	Med andre bokstaver
+XgramUrduRomanTitle	Romanisert urdu
+XgramUrduToRoman	Urdu til romanisert urdu
+XgramUrduToRomanSub	Skriv کیا حال ہے, og trykk på Kya haal hai over meldingsfeltet
+XgramUrduToUrdu	Romanisert urdu til urdu
+XgramUrduToUrduSub	Skriv kya haal hai, og trykk på کیا حال ہے over meldingsfeltet
 XgramVideoAllowCamera	Tillat tilgang til kameraet
 XgramVideoAllowCameraText	For å slå på video må du la XGram bruke kameraet i Innstillinger.
 XgramVideoAnswerWith	Svar med video
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	En melding venter noen sekunder etter Send, så du kan 
 XgramWhatsNew	Nyheter
 XgramWhatsNewIntro	De fleste radene åpner funksjonen. Alt XGram kan gjøre, finner du i Bli kjent med XGram.
 XgramWhatsNewOutro	Du finner denne listen igjen i Innstillinger, under Om.
+XgramWidgetLocked	Kodelåsen skjuler chattene dine her
+XgramWidgetLogin	Logg inn i XGram først
+XgramWidgetNoPinned	Fest en chat i XGram, så vises den her
+XgramWidgetNoUnread	Alt er lest
+XgramWidgetPinned	Festede chatter
+XgramWidgetPinnedInfo	Chattene du har festet, ett trykk unna
+XgramWidgetUnread	Uleste chatter
+XgramWidgetUnreadInfo	Hvem som har skrevet til deg, med den siste meldingen
+XgramWidgets	Moduler på startskjermen
+XgramWidgetsByHand	Hold fingeren på et tomt sted på startskjermen, trykk på Moduler og se etter XGram
+XgramWidgetsInfo	Skjulte chatter vises aldri i en modul, og ingenting merkes som lest når du ser på en. Med kodelås vises chattene bare hvis låsen også tillater dem i varsler.
+XgramWidgetsSub	Uleste eller festede chatter på telefonens startskjerm
 XgramWnAccounts	Kontoer i bevegelse
 XgramWnAccountsText	Bildet du trykker på, vokser til chatlisten for den kontoen.
 XgramWnAttach	En ny vedleggsmeny

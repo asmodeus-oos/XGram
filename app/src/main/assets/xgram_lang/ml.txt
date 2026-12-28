@@ -1915,6 +1915,7 @@ XgramHeaderMusic	മ്യൂസിക്
 XgramHeaderNavigation	നാവിഗേഷൻ
 XgramHeaderOnlineStatus	ഓൺലൈൻ സ്റ്റാറ്റസ്
 XgramHeaderPeople	ആളുകൾ
+XgramHeaderPictures	ചിത്രങ്ങൾ
 XgramHeaderPlayback	പ്ലേബാക്ക്
 XgramHeaderProfiles	പ്രൊഫൈലുകൾ
 XgramHeaderReading	വായന
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	ഈ മെസേജുകൾ ചിത്രമായി
 XgramMsgImageSave	സേവ് ചെയ്യുക
 XgramMsgImageSend	ചാറ്റിലേക്ക് അയയ്ക്കുക
 XgramMsgImageTitle	മെസേജുകൾ ചിത്രമായി
+XgramMusicLinks	YouTube Music ലിങ്കുകൾ
+XgramMusicLinksAlways	എപ്പോഴും ഒരുപോലെ ചെയ്യുക…
+XgramMusicLinksAsk	ഓരോ തവണയും ചോദിക്കുക
+XgramMusicLinksBrowser	ബ്രൗസറിൽ തുറക്കുക
+XgramMusicLinksHere	ഇവിടെ പ്ലേ ചെയ്യുക
+XgramMusicLinksInfo	YouTube Music ലിങ്കിൽ ടാപ്പ് ചെയ്യുമ്പോൾ എന്ത് സംഭവിക്കണം
 XgramMuteFor	%1$s മ്യൂട്ട് ചെയ്യുക
 XgramMuteForever	എന്നേക്കും മ്യൂട്ട് ചെയ്യുക
 XgramMuteTopic	മ്യൂട്ട് ചെയ്യുക
@@ -2724,6 +2731,11 @@ XgramPhotosHd	ഫോട്ടോകൾ HD-യിൽ അയയ്ക്കുക
 XgramPhotosHdSub	1280-ന് പകരം 2560 px വരെ: കൂടുതൽ വ്യക്തം, ഏകദേശം മൂന്നിരട്ടി സൈസ്
 XgramPickCount	തിരഞ്ഞെടുത്തത്: %1$s. അവ കാണിക്കുക
 XgramPickThis	ഇത് അയയ്ക്കുക
+XgramPictureText	ചിത്രങ്ങളിലെ ടെക്സ്റ്റ് തിരയുക
+XgramPictureTextCopy	ചിത്രത്തിലെ ടെക്സ്റ്റ്
+XgramPictureTextInfo	ചിത്രങ്ങൾ നിങ്ങളുടെ ഫോണിൽത്തന്നെയാണ് വായിക്കുന്നത്, അവ പുറത്ത് പോകില്ല: സ്ക്രീനിലുള്ള ചിത്രങ്ങളും, നിങ്ങൾ തിരയുന്ന ചാറ്റിലെ അവസാന ചിത്രങ്ങളും, ഡൗൺലോഡ് ചെയ്തിട്ടുണ്ടെങ്കിൽ. ലാറ്റിൻ അക്ഷരങ്ങൾ (A-Z) മാത്രമേ വായിക്കൂ, ഉറുദുവോ അറബിയോ വായിക്കില്ല.
+XgramPictureTextNone	ഈ ചിത്രത്തിൽ വായിക്കാനാകുന്ന ടെക്സ്റ്റില്ല
+XgramPictureTextSub	ചാറ്റിൽ തിരയുമ്പോൾ ചിത്രങ്ങളിലെ വാക്കുകളും കിട്ടും
 XgramPicturesAdd	മെസേജിൽ ചേർക്കുക
 XgramPicturesMore	കൂടുതൽ ഫോട്ടോകളോ വീഡിയോകളോ ചേർക്കുക
 XgramPicturesPhoto	ഫോട്ടോ %1$s / %2$s. എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക, നീക്കാൻ അമർത്തിപ്പിടിക്കുക.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	മെസേജ് അമർത്തിപ്പിടി�
 XgramReactionBarOff	ഓഫ്
 XgramReactionBarPopupInfo	പോപ്പപ്പ് മെനുവിൽ ക്വിക്ക് റിയാക്ഷനുകൾ മെസേജിന് മുകളിൽ കാണിക്കും. “ഓഫ്” ആണെങ്കിലും ആരൊക്കെ റിയാക്റ്റ് ചെയ്തെന്നും കണ്ടെന്നും മെനുവിന്റെ അവസാനം കാണാം.
 XgramReactionBarTop	മുകളിൽ
+XgramReadAloud	വായിച്ചു കേൾപ്പിക്കുക
+XgramReadAloudFailed	ഫോണിലെ വോയ്സ് പ്രതികരിച്ചില്ല
+XgramReadAloudNoVoice	നിങ്ങളുടെ ഫോണിൽ %s ഭാഷയ്ക്കുള്ള വോയ്സ് ഇല്ല. ഫോണിന്റെ സെറ്റിംഗ്സിൽ “ടെക്സ്റ്റ് ടു സ്പീച്ച്” എന്നതിൽ അത് ചേർക്കാം
+XgramReadAloudSetting	മെസേജുകൾ വായിച്ചു കേൾപ്പിക്കുക
+XgramReadAloudSettingSub	മെസേജിൽ അമർത്തിപ്പിടിച്ച് “വായിച്ചു കേൾപ്പിക്കുക” ടാപ്പ് ചെയ്യുക: ഫോണിലെ വോയ്സ് അത് വായിക്കും
+XgramReadAloudStop	വായന നിർത്തുക
 XgramReadDateHidden	പ്രൈവസി സെറ്റിംഗ്സ് കാരണം മറച്ചിരിക്കുന്നു
 XgramReadDateTooOld	അറിയില്ല: അയച്ചിട്ട് ഒരുപാട് നാളായി
 XgramReadDateUnknown	അറിയില്ല
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	ഫോർമാറ്റിംഗ്|ബോൾഡ്|forma
 XgramSearchKwMaterialYou	നിറങ്ങൾ|വാൾപേപ്പർ നിറങ്ങൾ|colors|dynamic color|monet|material you
 XgramSearchKwMedia	മീഡിയ|ഫോട്ടോ|വീഡിയോ|ജിഫ്|ഓട്ടോപ്ലേ|മ്യൂസിക്|പാട്ട്|വോയ്സ്|media|photo|video|gif|autoplay|music
 XgramSearchKwMenuStyle	മെനു, മെനുകൾ, പോപ്പപ്പ്, പോപ്പപ്പുകൾ, കോംപാക്റ്റ്, ഷീറ്റ്, അമർത്തിപ്പിടിക്കുക, ഓപ്ഷനുകൾ, menu, popup, sheet, compact
+XgramSearchKwMusicLinks	മ്യൂസിക്, പാട്ട്, ഗാനം, YouTube Music, OneMusic, പ്ലേയർ, ലിങ്ക്, music, song, open with
 XgramSearchKwMute	മ്യൂട്ട്|അൺമ്യൂട്ട്|ഓൺ|ഓഫ്|സൈലന്റ്|mute|unmute|on|off
 XgramSearchKwNavBar	ടാബുകൾ|താഴത്തെ ബാർ|നാവിഗേഷൻ ബാർ|നാവിഗേഷൻ|tabs|bottom bar|navigation bar
 XgramSearchKwNavScroll	സ്ക്രോൾ|സ്ക്രോളിംഗ്|ചെറുതാക്കുക|മടക്കുക|മറയ്ക്കുക|scroll|shrink|collapse|hide on scroll
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	പാസ്‌കോഡ്|പിൻ|ആപ്പ് ല�
 XgramSearchKwPayments	പേയ്മെന്റ്|കാർഡ്|ഷിപ്പിംഗ്|ബോട്ടുകൾ|payments|cards|shipping
 XgramSearchKwPeek	പ്രിവ്യൂ|എത്തിനോക്കുക|അമർത്തിപ്പിടിക്കുക|peek|long press
 XgramSearchKwPhone	ഫോൺ|നമ്പർ|മൊബൈൽ|സിം|phone|number
+XgramSearchKwPictureText	OCR, ചിത്രത്തിലെ ടെക്സ്റ്റ്, ഫോട്ടോയിലെ എഴുത്ത്, സ്കാൻ, ബിൽ, രസീത്, ചിത്രങ്ങൾ തിരയുക, text in photos, scan, receipt
 XgramSearchKwPower	പവർ സേവിംഗ്|ബാറ്ററി|ബാറ്ററി സേവർ|പെർഫോമൻസ്|അനിമേഷൻ|സ്മൂത്ത്|power saving|battery|performance|animations
 XgramSearchKwPrivacyRule	പ്രൈവസി|സ്വകാര്യത|ആർക്കൊക്കെ|എല്ലാവരും|ആരുമില്ല|എന്റെ കോൺടാക്റ്റുകൾ|എപ്പോഴും അനുവദിക്കുക|ഒരിക്കലും അനുവദിക്കരുത്|privacy|who can|everybody|nobody
 XgramSearchKwProfile	പ്രൊഫൈൽ|പേര്|ഫോട്ടോ|ഡിപി|അവതാർ|profile|name|photo|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	പ്രോക്സി|കണക്ഷൻ|വിപിഎ�
 XgramSearchKwPush	പുഷ്|fcm|firebase|push
 XgramSearchKwQuickResults	കാൽക്കുലേറ്റർ|കണക്ക്|കൺവേർട്ട്|യൂണിറ്റ്|കറൻസി|നിരക്ക്|ടൈം സോൺ|സമയം|calculator|math|convert|units|currency|exchange rate
 XgramSearchKwReactions	റിയാക്ഷൻ|റിയാക്ഷനുകൾ|ക്വിക്ക് റിയാക്ഷൻ|ഹാർട്ട്|ലൈക്ക്|reactions|like
+XgramSearchKwReadAloud	വായിച്ചു കേൾപ്പിക്കുക, ഉറക്കെ വായിക്കുക, കേൾക്കുക, ശബ്ദം, വോയ്സ്, read aloud, listen, text to speech, TTS
 XgramSearchKwRtl	വലത്തുനിന്ന് ഇടത്തേക്ക്|ദിശ|അറബിക്|rtl|direction|arabic|hebrew
 XgramSearchKwScreenshot	സ്ക്രീൻഷോട്ട്|സ്ക്രീൻ റെക്കോർഡിംഗ്|സ്ക്രീൻ ക്യാപ്ചർ|പ്രൊട്ടക്റ്റഡ്|screenshot|screen recording|screen capture
 XgramSearchKwSecret	സീക്രട്ട് ചാറ്റ്|എൻക്രിപ്റ്റഡ്|എൻഡ് ടു എൻഡ്|രഹസ്യ ചാറ്റ്|secret chats|encrypted|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	ഷെയർ ചെയ്ത മീഡിയ|shared med
 XgramSearchKwShortMenus	മെനു, മെനുകൾ, ചെറിയ, നീണ്ട, കോംപാക്റ്റ്, കൂടുതൽ, ഐക്കണുകൾ, ബട്ടണുകൾ, ഓപ്ഷനുകൾ, menu, short, more
 XgramSearchKwSizeLimit	സൈസ് പരിധി|പരിധി|വലിയ ഫയലുകൾ|size limit|limit|large files
 XgramSearchKwSizeUnit	സൈസ്|ബൈറ്റ്|mb|mib|bytes
+XgramSearchKwSkipSilence	നിശ്ശബ്ദത ഒഴിവാക്കുക, നിശബ്ദത, ഇടവേള, വേഗത്തിൽ, വോയ്സ് മെസേജ്, skip silence, pause, faster
 XgramSearchKwSnow	മഞ്ഞ്|ക്രിസ്മസ്|സാന്റ|തൊപ്പി|വെടിക്കെട്ട്|പുതുവർഷം|ന്യൂ ഇയർ|ഹോളിഡേ|snow|christmas|xmas|santa|fireworks|new year|holiday
 XgramSearchKwSource	സോഴ്സ് കോഡ്|ഓപ്പൺ സോഴ്സ്|കോഡ്|github|open source|source
+XgramSearchKwSpeechTiny	ഓഫ്‌ലൈൻ, TinyASR, ഈ ഫോണിൽ, ഭാഷകൾ, ഡൗൺലോഡ്, ടെക്സ്റ്റാക്കുക, ഉറുദു, പ്രൈവറ്റ്, offline, transcribe
 XgramSearchKwSpeed	വേഗം|സ്പീഡ്|speed|faster
 XgramSearchKwStickers	സ്റ്റിക്കർ|സ്റ്റിക്കറുകൾ|സ്റ്റിക്കർ പാക്ക്|ജിഫ്|അനിമേറ്റഡ്|stickers|gif
 XgramSearchKwStorage	സ്റ്റോറേജ്|കാഷെ|സ്ഥലം|മെമ്മറി|മായ്ക്കുക|ക്ലിയർ|ഫയലുകൾ|storage|cache|clear|space
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	ട്രാൻസ്ലേഷൻ സ്റ്റൈ
 XgramSearchKwTwoPane	ടാബ്‌ലെറ്റ്|ഫോൾഡബിൾ|രണ്ട് കോളം|സ്പ്ലിറ്റ്|വലിയ സ്ക്രീൻ|tablet|foldable|fold|split|two panes|rail
 XgramSearchKwUnsend	തിരിച്ചെടുക്കുക, അൺസെൻഡ്, അൺഡു, പിൻവലിക്കുക, unsend, recall, undo
 XgramSearchKwUpdateChannel	ബീറ്റ|അപ്‌ഡേറ്റ് ചാനൽ|beta|nightly|ci|channel
+XgramSearchKwUrdu	ഉറുദു, റോമൻ ഉറുദു, ലിപി, ലിപ്യന്തരണം, അക്ഷരങ്ങൾ, ഹിന്ദി, കീബോർഡ്, Urdu, Roman Urdu, transliteration
 XgramSearchKwUsername	യൂസർനെയിം|ലിങ്ക്|username|@|handle|link|t.me
 XgramSearchKwVersion	വേർഷൻ|പതിപ്പ്|ബിൽഡ്|കുറിച്ച്|അപ്‌ഡേറ്റ്|version|build|about|update|changelog
 XgramSearchKwWallpaper	വാൾപേപ്പർ|ബാക്ക്ഗ്രൗണ്ട്|പശ്ചാത്തലം|wallpaper|background
 XgramSearchKwWebsites	വെബ്സൈറ്റ്|വെബ്സൈറ്റുകൾ|ബോട്ടുകൾ|ലോഗിൻ|websites|bots|login
+XgramSearchKwWidgets	വിജറ്റ്, ഹോം സ്ക്രീൻ, ലോഞ്ചർ, വായിക്കാത്തവ, പിൻ ചെയ്തവ, പ്രിയപ്പെട്ടവ, widget, home screen, launcher
 XgramSearchKwXDrive	സേവ്ഡ് മെസേജുകൾ|ഡ്രൈവ്|ക്ലൗഡ്|ഫോൾഡറുകൾ|ഫയലുകൾ|സ്റ്റോറേജ്|അടുക്കുക|saved messages|drive|cloud|xdrive
 XgramSearchKwXgram	എക്സ്ഗ്രാം|ഫീച്ചറുകൾ|എക്സ്ട്രാ|xgram|mod|extra|features
 XgramSearchNightModeToggle	നൈറ്റ് മോഡ് ഓണാക്കുക, ഓഫാക്കുക
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	ശബ്ദമില്ലാത്ത വീഡിയോ�
 XgramSilentVideoGifSub	ശബ്ദമില്ലാത്ത ചെറിയ വീഡിയോകൾ GIF ആയി പോകും. ഓഫാണെങ്കിൽ വീഡിയോയായി പോകും. അയയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങൾ മ്യൂട്ട് ചെയ്യുന്ന വീഡിയോ എപ്പോഴും GIF ആണ്.
 XgramSimilarChannels	സമാന ചാനലുകൾ
 XgramSimilarClose	സമാന ചാനലുകൾ അടയ്ക്കുക
+XgramSkipSilence	നിശ്ശബ്ദത ഒഴിവാക്കുക
+XgramSkipSilenceSub	വോയ്സ് മെസേജുകളിൽ സംസാരമില്ലാത്ത ഭാഗങ്ങൾ ഒഴിവാക്കി പ്ലേ ചെയ്യും
 XgramSnow	മഞ്ഞ്
 XgramSnowInfo	“അനിമേഷൻ കുറയ്ക്കുക” അല്ലെങ്കിൽ ഫോണിന്റെ ബാറ്ററി സേവർ ഓണായിരിക്കുമ്പോൾ മഞ്ഞ് നിൽക്കും.
 XgramSnowSub	ചാറ്റ് ലിസ്റ്റിന്റെയും സൈഡ് മെനുവിന്റെയും മുകളിൽ. ജനുവരി 1-ന് വെടിക്കെട്ട്
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	കീ നീക്കം ചെയ്യുക
 XgramSpeechGeminiRemoveInfo	XGram-ൽ നിന്ന് നിങ്ങളുടെ Gemini API കീ നീക്കം ചെയ്യണോ? XDrive-ലെ “AI ഉപയോഗിച്ച് അടുക്കുക” എന്നതും ഇതേ കീയാണ് ഉപയോഗിക്കുന്നത്.
 XgramSpeechGeminiTooLong	ഈ വോയ്സ് മെസേജ് Gemini-ക്ക് പറ്റാത്തത്ര നീണ്ടതാണ്
 XgramSpeechHeaderEngine	എഞ്ചിൻ
+XgramSpeechLanguages	ഓഫ്‌ലൈൻ ഭാഷകൾ
+XgramSpeechLanguagesInfo	ആളുകൾ നിങ്ങൾക്ക് വോയ്സ് മെസേജ് അയയ്ക്കുന്ന ഭാഷകൾ തിരഞ്ഞെടുക്കുക. ഒന്നിലധികം ഉണ്ടെങ്കിൽ, ഏത് ഭാഷയാണെന്ന് XGram കേട്ട് മനസ്സിലാക്കും. ഭാഷകൾ കുറഞ്ഞാൽ തെറ്റുകളും കുറയും. Telegram ഇവ പ്രസിദ്ധീകരിക്കുന്ന huggingface.co-ൽ നിന്നാണ് ഡൗൺലോഡ് ചെയ്യുന്നത്.
+XgramSpeechLanguagesNone	ഇതുവരെ ഒന്നുമില്ല
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	വേഗവും കൃത്യതയും
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	ഏറ്റവും വേഗം
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	ഏറ്റവും കൃത്യം, വേഗം കുറവ്. നിങ്ങളുടെ കീയുടെ Google പ്രോജക്റ്റിൽ ബില്ലിംഗ് വേണം: Pro-യ്ക്ക് ഫ്രീ ക്വോട്ടയില്ല
+XgramSpeechPackFailed	ഡൗൺലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക
+XgramSpeechPackHere	ഈ ഫോണിലുണ്ട്, %s
+XgramSpeechPackLoading	ഡൗൺലോഡ് ചെയ്യുന്നു, %s%%
+XgramSpeechPackSize	ഡൗൺലോഡ് ചെയ്യാൻ %s
 XgramSpeechPhone	ഈ ഫോൺ
 XgramSpeechPhoneInfo	ഫ്രീ, പരിധിയില്ല, ഈ ഫോണിൽത്തന്നെ. കൃത്യത കുറവാണ്, ചില ഫോണുകൾക്ക് ഇത് കഴിയില്ല.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	ഏറ്റവും വേഗം. Premium ഇല്ലെങ്കിൽ ആഴ്ചയിൽ കുറച്ച് ഫ്രീ അവസരങ്ങൾ മാത്രമേ Telegram നൽകൂ.
+XgramSpeechTiny	ഓഫ്‌ലൈൻ (TinyASR)
+XgramSpeechTinyInfo	ഈ ഫോണിൽത്തന്നെ, Telegram-ന്റെ സ്വന്തം സ്പീച്ച് മോഡലായ TinyASR ഉപയോഗിച്ച്. ഫ്രീ, പരിധിയില്ല, ഒരു വോയ്സ് മെസേജും ഫോണിന് പുറത്ത് പോകില്ല. ഓരോ ഭാഷയ്ക്കും 30 മുതൽ 40 MB വരെ ഡൗൺലോഡ് ചെയ്യണം.
+XgramSpeechTinyMissing	TinyASR ഈ ഫോണിൽ പ്രവർത്തിക്കില്ല
+XgramSpeechTinyNoLanguage	ആദ്യം ഒരു ഭാഷ തിരഞ്ഞെടുക്കുക: സെറ്റിംഗ്സ് › ചാറ്റുകളും മെസേജുകളും › വോയ്സ് ടു ടെക്സ്റ്റ് › ഓഫ്‌ലൈൻ ഭാഷകൾ
+XgramSpeechTinyOff	TinyASR കാരണം ഈ ഫോണിൽ ആപ്പ് രണ്ടുതവണ അടഞ്ഞുപോയി, അതിനാൽ TinyASR നിർത്തി. ഒന്നുകൂടി ശ്രമിക്കാൻ, “വോയ്സ് ടു ടെക്സ്റ്റ്” പേജിൽ അത് വീണ്ടും തിരഞ്ഞെടുക്കുക
+XgramSpeechTinyWait	ഭാഷ ഇപ്പോഴും ഡൗൺലോഡ് ചെയ്യുകയാണ്
 XgramSpeechTitle	വോയ്സ് ടു ടെക്സ്റ്റ്
 XgramSpoilerNoBlur	ബ്ലർ ഇല്ലാത്ത സ്പോയിലറുകൾ
 XgramSpoilerNoBlurSub	സ്പോയിലറിലുള്ള ഫോട്ടോകളും വീഡിയോകളും ബ്ലർ ചെയ്യുന്നതിന് പകരം തിളക്കത്തോടെ മങ്ങി കാണിക്കും. കാണാൻ പതിവുപോലെ ടാപ്പ് ചെയ്യുക.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	മെസേജിന്റെ ടെക്സ്റ്റ് 
 XgramTrGoogle	Google Translate
 XgramTrKey	API കീ
 XgramTrKeyNone	സെറ്റ് ചെയ്തിട്ടില്ല
+XgramTrList	ചാറ്റ് ലിസ്റ്റ് ട്രാൻസ്ലേറ്റ് ചെയ്യുക
+XgramTrListSub	ട്രാൻസ്ലേറ്റ് ചെയ്യുന്ന ചാറ്റുകളിലെ അവസാന മെസേജ്
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	മോഡൽ
 XgramTrNeedsKey	സെറ്റിംഗ്സ് › ഭാഷയും ട്രാൻസ്ലേഷനും › ട്രാൻസ്ലേഷൻ എന്നതിൽ നിങ്ങളുടെ API കീ ചേർക്കുക
@@ -4602,6 +4644,15 @@ XgramUploadChannel	ഫയലുകൾ അയയ്ക്കൽ
 XgramUploadFiles	%1$d {1|ഫയൽ|ഫയലുകൾ} · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	ഫയലുകൾ അയയ്ക്കുന്നു…
+XgramUrduHeader	ഉറുദു
+XgramUrduInfo	നിങ്ങളുടെ ഫോണിൽത്തന്നെയാണ് മാറ്റുന്നത്, ഒന്നും എങ്ങോട്ടും അയയ്ക്കുന്നില്ല. നിങ്ങൾ വായിക്കുന്ന മെസേജുകളും മാറ്റാം: ഒരു മെസേജിൽ അമർത്തിപ്പിടിച്ച് “മറ്റൊരു ലിപിയിൽ” ടാപ്പ് ചെയ്യുക.
+XgramUrduNothing	ഈ ടെക്സ്റ്റ് മറ്റൊരു ലിപിയിലേക്ക് മാറ്റാനാകില്ല
+XgramUrduOther	മറ്റൊരു ലിപിയിൽ
+XgramUrduRomanTitle	റോമൻ ഉറുദു
+XgramUrduToRoman	ഉറുദു റോമൻ ലിപിയിലാക്കുക
+XgramUrduToRomanSub	ഉറുദുവിൽ کیا حال ہے എന്ന് ടൈപ്പ് ചെയ്ത ശേഷം മെസേജ് ബോക്സിന് മുകളിലെ Kya haal hai എന്നതിൽ ടാപ്പ് ചെയ്യുക
+XgramUrduToUrdu	റോമൻ ഉറുദു ഉറുദു ലിപിയിലാക്കുക
+XgramUrduToUrduSub	kya haal hai എന്ന് ടൈപ്പ് ചെയ്ത ശേഷം മെസേജ് ബോക്സിന് മുകളിലെ کیا حال ہے എന്നതിൽ ടാപ്പ് ചെയ്യുക
 XgramVideoAllowCamera	ക്യാമറ അനുവദിക്കുക
 XgramVideoAllowCameraText	വീഡിയോ ഓണാക്കാൻ, സെറ്റിംഗ്സിൽ XGram-നെ ക്യാമറ ഉപയോഗിക്കാൻ അനുവദിക്കുക.
 XgramVideoAnswerWith	വീഡിയോയോടെ എടുക്കുക
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	സെൻഡ് ബട്ടൺ ടാപ്പ് ച�
 XgramWhatsNew	പുതിയത് എന്തൊക്കെ
 XgramWhatsNewIntro	മിക്ക വരികളും ആ ഫീച്ചർ തുറക്കും. XGram-ന് ചെയ്യാനാകുന്നതെല്ലാം “XGram-നെ അറിയാം” എന്നതിലുണ്ട്.
 XgramWhatsNewOutro	ഈ ലിസ്റ്റ് സെറ്റിംഗ്സിൽ “ആപ്പിനെക്കുറിച്ച്” എന്നതിൽ വീണ്ടും കാണാം.
+XgramWidgetLocked	പാസ്‌കോഡ് ലോക്ക് നിങ്ങളുടെ ചാറ്റുകൾ ഇവിടെ മറയ്ക്കുന്നു
+XgramWidgetLogin	ആദ്യം XGram-ൽ ലോഗിൻ ചെയ്യുക
+XgramWidgetNoPinned	XGram-ൽ ഒരു ചാറ്റ് പിൻ ചെയ്താൽ അത് ഇവിടെ കാണാം
+XgramWidgetNoUnread	എല്ലാം വായിച്ചു
+XgramWidgetPinned	പിൻ ചെയ്ത ചാറ്റുകൾ
+XgramWidgetPinnedInfo	നിങ്ങൾ പിൻ ചെയ്ത ചാറ്റുകൾ ഒറ്റ ടാപ്പിൽ തുറക്കാം
+XgramWidgetUnread	വായിക്കാത്ത ചാറ്റുകൾ
+XgramWidgetUnreadInfo	ആരാണ് മെസേജ് അയച്ചതെന്നും അവസാന മെസേജും കാണാം
+XgramWidgets	ഹോം സ്ക്രീൻ വിജറ്റുകൾ
+XgramWidgetsByHand	ഹോം സ്ക്രീനിലെ ഒഴിഞ്ഞ സ്ഥലത്ത് അമർത്തിപ്പിടിച്ച് “വിജറ്റുകൾ” ടാപ്പ് ചെയ്ത് XGram കണ്ടെത്തുക
+XgramWidgetsInfo	മറച്ച ചാറ്റുകൾ ഒരിക്കലും വിജറ്റിൽ കാണിക്കില്ല, വിജറ്റ് നോക്കിയാൽ ഒന്നും വായിച്ചതായി മാർക്ക് ചെയ്യുകയുമില്ല. പാസ്‌കോഡ് ലോക്ക് ഉണ്ടെങ്കിൽ, നോട്ടിഫിക്കേഷനിലും ചാറ്റുകൾ കാണിക്കാൻ അത് അനുവദിച്ചാൽ മാത്രമേ അവ ഇവിടെ കാണൂ.
+XgramWidgetsSub	വായിക്കാത്തതോ പിൻ ചെയ്തതോ ആയ ചാറ്റുകൾ ഫോണിന്റെ ഹോം സ്ക്രീനിൽ
 XgramWnAccounts	അക്കൗണ്ടുകൾ അനിമേഷനോടെ
 XgramWnAccountsText	നിങ്ങൾ ടാപ്പ് ചെയ്യുന്ന ഫോട്ടോ വളർന്ന് അതിന്റെ ചാറ്റ് ലിസ്റ്റാകും.
 XgramWnAttach	പുതിയ അറ്റാച്ച് മെനു

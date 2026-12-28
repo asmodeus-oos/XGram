@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Музика
 XgramHeaderNavigation	Навигација
 XgramHeaderOnlineStatus	Статус на мрежи
 XgramHeaderPeople	Људи
+XgramHeaderPictures	Слике
 XgramHeaderPlayback	Пуштање
 XgramHeaderProfiles	Профили
 XgramHeaderReading	Читање
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Ове поруке не могу да се поделе
 XgramMsgImageSave	Сачувај
 XgramMsgImageSend	Пошаљи у ћаскање
 XgramMsgImageTitle	Поруке као слика
+XgramMusicLinks	YouTube Music линкови
+XgramMusicLinksAlways	Запамти избор…
+XgramMusicLinksAsk	Питај сваки пут
+XgramMusicLinksBrowser	Отвори у прегледачу
+XgramMusicLinksHere	Слушај овде
+XgramMusicLinksInfo	Шта се дешава када додирнете YouTube Music линк
 XgramMuteFor	Утишај на %1$s
 XgramMuteForever	Утишај заувек
 XgramMuteTopic	Утишај
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Шаљи фотографије у HD квалитету
 XgramPhotosHdSub	До 2560 px уместо 1280: оштрије, око три пута веће
 XgramPickCount	Изабрано: %1$s. Прикажи
 XgramPickThis	Пошаљи ову
+XgramPictureText	Пронађи текст на сликама
+XgramPictureTextCopy	Текст на слици
+XgramPictureTextInfo	Слике се читају на телефону и остају на њему: оне на екрану и последње из ћаскања у којем тражите, ако су преузете. Чита се само латиница, а не ћирилица, урду или арапски.
+XgramPictureTextNone	На овој слици нема текста који може да се прочита
+XgramPictureTextSub	Претрага у ћаскању налази и речи на сликама
 XgramPicturesAdd	Додај у поруку
 XgramPicturesMore	Додај још фотографија или видео-снимака
 XgramPicturesPhoto	Фотографија %1$s од %2$s. Додирните да је измените, дуго притисните да је преместите.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Где се приказују брзе реакције к
 XgramReactionBarOff	Искључено
 XgramReactionBarPopupInfo	У искачућем менију брзе реакције су изнад поруке. Уз Искључено, на крају менија остаје ко је реаговао и ко је погледао.
 XgramReactionBarTop	Горе
+XgramReadAloud	Прочитај наглас
+XgramReadAloudFailed	Глас телефона се није одазвао
+XgramReadAloudNoVoice	Телефон нема глас за овај језик: %s. Можете да га додате у подешавањима телефона, у одељку Претварање текста у говор
+XgramReadAloudSetting	Читај поруке наглас
+XgramReadAloudSettingSub	Дуго притисните поруку и додирните Прочитај наглас: прочитаће је глас телефона
+XgramReadAloudStop	Заустави читање
 XgramReadDateHidden	Сакривено подешавањима приватности
 XgramReadDateTooOld	Непознато: послато је предавно
 XgramReadDateUnknown	Непознато
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	обликовање|подебљано|маркдаун|o
 XgramSearchKwMaterialYou	боје|динамичке боје|боје позадине|boje|dinamicke boje|monet
 XgramSearchKwMedia	медији|фотографија|слика|видео|гиф|аутоматско пуштање|музика|глас|mediji|slika|video|gif|muzika
 XgramSearchKwMenuStyle	мени|менији|искачући мени|контекстни мени|компактно|плутајући|панел|доњи панел|дуг притисак|опције|meni|iskacuci meni
+XgramSearchKwMusicLinks	музика, песма, YouTube Music, OneMusic, плејер, отвори у, линк, muzika, pesma, plejer, otvori u, link
 XgramSearchKwMute	утишај|укључи звук|искључи звук|укључено|искључено|utisaj|zvuk
 XgramSearchKwNavBar	картице|доња трака|трака за навигацију|навигација|kartice|donja traka|navigacija
 XgramSearchKwNavScroll	листање|скроловање|смањи|скупи|сакриј при листању|компактно|listanje|smanji|skupi
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	шифра|пин|закључавање апликаци�
 XgramSearchKwPayments	плаћања|картице|испорука|ботови|placanja|kartice|botovi
 XgramSearchKwPeek	завири|преглед|дуг притисак|zaviri|dug pritisak
 XgramSearchKwPhone	телефон|број|број телефона|мобилни|сим|telefon|broj
+XgramSearchKwPictureText	OCR, текст на сликама, скенирај, рачун, прочитај, претрага слика, препознавање, tekst na slikama, skeniraj, racun, procitaj, pretraga slika, prepoznavanje
 XgramSearchKwPower	уштеда батерије|батерија|енергија|перформансе|анимације|глатко|baterija|usteda baterije|animacije
 XgramSearchKwPrivacyRule	приватност|ко може|изузеци|увек дозволи|никад не дозволи|увек дели|никад не дели|сви|нико|моји контакти|privatnost|ko moze|izuzeci
 XgramSearchKwProfile	профил|име|презиме|слика|аватар|profil|ime|prezime|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	прокси|цензура|веза|proxy|proksi|socks|mtpro
 XgramSearchKwPush	fcm|firebase|push|обавештења
 XgramSearchKwQuickResults	калкулатор|рачунање|збир|претвори|претварање|јединице|миље|валута|курс|временска зона|kalkulator|racunanje|valuta|kurs|jedinice
 XgramSearchKwReactions	реакције|брза реакција|срце|свиђање|лајк|reakcije|brza reakcija|lajk
+XgramSearchKwReadAloud	читај наглас, прочитај, слушај, глас, текст у говор, TTS, говор, citaj naglas, procitaj, slusaj, glas, tekst u govor
 XgramSearchKwRtl	здесна налево|смер|арапски|хебрејски|zdesna nalevo|rtl
 XgramSearchKwScreenshot	снимак екрана|снимање екрана|заштићени садржај|чување заштићеног|snimak ekrana|zasticeni sadrzaj|skrinsot
 XgramSearchKwSecret	тајна ћаскања|тајно ћаскање|шифровано|потпуно шифровање|tajno|sifrovano|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	дељени медији|deljeni mediji
 XgramSearchKwShortMenus	мени|менији|кратко|дуго|компактно|скупи|још|иконице|дугмад|опције|meni|meniji|kratki meniji
 XgramSearchKwSizeLimit	ограничење величине|ограничење|велики фајлови|ogranicenje|veliki fajlovi
 XgramSearchKwSizeUnit	mb|mib|бајтови|bajtovi
+XgramSearchKwSkipSilence	прескочи тишину, пауза, паузе, тишина, брже, гласовна порука, preskoci tisinu, pauza, tisina, brze, glasovna poruka
 XgramSearchKwSnow	снег|пахуље|зима|божић|деда мраз|капа|ватромет|нова година|празник|празнично|sneg|bozic|nova godina|vatromet
 XgramSearchKwSource	изворни код|отворени код|код|izvorni kod|github|open source
+XgramSearchKwSpeechTiny	офлајн, без интернета, TinyASR, на телефону, језици, преузимање, глас у текст, урду, приватно, oflajn, bez interneta, na telefonu, jezici, preuzimanje, glas u tekst, privatno
 XgramSearchKwSpeed	брзина|брже|brzina|brze
 XgramSearchKwStickers	налепнице|пакети налепница|гиф|анимирано|стикери|nalepnice|stikeri|gif
 XgramSearchKwStorage	складиште|меморија|кеш|простор|очисти|чишћење|диск|ослободи|фајлови|skladiste|memorija|kes|ocisti
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	стил превода|у поруци|искачу
 XgramSearchKwTwoPane	таблет|преклопни|подељен екран|два окна|бочна трака|tablet|preklopni|dva okna
 XgramSearchKwUnsend	опозови слање|повуци поруку|врати|поништи|opozovi|povuci poruku|ponisti
 XgramSearchKwUpdateChannel	бета|канал ажурирања|beta|nightly|ci|kanal
+XgramSearchKwUrdu	урду, урду латиницом, латиница, транслитерација, писмо, слова, хинди, тастатура, urdu, latinica, transliteracija, pismo, slova, hindi, tastatura
 XgramSearchKwUsername	корисничко име|линк|korisnicko ime|link|username|@|t.me
 XgramSearchKwVersion	верзија|издање|о апликацији|ажурирање|новине|verzija|azuriranje
 XgramSearchKwWallpaper	позадина|тапет|pozadina|tapet
 XgramSearchKwWebsites	сајтови|ботови|пријава|sajtovi|botovi|prijava
+XgramSearchKwWidgets	виџет, виџети, почетни екран, лаунчер, непрочитано, закачено, омиљено, vidzet, widget, pocetni ekran, launcher, neprocitano, zakaceno, omiljeno
 XgramSearchKwXDrive	сачуване поруке|диск|облак|фасцикле|фајлови|складиште|сређивање|sacuvane poruke|disk|oblak|fascikle|xdrive
 XgramSearchKwXgram	xgram|мод|додатно|функције|mod|dodatno|funkcije
 XgramSearchNightModeToggle	Укључи или искључи ноћни режим
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Шаљи видео без звука као GIF
 XgramSilentVideoGifSub	Кратки видео-снимци без звука шаљу се као GIF-ови. Када је искључено, шаљу се као видео. Видео којем искључите звук пре слања увек је GIF.
 XgramSimilarChannels	Слични канали
 XgramSimilarClose	Затвори сличне канале
+XgramSkipSilence	Прескачи тишину
+XgramSkipSilenceSub	Гласовне поруке се пуштају без пауза
 XgramSnow	Снег
 XgramSnowInfo	Снег се зауставља док је укључено Смањи покрете или уштеда батерије на телефону.
 XgramSnowSub	На врху листе ћаскања и бочног менија. Ватромет 1. јануара
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Уклони кључ
 XgramSpeechGeminiRemoveInfo	Уклонити ваш Gemini API кључ из XGram-а? Исти кључ користи и Среди уз AI у XDrive-у.
 XgramSpeechGeminiTooLong	Ова гласовна порука је предуга за Gemini
 XgramSpeechHeaderEngine	Услуга
+XgramSpeechLanguages	Офлајн језици
+XgramSpeechLanguagesInfo	Изаберите језике на којима добијате гласовне поруке. Ако их је више, XGram сам препознаје о ком је језику реч. Што мање језика, то мање грешака. Језици се преузимају са сајта huggingface.co, где их објављује Telegram.
+XgramSpeechLanguagesNone	Још ниједан
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Брз и тачан
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Најбржи
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Најтачнији и спорији. Потребно је плаћање на Google пројекту вашег кључа: Pro нема бесплатну квоту
+XgramSpeechPackFailed	Преузимање није успело. Додирните да покушате поново
+XgramSpeechPackHere	На овом телефону, %s
+XgramSpeechPackLoading	Преузимање, %s%%
+XgramSpeechPackSize	За преузимање: %s
 XgramSpeechPhone	Овај телефон
 XgramSpeechPhoneInfo	Бесплатно и неограничено, на овом телефону. Мање тачно, а неки телефони то не могу.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Најбржи. Без Premium-а Telegram даје само неколико бесплатних покушаја недељно.
+XgramSpeechTiny	Офлајн (TinyASR)
+XgramSpeechTinyInfo	На овом телефону, уз TinyASR, Telegram-ов сопствени модел говора. Бесплатно, неограничено и ниједна гласовна порука не напушта телефон. Сваки језик се преузима посебно, од 30 до 40 MB.
+XgramSpeechTinyMissing	TinyASR не ради на овом телефону
+XgramSpeechTinyNoLanguage	Прво изаберите језик: Подешавања › Ћаскања и поруке › Глас у текст › Офлајн језици
+XgramSpeechTinyOff	TinyASR је искључен јер се апликација због њега двапут затворила на овом телефону. Да пробате још једном, поново га изаберите у одељку Глас у текст
+XgramSpeechTinyWait	Језик се још преузима
 XgramSpeechTitle	Глас у текст
 XgramSpoilerNoBlur	Спојлери без замућења
 XgramSpoilerNoBlurSub	Фотографије и видео под спојлером су затамњени, са светлуцањем, а не замућени. Откривате их додиром, као и обично.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Текст поруке се шаље у Google Gemini са в
 XgramTrGoogle	Google преводилац
 XgramTrKey	API кључ
 XgramTrKeyNone	Није подешен
+XgramTrList	Преводи листу ћаскања
+XgramTrListSub	Последња порука у ћаскањима која се преводе
 XgramTrMicrosoft	Microsoft преводилац
 XgramTrModel	Модел
 XgramTrNeedsKey	додајте свој API кључ у Подешавања › Језик и превод › Превод
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Слање фајлова
 XgramUploadFiles	%1$d {1|фајл|фајла|фајлова} · %2$s
 XgramUploadSizes	%1$s од %2$s
 XgramUploadTitle	Слање фајлова…
+XgramUrduHeader	Урду
+XgramUrduInfo	Све се ради на телефону, ништа се никуда не шаље. Можете да промените и поруке које читате: дуго притисните поруку и додирните Другим писмом.
+XgramUrduNothing	Овај текст не може да се напише другим писмом
+XgramUrduOther	Другим писмом
+XgramUrduRomanTitle	Урду латиницом
+XgramUrduToRoman	Из урду писма у латиницу
+XgramUrduToRomanSub	Укуцајте کیا حال ہے и додирните Kya haal hai изнад поља за поруку
+XgramUrduToUrdu	Из латинице у урду писмо
+XgramUrduToUrduSub	Укуцајте kya haal hai и додирните کیا حال ہے изнад поља за поруку
 XgramVideoAllowCamera	Дозволите приступ камери
 XgramVideoAllowCameraText	Да укључите видео, дозволите XGram-у да користи камеру у Подешавањима.
 XgramVideoAnswerWith	Прихвати са видеом
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Порука сачека неколико секунд
 XgramWhatsNew	Шта је ново
 XgramWhatsNewIntro	Већина редова отвара функцију. Све што XGram може налази се у одељку Упознајте XGram.
 XgramWhatsNewOutro	Ову листу ћете поново наћи у Подешавањима, у одељку О апликацији.
+XgramWidgetLocked	Закључавање шифром овде скрива ваша ћаскања
+XgramWidgetLogin	Прво се пријавите у XGram
+XgramWidgetNoPinned	Закачите ћаскање у XGram-у и појавиће се овде
+XgramWidgetNoUnread	Све је прочитано
+XgramWidgetPinned	Закачена ћаскања
+XgramWidgetPinnedInfo	Ћаскања која сте закачили, на један додир
+XgramWidgetUnread	Непрочитана ћаскања
+XgramWidgetUnreadInfo	Ко вам је писао, са последњом поруком
+XgramWidgets	Виџети на почетном екрану
+XgramWidgetsByHand	Дуго притисните празно место на почетном екрану, додирните Виџети и потражите XGram
+XgramWidgetsInfo	Скривена ћаскања се никада не приказују у виџету, а гледање виџета ништа не означава као прочитано. Уз закључавање шифром, ћаскања се приказују само ако су дозвољена и у обавештењима.
+XgramWidgetsSub	Непрочитана или закачена ћаскања на почетном екрану телефона
 XgramWnAccounts	Налози у покрету
 XgramWnAccountsText	Слика налога коју додирнете прераста у његову листу ћаскања.
 XgramWnAttach	Нови мени за прилоге

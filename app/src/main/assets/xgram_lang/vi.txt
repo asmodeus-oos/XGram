@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Nhạc
 XgramHeaderNavigation	Điều hướng
 XgramHeaderOnlineStatus	Trạng thái trực tuyến
 XgramHeaderPeople	Người
+XgramHeaderPictures	Ảnh
 XgramHeaderPlayback	Phát
 XgramHeaderProfiles	Hồ sơ
 XgramHeaderReading	Đọc
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Không thể chia sẻ các tin nhắn này dưới dạ
 XgramMsgImageSave	Lưu
 XgramMsgImageSend	Gửi vào chat
 XgramMsgImageTitle	Tin nhắn thành ảnh
+XgramMusicLinks	Liên kết YouTube Music
+XgramMusicLinksAlways	Luôn mở cùng một cách…
+XgramMusicLinksAsk	Hỏi mỗi lần
+XgramMusicLinksBrowser	Mở trong trình duyệt
+XgramMusicLinksHere	Phát tại đây
+XgramMusicLinksInfo	Cách mở khi bạn chạm vào liên kết YouTube Music
 XgramMuteFor	Tắt thông báo trong %1$s
 XgramMuteForever	Tắt thông báo mãi mãi
 XgramMuteTopic	Tắt thông báo
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Gửi ảnh HD
 XgramPhotosHdSub	Tối đa 2560 px thay vì 1280: sắc nét hơn, nặng hơn khoảng ba lần
 XgramPickCount	Đã chọn: %1$s. Hiện các mục đó
 XgramPickThis	Gửi mục này
+XgramPictureText	Tìm chữ trong ảnh
+XgramPictureTextCopy	Chữ trong ảnh
+XgramPictureTextInfo	Ảnh được đọc ngay trên điện thoại và không rời khỏi máy: ảnh đang hiện trên màn hình và những ảnh gần nhất của chat bạn đang tìm, nếu đã tải xuống. Chỉ đọc được chữ Latinh, không đọc được chữ Urdu hay Ả Rập.
+XgramPictureTextNone	Ảnh này không có chữ nào đọc được
+XgramPictureTextSub	Tìm kiếm trong chat cũng tìm ra những từ có trong ảnh
 XgramPicturesAdd	Thêm vào tin nhắn
 XgramPicturesMore	Thêm ảnh hoặc video
 XgramPicturesPhoto	Ảnh %1$s trên %2$s. Chạm để chỉnh sửa, nhấn giữ để di chuyển.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Nơi các cảm xúc nhanh hiện ra khi bạn nhấn giữ
 XgramReactionBarOff	Tắt
 XgramReactionBarPopupInfo	Trong menu bật lên, các cảm xúc nhanh hiện phía trên tin nhắn. Với Tắt, danh sách người đã thả cảm xúc và người đã xem vẫn ở cuối menu.
 XgramReactionBarTop	Trên
+XgramReadAloud	Đọc to
+XgramReadAloudFailed	Giọng đọc của điện thoại không phản hồi
+XgramReadAloudNoVoice	Điện thoại của bạn không có giọng đọc cho %s. Bạn có thể thêm trong cài đặt của điện thoại, mục Chuyển văn bản sang lời nói
+XgramReadAloudSetting	Đọc to tin nhắn
+XgramReadAloudSettingSub	Nhấn giữ một tin nhắn rồi chạm Đọc to: giọng đọc của điện thoại sẽ đọc cho bạn nghe
+XgramReadAloudStop	Ngừng đọc
 XgramReadDateHidden	Bị ẩn do cài đặt quyền riêng tư
 XgramReadDateTooOld	Không rõ: đã gửi quá lâu
 XgramReadDateUnknown	Không rõ
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	định dạng|in đậm|markdown
 XgramSearchKwMaterialYou	màu sắc|màu động|monet|màu hình nền
 XgramSearchKwMedia	phương tiện|ảnh|video|gif|tự động phát|nhạc|giọng nói
 XgramSearchKwMenuStyle	menu, cửa sổ, bật lên, popup, menu ngữ cảnh, gọn, nổi, bảng trượt, nhấn giữ, tùy chọn
+XgramSearchKwMusicLinks	nhạc, bài hát, YouTube Music, OneMusic, trình phát, mở bằng, liên kết
 XgramSearchKwMute	tắt thông báo|bật thông báo|bật|tắt
 XgramSearchKwNavBar	tab|thanh dưới cùng|thanh điều hướng|thanh công cụ|điều hướng
 XgramSearchKwNavScroll	cuộn|thu nhỏ|thu gọn|ẩn khi cuộn|gọn
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	mật mã|mã pin|khóa ứng dụng|mã khóa|vân tay|si
 XgramSearchKwPayments	thanh toán|thẻ|giao hàng|bot
 XgramSearchKwPeek	xem lướt|xem trước|nhấn giữ
 XgramSearchKwPhone	điện thoại|số|số điện thoại|di động|sim
+XgramSearchKwPictureText	OCR, chữ trong ảnh, quét, hóa đơn, biên lai, đọc, tìm ảnh, nhận dạng chữ
 XgramSearchKwPower	tiết kiệm pin|pin|năng lượng|hiệu năng|hiệu ứng động|chuyển động|mượt
 XgramSearchKwPrivacyRule	quyền riêng tư|ai có thể|ngoại lệ|luôn cho phép|không bao giờ cho phép|luôn chia sẻ|không bao giờ chia sẻ|mọi người|không ai|danh bạ của tôi
 XgramSearchKwProfile	hồ sơ|tên|họ|ảnh|ảnh đại diện|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|socks|mtproto|vpn|chặn mạng|kết nối
 XgramSearchKwPush	fcm|firebase|thông báo đẩy|push
 XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân chia|đổi đơn vị|đơn vị|dặm|tiền tệ|tỷ giá|múi giờ
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
+XgramSearchKwReadAloud	đọc to, nghe, giọng nói, giọng đọc, chuyển văn bản sang lời nói, TTS, nói
 XgramSearchKwRtl	rtl|hướng|phải sang trái|tiếng ả rập|tiếng do thái
 XgramSearchKwScreenshot	chụp màn hình|quay màn hình|nội dung được bảo vệ|lưu nội dung bị hạn chế|screenshot
 XgramSearchKwSecret	chat bí mật|mã hóa|đầu cuối|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	phương tiện đã chia sẻ
 XgramSearchKwShortMenus	menu, menu ngắn, menu dài, gọn, thu gọn, xem thêm, biểu tượng, nút, tùy chọn
 XgramSearchKwSizeLimit	giới hạn kích thước|giới hạn|tệp lớn
 XgramSearchKwSizeUnit	mb|mib|byte
+XgramSearchKwSkipSilence	bỏ qua khoảng lặng, im lặng, ngừng, khoảng trống, nhanh hơn, tin nhắn thoại
 XgramSearchKwSnow	tuyết|bông tuyết|mùa đông|giáng sinh|noel|ông già noel|mũ tiệc|pháo hoa|năm mới|ngày lễ
 XgramSearchKwSource	github|mã nguồn mở|mã nguồn|source
+XgramSearchKwSpeechTiny	ngoại tuyến, offline, TinyASR, trên điện thoại này, ngôn ngữ, tải xuống, chuyển thành văn bản, urdu, riêng tư
 XgramSearchKwSpeed	tốc độ|nhanh hơn
 XgramSearchKwStickers	nhãn dán|bộ nhãn dán|sticker|gif|động
 XgramSearchKwStorage	bộ nhớ|dung lượng|bộ nhớ đệm|cache|xóa|dọn dẹp|giải phóng|tệp
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	kiểu dịch|trong tin nhắn|cửa sổ
 XgramSearchKwTwoPane	máy tính bảng|điện thoại gập|màn hình gập|gập|chia đôi|hai khung|thanh dọc
 XgramSearchKwUnsend	thu hồi, hoàn tác, rút lại, hủy gửi, gỡ tin
 XgramSearchKwUpdateChannel	beta|nightly|ci|kênh
+XgramSearchKwUrdu	urdu, tiếng urdu, urdu latinh, chuyển tự, phiên âm, chữ viết, chữ cái, tiếng hindi, bàn phím
 XgramSearchKwUsername	tên người dùng|@|username|liên kết|t.me
 XgramSearchKwVersion	phiên bản|bản dựng|giới thiệu|cập nhật|có gì mới
 XgramSearchKwWallpaper	hình nền|nền|ảnh nền
 XgramSearchKwWebsites	trang web|bot|đăng nhập
+XgramSearchKwWidgets	tiện ích, widget, màn hình chính, launcher, chưa đọc, đã ghim, yêu thích
 XgramSearchKwXDrive	tin nhắn đã lưu|ổ đĩa|đám mây|thư mục|tệp|lưu trữ|sắp xếp|drive
 XgramSearchKwXgram	xgram|mod|bổ sung|tính năng
 XgramSearchNightModeToggle	Bật hoặc tắt chế độ ban đêm
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Gửi video không tiếng thành GIF
 XgramSilentVideoGifSub	Video ngắn không có tiếng được gửi thành GIF. Khi tắt, chúng được gửi dưới dạng video. Video bạn tắt tiếng trước khi gửi luôn là GIF.
 XgramSimilarChannels	Kênh tương tự
 XgramSimilarClose	Đóng kênh tương tự
+XgramSkipSilence	Bỏ qua khoảng lặng
+XgramSkipSilenceSub	Tự bỏ qua những đoạn ngừng trong tin nhắn thoại
 XgramSnow	Tuyết
 XgramSnowInfo	Tuyết dừng khi bật Giảm chuyển động hoặc trình tiết kiệm pin của điện thoại.
 XgramSnowSub	Ở đầu danh sách chat và menu bên. Pháo hoa vào ngày 1 tháng 1
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Xóa khóa
 XgramSpeechGeminiRemoveInfo	Xóa khóa API Gemini của bạn khỏi XGram? Sắp xếp bằng AI của XDrive cũng dùng khóa này.
 XgramSpeechGeminiTooLong	Tin nhắn thoại này quá dài với Gemini
 XgramSpeechHeaderEngine	Công cụ
+XgramSpeechLanguages	Ngôn ngữ ngoại tuyến
+XgramSpeechLanguagesInfo	Chọn những ngôn ngữ mọi người dùng khi gửi tin nhắn thoại cho bạn. Nếu chọn nhiều, XGram sẽ nghe để nhận ra đó là ngôn ngữ nào. Càng ít ngôn ngữ thì càng ít nhầm. Ngôn ngữ được tải xuống từ huggingface.co, nơi Telegram phát hành chúng.
+XgramSpeechLanguagesNone	Chưa có
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Nhanh và chính xác
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Nhanh nhất
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Chính xác nhất nhưng chậm hơn. Dự án Google của khóa phải bật thanh toán: Pro không có hạn mức miễn phí
+XgramSpeechPackFailed	Không tải xuống được. Chạm để thử lại
+XgramSpeechPackHere	Đã có trên điện thoại này, %s
+XgramSpeechPackLoading	Đang tải xuống, %s%%
+XgramSpeechPackSize	Cần tải xuống %s
 XgramSpeechPhone	Điện thoại này
 XgramSpeechPhoneInfo	Miễn phí và không giới hạn, ngay trên điện thoại này. Kém chính xác hơn, và một số điện thoại không làm được.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Nhanh nhất. Không có Premium, Telegram chỉ cho vài lượt miễn phí mỗi tuần.
+XgramSpeechTiny	Ngoại tuyến (TinyASR)
+XgramSpeechTinyInfo	Chạy trên điện thoại này bằng TinyASR, mô hình giọng nói của chính Telegram. Miễn phí, không giới hạn, và không tin nhắn thoại nào rời khỏi điện thoại. Mỗi ngôn ngữ cần tải xuống 30 đến 40 MB.
+XgramSpeechTinyMissing	TinyASR không chạy được trên điện thoại này
+XgramSpeechTinyNoLanguage	Hãy chọn ngôn ngữ trước: Cài đặt › Chat và tin nhắn › Giọng nói thành văn bản › Ngôn ngữ ngoại tuyến
+XgramSpeechTinyOff	TinyASR đã hai lần làm ứng dụng bị đóng trên điện thoại này nên đã được tắt. Để thử lại, hãy chọn lại TinyASR trong Giọng nói thành văn bản
+XgramSpeechTinyWait	Ngôn ngữ vẫn đang được tải xuống
 XgramSpeechTitle	Giọng nói thành văn bản
 XgramSpoilerNoBlur	Spoiler không làm mờ
 XgramSpoilerNoBlurSub	Ảnh và video có spoiler hiện tối đi kèm các đốm lấp lánh thay vì bị làm mờ. Chạm để xem như bình thường.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Nội dung tin nhắn được gửi đến Gemini của Googl
 XgramTrGoogle	Google Dịch
 XgramTrKey	Khóa API
 XgramTrKeyNone	Chưa đặt
+XgramTrList	Dịch danh sách chat
+XgramTrListSub	Tin nhắn cuối của những chat đang được dịch
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Mô hình
 XgramTrNeedsKey	hãy thêm khóa API trong Cài đặt › Ngôn ngữ và dịch thuật › Dịch thuật
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Gửi tệp
 XgramUploadFiles	%1$d tệp · %2$s
 XgramUploadSizes	%1$s trên %2$s
 XgramUploadTitle	Đang gửi tệp…
+XgramUrduHeader	Tiếng Urdu
+XgramUrduInfo	Chuyển đổi ngay trên điện thoại của bạn, không có gì được gửi đi đâu cả. Tin nhắn bạn đọc cũng chuyển được: nhấn giữ một tin nhắn rồi chạm Xem bằng chữ khác.
+XgramUrduNothing	Không thể chuyển văn bản này sang chữ khác
+XgramUrduOther	Xem bằng chữ khác
+XgramUrduRomanTitle	Urdu Latinh
+XgramUrduToRoman	Chữ Urdu sang Urdu Latinh
+XgramUrduToRomanSub	Nhập کیا حال ہے, rồi chạm vào Kya haal hai phía trên ô nhập tin nhắn
+XgramUrduToUrdu	Urdu Latinh sang chữ Urdu
+XgramUrduToUrduSub	Nhập kya haal hai, rồi chạm vào کیا حال ہے phía trên ô nhập tin nhắn
 XgramVideoAllowCamera	Cho phép truy cập camera
 XgramVideoAllowCameraText	Để bật video, hãy cho phép XGram dùng camera trong Cài đặt.
 XgramVideoAnswerWith	Trả lời bằng video
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Tin nhắn chờ vài giây sau khi chạm Gửi, để
 XgramWhatsNew	Có gì mới
 XgramWhatsNewIntro	Hầu hết các hàng mở thẳng tính năng. Mọi thứ XGram làm được nằm trong Khám phá XGram.
 XgramWhatsNewOutro	Tìm lại danh sách này trong Cài đặt, ở mục Giới thiệu.
+XgramWidgetLocked	Chat của bạn được ẩn ở đây vì đang bật khóa bằng mật mã
+XgramWidgetLogin	Hãy đăng nhập XGram trước
+XgramWidgetNoPinned	Ghim một chat trong XGram, chat đó sẽ hiện ở đây
+XgramWidgetNoUnread	Đã đọc hết
+XgramWidgetPinned	Chat đã ghim
+XgramWidgetPinnedInfo	Mở chat bạn đã ghim chỉ với một lần chạm
+XgramWidgetUnread	Chat chưa đọc
+XgramWidgetUnreadInfo	Ai đã nhắn cho bạn, kèm tin nhắn cuối
+XgramWidgets	Tiện ích trên màn hình chính
+XgramWidgetsByHand	Nhấn giữ một chỗ trống trên màn hình chính, chạm Tiện ích rồi tìm XGram
+XgramWidgetsInfo	Chat ẩn không bao giờ hiện trong tiện ích, và việc xem tiện ích không đánh dấu tin nhắn nào là đã đọc. Khi bật khóa bằng mật mã, chat chỉ hiện nếu khóa cũng cho phép hiện chat trong thông báo.
+XgramWidgetsSub	Chat chưa đọc hoặc đã ghim ngay trên màn hình chính của điện thoại
 XgramWnAccounts	Đổi tài khoản mượt mà
 XgramWnAccountsText	Ảnh bạn chạm vào lớn dần thành danh sách chat của tài khoản đó.
 XgramWnAttach	Menu đính kèm mới

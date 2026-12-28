@@ -1915,6 +1915,7 @@ XgramHeaderMusic	الموسيقى
 XgramHeaderNavigation	التنقل
 XgramHeaderOnlineStatus	حالة الاتصال
 XgramHeaderPeople	الأشخاص
+XgramHeaderPictures	الصور
 XgramHeaderPlayback	التشغيل
 XgramHeaderProfiles	الملفات الشخصية
 XgramHeaderReading	القراءة
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	لا يمكن مشاركة هذه الرسائل كصو�
 XgramMsgImageSave	حفظ
 XgramMsgImageSend	إرسال إلى محادثة
 XgramMsgImageTitle	الرسائل كصورة
+XgramMusicLinks	روابط YouTube Music
+XgramMusicLinksAlways	اختيار دائم…
+XgramMusicLinksAsk	السؤال في كل مرة
+XgramMusicLinksBrowser	فتح في المتصفح
+XgramMusicLinksHere	التشغيل هنا
+XgramMusicLinksInfo	ما يحدث عند النقر على رابط إلى YouTube Music
 XgramMuteFor	كتم لمدة %1$s
 XgramMuteForever	كتم للأبد
 XgramMuteTopic	كتم
@@ -2724,6 +2731,11 @@ XgramPhotosHd	إرسال الصور بجودة HD
 XgramPhotosHdSub	حتى 2560 بكسل بدلًا من 1280: أوضح، وحجمها نحو ثلاثة أضعاف
 XgramPickCount	المختار: %1$s. عرضها
 XgramPickThis	إرسال هذا
+XgramPictureText	البحث عن نص في الصور
+XgramPictureTextCopy	النص في الصورة
+XgramPictureTextInfo	تُقرأ الصور على هاتفك وتبقى عليه: الظاهرة على شاشتك، وآخر صور المحادثة التي يجري البحث فيها، إن كانت منزّلة. تُقرأ الحروف اللاتينية فقط، لا العربية ولا الأردية.
+XgramPictureTextNone	لا يوجد نص لقراءته في هذه الصورة
+XgramPictureTextSub	البحث في محادثة يجد أيضًا الكلمات داخل صورها
 XgramPicturesAdd	إضافة إلى الرسالة
 XgramPicturesMore	إضافة المزيد من الصور أو الفيديوهات
 XgramPicturesPhoto	الصورة %1$s من %2$s. النقر لتعديلها، والضغط المطوّل لنقلها.
@@ -2806,7 +2818,7 @@ XgramPremiumFeatureMessageEffectsWhere	في محادثة خاصة، الضغط �
 XgramPremiumFeatureMessagePrivacy	خصوصية الرسائل
 XgramPremiumFeatureMessagePrivacyWhere	«من يمكنه مراسلتك» أعلاه
 XgramPremiumFeaturePaidMessages	الرسائل المدفوعة
-XgramPremiumFeaturePaidMessagesWhere	«من يمكنه مراسلتك» ← «فرض رسوم على الرسائل» أعلاه
+XgramPremiumFeaturePaidMessagesWhere	«من يمكنه مراسلتك» ← «فرض رسوم على الرسائل»، أعلاه
 XgramPremiumFeatureProfileBadge	شارة Premium
 XgramPremiumFeatureProfileBadgeWhere	بجانب اسمك، تلقائيًا
 XgramPremiumFeatureProtectPrivateChatContent	محادثات خاصة محمية
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	مكان ظهور التفاعلات السريعة عند 
 XgramReactionBarOff	معطّل
 XgramReactionBarPopupInfo	في القائمة المنبثقة تظهر التفاعلات السريعة فوق الرسالة. ومع «معطّل»، يبقى المتفاعلون والمشاهدون في نهاية القائمة.
 XgramReactionBarTop	الأعلى
+XgramReadAloud	قراءة بصوت عالٍ
+XgramReadAloudFailed	لم يستجب صوت هاتفك
+XgramReadAloudNoVoice	لا يوجد في هاتفك صوت للغة %s. يمكن إضافته من إعدادات الهاتف، ضمن «تحويل النص إلى كلام»
+XgramReadAloudSetting	قراءة الرسائل بصوت عالٍ
+XgramReadAloudSettingSub	بالضغط المطوّل على رسالة ثم «قراءة بصوت عالٍ»، فيقرؤها صوت هاتفك
+XgramReadAloudStop	إيقاف القراءة
 XgramReadDateHidden	مخفي بسبب إعدادات الخصوصية
 XgramReadDateTooOld	غير معروف: أُرسلت منذ وقت طويل
 XgramReadDateUnknown	غير معروف
@@ -3743,7 +3761,7 @@ XgramRevenue	الأرباح
 XgramRevenueAvailable	متاح للسحب
 XgramRevenueBalance	الرصيد الحالي
 XgramRevenueInfo	تأتي النجوم من المنشورات المدفوعة والتفاعلات المدفوعة والاشتراكات؛ وتأتي TON من الإعلانات المعروضة في القناة.
-XgramRevenueNeedPassword	يجب تعيين كلمة مرور للتحقق بخطوتين أولًا (الإعدادات › الخصوصية والأمان)
+XgramRevenueNeedPassword	يجب أولًا تعيين كلمة مرور للتحقق بخطوتين (الإعدادات › الخصوصية والأمان)
 XgramRevenueNone	لا معلومات عن أرباح هذه القناة
 XgramRevenueStars	النجوم
 XgramRevenueTon	TON
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	تنسيق|غامق|عريض|ماركداون
 XgramSearchKwMaterialYou	ألوان|ألوان ديناميكية|ألوان الخلفية|متيريال
 XgramSearchKwMedia	وسائط|صور|فيديو|تشغيل تلقائي|موسيقى|صوت
 XgramSearchKwMenuStyle	قائمة|قوائم|منبثقة|نافذة منبثقة|قائمة السياق|مختصرة|عائمة|لوحة سفلية|ضغط مطول|خيارات
+XgramSearchKwMusicLinks	موسيقى, أغنية, أغاني, يوتيوب ميوزك, YouTube Music, OneMusic, مشغل, فتح بواسطة, رابط, روابط
 XgramSearchKwMute	كتم|إلغاء الكتم|تشغيل|إيقاف|صامت
 XgramSearchKwNavBar	تبويبات|الشريط السفلي|شريط التنقل|شريط الأدوات|تنقل
 XgramSearchKwNavScroll	تمرير|تصغير|طي|إخفاء عند التمرير|مضغوط
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	رمز القفل|رمز المرور|قفل التطبي�
 XgramSearchKwPayments	مدفوعات|دفع|بطاقات|شحن|بوتات
 XgramSearchKwPeek	نظرة سريعة|معاينة|ضغط مطول
 XgramSearchKwPhone	هاتف|رقم|جوال|موبايل|رقم الهاتف|شريحة
+XgramSearchKwPictureText	‏OCR, نص في الصور, استخراج النص, مسح ضوئي, سكانر, إيصال, فاتورة, قراءة, البحث في الصور, التعرف على النص
 XgramSearchKwPower	توفير الطاقة|بطارية|طاقة|أداء|حركة|رسوم متحركة|سلاسة
 XgramSearchKwPrivacyRule	خصوصية|من يمكنه|استثناءات|السماح دائمًا|عدم السماح|المشاركة دائمًا|عدم المشاركة|الجميع|لا أحد|جهات اتصالي
 XgramSearchKwProfile	الملف الشخصي|بروفايل|اسم|الاسم الأول|اسم العائلة|صورة|صورة شخصية
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	بروكسي|وكيل|في بي إن|حجب|رقابة|اتص
 XgramSearchKwPush	إشعارات|خدمات الإشعارات|دفع الإشعارات
 XgramSearchKwQuickResults	حاسبة|آلة حاسبة|حساب|عملية حسابية|تحويل|وحدات|عملات|سعر الصرف|أميال|منطقة زمنية|توقيت
 XgramSearchKwReactions	تفاعلات|تفاعل|تفاعل سريع|رد فعل|قلب|إعجاب|لايك
+XgramSearchKwReadAloud	قراءة بصوت عال, قراءة الرسائل, استماع, سماع, صوت, نطق, تحويل النص إلى كلام, تحدث, TTS
 XgramSearchKwRtl	من اليمين إلى اليسار|اتجاه|عربي|عبري
 XgramSearchKwScreenshot	لقطة شاشة|سكرين شوت|تسجيل الشاشة|التقاط الشاشة|محتوى محمي|حفظ المقيد
 XgramSearchKwSecret	محادثات سرية|سرية|تشفير|مشفرة|طرف إلى طرف
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	الوسائط المشتركة|وسائط مشتركة
 XgramSearchKwShortMenus	قائمة|قوائم|قصيرة|طويلة|مختصرة|طي|المزيد|أيقونات|أزرار|خيارات
 XgramSearchKwSizeLimit	حد الحجم|الحد الأقصى|ملفات كبيرة
 XgramSearchKwSizeUnit	ميغابايت|ميجا|بايت|وحدة الحجم
+XgramSearchKwSkipSilence	تخطي الصمت, صمت, سكوت, توقف, فراغ, هدوء, أسرع, تسريع, رسالة صوتية, فويس
 XgramSearchKwSnow	ثلج|شتاء|كريسماس|عيد الميلاد|سانتا|قبعة|ألعاب نارية|رأس السنة|أعياد|احتفال
 XgramSearchKwSource	مفتوح المصدر|كود|شيفرة|المصدر|جيت هاب
+XgramSearchKwSpeechTiny	بلا إنترنت, دون إنترنت, أوفلاين, TinyASR, على هذا الهاتف, لغات, تنزيل, تحويل إلى نص, تفريغ, أردو, خصوصية
 XgramSearchKwSpeed	سرعة|أسرع|تسريع
 XgramSearchKwStickers	ملصقات|ستيكر|ستيكرات|حزم الملصقات|صور متحركة|متحرك
 XgramSearchKwStorage	التخزين|تخزين|الذاكرة المؤقتة|كاش|مساحة|مسح|تنظيف|ذاكرة|تفريغ مساحة|ملفات
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	أسلوب الترجمة|داخل الرسالة|ن
 XgramSearchKwTwoPane	تابلت|جهاز لوحي|قابل للطي|تقسيم|عمودين|عمودان|شريط جانبي
 XgramSearchKwUnsend	إلغاء الإرسال|تراجع|استرجاع|سحب الرسالة|التراجع عن الإرسال
 XgramSearchKwUpdateChannel	تجريبي|بيتا|قناة التحديث|تحديثات
+XgramSearchKwUrdu	أردو, الأردية, أوردو, رومن أردو, Roman Urdu, نقل حرفي, تحويل الحروف, حروف لاتينية, كتابة, هندي, لوحة المفاتيح, كيبورد
 XgramSearchKwUsername	اسم المستخدم|يوزر|معرف|رابط|@
 XgramSearchKwVersion	إصدار|نسخة|حول|تحديث|سجل التغييرات
 XgramSearchKwWallpaper	خلفية|خلفيات|ورق الجدران|خلفية المحادثة
 XgramSearchKwWebsites	مواقع|مواقع الويب|بوتات|تسجيل الدخول
+XgramSearchKwWidgets	أداة, أدوات, ويدجت, تطبيقات مصغرة, الشاشة الرئيسية, لانشر, غير مقروءة, مثبتة, مفضلة, widget
 XgramSearchKwXDrive	الرسائل المحفوظة|درايف|سحابة|مجلدات|ملفات|تخزين|تنظيم|xdrive
 XgramSearchKwXgram	إكس جرام|اكسجرام|إضافات|ميزات|مميزات
 XgramSearchNightModeToggle	تفعيل الوضع الليلي أو إيقافه
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	إرسال الفيديو الصامت كصورة GIF
 XgramSilentVideoGifSub	تُرسل الفيديوهات القصيرة بلا صوت كصور GIF. وعند الإيقاف تُرسل كفيديو. أما الفيديو الذي كُتم صوته قبل الإرسال فهو GIF دائمًا.
 XgramSimilarChannels	قنوات مشابهة
 XgramSimilarClose	إغلاق القنوات المشابهة
+XgramSkipSilence	تخطي الصمت
+XgramSkipSilenceSub	الرسائل الصوتية تتجاوز فترات الصمت
 XgramSnow	الثلج
 XgramSnowInfo	يتوقف الثلج ما دام «تقليل الحركة» أو توفير البطارية في هاتفك مفعّلًا.
 XgramSnowSub	أعلى قائمة المحادثات والقائمة الجانبية. وألعاب نارية في 1 يناير
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	إزالة المفتاح
 XgramSpeechGeminiRemoveInfo	إزالة مفتاح Gemini API من XGram؟ يستخدم «التنظيم بالذكاء الاصطناعي» في XDrive المفتاح نفسه.
 XgramSpeechGeminiTooLong	هذه الرسالة الصوتية أطول من أن يعالجها Gemini
 XgramSpeechHeaderEngine	المحرك
+XgramSpeechLanguages	لغات بلا إنترنت
+XgramSpeechLanguagesInfo	يجب اختيار اللغات التي تصلك بها الرسائل الصوتية. عند اختيار أكثر من لغة يتعرف XGram على لغة الرسالة من الصوت. كلما قلّت اللغات قلّت الأخطاء. تأتي التنزيلات من huggingface.co، حيث ينشرها Telegram.
+XgramSpeechLanguagesNone	لا لغات بعد
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	سريع ودقيق
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	الأسرع
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	الأكثر دقة وأبطأ. يتطلب تفعيل الدفع في مشروع Google التابع لمفتاحك: لا حصة مجانية لنموذج Pro
+XgramSpeechPackFailed	تعذّر التنزيل. النقر هنا لإعادة المحاولة
+XgramSpeechPackHere	على هذا الهاتف، %s
+XgramSpeechPackLoading	جارٍ التنزيل، %s%%
+XgramSpeechPackSize	حجم التنزيل: %s
 XgramSpeechPhone	هذا الهاتف
 XgramSpeechPhoneInfo	مجاني وغير محدود، على هذا الهاتف. أقل دقة، ولا تدعمه بعض الهواتف.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	الأسرع. دون Premium لا يمنح Telegram سوى بضع مرات مجانية أسبوعيًا.
+XgramSpeechTiny	بلا إنترنت (TinyASR)
+XgramSpeechTinyInfo	على هذا الهاتف عبر TinyASR، نموذج الكلام الخاص بـ Telegram. مجاني وغير محدود، ولا تغادر أي رسالة صوتية الهاتف. حجم تنزيل كل لغة من 30 إلى 40 ميغابايت.
+XgramSpeechTinyMissing	لا يعمل TinyASR على هذا الهاتف
+XgramSpeechTinyNoLanguage	يجب اختيار لغة أولًا: الإعدادات › المحادثات والرسائل › تحويل الصوت إلى نص › لغات بلا إنترنت
+XgramSpeechTinyOff	تسبّب TinyASR في إغلاق التطبيق مرتين على هذا الهاتف، لذلك أُوقف. لتجربته من جديد يجب اختياره مجددًا في «تحويل الصوت إلى نص»
+XgramSpeechTinyWait	ما زال تنزيل اللغة جاريًا
 XgramSpeechTitle	تحويل الصوت إلى نص
 XgramSpoilerNoBlur	المحتوى المخفي دون تمويه
 XgramSpoilerNoBlurSub	الصور والفيديوهات المخفية تظهر معتمة مع البريق بدلًا من التمويه. النقر يكشفها كالمعتاد.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	يُرسل نص الرسالة إلى Gemini من Google بم�
 XgramTrGoogle	ترجمة Google
 XgramTrKey	مفتاح API
 XgramTrKeyNone	غير محدد
+XgramTrList	ترجمة قائمة المحادثات
+XgramTrListSub	آخر رسالة في المحادثات التي تُترجم
 XgramTrMicrosoft	مترجم Microsoft
 XgramTrModel	النموذج
 XgramTrNeedsKey	يجب إضافة مفتاح API في الإعدادات › اللغة والترجمة › الترجمة
@@ -4602,6 +4644,15 @@ XgramUploadChannel	إرسال الملفات
 XgramUploadFiles	%1$d {1|ملف|ملف|ملف|ملفات|ملفًا|ملف} · %2$s
 XgramUploadSizes	‏%1$s من %2$s
 XgramUploadTitle	جارٍ إرسال الملفات…
+XgramUrduHeader	الأردية
+XgramUrduInfo	يتم التحويل على هاتفك، ولا يُرسل شيء إلى أي مكان. ويمكن أيضًا تحويل الرسائل في المحادثات: بالضغط المطوّل على رسالة ثم النقر على «بحروف أخرى».
+XgramUrduNothing	لا يمكن تحويل هذا النص إلى حروف أخرى
+XgramUrduOther	بحروف أخرى
+XgramUrduRomanTitle	الأردية بحروف لاتينية
+XgramUrduToRoman	من الأردية إلى الحروف اللاتينية
+XgramUrduToRomanSub	بكتابة «کیا حال ہے» ثم النقر على Kya haal hai فوق مربع الكتابة
+XgramUrduToUrdu	من الحروف اللاتينية إلى الأردية
+XgramUrduToUrduSub	بكتابة kya haal hai ثم النقر على «کیا حال ہے» فوق مربع الكتابة
 XgramVideoAllowCamera	السماح بالوصول إلى الكاميرا
 XgramVideoAllowCameraText	لتشغيل الفيديو يجب السماح لـ XGram باستخدام الكاميرا في الإعدادات.
 XgramVideoAnswerWith	الرد مع الفيديو
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	تنتظر الرسالة بضع ثوانٍ بعد ال
 XgramWhatsNew	الجديد
 XgramWhatsNewIntro	معظم الصفوف تفتح الميزة. وكل ما يستطيع XGram فعله موجود في «دليل XGram».
 XgramWhatsNewOutro	هذه القائمة موجودة دائمًا في الإعدادات، تحت «حول التطبيق».
+XgramWidgetLocked	رمز القفل يخفي محادثاتك هنا
+XgramWidgetLogin	يجب تسجيل الدخول إلى XGram أولًا
+XgramWidgetNoPinned	عند تثبيت محادثة في XGram تظهر هنا
+XgramWidgetNoUnread	كل شيء مقروء
+XgramWidgetPinned	المحادثات المثبتة
+XgramWidgetPinnedInfo	محادثاتك المثبتة بنقرة واحدة
+XgramWidgetUnread	المحادثات غير المقروءة
+XgramWidgetUnreadInfo	من راسلك، مع آخر رسالة
+XgramWidgets	أدوات الشاشة الرئيسية
+XgramWidgetsByHand	بالضغط المطوّل على مكان فارغ في الشاشة الرئيسية، ثم النقر على «الأدوات» أو «التطبيقات المصغّرة» والبحث عن XGram
+XgramWidgetsInfo	لا تظهر المحادثات المخفية في الأدوات أبدًا، والنظر إلى أداة لا يعلّم شيئًا كمقروء. مع رمز القفل لا تظهر المحادثات إلا إذا كان القفل يسمح بعرضها في الإشعارات أيضًا.
+XgramWidgetsSub	المحادثات غير المقروءة أو المثبتة على شاشة هاتفك الرئيسية
 XgramWnAccounts	حسابات تتحرك
 XgramWnAccountsText	الصورة التي تنقر عليها تكبر لتصبح قائمة محادثاتها.
 XgramWnAttach	قائمة إرفاق جديدة

@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Muziko
 XgramHeaderNavigation	Navigado
 XgramHeaderOnlineStatus	Enreta stato
 XgramHeaderPeople	Homoj
+XgramHeaderPictures	Bildoj
 XgramHeaderPlayback	Ludado
 XgramHeaderProfiles	Profiloj
 XgramHeaderReading	Legado
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Ĉi tiuj mesaĝoj ne kunhavigeblas kiel bildo
 XgramMsgImageSave	Konservi
 XgramMsgImageSend	Sendi al babilejo
 XgramMsgImageTitle	Mesaĝoj kiel bildo
+XgramMusicLinks	Ligiloj al YouTube Music
+XgramMusicLinksAlways	Ĉiam fari la samon…
+XgramMusicLinksAsk	Demandi ĉiufoje
+XgramMusicLinksBrowser	Malfermi en retumilo
+XgramMusicLinksHere	Ludi ĉi tie
+XgramMusicLinksInfo	Kio okazas, kiam vi tuŝas ligilon al YouTube Music
 XgramMuteFor	Silentigi dum %1$s
 XgramMuteForever	Silentigi por ĉiam
 XgramMuteTopic	Silentigi
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Sendi fotojn en HD
 XgramPhotosHdSub	Ĝis 2560 px anstataŭ 1280: pli akraj, proksimume trioble pli grandaj
 XgramPickCount	Elektitaj: %1$s. Montri ilin
 XgramPickThis	Sendi ĉi tiun
+XgramPictureText	Trovi tekston en bildoj
+XgramPictureTextCopy	Teksto en la bildo
+XgramPictureTextInfo	Bildoj estas legataj en via telefono kaj restas en ĝi: tiuj sur via ekrano kaj la lastaj de babilejo, en kiu vi serĉas, se ili estas elŝutitaj. XGram legas latinajn literojn, ne la urduan aŭ la araban.
+XgramPictureTextNone	En ĉi tiu bildo ne estas legebla teksto
+XgramPictureTextSub	Serĉo en babilejo trovas ankaŭ vortojn en ĝiaj bildoj
 XgramPicturesAdd	Aldoni al la mesaĝo
 XgramPicturesMore	Aldoni pliajn fotojn aŭ videojn
 XgramPicturesPhoto	Foto %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por movi ĝin.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Kie aperas la rapidaj reagoj, kiam vi longe premas mesaĝon
 XgramReactionBarOff	Malŝaltita
 XgramReactionBarPopupInfo	En la ŝprucmenuo la rapidaj reagoj aperas super la mesaĝo. Kun “Malŝaltita”, tiuj, kiuj reagis kaj vidis, restas ĉe la fino de la menuo.
 XgramReactionBarTop	Supre
+XgramReadAloud	Voĉlegi
+XgramReadAloudFailed	La voĉo de via telefono ne respondis
+XgramReadAloudNoVoice	Via telefono ne havas voĉon por ĉi tiu lingvo: %s. Vi povas aldoni voĉon en la agordoj de la telefono, sub Teksto al parolo
+XgramReadAloudSetting	Voĉlegi mesaĝojn
+XgramReadAloudSettingSub	Longe premu mesaĝon kaj tuŝu “Voĉlegi”: la voĉo de via telefono legas ĝin
+XgramReadAloudStop	Ĉesi voĉlegi
 XgramReadDateHidden	Kaŝita pro agordoj pri privateco
 XgramReadDateTooOld	Nekonata: sendita antaŭ tro longe
 XgramReadDateUnknown	Nekonata
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	formatado|grasa|markdown
 XgramSearchKwMaterialYou	koloroj|dinamikaj koloroj|monet|koloroj de fonbildo
 XgramSearchKwMedia	aŭdvidaĵoj|foto|video|gif|aŭtomata ludado|muziko|voĉo
 XgramSearchKwMenuStyle	menuo, menuoj, ŝprucmenuo, ŝprucmenuoj, kunteksta menuo, kompakta, panelo, longa premo, opcioj, popup
+XgramSearchKwMusicLinks	muziko, kanto, YouTube Music, OneMusic, ludilo, malfermi per, ligilo
 XgramSearchKwMute	silentigi|malsilentigi|ŝalti|malŝalti
 XgramSearchKwNavBar	langetoj|malsupra breto|naviga breto|ilobreto|navigado
 XgramSearchKwNavScroll	rulumi|rulumado|malgrandigi|faldi|kaŝi dum rulumado|kompakta
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	alirkodo|kodo|pin|ŝlosi aplikaĵon|fingrospuro|biometrio|
 XgramSearchKwPayments	pagoj|kartoj|sendado|robotoj
 XgramSearchKwPeek	enrigardi|longa premo|antaŭrigardo
 XgramSearchKwPhone	telefono|numero|telefonnumero|sim
+XgramSearchKwPictureText	OCR, teksto en fotoj, teksto en bildoj, skani, kvitanco, legi, serĉi bildojn, rekoni
 XgramSearchKwPower	energiŝparado|baterio|energio|rendimento|movbildoj|glata
 XgramSearchKwPrivacyRule	privateco|kiu povas|esceptoj|ĉiam permesi|neniam permesi|ĉiuj|neniu|miaj kontaktoj
 XgramSearchKwProfile	profilo|nomo|persona nomo|familia nomo|foto|profilbildo|avataro
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	prokurilo|prokurila servilo|proxy|socks|mtproto|vpn|cenzuro|k
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulilo|kalkulo|matematiko|sumo|konverti|konvertilo|unuoj|mejloj|valuto|kurzo|horzono
 XgramSearchKwReactions	reagoj|rapida reago|koro|ŝati
+XgramSearchKwReadAloud	voĉlegi, laŭtlegi, aŭskulti, voĉo, teksto al parolo, TTS, paroli
 XgramSearchKwRtl	rtl|direkto|de dekstre maldekstren|araba|hebrea
 XgramSearchKwScreenshot	ekrankopio|ekranfoto|ekranregistrado|protektita enhavo|konservi protektitan
 XgramSearchKwSecret	sekretaj babilejoj|ĉifrita|tutvoje|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	kunhavigitaj aŭdvidaĵoj
 XgramSearchKwShortMenus	menuo, menuoj, mallonga, longa, kompakta, faldi, pli, ikonoj, butonoj, opcioj
 XgramSearchKwSizeLimit	limo de grando|limo|grandaj dosieroj
 XgramSearchKwSizeUnit	mb|mib|bajtoj
+XgramSearchKwSkipSilence	preterpasi silenton, silento, paŭzo, breĉo, pli rapide, voĉmesaĝo
 XgramSearchKwSnow	neĝo|neĝeroj|vintro|kristnasko|kristnaska viro|ĉapelo|artfajraĵo|nova jaro|festo|festa
 XgramSearchKwSource	github|malferma kodo|kodo|fontkodo
+XgramSearchKwSpeechTiny	eksterrete, senkonekte, TinyASR, en ĉi tiu telefono, lingvoj, elŝuti, transskribi, urdua, privata
 XgramSearchKwSpeed	rapido|rapideco|pli rapida
 XgramSearchKwStickers	glumarkoj|glumarkaroj|gif|moviĝantaj|stickers
 XgramSearchKwStorage	konservejo|konservado|kaŝmemoro|spaco|viŝi|memoro|disko|liberigi|dosieroj|cache
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	stilo de traduko|enlinie|ŝprucfenestro
 XgramSearchKwTwoPane	tabulkomputilo|faldebla|faldebla telefono|divido|du kolumnoj|flanka breto|fold
 XgramSearchKwUnsend	malfari sendon, repreni mesaĝon, revoki, malfari
 XgramSearchKwUpdateChannel	beta|nightly|ci|kanalo|testversio
+XgramSearchKwUrdu	urdua, latinigita urdua, roman urdu, transliterado, skribo, literoj, hindia, klavaro
 XgramSearchKwUsername	uzantnomo|@|ligilo|t.me
 XgramSearchKwVersion	versio|pri|ĝisdatigo|ŝanĝoj|novaĵoj
 XgramSearchKwWallpaper	fonbildo|fono|tapeto|bildo
 XgramSearchKwWebsites	retejoj|robotoj|ensaluto
+XgramSearchKwWidgets	fenestraĵo, widget, hejmekrano, lanĉilo, nelegitaj, alpinglitaj, plej ŝatataj
 XgramSearchKwXDrive	konservitaj mesaĝoj|disko|nubo|dosierujoj|dosieroj|konservejo|ordigi|drive
 XgramSearchKwXgram	xgram|aldonaj|funkcioj|kromaĵoj
 XgramSearchNightModeToggle	Ŝalti aŭ malŝalti noktan reĝimon
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Sendi sensonajn videojn kiel GIF
 XgramSilentVideoGifSub	Mallongaj videoj sen sono estas sendataj kiel GIF. Kiam ĉi tio estas malŝaltita, ili estas sendataj kiel videoj. Video, kiun vi silentigas antaŭ la sendo, ĉiam estas GIF.
 XgramSimilarChannels	Similaj kanaloj
 XgramSimilarClose	Fermi similajn kanalojn
+XgramSkipSilence	Preterpasi silenton
+XgramSkipSilenceSub	Voĉmesaĝoj transsaltas la paŭzojn
 XgramSnow	Neĝo
 XgramSnowInfo	La neĝo ĉesas, dum “Malpliigi movojn” aŭ la bateriŝparado de via telefono estas ŝaltita.
 XgramSnowSub	Supre en la listo de babilejoj kaj la flanka menuo. Artfajraĵo la 1-an de januaro
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Forigi ŝlosilon
 XgramSpeechGeminiRemoveInfo	Ĉu forigi vian API-ŝlosilon de Gemini el XGram? “Ordigi per AI” de XDrive uzas la saman ŝlosilon.
 XgramSpeechGeminiTooLong	Ĉi tiu voĉmesaĝo estas tro longa por Gemini
 XgramSpeechHeaderEngine	Rekonilo
+XgramSpeechLanguages	Eksterretaj lingvoj
+XgramSpeechLanguagesInfo	Elektu la lingvojn, en kiuj oni sendas al vi voĉmesaĝojn. Se vi elektas plurajn, XGram rekonas la lingvon per aŭskultado. Ju malpli da lingvoj, des malpli da eraroj. La elŝutoj venas de huggingface.co, kie Telegram publikigas ilin.
+XgramSpeechLanguagesNone	Ankoraŭ neniu
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rapida kaj preciza
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Plej rapida
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Plej preciza kaj malpli rapida. Bezonas ŝaltitan pagadon en la Google-projekto de via ŝlosilo: Pro ne havas senpagan kvoton
+XgramSpeechPackFailed	Ne eblis elŝuti. Tuŝu por reprovi
+XgramSpeechPackHere	En ĉi tiu telefono, %s
+XgramSpeechPackLoading	Elŝutado, %s%%
+XgramSpeechPackSize	%s por elŝuti
 XgramSpeechPhone	Ĉi tiu telefono
 XgramSpeechPhoneInfo	Senpaga kaj senlima, en ĉi tiu telefono. Malpli preciza, kaj iuj telefonoj ne povas tion.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Plej rapida. Sen Premium, Telegram donas nur kelkajn senpagajn provojn en semajno.
+XgramSpeechTiny	Eksterrete (TinyASR)
+XgramSpeechTinyInfo	En ĉi tiu telefono per TinyASR, la propra parola modelo de Telegram. Senpaga, senlima, kaj neniu voĉmesaĝo forlasas la telefonon. Ĉiu lingvo estas elŝuto de 30 ĝis 40 MB.
+XgramSpeechTinyMissing	TinyASR ne funkcias en ĉi tiu telefono
+XgramSpeechTinyNoLanguage	Unue elektu lingvon: Agordoj › Babilejoj kaj mesaĝoj › Voĉo al teksto › Eksterretaj lingvoj
+XgramSpeechTinyOff	TinyASR dufoje fermis la aplikaĵon en ĉi tiu telefono, do ĝi estis haltigita. Por reprovi, elektu ĝin denove en Voĉo al teksto
+XgramSpeechTinyWait	La lingvo ankoraŭ estas elŝutata
 XgramSpeechTitle	Voĉo al teksto
 XgramSpoilerNoBlur	Kaŝita enhavo sen malklarigo
 XgramSpoilerNoBlurSub	Kaŝitaj fotoj kaj videoj aperas mallumigitaj kun la briletoj anstataŭ malklarigitaj. Tuŝu por malkaŝi ilin kiel kutime.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	La teksto de la mesaĝo estas sendata al Gemini de Google kun 
 XgramTrGoogle	Google Translate
 XgramTrKey	API-ŝlosilo
 XgramTrKeyNone	Ne agordita
+XgramTrList	Traduki la liston de babilejoj
+XgramTrListSub	La lasta mesaĝo de babilejoj, kiuj estas tradukataj
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Modelo
 XgramTrNeedsKey	aldonu vian API-ŝlosilon en Agordoj › Lingvo kaj tradukado › Tradukado
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Sendado de dosieroj
 XgramUploadFiles	%1$d {1|dosiero|dosieroj} · %2$s
 XgramUploadSizes	%1$s el %2$s
 XgramUploadTitle	Sendado de dosieroj…
+XgramUrduHeader	Urdua
+XgramUrduInfo	Ĉio okazas en via telefono, nenio estas sendata ien ajn. Vi povas konverti ankaŭ mesaĝojn, kiujn vi legas: longe premu mesaĝon kaj tuŝu “Per aliaj literoj”.
+XgramUrduNothing	Ĉi tiu teksto ne konverteblas al aliaj literoj
+XgramUrduOther	Per aliaj literoj
+XgramUrduRomanTitle	Latinigita urdua
+XgramUrduToRoman	Urdua al latinigita urdua
+XgramUrduToRomanSub	Tajpu کیا حال ہے, poste tuŝu Kya haal hai super la mesaĝkampo
+XgramUrduToUrdu	Latinigita urdua al urdua
+XgramUrduToUrduSub	Tajpu kya haal hai, poste tuŝu کیا حال ہے super la mesaĝkampo
 XgramVideoAllowCamera	Permesi aliron al la fotilo
 XgramVideoAllowCameraText	Por ŝalti videon, permesu en Agordoj, ke XGram uzu la fotilon.
 XgramVideoAnswerWith	Respondi kun video
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Mesaĝo atendas kelkajn sekundojn post Sendi, do vi pov
 XgramWhatsNew	Kio novas
 XgramWhatsNewIntro	La plej multaj vicoj malfermas la funkcion. Ĉio, kion XGram povas, estas en Ekkoni XGram.
 XgramWhatsNewOutro	Retrovu ĉi tiun liston en Agordoj, sub Pri.
+XgramWidgetLocked	Via ŝlosado per alirkodo kaŝas viajn babilejojn ĉi tie
+XgramWidgetLogin	Unue ensalutu en XGram
+XgramWidgetNoPinned	Alpinglu babilejon en XGram, kaj ĝi aperos ĉi tie
+XgramWidgetNoUnread	Ĉio legita
+XgramWidgetPinned	Alpinglitaj babilejoj
+XgramWidgetPinnedInfo	La babilejoj, kiujn vi alpinglis, je unu tuŝo for
+XgramWidgetUnread	Nelegitaj babilejoj
+XgramWidgetUnreadInfo	Kiu skribis al vi, kun la lasta mesaĝo
+XgramWidgets	Fenestraĵoj de la hejmekrano
+XgramWidgetsByHand	Longe premu malplenan lokon sur via hejmekrano, tuŝu Fenestraĵoj kaj serĉu XGram
+XgramWidgetsInfo	Kaŝitaj babilejoj neniam aperas en fenestraĵo, kaj rigardi ĝin markas nenion kiel legitan. Kun ŝlosado per alirkodo la babilejoj aperas nur se la ŝlosado permesas ilin ankaŭ en sciigoj.
+XgramWidgetsSub	Nelegitaj aŭ alpinglitaj babilejoj sur la hejmekrano de via telefono
 XgramWnAccounts	Kontoj en movo
 XgramWnAccountsText	La bildo, kiun vi tuŝas, kreskas al sia listo de babilejoj.
 XgramWnAttach	Nova alkroĉa menuo

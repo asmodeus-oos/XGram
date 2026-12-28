@@ -1915,6 +1915,7 @@ XgramHeaderMusic	음악
 XgramHeaderNavigation	내비게이션
 XgramHeaderOnlineStatus	온라인 상태
 XgramHeaderPeople	사람
+XgramHeaderPictures	사진
 XgramHeaderPlayback	재생
 XgramHeaderProfiles	프로필
 XgramHeaderReading	읽기
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	이 메시지들은 이미지로 공유할 수 없습니
 XgramMsgImageSave	저장
 XgramMsgImageSend	대화방으로 보내기
 XgramMsgImageTitle	메시지를 이미지로
+XgramMusicLinks	YouTube Music 링크
+XgramMusicLinksAlways	항상 같은 방식으로 열기…
+XgramMusicLinksAsk	매번 묻기
+XgramMusicLinksBrowser	브라우저에서 열기
+XgramMusicLinksHere	여기서 재생
+XgramMusicLinksInfo	YouTube Music 링크를 눌렀을 때의 동작
 XgramMuteFor	%1$s 동안 알림 끄기
 XgramMuteForever	알림 계속 끄기
 XgramMuteTopic	알림 끄기
@@ -2724,6 +2731,11 @@ XgramPhotosHd	사진을 HD로 보내기
 XgramPhotosHdSub	1280px 대신 최대 2560px: 더 선명하지만 크기는 약 세 배
 XgramPickCount	선택함: %1$s. 보기
 XgramPickThis	이 항목 보내기
+XgramPictureText	사진 속 텍스트 찾기
+XgramPictureTextCopy	사진 속 텍스트
+XgramPictureTextInfo	사진은 휴대전화에서만 읽으며 밖으로 나가지 않습니다. 화면에 보이는 사진과, 검색하는 대화방의 최근 사진 중 다운로드된 것을 읽습니다. 로마자만 읽을 수 있으며 우르두어나 아랍어는 읽지 못합니다.
+XgramPictureTextNone	이 사진에는 읽을 수 있는 텍스트가 없습니다
+XgramPictureTextSub	대화방에서 검색하면 사진 속 단어도 찾습니다
 XgramPicturesAdd	메시지에 추가
 XgramPicturesMore	사진 또는 동영상 더 추가
 XgramPicturesPhoto	사진 %2$s개 중 %1$s번째. 누르면 편집하고, 길게 누르면 옮길 수 있습니다.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	메시지를 길게 누를 때 빠른 반응이 표시되�
 XgramReactionBarOff	끔
 XgramReactionBarPopupInfo	팝업 메뉴에서는 빠른 반응이 메시지 위에 표시됩니다. 꺼도 반응한 사람과 읽은 사람은 메뉴 끝에 그대로 표시됩니다.
 XgramReactionBarTop	위쪽
+XgramReadAloud	소리 내어 읽기
+XgramReadAloudFailed	휴대전화의 읽기 음성이 응답하지 않았습니다
+XgramReadAloudNoVoice	휴대전화에 %s 음성이 없습니다. 휴대전화 설정의 ‘텍스트 음성 변환’에서 추가할 수 있습니다
+XgramReadAloudSetting	메시지 소리 내어 읽기
+XgramReadAloudSettingSub	메시지를 길게 누르고 ‘소리 내어 읽기’를 누르면 휴대전화가 읽어 줍니다
+XgramReadAloudStop	읽기 중지
 XgramReadDateHidden	개인정보 설정으로 숨겨짐
 XgramReadDateTooOld	알 수 없음: 보낸 지 너무 오래됨
 XgramReadDateUnknown	알 수 없음
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	서식|굵게|마크다운
 XgramSearchKwMaterialYou	색상|다이내믹 색상|monet|배경화면 색상|머티리얼 유
 XgramSearchKwMedia	미디어|사진|동영상|비디오|gif|자동 재생|음악|음성
 XgramSearchKwMenuStyle	메뉴, 팝업, 팝업 메뉴, 컨텍스트 메뉴, 간단한 메뉴, 떠 있는 메뉴, 하단 시트, 시트, 길게 누르기, 옵션
+XgramSearchKwMusicLinks	음악, 노래, 유튜브 뮤직, YouTube Music, OneMusic, 플레이어, 연결 프로그램, 링크
 XgramSearchKwMute	알림 끄기|알림 켜기|음소거|무음|켜기|끄기
 XgramSearchKwNavBar	탭|하단 바|하단 탭|내비게이션 바|네비게이션 바|툴바
 XgramSearchKwNavScroll	스크롤|스크롤할 때|최소화|줄이기|접기|스크롤할 때 숨기기
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	암호|비밀번호|pin|앱 잠금|잠금 코드|지문|�
 XgramSearchKwPayments	결제|카드|배송|봇
 XgramSearchKwPeek	엿보기|미리보기|길게 누르기
 XgramSearchKwPhone	전화|전화번호|번호|휴대폰|휴대전화|유심|sim
+XgramSearchKwPictureText	OCR, 사진 속 글자, 텍스트 추출, 스캔, 영수증, 읽기, 사진 검색, 글자 인식
 XgramSearchKwPower	절전|배터리|전력|성능|애니메이션|부드럽게
 XgramSearchKwPrivacyRule	개인정보|누가 볼 수 있는지|예외|항상 허용|항상 거부|항상 공유|공유 안 함|모든 사람|아무도|내 연락처
 XgramSearchKwProfile	프로필|이름|성|사진|프로필 사진|프사|아바타
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	프록시|socks|mtproto|vpn|우회|차단|연결
 XgramSearchKwPush	fcm|firebase|푸시
 XgramSearchKwQuickResults	계산기|계산|수학|더하기|변환|단위 변환|단위|환율|환전|시차|세계 시간
 XgramSearchKwReactions	반응|공감|빠른 반응|하트|좋아요
+XgramSearchKwReadAloud	소리 내어 읽기, 읽어주기, 낭독, 듣기, 음성, 텍스트 음성 변환, TTS, 말하기
 XgramSearchKwRtl	rtl|방향|오른쪽에서 왼쪽|아랍어|히브리어
 XgramSearchKwScreenshot	스크린샷|화면 녹화|화면 캡처|캡처|보호된 콘텐츠|저장 제한
 XgramSearchKwSecret	비밀 대화방|비밀 대화|비밀 채팅|암호화|종단 간 암호화|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	공유한 미디어|공유 미디어
 XgramSearchKwShortMenus	메뉴, 짧은 메뉴, 긴 메뉴, 간단히, 접기, 펼치기, 더보기, 아이콘, 버튼, 옵션
 XgramSearchKwSizeLimit	크기 제한|용량 제한|제한|큰 파일
 XgramSearchKwSizeUnit	mb|mib|바이트|단위
+XgramSearchKwSkipSilence	무음 건너뛰기, 무음, 공백, 침묵, 쉬는 부분, 조용, 빠르게, 음성 메시지
 XgramSearchKwSnow	눈|눈송이|겨울|크리스마스|성탄절|산타|파티 모자|불꽃놀이|새해|연말|연말연시|장식
 XgramSearchKwSource	github|깃허브|오픈 소스|코드|소스
+XgramSearchKwSpeechTiny	오프라인, TinyASR, 이 휴대전화, 기기 내, 언어, 다운로드, 텍스트로 변환, 받아쓰기, 우르두어, 개인정보
 XgramSearchKwSpeed	속도|빠르게
 XgramSearchKwStickers	스티커|스티커 팩|gif|움짤|움직이는 스티커
 XgramSearchKwStorage	저장 공간|저장소|용량|캐시|공간|비우기|정리|메모리|파일
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	번역 스타일|번역 표시|메시지 안|팝업
 XgramSearchKwTwoPane	태블릿|폴더블|폴드|접는 폰|분할|두 창|2단|레일
 XgramSearchKwUnsend	전송 취소, 보내기 취소, 회수, 되돌리기, 실행 취소
 XgramSearchKwUpdateChannel	베타|나이틀리|ci|채널|안정 버전
+XgramSearchKwUrdu	우르두어, 로마자 우르두어, 로마자 표기, 음역, 문자, 글자, 힌디어, 키보드
 XgramSearchKwUsername	사용자명|아이디|닉네임|@|링크|t.me
 XgramSearchKwVersion	버전|빌드|정보|업데이트|변경 내역
 XgramSearchKwWallpaper	배경|배경화면|대화방 배경|채팅 배경
 XgramSearchKwWebsites	웹사이트|봇|로그인
+XgramSearchKwWidgets	위젯, 홈 화면, 바탕화면, 런처, 읽지 않음, 안 읽은 메시지, 고정, 즐겨찾기
 XgramSearchKwXDrive	저장한 메시지|드라이브|클라우드|폴더|파일|저장 공간|정리|나에게 보내기
 XgramSearchKwXgram	xgram|엑스그램|모드|추가 기능|기능
 XgramSearchNightModeToggle	야간 모드 켜기 또는 끄기
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	소리 없는 동영상을 GIF로 보내기
 XgramSilentVideoGifSub	소리가 없는 짧은 동영상을 GIF로 보냅니다. 끄면 동영상으로 보냅니다. 보내기 전에 음소거한 동영상은 항상 GIF로 전송됩니다.
 XgramSimilarChannels	비슷한 채널
 XgramSimilarClose	비슷한 채널 닫기
+XgramSkipSilence	무음 구간 건너뛰기
+XgramSkipSilenceSub	음성 메시지에서 말이 없는 부분을 건너뜁니다
 XgramSnow	눈
 XgramSnowInfo	‘동작 줄이기’나 휴대전화의 절전 모드가 켜져 있으면 눈이 멈춥니다.
 XgramSnowSub	대화방 목록과 사이드 메뉴 위쪽에 표시됩니다. 1월 1일에는 불꽃놀이
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	키 제거
 XgramSpeechGeminiRemoveInfo	XGram에서 Gemini API 키를 제거할까요? XDrive의 ‘AI로 정리’도 같은 키를 사용합니다.
 XgramSpeechGeminiTooLong	이 음성 메시지는 Gemini로 변환하기에 너무 깁니다
 XgramSpeechHeaderEngine	엔진
+XgramSpeechLanguages	오프라인 언어
+XgramSpeechLanguagesInfo	받는 음성 메시지에 쓰이는 언어를 고르세요. 여러 개를 고르면 XGram이 듣고 어떤 언어인지 알아냅니다. 언어가 적을수록 실수도 적습니다. 언어는 Telegram이 배포하는 huggingface.co에서 다운로드됩니다.
+XgramSpeechLanguagesNone	아직 없음
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	빠르고 정확함
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	가장 빠름
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	가장 정확하지만 느립니다. 키가 속한 Google 프로젝트에 결제 설정이 필요합니다. Pro는 무료 할당량이 없습니다
+XgramSpeechPackFailed	다운로드하지 못했습니다. 다시 시도하려면 누르세요
+XgramSpeechPackHere	이 휴대전화에 있음, %s
+XgramSpeechPackLoading	다운로드 중, %s%%
+XgramSpeechPackSize	다운로드 크기 %s
 XgramSpeechPhone	이 휴대전화
 XgramSpeechPhoneInfo	무료이며 이 휴대전화에서 횟수 제한 없이 쓸 수 있습니다. 정확도는 떨어지며, 지원하지 않는 휴대전화도 있습니다.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	가장 빠릅니다. Premium이 없으면 Telegram에서 매주 몇 번만 무료로 제공합니다.
+XgramSpeechTiny	오프라인(TinyASR)
+XgramSpeechTinyInfo	이 휴대전화에서 Telegram의 자체 음성 모델 TinyASR로 변환합니다. 무료이고 횟수 제한이 없으며, 음성 메시지가 휴대전화 밖으로 나가지 않습니다. 언어마다 30~40MB를 다운로드합니다.
+XgramSpeechTinyMissing	이 휴대전화에서는 TinyASR이 실행되지 않습니다
+XgramSpeechTinyNoLanguage	먼저 언어를 고르세요: 설정 › 대화방 및 메시지 › 음성 텍스트 변환 › 오프라인 언어
+XgramSpeechTinyOff	이 휴대전화에서 TinyASR 때문에 앱이 두 번 종료되어 사용을 중지했습니다. 다시 써 보려면 ‘음성 텍스트 변환’에서 다시 선택하세요
+XgramSpeechTinyWait	언어를 아직 다운로드하는 중입니다
 XgramSpeechTitle	음성 텍스트 변환
 XgramSpoilerNoBlur	스포일러를 흐리지 않게 표시
 XgramSpoilerNoBlurSub	스포일러로 가린 사진과 동영상을 흐리게 하는 대신 어둡게, 반짝임과 함께 표시합니다. 평소처럼 누르면 보입니다.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	메시지 텍스트를 내 API 키로 Google의 Gemini에 전�
 XgramTrGoogle	Google 번역
 XgramTrKey	API 키
 XgramTrKeyNone	설정 안 함
+XgramTrList	대화방 목록 번역
+XgramTrListSub	번역 중인 대화방의 마지막 메시지도 번역합니다
 XgramTrMicrosoft	Microsoft 번역
 XgramTrModel	모델
 XgramTrNeedsKey	설정 › 언어 및 번역 › 번역에서 API 키를 추가하세요
@@ -4602,6 +4644,15 @@ XgramUploadChannel	파일 보내기
 XgramUploadFiles	파일 %1$d개 · %2$s
 XgramUploadSizes	%2$s 중 %1$s
 XgramUploadTitle	파일을 보내는 중…
+XgramUrduHeader	우르두어
+XgramUrduInfo	변환은 휴대전화에서 이루어지며 어디로도 전송되지 않습니다. 받은 메시지도 바꿀 수 있습니다. 메시지를 길게 누른 다음 ‘다른 문자로 보기’를 누르세요.
+XgramUrduNothing	이 텍스트는 다른 문자로 바꿀 수 없습니다
+XgramUrduOther	다른 문자로 보기
+XgramUrduRomanTitle	로마자 우르두어
+XgramUrduToRoman	우르두 문자를 로마자로
+XgramUrduToRomanSub	우르두 문자로 کیا حال ہے를 입력한 뒤 입력창 위의 Kya haal hai를 누르세요
+XgramUrduToUrdu	로마자를 우르두 문자로
+XgramUrduToUrduSub	kya haal hai를 입력한 뒤 입력창 위의 کیا حال ہے를 누르세요
 XgramVideoAllowCamera	카메라 접근 허용
 XgramVideoAllowCameraText	영상을 켜려면 설정에서 XGram의 카메라 사용을 허용하세요.
 XgramVideoAnswerWith	영상으로 받기
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	보내기를 누른 뒤 메시지가 몇 초 기다리�
 XgramWhatsNew	새로운 점
 XgramWhatsNewIntro	대부분 누르면 기능이 열립니다. XGram의 모든 기능은 ‘XGram 알아보기’에 있습니다.
 XgramWhatsNewOutro	이 목록은 설정의 ‘정보’에서 다시 볼 수 있습니다.
+XgramWidgetLocked	암호 잠금이 켜져 있어 여기에 대화방이 표시되지 않습니다
+XgramWidgetLogin	먼저 XGram에 로그인하세요
+XgramWidgetNoPinned	XGram에서 대화방을 고정하면 여기에 표시됩니다
+XgramWidgetNoUnread	모두 읽음
+XgramWidgetPinned	고정한 대화방
+XgramWidgetPinnedInfo	고정한 대화방을 한 번만 눌러 열기
+XgramWidgetUnread	읽지 않은 대화방
+XgramWidgetUnreadInfo	메시지를 보낸 사람과 마지막 메시지
+XgramWidgets	홈 화면 위젯
+XgramWidgetsByHand	홈 화면의 빈 곳을 길게 누르고 ‘위젯’을 누른 다음 XGram을 찾으세요
+XgramWidgetsInfo	숨긴 대화방은 위젯에 절대 표시되지 않으며, 위젯을 봐도 읽음으로 표시되지 않습니다. 암호 잠금을 쓰는 경우, 잠금 설정에서 알림에도 대화방이 표시되도록 허용해야만 위젯에 표시됩니다.
+XgramWidgetsSub	읽지 않은 대화방이나 고정한 대화방을 휴대전화 홈 화면에 표시
 XgramWnAccounts	움직임이 있는 계정 전환
 XgramWnAccountsText	누른 사진이 커지면서 그 계정의 대화방 목록이 됩니다.
 XgramWnAttach	새로운 첨부 메뉴

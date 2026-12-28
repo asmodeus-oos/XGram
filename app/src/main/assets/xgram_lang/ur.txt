@@ -6586,6 +6586,7 @@ XgramHeaderMusic	میوزک
 XgramHeaderNavigation	نیویگیشن
 XgramHeaderOnlineStatus	آن لائن اسٹیٹس
 XgramHeaderPeople	لوگ
+XgramHeaderPictures	تصویریں
 XgramHeaderPlayback	پلے بیک
 XgramHeaderProfiles	پروفائلز
 XgramHeaderReading	پڑھنا
@@ -7190,6 +7191,12 @@ XgramMsgImageNotAllowed	یہ پیغامات تصویر کے طور پر شیئر
 XgramMsgImageSave	محفوظ کریں
 XgramMsgImageSend	چیٹ میں بھیجیں
 XgramMsgImageTitle	پیغامات تصویر کی شکل میں
+XgramMusicLinks	‏YouTube Music کے لنکس
+XgramMusicLinksAlways	ہمیشہ کے لیے چنیں…
+XgramMusicLinksAsk	ہر بار پوچھیں
+XgramMusicLinksBrowser	براؤزر میں کھولیں
+XgramMusicLinksHere	یہیں چلائیں
+XgramMusicLinksInfo	کسی YouTube Music لنک پر ٹیپ کرنے سے کیا ہو
 XgramMuteFor	‏%1$s کے لیے خاموش کریں
 XgramMuteForever	ہمیشہ کے لیے خاموش کریں
 XgramMuteTopic	خاموش کریں
@@ -7395,6 +7402,11 @@ XgramPhotosHd	تصویریں HD میں بھیجیں
 XgramPhotosHdSub	1280 کے بجائے 2560 پکسل تک: زیادہ صاف، تقریباً تین گنا بڑی
 XgramPickCount	چنے گئے: %1$s۔ انہیں دکھائیں
 XgramPickThis	یہی بھیجیں
+XgramPictureText	تصویروں میں ٹیکسٹ تلاش کریں
+XgramPictureTextCopy	تصویر میں لکھا ٹیکسٹ
+XgramPictureTextInfo	تصویریں آپ کے فون پر ہی پڑھی جاتی ہیں اور وہیں رہتی ہیں: جو آپ کی اسکرین پر ہوں، اور جس چیٹ میں آپ تلاش کریں اس کی آخری تصویریں، اگر وہ ڈاؤن لوڈ ہو چکی ہوں۔ صرف انگریزی والے (لاطینی) حروف پڑھے جاتے ہیں، اردو یا عربی نہیں۔
+XgramPictureTextNone	اس تصویر میں پڑھنے کے لیے کوئی ٹیکسٹ نہیں
+XgramPictureTextSub	چیٹ میں تلاش سے تصویروں پر لکھے الفاظ بھی مل جاتے ہیں
 XgramPicturesAdd	پیغام میں شامل کریں
 XgramPicturesMore	مزید تصویریں یا ویڈیوز شامل کریں
 XgramPicturesPhoto	تصویر %1$s، کل %2$s۔ ترمیم کے لیے ٹیپ کریں، جگہ بدلنے کے لیے دبا کر رکھیں۔
@@ -8371,6 +8383,12 @@ XgramReactionBarInfo	پیغام کو دبا کر رکھنے پر فوری ری �
 XgramReactionBarOff	آف
 XgramReactionBarPopupInfo	پاپ اپ مینیو میں فوری ری ایکشنز پیغام کے اوپر دکھتے ہیں۔ “آف” ہو تو کس نے ری ایکشن دیا اور کس نے دیکھا، یہ مینیو کے آخر میں رہتا ہے۔
 XgramReactionBarTop	اوپر
+XgramReadAloud	پڑھ کر سنائیں
+XgramReadAloudFailed	آپ کے فون کی آواز نے جواب نہیں دیا
+XgramReadAloudNoVoice	آپ کے فون میں %s کی آواز نہیں ہے۔ آپ اسے فون کی سیٹنگز میں “ٹیکسٹ ٹو اسپیچ” سے شامل کر سکتے ہیں
+XgramReadAloudSetting	پیغامات پڑھ کر سنائیں
+XgramReadAloudSettingSub	پیغام کو دبا کر رکھیں اور “پڑھ کر سنائیں” پر ٹیپ کریں، فون اسے پڑھ کر سنا دے گا
+XgramReadAloudStop	پڑھنا بند کریں
 XgramReadDateHidden	پرائیویسی سیٹنگز کی وجہ سے پوشیدہ
 XgramReadDateTooOld	نامعلوم: بہت پہلے بھیجا گیا تھا
 XgramReadDateUnknown	نامعلوم
@@ -8528,6 +8546,7 @@ XgramSearchKwMarkdown	فارمیٹنگ|بولڈ|مارک ڈاؤن|markdown
 XgramSearchKwMaterialYou	رنگ|ڈائنامک رنگ|وال پیپر کے رنگ|material you|monet
 XgramSearchKwMedia	میڈیا|تصویر|فوٹو|ویڈیو|آٹو پلے|میوزک|آواز|media|gif
 XgramSearchKwMenuStyle	مینیو|مینیوز|پاپ اپ|پوپ اپ|کمپیکٹ|شیٹ|شیٹس|دبا کر رکھیں|آپشنز|popup|menu
+XgramSearchKwMusicLinks	میوزک, گانا, گانے, یوٹیوب میوزک, YouTube Music, OneMusic, پلیئر, کس ایپ میں کھولیں, لنک, song
 XgramSearchKwMute	خاموش|میوٹ|آواز کھولیں|آن|آف|mute
 XgramSearchKwNavBar	ٹیبز|نیچے والی بار|نیویگیشن بار|ٹول بار|نیویگیشن|tabs
 XgramSearchKwNavScroll	اسکرول|اسکرولنگ|چھوٹی کریں|سمٹ جائے|اسکرول پر چھپائیں|کمپیکٹ|scroll
@@ -8539,6 +8558,7 @@ XgramSearchKwPasscode	پاس کوڈ|پن|ایپ لاک|لاک کوڈ|فنگر پ
 XgramSearchKwPayments	پیمنٹ|پیمنٹس|کارڈ|کارڈز|شپنگ|بوٹس|payments
 XgramSearchKwPeek	جھانکیں|پریویو|دبا کر رکھیں|peek
 XgramSearchKwPhone	فون|نمبر|موبائل|سم|phone
+XgramSearchKwPictureText	‏OCR, تصویر میں ٹیکسٹ, تصویر سے ٹیکسٹ, فوٹو, اسکین, رسید, بل, پڑھنا, تصویروں میں تلاش, پہچان, text
 XgramSearchKwPower	بیٹری|پاور سیونگ|بیٹری بچائیں|پرفارمنس|اینیمیشن|ہموار|battery
 XgramSearchKwPrivacyRule	پرائیویسی|کون|استثنا|ہمیشہ اجازت|کبھی اجازت نہ دیں|ہمیشہ شیئر|کبھی شیئر نہ کریں|سب|کوئی نہیں|میرے رابطے|privacy
 XgramSearchKwProfile	پروفائل|نام|پہلا نام|آخری نام|فوٹو|تصویر|ڈی پی|profile
@@ -8546,6 +8566,7 @@ XgramSearchKwProxy	پراکسی|وی پی این|کنکشن|پابندی|بلا�
 XgramSearchKwPush	پش|فائر بیس|push|fcm|firebase
 XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدیل کریں|کنورٹر|یونٹس|میل|کرنسی|ایکسچینج ریٹ|ڈالر ریٹ|ٹائم زون|calculator
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
+XgramSearchKwReadAloud	پڑھ کر سنائیں, سنیں, سننا, آواز, بول کر, ٹیکسٹ ٹو اسپیچ, TTS, read aloud
 XgramSearchKwRtl	دائیں سے بائیں|سمت|اردو|عربی|rtl
 XgramSearchKwScreenshot	اسکرین شاٹ|اسکرین ریکارڈنگ|پروٹیکٹڈ مواد|محفوظ کرنے پر پابندی|screenshot
 XgramSearchKwSecret	سیکرٹ چیٹ|سیکرٹ چیٹس|خفیہ|انکرپٹڈ|اینڈ ٹو اینڈ|secret|e2e
@@ -8561,8 +8582,10 @@ XgramSearchKwSharedMedia	شیئر کیا گیا میڈیا|شیئرڈ میڈیا
 XgramSearchKwShortMenus	مینیو|مینیوز|مختصر|چھوٹا|لمبا|کمپیکٹ|مزید|آئیکنز|بٹن|آپشنز|menu
 XgramSearchKwSizeLimit	سائز کی حد|حد|بڑی فائلیں|size limit
 XgramSearchKwSizeUnit	ایم بی|میگا بائٹ|بائٹس|mb|mib
+XgramSearchKwSkipSilence	خاموشی, خاموشی اسکپ, وقفہ, خالی حصہ, تیز, صوتی پیغام, وائس میسج, وائس نوٹ, silence
 XgramSearchKwSnow	برف|برف باری|سردی|کرسمس|سانتا|پارٹی ہیٹ|آتش بازی|نیا سال|تہوار|snow
 XgramSearchKwSource	اوپن سورس|کوڈ|سورس کوڈ|گٹ ہب|github
+XgramSearchKwSpeechTiny	آف لائن, انٹرنیٹ کے بغیر, TinyASR, اسی فون پر, زبانیں, ڈاؤن لوڈ, ٹیکسٹ میں بدلیں, اردو, پرائیویٹ, offline
 XgramSearchKwSpeed	رفتار|اسپیڈ|تیز|speed
 XgramSearchKwStickers	اسٹیکر|اسٹیکرز|اسٹیکر پیک|اینیمیٹڈ|stickers|gif
 XgramSearchKwStorage	اسٹوریج|کیش|جگہ|صاف|کلین|میموری|جگہ خالی کریں|فائلیں|storage|cache
@@ -8575,10 +8598,12 @@ XgramSearchKwTranslateStyle	ترجمے کا انداز|ان لائن|پاپ اپ
 XgramSearchKwTwoPane	ٹیبلٹ|فولڈ ایبل|فولڈ|اسپلٹ|دو حصے|ریل|tablet|fold
 XgramSearchKwUnsend	واپس لیں|پیغام واپس|بھیجنا واپس لیں|ان سینڈ|undo|unsend
 XgramSearchKwUpdateChannel	بیٹا|چینل|اپ ڈیٹ چینل|beta|ci
+XgramSearchKwUrdu	اردو, رومن اردو, رومن, Urdu, Roman Urdu, حروف, رسم الخط, انگریزی حروف, ہندی, کی بورڈ
 XgramSearchKwUsername	یوزر نیم|@|لنک|username|t.me
 XgramSearchKwVersion	ورژن|بلڈ|اپ ڈیٹ|نیا کیا ہے|کے بارے میں|version
 XgramSearchKwWallpaper	وال پیپر|بیک گراؤنڈ|wallpaper
 XgramSearchKwWebsites	ویب سائٹس|بوٹس|لاگ ان|websites
+XgramSearchKwWidgets	ویجٹ, ویجٹس, ویجیٹ, ہوم اسکرین, لانچر, بغیر پڑھے, پن, پسندیدہ, widget
 XgramSearchKwXDrive	محفوظ پیغامات|ڈرائیو|کلاؤڈ|فولڈرز|فائلیں|اسٹوریج|ترتیب|xdrive|drive|saved messages
 XgramSearchKwXgram	‏xgram|ایکس گرام|موڈ|اضافی|فیچرز
 XgramSearchNightModeToggle	نائٹ موڈ آن یا آف
@@ -8697,6 +8722,8 @@ XgramSilentVideoGif	بغیر آواز ویڈیوز GIF بن کر جائیں
 XgramSilentVideoGifSub	بغیر آواز والی چھوٹی ویڈیوز GIF بن کر جاتی ہیں۔ آف ہو تو ویڈیو کی طرح جاتی ہیں۔ جس ویڈیو کی آواز آپ بھیجنے سے پہلے بند کریں وہ ہمیشہ GIF ہوتی ہے۔
 XgramSimilarChannels	ملتے جلتے چینلز
 XgramSimilarClose	ملتے جلتے چینلز بند کریں
+XgramSkipSilence	خاموشی اسکپ کریں
+XgramSkipSilenceSub	صوتی پیغامات خاموش وقفے چھوڑ کر آگے بڑھ جاتے ہیں
 XgramSnow	برف باری
 XgramSnowInfo	“اینیمیشن کم کریں” یا فون کا بیٹری سیور آن ہو تو برف باری رک جاتی ہے۔
 XgramSnowSub	چیٹ لسٹ اور سائیڈ مینیو کے اوپر۔ 1 جنوری کو آتش بازی
@@ -8719,16 +8746,29 @@ XgramSpeechGeminiRemove	یہ key ہٹائیں
 XgramSpeechGeminiRemoveInfo	آپ کی Gemini API key کو XGram سے ہٹائیں؟ XDrive کا “اے آئی سے ترتیب دیں” بھی یہی key استعمال کرتا ہے۔
 XgramSpeechGeminiTooLong	یہ صوتی پیغام Gemini کے لیے بہت لمبا ہے
 XgramSpeechHeaderEngine	انجن
+XgramSpeechLanguages	آف لائن زبانیں
+XgramSpeechLanguagesInfo	وہ زبانیں چنیں جن میں لوگ آپ کو صوتی پیغامات بھیجتے ہیں۔ ایک سے زیادہ ہوں تو XGram سن کر پہچانتا ہے کہ کون سی زبان ہے۔ زبانیں جتنی کم ہوں گی، غلطیاں بھی اتنی کم ہوں گی۔ ڈاؤن لوڈ huggingface.co سے آتے ہیں، جہاں Telegram انہیں شائع کرتا ہے۔
+XgramSpeechLanguagesNone	ابھی کوئی نہیں
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	تیز اور درست
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	سب سے تیز
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	سب سے درست مگر سست۔ آپ کی key والے Google پروجیکٹ پر بلنگ آن ہونی چاہیے: Pro میں مفت کوٹا نہیں
+XgramSpeechPackFailed	ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کے لیے ٹیپ کریں
+XgramSpeechPackHere	اسی فون پر، %s
+XgramSpeechPackLoading	ڈاؤن لوڈ ہو رہی ہے، %s%%
+XgramSpeechPackSize	ڈاؤن لوڈ سائز: %s
 XgramSpeechPhone	یہ فون
 XgramSpeechPhoneInfo	مفت اور بغیر حد کے، اسی فون پر۔ اتنا درست نہیں، اور کچھ فون یہ نہیں کر سکتے۔
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	سب سے تیز۔ Premium کے بغیر Telegram ہفتے میں صرف چند مفت باریاں دیتا ہے۔
+XgramSpeechTiny	آف لائن (TinyASR)
+XgramSpeechTinyInfo	اسی فون پر TinyASR سے، جو Telegram کا اپنا اسپیچ ماڈل ہے۔ مفت اور بغیر حد کے، اور کوئی صوتی پیغام فون سے باہر نہیں جاتا۔ ہر زبان کا ڈاؤن لوڈ 30 سے 40 MB ہے۔
+XgramSpeechTinyMissing	اس فون پر TinyASR نہیں چلتا
+XgramSpeechTinyNoLanguage	پہلے کوئی زبان چنیں: سیٹنگز › چیٹس اور پیغامات › آواز سے ٹیکسٹ › آف لائن زبانیں
+XgramSpeechTinyOff	اس فون پر TinyASR کی وجہ سے ایپ دو بار بند ہوئی، اس لیے اسے روک دیا گیا۔ دوبارہ آزمانے کے لیے اسے “آواز سے ٹیکسٹ” میں پھر سے چنیں
+XgramSpeechTinyWait	زبان ابھی ڈاؤن لوڈ ہو رہی ہے
 XgramSpeechTitle	آواز سے ٹیکسٹ
 XgramSpoilerNoBlur	اسپائلر بغیر دھندلاہٹ کے
 XgramSpoilerNoBlurSub	اسپائلر والی تصویریں اور ویڈیوز دھندلی ہونے کے بجائے چمکتے ذروں کے ساتھ مدھم دکھتی ہیں۔ کھولنے کے لیے پہلے کی طرح ٹیپ کریں۔
@@ -9081,6 +9121,8 @@ XgramTrGeminiInfo	پیغام کا ٹیکسٹ آپ کی API key کے ساتھ Goo
 XgramTrGoogle	Google Translate
 XgramTrKey	API key
 XgramTrKeyNone	سیٹ نہیں
+XgramTrList	چیٹ لسٹ کا ترجمہ کریں
+XgramTrListSub	جن چیٹس کا ترجمہ ہوتا ہے ان کا آخری پیغام
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	ماڈل
 XgramTrNeedsKey	اپنی API key سیٹنگز › زبان اور ترجمہ › ترجمہ میں ڈالیں
@@ -9273,6 +9315,15 @@ XgramUploadChannel	فائلیں بھیجنا
 XgramUploadFiles	%1$d {1|فائل|فائلیں} · %2$s
 XgramUploadSizes	‏%2$s میں سے %1$s
 XgramUploadTitle	فائلیں جا رہی ہیں…
+XgramUrduHeader	اردو
+XgramUrduInfo	یہ کام آپ کے فون پر ہی ہوتا ہے، کچھ بھی کہیں نہیں بھیجا جاتا۔ جو پیغامات آپ پڑھتے ہیں انہیں بھی بدلا جا سکتا ہے: پیغام کو دبا کر رکھیں اور “دوسرے حروف میں” پر ٹیپ کریں۔
+XgramUrduNothing	یہ ٹیکسٹ دوسرے حروف میں نہیں بدلا جا سکتا
+XgramUrduOther	دوسرے حروف میں
+XgramUrduRomanTitle	رومن اردو
+XgramUrduToRoman	اردو سے رومن اردو
+XgramUrduToRomanSub	پہلے “کیا حال ہے” لکھیں، پھر پیغام کے خانے کے اوپر Kya haal hai پر ٹیپ کریں
+XgramUrduToUrdu	رومن اردو سے اردو
+XgramUrduToUrduSub	پہلے kya haal hai لکھیں، پھر پیغام کے خانے کے اوپر “کیا حال ہے” پر ٹیپ کریں
 XgramVideoAllowCamera	کیمرے کی اجازت دیں
 XgramVideoAllowCameraText	ویڈیو آن کرنے کے لیے سیٹنگز میں XGram کو کیمرا استعمال کرنے کی اجازت دیں۔
 XgramVideoAnswerWith	ویڈیو کے ساتھ اٹھائیں
@@ -9379,6 +9430,18 @@ XgramWelcomeUndoSendInfo	بھیجنے کے بعد پیغام چند سیکنڈ �
 XgramWhatsNew	نیا کیا ہے
 XgramWhatsNewIntro	زیادہ تر قطاریں فیچر کھول دیتی ہیں۔ XGram جو کچھ کر سکتا ہے وہ سب “اپنے XGram کو جانیں” میں ہے۔
 XgramWhatsNewOutro	یہ لسٹ سیٹنگز میں “ایپ کے بارے میں” کے نیچے پھر مل جائے گی۔
+XgramWidgetLocked	پاس کوڈ لاک آپ کی چیٹس یہاں چھپا دیتا ہے
+XgramWidgetLogin	پہلے XGram میں لاگ ان کریں
+XgramWidgetNoPinned	کوئی چیٹ XGram میں پن کریں، وہ یہاں نظر آئے گی
+XgramWidgetNoUnread	سب پڑھ لیا
+XgramWidgetPinned	پن کی گئی چیٹس
+XgramWidgetPinnedInfo	آپ کی پن کی گئی چیٹس، بس ایک ٹیپ دور
+XgramWidgetUnread	بغیر پڑھی چیٹس
+XgramWidgetUnreadInfo	آپ کو کس نے پیغام بھیجا، ساتھ میں آخری پیغام
+XgramWidgets	ہوم اسکرین کے ویجٹس
+XgramWidgetsByHand	ہوم اسکرین پر خالی جگہ کو دبا کر رکھیں، “ویجٹس” پر ٹیپ کریں اور XGram ڈھونڈیں
+XgramWidgetsInfo	پوشیدہ چیٹس ویجٹ میں کبھی نظر نہیں آتیں، اور ویجٹ دیکھنے سے کچھ بھی پڑھا ہوا مارک نہیں ہوتا۔ پاس کوڈ لاک لگا ہو تو چیٹس تبھی نظر آتی ہیں جب لاک انہیں نوٹیفکیشنز میں بھی دکھانے دے۔
+XgramWidgetsSub	فون کی ہوم اسکرین پر بغیر پڑھی یا پن کی گئی چیٹس
 XgramWnAccounts	حرکت کرتے اکاؤنٹس
 XgramWnAccountsText	جس فوٹو پر آپ ٹیپ کریں وہ پھیل کر اپنی چیٹ لسٹ بن جاتی ہے۔
 XgramWnAttach	نیا اٹیچ مینیو

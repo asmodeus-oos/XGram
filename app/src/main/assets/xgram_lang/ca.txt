@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Música
 XgramHeaderNavigation	Navegació
 XgramHeaderOnlineStatus	Estat en línia
 XgramHeaderPeople	Persones
+XgramHeaderPictures	Imatges
 XgramHeaderPlayback	Reproducció
 XgramHeaderProfiles	Perfils
 XgramHeaderReading	Lectura
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Aquests missatges no es poden compartir com a imatge
 XgramMsgImageSave	Desa
 XgramMsgImageSend	Envia a un xat
 XgramMsgImageTitle	Missatges com a imatge
+XgramMusicLinks	Enllaços de YouTube Music
+XgramMusicLinksAlways	Fes sempre el mateix…
+XgramMusicLinksAsk	Pregunta-ho cada vegada
+XgramMusicLinksBrowser	Obre al navegador
+XgramMusicLinksHere	Reprodueix aquí
+XgramMusicLinksInfo	Què passa quan toques un enllaç de YouTube Music
 XgramMuteFor	Silencia durant %1$s
 XgramMuteForever	Silencia per sempre
 XgramMuteTopic	Silencia
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Envia les fotos en HD
 XgramPhotosHdSub	Fins a 2560 px en lloc de 1280: més nítides, ocupen unes tres vegades més
 XgramPickCount	Seleccionats: %1$s. Mostra'ls
 XgramPickThis	Envia aquesta
+XgramPictureText	Troba text a les imatges
+XgramPictureTextCopy	Text de la imatge
+XgramPictureTextInfo	Les imatges es llegeixen al teu telèfon i no en surten: les que tens a la pantalla i les últimes del xat on cerques, si estan baixades. Reconeix lletres llatines, no urdú ni àrab.
+XgramPictureTextNone	No hi ha cap text per llegir en aquesta imatge
+XgramPictureTextSub	La cerca en un xat també troba paraules dins de les seves imatges
 XgramPicturesAdd	Afegeix al missatge
 XgramPicturesMore	Afegeix més fotos o vídeos
 XgramPicturesPhoto	Foto %1$s de %2$s. Toca-la per editar-la, mantén-la premuda per moure-la.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	On es mostren les reaccions ràpides en mantenir premut un 
 XgramReactionBarOff	Desactivada
 XgramReactionBarPopupInfo	Al menú emergent, les reaccions ràpides es mostren sobre el missatge. Amb Desactivada, qui ha reaccionat i qui l'ha vist es queden al final del menú.
 XgramReactionBarTop	A dalt
+XgramReadAloud	Llegeix en veu alta
+XgramReadAloudFailed	La veu del telèfon no ha respost
+XgramReadAloudNoVoice	El telèfon no té cap veu per a aquest idioma: %s. Pots afegir-ne una a la configuració del telèfon, a Síntesi de veu
+XgramReadAloudSetting	Llegeix els missatges en veu alta
+XgramReadAloudSettingSub	Mantén premut un missatge i toca Llegeix en veu alta: la veu del telèfon te'l llegeix
+XgramReadAloudStop	Atura la lectura
 XgramReadDateHidden	Ocult per la configuració de privadesa
 XgramReadDateTooOld	Desconegut: fa massa temps que es va enviar
 XgramReadDateUnknown	Desconegut
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	format|negreta|markdown
 XgramSearchKwMaterialYou	colors|color dinàmic|monet|colors del fons de pantalla
 XgramSearchKwMedia	multimèdia|foto|vídeo|gif|reproducció automàtica|música|veu
 XgramSearchKwMenuStyle	menú, menús, menú emergent, emergents, popup, menú contextual, compacte, flotant, panell inferior, panell, mantén premut, opcions
+XgramSearchKwMusicLinks	música, cançó, YouTube Music, OneMusic, reproductor, obre amb, enllaç
 XgramSearchKwMute	silencia|activa el so|activa|desactiva
 XgramSearchKwNavBar	pestanyes|barra de sota|barra de navegació|barra d'eines|navegació
 XgramSearchKwNavScroll	desplaçament|desplaça|minimitza|encongeix|replega|oculta en desplaçar|compacte
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	codi d'accés|pin|bloqueig de l'app|codi de bloqueig|empre
 XgramSearchKwPayments	pagaments|targetes|enviament|bots
 XgramSearchKwPeek	cop d'ull|mantén premut
 XgramSearchKwPhone	telèfon|número|mòbil|sim
+XgramSearchKwPictureText	OCR, text a les fotos, escanejar, rebut, tiquet, llegir, cercar imatges, reconèixer
 XgramSearchKwPower	estalvi d'energia|bateria|energia|rendiment|animacions|baix consum|fluïdesa
 XgramSearchKwPrivacyRule	privadesa|qui pot|excepcions|permet sempre|no permetis mai|comparteix sempre|no comparteixis mai|tothom|ningú|els meus contactes
 XgramSearchKwProfile	perfil|nom|cognom|cognoms|foto|avatar
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	proxy|servidor intermediari|socks|mtproto|vpn|censura|connexi
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conversor|unitats|milles|divises|moneda|tipus de canvi|fus horari
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
+XgramSearchKwReadAloud	llegir en veu alta, escoltar, veu, síntesi de veu, text a veu, TTS, parlar
 XgramSearchKwRtl	rtl|direcció|àrab|hebreu|dreta a esquerra
 XgramSearchKwScreenshot	captura de pantalla|gravació de pantalla|captura|contingut protegit|desa contingut restringit
 XgramSearchKwSecret	xats secrets|xifrat|d'extrem a extrem|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	multimèdia compartida|fitxers compartits
 XgramSearchKwShortMenus	menú, menús, curt, llarg, compacte, plega, més, icones, botons, opcions
 XgramSearchKwSizeLimit	límit de mida|límit|fitxers grans
 XgramSearchKwSizeUnit	mb|mib|bytes
+XgramSearchKwSkipSilence	salta els silencis, silenci, pausa, més ràpid, missatge de veu, àudio
 XgramSearchKwSnow	neu|flocs de neu|hivern|nadal|pare noel|barret de festa|focs artificials|any nou|cap d'any|festes|festiu
 XgramSearchKwSource	github|codi obert|codi|codi font
+XgramSearchKwSpeechTiny	sense connexió, offline, TinyASR, en aquest telèfon, idiomes, baixar, transcriure, urdú, privat
 XgramSearchKwSpeed	velocitat|més ràpid
 XgramSearchKwStickers	adhesius|paquets d'adhesius|stickers|gif|animats
 XgramSearchKwStorage	emmagatzematge|memòria cau|espai|esborra|neteja|memòria|disc|allibera|fitxers|cache
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	estil de traducció|integrat|emergent
 XgramSearchKwTwoPane	tauleta|plegable|plec|divideix|dos panells|panell doble|barra lateral
 XgramSearchKwUnsend	anul·la l'enviament, recupera, fes-te enrere, desfés
 XgramSearchKwUpdateChannel	beta|nightly|ci|canal
+XgramSearchKwUrdu	urdú, urdu, urdú romanitzat, roman urdu, transliteració, alfabet, escriptura, lletres, hindi, teclat
 XgramSearchKwUsername	nom d'usuari|@|àlies|enllaç|t.me
 XgramSearchKwVersion	versió|compilació|quant a|actualització|novetats
 XgramSearchKwWallpaper	fons|fons de pantalla|fons del xat
 XgramSearchKwWebsites	llocs web|bots|inici de sessió
+XgramSearchKwWidgets	widget, giny, pantalla d'inici, launcher, no llegits, fixats, preferits
 XgramSearchKwXDrive	missatges desats|unitat|núvol|carpetes|fitxers|emmagatzematge|organitza|drive
 XgramSearchKwXgram	xgram|mod|extres|funcions
 XgramSearchNightModeToggle	Mode nocturn activat o desactivat
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Envia els vídeos sense so com a GIF
 XgramSilentVideoGifSub	Els vídeos curts sense so s'envien com a GIF. Si està desactivat, s'envien com a vídeo. Un vídeo que silencies abans d'enviar-lo sempre és un GIF.
 XgramSimilarChannels	Canals similars
 XgramSimilarClose	Tanca els canals similars
+XgramSkipSilence	Salta els silencis
+XgramSkipSilenceSub	Els missatges de veu se salten les pauses
 XgramSnow	Neu
 XgramSnowInfo	La neu s'atura mentre Redueix el moviment o l'estalvi de bateria del telèfon està activat.
 XgramSnowSub	A dalt de la llista de xats i del menú lateral. L'1 de gener, focs artificials
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Elimina la clau
 XgramSpeechGeminiRemoveInfo	Vols eliminar la teva clau d'API de Gemini de XGram? Organitza amb IA, de XDrive, fa servir la mateixa clau.
 XgramSpeechGeminiTooLong	Aquest missatge de veu és massa llarg per a Gemini
 XgramSpeechHeaderEngine	Motor
+XgramSpeechLanguages	Idiomes sense connexió
+XgramSpeechLanguagesInfo	Tria els idiomes en què t'envien missatges de veu. Si n'hi ha diversos, XGram reconeix quin és en escoltar-los. Amb menys idiomes hi ha menys errors. Les baixades venen de huggingface.co, on Telegram les publica.
+XgramSpeechLanguagesNone	Encara cap
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Ràpid i precís
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	El més ràpid
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	El més precís i més lent. Cal la facturació al projecte de Google de la teva clau: Pro no té quota gratuïta
+XgramSpeechPackFailed	No s'ha pogut baixar. Toca per tornar-ho a provar
+XgramSpeechPackHere	En aquest telèfon, %s
+XgramSpeechPackLoading	S'està baixant, %s%%
+XgramSpeechPackSize	%s per baixar
 XgramSpeechPhone	Aquest telèfon
 XgramSpeechPhoneInfo	Gratuït i il·limitat, en aquest telèfon. Menys precís, i alguns telèfons no poden fer-ho.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	El més ràpid. Sense Premium, Telegram només dona uns quants intents gratuïts a la setmana.
+XgramSpeechTiny	Sense connexió (TinyASR)
+XgramSpeechTinyInfo	En aquest telèfon amb TinyASR, el model de veu de Telegram. Gratuït, il·limitat, i cap missatge de veu no surt del telèfon. Cada idioma és una baixada de 30 a 40 MB.
+XgramSpeechTinyMissing	TinyASR no funciona en aquest telèfon
+XgramSpeechTinyNoLanguage	Primer tria un idioma: Configuració › Xats i missatges › Veu a text › Idiomes sense connexió
+XgramSpeechTinyOff	TinyASR ha tancat l'app dos cops en aquest telèfon i per això s'ha desactivat. Torna'l a triar a Veu a text per donar-li una altra oportunitat
+XgramSpeechTinyWait	L'idioma encara s'està baixant
 XgramSpeechTitle	Veu a text
 XgramSpoilerNoBlur	Espòilers sense difuminar
 XgramSpoilerNoBlurSub	Les fotos i els vídeos amb espòiler es mostren atenuats i amb espurnes en lloc de difuminats. Toca'ls per descobrir-los com sempre.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	El text del missatge s'envia a Gemini, de Google, amb la teva 
 XgramTrGoogle	Google Translate
 XgramTrKey	Clau d'API
 XgramTrKeyNone	Sense definir
+XgramTrList	Tradueix la llista de xats
+XgramTrListSub	L'últim missatge dels xats que es tradueixen
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Model
 XgramTrNeedsKey	afegeix la teva clau d'API a Configuració › Idioma i traducció › Traducció
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Enviament de fitxers
 XgramUploadFiles	%1$d {1|fitxer|fitxers} · %2$s
 XgramUploadSizes	%1$s de %2$s
 XgramUploadTitle	S'estan enviant fitxers…
+XgramUrduHeader	Urdú
+XgramUrduInfo	Es fa al teu telèfon i no s'envia res enlloc. També pots convertir els missatges que llegeixes: mantén-ne premut un i toca Canvia d'alfabet.
+XgramUrduNothing	Aquest text no es pot passar a un altre alfabet
+XgramUrduOther	Canvia d'alfabet
+XgramUrduRomanTitle	Urdú romanitzat
+XgramUrduToRoman	D'urdú a urdú romanitzat
+XgramUrduToRomanSub	Escriu کیا حال ہے i després toca Kya haal hai a sobre del quadre de missatge
+XgramUrduToUrdu	D'urdú romanitzat a urdú
+XgramUrduToUrduSub	Escriu kya haal hai i després toca کیا حال ہے a sobre del quadre de missatge
 XgramVideoAllowCamera	Permet l'accés a la càmera
 XgramVideoAllowCameraText	Per activar el vídeo, permet a la configuració que XGram faci servir la càmera.
 XgramVideoAnswerWith	Respon amb vídeo
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Un missatge espera uns segons després de tocar Envia, 
 XgramWhatsNew	Novetats
 XgramWhatsNewIntro	La majoria de files obren la funció. Tot el que XGram pot fer és a Coneix XGram.
 XgramWhatsNewOutro	Tornaràs a trobar aquesta llista a Configuració, a Quant a.
+XgramWidgetLocked	El bloqueig amb codi oculta els teus xats aquí
+XgramWidgetLogin	Primer inicia la sessió a XGram
+XgramWidgetNoPinned	Fixa un xat a XGram i sortirà aquí
+XgramWidgetNoUnread	Tot llegit
+XgramWidgetPinned	Xats fixats
+XgramWidgetPinnedInfo	Els xats que has fixat, a un toc
+XgramWidgetUnread	Xats no llegits
+XgramWidgetUnreadInfo	Qui t'ha escrit, amb l'últim missatge
+XgramWidgets	Widgets de la pantalla d'inici
+XgramWidgetsByHand	Mantén premut un espai buit de la pantalla d'inici, toca Widgets i cerca XGram
+XgramWidgetsInfo	Els xats ocults no surten mai en un widget, i mirar-ne un no marca res com a llegit. Si fas servir el bloqueig amb codi, els xats només es veuen si aquest també els permet a les notificacions.
+XgramWidgetsSub	Xats no llegits o fixats a la pantalla d'inici del telèfon
 XgramWnAccounts	Comptes en moviment
 XgramWnAccountsText	La foto que toques creix fins a convertir-se en la seva llista de xats.
 XgramWnAttach	Un menú d'adjuncions nou

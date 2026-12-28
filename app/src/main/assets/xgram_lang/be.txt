@@ -1915,6 +1915,7 @@ XgramHeaderMusic	Музыка
 XgramHeaderNavigation	Навігацыя
 XgramHeaderOnlineStatus	Статус «у сетцы»
 XgramHeaderPeople	Людзі
+XgramHeaderPictures	Выявы
 XgramHeaderPlayback	Прайграванне
 XgramHeaderProfiles	Профілі
 XgramHeaderReading	Чытанне
@@ -2519,6 +2520,12 @@ XgramMsgImageNotAllowed	Гэтымі паведамленнямі нельга �
 XgramMsgImageSave	Захаваць
 XgramMsgImageSend	Адправіць у чат
 XgramMsgImageTitle	Паведамленні як выява
+XgramMusicLinks	Спасылкі на YouTube Music
+XgramMusicLinksAlways	Запомніць выбар…
+XgramMusicLinksAsk	Пытацца кожны раз
+XgramMusicLinksBrowser	Адкрыць у браўзеры
+XgramMusicLinksHere	Слухаць тут
+XgramMusicLinksInfo	Што адбываецца, калі націснуць спасылку на YouTube Music
 XgramMuteFor	Без апавяшчэнняў: %1$s
 XgramMuteForever	Без апавяшчэнняў назаўсёды
 XgramMuteTopic	Выкл. апавяшчэнні
@@ -2724,6 +2731,11 @@ XgramPhotosHd	Адпраўляць фота ў HD
 XgramPhotosHdSub	Да 2560 пікселяў замест 1280: выразней і прыкладна ў тры разы большыя
 XgramPickCount	Выбрана: %1$s. Паказаць
 XgramPickThis	Адправіць гэта
+XgramPictureText	Шукаць тэкст на выявах
+XgramPictureTextCopy	Тэкст на выяве
+XgramPictureTextInfo	Выявы распазнаюцца на тэлефоне і застаюцца на ім: тыя, што на экране, і апошнія з чата, у якім вы шукаеце, калі яны спампаваны. Распазнаецца толькі лацініца, а не кірыліца, урду ці арабская.
+XgramPictureTextNone	На гэтай выяве няма тэксту, які можна прачытаць
+XgramPictureTextSub	Пошук у чаце знаходзіць словы і на выявах
 XgramPicturesAdd	Дадаць у паведамленне
 XgramPicturesMore	Дадаць яшчэ фота або відэа
 XgramPicturesPhoto	Фота %1$s з %2$s. Націсніце, каб змяніць, утрымлівайце, каб перамясціць.
@@ -3700,6 +3712,12 @@ XgramReactionBarInfo	Дзе паказваюцца хуткія рэакцыі, 
 XgramReactionBarOff	Выключана
 XgramReactionBarPopupInfo	Ва ўсплывальным меню хуткія рэакцыі паказваюцца над паведамленнем. З «Выключана» ў канцы меню застаецца, хто адрэагаваў і хто прагледзеў.
 XgramReactionBarTop	Уверсе
+XgramReadAloud	Прачытаць услых
+XgramReadAloudFailed	Голас тэлефона не адказвае
+XgramReadAloudNoVoice	На тэлефоне няма голасу для гэтай мовы: %s. Яго можна дадаць у наладах тэлефона, у раздзеле «Сінтэз маўлення»
+XgramReadAloudSetting	Чытаць паведамленні ўслых
+XgramReadAloudSettingSub	Утрымлівайце паведамленне і націсніце «Прачытаць услых»: яго прачытае голас тэлефона
+XgramReadAloudStop	Спыніць чытанне
 XgramReadDateHidden	Схавана наладамі прыватнасці
 XgramReadDateTooOld	Невядома: адпраўлена занадта даўно
 XgramReadDateUnknown	Невядома
@@ -3857,6 +3875,7 @@ XgramSearchKwMarkdown	фарматаванне|тлусты|markdown
 XgramSearchKwMaterialYou	колеры|дынамічны колер|monet|колеры шпалер
 XgramSearchKwMedia	медыя|фота|відэа|gif|аўтапрайграванне|музыка|голас
 XgramSearchKwMenuStyle	меню, усплывальнае меню, кантэкстнае меню, кампактнае, меню знізу, доўгае націсканне, пункты
+XgramSearchKwMusicLinks	музыка, песня, YouTube Music, ютуб музыка, OneMusic, плэер, адкрыць у, спасылка
 XgramSearchKwMute	без гуку|выключыць апавяшчэнні|уключыць апавяшчэнні|уключана|выключана
 XgramSearchKwNavBar	укладкі|ніжняя панэль|панэль навігацыі|навігацыя
 XgramSearchKwNavScroll	пракрутка|згарнуць|зменшыць|хаваць падчас пракруткі|кампактна
@@ -3868,6 +3887,7 @@ XgramSearchKwPasscode	код-пароль|пін|блакіроўка прагр
 XgramSearchKwPayments	аплата|плацяжы|карткі|дастаўка|боты
 XgramSearchKwPeek	зазірнуць|доўгае націсканне
 XgramSearchKwPhone	тэлефон|нумар|мабільны|sim
+XgramSearchKwPictureText	OCR, тэкст на фота, распазнаць тэкст, распазнаванне, сканаваць, скан, чэк, прачытаць, пошук выяў
 XgramSearchKwPower	эканомія зараду|батарэя|энергія|прадукцыйнасць|анімацыі|плаўнасць
 XgramSearchKwPrivacyRule	прыватнасць|хто можа|выключэнні|заўсёды дазваляць|ніколі не дазваляць|усе|ніхто|мае кантакты
 XgramSearchKwProfile	профіль|імя|прозвішча|фота|аватар
@@ -3875,6 +3895,7 @@ XgramSearchKwProxy	проксі|socks|mtproto|vpn|цэнзура|злучэнн�
 XgramSearchKwPush	fcm|firebase|push|пуш
 XgramSearchKwQuickResults	калькулятар|матэматыка|вылічэнні|пераўтварыць|канвертар|адзінкі|мілі|валюта|курс валют|часавы пояс
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
+XgramSearchKwReadAloud	чытаць услых, прачытаць, агучыць, слухаць, голас, сінтэз маўлення, TTS, гаварыць
 XgramSearchKwRtl	rtl|напрамак|справа налева|арабская|іўрыт
 XgramSearchKwScreenshot	здымак экрана|скрыншот|запіс экрана|абароненае змесціва|забарона захавання
 XgramSearchKwSecret	сакрэтныя чаты|шыфраванне|скразное|e2e
@@ -3890,8 +3911,10 @@ XgramSearchKwSharedMedia	агульныя медыя
 XgramSearchKwShortMenus	меню, кароткае, доўгае, кампактнае, згарнуць, яшчэ, значкі, кнопкі, пункты
 XgramSearchKwSizeLimit	ліміт памеру|ліміт|вялікія файлы
 XgramSearchKwSizeUnit	мб|mb|mib|байты
+XgramSearchKwSkipSilence	прапусціць цішыню, цішыня, паўза, паўзы, хутчэй, галасавое паведамленне
 XgramSearchKwSnow	снег|сняжынкі|зіма|каляды|раство|дзед мароз|святочны каўпак|феерверк|новы год|свята|святочны
 XgramSearchKwSource	github|адкрыты код|код|зыходны код
+XgramSearchKwSpeechTiny	афлайн, без інтэрнэту, TinyASR, на тэлефоне, мовы, спампаваць, расшыфраваць, голас у тэкст, урду, прыватна
 XgramSearchKwSpeed	хуткасць|хутчэй
 XgramSearchKwStickers	стыкеры|налепкі|наборы стыкераў|gif|аніміраваныя
 XgramSearchKwStorage	сховішча|кэш|месца|ачысціць|памяць|дыск|вызваліць|файлы
@@ -3904,10 +3927,12 @@ XgramSearchKwTranslateStyle	стыль перакладу|у паведамле�
 XgramSearchKwTwoPane	планшэт|складны|згін|падзел|дзве калонкі|дзве панэлі|бакавая панэль
 XgramSearchKwUnsend	скасаваць адпраўку, адклікаць, вярнуць, адмяніць
 XgramSearchKwUpdateChannel	бэта|начная|ci|канал
+XgramSearchKwUrdu	урду, урду лацініцай, лацініца, трансліт, транслітарацыя, алфавіт, літары, хіндзі, клавіятура
 XgramSearchKwUsername	імя карыстальніка|@|нік|спасылка|t.me
 XgramSearchKwVersion	версія|зборка|пра праграму|абнаўленне|змены
 XgramSearchKwWallpaper	шпалеры|фон
 XgramSearchKwWebsites	сайты|боты|уваход
+XgramSearchKwWidgets	віджэт, віджэты, галоўны экран, працоўны стол, лаўнчар, непрачытаныя, замацаваныя, абраныя
 XgramSearchKwXDrive	захаваныя паведамленні|дыск|воблака|папкі|файлы|сховішча|упарадкаваць
 XgramSearchKwXgram	xgram|мод|дадатковыя|магчымасці|функцыі
 XgramSearchNightModeToggle	Уключыць або выключыць начны рэжым
@@ -4026,6 +4051,8 @@ XgramSilentVideoGif	Адпраўляць відэа без гуку як GIF
 XgramSilentVideoGifSub	Кароткія відэа без гуку адпраўляюцца як GIF. Калі выключана — як відэа. Відэа, у якім вы выключылі гук перад адпраўкай, заўсёды становіцца GIF.
 XgramSimilarChannels	Падобныя каналы
 XgramSimilarClose	Закрыць падобныя каналы
+XgramSkipSilence	Прапускаць цішыню
+XgramSkipSilenceSub	Галасавыя паведамленні гучаць без паўз
 XgramSnow	Снег
 XgramSnowInfo	Снег спыняецца, калі ўключана «Менш анімацыі» або эканомія зараду на тэлефоне.
 XgramSnowSub	Уверсе спіса чатаў і бакавога меню. 1 студзеня — феерверк
@@ -4048,16 +4075,29 @@ XgramSpeechGeminiRemove	Прыбраць ключ
 XgramSpeechGeminiRemoveInfo	Прыбраць ваш ключ Gemini API з XGram? «Упарадкаваць з ШІ» ў XDrive карыстаецца тым самым ключом.
 XgramSpeechGeminiTooLong	Гэта галасавое паведамленне занадта доўгае для Gemini
 XgramSpeechHeaderEngine	Рухавік
+XgramSpeechLanguages	Афлайн-мовы
+XgramSpeechLanguagesInfo	Выберыце мовы, на якіх вам дасылаюць галасавыя паведамленні. Калі іх некалькі, XGram вызначыць мову на слых. Чым менш моў, тым менш памылак. Мовы спампоўваюцца з huggingface.co, дзе іх публікуе Telegram.
+XgramSpeechLanguagesNone	Пакуль няма
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Хуткая і дакладная
 XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Найхутчэйшая
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Найдакладнейшая, але павольнейшая. У праекце Google вашага ключа павінна быць уключана аплата: у Pro няма бясплатнага ліміту
+XgramSpeechPackFailed	Не ўдалося спампаваць. Націсніце, каб паўтарыць
+XgramSpeechPackHere	На гэтым тэлефоне, %s
+XgramSpeechPackLoading	Спампоўванне, %s%%
+XgramSpeechPackSize	Памер спампоўкі: %s
 XgramSpeechPhone	Гэты тэлефон
 XgramSpeechPhoneInfo	Бясплатна і без абмежаванняў, на гэтым тэлефоне. Менш дакладна, і некаторыя тэлефоны гэтага не ўмеюць.
 XgramSpeechTelegram	Telegram
 XgramSpeechTelegramInfo	Найхутчэй. Без Premium Telegram дае толькі некалькі бясплатных спроб на тыдзень.
+XgramSpeechTiny	Афлайн (TinyASR)
+XgramSpeechTinyInfo	На гэтым тэлефоне, з дапамогай TinyASR, мадэлі распазнавання голасу ад самога Telegram. Бясплатна, без абмежаванняў, і галасавыя паведамленні не пакідаюць тэлефон. Кожная мова спампоўваецца асобна, гэта 30–40 МБ.
+XgramSpeechTinyMissing	TinyASR не працуе на гэтым тэлефоне
+XgramSpeechTinyNoLanguage	Спачатку выберыце мову: Налады › Чаты і паведамленні › Голас у тэкст › Афлайн-мовы
+XgramSpeechTinyOff	TinyASR выключаны: праз яго праграма двойчы закрылася на гэтым тэлефоне. Каб паспрабаваць зноў, выберыце яго яшчэ раз у раздзеле «Голас у тэкст»
+XgramSpeechTinyWait	Мова яшчэ спампоўваецца
 XgramSpeechTitle	Голас у тэкст
 XgramSpoilerNoBlur	Спойлеры без размыцця
 XgramSpoilerNoBlurSub	Фота і відэа пад спойлерам не размываюцца, а зацямняюцца з іскрамі. Адкрываюцца націсканнем, як звычайна.
@@ -4410,6 +4450,8 @@ XgramTrGeminiInfo	Тэкст паведамлення адпраўляецца �
 XgramTrGoogle	Google Перакладчык
 XgramTrKey	Ключ API
 XgramTrKeyNone	Не зададзены
+XgramTrList	Перакладаць спіс чатаў
+XgramTrListSub	Апошняе паведамленне ў чатах, якія перакладаюцца
 XgramTrMicrosoft	Microsoft Translator
 XgramTrModel	Мадэль
 XgramTrNeedsKey	дадайце ключ API у «Налады › Мова і пераклад › Пераклад»
@@ -4602,6 +4644,15 @@ XgramUploadChannel	Адпраўка файлаў
 XgramUploadFiles	%1$d {1|файл|файлы|файлаў} · %2$s
 XgramUploadSizes	%1$s з %2$s
 XgramUploadTitle	Адпраўляем файлы…
+XgramUrduHeader	Урду
+XgramUrduInfo	Усё робіцца на тэлефоне, нічога нікуды не адпраўляецца. Паведамленні, якія вы чытаеце, таксама можна так змяніць: утрымлівайце паведамленне і націсніце «Іншымі літарамі».
+XgramUrduNothing	Гэты тэкст нельга запісаць іншымі літарамі
+XgramUrduOther	Іншымі літарамі
+XgramUrduRomanTitle	Урду лацініцай
+XgramUrduToRoman	З урду ў лацініцу
+XgramUrduToRomanSub	Увядзіце کیا حال ہے і націсніце Kya haal hai над полем уводу
+XgramUrduToUrdu	З лацініцы ва ўрду
+XgramUrduToUrduSub	Увядзіце kya haal hai і націсніце کیا حال ہے над полем уводу
 XgramVideoAllowCamera	Дазвольце доступ да камеры
 XgramVideoAllowCameraText	Каб уключыць відэа, дазвольце XGram карыстацца камерай у «Наладах».
 XgramVideoAnswerWith	Адказаць з відэа
@@ -4708,6 +4759,18 @@ XgramWelcomeUndoSendInfo	Пасля «Адправіць» паведамлен�
 XgramWhatsNew	Што новага
 XgramWhatsNewIntro	Большасць радкоў адкрывае функцыю. Усё, што ўмее XGram, ёсць у «Знаёмстве з XGram».
 XgramWhatsNewOutro	Гэты спіс заўсёды ёсць у «Наладах», у раздзеле «Пра праграму».
+XgramWidgetLocked	Код-пароль хавае тут вашы чаты
+XgramWidgetLogin	Спачатку ўвайдзіце ў XGram
+XgramWidgetNoPinned	Замацуйце чат у XGram, і ён з’явіцца тут
+XgramWidgetNoUnread	Усё прачытана
+XgramWidgetPinned	Замацаваныя чаты
+XgramWidgetPinnedInfo	Чаты, якія вы замацавалі, у адзін дотык
+XgramWidgetUnread	Непрачытаныя чаты
+XgramWidgetUnreadInfo	Хто вам напісаў, і тэкст апошняга паведамлення
+XgramWidgets	Віджэты на галоўным экране
+XgramWidgetsByHand	Утрымлівайце пустое месца на галоўным экране, націсніце «Віджэты» і знайдзіце XGram
+XgramWidgetsInfo	Схаваныя чаты ніколі не паказваюцца ў віджэтах, а прагляд віджэта нічога не адзначае прачытаным. З код-паролем чаты бачныя, толькі калі ён дазваляе паказваць іх і ў апавяшчэннях.
+XgramWidgetsSub	Непрачытаныя або замацаваныя чаты на галоўным экране тэлефона
 XgramWnAccounts	Уліковыя запісы ў руху
 XgramWnAccountsText	Фота, на якое вы націснулі, вырастае ў спіс чатаў.
 XgramWnAttach	Новае меню далучэнняў
