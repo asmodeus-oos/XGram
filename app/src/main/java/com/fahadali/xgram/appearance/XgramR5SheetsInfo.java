@@ -226,11 +226,12 @@ public final class XgramR5SheetsInfo {
       textView.setTextColor(XgramExpressive.color(XgramExpressive.ON_SURFACE));
       c.addThemeTextColorListener(textView, org.thunderdog.challegram.theme.ColorId.text); // onSurface
       textView.setHighlightColor(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY), .40f)); // ColorId.textSelectionHighlight
-      textView.setGravity(Lang.gravity());
+      textView.setGravity(gravityOf(text));
       textView.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
       textView.setPadding(Screen.dp(16f), Screen.dp(16f), Screen.dp(16f), Screen.dp(16f));
       textView.setTextIsSelectable(true);
       textView.setText(text);
+      selectOnceShown(textView);
 
       ScrollView scrollView = new ScrollView(context) {
         @Override
@@ -259,6 +260,32 @@ public final class XgramR5SheetsInfo {
       height += addActions(context, popupLayout, optionsLayout, actions);
       return height;
     }, null, XgramExpressive.TS_TITLE_L);
+  }
+
+  /** A text starts at its own side: an Urdu one at the right in an English app too. */
+  public static int gravityOf (@NonNull CharSequence text) {
+    return XgramRtl.isLtr(text.toString()) ? android.view.Gravity.LEFT : android.view.Gravity.RIGHT;
+  }
+
+  /**
+   * The text of a sheet is set and measured before the sheet is in a window, and TextView only checks whether it can show
+   * selection handles then ("TextView does not support text selection"). So it is told again once it is there.
+   */
+  public static void selectOnceShown (@NonNull TextView textView) {
+    textView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+      @Override
+      public void onViewAttachedToWindow (@NonNull View v) {
+        textView.post(() -> {
+          if (textView.isAttachedToWindow()) {
+            textView.setTextIsSelectable(false);
+            textView.setTextIsSelectable(true);
+          }
+        });
+      }
+
+      @Override
+      public void onViewDetachedFromWindow (@NonNull View v) { }
+    });
   }
 
   /** The actions row of a sheet; the height it takes (0 without actions). */

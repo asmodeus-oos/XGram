@@ -541,11 +541,12 @@ public final class XgramAiTools {
       content.setOrientation(LinearLayout.VERTICAL);
       int contentHeight = 0;
       if (isSelectable && body != null) {
-        final android.widget.TextView textView = org.thunderdog.challegram.tool.Views.newTextView(context, 15f, org.thunderdog.challegram.theme.Theme.getColor(ColorId.text), Lang.gravity(), 0);
+        final android.widget.TextView textView = org.thunderdog.challegram.tool.Views.newTextView(context, 15f, org.thunderdog.challegram.theme.Theme.getColor(ColorId.text), com.fahadali.xgram.appearance.XgramR5SheetsInfo.gravityOf(body.text), 0);
         c.addThemeTextColorListener(textView, ColorId.text);
         textView.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), Screen.dp(12f));
         textView.setTextIsSelectable(true);
         textView.setText(body.text);
+        com.fahadali.xgram.appearance.XgramR5SheetsInfo.selectOnceShown(textView);
         content.addView(textView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         textView.measure(View.MeasureSpec.makeMeasureSpec(c.context().getControllerWidth(optionsLayout), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         contentHeight += textView.getMeasuredHeight();
