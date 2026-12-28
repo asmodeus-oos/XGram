@@ -575,6 +575,8 @@
   <string name="XgramAiOwnPromptHint">For example: make it short and polite</string>
   <string name="XgramAiOwnName">Name</string>
   <string name="XgramPrivateCommandSent">Only %1$s sees this command</string>
+  <string name="XgramMakePrivateAlert">Make %1$s private? The link %2$s stops working, and somebody else can take it.</string>
+  <string name="XgramMakePrivate">Make private</string>
   <string name="XgramPrivateCommandNoSchedule">A private command can\'t be scheduled</string>
   <string name="XgramAiOwnNameHint">For example: Work</string>
   <string name="XgramAiOwnInfo">Telegram keeps it in your account, with the other styles.</string>

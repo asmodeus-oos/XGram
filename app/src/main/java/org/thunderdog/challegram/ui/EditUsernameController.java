@@ -833,8 +833,18 @@ public class EditUsernameController extends EditBaseController<EditUsernameContr
     }));
   }
 
+  /** XGram: saving takes the only public link away: the channel or group becomes private, and somebody else can take the link. */
+  private boolean xgramMakesPrivate (String username) {
+    return chatId != 0 && !isBotEdit && !ChatId.isBasicGroup(chatId) && StringUtils.isEmpty(username) &&
+      !StringUtils.isEmpty(sourceUsernames.editableUsername) && !hasSecondaryUsernames;
+  }
+
   private void setUsername (final String username, boolean needPrompt) {
     if (!isInProgress()) {
+      if (needPrompt && xgramMakesPrivate(username)) {
+        showConfirm(Lang.getStringBold(R.string.XgramMakePrivateAlert, tdlib.chatTitle(chatId), tdlib.tMeHost() + sourceUsernames.editableUsername), Lang.getString(R.string.XgramMakePrivate), () -> setUsername(username, false));
+        return;
+      }
       if (ChatId.isBasicGroup(chatId) && needPrompt) {
         if (StringUtils.isEmpty(username)) {
           onSaveCompleted();
