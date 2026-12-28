@@ -13,6 +13,7 @@ package com.fahadali.xgram.chats;
 
 import android.net.Uri;
 import android.os.Build;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -57,7 +58,7 @@ public final class XgramWebMusic {
     void onWebMusicProgress ();
   }
 
-  private static final long LOOK_EVERY = 1000L, LOOK_SOON = 400L, WAIT = 1500L;
+  private static final long LOOK_EVERY = 1000L, LOOK_SOON = 400L, WAIT = 1500L, PAUSED_ITSELF = 4000L;
   private static final float OUT_OF_SIGHT = -20000f;
   private static final String NO_NAME = "YouTube Music";
 
@@ -87,9 +88,15 @@ public final class XgramWebMusic {
   /** The song's, or the name of the service while the page doesn't say it. */
   private static String title = "", artist = "";
   private static float progress;
+  /** When the page last said that it plays; 0 once it was paused here. */
+  private static long playedAt;
 
   public static void addListener (Listener listener) {
     listeners.add(listener);
+  }
+
+  public static void removeListener (Listener listener) {
+    listeners.remove(listener);
   }
 
   public static boolean isSong (@Nullable EmbeddedService service) {
@@ -235,7 +242,8 @@ public final class XgramWebMusic {
       if (hasTrack && plays) {
         if (isInFront) {
           isInFront = false;
-          isWaiting = isPlaying;
+          // Telegram's music takes the sound first, and the page may have paused itself for that already
+          isWaiting = isPlaying || (playedAt != 0 && SystemClock.uptimeMillis() - playedAt < PAUSED_ITSELF);
           if (isPlaying) {
             play(false);
           }
@@ -295,6 +303,7 @@ public final class XgramWebMusic {
     }
     isWaiting = isWaiting && !play;
     isPlaying = play;
+    playedAt = 0;
     view.evaluateJavascript(play ? PLAY : PAUSE, null);
     schedule(LOOK_SOON);
     for (Listener listener : listeners) {
@@ -344,6 +353,9 @@ public final class XgramWebMusic {
     final double length = state.optDouble("of", 0);
     progress = length > 0 ? MathUtils.clamp((float) (state.optDouble("at", 0) / length)) : 0f;
     isPlaying = plays;
+    if (plays) {
+      playedAt = SystemClock.uptimeMillis();
+    }
     final String page = without(state.optString("title"), " - YouTube");
     final String newTitle = page.isEmpty() ? NO_NAME : page, newArtist = without(state.optString("artist"), " - Topic");
     final boolean isNew = !isOn || !newTitle.equals(title) || !newArtist.equals(artist);
@@ -394,6 +406,7 @@ public final class XgramWebMusic {
     activity = null;
     isOn = isInFront = isPlaying = isWaiting = false;
     pausedBy = 0;
+    playedAt = 0;
     title = artist = "";
     progress = 0f;
     if (wasOn) {

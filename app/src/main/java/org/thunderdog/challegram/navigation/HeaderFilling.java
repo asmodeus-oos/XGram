@@ -79,7 +79,7 @@ import me.vkryl.core.StringUtils;
 import me.vkryl.core.lambda.Destroyable;
 import tgx.td.Td;
 
-public class HeaderFilling extends Drawable implements TGLegacyAudioManager.PlayListener, FactorAnimator.Target, CallManager.CurrentCallListener, TdlibCache.CallStateChangeListener, Runnable, TGPlayerController.TrackChangeListener, TGPlayerController.TrackListener, ClickHelper.Delegate, Destroyable, TGLegacyManager.EmojiLoadListener {
+public class HeaderFilling extends Drawable implements TGLegacyAudioManager.PlayListener, FactorAnimator.Target, CallManager.CurrentCallListener, TdlibCache.CallStateChangeListener, Runnable, TGPlayerController.TrackChangeListener, TGPlayerController.TrackListener, ClickHelper.Delegate, Destroyable, TGLegacyManager.EmojiLoadListener, com.fahadali.xgram.chats.XgramWebMusic.Listener {
   private HeaderView headerView; // Header that holds the filling
   private final @Nullable NavigationController navigationController;
 
@@ -172,9 +172,11 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         .build();
 
       TdlibManager.instance().player().addTrackChangeListener(this);
-      com.fahadali.xgram.chats.XgramWebMusic.addListener(xgramWebMusic); // XGram
+      // XGram: itself, as for the player above: the lists keep their listeners weakly, and one in a field that nothing
+      // else reads is lost in a release build (R8 takes the field out)
+      com.fahadali.xgram.chats.XgramWebMusic.addListener(this);
       if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
-        xgramWebMusic.onWebMusicChanged();
+        onWebMusicChanged();
       }
       TdlibManager.instance().dateManager().addListener(timeFormatListener);
       initCallListeners();
@@ -212,6 +214,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     TGLegacyManager.instance().removeEmojiListener(this);
     UI.removePendingRunnable(xgramPulseNext); // XGram
     TdlibManager.instance().dateManager().removeListener(timeFormatListener);
+    com.fahadali.xgram.chats.XgramWebMusic.removeListener(this); // XGram
   }
 
   // Component stuff
@@ -716,29 +719,27 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   private boolean xgramIsWeb;
   private float xgramTrackProgress;
 
-  private final com.fahadali.xgram.chats.XgramWebMusic.Listener xgramWebMusic = new com.fahadali.xgram.chats.XgramWebMusic.Listener() {
-    @Override
-    public void onWebMusicChanged () {
-      final boolean isWeb = com.fahadali.xgram.chats.XgramWebMusic.isInFront();
-      final boolean show = isWeb || playingMessage != null;
-      final boolean inCall = BitwiseUtils.hasFlag(ongoingSections, SECTION_CALL); // it builds the audio bar when it ends
-      setShowOngoingSection(SECTION_AUDIO, show, show && !inCall, false);
-      if (isWeb) {
-        setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
-      } else if (playingMessage != null) {
-        setIsPlaying(false, hasVisibleOngoingBar()); // the player says when it goes on
-        setSeekFactor(xgramTrackProgress);
-      }
+  @Override
+  public void onWebMusicChanged () {
+    final boolean isWeb = com.fahadali.xgram.chats.XgramWebMusic.isInFront();
+    final boolean show = isWeb || playingMessage != null;
+    final boolean inCall = BitwiseUtils.hasFlag(ongoingSections, SECTION_CALL); // it builds the audio bar when it ends
+    setShowOngoingSection(SECTION_AUDIO, show, show && !inCall, false);
+    if (isWeb) {
+      setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
+    } else if (playingMessage != null) {
+      setIsPlaying(false, hasVisibleOngoingBar()); // the player says when it goes on
+      setSeekFactor(xgramTrackProgress);
     }
+  }
 
-    @Override
-    public void onWebMusicProgress () {
-      if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
-        setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
-        setSeekFactor(com.fahadali.xgram.chats.XgramWebMusic.progress());
-      }
+  @Override
+  public void onWebMusicProgress () {
+    if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
+      setIsPlaying(com.fahadali.xgram.chats.XgramWebMusic.isPlaying(), hasVisibleOngoingBar());
+      setSeekFactor(com.fahadali.xgram.chats.XgramWebMusic.progress());
     }
-  };
+  }
 
   private void buildAudio () {
     if (playPausePath == null) {
