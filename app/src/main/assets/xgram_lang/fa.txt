@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	شروع موضوع جدید
 XgramBottomNavOption	نوار پیمایش
 XgramBottomNavOptionSub	پایین صفحه در گوشی و صفحهٔ بیرونی
 XgramBottomNavSaved	ذخیره‌شده
+XgramBubbleCorner	گوشه
 XgramBubbleCorners	گوشه‌های حباب
 XgramBubbleMergedCorners	گوشه‌های بین حباب‌ها
 XgramBubbleOutline	خط دور حباب
+XgramBubbleOwn	دلخواه
+XgramBubblePill	کپسول
+XgramBubbleRound	گرد
+XgramBubbleShape	شکل حباب
+XgramBubbleSoft	نرم
+XgramBubbleSquare	مربع
 XgramBubbleTail	دنبالهٔ حباب
+XgramBubbleTailed	دنباله
 XgramBubblesChannels	حباب در کانال‌ها
 XgramBubblesChats	حباب در گفتگوها
 XgramBusinessAddMessage	افزودن پیام
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	پسوند نوع فایل را تعیین می‌کن
 XgramLongTextSplit	ارسال در %1$d پیام
 XgramLongTextTitle	برای یک پیام بیش از حد طولانی است
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	داخل حباب
 XgramLookTheme	پوسته
 XgramLyrics	متن آهنگ
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	جای آن‌ها در گروه‌ها
 XgramStyleBubbles	حباب‌ها
 XgramStyleCorners	گوشه‌ها
 XgramStyleCornersBetween	گوشه‌های بین پیام‌های پشت سر هم
+XgramStyleCornersInRow	پشت سر هم
 XgramStyleDemoFirst	کاغذدیواری را عوض کردی؟
 XgramStyleDemoSecond	قشنگ شده!
 XgramStyleEmoji	ایموجی
 XgramStyleInChannels	در کانال‌ها
 XgramStyleInChats	در گفتگوها
 XgramStylePlainTimeInfo	پیام‌های بدون حباب آن را در انتها، همراه بازدیدها، نشان می‌دهند
+XgramStyleShape	شکل
 XgramStyleSizes	اندازه‌ها
 XgramStyleStickers	استیکرها
 XgramStyleText	متن
@@ -4868,7 +4879,7 @@ XgramWnNightText	روشن یا تیره با دست، با برنامهٔ زما
 XgramWnNow	تازه در 0.32.0
 XgramWnOffline	تبدیل صدا به متن، آفلاین
 XgramWnOfflineText	یک زبان را دانلود کنید تا پیام‌های صوتی بدون اینترنت به متن تبدیل شوند.
-XgramWnOutlineText	خطی نازک دور هر پیام.
+XgramWnOutlineText	شش شکل آماده برای پیام‌ها، گوشه‌هایی که نرم به کناره‌ها می‌رسند و خط دوری به هر ضخامتی که بخواهید.
 XgramWnPictures	تصویر در کادر پیام
 XgramWnPicturesText	آن‌ها را به متن اضافه کنید، پیام کامل را ببینید و بعد بفرستید.
 XgramWnPreviews	پیش‌نمایش عکس‌ها

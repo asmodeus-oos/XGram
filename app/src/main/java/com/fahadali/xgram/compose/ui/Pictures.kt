@@ -41,9 +41,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -54,9 +57,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAvatarShapes
+import com.fahadali.xgram.appearance.XgramBubbleShape
 import com.fahadali.xgram.compose.LocalXgramHost
 import org.thunderdog.challegram.R
 
@@ -115,7 +120,16 @@ internal fun chatBrush(): Brush {
 }
 
 /** A bubble with the corners that are set (Chat style > Bubbles). */
-internal fun bubbleShape(): Shape = RoundedCornerShape(XgramSettings.instance().bubbleRadius().let { if (it < 0) 18 else it.coerceAtMost(20) }.dp)
+internal fun bubbleShape(): Shape = BubbleShape(XgramBubbleShape.radius().let { if (it < 0f) 18f else it.coerceAtMost(20f) }, XgramBubbleShape.smooth())
+
+private data class BubbleShape(private val radius: Float, private val smooth: Float) : Shape {
+  override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+    val corner = radius * density.density
+    val path = android.graphics.Path()
+    XgramBubbleShape.build(path, RectF(0f, 0f, size.width, size.height), corner, corner, corner, corner, smooth, XgramBubbleShape.NO_TAIL)
+    return Outline.Generic(path.asComposePath())
+  }
+}
 
 /** An avatar in the shape that is set (Chat style > Avatars), or in the icon pack's. */
 @Composable

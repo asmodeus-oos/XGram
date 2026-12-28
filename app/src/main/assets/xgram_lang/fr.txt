@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Commencer un nouveau sujet
 XgramBottomNavOption	Barre de navigation
 XgramBottomNavOptionSub	En bas sur les téléphones et l'écran externe
 XgramBottomNavSaved	Enregistrés
+XgramBubbleCorner	Coin
 XgramBubbleCorners	Coins des bulles
 XgramBubbleMergedCorners	Coins entre les bulles
 XgramBubbleOutline	Contour des bulles
+XgramBubbleOwn	Personnalisée
+XgramBubblePill	Pilule
+XgramBubbleRound	Ronde
+XgramBubbleShape	Forme des bulles
+XgramBubbleSoft	Douce
+XgramBubbleSquare	Carrée
 XgramBubbleTail	Pointe des bulles
+XgramBubbleTailed	Pointe
 XgramBubblesChannels	Bulles dans les canaux
 XgramBubblesChats	Bulles dans les échanges
 XgramBusinessAddMessage	Ajouter un message
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	La fin du nom détermine le type, comme .py, .sh ou .t
 XgramLongTextSplit	Envoyer en %1$d {1|message|messages}
 XgramLongTextTitle	Trop long pour un seul message
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	Dans la bulle
 XgramLookTheme	Thème
 XgramLyrics	Paroles
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Leur place dans les groupes
 XgramStyleBubbles	Bulles
 XgramStyleCorners	Coins
 XgramStyleCornersBetween	Coins entre messages consécutifs
+XgramStyleCornersInRow	À la suite
 XgramStyleDemoFirst	Tu as changé le fond d'écran ?
 XgramStyleDemoSecond	C'est joli !
 XgramStyleEmoji	Émojis
 XgramStyleInChannels	Dans les canaux
 XgramStyleInChats	Dans les échanges
 XgramStylePlainTimeInfo	Les messages sans bulle l'affichent à la fin, avec les vues
+XgramStyleShape	Forme
 XgramStyleSizes	Tailles
 XgramStyleStickers	Stickers
 XgramStyleText	Texte
@@ -4868,7 +4879,7 @@ XgramWnNightText	Clair ou sombre : à la main, selon des horaires, au coucher d
 XgramWnNow	Nouveau dans la 0.32.0
 XgramWnOffline	Voix en texte, hors ligne
 XgramWnOfflineText	Téléchargez une langue, et les messages vocaux deviennent du texte sans Internet.
-XgramWnOutlineText	Une ligne fine autour de chaque message.
+XgramWnOutlineText	Six formes prêtes pour vos messages, des coins qui se fondent en douceur dans les côtés et un contour aussi épais que vous le voulez.
 XgramWnPictures	Images dans la zone de saisie
 XgramWnPicturesText	Ajoutez-les à votre texte, voyez le message en entier, puis envoyez-le.
 XgramWnPreviews	Aperçus des photos

@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	התחלת נושא חדש
 XgramBottomNavOption	סרגל ניווט
 XgramBottomNavOptionSub	בתחתית המסך בטלפונים ובמסך החיצוני
 XgramBottomNavSaved	שמורות
+XgramBubbleCorner	פינה
 XgramBubbleCorners	פינות הבועה
 XgramBubbleMergedCorners	פינות בין בועות
 XgramBubbleOutline	קו מתאר לבועה
+XgramBubbleOwn	משלך
+XgramBubblePill	כמוסה
+XgramBubbleRound	עגולה
+XgramBubbleShape	צורת הבועה
+XgramBubbleSoft	רכה
+XgramBubbleSquare	מרובעת
 XgramBubbleTail	זנב הבועה
+XgramBubbleTailed	זנב
 XgramBubblesChannels	בועות בערוצים
 XgramBubblesChats	בועות בצ'אטים
 XgramBusinessAddMessage	הוספת הודעה
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	הסיומת קובעת את הסוג, למשל ‎.py
 XgramLongTextSplit	שליחה כ-%1$d הודעות
 XgramLongTextTitle	ארוך מדי להודעה אחת
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	בתוך הבועה
 XgramLookTheme	ערכת נושא
 XgramLyrics	מילות השיר
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	היכן הן מוצגות בקבוצות
 XgramStyleBubbles	בועות
 XgramStyleCorners	פינות
 XgramStyleCornersBetween	פינות בין הודעות רצופות
+XgramStyleCornersInRow	ברצף
 XgramStyleDemoFirst	החלפת את הטפט?
 XgramStyleDemoSecond	נראה טוב!
 XgramStyleEmoji	אימוג'י
 XgramStyleInChannels	בערוצים
 XgramStyleInChats	בצ'אטים
 XgramStylePlainTimeInfo	בהודעות בלי בועות היא מוצגת בסוף, עם הצפיות
+XgramStyleShape	צורה
 XgramStyleSizes	גדלים
 XgramStyleStickers	מדבקות
 XgramStyleText	טקסט
@@ -4868,7 +4879,7 @@ XgramWnNightText	בהיר או כהה ידנית, לפי שעות, בשקיעה 
 XgramWnNow	חדש בגרסה 0.32.0
 XgramWnOffline	קול לטקסט, ללא חיבור
 XgramWnOfflineText	אחרי הורדת שפה, הודעות קוליות הופכות לטקסט בלי אינטרנט.
-XgramWnOutlineText	קו דק סביב כל הודעה.
+XgramWnOutlineText	שש צורות מוכנות להודעות, פינות שזורמות ברכות אל הצדדים וקו מתאר בכל עובי שרוצים.
 XgramWnPictures	תמונות בתיבת ההודעה
 XgramWnPicturesText	מוסיפים אותן לטקסט, רואים את ההודעה בשלמותה ואז שולחים.
 XgramWnPreviews	תצוגה מקדימה של תמונות

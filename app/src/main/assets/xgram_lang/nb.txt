@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Start et nytt emne
 XgramBottomNavOption	Navigasjonslinje
 XgramBottomNavOptionSub	Nederst på telefoner og på ytterskjermen
 XgramBottomNavSaved	Lagret
+XgramBubbleCorner	Hjørne
 XgramBubbleCorners	Hjørner på bobler
 XgramBubbleMergedCorners	Hjørner mellom bobler
 XgramBubbleOutline	Omriss rundt boblen
+XgramBubbleOwn	Egen
+XgramBubblePill	Pille
+XgramBubbleRound	Rund
+XgramBubbleShape	Form på boblen
+XgramBubbleSoft	Myk
+XgramBubbleSquare	Firkantet
 XgramBubbleTail	Hale på boblen
+XgramBubbleTailed	Hale
 XgramBubblesChannels	Bobler i kanaler
 XgramBubblesChats	Bobler i chatter
 XgramBusinessAddMessage	Legg til en melding
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Endelsen bestemmer typen, for eksempel .py, .sh eller 
 XgramLongTextSplit	Send som %1$d {1|melding|meldinger}
 XgramLongTextTitle	For langt for én melding
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	I boblen
 XgramLookTheme	Tema
 XgramLyrics	Sangtekst
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Hvor de står i grupper
 XgramStyleBubbles	Bobler
 XgramStyleCorners	Hjørner
 XgramStyleCornersBetween	Hjørner mellom meldinger på rad
+XgramStyleCornersInRow	På rad
 XgramStyleDemoFirst	Har du byttet bakgrunn?
 XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	I kanaler
 XgramStyleInChats	I chatter
 XgramStylePlainTimeInfo	Meldinger uten bobler viser det på slutten, sammen med visningene
+XgramStyleShape	Form
 XgramStyleSizes	Størrelser
 XgramStyleStickers	Klistremerker
 XgramStyleText	Tekst
@@ -4868,7 +4879,7 @@ XgramWnNightText	Lyst eller mørkt manuelt, etter en tidsplan, ved solnedgang el
 XgramWnNow	Nytt i 0.32.0
 XgramWnOffline	Tale til tekst uten nett
 XgramWnOfflineText	Last ned et språk, så blir talemeldinger til tekst uten internett.
-XgramWnOutlineText	En tynn strek rundt hver melding.
+XgramWnOutlineText	Seks ferdige former for meldinger, hjørner som går mykt over i sidene, og et omriss så tykt du vil.
 XgramWnPictures	Bilder i meldingsfeltet
 XgramWnPicturesText	Legg dem til i teksten, se hele meldingen, og send den.
 XgramWnPreviews	Bildeforhåndsvisning

@@ -236,6 +236,7 @@ internal object XgramSearchIndex {
       item("textSize", R.string.XgramTextSize, intArrayOf(R.string.XgramSearchKwFont), XgramChatStylePanel.SIZES),
       item("stickerSize", R.string.XgramStickerSize, intArrayOf(R.string.XgramSearchKwStickers), XgramChatStylePanel.SIZES),
       item("emojiSize", R.string.XgramEmojiSize, intArrayOf(R.string.XgramSearchKwEmoji), XgramChatStylePanel.SIZES),
+      item("bubbleShape", R.string.XgramBubbleShape, bubbles, XgramChatStylePanel.BUBBLES),
       item("bubbleCorners", R.string.XgramBubbleCorners, bubbles, XgramChatStylePanel.BUBBLES),
       item("mergedCorners", R.string.XgramBubbleMergedCorners, bubbles, XgramChatStylePanel.BUBBLES),
       item("bubbleTail", R.string.XgramBubbleTail, bubbles, XgramChatStylePanel.BUBBLES),

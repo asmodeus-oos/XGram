@@ -378,6 +378,9 @@ public final class XgramBackup {
           }
         }
       }
+      if (booleans != null && booleans.has(XgramSettings.KEY_BUBBLE_OUTLINE) && (ints == null || !ints.has(XgramSettings.KEY_BUBBLE_LINE))) {
+        pmc().remove(XgramSettings.KEY_BUBBLE_LINE); // an older backup: its switch counts, not the width set here
+      }
       JSONObject longs = root.optJSONObject("longs");
       if (longs != null) {
         for (Iterator<String> it = longs.keys(); it.hasNext(); ) {

@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Почати нову тему
 XgramBottomNavOption	Панель навігації
 XgramBottomNavOptionSub	Унизу на телефонах і зовнішньому екрані
 XgramBottomNavSaved	Збережене
+XgramBubbleCorner	Кут
 XgramBubbleCorners	Кути бульбашок
 XgramBubbleMergedCorners	Кути між бульбашками
 XgramBubbleOutline	Контур бульбашки
+XgramBubbleOwn	Своя
+XgramBubblePill	Капсула
+XgramBubbleRound	Кругла
+XgramBubbleShape	Форма бульбашки
+XgramBubbleSoft	М'яка
+XgramBubbleSquare	Квадратна
 XgramBubbleTail	Хвостик бульбашки
+XgramBubbleTailed	Хвостик
 XgramBubblesChannels	Бульбашки в каналах
 XgramBubblesChats	Бульбашки в чатах
 XgramBusinessAddMessage	Додати повідомлення
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Тип визначає закінчення, напр
 XgramLongTextSplit	Надіслати як %1$d {1|повідомлення|повідомлення|повідомлень}
 XgramLongTextTitle	Задовгий текст для одного повідомлення
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	У бульбашці
 XgramLookTheme	Тема
 XgramLyrics	Текст пісні
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Де вони розташовані в групах
 XgramStyleBubbles	Бульбашки
 XgramStyleCorners	Кути
 XgramStyleCornersBetween	Кути між повідомленнями поспіль
+XgramStyleCornersInRow	Поспіль
 XgramStyleDemoFirst	У тебе нові шпалери?
 XgramStyleDemoSecond	Гарно!
 XgramStyleEmoji	Емодзі
 XgramStyleInChannels	У каналах
 XgramStyleInChats	У чатах
 XgramStylePlainTimeInfo	Повідомлення без бульбашок показують час у кінці, разом із переглядами
+XgramStyleShape	Форма
 XgramStyleSizes	Розміри
 XgramStyleStickers	Стікери
 XgramStyleText	Текст
@@ -4868,7 +4879,7 @@ XgramWnNightText	Світлий чи темний: вручну, за розкл
 XgramWnNow	Нове в 0.32.0
 XgramWnOffline	Голос у текст без інтернету
 XgramWnOfflineText	Завантажте мову, і голосові стануть текстом без інтернету.
-XgramWnOutlineText	Тонка лінія навколо кожного повідомлення.
+XgramWnOutlineText	Шість готових форм для повідомлень, кути, що плавно переходять у боки, і контур будь-якої товщини.
 XgramWnPictures	Картинки в полі введення
 XgramWnPicturesText	Додайте їх до тексту, перегляньте все повідомлення й надішліть.
 XgramWnPreviews	Мініатюри фото

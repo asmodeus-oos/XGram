@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Kezdj új témát
 XgramBottomNavOption	Navigációs sáv
 XgramBottomNavOptionSub	Alul, telefonokon és a külső kijelzőn
 XgramBottomNavSaved	Mentett
+XgramBubbleCorner	Sarok
 XgramBubbleCorners	Buborékok sarkai
 XgramBubbleMergedCorners	Buborékok közti sarkok
 XgramBubbleOutline	Buborék körvonala
+XgramBubbleOwn	Saját
+XgramBubblePill	Kapszula
+XgramBubbleRound	Kerek
+XgramBubbleShape	Buborék alakja
+XgramBubbleSoft	Lágy
+XgramBubbleSquare	Szögletes
 XgramBubbleTail	Buborék csücske
+XgramBubbleTailed	Csücsök
 XgramBubblesChannels	Buborékok a csatornákban
 XgramBubblesChats	Buborékok a csevegésekben
 XgramBusinessAddMessage	Üzenet hozzáadása
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	A végződés adja meg a típust, például .py, .sh v
 XgramLongTextSplit	Küldés %1$d üzenetben
 XgramLongTextTitle	Túl hosszú egy üzenethez
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	A buborékban
 XgramLookTheme	Téma
 XgramLyrics	Dalszöveg
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Hol legyenek a csoportokban
 XgramStyleBubbles	Buborékok
 XgramStyleCorners	Sarkok
 XgramStyleCornersBetween	Egymást követő üzenetek közti sarkok
+XgramStyleCornersInRow	Egymás után
 XgramStyleDemoFirst	Lecserélted a háttérképet?
 XgramStyleDemoSecond	Jól néz ki!
 XgramStyleEmoji	Emodzsik
 XgramStyleInChannels	Csatornákban
 XgramStyleInChats	Csevegésekben
 XgramStylePlainTimeInfo	A buborék nélküli üzeneteken a végén látszik, a megtekintésekkel
+XgramStyleShape	Alak
 XgramStyleSizes	Méretek
 XgramStyleStickers	Matricák
 XgramStyleText	Szöveg
@@ -4868,7 +4879,7 @@ XgramWnNightText	Világos vagy sötét kézzel, időzítve, napnyugtakor vagy a 
 XgramWnNow	Új a 0.32.0 verzióban
 XgramWnOffline	Hangból szöveg, internet nélkül
 XgramWnOfflineText	Tölts le egy nyelvet, és a hangüzenetekből internet nélkül is szöveg lesz.
-XgramWnOutlineText	Vékony vonal minden üzenet körül.
+XgramWnOutlineText	Hat kész forma az üzeneteknek, lágyan az oldalakba simuló sarkok és tetszőleges vastagságú körvonal.
 XgramWnPictures	Képek az üzenetmezőben
 XgramWnPicturesText	Add őket a szövegedhez, nézd meg az egész üzenetet, aztán küldd el.
 XgramWnPreviews	Fotó-előnézetek

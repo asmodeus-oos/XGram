@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Начните новую тему
 XgramBottomNavOption	Панель навигации
 XgramBottomNavOptionSub	Внизу на телефонах и на внешнем экране
 XgramBottomNavSaved	Избранное
+XgramBubbleCorner	Угол
 XgramBubbleCorners	Углы блоков
 XgramBubbleMergedCorners	Углы между блоками
 XgramBubbleOutline	Контур блока
+XgramBubbleOwn	Своя
+XgramBubblePill	Капсула
+XgramBubbleRound	Круглая
+XgramBubbleShape	Форма блока
+XgramBubbleSoft	Мягкая
+XgramBubbleSquare	Квадратная
 XgramBubbleTail	Хвостик блока
+XgramBubbleTailed	Хвостик
 XgramBubblesChannels	Блоки сообщений в каналах
 XgramBubblesChats	Блоки сообщений в чатах
 XgramBusinessAddMessage	Добавить сообщение
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Окончание задаёт тип, наприме
 XgramLongTextSplit	Отправить %1$d {1|сообщением|сообщениями|сообщениями}
 XgramLongTextTitle	Слишком длинно для одного сообщения
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	В блоке
 XgramLookTheme	Как в теме
 XgramLyrics	Текст песни
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Где они в группах
 XgramStyleBubbles	Блоки
 XgramStyleCorners	Углы
 XgramStyleCornersBetween	Углы между сообщениями подряд
+XgramStyleCornersInRow	Подряд
 XgramStyleDemoFirst	У тебя новые обои?
 XgramStyleDemoSecond	Красота!
 XgramStyleEmoji	Эмодзи
 XgramStyleInChannels	В каналах
 XgramStyleInChats	В чатах
 XgramStylePlainTimeInfo	В сообщениях без блоков оно в конце, вместе с просмотрами
+XgramStyleShape	Форма
 XgramStyleSizes	Размеры
 XgramStyleStickers	Стикеры
 XgramStyleText	Текст
@@ -4868,7 +4879,7 @@ XgramWnNightText	Светлая или тёмная тема вручную, п�
 XgramWnNow	Новое в 0.32.0
 XgramWnOffline	Распознавание голоса без интернета
 XgramWnOfflineText	Скачайте язык, и голосовые станут текстом без интернета.
-XgramWnOutlineText	Тонкая линия вокруг каждого сообщения.
+XgramWnOutlineText	Шесть готовых форм для сообщений, углы, плавно переходящие в стороны, и контур любой толщины.
 XgramWnPictures	Картинки в поле ввода
 XgramWnPicturesText	Добавьте их к тексту, посмотрите на сообщение целиком и отправьте.
 XgramWnPreviews	Миниатюры фото

@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Komencu novan temon
 XgramBottomNavOption	Naviga breto
 XgramBottomNavOptionSub	Malsupre en telefonoj kaj sur la ekstera ekrano
 XgramBottomNavSaved	Konservitaj
+XgramBubbleCorner	Angulo
 XgramBubbleCorners	Anguloj de bobeloj
 XgramBubbleMergedCorners	Anguloj inter bobeloj
 XgramBubbleOutline	Konturo de bobelo
+XgramBubbleOwn	Propra
+XgramBubblePill	Kapsulo
+XgramBubbleRound	Ronda
+XgramBubbleShape	Formo de bobelo
+XgramBubbleSoft	Mola
+XgramBubbleSquare	Kvadrata
 XgramBubbleTail	Vosto de bobelo
+XgramBubbleTailed	Vosto
 XgramBubblesChannels	Bobeloj en kanaloj
 XgramBubblesChats	Bobeloj en babilejoj
 XgramBusinessAddMessage	Aldoni mesaĝon
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	La finaĵo difinas la tipon, ekzemple .py, .sh aŭ .tx
 XgramLongTextSplit	Sendi kiel %1$d {1|mesaĝon|mesaĝojn}
 XgramLongTextTitle	Tro longa por unu mesaĝo
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	En la bobelo
 XgramLookTheme	Etoso
 XgramLyrics	Kantoteksto
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Kie ili estas en grupoj
 XgramStyleBubbles	Bobeloj
 XgramStyleCorners	Anguloj
 XgramStyleCornersBetween	Anguloj inter sinsekvaj mesaĝoj
+XgramStyleCornersInRow	Sinsekve
 XgramStyleDemoFirst	Ĉu vi ŝanĝis la fonbildon?
 XgramStyleDemoSecond	Bele aspektas!
 XgramStyleEmoji	Emoĝioj
 XgramStyleInChannels	En kanaloj
 XgramStyleInChats	En babilejoj
 XgramStylePlainTimeInfo	Mesaĝoj sen bobeloj montras ĝin ĉe la fino, kun la vidoj
+XgramStyleShape	Formo
 XgramStyleSizes	Grandoj
 XgramStyleStickers	Glumarkoj
 XgramStyleText	Teksto
@@ -4868,7 +4879,7 @@ XgramWnNightText	Hela aŭ malhela permane, laŭ horaro, ĉe sunsubiro aŭ laŭ l
 XgramWnNow	Kio novas en 0.32.0
 XgramWnOffline	Voĉo al teksto, senkonekte
 XgramWnOfflineText	Elŝutu lingvon, kaj voĉmesaĝoj fariĝas teksto sen interreto.
-XgramWnOutlineText	Maldika linio ĉirkaŭ ĉiu mesaĝo.
+XgramWnOutlineText	Ses pretaj formoj por mesaĝoj, anguloj, kiuj milde transiras en la flankojn, kaj konturo tiel dika, kiel vi volas.
 XgramWnPictures	Bildoj en la mesaĝkampo
 XgramWnPicturesText	Aldonu ilin al via teksto, vidu la tutan mesaĝon, poste sendu ĝin.
 XgramWnPreviews	Fotaj antaŭrigardoj

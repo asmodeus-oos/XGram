@@ -26,6 +26,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.appearance.XgramBubbleShape;
 import com.fahadali.xgram.appearance.XgramExpressive;
 
 import org.drinkless.tdlib.TdApi;
@@ -135,12 +136,9 @@ public final class XgramSendPreview {
     bubble.setEllipsize(TextUtils.TruncateAt.END);
     final int textColor = m3 ? XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER) : Theme.getColor(ColorId.bubbleOut_text);
     bubble.setTextColor(textColor);
-    bubble.setPadding(Screen.dp(14f), Screen.dp(9f), Screen.dp(14f), Screen.dp(9f));
-    GradientDrawable shape = new GradientDrawable();
-    final float r = Screen.dp(m3 ? 20f : 16f), tail = Screen.dp(m3 ? 6f : 4f);
-    shape.setCornerRadii(Lang.rtl() ? new float[] {r, r, r, r, r, r, tail, tail} : new float[] {r, r, r, r, tail, tail, r, r});
-    shape.setColor(m3 ? XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER) : Theme.getColor(ColorId.bubbleOut_background));
-    bubble.setBackground(shape);
+    final int side = Screen.dp(Math.max(14f, 10f + XgramBubbleShape.side())); // the shape picked in Chat style, as in the chat
+    bubble.setPadding(side, Screen.dp(9f), side, Screen.dp(9f));
+    bubble.setBackground(XgramBubbleShape.background(m3 ? XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER) : Theme.getColor(ColorId.bubbleOut_background)));
     bubble.setElevation(Screen.dp(2f));
     bubble.setMaxWidth(Math.min(Screen.currentWidth() - Screen.dp(64f), Screen.dp(420f)));
     bubble.setContentDescription(Lang.getString(R.string.Send));

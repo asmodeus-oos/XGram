@@ -61,7 +61,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.XgramSettings;
 import com.fahadali.xgram.appearance.XgramAppMotion;
+import com.fahadali.xgram.appearance.XgramBubbleShape;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramMotion;
 import com.fahadali.xgram.media.XgramFullScreenDialog;
@@ -254,7 +256,7 @@ public final class XgramMessagesImage {
 
   private static final class Colors {
     int bubbleIn, bubbleOut, textIn, textOut, timeIn, timeOut, linkIn, linkOut, dateBack, dateText, authorIn, fallbackBack;
-    float radius, mergeRadius;
+    float radius, mergeRadius, lastRadius;
   }
 
   private static final class Options {
@@ -918,7 +920,7 @@ public final class XgramMessagesImage {
   /** The picture of {@code items}, {@code width} px wide. Any thread. */
   private static Picture render (List<Item> items, Map<Long, CustomEmoji> emoji, @Nullable Bitmap wallpaper, Colors colors, Options o, int width) {
     final int sidePad = Screen.dp(10f), topPad = Screen.dp(12f);
-    final int padH = Screen.dp(10f), padV = Screen.dp(7f);
+    final int padH = Screen.dp(10f + XgramBubbleShape.side()), padV = Screen.dp(7f);
     final int groupGap = Screen.dp(2f), gap = Screen.dp(8f);
     final int partGap = Screen.dp(4f), reactionsGap = Screen.dp(6f), timeGap = Screen.dp(8f);
     // In groups the senders' photos go beside their messages, unless the names are hidden
@@ -1108,10 +1110,10 @@ public final class XgramMessagesImage {
       float tl = big, tr = big, br = big, bl = big;
       if (right) {
         tr = b.groupTop ? big : small;
-        br = b.groupBottom ? big : small;
+        br = b.groupBottom ? colors.lastRadius : small;
       } else {
         tl = b.groupTop ? big : small;
-        bl = b.groupBottom ? big : small;
+        bl = b.groupBottom ? colors.lastRadius : small;
       }
 
       if (item.sticker) {
@@ -1149,7 +1151,8 @@ public final class XgramMessagesImage {
       }
 
       path.reset();
-      path.addRoundRect(rect, new float[] {tl, tl, tr, tr, br, br, bl, bl}, Path.Direction.CW);
+      final int tail = b.groupBottom && XgramSettings.instance().bubbleTail() && XgramBubbleShape.fitsTail(rect.width(), rect.height()) ? (right ? XgramBubbleShape.TAIL_RIGHT : XgramBubbleShape.TAIL_LEFT) : XgramBubbleShape.NO_TAIL;
+      XgramBubbleShape.build(path, rect, tl, tr, br, bl, XgramBubbleShape.smooth(), tail);
       fill.setColor(bubbleColor);
       c.drawPath(path, fill);
 
@@ -1214,6 +1217,18 @@ public final class XgramMessagesImage {
         }
       }
       c.restore();
+      final float line = Screen.dpf(XgramBubbleShape.line()) / 2f;
+      if (line > 0f) { // Bubble outline, inside the edge as in the chat
+        final RectF inside = new RectF(rect);
+        inside.inset(line, line);
+        path.reset();
+        XgramBubbleShape.build(path, inside, Math.max(0f, tl - line), Math.max(0f, tr - line), Math.max(0f, br - line), Math.max(0f, bl - line), XgramBubbleShape.smooth(), tail);
+        fill.setStyle(Paint.Style.STROKE);
+        fill.setStrokeWidth(line * 2f);
+        fill.setColor(withAlpha(textColor, .22f));
+        c.drawPath(path, fill);
+        fill.setStyle(Paint.Style.FILL);
+      }
     }
     return new Picture(bitmap, cut);
   }
@@ -1476,9 +1491,10 @@ public final class XgramMessagesImage {
     colors.dateText = bubbles ? any.getBubbleDateTextColor() : Theme.getColor(ColorId.bubble_dateText_noWallpaper);
     // As a chat with bubbles and no wallpaper (WallpaperView). chatBackground is a plain chat's: white, under white bubbles
     colors.fallbackBack = me.vkryl.core.ColorUtils.compositeColor(Theme.getColor(ColorId.background), Theme.getColor(ColorId.bubble_chatBackground));
-    final boolean m3 = XgramExpressive.isEnabled();
-    colors.radius = Screen.dp(m3 ? com.fahadali.xgram.appearance.XgramM3Chat.bubbleRadius() : Theme.getBubbleDefaultRadius());
-    colors.mergeRadius = Screen.dp(m3 ? com.fahadali.xgram.appearance.XgramM3Chat.bubbleMergeRadius() : Theme.getBubbleMergeRadius());
+    final float merged = XgramBubbleShape.merged();
+    colors.radius = Screen.dp(Theme.getBubbleDefaultRadius());
+    colors.mergeRadius = Screen.dp(merged >= 0f ? merged : Theme.getBubbleMergeRadius());
+    colors.lastRadius = Screen.dp(XgramBubbleShape.lastOr(Theme.getBubbleDefaultRadius()));
 
     final Bitmap wallpaper = bubbles ? captureWallpaper(m.wallpaper()) : null;
     final int width = Math.min(Screen.dp(400f), Math.max(Screen.dp(300f), Screen.currentWidth()));

@@ -16,7 +16,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -24,6 +23,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import androidx.annotation.RequiresApi;
 
@@ -39,16 +40,20 @@ import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.widget.NoScrollTextView;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import me.vkryl.android.widget.FrameLayoutFix;
 import me.vkryl.core.ColorUtils;
+import me.vkryl.core.reference.ReferenceList;
 
 /**
- * What messages look like (AyuGram, exteraGram): sticker and emoji sizes, bubble corners and a Telegram-style tail. In the
+ * What messages look like (AyuGram, exteraGram): sticker and emoji sizes and the bubbles ({@link XgramBubbleShape}). In the
  * classic look the rows sit under Telegram X's text size slider on Chat style; with Expressive design
  * {@link com.fahadali.xgram.compose.XgramChatStylePanel} has the controls.
  */
@@ -59,10 +64,44 @@ public final class XgramChatLook {
   public static final int[] STICKER_SCALES = {50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200};
   /** 0: emoji stay text-sized inside the bubble (Telegram X's "Big emoji" off); then even steps of 25%. */
   public static final int[] EMOJI_SCALES = {0, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300};
-  /** -1: the theme's corners. */
-  public static final int[] BUBBLE_RADII = {-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24};
+  /** In dp. */
+  public static final int[] BUBBLE_RADII = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28};
 
-  private static final int VALUE_PERCENT = 0, VALUE_RADIUS = 1, VALUE_EMOJI = 2;
+  private static final int VALUE_PERCENT = 0, VALUE_RADIUS = 1, VALUE_EMOJI = 2, VALUE_SHAPE = 3, VALUE_LINE = 4;
+
+  /** Bubble shape: a ready shape with other corners, or another tail. */
+  private static final int SHAPE_OWN = -1;
+
+  /** A chat that is open while Chat style changes how messages look: under it, or beside it on a large screen. */
+  public interface Listener {
+    void onChatLookChanged ();
+  }
+
+  private static final ReferenceList<Listener> listeners = new ReferenceList<>();
+  private static @Nullable Listener changing;
+  private static final Runnable notifyListeners = () -> {
+    for (Listener listener : listeners) {
+      if (listener != changing) {
+        listener.onChatLookChanged();
+      }
+    }
+    changing = null;
+  };
+
+  public static void addListener (Listener listener) {
+    listeners.add(listener);
+  }
+
+  public static void removeListener (Listener listener) {
+    listeners.remove(listener);
+  }
+
+  /** @param by has changed already. The others follow when the finger rests: they lay out all of their messages again. */
+  public static void onChanged (Listener by) {
+    changing = by;
+    UI.removePendingRunnable(notifyListeners);
+    UI.post(notifyListeners, 300L);
+  }
 
   private interface IntSetting {
     int get ();
@@ -93,14 +132,27 @@ public final class XgramChatLook {
         }
       }
     }, VALUE_EMOJI, rebuild);
-    addSlider(c, bottomWrap, R.string.XgramBubbleCorners, BUBBLE_RADII, new IntSetting() {
-      @Override public int get () { return settings.bubbleRadius(); }
+
+    // A shape sets all of the rows below it (Theme: back to the theme's corners), and each of them can change it afterwards
+    final List<Runnable> shapeRows = new ArrayList<>();
+    final Runnable onShape = () -> {
+      for (Runnable row : shapeRows) {
+        row.run();
+      }
+      rebuild.run();
+    };
+    shapeRows.add(addSlider(c, bottomWrap, R.string.XgramBubbleShape, XgramBubbleShape.WITH_THEME, new IntSetting() {
+      @Override public int get () { return XgramBubbleShape.isOwn() ? SHAPE_OWN : settings.bubbleShape(); }
+      @Override public void set (int value) { XgramBubbleShape.pick(value); }
+    }, VALUE_SHAPE, onShape));
+    shapeRows.add(addSlider(c, bottomWrap, R.string.XgramBubbleCorners, BUBBLE_RADII, new IntSetting() {
+      @Override public int get () { return Math.round(XgramBubbleShape.radius()); }
       @Override public void set (int value) { settings.setBubbleRadius(value); }
-    }, VALUE_RADIUS, rebuild);
-    addSlider(c, bottomWrap, R.string.XgramBubbleMergedCorners, BUBBLE_RADII, new IntSetting() {
-      @Override public int get () { return settings.bubbleMergeRadius(); }
+    }, VALUE_RADIUS, onShape));
+    shapeRows.add(addSlider(c, bottomWrap, R.string.XgramBubbleMergedCorners, BUBBLE_RADII, new IntSetting() {
+      @Override public int get () { return Math.round(XgramBubbleShape.merged()); }
       @Override public void set (int value) { settings.setBubbleMergeRadius(value); }
-    }, VALUE_RADIUS, rebuild);
+    }, VALUE_RADIUS, onShape));
 
     SettingView tail = new SettingView(context, c.tdlib());
     tail.setId(R.id.btn_xgramBubbleTail);
@@ -110,23 +162,16 @@ public final class XgramChatLook {
     tail.addThemeListeners(c);
     tail.setOnClickListener(v -> {
       settings.setBubbleTail(tail.getToggler().toggle(true));
-      rebuild.run();
+      onShape.run(); // the shape is the user's own now, or a ready one again
     });
     tail.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
     bottomWrap.addView(tail);
+    shapeRows.add(() -> tail.getToggler().setRadioEnabled(settings.bubbleTail(), true));
 
-    SettingView outline = new SettingView(context, c.tdlib());
-    outline.setId(R.id.btn_xgramBubbleOutline);
-    outline.setType(SettingView.TYPE_RADIO);
-    outline.setName(R.string.XgramBubbleOutline);
-    outline.getToggler().setRadioEnabled(settings.bubbleOutline(), false);
-    outline.addThemeListeners(c);
-    outline.setOnClickListener(v -> {
-      settings.setBubbleOutline(outline.getToggler().toggle(true));
-      rebuild.run();
-    });
-    outline.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
-    bottomWrap.addView(outline);
+    addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
+      @Override public int get () { return settings.bubbleLine(); }
+      @Override public void set (int value) { settings.setBubbleLine(value); }
+    }, VALUE_LINE, rebuild);
 
     // The sender's avatar next to the last message of a group (Telegram, Google Messages) instead of the first
     SettingView avatar = new SettingView(context, c.tdlib());
@@ -195,6 +240,11 @@ public final class XgramChatLook {
     return valueText(value, VALUE_RADIUS);
   }
 
+  /** @param value one of {@link XgramBubbleShape#LINES} */
+  public static String lineText (int value) {
+    return valueText(value, VALUE_LINE);
+  }
+
   public static String emojiText (int value) {
     return valueText(value, VALUE_EMOJI);
   }
@@ -213,6 +263,13 @@ public final class XgramChatLook {
     switch (kind) {
       case VALUE_RADIUS:
         return value < 0 ? Lang.getString(R.string.XgramLookTheme) : Lang.getString(R.string.XgramLookDp, value);
+      case VALUE_SHAPE:
+        return Lang.getString(value == SHAPE_OWN ? R.string.XgramBubbleOwn : XgramBubbleShape.nameOf(value));
+      case VALUE_LINE:
+        if (value == 0) {
+          return Lang.getString(R.string.XgramStateOff);
+        }
+        return value % 10 == 0 ? Lang.getString(R.string.XgramLookDp, value / 10) : Lang.getString(R.string.XgramLookDpPart, String.format(Lang.locale(), "%.1f", value / 10f));
       case VALUE_EMOJI:
         if (value == 0) {
           return Lang.getString(R.string.XgramLookEmojiInBubble);
@@ -223,7 +280,8 @@ public final class XgramChatLook {
     }
   }
 
-  private static void addSlider (ViewController<?> c, LinearLayout bottomWrap, int titleRes, int[] values, IntSetting setting, int kind, Runnable rebuild) {
+  /** Returns what shows the setting again after another row changed it. */
+  private static Runnable addSlider (ViewController<?> c, LinearLayout bottomWrap, int titleRes, int[] values, IntSetting setting, int kind, Runnable rebuild) {
     Context context = c.context();
     LinearLayout row = new LinearLayout(context);
     row.setOrientation(LinearLayout.VERTICAL);
@@ -290,6 +348,13 @@ public final class XgramChatLook {
     row.addView(slider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(40f)));
 
     bottomWrap.addView(row);
+    return () -> {
+      final int index = indexOf(values, setting.get());
+      value.setText(valueText(setting.get(), kind));
+      if (index != Math.round(slider.getValue() * (float) (values.length - 1))) { // not the one under the finger
+        slider.setValue((float) index / (float) (values.length - 1));
+      }
+    };
   }
 
   // Bubble shape
@@ -297,7 +362,7 @@ public final class XgramChatLook {
   /** Bubbles differ from what Telegram X's prebaked corner shadows fit. */
   public static boolean hasCustomShape (boolean tail) {
     XgramSettings settings = XgramSettings.instance();
-    return tail || settings.bubbleRadius() >= 0 || settings.bubbleMergeRadius() >= 0;
+    return tail || XgramBubbleShape.current() != XgramBubbleShape.NONE || settings.bubbleRadius() >= 0 || settings.bubbleMergeRadius() >= 0;
   }
 
   private static Paint shadowPaint;
@@ -315,40 +380,5 @@ public final class XgramChatLook {
     c.clipOutPath(bubblePath);
     c.drawPath(bubblePath, shadowPaint);
     c.restoreToCount(save);
-  }
-
-  private static final Path tailPath = new Path();
-
-  /**
-   * Adds a Telegram-style tail at the bottom corner on the sender's side of a bubble whose corner there is square.
-   * Called under the bubble path's lock.
-   */
-  public static void addTail (Path bubblePath, RectF rect, boolean right) {
-    float w = Screen.dp(7f);
-    float h = Screen.dp(16f);
-    float overlap = Screen.dp(3f);
-    float bottom = rect.bottom;
-    synchronized (tailPath) {
-      tailPath.reset();
-      if (right) {
-        float edge = rect.right;
-        tailPath.moveTo(edge, bottom - h);
-        tailPath.cubicTo(edge, bottom - h * .35f, edge + w * .35f, bottom - Screen.dp(1f), edge + w, bottom);
-        tailPath.lineTo(edge - overlap, bottom);
-        tailPath.lineTo(edge - overlap, bottom - h);
-      } else {
-        float edge = rect.left;
-        tailPath.moveTo(edge, bottom - h);
-        tailPath.cubicTo(edge, bottom - h * .35f, edge - w * .35f, bottom - Screen.dp(1f), edge - w, bottom);
-        tailPath.lineTo(edge + overlap, bottom);
-        tailPath.lineTo(edge + overlap, bottom - h);
-      }
-      tailPath.close();
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-        bubblePath.op(tailPath, Path.Op.UNION);
-      } else {
-        bubblePath.addPath(tailPath);
-      }
-    }
   }
 }

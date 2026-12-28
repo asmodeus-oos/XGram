@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Inizia un nuovo argomento
 XgramBottomNavOption	Barra di navigazione
 XgramBottomNavOptionSub	In basso su telefoni e schermo esterno
 XgramBottomNavSaved	Salvati
+XgramBubbleCorner	Angolo
 XgramBubbleCorners	Angoli delle bolle
 XgramBubbleMergedCorners	Angoli tra le bolle
 XgramBubbleOutline	Contorno delle bolle
+XgramBubbleOwn	Personalizzata
+XgramBubblePill	Pillola
+XgramBubbleRound	Rotonda
+XgramBubbleShape	Forma delle bolle
+XgramBubbleSoft	Morbida
+XgramBubbleSquare	Quadrata
 XgramBubbleTail	Coda delle bolle
+XgramBubbleTailed	Coda
 XgramBubblesChannels	Bolle nei canali
 XgramBubblesChats	Bolle nelle chat
 XgramBusinessAddMessage	Aggiungi un messaggio
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	La parte finale decide il tipo, come .py, .sh o .txt
 XgramLongTextSplit	Invia come %1$d {1|messaggio|messaggi}
 XgramLongTextTitle	Troppo lungo per un messaggio
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	Nella bolla
 XgramLookTheme	Tema
 XgramLyrics	Testo
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Dove si trovano nei gruppi
 XgramStyleBubbles	Bolle
 XgramStyleCorners	Angoli
 XgramStyleCornersBetween	Angoli tra messaggi di seguito
+XgramStyleCornersInRow	Di seguito
 XgramStyleDemoFirst	Hai cambiato lo sfondo?
 XgramStyleDemoSecond	Che bello!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	Nei canali
 XgramStyleInChats	Nelle chat
 XgramStylePlainTimeInfo	I messaggi senza bolle lo mostrano alla fine, con le visualizzazioni
+XgramStyleShape	Forma
 XgramStyleSizes	Dimensioni
 XgramStyleStickers	Sticker
 XgramStyleText	Testo
@@ -4868,7 +4879,7 @@ XgramWnNightText	Chiaro o scuro a mano, a orario, al tramonto o con il sensore d
 XgramWnNow	Novità della 0.32.0
 XgramWnOffline	Da voce a testo, offline
 XgramWnOfflineText	Scarica una lingua e i messaggi vocali diventano testo senza internet.
-XgramWnOutlineText	Una linea sottile attorno a ogni messaggio.
+XgramWnOutlineText	Sei forme pronte per i messaggi, angoli che si fondono dolcemente con i lati e un contorno spesso quanto vuoi.
 XgramWnPictures	Immagini nel campo messaggio
 XgramWnPicturesText	Aggiungile al testo, guarda il messaggio intero, poi invialo.
 XgramWnPreviews	Anteprime foto

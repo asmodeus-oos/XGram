@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Începe un subiect nou
 XgramBottomNavOption	Bară de navigare
 XgramBottomNavOptionSub	Jos, pe telefoane și pe ecranul exterior
 XgramBottomNavSaved	Salvate
+XgramBubbleCorner	Colț
 XgramBubbleCorners	Colțurile baloanelor
 XgramBubbleMergedCorners	Colțurile dintre baloane
 XgramBubbleOutline	Conturul balonului
+XgramBubbleOwn	Personalizat
+XgramBubblePill	Capsulă
+XgramBubbleRound	Rotund
+XgramBubbleShape	Forma balonului
+XgramBubbleSoft	Moale
+XgramBubbleSquare	Pătrat
 XgramBubbleTail	Coada balonului
+XgramBubbleTailed	Coadă
 XgramBubblesChannels	Baloane în canale
 XgramBubblesChats	Baloane în conversații
 XgramBusinessAddMessage	Adaugă un mesaj
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Terminația stabilește tipul, de ex. .py, .sh sau .tx
 XgramLongTextSplit	Trimite ca %1$d {1|mesaj|mesaje|de mesaje}
 XgramLongTextTitle	Prea lung pentru un singur mesaj
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	În balon
 XgramLookTheme	Temă
 XgramLyrics	Versuri
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Unde apar în grupuri
 XgramStyleBubbles	Baloane
 XgramStyleCorners	Colțuri
 XgramStyleCornersBetween	Colțurile dintre mesajele consecutive
+XgramStyleCornersInRow	La rând
 XgramStyleDemoFirst	Ai schimbat fundalul?
 XgramStyleDemoSecond	Arată bine!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	În canale
 XgramStyleInChats	În conversații
 XgramStylePlainTimeInfo	Mesajele fără baloane o arată la sfârșit, lângă vizualizări
+XgramStyleShape	Formă
 XgramStyleSizes	Dimensiuni
 XgramStyleStickers	Stickere
 XgramStyleText	Text
@@ -4868,7 +4879,7 @@ XgramWnNightText	Luminos sau întunecat manual, după program, la apus sau după
 XgramWnNow	Nou în 0.32.0
 XgramWnOffline	Voce în text, offline
 XgramWnOfflineText	Descarcă o limbă, iar mesajele vocale devin text fără internet.
-XgramWnOutlineText	O linie subțire în jurul fiecărui mesaj.
+XgramWnOutlineText	Șase forme gata făcute pentru mesaje, colțuri care se unesc lin cu laturile și un contur cât de gros vrei.
 XgramWnPictures	Imagini în caseta de mesaj
 XgramWnPicturesText	Adaugă-le la text, vezi mesajul întreg, apoi trimite-l.
 XgramWnPreviews	Previzualizări de fotografii

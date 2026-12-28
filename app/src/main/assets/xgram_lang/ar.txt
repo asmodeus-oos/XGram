@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	بدء موضوع جديد
 XgramBottomNavOption	شريط التنقل
 XgramBottomNavOptionSub	في الأسفل على الهواتف والشاشة الخارجية
 XgramBottomNavSaved	المحفوظة
+XgramBubbleCorner	زاوية
 XgramBubbleCorners	زوايا الفقاعات
 XgramBubbleMergedCorners	الزوايا بين الفقاعات
 XgramBubbleOutline	إطار الفقاعة
+XgramBubbleOwn	من اختيارك
+XgramBubblePill	كبسولة
+XgramBubbleRound	دائري
+XgramBubbleShape	شكل الفقاعة
+XgramBubbleSoft	ناعم
+XgramBubbleSquare	مربع
 XgramBubbleTail	ذيل الفقاعة
+XgramBubbleTailed	ذيل
 XgramBubblesChannels	الفقاعات في القنوات
 XgramBubblesChats	الفقاعات في المحادثات
 XgramBusinessAddMessage	إضافة رسالة
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	اللاحقة تحدد النوع، مثل .py أو .
 XgramLongTextSplit	إرسال في %1$d {1|رسالة|رسالة|رسالة|رسائل|رسالة|رسالة}
 XgramLongTextTitle	النص أطول من رسالة واحدة
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	داخل الفقاعة
 XgramLookTheme	حسب النمط
 XgramLyrics	كلمات الأغنية
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	مكانها في المجموعات
 XgramStyleBubbles	الفقاعات
 XgramStyleCorners	الزوايا
 XgramStyleCornersBetween	الزوايا بين الرسائل المتتالية
+XgramStyleCornersInRow	متتالية
 XgramStyleDemoFirst	هل غيّرت الخلفية؟
 XgramStyleDemoSecond	تبدو رائعة!
 XgramStyleEmoji	الرموز التعبيرية
 XgramStyleInChannels	في القنوات
 XgramStyleInChats	في المحادثات
 XgramStylePlainTimeInfo	الرسائل دون فقاعات تعرضه في نهايتها، مع المشاهدات
+XgramStyleShape	الشكل
 XgramStyleSizes	الأحجام
 XgramStyleStickers	الملصقات
 XgramStyleText	النص
@@ -4868,7 +4879,7 @@ XgramWnNightText	فاتح أو داكن يدويا أو بجدول أو عند �
 XgramWnNow	الجديد في 0.32.0
 XgramWnOffline	تحويل الصوت إلى نص دون إنترنت
 XgramWnOfflineText	بعد تنزيل لغة تتحول الرسائل الصوتية إلى نص من دون إنترنت.
-XgramWnOutlineText	خط رفيع حول كل رسالة.
+XgramWnOutlineText	ستة أشكال جاهزة لرسائلك، وزوايا تنساب بنعومة إلى الجوانب، وإطار بالسُمك الذي تريده.
 XgramWnPictures	الصور في مربع الكتابة
 XgramWnPicturesText	إضافتها إلى نصك ورؤية الرسالة كاملة قبل إرسالها.
 XgramWnPreviews	معاينة الصور

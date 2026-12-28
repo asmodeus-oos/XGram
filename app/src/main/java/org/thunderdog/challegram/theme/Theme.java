@@ -1005,17 +1005,18 @@ public class Theme {
   private static final boolean BUBBLE_BIG_RADIUS_AVAILABLE = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT;
 
   public static float getBubbleDefaultRadius () {
-    int xgramRadius = com.fahadali.xgram.XgramSettings.instance().bubbleRadius();
+    float xgramRadius = com.fahadali.xgram.appearance.XgramBubbleShape.radius();
     if (xgramRadius >= 0) {
-      return xgramRadius; // XGram: Chat look
+      return xgramRadius; // XGram: Chat style > Bubbles
     }
     return Theme.getProperty(BUBBLE_BIG_RADIUS_AVAILABLE ? PropertyId.BUBBLE_CORNER : PropertyId.BUBBLE_CORNER_LEGACY);
   }
 
+  /** XGram: for what is inside bubbles; the bubbles' own one is {@link com.fahadali.xgram.appearance.XgramBubbleShape#merged()} first. */
   public static float getBubbleMergeRadius () {
-    int xgramRadius = com.fahadali.xgram.XgramSettings.instance().bubbleMergeRadius();
+    float xgramRadius = com.fahadali.xgram.appearance.XgramBubbleShape.inner();
     if (xgramRadius >= 0) {
-      return xgramRadius; // XGram: Chat look
+      return xgramRadius;
     }
     return Theme.getProperty(BUBBLE_BIG_RADIUS_AVAILABLE ? PropertyId.BUBBLE_CORNER_MERGED : PropertyId.BUBBLE_CORNER_LEGACY);
   }

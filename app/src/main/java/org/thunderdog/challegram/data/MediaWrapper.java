@@ -927,9 +927,9 @@ public class MediaWrapper implements FileProgressComponent.SimpleListener, FileP
 
   private int getRadius () {
     if (useBubbles() && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      // XGram M3E: album tiles take the grouped bubble corner the Expressive bubble path uses (4dp, CORNER_XS), the
+      // XGram M3E: album tiles take the grouped bubble corner the Expressive bubble path uses (at most 8dp), the
       // same one the viewer zoom starts from (getMediaThumbLocation)
-      return Screen.dp(com.fahadali.xgram.appearance.XgramM3Chat.bubbleMergeRadius());
+      return Screen.dp(com.fahadali.xgram.appearance.XgramM3Chat.bubbleInnerRadius());
     }
     return Screen.dp(useBubbles() ? Theme.getBubbleMergeRadius() : Theme.getImageRadius());
   }
@@ -1317,7 +1317,7 @@ public class MediaWrapper implements FileProgressComponent.SimpleListener, FileP
       thumbLocation.setRoundings(Math.max(0, topLeft), Math.max(0, topRight), Math.max(0, bottomRight), Math.max(0, bottomLeft));
       return finishMediaThumbLocation(view, viewTop, viewBottom, top);
     } else if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      radius1 = Screen.dp(com.fahadali.xgram.appearance.XgramM3Chat.bubbleMergeRadius());
+      radius1 = Screen.dp(com.fahadali.xgram.appearance.XgramM3Chat.bubbleInnerRadius());
       radius2 = useBubbles() ? (int) ((float) Screen.dp(com.fahadali.xgram.appearance.XgramM3Chat.bubbleRadius()) / 1.5f) : 0;
     } else {
       radius1 = Screen.dp(Theme.getBubbleMergeRadius()); // TGMessage.IMAGE_CONTENT_DEFAULT_RADIUS;
@@ -1493,14 +1493,15 @@ public class MediaWrapper implements FileProgressComponent.SimpleListener, FileP
     }
     // TGMessage.drawBubbleTimePart draws it as the on-media chip (20dp, 8dp padding) when xgramMediaTimeChip()
     final boolean mediaChip = source.xgramMediaTimeChip();
-    final int chipShift = mediaChip ? Screen.dp(TGMessage.XGRAM_TIME_CHIP_SHIFT) : 0;
+    final int inset = source.xgramMediaTimeInset();
+    final int chipShift = (mediaChip ? Screen.dp(TGMessage.XGRAM_TIME_CHIP_SHIFT) : 0) + inset;
     final int startX;
     if (Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && source.moveBubbleTimePartToLeft()) {
       startX = source.getActualLeftContentEdge() + Screen.dp(10f) + chipShift;
     } else {
       startX = source.getActualRightContentEdge() - (innerWidth + Screen.dp(11f) + chipShift);
     }
-    int startY = source.getBottomContentEdge() - TGMessage.getBubbleTimePartHeight() - source.getBubbleTimePartOffsetY();
+    int startY = source.getBottomContentEdge() - TGMessage.getBubbleTimePartHeight() - source.getBubbleTimePartOffsetY() - inset;
     if (source.commentButton.isVisible() && source.commentButton.isInline()) {
       startY -= source.commentButton.getAnimatedHeight(0, source.commentButton.getVisibility());
     }

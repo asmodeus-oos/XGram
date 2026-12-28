@@ -434,7 +434,7 @@ public class TGMessageRichMessage extends TGMessage {
 
   /** How much a photo goes over the text's edges on each side: to where a photo message's picture is. */
   private int bleedOf (Entry entry) {
-    return entry.block instanceof PageBlockMedia && entry.depth == 0 && entry.block.quoteLevel == 0 && entry.block.getListItem() == null && useBubble() && !useForward() ? getBubbleContentPadding() - xBubblePaddingSmall : 0;
+    return entry.block instanceof PageBlockMedia && entry.depth == 0 && entry.block.quoteLevel == 0 && entry.block.getListItem() == null && useBubble() && !useForward() ? getBubbleContentPadding() + xgramContentSide() - xBubblePaddingSmall : 0;
   }
 
   private int contentWidth () {
@@ -538,7 +538,7 @@ public class TGMessageRichMessage extends TGMessage {
       entry.host.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(entry.height, View.MeasureSpec.EXACTLY));
       entry.host.layout(0, 0, width, entry.height);
       if (previous == null) {
-        top -= startsWithPhoto() ? bleedOf(entry) + Screen.dp(PageBlockMedia.XGRAM_BUBBLE_MARGIN) : entry.block instanceof PageBlockRichText ? ((PageBlockRichText) entry.block).xgramOuterPadding(true) : 0;
+        top -= startsWithPhoto() ? getBubbleContentPadding() - xBubblePaddingSmall + Screen.dp(PageBlockMedia.XGRAM_BUBBLE_MARGIN) : entry.block instanceof PageBlockRichText ? ((PageBlockRichText) entry.block).xgramOuterPadding(true) : 0;
       } else {
         top += Screen.dp(SECTION_BOTTOM) * Math.max(0, previous.depth - entry.depth); // the end of a section's card
         if (entry.depth > previous.depth) {

@@ -951,10 +951,10 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
         if (xgram) {
           // XGram: the pressed option is a 12dp round-rect state layer inset 4dp, not a full-width rect
           int inset = Screen.dp(4f);
-          com.fahadali.xgram.appearance.XgramM3Content.drawRoundRect(c, startX - (useBubbles() ? getBubbleContentPadding() : 0) + inset, startY + inset / 2, rightX - inset, startY + optionHeight - inset / 2,
+          com.fahadali.xgram.appearance.XgramM3Content.drawRoundRect(c, startX - (useBubbles() ? getBubbleContentPadding() + xgramContentSide() : 0) + inset, startY + inset / 2, rightX - inset, startY + optionHeight - inset / 2,
             Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M), Theme.getColor(getPressColorId()));
         } else {
-          c.drawRect(startX - (useBubbles() ? getBubbleContentPadding() : 0), startY, rightX, startY + optionHeight, Paints.fillingPaint(Theme.getColor(getPressColorId())));
+          c.drawRect(startX - (useBubbles() ? getBubbleContentPadding() + xgramContentSide() : 0), startY, rightX, startY + optionHeight, Paints.fillingPaint(Theme.getColor(getPressColorId())));
         }
       }
 
@@ -1066,7 +1066,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
         Views.restore(c, restoreToCount);
       } else {
         int rightX = startX + maxWidth + (useBubbles() ? getBubblePaddingRight() : 0);
-        c.drawRect(startX - (useBubbles() ? getBubbleContentPadding() : 0), startY, rightX, startY + Screen.dp(46f), Paints.fillingPaint(Theme.getColor(getPressColorId())));
+        c.drawRect(startX - (useBubbles() ? getBubbleContentPadding() + xgramContentSide() : 0), startY, rightX, startY + Screen.dp(46f), Paints.fillingPaint(Theme.getColor(getPressColorId())));
       }
     }
 
@@ -1212,7 +1212,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
     final float padding = Screen.dp(12f);
     final float extra = commonProgress != null && button.id == R.id.btn_vote ? Screen.dp(13f) : 0f;
     final float cy = y + button.text.getHeight() / 2f;
-    final float minLeft = startX - (useBubbles() ? getBubbleContentPadding() : 0);
+    final float minLeft = startX - (useBubbles() ? getBubbleContentPadding() + xgramContentSide() : 0);
     final float maxRight = startX + maxWidth + (useBubbles() ? getBubblePaddingRight() : 0);
     final float left = Math.max(minLeft, x - padding);
     final float right = Math.min(maxRight, x + button.text.getWidth() + extra + padding);

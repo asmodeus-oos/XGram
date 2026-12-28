@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	പുതിയ ടോപ്പിക് തുടങ�
 XgramBottomNavOption	നാവിഗേഷൻ ബാർ
 XgramBottomNavOptionSub	ഫോണുകളിലും കവർ സ്ക്രീനിലും താഴെ
 XgramBottomNavSaved	സേവ്ഡ്
+XgramBubbleCorner	കോൺ
 XgramBubbleCorners	ബബിളിന്റെ കോണുകൾ
 XgramBubbleMergedCorners	ബബിളുകൾക്കിടയിലെ കോണുകൾ
 XgramBubbleOutline	ബബിളിന്റെ അരികുവര
+XgramBubbleOwn	നിങ്ങളുടേത്
+XgramBubblePill	ക്യാപ്സ്യൂൾ
+XgramBubbleRound	വട്ടം
+XgramBubbleShape	ബബിളിന്റെ ആകൃതി
+XgramBubbleSoft	മൃദു
+XgramBubbleSquare	ചതുരം
 XgramBubbleTail	ബബിളിന്റെ വാൽ
+XgramBubbleTailed	വാൽ
 XgramBubblesChannels	ചാനലുകളിൽ ബബിളുകൾ
 XgramBubblesChats	ചാറ്റുകളിൽ ബബിളുകൾ
 XgramBusinessAddMessage	മെസേജ് ചേർക്കുക
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	പേരിന്റെ അവസാനഭാഗം �
 XgramLongTextSplit	%1$d {1|മെസേജായി|മെസേജുകളായി} അയയ്ക്കുക
 XgramLongTextTitle	ഒറ്റ മെസേജിന് പറ്റാത്തത്ര നീണ്ടത്
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	ബബിളിനുള്ളിൽ
 XgramLookTheme	തീം
 XgramLyrics	ലിറിക്സ്
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	ഗ്രൂപ്പുകളിൽ അവയുടെ �
 XgramStyleBubbles	ബബിളുകൾ
 XgramStyleCorners	കോണുകൾ
 XgramStyleCornersBetween	തുടർച്ചയായ മെസേജുകൾക്കിടയിലെ കോണുകൾ
+XgramStyleCornersInRow	തുടർച്ചയായി
 XgramStyleDemoFirst	വാൾപേപ്പർ മാറ്റിയോ?
 XgramStyleDemoSecond	കൊള്ളാം!
 XgramStyleEmoji	ഇമോജി
 XgramStyleInChannels	ചാനലുകളിൽ
 XgramStyleInChats	ചാറ്റുകളിൽ
 XgramStylePlainTimeInfo	ബബിളില്ലാത്ത മെസേജുകളിൽ അത് അവസാനം കാണിക്കും, കണ്ടവരുടെ എണ്ണത്തിനൊപ്പം
+XgramStyleShape	ആകൃതി
 XgramStyleSizes	വലുപ്പങ്ങൾ
 XgramStyleStickers	സ്റ്റിക്കറുകൾ
 XgramStyleText	ടെക്സ്റ്റ്
@@ -4868,7 +4879,7 @@ XgramWnNightText	ലൈറ്റോ ഡാർക്കോ നിങ്ങൾക�
 XgramWnNow	0.32.0-ൽ പുതിയത്
 XgramWnOffline	വോയ്സ് ടു ടെക്സ്റ്റ്, ഓഫ്‌ലൈനിൽ
 XgramWnOfflineText	ഒരു ഭാഷ ഡൗൺലോഡ് ചെയ്താൽ ഇന്റർനെറ്റ് ഇല്ലാതെയും വോയ്സ് മെസേജുകൾ ടെക്സ്റ്റ് ആകും.
-XgramWnOutlineText	ഓരോ മെസേജിനും ചുറ്റും ഒരു നേർത്ത വര.
+XgramWnOutlineText	മെസേജുകൾക്ക് ആറ് ആകൃതികൾ, വശങ്ങളിലേക്ക് മൃദുവായി ചേരുന്ന കോണുകൾ, ഇഷ്ടമുള്ള കനത്തിൽ അരികുവര.
 XgramWnPictures	മെസേജ് ബോക്സിൽ ചിത്രങ്ങൾ
 XgramWnPicturesText	ടെക്സ്റ്റിനൊപ്പം ചേർത്ത്, മെസേജ് മുഴുവനായി കണ്ട ശേഷം അയയ്ക്കാം.
 XgramWnPreviews	ഫോട്ടോ പ്രിവ്യൂകൾ

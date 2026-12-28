@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	புதிய டாபிக்கைத் தொ�
 XgramBottomNavOption	நேவிகேஷன் பார்
 XgramBottomNavOptionSub	ஃபோன்களிலும் கவர் ஸ்கிரீனிலும் கீழே
 XgramBottomNavSaved	சேமித்தவை
+XgramBubbleCorner	மூலை
 XgramBubbleCorners	பபிள் மூலைகள்
 XgramBubbleMergedCorners	பபிள்களுக்கு இடையே மூலைகள்
 XgramBubbleOutline	பபிளின் விளிம்புக் கோடு
+XgramBubbleOwn	உங்களுடையது
+XgramBubblePill	கேப்சூல்
+XgramBubbleRound	வட்டம்
+XgramBubbleShape	பபிளின் வடிவம்
+XgramBubbleSoft	மென்மை
+XgramBubbleSquare	சதுரம்
 XgramBubbleTail	பபிளின் வால்
+XgramBubbleTailed	வால்
 XgramBubblesChannels	சேனல்களில் பபிள்கள்
 XgramBubblesChats	அரட்டைகளில் பபிள்கள்
 XgramBusinessAddMessage	செய்தியைச் சேர்
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	கடைசிப் பகுதி வகையை�
 XgramLongTextSplit	%1$d {1|செய்தியாக|செய்திகளாக} அனுப்பு
 XgramLongTextTitle	ஒரே செய்திக்கு மிக நீளமானது
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	பபிளில்
 XgramLookTheme	தீம்
 XgramLyrics	பாடல் வரிகள்
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	குழுக்களில் அவை எங்க�
 XgramStyleBubbles	பபிள்கள்
 XgramStyleCorners	மூலைகள்
 XgramStyleCornersBetween	தொடர்ச்சியான செய்திகளுக்கு இடையே மூலைகள்
+XgramStyleCornersInRow	தொடர்ச்சியாக
 XgramStyleDemoFirst	வால்பேப்பர் மாத்தினீங்களா?
 XgramStyleDemoSecond	நல்லா இருக்கு!
 XgramStyleEmoji	எமோஜி
 XgramStyleInChannels	சேனல்களில்
 XgramStyleInChats	அரட்டைகளில்
 XgramStylePlainTimeInfo	பபிள் இல்லாத செய்திகளில் இது கடைசியில், பார்வைகளுடன் தெரியும்
+XgramStyleShape	வடிவம்
 XgramStyleSizes	அளவுகள்
 XgramStyleStickers	ஸ்டிக்கர்கள்
 XgramStyleText	எழுத்து
@@ -4868,7 +4879,7 @@ XgramWnNightText	லைட் அல்லது டார்க்: நீங�
 XgramWnNow	0.32.0-இல் புதியவை
 XgramWnOffline	இணையமின்றி குரலை எழுத்தாக்கு
 XgramWnOfflineText	ஒரு மொழியைப் பதிவிறக்கினால், இணையம் இல்லாமலே குரல் செய்திகள் எழுத்தாகும்.
-XgramWnOutlineText	ஒவ்வொரு செய்தியைச் சுற்றியும் ஒரு மெல்லிய கோடு.
+XgramWnOutlineText	செய்திகளுக்கு ஆறு தயார் வடிவங்கள், பக்கங்களுடன் மென்மையாக இணையும் மூலைகள், விரும்பிய தடிமனில் விளிம்புக் கோடு.
 XgramWnPictures	செய்திப் பெட்டியில் படங்கள்
 XgramWnPicturesText	உங்கள் எழுத்துடன் சேர்த்து, முழுச் செய்தியையும் பார்த்து, பிறகு அனுப்புங்கள்.
 XgramWnPreviews	ஃபோட்டோ முன்னோட்டங்கள்

@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Započnite novu temu
 XgramBottomNavOption	Navigacijska traka
 XgramBottomNavOptionSub	Na dnu, na telefonima i vanjskom zaslonu
 XgramBottomNavSaved	Spremljeno
+XgramBubbleCorner	Kut
 XgramBubbleCorners	Kutovi oblačića
 XgramBubbleMergedCorners	Kutovi između oblačića
 XgramBubbleOutline	Obrub oblačića
+XgramBubbleOwn	Vlastiti
+XgramBubblePill	Kapsula
+XgramBubbleRound	Okrugli
+XgramBubbleShape	Oblik oblačića
+XgramBubbleSoft	Meki
+XgramBubbleSquare	Četvrtasti
 XgramBubbleTail	Repić oblačića
+XgramBubbleTailed	Repić
 XgramBubblesChannels	Oblačići na kanalima
 XgramBubblesChats	Oblačići u razgovorima
 XgramBusinessAddMessage	Dodaj poruku
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Vrstu određuje nastavak, npr. .py, .sh ili .txt
 XgramLongTextSplit	Pošalji kao %1$d {1|poruku|poruke|poruka}
 XgramLongTextTitle	Predugo za jednu poruku
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	U oblačiću
 XgramLookTheme	Tema
 XgramLyrics	Tekst pjesme
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Gdje se nalaze u grupama
 XgramStyleBubbles	Oblačići
 XgramStyleCorners	Kutovi
 XgramStyleCornersBetween	Kutovi između uzastopnih poruka
+XgramStyleCornersInRow	U nizu
 XgramStyleDemoFirst	To je nova pozadina?
 XgramStyleDemoSecond	Izgleda odlično!
 XgramStyleEmoji	Emojiji
 XgramStyleInChannels	Na kanalima
 XgramStyleInChats	U razgovorima
 XgramStylePlainTimeInfo	Poruke bez oblačića prikazuju ga na kraju, uz broj prikaza
+XgramStyleShape	Oblik
 XgramStyleSizes	Veličine
 XgramStyleStickers	Naljepnice
 XgramStyleText	Tekst
@@ -4868,7 +4879,7 @@ XgramWnNightText	Svijetlo ili tamno ručno, po rasporedu, sa zalaskom sunca ili 
 XgramWnNow	Novo u 0.32.0
 XgramWnOffline	Glas u tekst, izvan mreže
 XgramWnOfflineText	Preuzmite jezik i glasovne poruke postaju tekst bez interneta.
-XgramWnOutlineText	Tanka crta oko svake poruke.
+XgramWnOutlineText	Šest gotovih oblika za poruke, kutovi koji glatko prelaze u stranice i obrub debeo koliko želiš.
 XgramWnPictures	Slike u polju za poruku
 XgramWnPicturesText	Dodajte ih uz tekst, pogledajte cijelu poruku i tada je pošaljite.
 XgramWnPreviews	Pregledi fotografija

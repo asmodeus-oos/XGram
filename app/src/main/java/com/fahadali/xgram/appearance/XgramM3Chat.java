@@ -33,10 +33,8 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.fahadali.xgram.XgramSettings;
 
 import org.thunderdog.challegram.core.Lang;
-import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.Screen;
 
 /**
@@ -562,18 +560,15 @@ public final class XgramM3Chat {
     }
   }
 
-  // Bubbles (Google Messages: 20dp corners, 4dp on the sender side of grouped messages)
+  // Bubbles (XgramBubbleShape: with Expressive design there is always a shape)
 
-  public static final float BUBBLE_RADIUS = XgramExpressive.CORNER_L_INC, BUBBLE_MERGE_RADIUS = XgramExpressive.CORNER_XS;
-
-  /** Default bubble corner in dp; the Chat look value when the user picked one. */
   public static float bubbleRadius () {
-    return XgramSettings.instance().bubbleRadius() >= 0 ? Theme.getBubbleDefaultRadius() : BUBBLE_RADIUS;
+    return XgramBubbleShape.radius();
   }
 
-  /** Grouped bubble corner in dp; the Chat look value when the user picked one. */
-  public static float bubbleMergeRadius () {
-    return XgramSettings.instance().bubbleMergeRadius() >= 0 ? Theme.getBubbleMergeRadius() : BUBBLE_MERGE_RADIUS;
+  /** The corners of what is inside a bubble: the tiles of an album. */
+  public static float bubbleInnerRadius () {
+    return XgramBubbleShape.inner();
   }
 
   // Text

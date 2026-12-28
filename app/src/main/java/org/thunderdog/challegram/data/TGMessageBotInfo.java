@@ -185,7 +185,7 @@ public class TGMessageBotInfo extends TGMessage {
     }
 
     if (useBubbles()) {
-      startX = getActualLeftContentEdge() + getBubbleContentPadding();
+      startX = getActualLeftContentEdge() + getBubbleContentPadding() + xgramContentSide();
     } else {
       startY = xHeaderPadding + paddingTop + Screen.dp(3f);
     }

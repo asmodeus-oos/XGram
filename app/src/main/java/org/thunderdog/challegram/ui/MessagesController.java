@@ -2587,12 +2587,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private void addStaticListeners () {
     Settings.instance().addVideoPreferenceChangeListener(this);
     Settings.instance().addNewSettingsListener(this);
+    com.fahadali.xgram.appearance.XgramChatLook.addListener(xgramLookListener); // XGram
     context().getRecordAudioVideoController().addRecordStateListener(this);
   }
 
   public void removeStaticListeners () {
     Settings.instance().removeVideoPreferenceChangeListener(this);
     Settings.instance().removeNewSettingsListener(this);
+    com.fahadali.xgram.appearance.XgramChatLook.removeListener(xgramLookListener); // XGram
     context().getRecordAudioVideoController().removeRecordStateListener(this);
   }
 
@@ -3729,7 +3731,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  /** Chat style changed over this chat, or beside it: a field, the list of listeners doesn't hold it. */
+  private final com.fahadali.xgram.appearance.XgramChatLook.Listener xgramLookListener = this::xgramOnLookChanged;
+
+  private void xgramOnLookChanged () {
+    if (!isDestroyed()) {
+      manager.onUpdateTextSize();
+      manager.rebuildLayouts();
+    }
+  }
+
   private void xgramOnStyleChanged (boolean reload) {
+    com.fahadali.xgram.appearance.XgramChatLook.onChanged(xgramLookListener);
     manager.onUpdateTextSize();
     manager.rebuildLayouts();
     if (reload) {

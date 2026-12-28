@@ -112,10 +112,16 @@ public class TGMessagePaidMedia extends TGMessage {
     contentWidth = mediaWidth;
     contentHeight = mediaHeight;
     if (captionText != null) {
-      captionText.prepare(maxWidth);
-      contentWidth = Math.max(contentWidth, Math.min(maxWidth, captionText.getWidth()));
+      final int side = xgramWordsSide();
+      captionText.prepare(maxWidth - side * 2);
+      contentWidth = Math.max(contentWidth, Math.min(maxWidth, captionText.getWidth() + side * 2));
       contentHeight += Screen.dp(8f) + captionText.getHeight();
     }
+  }
+
+  @Override
+  protected int xgramContentSide () {
+    return 0; // the picture is as far from the bubble's sides as from its top; only the words under it are further in
   }
 
   @Override
@@ -178,7 +184,7 @@ public class TGMessagePaidMedia extends TGMessage {
       pillText.draw(c, (int) (cx - pillText.getWidth() / 2f), (int) (cy - pillText.getHeight() / 2f));
     }
     if (captionText != null) {
-      captionText.draw(c, startX, startX + contentWidth, 0, startY + mediaHeight + Screen.dp(8f), null, 1f, view.getTextMediaReceiver());
+      captionText.draw(c, startX + xgramWordsSide(), startX + contentWidth - xgramWordsSide(), 0, startY + mediaHeight + Screen.dp(8f), null, 1f, view.getTextMediaReceiver());
     }
   }
 

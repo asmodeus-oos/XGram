@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Začněte nové téma
 XgramBottomNavOption	Navigační lišta
 XgramBottomNavOptionSub	Dole na telefonech a na vnějším displeji
 XgramBottomNavSaved	Uložené
+XgramBubbleCorner	Roh
 XgramBubbleCorners	Rohy bublin
 XgramBubbleMergedCorners	Rohy mezi bublinami
 XgramBubbleOutline	Obrys bubliny
+XgramBubbleOwn	Vlastní
+XgramBubblePill	Pilulka
+XgramBubbleRound	Kulatý
+XgramBubbleShape	Tvar bubliny
+XgramBubbleSoft	Měkký
+XgramBubbleSquare	Hranatý
 XgramBubbleTail	Ocásek bubliny
+XgramBubbleTailed	Ocásek
 XgramBubblesChannels	Bubliny v kanálech
 XgramBubblesChats	Bubliny v chatech
 XgramBusinessAddMessage	Přidat zprávu
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Přípona určuje typ, třeba .py, .sh nebo .txt
 XgramLongTextSplit	Odeslat jako %1$d {1|zprávu|zprávy|zpráv}
 XgramLongTextTitle	Na jednu zprávu moc dlouhé
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	V bublině
 XgramLookTheme	Motiv
 XgramLyrics	Text písně
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Kde jsou ve skupinách
 XgramStyleBubbles	Bubliny
 XgramStyleCorners	Rohy
 XgramStyleCornersBetween	Rohy mezi zprávami jdoucími po sobě
+XgramStyleCornersInRow	Za sebou
 XgramStyleDemoFirst	To je nová tapeta?
 XgramStyleDemoSecond	Vypadá skvěle!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	V kanálech
 XgramStyleInChats	V chatech
 XgramStylePlainTimeInfo	U zpráv bez bublin je na konci, spolu s počtem zobrazení
+XgramStyleShape	Tvar
 XgramStyleSizes	Velikosti
 XgramStyleStickers	Nálepky
 XgramStyleText	Text
@@ -4868,7 +4879,7 @@ XgramWnNightText	Světlý nebo tmavý ručně, podle času, se západem slunce n
 XgramWnNow	Nové ve verzi 0.32.0
 XgramWnOffline	Převod řeči na text offline
 XgramWnOfflineText	Stáhněte jazyk a hlasové zprávy se převedou na text bez internetu.
-XgramWnOutlineText	Tenká linka kolem každé zprávy.
+XgramWnOutlineText	Šest hotových tvarů pro zprávy, rohy, které plynule přecházejí do stran, a obrys tak silný, jak chceš.
 XgramWnPictures	Obrázky v poli zprávy
 XgramWnPicturesText	Přidejte je k textu, prohlédněte si celou zprávu a pak ji odešlete.
 XgramWnPreviews	Náhledy fotek

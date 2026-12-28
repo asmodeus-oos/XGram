@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Starta ett nytt ämne
 XgramBottomNavOption	Navigeringsfält
 XgramBottomNavOptionSub	Längst ned på telefoner och den yttre skärmen
 XgramBottomNavSaved	Sparat
+XgramBubbleCorner	Hörn
 XgramBubbleCorners	Bubblornas hörn
 XgramBubbleMergedCorners	Hörn mellan bubblor
 XgramBubbleOutline	Kontur runt bubblan
+XgramBubbleOwn	Egen
+XgramBubblePill	Piller
+XgramBubbleRound	Rund
+XgramBubbleShape	Bubblans form
+XgramBubbleSoft	Mjuk
+XgramBubbleSquare	Kantig
 XgramBubbleTail	Bubblans svans
+XgramBubbleTailed	Svans
 XgramBubblesChannels	Bubblor i kanaler
 XgramBubblesChats	Bubblor i chattar
 XgramBusinessAddMessage	Lägg till ett meddelande
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Ändelsen bestämmer typen, till exempel .py, .sh elle
 XgramLongTextSplit	Skicka som %1$d {1|meddelande|meddelanden}
 XgramLongTextTitle	För långt för ett meddelande
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	I bubblan
 XgramLookTheme	Tema
 XgramLyrics	Låttext
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Var de finns i grupper
 XgramStyleBubbles	Bubblor
 XgramStyleCorners	Hörn
 XgramStyleCornersBetween	Hörn mellan meddelanden i följd
+XgramStyleCornersInRow	I följd
 XgramStyleDemoFirst	Har du bytt bakgrund?
 XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emojier
 XgramStyleInChannels	I kanaler
 XgramStyleInChats	I chattar
 XgramStylePlainTimeInfo	Meddelanden utan bubblor visar den i slutet, med visningarna
+XgramStyleShape	Form
 XgramStyleSizes	Storlekar
 XgramStyleStickers	Klistermärken
 XgramStyleText	Text
@@ -4868,7 +4879,7 @@ XgramWnNightText	Ljust eller mörkt för hand, efter schema, vid solnedgången e
 XgramWnNow	Nytt i 0.32.0
 XgramWnOffline	Röst till text, offline
 XgramWnOfflineText	Ladda ned ett språk, så blir röstmeddelanden till text utan internet.
-XgramWnOutlineText	En tunn linje runt varje meddelande.
+XgramWnOutlineText	Sex färdiga former för meddelanden, hörn som går mjukt över i sidorna och en kontur så tjock du vill.
 XgramWnPictures	Bilder i meddelandefältet
 XgramWnPicturesText	Lägg till dem i din text, se hela meddelandet och skicka det sedan.
 XgramWnPreviews	Bildförhandsvisningar

@@ -583,7 +583,7 @@ public class TGMessageText extends TGMessage {
   // Text without any trash
 
   private int getStartXRtl (TextWrapper wrapper, int startX, int maxWidth) {
-    return useBubbles() ? (Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT || wrapper.getLineCount() > 1 ? getActualRightContentEdge() - getBubbleContentPadding() : startX) : startX + maxWidth;
+    return useBubbles() ? (Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT || wrapper.getLineCount() > 1 ? getActualRightContentEdge() - getBubbleContentPadding() - xgramContentSide() : startX) : startX + maxWidth;
   }
 
   @Override
@@ -596,7 +596,7 @@ public class TGMessageText extends TGMessage {
     final int topTextY = startY + getTextTopOffset();
     final int bottomTextY = linkPreview == null ? topTextY : linkPreviewY + linkPreview.getHeight() + Screen.dp(6f) + Screen.dp(2f);
     final int codeBlockEnd = useBubbles() ?
-      getActualRightContentEdge() - getBubbleContentPadding() :
+      getActualRightContentEdge() - getBubbleContentPadding() - xgramContentSide() :
       Text.NO_CODE_BLOCK_END;
     for (int i = 0; i < visibleText.size(); i++) {
       final ListAnimator.Entry<TextWrapper> entry = visibleText.getEntry(i);
@@ -633,7 +633,7 @@ public class TGMessageText extends TGMessage {
       // XGram: right to left, at the bubble's end (its content may be narrower than maxWidth: the preview was drawn out
       // of the bubble by the difference)
       int linkPreviewX = !Lang.rtl() ? startX :
-        useBubbles() ? getActualRightContentEdge() - getBubbleContentPadding() - linkPreview.getWidth() :
+        useBubbles() ? getActualRightContentEdge() - getBubbleContentPadding() - xgramContentSide() - linkPreview.getWidth() :
         startX + maxWidth - linkPreview.getWidth();
       linkPreview.draw(view, c, linkPreviewX, linkPreviewY, preview, receiver, alpha, textMediaReceiver);
     }

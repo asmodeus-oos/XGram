@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Zacznij nowy temat
 XgramBottomNavOption	Pasek nawigacji
 XgramBottomNavOptionSub	Na dole, w telefonach i na ekranie zewnętrznym
 XgramBottomNavSaved	Zapisane
+XgramBubbleCorner	Róg
 XgramBubbleCorners	Rogi dymków
 XgramBubbleMergedCorners	Rogi między dymkami
 XgramBubbleOutline	Obrys dymka
+XgramBubbleOwn	Własny
+XgramBubblePill	Pigułka
+XgramBubbleRound	Okrągły
+XgramBubbleShape	Kształt dymka
+XgramBubbleSoft	Miękki
+XgramBubbleSquare	Kwadratowy
 XgramBubbleTail	Ogonek dymka
+XgramBubbleTailed	Ogonek
 XgramBubblesChannels	Dymki w kanałach
 XgramBubblesChats	Dymki w czatach
 XgramBusinessAddMessage	Dodaj wiadomość
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Rozszerzenie określa typ, na przykład .py, .sh lub .
 XgramLongTextSplit	Wyślij jako wiadomości: %1$d
 XgramLongTextTitle	Za długa na jedną wiadomość
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	W dymku
 XgramLookTheme	Motyw
 XgramLyrics	Tekst utworu
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Gdzie są w grupach
 XgramStyleBubbles	Dymki
 XgramStyleCorners	Rogi
 XgramStyleCornersBetween	Rogi między wiadomościami w serii
+XgramStyleCornersInRow	W serii
 XgramStyleDemoFirst	To nowa tapeta?
 XgramStyleDemoSecond	Dobrze wygląda!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	W kanałach
 XgramStyleInChats	W czatach
 XgramStylePlainTimeInfo	Wiadomości bez dymków pokazują ją na końcu, przy wyświetleniach
+XgramStyleShape	Kształt
 XgramStyleSizes	Rozmiary
 XgramStyleStickers	Naklejki
 XgramStyleText	Tekst
@@ -4868,7 +4879,7 @@ XgramWnNightText	Jasny lub ciemny ręcznie, według harmonogramu, o zachodzie s�
 XgramWnNow	Nowości w 0.32.0
 XgramWnOffline	Zamiana głosu na tekst offline
 XgramWnOfflineText	Pobierz język, a wiadomości głosowe zmienią się w tekst bez internetu.
-XgramWnOutlineText	Cienka linia wokół każdej wiadomości.
+XgramWnOutlineText	Sześć gotowych kształtów wiadomości, rogi łagodnie przechodzące w boki i obrys tak gruby, jak chcesz.
 XgramWnPictures	Zdjęcia w polu wiadomości
 XgramWnPicturesText	Dodaj je do tekstu, zobacz całą wiadomość, a potem wyślij.
 XgramWnPreviews	Podgląd zdjęć

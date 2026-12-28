@@ -1583,12 +1583,15 @@ public final class XgramSettings {
   public static final String KEY_BUBBLE_RADIUS = "xgram_look_bubble";
   public static final String KEY_BUBBLE_MERGE_RADIUS = "xgram_look_bubble_merged";
   public static final String KEY_BUBBLE_TAIL = "xgram_bubble_tail";
+  /** Bubble outline until it had a width: on or off. */
   public static final String KEY_BUBBLE_OUTLINE = "xgram_bubble_outline";
+  public static final String KEY_BUBBLE_LINE = "xgram_look_bubble_line";
+  public static final String KEY_BUBBLE_SHAPE = "xgram_look_bubble_shape";
   public static final String KEY_AVATAR_AT_LAST = "xgram_avatar_last_message";
   public static final String KEY_AVATAR_INLINE = "xgram_avatar_inline";
 
   // Cached: read on every message layout.
-  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, bubbleOutline = -1, avatarAtLast = -1, avatarInline = -1;
+  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, bubbleLine = -1, bubbleShape = -1, avatarAtLast = -1, avatarInline = -1;
 
   /** Stickers in messages, percent of Telegram X's size. */
   public int stickerScale () {
@@ -1660,18 +1663,32 @@ public final class XgramSettings {
     put(KEY_BUBBLE_TAIL, value);
   }
 
-  /** A thin line around every bubble. */
-  public boolean bubbleOutline () {
-    int value = bubbleOutline;
+  /** The line around every bubble, in tenths of a dp; 0: none. It was a switch at first, and 1 dp wide. */
+  public int bubbleLine () {
+    int value = bubbleLine;
     if (value < 0) {
-      bubbleOutline = value = pmc().getBoolean(KEY_BUBBLE_OUTLINE, false) ? 1 : 0;
+      bubbleLine = value = Math.max(0, pmc().getInt(KEY_BUBBLE_LINE, pmc().getBoolean(KEY_BUBBLE_OUTLINE, false) ? 10 : 0));
     }
-    return value == 1;
+    return value;
   }
 
-  public void setBubbleOutline (boolean value) {
-    bubbleOutline = value ? 1 : 0;
-    put(KEY_BUBBLE_OUTLINE, value);
+  public void setBubbleLine (int tenths) {
+    bubbleLine = tenths;
+    putInt(KEY_BUBBLE_LINE, tenths);
+  }
+
+  /** One of {@link com.fahadali.xgram.appearance.XgramBubbleShape}'s. */
+  public int bubbleShape () {
+    int value = bubbleShape;
+    if (value < 0) {
+      bubbleShape = value = Math.max(0, pmc().getInt(KEY_BUBBLE_SHAPE, 0));
+    }
+    return value;
+  }
+
+  public void setBubbleShape (int shape) {
+    bubbleShape = shape;
+    putInt(KEY_BUBBLE_SHAPE, shape);
   }
 
   // Stories (official Telegram's): the ring on chat list photos, the photo tap and the profile item; on by default

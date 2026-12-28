@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Comença un tema nou
 XgramBottomNavOption	Barra de navegació
 XgramBottomNavOptionSub	A la part de baix en telèfons i a la pantalla exterior
 XgramBottomNavSaved	Desats
+XgramBubbleCorner	Cantonada
 XgramBubbleCorners	Cantonades de les bombolles
 XgramBubbleMergedCorners	Cantonades entre bombolles
 XgramBubbleOutline	Contorn de la bombolla
+XgramBubbleOwn	Personalitzada
+XgramBubblePill	Càpsula
+XgramBubbleRound	Rodona
+XgramBubbleShape	Forma de la bombolla
+XgramBubbleSoft	Suau
+XgramBubbleSquare	Quadrada
 XgramBubbleTail	Cua de la bombolla
+XgramBubbleTailed	Cua
 XgramBubblesChannels	Bombolles als canals
 XgramBubblesChats	Bombolles als xats
 XgramBusinessAddMessage	Afegeix un missatge
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	La terminació en defineix el tipus, com ara .py, .sh 
 XgramLongTextSplit	Envia com a %1$d {1|missatge|missatges}
 XgramLongTextTitle	Massa llarg per a un sol missatge
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	A la bombolla
 XgramLookTheme	Tema
 XgramLyrics	Lletra
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	On són als grups
 XgramStyleBubbles	Bombolles
 XgramStyleCorners	Cantonades
 XgramStyleCornersBetween	Cantonades entre missatges seguits
+XgramStyleCornersInRow	Seguits
 XgramStyleDemoFirst	Que has canviat el fons?
 XgramStyleDemoSecond	Fa goig!
 XgramStyleEmoji	Emojis
 XgramStyleInChannels	Als canals
 XgramStyleInChats	Als xats
 XgramStylePlainTimeInfo	Els missatges sense bombolla la mostren al final, amb les visualitzacions
+XgramStyleShape	Forma
 XgramStyleSizes	Mides
 XgramStyleStickers	Adhesius
 XgramStyleText	Text
@@ -4868,7 +4879,7 @@ XgramWnNightText	Clar o fosc a mà, amb un horari, a la posta de sol o amb el se
 XgramWnNow	Novetats de la 0.32.0
 XgramWnOffline	Veu a text, sense connexió
 XgramWnOfflineText	Baixa un idioma i els missatges de veu es converteixen en text sense internet.
-XgramWnOutlineText	Una línia fina al voltant de cada missatge.
+XgramWnOutlineText	Sis formes a punt per als missatges, cantonades que es fonen suaument amb els costats i un contorn tan gruixut com vulguis.
 XgramWnPictures	Imatges al quadre de missatge
 XgramWnPicturesText	Afegeix-les al text, mira el missatge sencer i envia'l.
 XgramWnPreviews	Previsualització de fotos

@@ -235,6 +235,8 @@
   <string name="XgramStyleEmoji">Emoji</string>
   <!-- Bubbles -->
   <string name="XgramStyleCorners">Corners</string>
+  <string name="XgramStyleShape">Shape</string>
+  <string name="XgramStyleCornersInRow">In a row</string>
   <string name="XgramStyleCornersBetween">Corners between messages in a row</string>
   <!-- Avatars -->
   <string name="XgramStyleAvatarsInfo">Where they are in groups</string>
@@ -265,6 +267,14 @@
   <string name="XgramEmojiSize">Emoji size</string>
   <string name="XgramEmojiSystem">System</string>
   <string name="XgramEmojiSystemHint">Your phone\'s emoji</string>
+  <string name="XgramBubbleShape">Bubble shape</string>
+  <string name="XgramBubbleRound">Round</string>
+  <string name="XgramBubbleCorner">Corner</string>
+  <string name="XgramBubblePill">Pill</string>
+  <string name="XgramBubbleTailed">Tail</string>
+  <string name="XgramBubbleSoft">Soft</string>
+  <string name="XgramBubbleSquare">Square</string>
+  <string name="XgramBubbleOwn">Your own</string>
   <string name="XgramBubbleCorners">Bubble corners</string>
   <string name="XgramBubbleMergedCorners">Corners between bubbles</string>
   <string name="XgramBubbleTail">Bubble tail</string>
@@ -276,6 +286,7 @@
   <string name="XgramLookValue">%1$s · %2$s</string>
   <string name="XgramLookPercent">%1$d%%</string>
   <string name="XgramLookDp">%1$d dp</string>
+  <string name="XgramLookDpPart">%1$s dp</string>
   <string name="XgramLookTheme">Theme</string>
   <string name="XgramPullToNext">Pull for next channel</string>
   <string name="XgramPullNextChannel">Swipe up to go to the next unread channel</string>

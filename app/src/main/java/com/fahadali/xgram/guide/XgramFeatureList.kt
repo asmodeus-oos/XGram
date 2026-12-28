@@ -236,7 +236,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook1, R.string.XgramAllLook1Text, "ColorSource", expressiveOnly = true),
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook2, R.string.XgramAllLook2Text, "MaterialYou,ColorSource"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllLook3, R.string.XgramAllLook3Text, "x:look/wallpaper"),
-      Feature(R.drawable.baseline_palette_24, R.string.XgramBubbleOutline, R.string.XgramWnOutlineText, "x:look/bubbleOutline"),
+      Feature(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText, "x:look/bubbleShape"),
       Feature(R.drawable.baseline_layers_24, R.string.XgramAllLook4, R.string.XgramAllLook4Text, "FrostedBars", expressiveOnly = true),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "x:look/avatarShape,AvatarCorners"),
       Feature(R.drawable.baseline_palette_24, R.string.XgramWnTint, R.string.XgramWnTintText, "x:look/avatarTint", expressiveOnly = true),

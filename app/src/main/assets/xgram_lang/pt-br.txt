@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Iniciar um novo tópico
 XgramBottomNavOption	Barra de navegação
 XgramBottomNavOptionSub	Na parte de baixo em telefones e na tela externa
 XgramBottomNavSaved	Salvas
+XgramBubbleCorner	Canto
 XgramBubbleCorners	Cantos dos balões
 XgramBubbleMergedCorners	Cantos entre balões
 XgramBubbleOutline	Contorno do balão
+XgramBubbleOwn	Personalizado
+XgramBubblePill	Pílula
+XgramBubbleRound	Redondo
+XgramBubbleShape	Forma do balão
+XgramBubbleSoft	Suave
+XgramBubbleSquare	Quadrado
 XgramBubbleTail	Ponta do balão
+XgramBubbleTailed	Ponta
 XgramBubblesChannels	Balões em canais
 XgramBubblesChats	Balões em chats
 XgramBusinessAddMessage	Adicionar uma mensagem
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	O final define o tipo, como .py, .sh ou .txt
 XgramLongTextSplit	Enviar como %1$d {1|mensagem|mensagens}
 XgramLongTextTitle	Longo demais para uma mensagem
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	No balão
 XgramLookTheme	Tema
 XgramLyrics	Letra
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Onde ficam em grupos
 XgramStyleBubbles	Balões
 XgramStyleCorners	Cantos
 XgramStyleCornersBetween	Cantos entre mensagens seguidas
+XgramStyleCornersInRow	Seguidas
 XgramStyleDemoFirst	Você mudou o papel de parede?
 XgramStyleDemoSecond	Ficou ótimo!
 XgramStyleEmoji	Emojis
 XgramStyleInChannels	Em canais
 XgramStyleInChats	Em chats
 XgramStylePlainTimeInfo	Mensagens sem balão mostram o horário no fim, com as visualizações
+XgramStyleShape	Forma
 XgramStyleSizes	Tamanhos
 XgramStyleStickers	Stickers
 XgramStyleText	Texto
@@ -4868,7 +4879,7 @@ XgramWnNightText	Claro ou escuro à mão, em um horário, ao pôr do sol ou pelo
 XgramWnNow	Novidades da versão 0.32.0
 XgramWnOffline	Voz em texto, offline
 XgramWnOfflineText	Baixe um idioma e as mensagens de voz viram texto sem internet.
-XgramWnOutlineText	Uma linha fina em volta de cada mensagem.
+XgramWnOutlineText	Seis formas prontas para suas mensagens, cantos que se fundem suavemente aos lados e um contorno da espessura que você quiser.
 XgramWnPictures	Imagens na caixa de mensagem
 XgramWnPicturesText	Adicione-as ao seu texto, veja a mensagem inteira e depois envie.
 XgramWnPreviews	Prévias de fotos

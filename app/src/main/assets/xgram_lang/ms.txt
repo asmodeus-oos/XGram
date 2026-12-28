@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Mulakan topik baharu
 XgramBottomNavOption	Bar navigasi
 XgramBottomNavOptionSub	Di bawah pada telefon dan skrin luar
 XgramBottomNavSaved	Tersimpan
+XgramBubbleCorner	Penjuru
 XgramBubbleCorners	Penjuru gelembung
 XgramBubbleMergedCorners	Penjuru antara gelembung
 XgramBubbleOutline	Garis luar gelembung
+XgramBubbleOwn	Tersendiri
+XgramBubblePill	Kapsul
+XgramBubbleRound	Bulat
+XgramBubbleShape	Bentuk gelembung
+XgramBubbleSoft	Lembut
+XgramBubbleSquare	Segi empat
 XgramBubbleTail	Ekor gelembung
+XgramBubbleTailed	Ekor
 XgramBubblesChannels	Gelembung dalam saluran
 XgramBubblesChats	Gelembung dalam sembang
 XgramBusinessAddMessage	Tambah mesej
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Hujung nama menentukan jenisnya, seperti .py, .sh atau
 XgramLongTextSplit	Hantar sebagai %1$d mesej
 XgramLongTextTitle	Terlalu panjang untuk satu mesej
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	Dalam gelembung
 XgramLookTheme	Tema
 XgramLyrics	Lirik
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Kedudukannya dalam kumpulan
 XgramStyleBubbles	Gelembung
 XgramStyleCorners	Penjuru
 XgramStyleCornersBetween	Penjuru antara mesej berturut-turut
+XgramStyleCornersInRow	Berturutan
 XgramStyleDemoFirst	Awak tukar kertas dinding ke?
 XgramStyleDemoSecond	Nampak cantik!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	Dalam saluran
 XgramStyleInChats	Dalam sembang
 XgramStylePlainTimeInfo	Mesej tanpa gelembung menunjukkannya di hujung, bersama tontonan
+XgramStyleShape	Bentuk
 XgramStyleSizes	Saiz
 XgramStyleStickers	Pelekat
 XgramStyleText	Teks
@@ -4868,7 +4879,7 @@ XgramWnNightText	Cerah atau gelap secara manual, ikut jadual, waktu matahari ter
 XgramWnNow	Baharu dalam 0.32.0
 XgramWnOffline	Suara kepada teks, luar talian
 XgramWnOfflineText	Muat turun satu bahasa, dan mesej suara menjadi teks tanpa internet.
-XgramWnOutlineText	Garis halus di sekeliling setiap mesej.
+XgramWnOutlineText	Enam bentuk siap untuk mesej anda, penjuru yang melengkung lembut ke sisi dan garis luar setebal yang anda mahu.
 XgramWnPictures	Gambar dalam kotak mesej
 XgramWnPicturesText	Tambahnya pada teks anda, lihat keseluruhan mesej, kemudian hantar.
 XgramWnPreviews	Pratonton foto

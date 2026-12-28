@@ -77,9 +77,15 @@ public class TGMessageStory extends TGMessage {
     final String poster = tdlib.chatTitle(storyRef.storyPosterChatId);
     final String title = storyMissing ? Lang.getString(R.string.XgramStoryExpired) :
       storyRef.viaMention ? Lang.getString(R.string.XgramStoryMention, poster) : Lang.getString(R.string.XgramStoryFrom, poster);
-    titleText = new Text.Builder(title, Math.max(previewWidth, Math.min(maxWidth, Screen.dp(240f))), Paints.robotoStyleProvider(14f), getTextColorSet()).allBold(!storyMissing).build();
-    contentWidth = Math.max(previewWidth, titleText.getWidth());
+    final int side = xgramWordsSide();
+    titleText = new Text.Builder(title, Math.max(previewWidth, Math.min(maxWidth, Screen.dp(240f))) - side * 2, Paints.robotoStyleProvider(14f), getTextColorSet()).allBold(!storyMissing).build();
+    contentWidth = Math.max(previewWidth, titleText.getWidth() + side * 2);
     contentHeight = previewHeight + (previewHeight > 0 ? Screen.dp(8f) : 0) + titleText.getHeight();
+  }
+
+  @Override
+  protected int xgramContentSide () {
+    return 0; // the picture is as far from the bubble's sides as from its top; only the words under it are further in
   }
 
   @Override
@@ -160,7 +166,7 @@ public class TGMessageStory extends TGMessage {
       }
     }
     if (titleText != null) {
-      titleText.draw(c, startX, startY + previewHeight + (previewHeight > 0 ? Screen.dp(8f) : 0));
+      titleText.draw(c, startX + xgramWordsSide(), startY + previewHeight + (previewHeight > 0 ? Screen.dp(8f) : 0));
     }
   }
 

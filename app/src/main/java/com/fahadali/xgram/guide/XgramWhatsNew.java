@@ -63,7 +63,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets", false),
     new Entry(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks", false),
     new Entry(R.drawable.baseline_lock_24, R.string.XgramLockShortcut, R.string.XgramWnLockText, "privacy/passcode", false),
-    new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleOutline, R.string.XgramWnOutlineText, "x:look/bubbleOutline", false)
+    new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText, "x:look/bubbleShape", false)
   };
 
   private static final Entry[] BEFORE = {

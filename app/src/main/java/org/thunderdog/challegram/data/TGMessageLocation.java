@@ -555,9 +555,9 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
       int maxTextWidth = maxWidth - horizontalPadding * 2;
       final boolean xgramCard = xgramCardMode();
       if (xgramCard) {
-        maxTextWidth = Math.min(maxTextWidth, previewWidth); // XGram: the text spans the map card
+        maxTextWidth = Math.min(maxTextWidth, previewWidth) - xgramWordsSide() * 2; // XGram: the text is under the map card
       } else if (useBubbles) {
-        maxTextWidth -= (xBubblePadding - xBubblePaddingSmall) * 2;
+        maxTextWidth -= (xBubblePadding - xBubblePaddingSmall + xgramWordsSide()) * 2;
       } else if (NEED_VENUE_CIRCLE) {
         maxTextWidth -= textPaddingLeft + circleRadius * 2;
       }
@@ -671,6 +671,11 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
       return xBubblePadding; // XGram: the map card sits in the bubble's content padding
     }
     return xBubblePaddingSmall;
+  }
+
+  @Override
+  protected int xgramContentSide () {
+    return 0; // the map is as far from the bubble's sides as from its top; only the words under it are further in
   }
 
   @Override
@@ -897,7 +902,8 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
       int paddingTop = Screen.dp(4f);
       int textX = venueContentX;
       if (xgramCard) {
-        // XGram: titleMedium and bodyMedium lines under the map card, aligned with its start edge
+        // XGram: titleMedium and bodyMedium lines under the map card
+        textX += xgramWordsSide();
         final float lineTop = venueContentY + Screen.dp(XGRAM_TEXT_GAP);
         final float titleLine = Screen.dp(com.fahadali.xgram.appearance.XgramW2Cards.TITLE_LINE);
         if (trimmedTitle != null) {
@@ -911,7 +917,7 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
         // The timer ring (22dp below paddingTop) is centred on the two lines
         paddingTop = Screen.dp(XGRAM_TEXT_GAP);
       } else if (useBubbles) {
-        textX += xBubblePadding - xBubblePaddingSmall;
+        textX += xBubblePadding - xBubblePaddingSmall + xgramWordsSide();
       }/* else if (NEED_VENUE_CIRCLE && venue != null) {
         int circleRadius = Screen.dp(20f);
         int centerY = venueContentY + paddingTop + circleRadius;
@@ -929,7 +935,7 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
       }
 
       if (timer != null) {
-        timerCenterX = useFullWidth ? view.getMeasuredWidth() - xContentLeft : startX + previewWidth - (xgramCard ? Screen.dp(TIMER_RADIUS) : useBubbles ? Screen.dp(22) : Screen.dp(16f));
+        timerCenterX = useFullWidth ? view.getMeasuredWidth() - xContentLeft : startX + previewWidth - (xgramCard ? Screen.dp(TIMER_RADIUS) : useBubbles ? Screen.dp(22) : Screen.dp(16f)) - xgramWordsSide();
         timerCenterY = venueContentY + paddingTop + Screen.dp(22f);
         int timerRadius = Screen.dp(TIMER_RADIUS);
         int color = Theme.getColor(getProgressColorId());

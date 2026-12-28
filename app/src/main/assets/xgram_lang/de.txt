@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Neues Thema beginnen
 XgramBottomNavOption	Navigationsleiste
 XgramBottomNavOptionSub	Unten auf Handys und dem Außendisplay
 XgramBottomNavSaved	Gespeichertes
+XgramBubbleCorner	Ecke
 XgramBubbleCorners	Ecken der Sprechblasen
 XgramBubbleMergedCorners	Ecken zwischen Sprechblasen
 XgramBubbleOutline	Umriss der Sprechblase
+XgramBubbleOwn	Eigene
+XgramBubblePill	Pille
+XgramBubbleRound	Rund
+XgramBubbleShape	Form der Sprechblase
+XgramBubbleSoft	Weich
+XgramBubbleSquare	Eckig
 XgramBubbleTail	Spitze der Sprechblase
+XgramBubbleTailed	Spitze
 XgramBubblesChannels	Sprechblasen in Kanälen
 XgramBubblesChats	Sprechblasen in Chats
 XgramBusinessAddMessage	Nachricht hinzufügen
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Die Endung bestimmt den Typ, etwa .py, .sh oder .txt
 XgramLongTextSplit	Als %1$d {1|Nachricht|Nachrichten} senden
 XgramLongTextTitle	Zu lang für eine Nachricht
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	In der Sprechblase
 XgramLookTheme	Theme
 XgramLyrics	Songtext
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Wo sie in Gruppen sitzen
 XgramStyleBubbles	Sprechblasen
 XgramStyleCorners	Ecken
 XgramStyleCornersBetween	Ecken zwischen aufeinanderfolgenden Nachrichten
+XgramStyleCornersInRow	In Folge
 XgramStyleDemoFirst	Hast du den Hintergrund geändert?
 XgramStyleDemoSecond	Sieht gut aus!
 XgramStyleEmoji	Emojis
 XgramStyleInChannels	In Kanälen
 XgramStyleInChats	In Chats
 XgramStylePlainTimeInfo	Nachrichten ohne Sprechblase zeigen sie am Ende, bei den Aufrufen
+XgramStyleShape	Form
 XgramStyleSizes	Größen
 XgramStyleStickers	Sticker
 XgramStyleText	Text
@@ -4868,7 +4879,7 @@ XgramWnNightText	Hell oder dunkel von Hand, nach Zeitplan, bei Sonnenuntergang o
 XgramWnNow	Neu in 0.32.0
 XgramWnOffline	Sprache zu Text, offline
 XgramWnOfflineText	Lade eine Sprache herunter, und Sprachnachrichten werden ohne Internet zu Text.
-XgramWnOutlineText	Eine feine Linie um jede Nachricht.
+XgramWnOutlineText	Sechs fertige Formen für Nachrichten, Ecken, die sanft in die Seiten übergehen, und ein Umriss, so dick du willst.
 XgramWnPictures	Bilder im Nachrichtenfeld
 XgramWnPicturesText	Füge sie deinem Text hinzu, sieh die ganze Nachricht und sende sie dann.
 XgramWnPreviews	Fotovorschau

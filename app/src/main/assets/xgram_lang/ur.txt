@@ -5346,10 +5346,18 @@ XgramBotTopicPlaceholder	نیا ٹاپک شروع کریں
 XgramBottomNavOption	نیویگیشن بار
 XgramBottomNavOptionSub	عام فون اور کور اسکرین پر نیچے
 XgramBottomNavSaved	محفوظ
+XgramBubbleCorner	کونا
 XgramBubbleCorners	ببل کے کونے
 XgramBubbleMergedCorners	ببلز کے درمیان والے کونے
 XgramBubbleOutline	ببل کی آؤٹ لائن
+XgramBubbleOwn	آپ کی اپنی
+XgramBubblePill	کیپسول
+XgramBubbleRound	گول
+XgramBubbleShape	ببل کی شکل
+XgramBubbleSoft	نرم
+XgramBubbleSquare	چوکور
 XgramBubbleTail	ببل کی نوک
+XgramBubbleTailed	نوک
 XgramBubblesChannels	چینلز میں ببلز
 XgramBubblesChats	چیٹس میں ببلز
 XgramBusinessAddMessage	پیغام شامل کریں
@@ -7054,6 +7062,7 @@ XgramLongTextFileNameHint	آخر کا حصہ قسم بتاتا ہے، جیسے �
 XgramLongTextSplit	%1$d {1|پیغام|پیغامات} بنا کر بھیجیں
 XgramLongTextTitle	ایک پیغام کے لیے بہت لمبا
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	ببل کے اندر
 XgramLookTheme	تھیم
 XgramLyrics	بول
@@ -8952,12 +8961,14 @@ XgramStyleAvatarsInfo	گروپس میں وہ کہاں ہوں
 XgramStyleBubbles	ببلز
 XgramStyleCorners	کونے
 XgramStyleCornersBetween	لگاتار پیغامات کے درمیان والے کونے
+XgramStyleCornersInRow	لگاتار
 XgramStyleDemoFirst	کیا آپ نے وال پیپر بدلا ہے؟
 XgramStyleDemoSecond	اچھا لگ رہا ہے!
 XgramStyleEmoji	ایموجی
 XgramStyleInChannels	چینلز میں
 XgramStyleInChats	چیٹس میں
 XgramStylePlainTimeInfo	ببل کے بغیر پیغامات میں وقت آخر میں، ویوز کے ساتھ دکھتا ہے
+XgramStyleShape	شکل
 XgramStyleSizes	سائز
 XgramStyleStickers	اسٹیکرز
 XgramStyleText	ٹیکسٹ
@@ -9539,7 +9550,7 @@ XgramWnNightText	لائٹ یا ڈارک: اپنے ہاتھ سے، شیڈول پ�
 XgramWnNow	0.32.0 میں نیا
 XgramWnOffline	آواز سے ٹیکسٹ، آف لائن
 XgramWnOfflineText	کوئی زبان ڈاؤن لوڈ کریں، اور صوتی پیغامات انٹرنیٹ کے بغیر ٹیکسٹ بن جاتے ہیں۔
-XgramWnOutlineText	ہر پیغام کے گرد ایک باریک لکیر۔
+XgramWnOutlineText	پیغامات کے لیے چھ تیار شکلیں، کناروں میں نرمی سے ملتے کونے، اور آپ کی پسند جتنی موٹی آؤٹ لائن۔
 XgramWnPictures	پیغام کے خانے میں تصویریں
 XgramWnPicturesText	انہیں اپنے ٹیکسٹ میں لگائیں، پورا پیغام دیکھیں، پھر بھیجیں۔
 XgramWnPreviews	تصویروں کے پریویو

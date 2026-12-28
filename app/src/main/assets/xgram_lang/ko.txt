@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	새 토픽 시작
 XgramBottomNavOption	내비게이션 바
 XgramBottomNavOptionSub	휴대전화와 커버 화면의 아래쪽에 표시
 XgramBottomNavSaved	저장됨
+XgramBubbleCorner	한쪽 각
 XgramBubbleCorners	말풍선 모서리
 XgramBubbleMergedCorners	말풍선 사이의 모서리
 XgramBubbleOutline	말풍선 테두리
+XgramBubbleOwn	직접 설정
+XgramBubblePill	캡슐
+XgramBubbleRound	둥글게
+XgramBubbleShape	말풍선 모양
+XgramBubbleSoft	부드럽게
+XgramBubbleSquare	각지게
 XgramBubbleTail	말풍선 꼬리
+XgramBubbleTailed	꼬리
 XgramBubblesChannels	채널에 말풍선 사용
 XgramBubblesChats	대화방에 말풍선 사용
 XgramBusinessAddMessage	메시지 추가
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	.py, .sh, .txt 같은 확장자로 파일 형식이 �
 XgramLongTextSplit	메시지 %1$d개로 보내기
 XgramLongTextTitle	메시지 하나로 보내기에는 너무 깁니다
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	말풍선 안
 XgramLookTheme	테마
 XgramLyrics	가사
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	그룹에서 표시되는 위치
 XgramStyleBubbles	말풍선
 XgramStyleCorners	모서리
 XgramStyleCornersBetween	이어지는 메시지 사이의 모서리
+XgramStyleCornersInRow	연속
 XgramStyleDemoFirst	배경 바꿨어요?
 XgramStyleDemoSecond	멋지네요!
 XgramStyleEmoji	이모지
 XgramStyleInChannels	채널에서
 XgramStyleInChats	대화방에서
 XgramStylePlainTimeInfo	말풍선이 없는 메시지는 끝에 조회수와 함께 시간이 표시됩니다
+XgramStyleShape	모양
 XgramStyleSizes	크기
 XgramStyleStickers	스티커
 XgramStyleText	텍스트
@@ -4868,7 +4879,7 @@ XgramWnNightText	직접, 정한 시간에, 일몰에 맞춰, 또는 휴대전화
 XgramWnNow	0.32.0의 새로운 점
 XgramWnOffline	오프라인 음성 텍스트 변환
 XgramWnOfflineText	언어를 다운로드하면 인터넷 없이도 음성 메시지가 텍스트로 바뀝니다.
-XgramWnOutlineText	모든 메시지를 두르는 가는 선입니다.
+XgramWnOutlineText	메시지를 위한 여섯 가지 모양, 옆면으로 부드럽게 이어지는 모서리, 원하는 두께의 테두리.
 XgramWnPictures	입력창 속 사진
 XgramWnPicturesText	글에 사진을 추가하고 전체 메시지를 확인한 뒤 보내세요.
 XgramWnPreviews	사진 미리보기

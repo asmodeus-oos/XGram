@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Yeni bir konu başlatın
 XgramBottomNavOption	Gezinme çubuğu
 XgramBottomNavOptionSub	Telefonlarda ve kapak ekranında altta
 XgramBottomNavSaved	Kayıtlı
+XgramBubbleCorner	Köşe
 XgramBubbleCorners	Balon köşeleri
 XgramBubbleMergedCorners	Balonlar arasındaki köşeler
 XgramBubbleOutline	Balon çerçevesi
+XgramBubbleOwn	Kendi ayarın
+XgramBubblePill	Kapsül
+XgramBubbleRound	Yuvarlak
+XgramBubbleShape	Balon şekli
+XgramBubbleSoft	Yumuşak
+XgramBubbleSquare	Kare
 XgramBubbleTail	Balon kuyruğu
+XgramBubbleTailed	Kuyruk
 XgramBubblesChannels	Kanallarda balonlar
 XgramBubblesChats	Sohbetlerde balonlar
 XgramBusinessAddMessage	Mesaj ekle
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Türü uzantı belirler; örneğin .py, .sh veya .txt
 XgramLongTextSplit	%1$d mesaj olarak gönder
 XgramLongTextTitle	Tek mesaj için çok uzun
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	Balonun içinde
 XgramLookTheme	Tema
 XgramLyrics	Şarkı sözleri
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Gruplardaki yerleri
 XgramStyleBubbles	Balonlar
 XgramStyleCorners	Köşeler
 XgramStyleCornersBetween	Arka arkaya gelen mesajların arasındaki köşeler
+XgramStyleCornersInRow	Art arda
 XgramStyleDemoFirst	Duvar kâğıdını mı değiştirdin?
 XgramStyleDemoSecond	Güzel olmuş!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	Kanallarda
 XgramStyleInChats	Sohbetlerde
 XgramStylePlainTimeInfo	Balonsuz mesajlarda en sonda, görüntülenme sayısıyla birlikte görünür
+XgramStyleShape	Şekil
 XgramStyleSizes	Boyutlar
 XgramStyleStickers	Çıkartmalar
 XgramStyleText	Yazı
@@ -4868,7 +4879,7 @@ XgramWnNightText	Açık veya koyu; elle, saate göre, gün batımında veya tele
 XgramWnNow	0.32.0 sürümündeki yenilikler
 XgramWnOffline	Sesten metne, çevrimdışı
 XgramWnOfflineText	Bir dil indirin, sesli mesajlar internet olmadan metne dönüşsün.
-XgramWnOutlineText	Her mesajın çevresinde ince bir çizgi.
+XgramWnOutlineText	Mesajlar için altı hazır şekil, kenarlara yumuşakça geçen köşeler ve istediğin kalınlıkta bir çerçeve.
 XgramWnPictures	Mesaj kutusunda resimler
 XgramWnPicturesText	Metninize ekleyin, mesajın bütün hâlini görün, sonra gönderin.
 XgramWnPreviews	Fotoğraf önizlemeleri

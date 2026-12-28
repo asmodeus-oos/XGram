@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Пачаць новую тэму
 XgramBottomNavOption	Панэль навігацыі
 XgramBottomNavOptionSub	Унізе на тэлефонах і знешнім экране
 XgramBottomNavSaved	Захаваныя
+XgramBubbleCorner	Вугал
 XgramBubbleCorners	Вуглы бурбалак
 XgramBubbleMergedCorners	Вуглы паміж бурбалкамі
 XgramBubbleOutline	Контур бурбалкі
+XgramBubbleOwn	Свая
+XgramBubblePill	Капсула
+XgramBubbleRound	Круглая
+XgramBubbleShape	Форма бурбалкі
+XgramBubbleSoft	Мяккая
+XgramBubbleSquare	Квадратная
 XgramBubbleTail	Хвосцік бурбалкі
+XgramBubbleTailed	Хвосцік
 XgramBubblesChannels	Бурбалкі ў каналах
 XgramBubblesChats	Бурбалкі ў чатах
 XgramBusinessAddMessage	Дадаць паведамленне
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Пашырэнне задае тып, напрыкла
 XgramLongTextSplit	Адправіць як %1$d {1|паведамленне|паведамленні|паведамленняў}
 XgramLongTextTitle	Зашмат для аднаго паведамлення
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	У бурбалцы
 XgramLookTheme	Тэма
 XgramLyrics	Тэкст песні
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Дзе яны ў групах
 XgramStyleBubbles	Бурбалкі
 XgramStyleCorners	Вуглы
 XgramStyleCornersBetween	Вуглы паміж паведамленнямі запар
+XgramStyleCornersInRow	Запар
 XgramStyleDemoFirst	Гэта новыя шпалеры?
 XgramStyleDemoSecond	Выглядае добра!
 XgramStyleEmoji	Эмодзі
 XgramStyleInChannels	У каналах
 XgramStyleInChats	У чатах
 XgramStylePlainTimeInfo	У паведамленнях без бурбалак час стаіць у канцы, разам з праглядамі
+XgramStyleShape	Форма
 XgramStyleSizes	Памеры
 XgramStyleStickers	Стыкеры
 XgramStyleText	Тэкст
@@ -4868,7 +4879,7 @@ XgramWnNightText	Светлы або цёмны: уручную, па раскл
 XgramWnNow	Навінкі 0.32.0
 XgramWnOffline	Голас у тэкст без інтэрнэту
 XgramWnOfflineText	Спампуйце мову, і галасавыя стануць тэкстам без інтэрнэту.
-XgramWnOutlineText	Тонкая лінія вакол кожнага паведамлення.
+XgramWnOutlineText	Шэсць гатовых форм для паведамленняў, вуглы, якія плаўна пераходзяць у бакі, і контур любой таўшчыні.
 XgramWnPictures	Выявы ў полі ўводу
 XgramWnPicturesText	Дадайце іх да тэксту, паглядзіце на ўсё паведамленне і адпраўляйце.
 XgramWnPreviews	Перадпрагляд фота

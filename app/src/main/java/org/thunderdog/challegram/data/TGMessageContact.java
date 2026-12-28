@@ -423,6 +423,11 @@ public class TGMessageContact extends TGMessage implements TdlibCache.UserDataCh
   }
 
   @Override
+  protected int xgramContentSide () {
+    return com.fahadali.xgram.appearance.XgramW2Cards.on() ? 0 : super.xgramContentSide(); // XGram: the card is as far from the bubble's sides as from its top
+  }
+
+  @Override
   protected int getBottomLineContentWidth () {
     if (com.fahadali.xgram.appearance.XgramW2Cards.on()) {
       return BOTTOM_LINE_EXPAND_HEIGHT; // XGram: the time goes under the card

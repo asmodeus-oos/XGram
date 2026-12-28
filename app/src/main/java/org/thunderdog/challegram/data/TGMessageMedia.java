@@ -519,8 +519,13 @@ public class TGMessageMedia extends TGMessage {
     }
 
     if (wrapper != null) {
-      wrapper.prepare(useBubbles() ? mosaicWrapper.getWidth() - xBubblePadding * 2 : getRealContentMaxWidth());
+      wrapper.prepare(useBubbles() ? mosaicWrapper.getWidth() - xgramCaptionInset() * 2 : getRealContentMaxWidth());
     }
+  }
+
+  /** From the media's edge to its caption, in a bubble. */
+  private int xgramCaptionInset () {
+    return xBubblePadding + xgramWordsSide();
   }
 
   /**
@@ -536,7 +541,7 @@ public class TGMessageMedia extends TGMessage {
     if (wrapper == null || !useBubbles() || isHot()) {
       return 0;
     }
-    final int maxCaptionWidth = maxMediaWidth - xBubblePadding * 2;
+    final int maxCaptionWidth = maxMediaWidth - xgramCaptionInset() * 2;
     if (maxCaptionWidth <= 0) {
       return 0;
     }
@@ -555,7 +560,7 @@ public class TGMessageMedia extends TGMessage {
     // + 1: Text reports a line's width rounded down (an int sum of float word widths), so laid out again at exactly
     // that width its last word no longer fits and wraps alone; one more pixel fits every line that fitted here and
     // nothing that wrapped (the line breaks match this measuring pass)
-    return captionMeasuredWidth > 0 ? Math.min(maxMediaWidth, captionMeasuredWidth + 1 + xBubblePadding * 2) : 0;
+    return captionMeasuredWidth > 0 ? Math.min(maxMediaWidth, captionMeasuredWidth + 1 + xgramCaptionInset() * 2) : 0;
   }
 
   private @Nullable TextWrapper captionMeasuredWrapper;
@@ -626,7 +631,7 @@ public class TGMessageMedia extends TGMessage {
       !(Config.CODE_BLOCK_TIME_BELOW && wrapper.endsWithCodeBlock()) &&
       !wrapper.endsWithExpandableQuote() &&
       !(wrapper.xgramEndsWithBlock() && !wrapper.endsWithCodeBlock()) ? // XGram: any quote, as in text messages (its box runs past its words)
-      wrapper.getLastLineWidth() + (xBubblePaddingSmall + xBubblePadding) * 2 :
+      wrapper.getLastLineWidth() + (xBubblePaddingSmall + xgramCaptionInset()) * 2 :
       BOTTOM_LINE_EXPAND_HEIGHT;
   }
 
@@ -760,13 +765,13 @@ public class TGMessageMedia extends TGMessage {
   private int getTextX (View view, @NonNull TextWrapper wrapper, boolean rtl) {
     if (rtl) {
       if (useBubbles())
-        return (getActualRightContentEdge() - xBubblePadding - xBubblePaddingSmall);
+        return (getActualRightContentEdge() - xBubblePadding - xBubblePaddingSmall - xgramSide());
       if (useFullWidth())
         return getRealContentX() + getRealContentMaxWidth();
       int startX = getContentX();
       return Math.max(startX + mosaicWrapper.getWidth(), startX + wrapper.getWidth());
     } else {
-      return useBubbles() ? (useForward() ? getContentX() : getContentX() + xBubblePadding) : getRealContentX();
+      return useBubbles() ? (useForward() ? getContentX() : getContentX() + xgramCaptionInset()) : getRealContentX();
     }
   }
 

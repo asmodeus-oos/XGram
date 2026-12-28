@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Започните нову тему
 XgramBottomNavOption	Трака за навигацију
 XgramBottomNavOptionSub	На дну на телефонима и спољном екрану
 XgramBottomNavSaved	Сачувано
+XgramBubbleCorner	Угао
 XgramBubbleCorners	Углови облачића
 XgramBubbleMergedCorners	Углови између облачића
 XgramBubbleOutline	Контура облачића
+XgramBubbleOwn	Сопствени
+XgramBubblePill	Капсула
+XgramBubbleRound	Округли
+XgramBubbleShape	Облик облачића
+XgramBubbleSoft	Мекани
+XgramBubbleSquare	Четвртасти
 XgramBubbleTail	Реп облачића
+XgramBubbleTailed	Реп
 XgramBubblesChannels	Облачићи у каналима
 XgramBubblesChats	Облачићи у ћаскањима
 XgramBusinessAddMessage	Додај поруку
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Наставак одређује врсту, на п�
 XgramLongTextSplit	Пошаљи као %1$d {1|поруку|поруке|порука}
 XgramLongTextTitle	Предугачко за једну поруку
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	У облачићу
 XgramLookTheme	Тема
 XgramLyrics	Текст песме
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Где стоје у групама
 XgramStyleBubbles	Облачићи
 XgramStyleCorners	Углови
 XgramStyleCornersBetween	Углови између узастопних порука
+XgramStyleCornersInRow	Заредом
 XgramStyleDemoFirst	Је ли то нова позадина?
 XgramStyleDemoSecond	Лепо изгледа!
 XgramStyleEmoji	Емоџији
 XgramStyleInChannels	У каналима
 XgramStyleInChats	У ћаскањима
 XgramStylePlainTimeInfo	Поруке без облачића приказују га на крају, уз прегледе
+XgramStyleShape	Облик
 XgramStyleSizes	Величине
 XgramStyleStickers	Налепнице
 XgramStyleText	Текст
@@ -4868,7 +4879,7 @@ XgramWnNightText	Светло или тамно ручно, по распоре�
 XgramWnNow	Ново у 0.32.0
 XgramWnOffline	Глас у текст, без интернета
 XgramWnOfflineText	Преузмите језик и гласовне поруке постају текст без интернета.
-XgramWnOutlineText	Танка линија око сваке поруке.
+XgramWnOutlineText	Шест готових облика за поруке, углови који глатко прелазе у странице и контура дебела колико желите.
 XgramWnPictures	Слике у пољу за поруку
 XgramWnPicturesText	Додајте их у текст, погледајте целу поруку, па је пошаљите.
 XgramWnPreviews	Прегледи фотографија

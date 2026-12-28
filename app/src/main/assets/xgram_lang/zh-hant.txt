@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	開始新話題
 XgramBottomNavOption	導覽列
 XgramBottomNavOptionSub	在手機和外螢幕的底部
 XgramBottomNavSaved	儲存的訊息
+XgramBubbleCorner	單角
 XgramBubbleCorners	氣泡圓角
 XgramBubbleMergedCorners	氣泡之間的圓角
 XgramBubbleOutline	氣泡外框
+XgramBubbleOwn	自訂
+XgramBubblePill	膠囊
+XgramBubbleRound	圓形
+XgramBubbleShape	氣泡形狀
+XgramBubbleSoft	柔和
+XgramBubbleSquare	方形
 XgramBubbleTail	氣泡尾巴
+XgramBubbleTailed	尾巴
 XgramBubblesChannels	頻道中的氣泡
 XgramBubblesChats	對話中的氣泡
 XgramBusinessAddMessage	新增訊息
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	副檔名決定檔案類型，例如 .py、.sh 或 .tx
 XgramLongTextSplit	分成 %1$d 則訊息傳送
 XgramLongTextTitle	文字太長，無法放進一則訊息
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	在氣泡中
 XgramLookTheme	主題
 XgramLyrics	歌詞
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	在群組中的位置
 XgramStyleBubbles	氣泡
 XgramStyleCorners	圓角
 XgramStyleCornersBetween	連續訊息之間的圓角
+XgramStyleCornersInRow	連續
 XgramStyleDemoFirst	你換背景了嗎？
 XgramStyleDemoSecond	很好看！
 XgramStyleEmoji	表情符號
 XgramStyleInChannels	在頻道中
 XgramStyleInChats	在對話中
 XgramStylePlainTimeInfo	沒有氣泡的訊息會將時間顯示在最後，與觀看次數一起
+XgramStyleShape	形狀
 XgramStyleSizes	大小
 XgramStyleStickers	貼圖
 XgramStyleText	文字
@@ -4868,7 +4879,7 @@ XgramWnNightText	淺色或深色可以手動切換，也可以依排程、日落
 XgramWnNow	0.32.0 的新功能
 XgramWnOffline	離線語音轉文字
 XgramWnOfflineText	下載一種語言，不必連網也能將語音訊息轉成文字。
-XgramWnOutlineText	每則訊息周圍的一條細線。
+XgramWnOutlineText	六種現成的訊息形狀，圓角柔和地過渡到邊緣，外框粗細隨你調整。
 XgramWnPictures	輸入框中的圖片
 XgramWnPicturesText	將圖片加入文字，看過整則訊息再傳送。
 XgramWnPreviews	相片預覽

@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Bắt đầu chủ đề mới
 XgramBottomNavOption	Thanh điều hướng
 XgramBottomNavOptionSub	Ở cuối màn hình trên điện thoại và màn hình ngoài
 XgramBottomNavSaved	Đã lưu
+XgramBubbleCorner	Góc
 XgramBubbleCorners	Góc bong bóng
 XgramBubbleMergedCorners	Góc giữa các bong bóng
 XgramBubbleOutline	Viền bong bóng
+XgramBubbleOwn	Tùy chỉnh
+XgramBubblePill	Viên thuốc
+XgramBubbleRound	Tròn
+XgramBubbleShape	Hình dạng bong bóng
+XgramBubbleSoft	Mềm
+XgramBubbleSquare	Vuông
 XgramBubbleTail	Đuôi bong bóng
+XgramBubbleTailed	Đuôi
 XgramBubblesChannels	Bong bóng trong kênh
 XgramBubblesChats	Bong bóng trong chat
 XgramBusinessAddMessage	Thêm tin nhắn
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	Phần đuôi quyết định loại tệp, như .py, 
 XgramLongTextSplit	Gửi thành %1$d tin nhắn
 XgramLongTextTitle	Quá dài cho một tin nhắn
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	Trong bong bóng
 XgramLookTheme	Chủ đề màu
 XgramLyrics	Lời bài hát
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Vị trí trong nhóm
 XgramStyleBubbles	Bong bóng
 XgramStyleCorners	Góc bo
 XgramStyleCornersBetween	Góc giữa các tin nhắn liên tiếp
+XgramStyleCornersInRow	Liên tiếp
 XgramStyleDemoFirst	Bạn đổi hình nền à?
 XgramStyleDemoSecond	Trông đẹp đấy!
 XgramStyleEmoji	Emoji
 XgramStyleInChannels	Trong kênh
 XgramStyleInChats	Trong chat
 XgramStylePlainTimeInfo	Tin nhắn không có bong bóng hiện giờ ở cuối, cùng số lượt xem
+XgramStyleShape	Hình dạng
 XgramStyleSizes	Kích thước
 XgramStyleStickers	Nhãn dán
 XgramStyleText	Chữ
@@ -4868,7 +4879,7 @@ XgramWnNightText	Sáng hay tối do bạn chọn, theo lịch, lúc mặt trời
 XgramWnNow	Mới trong 0.32.0
 XgramWnOffline	Giọng nói thành văn bản, ngoại tuyến
 XgramWnOfflineText	Tải một ngôn ngữ về, và tin nhắn thoại thành văn bản không cần internet.
-XgramWnOutlineText	Một đường viền mảnh quanh mỗi tin nhắn.
+XgramWnOutlineText	Sáu hình dạng có sẵn cho tin nhắn, các góc uốn mềm vào cạnh và đường viền dày tùy ý bạn.
 XgramWnPictures	Ảnh trong ô nhập tin nhắn
 XgramWnPicturesText	Thêm ảnh vào nội dung, xem toàn bộ tin nhắn rồi mới gửi.
 XgramWnPreviews	Xem trước ảnh

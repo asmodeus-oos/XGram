@@ -675,10 +675,18 @@ XgramBotTopicPlaceholder	Empezar un tema nuevo
 XgramBottomNavOption	Barra de navegación
 XgramBottomNavOptionSub	Abajo, en teléfonos y en la pantalla exterior
 XgramBottomNavSaved	Guardados
+XgramBubbleCorner	Esquina
 XgramBubbleCorners	Esquinas de las burbujas
 XgramBubbleMergedCorners	Esquinas entre burbujas
 XgramBubbleOutline	Contorno de la burbuja
+XgramBubbleOwn	Personalizada
+XgramBubblePill	Cápsula
+XgramBubbleRound	Redonda
+XgramBubbleShape	Forma de la burbuja
+XgramBubbleSoft	Suave
+XgramBubbleSquare	Cuadrada
 XgramBubbleTail	Pico de la burbuja
+XgramBubbleTailed	Pico
 XgramBubblesChannels	Burbujas en los canales
 XgramBubblesChats	Burbujas en los chats
 XgramBusinessAddMessage	Añadir un mensaje
@@ -2383,6 +2391,7 @@ XgramLongTextFileNameHint	El final define el tipo, como .py, .sh o .txt
 XgramLongTextSplit	Enviar como %1$d {1|mensaje|mensajes}
 XgramLongTextTitle	Demasiado largo para un mensaje
 XgramLookDp	%1$d dp
+XgramLookDpPart	%1$s dp
 XgramLookEmojiInBubble	En la burbuja
 XgramLookTheme	Tema
 XgramLyrics	Letra
@@ -4281,12 +4290,14 @@ XgramStyleAvatarsInfo	Dónde están en los grupos
 XgramStyleBubbles	Burbujas
 XgramStyleCorners	Esquinas
 XgramStyleCornersBetween	Esquinas entre mensajes seguidos
+XgramStyleCornersInRow	Seguidos
 XgramStyleDemoFirst	¿Cambiaste el fondo?
 XgramStyleDemoSecond	¡Se ve bien!
 XgramStyleEmoji	Emojis
 XgramStyleInChannels	En canales
 XgramStyleInChats	En chats
 XgramStylePlainTimeInfo	Los mensajes sin burbuja la muestran al final, con las vistas
+XgramStyleShape	Forma
 XgramStyleSizes	Tamaños
 XgramStyleStickers	Stickers
 XgramStyleText	Texto
@@ -4868,7 +4879,7 @@ XgramWnNightText	Claro u oscuro a mano, según un horario, al ponerse el sol o c
 XgramWnNow	Nuevo en 0.32.0
 XgramWnOffline	Voz a texto, sin conexión
 XgramWnOfflineText	Descarga un idioma y los mensajes de voz se convierten en texto sin internet.
-XgramWnOutlineText	Una línea fina alrededor de cada mensaje.
+XgramWnOutlineText	Seis formas listas para tus mensajes, esquinas que se funden suavemente con los lados y un contorno tan grueso como quieras.
 XgramWnPictures	Imágenes en el cuadro de mensaje
 XgramWnPicturesText	Añádelas a tu texto, mira el mensaje completo y envíalo.
 XgramWnPreviews	Vistas previas de fotos
