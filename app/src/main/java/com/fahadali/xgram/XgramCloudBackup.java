@@ -112,6 +112,13 @@ public final class XgramCloudBackup {
       final String json;
       try {
         json = XgramBackup.export();
+        if (json == null) {
+          busy = false;
+          if (manual) {
+            UI.showToast(R.string.XgramBackupExportFailed, android.widget.Toast.LENGTH_LONG);
+          }
+          return;
+        }
       } catch (Throwable t) {
         Log.w("Cloud backup: export failed", t);
         busy = false;

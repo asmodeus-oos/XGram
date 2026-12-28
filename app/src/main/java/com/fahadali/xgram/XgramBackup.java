@@ -76,7 +76,7 @@ public final class XgramBackup {
     // Developer (debug builds): test items in the send menu; a release build never shows them, whatever is imported
     XgramSettings.KEY_SEND_MENU_TESTS,
     // Attach button while typing (Message box buttons), avatar next to the last message (Chat look)
-    XgramSettings.KEY_INPUT_ATTACH_TYPING, XgramSettings.KEY_COMPOSER_SIZE, XgramSettings.KEY_AVATAR_AT_LAST, XgramSettings.KEY_AVATAR_INLINE,
+    XgramSettings.KEY_INPUT_ATTACH_TYPING, XgramSettings.KEY_AVATAR_AT_LAST, XgramSettings.KEY_AVATAR_INLINE,
     // Lock button in the chat list (Passcode lock), Popup menu (Message menu)
     XgramSettings.KEY_HIDE_LOCK_BUTTON, XgramSettings.KEY_MESSAGE_POPUP,
     // Header buttons (Chat list): the ghost mode indicator and Search ("xgram_header_hide_" + the button)
@@ -196,6 +196,7 @@ public final class XgramBackup {
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
     XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
     XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Media, links and camera)
+    XgramSettings.KEY_COMPOSER_SIZE, // Message box size: as a switch before, which made every backup empty once it was changed
     XgramSettings.KEY_CHECKIN_TIMER, XgramSettings.KEY_CHECKIN_GRACE, XgramSettings.KEY_CHECKIN_RADIUS, // Check In
     XgramSettings.KEY_COLOR_SOURCE, XgramSettings.KEY_COLOR_SEED, XgramSettings.KEY_COLOR_STYLE, // Colours (Appearance)
     XgramSettings.KEY_FORWARD_SENDER, // Forwarding (Messages)
@@ -215,35 +216,50 @@ public final class XgramBackup {
     return Settings.instance().pmc();
   }
 
-  /** All settings as JSON. */
-  public static String export () {
+  private interface Value {
+    void put () throws Exception;
+  }
+
+  /** A value that can't be read (another type than its list says) is left out: it must not cost all the others. */
+  private static void one (String key, Value value) {
+    try {
+      value.put();
+    } catch (Throwable t) {
+      org.thunderdog.challegram.Log.w("Settings backup: %s is left out", t, key);
+    }
+  }
+
+  /** All settings as JSON, or null when it can't be made. */
+  public static @androidx.annotation.Nullable String export () {
     try {
       JSONObject booleans = new JSONObject(), strings = new JSONObject(), ints = new JSONObject();
       for (String prefix : BOOLEAN_PREFIXES) {
         for (LevelDB.Entry entry : pmc().find(prefix)) {
           if (isBooleanKey(entry.key()) && !isPerAccountKey(entry.key())) {
-            booleans.put(entry.key(), entry.asBoolean());
+            one(entry.key(), () -> booleans.put(entry.key(), entry.asBoolean()));
           }
         }
       }
       for (String prefix : STRING_PREFIXES) {
         for (LevelDB.Entry entry : pmc().find(prefix)) {
-          strings.put(entry.key(), pmc().getString(entry.key(), ""));
+          one(entry.key(), () -> strings.put(entry.key(), pmc().getString(entry.key(), "")));
         }
       }
       for (String prefix : INT_PREFIXES) {
         for (LevelDB.Entry entry : pmc().find(prefix)) {
           // A font of your own is a file, which isn't in the backup (and its name is no number)
-          final boolean isOwnFont = entry.key().equals(XgramSettings.KEY_APP_FONT_OWN) || entry.key().equals(XgramSettings.KEY_APP_FONT) && entry.asInt() == com.fahadali.xgram.appearance.XgramFonts.OWN;
-          if (!entry.key().startsWith("xgram_tabs_side_") && !isOwnFont) {
-            ints.put(entry.key(), entry.asInt());
-          }
+          one(entry.key(), () -> {
+            final boolean isOwnFont = entry.key().equals(XgramSettings.KEY_APP_FONT_OWN) || entry.key().equals(XgramSettings.KEY_APP_FONT) && entry.asInt() == com.fahadali.xgram.appearance.XgramFonts.OWN;
+            if (!entry.key().startsWith("xgram_tabs_side_") && !isOwnFont) {
+              ints.put(entry.key(), entry.asInt());
+            }
+          });
         }
       }
       JSONObject longs = new JSONObject();
       for (String prefix : LONG_PREFIXES) {
         for (LevelDB.Entry entry : pmc().find(prefix)) {
-          longs.put(entry.key(), entry.asLong());
+          one(entry.key(), () -> longs.put(entry.key(), entry.asLong()));
         }
       }
       JSONObject root = new JSONObject();
@@ -256,7 +272,8 @@ public final class XgramBackup {
       root.put("accounts", exportAccounts());
       return root.toString(2);
     } catch (Throwable t) {
-      return "{}";
+      org.thunderdog.challegram.Log.e("Settings backup: export failed", t);
+      return null;
     }
   }
 
@@ -298,9 +315,9 @@ public final class XgramBackup {
       JSONObject booleans = root.optJSONObject("booleans");
       if (booleans != null) {
         for (Iterator<String> it = booleans.keys(); it.hasNext(); ) {
-          String key = it.next();
+          final String key = it.next();
           if (key.startsWith("xgram_") && isBooleanKey(key) && !isPerAccountKey(key)) {
-            pmc().putBoolean(key, booleans.getBoolean(key));
+            one(key, () -> pmc().putBoolean(key, booleans.getBoolean(key)));
             count++;
           }
         }
@@ -313,9 +330,9 @@ public final class XgramBackup {
       JSONObject strings = root.optJSONObject("strings");
       if (strings != null) {
         for (Iterator<String> it = strings.keys(); it.hasNext(); ) {
-          String key = it.next();
+          final String key = it.next();
           if (key.equals("xgram_filters") || key.startsWith("xgram_ln_") || key.startsWith(com.fahadali.xgram.chats.XgramListMenu.KEY_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramLocalTime.PREFIX) || key.equals(XgramSettings.KEY_KEYWORDS) || key.equals("xgram_menu_hidden") || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU) || key.startsWith(XgramReorder.KEY_PREFIX) || key.equals(XgramSettings.KEY_TR_TARGET) || key.equals(XgramSettings.KEY_MUSIC_LINKS)) {
-            pmc().putString(key, strings.getString(key));
+            one(key, () -> pmc().putString(key, strings.getString(key)));
             count++;
           }
         }
@@ -323,13 +340,14 @@ public final class XgramBackup {
       JSONObject ints = root.optJSONObject("ints");
       if (ints != null) {
         for (Iterator<String> it = ints.keys(); it.hasNext(); ) {
-          String key = it.next();
+          final String key = it.next();
           if (key.startsWith("xgram_tab_") || key.startsWith("xgram_cmode_") || key.equals("xgram_history_retention") || key.equals("xgram_avatar_corners") || key.equals("xgram_chat_long_press") || key.equals("xgram_download_boost_level") || key.equals("xgram_swipe_left") || key.equals("xgram_swipe_right") || key.equals(XgramSettings.KEY_DOUBLE_TAP_RECEIVED) || key.equals(XgramSettings.KEY_DOUBLE_TAP_OWN) || key.equals("xgram_tr_provider") || key.equals(XgramSettings.KEY_INLINE_VIDEO_START) || key.equals(XgramSettings.KEY_ENTER_TO_SEND) || key.equals(XgramSettings.KEY_PANE_LIST_WIDTH) || key.equals(XgramSettings.KEY_NOTIFICATION_ICON) || key.equals(XgramSettings.KEY_REACTION_BAR) || key.equals(XgramSettings.KEY_NAV_TABS) || key.equals(XgramSettings.KEY_NAV_PROFILE) || key.equals(XgramSettings.KEY_NAV_STYLE) || key.equals(XgramSettings.KEY_NAV_FAB) || key.equals(XgramSettings.KEY_NAV_SCROLL) || key.equals(XgramSettings.KEY_UNDO_SEND) || key.equals(XgramSettings.KEY_ACTIVITY_BAR) ||
             key.startsWith("xgram_look_") || key.equals(com.fahadali.xgram.appearance.XgramIconPack.KEY) || key.equals("xgram_update_channel") || // Chat look, Icons, Updates
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_APP_FONT) || // Font
             key.equals(XgramSettings.KEY_APP_SIZE) || // App size
             key.equals(XgramSettings.KEY_KEEP_SCREEN_ON) || // Keep screen on
+            key.equals(XgramSettings.KEY_COMPOSER_SIZE) || // Message box size
             key.equals(XgramSettings.KEY_CHECKIN_TIMER) || key.equals(XgramSettings.KEY_CHECKIN_GRACE) || key.equals(XgramSettings.KEY_CHECKIN_RADIUS) || // Check In
             key.equals(XgramSettings.KEY_COLOR_SOURCE) || key.equals(XgramSettings.KEY_COLOR_SEED) || key.equals(XgramSettings.KEY_COLOR_STYLE) || // Colours
             key.equals(XgramSettings.KEY_FORWARD_SENDER) || // Forwarding
@@ -341,7 +359,7 @@ public final class XgramBackup {
             key.startsWith(XgramSettings.KEY_GRID_COLUMNS) || // Photo grids resized with two fingers
             key.equals(XgramSettings.KEY_NIGHT_SURFACES) || // Pure black or Night blue
             key.equals(com.fahadali.xgram.export.ExportOptions.KEY_TYPES) || key.equals(com.fahadali.xgram.export.ExportOptions.KEY_SIZE_MB)) { // Chat export
-            pmc().putInt(key, ints.getInt(key));
+            one(key, () -> pmc().putInt(key, ints.getInt(key)));
             count++;
           }
         }
@@ -349,9 +367,9 @@ public final class XgramBackup {
       JSONObject longs = root.optJSONObject("longs");
       if (longs != null) {
         for (Iterator<String> it = longs.keys(); it.hasNext(); ) {
-          String key = it.next();
+          final String key = it.next();
           if (hasPrefix(key, LONG_PREFIXES)) {
-            pmc().putLong(key, longs.getLong(key));
+            one(key, () -> pmc().putLong(key, longs.getLong(key)));
             count++;
           }
         }

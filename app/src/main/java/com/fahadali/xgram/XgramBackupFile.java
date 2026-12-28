@@ -81,6 +81,10 @@ public final class XgramBackupFile {
   public static void export () {
     final Context context = AppContext.get();
     final String json = XgramBackup.export();
+    if (json == null) {
+      UI.showToast(R.string.XgramBackupExportFailed, Toast.LENGTH_LONG);
+      return;
+    }
     final String name = newFileName();
     new Thread(() -> {
       File file = null;
