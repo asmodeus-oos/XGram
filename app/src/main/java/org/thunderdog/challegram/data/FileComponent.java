@@ -390,7 +390,10 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
     }
     xgramSttLaid = xgramSttShown(); // XGram: decided with the layout (Premium can change while it shows)
     if (waveform != null) {
-      waveform.layout(Math.min(Screen.dp(420f), Math.min(TGMessage.getEstimatedContentMaxWidth(), maxWidth) - Screen.dp(FileProgressComponent.DEFAULT_FILE_RADIUS) * 2 - getPreviewOffset() - (int) sizeWidth - Screen.dp(12f) - xgramSttSpace()));
+      final int xgramRoom = Math.min(TGMessage.getEstimatedContentMaxWidth(), maxWidth) - Screen.dp(FileProgressComponent.DEFAULT_FILE_RADIUS) * 2 - getPreviewOffset() - (int) sizeWidth - Screen.dp(12f) - xgramSttSpace();
+      xgramHqLaid = false;
+      xgramHqLaid = xgramIsHq() && xgramRoom - Screen.dp(XGRAM_HQ_GAP) - xgramHqWidth() >= Screen.dp(72f); // XGram: not where the waveform needs the room
+      waveform.layout(Math.min(Screen.dp(420f), xgramRoom - xgramHqSpace()));
     }
   }
 
@@ -558,7 +561,7 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
   public int getWidth () {
     int contentWidth = getPreviewSize() + getPreviewOffset();
     if (waveform != null) {
-      contentWidth += waveform.getWidth() + sizeWidth + Screen.dp(12f) + xgramSttSpace();
+      contentWidth += waveform.getWidth() + sizeWidth + Screen.dp(12f) + xgramHqSpace() + xgramSttSpace();
     } else {
       contentWidth += Math.max(getTitleWidth(), sizeWidth) + Screen.dp(6f);
     }
@@ -722,7 +725,7 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
   }
 
   private float xgramSttLeft (int startX) {
-    return startX + getPreviewSize() + getPreviewOffset() + waveform.getWidth() + Screen.dp(12f) + sizeWidth + Screen.dp(XGRAM_STT_GAP);
+    return startX + getPreviewSize() + getPreviewOffset() + waveform.getWidth() + Screen.dp(12f) + sizeWidth + xgramHqSpace() + Screen.dp(XGRAM_STT_GAP);
   }
 
   private boolean xgramSttHit (int startX, int startY, float x, float y) {
@@ -747,6 +750,41 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
     final String label = working ? "…" : "→A";
     final android.text.TextPaint paint = Paints.getMediumTextPaint(12f, color, false);
     c.drawText(label, rect.centerX() - paint.measureText(label) / 2f, cy + Screen.dp(4.5f), paint);
+  }
+
+  // XGram: HQ after the duration of a voice message recorded in high quality, by whoever and with whatever app: about
+  // 64 kbit/s, where Telegram's own have up to 32
+
+  private static final float XGRAM_HQ_HEIGHT = 16f, XGRAM_HQ_GAP = 6f;
+  private boolean xgramHqLaid;
+
+  private boolean xgramIsHq () {
+    if (voice == null || voice.duration <= 0 || !"audio/ogg".equals(voice.mimeType)) {
+      return false;
+    }
+    final long size = Math.max(voice.voice.size, voice.voice.expectedSize);
+    return size * 8 / (voice.duration + 1) >= 40000; // the duration is in whole seconds: up to one more
+  }
+
+  private static android.text.TextPaint xgramHqPaint (@ColorInt int color) {
+    return Paints.getMediumTextPaint(10f, color, false);
+  }
+
+  private static int xgramHqWidth () {
+    return (int) Math.ceil(xgramHqPaint(Theme.getColor(ColorId.waveformActive)).measureText("HQ")) + Screen.dp(5f) * 2;
+  }
+
+  /** The room the layout made for it. */
+  private int xgramHqSpace () {
+    return xgramHqLaid ? Screen.dp(XGRAM_HQ_GAP) + xgramHqWidth() : 0;
+  }
+
+  private void xgramDrawHq (Canvas c, int startX, int cy, boolean outgoing, float alpha) {
+    final int color = ColorUtils.alphaColor(alpha, Theme.getColor(outgoing ? ColorId.bubbleOut_waveformActive : ColorId.waveformActive));
+    final float left = startX + getPreviewSize() + getPreviewOffset() + waveform.getWidth() + Screen.dp(12f) + sizeWidth + Screen.dp(XGRAM_HQ_GAP);
+    final float half = Screen.dp(XGRAM_HQ_HEIGHT) / 2f;
+    c.drawRoundRect(Paints.getRectF(left, cy - half, left + xgramHqWidth(), cy + half), half, half, Paints.fillingPaint(ColorUtils.alphaColor(.14f, color)));
+    c.drawText("HQ", left + Screen.dp(5f), cy + Screen.dp(3.6f), xgramHqPaint(color));
   }
 
   public void clearTouch () {
@@ -876,6 +914,9 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
       if (trimmedSubtitle != null) {
         int textX = startX + previewSize + getPreviewOffset() + waveform.getWidth() + Screen.dp(12f);
         trimmedSubtitle.draw(c, textX, textX + trimmedSubtitle.getWidth(), 0, startY + Screen.dp(18f), null, alpha);
+      }
+      if (xgramHqLaid) {
+        xgramDrawHq(c, startX, cy, align, alpha);
       }
       if (xgramSttVisible()) {
         xgramDrawStt(c, startX, cy, align);

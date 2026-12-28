@@ -158,8 +158,8 @@ private fun Voice(mode: Int, isTight: Boolean, isHq: Boolean, isClean: Boolean) 
         exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
       ) {
         Text(
-          "HQ", style = MaterialTheme.typography.labelSmall, color = scheme.primary, maxLines = 1,
-          modifier = Modifier.from(R.id.btn_xgramVoiceHq, CircleShape).background(scheme.onPrimary).padding(horizontal = 6.dp, vertical = 1.dp)
+          "HQ", style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1,
+          modifier = Modifier.from(R.id.btn_xgramVoiceHq, CircleShape).background(scheme.onPrimary.copy(alpha = .2f)).padding(horizontal = 6.dp, vertical = 1.dp)
         )
       }
       Icon(tgxIcon(if (mode == Settings.EARPIECE_MODE_NEVER) R.drawable.baseline_volume_up_24 else R.drawable.baseline_phone_in_talk_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(17.dp))
