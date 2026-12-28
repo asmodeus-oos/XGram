@@ -483,4 +483,6 @@
   <item type="id" name="xgram_widget_text" />
   <item type="id" name="xgram_widget_time" />
   <item type="id" name="xgram_widget_title" />
+  <item type="id" name="btn_xgramReadAloud" />
+  <item type="id" name="btn_xgramReadAloudSetting" />
 </resources>

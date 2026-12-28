@@ -117,6 +117,7 @@ public final class XgramMessageMenu {
     new Option("copy", R.string.Copy, R.drawable.baseline_content_copy_24, false, R.id.btn_messageCopy, R.id.btn_copyTranslation),
     new Option("select_text", R.string.XgramSelText, XgramTextSelection.ICON, true, R.id.btn_xgramSelectText),
     new Option("translate", R.string.Translate, R.drawable.baseline_translate_24, false, R.id.btn_chatTranslate, R.id.btn_chatTranslateOff),
+    new Option("read_aloud", R.string.XgramReadAloud, R.drawable.baseline_volume_up_24, true, R.id.btn_xgramReadAloud),
     new Option("urdu_letters", R.string.XgramUrduOther, R.drawable.baseline_translate_24, true, R.id.btn_xgramUrduOther),
     new Option("sticker_set", R.string.OpenStickerSet, R.drawable.deproko_baseline_stickers_24, false, R.id.btn_messageStickerSet),
     new Option("profile_music", R.string.XgramProfileMusicAddOption, R.drawable.baseline_music_note_24, true, R.id.btn_xgramProfileMusicAdd),
@@ -132,7 +133,7 @@ public final class XgramMessageMenu {
 
   /** Whether the option exists in this build and setup (XDrive's Add to folder: only while XDrive is on). */
   public static boolean isAvailable (String key) {
-    return "urdu_letters".equals(key) ? XgramUrduText.isOn() : !"xdrive_folder".equals(key) || com.fahadali.xgram.xdrive.XDrive.on();
+    return "urdu_letters".equals(key) ? XgramUrduText.isOn() : "read_aloud".equals(key) ? com.fahadali.xgram.XgramSettings.instance().readAloud() : !"xdrive_folder".equals(key) || com.fahadali.xgram.xdrive.XDrive.on();
   }
 
   private static volatile Set<String> hidden, more, inMenu;

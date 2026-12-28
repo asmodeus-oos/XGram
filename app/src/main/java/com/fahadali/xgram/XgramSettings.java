@@ -3672,6 +3672,17 @@ public final class XgramSettings {
     put(KEY_SKIP_SILENCE, skip);
   }
 
+  /** Read aloud in a message's menu (XgramReadAloud). */
+  public static final String KEY_READ_ALOUD = "xgram_read_aloud";
+
+  public boolean readAloud () {
+    return pmc().getBoolean(KEY_READ_ALOUD, false);
+  }
+
+  public void setReadAloud (boolean on) {
+    put(KEY_READ_ALOUD, on);
+  }
+
   /** What a link to YouTube Music does (XgramMusicLinks): empty to ask, one of its words, or an app's package. */
   public static final String KEY_MUSIC_LINKS = "xgram_music_links";
 

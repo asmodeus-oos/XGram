@@ -701,6 +701,7 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/skipSilence", R.string.XgramSkipSilence, RowRef(R.id.btn_xgramSkipSilence), group = voiceVideo, kw = kw(R.string.XgramSearchKwSkipSilence))
+    row(chatOptions, "ui/readAloud", R.string.XgramReadAloudSetting, RowRef(R.id.btn_xgramReadAloudSetting), group = voiceVideo, kw = kw(R.string.XgramSearchKwReadAloud))
     row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera))
     row(chatOptions, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera),
       visible = { !Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED })

@@ -26,4 +26,12 @@
   <string name="XgramUrduRomanTitle">Roman Urdu</string>
   <string name="XgramUrduNothing">This text can\'t be changed to other letters</string>
   <string name="XgramSearchKwUrdu">Urdu, Roman Urdu, transliteration, script, letters, Hindi, keyboard</string>
+  <!-- Read aloud (Media, links and camera; a message's menu) -->
+  <string name="XgramReadAloudSetting">Read messages aloud</string>
+  <string name="XgramReadAloudSettingSub">Hold a message and tap Read aloud: your phone\'s voice reads it</string>
+  <string name="XgramReadAloud">Read aloud</string>
+  <string name="XgramReadAloudStop">Stop reading</string>
+  <string name="XgramReadAloudNoVoice">Your phone has no voice for %s. You can add one in the phone\'s settings, under Text to speech</string>
+  <string name="XgramReadAloudFailed">Your phone\'s voice didn\'t answer</string>
+  <string name="XgramSearchKwReadAloud">read aloud, listen, voice, text to speech, TTS, speak</string>
 </resources>

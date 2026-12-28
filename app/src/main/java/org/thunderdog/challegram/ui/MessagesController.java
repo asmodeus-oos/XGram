@@ -5698,6 +5698,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void destroy () {
+    com.fahadali.xgram.chats.XgramReadAloud.stop(); // XGram: Read aloud stops with the chat
     if (xgramDictationBase != null) {
       com.fahadali.xgram.chats.XgramDictation.cancel(); // XGram: voice typing stops with the chat
     }

@@ -103,9 +103,15 @@ public final class XgramUrduText {
     XgramAiTools.showText(c, Lang.getString(Character.UnicodeScript.of(first) == Character.UnicodeScript.ARABIC ? R.string.XgramUrduRomanTitle : R.string.XgramUrduHeader), result);
   }
 
+  /** Roman Urdu in Urdu's letters, whatever the settings say; null when it is something else. */
+  static @Nullable String inUrdu (String text) {
+    final XgramUrdu urdu = get(null);
+    return urdu != null ? urdu.convert(text, true, false) : null;
+  }
+
   /** Reads the words before the first message's menu needs them. */
   public static void prepare () {
-    if (isOn()) {
+    if (isOn() || XgramSettings.instance().readAloud()) {
       get(null);
     }
   }

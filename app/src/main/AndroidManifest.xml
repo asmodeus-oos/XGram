@@ -123,6 +123,10 @@
     <intent>
       <action android:name="com.google.android.youtube.api.service.START" />
     </intent>
+    <!-- XGram: the phone's voice (XgramReadAloud) -->
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
     <!-- XGram: voice messages as text on the phone (XgramLocalSpeech) -->
     <intent>
       <action android:name="android.speech.RecognitionService" />

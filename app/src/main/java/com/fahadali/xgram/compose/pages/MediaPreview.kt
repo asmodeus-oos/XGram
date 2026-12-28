@@ -74,7 +74,10 @@ internal fun MediaPreview() {
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence())
       Link(settings.cleanLinks())
-      MusicLink(settings.musicLinks())
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        MusicLink(settings.musicLinks())
+        Appear(settings.readAloud()) { ReadAloud() }
+      }
       Player(settings.playerLyrics())
     }
   }
@@ -146,6 +149,19 @@ private fun Voice(mode: Int, isTight: Boolean) {
 private fun Bars(vararg heights: Int) {
   Row(verticalAlignment = Alignment.CenterVertically) {
     for (height in heights) Box(Modifier.padding(end = 2.dp).size(2.dp, height.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+  }
+}
+
+/** A message's Read aloud. */
+@Composable
+private fun ReadAloud() {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.from(R.id.btn_xgramReadAloudSetting, CircleShape).background(scheme.secondaryContainer).padding(start = 10.dp, end = 14.dp).height(34.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)
+  ) {
+    Icon(tgxIcon(R.drawable.baseline_volume_up_24), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(17.dp))
+    Text(s(R.string.XgramReadAloud), style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
   }
 }
 
