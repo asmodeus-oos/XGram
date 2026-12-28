@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	숨긴 대화방은 위젯에 절대 표시되지 않으며, �
 XgramWidgetsSub	읽지 않은 대화방이나 고정한 대화방을 휴대전화 홈 화면에 표시
 XgramWnAccounts	움직임이 있는 계정 전환
 XgramWnAccountsText	누른 사진이 커지면서 그 계정의 대화방 목록이 됩니다.
+XgramWnAiOwnText	AI 편집기에 텍스트를 어떻게 할지 알려 주고, 다음에 쓸 수 있게 저장하세요.
 XgramWnAttach	새로운 첨부 메뉴
 XgramWnAttachText	스와이프로 탭을 오가세요. 투표를 바로 만들 수 있고, Telegram Premium이면 체크리스트도 만들 수 있습니다.
 XgramWnBefore	이전 업데이트
@@ -4822,6 +4823,7 @@ XgramWnEditor	새로운 사진 편집기
 XgramWnEditorText	자르기, 색상, 그리기, 텍스트, 스티커, 오려내기를 한곳에서.
 XgramWnFace	내 얼굴을 이모지로
 XgramWnFaceText	내 사진으로 스티커 팩과 이모지 팩을 만드세요. 다른 사람에게 이모지를 보내려면 Telegram Premium이 필요합니다.
+XgramWnFavoritesText	공유 시트에서 채팅을 길게 눌러 추가하세요. 그 뒤로는 맨 앞에 나옵니다.
 XgramWnFeed	새로 그린 피드와 활동
 XgramWnFeedText	더 큰 사진, 넘겨 보는 앨범, 새 항목을 알려 주는 색상과 모양.
 XgramWnFinger	지문으로 여는 숨긴 대화방
@@ -4852,19 +4854,27 @@ XgramWnLive	눈으로 보는 설정
 XgramWnLiveText	페이지 위쪽에 작은 실시간 그림이 있습니다. 스위치를 켜고 끄면 그 자리에서 바뀝니다.
 XgramWnLoading	움직이는 모양
 XgramWnLoadingText	밝은 테마와 어두운 테마가 모양 속에서 펼쳐지고, 로딩 중에는 모양이 돌아갑니다.
+XgramWnLockText	앱 아이콘을 길게 눌러 한 번에 잠그세요. 암호가 필요합니다.
 XgramWnMatch	아이콘 팩에 맞추기
 XgramWnMatchText	프로필 사진과 로딩이 아이콘의 모양을 따릅니다.
 XgramWnMenus	더 짧은, 내 방식의 메뉴
 XgramWnMenusText	자주 쓰는 옵션이 위에 있습니다. 열린 메뉴에서 옵션을 길게 누르면 옮기거나 숨길 수 있습니다.
+XgramWnMoment	바로 그 순간에 답장
+XgramWnMomentText	동영상이나 음성 메시지가 재생되는 동안 메뉴에 ‘0:34에 답장’이 나옵니다. 시간을 탭하면 그 지점부터 재생됩니다.
+XgramWnMusicText	여기서 재생하거나 원하는 앱에서 여세요.
 XgramWnNight	색상 및 야간 모드
 XgramWnNightText	직접, 정한 시간에, 일몰에 맞춰, 또는 휴대전화의 조도 센서로 화면을 밝거나 어둡게 바꿉니다.
-XgramWnNow	0.31.0의 새로운 점
+XgramWnNow	0.32.0의 새로운 점
+XgramWnOffline	오프라인 음성 텍스트 변환
+XgramWnOfflineText	언어를 다운로드하면 인터넷 없이도 음성 메시지가 텍스트로 바뀝니다.
+XgramWnOutlineText	모든 메시지를 두르는 가는 선입니다.
 XgramWnPictures	입력창 속 사진
 XgramWnPicturesText	글에 사진을 추가하고 전체 메시지를 확인한 뒤 보내세요.
 XgramWnPreviews	사진 미리보기
 XgramWnPreviewsText	대화방 목록에 마지막 사진, 동영상, GIF가 표시됩니다.
 XgramWnQuick	빠른 계산
 XgramWnQuickText	=12*7, 100 usd in eur, time in Tokyo처럼 입력하면 바로 답이 나옵니다.
+XgramWnSelMenuText	텍스트를 선택할 때 나올 항목과 순서를 고르세요.
 XgramWnSettings	새로운 설정 페이지
 XgramWnSettingsText	위쪽에 빠른 스위치가 있고, 목록이나 카드로 볼 수 있습니다. 페이지는 카드에서 펼쳐지듯 열립니다.
 XgramWnShapes	사진 모양
@@ -4881,6 +4891,8 @@ XgramWnTint	내 색상을 입은 사진
 XgramWnTintText	프로필 사진에 테마 색상을 입힐 수 있습니다.
 XgramWnTopics	토픽과 커뮤니티
 XgramWnTopicsText	여러 토픽을 한 번에 선택하고, 봇의 토픽도 보고, 나만의 커뮤니티를 운영하세요.
+XgramWnUrdu	두 가지 문자로 쓰는 우르두어
+XgramWnUrduText	로마자로 우르두어를 입력하면 우르두 문자로 바뀝니다. 반대로도 됩니다.
 XgramWordEmoji	단어에 맞는 이모지 추천
 XgramWordEmojiSub	짧은 메시지 끝에 ‘사랑’ 같은 단어가 오면 어울리는 이모지를 추천합니다
 XgramWordFilters	단어 필터

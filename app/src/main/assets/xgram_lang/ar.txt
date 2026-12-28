@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	لا تظهر المحادثات المخفية في الأدو
 XgramWidgetsSub	المحادثات غير المقروءة أو المثبتة على شاشة هاتفك الرئيسية
 XgramWnAccounts	حسابات تتحرك
 XgramWnAccountsText	الصورة التي تنقر عليها تكبر لتصبح قائمة محادثاتها.
+XgramWnAiOwnText	أخبر محرر الذكاء الاصطناعي بما يفعله بالنص، واحفظ ذلك للمرة القادمة.
 XgramWnAttach	قائمة إرفاق جديدة
 XgramWnAttachText	السحب بين تبويباتها. وتُنشأ الاستفتاءات هناك مباشرة، وقوائم المهام مع Telegram Premium.
 XgramWnBefore	في التحديثات السابقة
@@ -4822,6 +4823,7 @@ XgramWnEditor	محرر صور جديد
 XgramWnEditorText	الاقتصاص والألوان والرسم والنصوص والملصقات والتفريغ، كلها في مكان واحد.
 XgramWnFace	وجهك رمز تعبيري
 XgramWnFaceText	إنشاء حزم ملصقات ورموز تعبيرية من صورك. إرسال الرموز التعبيرية إلى الآخرين يتطلب Telegram Premium.
+XgramWnFavoritesText	الضغط مطوّلاً على دردشة في لوحة المشاركة يضيفها، ثم تظهر أولاً دائمًا.
 XgramWnFeed	الموجز والنشاط بحلة جديدة
 XgramWnFeedText	صور أكبر، وألبومات تُتصفح بالسحب، ولون وشكل لكل ما هو جديد.
 XgramWnFinger	المحادثات المخفية ببصمتك
@@ -4852,19 +4854,27 @@ XgramWnLive	إعدادات تراها
 XgramWnLiveText	صورة حية صغيرة أعلى الصفحة. غيّر أي خيار وستتغير أمامك.
 XgramWnLoading	أشكال تتحرك
 XgramWnLoadingText	ينفتح النمطان الفاتح والداكن داخل شكل، ويدور شكل أثناء التحميل.
+XgramWnLockText	الضغط مطوّلاً على أيقونة التطبيق ثم القفل بنقرة واحدة. يلزم رمز مرور.
 XgramWnMatch	مطابقة حزمة الأيقونات
 XgramWnMatchText	صور الملفات الشخصية والتحميل تأخذ شكل أيقوناتك.
 XgramWnMenus	قوائم أقصر وعلى ذوقك
 XgramWnMenusText	الأكثر استخدامًا في الأعلى. والضغط المطوّل على خيار في قائمة مفتوحة لنقله أو إخفائه.
+XgramWnMoment	الرد عند لحظة معيّنة
+XgramWnMomentText	أثناء تشغيل فيديو أو رسالة صوتية تعرض قائمتها «الرد عند 0:34». النقر على الوقت يشغّلها من تلك اللحظة.
+XgramWnMusicText	تشغيلها هنا أو فتحها في التطبيق المفضّل.
 XgramWnNight	الألوان والوضع الليلي
 XgramWnNightText	فاتح أو داكن يدويا أو بجدول أو عند الغروب أو حسب مستشعر الضوء.
-XgramWnNow	الجديد في 0.31.0
+XgramWnNow	الجديد في 0.32.0
+XgramWnOffline	تحويل الصوت إلى نص دون إنترنت
+XgramWnOfflineText	بعد تنزيل لغة تتحول الرسائل الصوتية إلى نص من دون إنترنت.
+XgramWnOutlineText	خط رفيع حول كل رسالة.
 XgramWnPictures	الصور في مربع الكتابة
 XgramWnPicturesText	إضافتها إلى نصك ورؤية الرسالة كاملة قبل إرسالها.
 XgramWnPreviews	معاينة الصور
 XgramWnPreviewsText	تعرض قائمة المحادثات آخر صورة أو فيديو أو GIF.
 XgramWnQuick	النتائج السريعة
 XgramWnQuickText	عند كتابة =12*7 أو 100 usd in eur أو time in Tokyo يظهر الجواب فورًا.
+XgramWnSelMenuText	اختيار ما يظهر عند تحديد نص، وبأي ترتيب.
 XgramWnSettings	صفحة إعدادات جديدة
 XgramWnSettingsText	مفاتيح سريعة في الأعلى، كقائمة أو كبطاقات. وتنبثق كل صفحة من بطاقتها.
 XgramWnShapes	الصور بأشكال مختلفة
@@ -4881,6 +4891,8 @@ XgramWnTint	صور بألوانك
 XgramWnTintText	يمكن لصور الملفات الشخصية أن تأخذ لون سمتك.
 XgramWnTopics	المواضيع والمجتمعات
 XgramWnTopicsText	تحديد عدة مواضيع معًا، ورؤية المواضيع في البوتات أيضًا، وإدارة مجتمعات خاصة بك.
+XgramWnUrdu	الأردية بالحرفين
+XgramWnUrduText	كتابة الأردية بالحروف اللاتينية وتحويلها إلى الأردية، أو العكس.
 XgramWordEmoji	اقتراح رموز تعبيرية للكلمات
 XgramWordEmojiSub	كلمة مثل «حب» في نهاية رسالة قصيرة تقترح رمزها التعبيري
 XgramWordFilters	تصفية الكلمات

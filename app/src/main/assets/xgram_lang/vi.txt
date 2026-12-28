@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Chat ẩn không bao giờ hiện trong tiện ích, và việc
 XgramWidgetsSub	Chat chưa đọc hoặc đã ghim ngay trên màn hình chính của điện thoại
 XgramWnAccounts	Đổi tài khoản mượt mà
 XgramWnAccountsText	Ảnh bạn chạm vào lớn dần thành danh sách chat của tài khoản đó.
+XgramWnAiOwnText	Bảo trình soạn thảo AI làm gì với văn bản của bạn, và giữ lại cho lần sau.
 XgramWnAttach	Menu đính kèm mới
 XgramWnAttachText	Vuốt giữa các tab. Tạo bình chọn ngay tại đó, và cả danh sách việc với Telegram Premium.
 XgramWnBefore	Trong các bản cập nhật trước
@@ -4822,6 +4823,7 @@ XgramWnEditor	Trình chỉnh sửa ảnh mới
 XgramWnEditorText	Cắt, màu sắc, vẽ, chữ, nhãn dán và tách nền, tất cả ở cùng một nơi.
 XgramWnFace	Khuôn mặt bạn thành emoji
 XgramWnFaceText	Tạo bộ nhãn dán và bộ emoji từ hình của riêng bạn. Gửi emoji cho người khác cần Telegram Premium.
+XgramWnFavoritesText	Nhấn giữ một đoạn chat trong bảng chia sẻ để thêm. Từ đó nó luôn đứng đầu.
 XgramWnFeed	Bảng tin và Hoạt động, thiết kế lại
 XgramWnFeedText	Hình lớn hơn, album để vuốt xem, cùng màu và hình dạng riêng cho những gì mới.
 XgramWnFinger	Mở chat ẩn bằng vân tay
@@ -4852,19 +4854,27 @@ XgramWnLive	Cài đặt nhìn thấy được
 XgramWnLiveText	Một hình nhỏ trực tiếp ở đầu trang. Gạt một công tắc và hình thay đổi ngay tại đó.
 XgramWnLoading	Những hình biết chuyển động
 XgramWnLoadingText	Nền sáng và tối mở ra trong một hình, và một hình xoay trong lúc tải.
+XgramWnLockText	Nhấn giữ biểu tượng ứng dụng và khóa bằng một chạm. Cần có mật mã.
 XgramWnMatch	Theo bộ biểu tượng
 XgramWnMatchText	Ảnh đại diện và hình khi tải mang hình dạng của các biểu tượng.
 XgramWnMenus	Menu ngắn hơn, theo ý bạn
 XgramWnMenusText	Thứ bạn dùng nhiều nhất ở trên cùng. Nhấn giữ một tùy chọn trong menu đang mở để di chuyển hoặc ẩn.
+XgramWnMoment	Trả lời đúng khoảnh khắc đó
+XgramWnMomentText	Khi video hoặc tin nhắn thoại đang phát, menu của nó có “Trả lời tại 0:34”. Chạm vào thời gian để phát từ đó.
+XgramWnMusicText	Phát ngay tại đây, hoặc mở ứng dụng bạn thích.
 XgramWnNight	Màu sắc và chế độ ban đêm
 XgramWnNightText	Sáng hay tối do bạn chọn, theo lịch, lúc mặt trời lặn hoặc theo cảm biến ánh sáng của điện thoại.
-XgramWnNow	Mới trong 0.31.0
+XgramWnNow	Mới trong 0.32.0
+XgramWnOffline	Giọng nói thành văn bản, ngoại tuyến
+XgramWnOfflineText	Tải một ngôn ngữ về, và tin nhắn thoại thành văn bản không cần internet.
+XgramWnOutlineText	Một đường viền mảnh quanh mỗi tin nhắn.
 XgramWnPictures	Ảnh trong ô nhập tin nhắn
 XgramWnPicturesText	Thêm ảnh vào nội dung, xem toàn bộ tin nhắn rồi mới gửi.
 XgramWnPreviews	Xem trước ảnh
 XgramWnPreviewsText	Danh sách chat hiện ảnh, video hoặc GIF mới nhất.
 XgramWnQuick	Kết quả nhanh
 XgramWnQuickText	Nhập =12*7, 100 usd in eur hoặc time in Tokyo là có ngay kết quả.
+XgramWnSelMenuText	Chọn những gì hiện ra khi bạn chọn văn bản, và theo thứ tự nào.
 XgramWnSettings	Trang Cài đặt mới
 XgramWnSettingsText	Công tắc nhanh ở trên cùng, dạng danh sách hoặc dạng thẻ. Mỗi trang mở ra từ chính thẻ của nó.
 XgramWnShapes	Ảnh có hình dạng
@@ -4881,6 +4891,8 @@ XgramWnTint	Ảnh theo màu của bạn
 XgramWnTintText	Ảnh đại diện có thể theo chủ đề màu của bạn.
 XgramWnTopics	Chủ đề và cộng đồng
 XgramWnTopicsText	Chọn nhiều chủ đề cùng lúc, xem cả chủ đề trong bot và điều hành cộng đồng của riêng bạn.
+XgramWnUrdu	Tiếng Urdu bằng cả hai kiểu chữ
+XgramWnUrduText	Gõ tiếng Urdu bằng chữ Latinh và nhận chữ Urdu, hoặc ngược lại.
 XgramWordEmoji	Gợi ý emoji cho từ
 XgramWordEmojiSub	Một từ như "yêu" ở cuối tin nhắn ngắn sẽ gợi ý emoji của từ đó
 XgramWordFilters	Bộ lọc từ

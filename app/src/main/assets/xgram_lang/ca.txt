@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Els xats ocults no surten mai en un widget, i mirar-ne un no ma
 XgramWidgetsSub	Xats no llegits o fixats a la pantalla d'inici del telèfon
 XgramWnAccounts	Comptes en moviment
 XgramWnAccountsText	La foto que toques creix fins a convertir-se en la seva llista de xats.
+XgramWnAiOwnText	Digues a l'editor d'IA què ha de fer amb el teu text i desa-ho per a la pròxima vegada.
 XgramWnAttach	Un menú d'adjuncions nou
 XgramWnAttachText	Llisca entre les pestanyes. Les enquestes es fan allà mateix, i les llistes de tasques, amb Telegram Premium.
 XgramWnBefore	A les actualitzacions anteriors
@@ -4822,6 +4823,7 @@ XgramWnEditor	Un editor de fotos nou
 XgramWnEditorText	Retalla, colors, dibuix, text, adhesius i treure el fons, tot en un sol lloc.
 XgramWnFace	La teva cara com a emoji
 XgramWnFaceText	Crea paquets d'adhesius i d'emojis amb les teves imatges. Per enviar els emojis a altres persones cal Telegram Premium.
+XgramWnFavoritesText	Mantén premut un xat al panell per compartir per afegir-lo. A partir d'aleshores surt primer.
 XgramWnFeed	Feed i Activitat, redissenyats
 XgramWnFeedText	Imatges més grans, àlbums per lliscar, i un color i una forma per al que és nou.
 XgramWnFinger	Xats ocults amb la teva empremta
@@ -4852,19 +4854,27 @@ XgramWnLive	Opcions que es veuen
 XgramWnLiveText	Una petita imatge en viu a dalt de la pàgina. Canvia un interruptor i ho veus allà mateix.
 XgramWnLoading	Formes que es mouen
 XgramWnLoadingText	El mode clar i el fosc s'obren amb una forma, i una altra gira mentre es carrega alguna cosa.
+XgramWnLockText	Mantén premuda la icona de l'aplicació i bloqueja-la amb un toc. Cal un codi d'accés.
 XgramWnMatch	A joc amb el paquet d'icones
 XgramWnMatchText	Les fotos de perfil i la càrrega agafen la forma de les teves icones.
 XgramWnMenus	Menús més curts, a la teva manera
 XgramWnMenusText	El que més fas servir és a dalt. Mantén premuda una opció d'un menú obert per moure-la o ocultar-la.
+XgramWnMoment	Respon a un moment concret
+XgramWnMomentText	Mentre sona un vídeo o un missatge de veu, el seu menú ofereix «Respon al minut 0:34». Toca el temps i es reprodueix des d'allà.
+XgramWnMusicText	Reprodueix-los aquí o obre l'aplicació que t'agradi.
 XgramWnNight	Colors i mode nocturn
 XgramWnNightText	Clar o fosc a mà, amb un horari, a la posta de sol o amb el sensor de llum del telèfon.
-XgramWnNow	Novetats de la 0.31.0
+XgramWnNow	Novetats de la 0.32.0
+XgramWnOffline	Veu a text, sense connexió
+XgramWnOfflineText	Baixa un idioma i els missatges de veu es converteixen en text sense internet.
+XgramWnOutlineText	Una línia fina al voltant de cada missatge.
 XgramWnPictures	Imatges al quadre de missatge
 XgramWnPicturesText	Afegeix-les al text, mira el missatge sencer i envia'l.
 XgramWnPreviews	Previsualització de fotos
 XgramWnPreviewsText	La llista de xats mostra l'última foto, vídeo o GIF.
 XgramWnQuick	Resultats ràpids
 XgramWnQuickText	Escriu =12*7, 100 usd in eur o time in Tokyo, i tens la resposta.
+XgramWnSelMenuText	Tria què surt quan selecciones text, i en quin ordre.
 XgramWnSettings	Una pàgina de Configuració nova
 XgramWnSettingsText	Interruptors ràpids a dalt, en llista o en targetes. Cada pàgina creix des de la seva targeta.
 XgramWnShapes	Fotos amb forma
@@ -4881,6 +4891,8 @@ XgramWnTint	Fotos amb els teus colors
 XgramWnTintText	Les fotos de perfil poden agafar el color del teu tema.
 XgramWnTopics	Temes i comunitats
 XgramWnTopicsText	Tria molts temes alhora, mira els temes també als bots i porta les teves pròpies comunitats.
+XgramWnUrdu	Urdú en tots dos alfabets
+XgramWnUrduText	Escriu urdú amb lletres llatines i obtén urdú, o a l'inrevés.
 XgramWordEmoji	Suggereix emojis per a paraules
 XgramWordEmojiSub	Una paraula com «amor» al final d'un missatge curt suggereix el seu emoji
 XgramWordFilters	Filtres de paraules

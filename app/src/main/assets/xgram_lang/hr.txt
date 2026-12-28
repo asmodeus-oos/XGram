@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Skriveni razgovori nikad se ne prikazuju u widgetu, a gledanje 
 XgramWidgetsSub	Nepročitani ili prikvačeni razgovori na početnom zaslonu telefona
 XgramWnAccounts	Računi u pokretu
 XgramWnAccountsText	Fotografija koju dodirnete izrasta u svoj popis razgovora.
+XgramWnAiOwnText	Recite uređivaču s AI-jem što da učini s vašim tekstom i sačuvajte to za sljedeći put.
 XgramWnAttach	Novi izbornik privitaka
 XgramWnAttachText	Povlačenjem prelazite između kartica. Ankete se izrađuju odmah ondje, a popisi zadataka uz Telegram Premium.
 XgramWnBefore	U prethodnim ažuriranjima
@@ -4822,6 +4823,7 @@ XgramWnEditor	Novi uređivač fotografija
 XgramWnEditorText	Obrezivanje, boje, crtanje, tekst, naljepnice i izrezivanje, sve na jednom mjestu.
 XgramWnFace	Vaše lice kao emoji
 XgramWnFaceText	Izradite pakete naljepnica i emojija od svojih slika. Za slanje emojija drugima potreban je Telegram Premium.
+XgramWnFavoritesText	Dugo pritisnite razgovor u izborniku dijeljenja da ga dodate. Otad je prvi.
 XgramWnFeed	Feed i Aktivnost u novom ruhu
 XgramWnFeedText	Veće slike, albumi za listanje te boja i oblik za ono što je novo.
 XgramWnFinger	Skriveni razgovori s vašim otiskom prsta
@@ -4852,19 +4854,27 @@ XgramWnLive	Postavke koje vidite
 XgramWnLiveText	Mala slika uživo na vrhu stranice. Uključite prekidač i slika se odmah mijenja.
 XgramWnLoading	Oblici koji se kreću
 XgramWnLoadingText	Svijetlo i tamno otvaraju se u obliku, a oblik se okreće i dok se nešto učitava.
+XgramWnLockText	Dugo pritisnite ikonu aplikacije i zaključajte je jednim dodirom. Potreban je kôd.
 XgramWnMatch	Uskladi s paketom ikona
 XgramWnMatchText	Fotografije profila i učitavanje preuzimaju oblik vaših ikona.
 XgramWnMenus	Kraći izbornici, po vašoj mjeri
 XgramWnMenusText	Najčešće korišteno je na vrhu. Dugo pritisnite opciju u otvorenom izborniku da je premjestite ili sakrijete.
+XgramWnMoment	Odgovor na taj trenutak
+XgramWnMomentText	Dok svira video ili glasovna poruka, njihov izbornik nudi Odgovori na 0:34. Dodir na vrijeme pušta odande.
+XgramWnMusicText	Slušajte ih ovdje ili otvorite aplikaciju koju volite.
 XgramWnNight	Boje i noćni način
 XgramWnNightText	Svijetlo ili tamno ručno, po rasporedu, sa zalaskom sunca ili prema senzoru svjetla vašeg telefona.
-XgramWnNow	Novo u 0.31.0
+XgramWnNow	Novo u 0.32.0
+XgramWnOffline	Glas u tekst, izvan mreže
+XgramWnOfflineText	Preuzmite jezik i glasovne poruke postaju tekst bez interneta.
+XgramWnOutlineText	Tanka crta oko svake poruke.
 XgramWnPictures	Slike u polju za poruku
 XgramWnPicturesText	Dodajte ih uz tekst, pogledajte cijelu poruku i tada je pošaljite.
 XgramWnPreviews	Pregledi fotografija
 XgramWnPreviewsText	Popis razgovora prikazuje zadnju fotografiju, videozapis ili GIF.
 XgramWnQuick	Brzi rezultati
 XgramWnQuickText	Upišite =12*7, 100 usd in eur ili time in Tokyo i rezultat je tu.
+XgramWnSelMenuText	Odaberite što se prikazuje kad označite tekst i kojim redoslijedom.
 XgramWnSettings	Nova stranica Postavki
 XgramWnSettingsText	Brzi prekidači na vrhu, kao popis ili kao pločice. Svaka stranica izrasta iz svoje pločice.
 XgramWnShapes	Fotografije u obliku
@@ -4881,6 +4891,8 @@ XgramWnTint	Fotografije u vašim bojama
 XgramWnTintText	Fotografije profila mogu poprimiti boju vaše teme.
 XgramWnTopics	Teme i zajednice
 XgramWnTopicsText	Odaberite više tema odjednom, pogledajte teme i u botovima te vodite vlastite zajednice.
+XgramWnUrdu	Urdu u oba pisma
+XgramWnUrduText	Pišite urdu latinicom i dobijte urdu, ili obrnuto.
 XgramWordEmoji	Predlaži emojije za riječi
 XgramWordEmojiSub	Riječ poput „ljubav” na kraju kratke poruke predlaže svoj emoji
 XgramWordFilters	Filtri riječi

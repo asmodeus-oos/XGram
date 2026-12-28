@@ -15,7 +15,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.activity.XgramActivity
-import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.compose.XgramSettingsPages
 import com.fahadali.xgram.guide.XgramFeatureList
 import com.fahadali.xgram.later.XgramLaterController
@@ -43,7 +42,11 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
   GESTURES(R.drawable.baseline_gesture_24, R.string.XgramWnGestures, R.string.XgramWnGesturesText),
   NIGHT(R.drawable.baseline_brightness_2_24, R.string.XgramWnNight, R.string.XgramWnNightText),
   FONTS(R.drawable.baseline_format_text_24, R.string.XgramWnFonts, R.string.XgramWnFontsText),
-  HIDDEN_FINGER(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText);
+  HIDDEN_FINGER(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText),
+  FLOATING_BOX(R.drawable.baseline_chat_bubble_24, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub),
+  FAVORITE_CHATS(R.drawable.baseline_star_24, R.string.XgramFavoriteChats, R.string.XgramWnFavoritesText),
+  VOICE_HQ(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub),
+  READ_ALOUD(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub);
 
   /**
    * Try it, from [from]: Activity (its tab when the navigation bar has one; its switch in Activity and reminders while
@@ -75,6 +78,10 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       NIGHT -> XgramFeatureList.open(from, "AutoNightMode")
       FONTS -> XgramFeatureList.open(from, "FontAdd,Font")
       HIDDEN_FINGER -> XgramFeatureList.open(from, "privacy/hiddenChatsFinger")
+      FLOATING_BOX -> XgramFeatureList.open(from, "FloatingBox")
+      FAVORITE_CHATS -> XgramFeatureList.open(from, "FavoriteChats")
+      VOICE_HQ -> XgramFeatureList.open(from, "ui/voiceHq")
+      READ_ALOUD -> XgramFeatureList.open(from, "ui/readAloud")
     }
   }
 
@@ -111,11 +118,11 @@ internal object XgramWelcome {
   private const val KEY_HIGHLIGHTS = "xgram_welcome_highlights"
 
   /** Raise when [BUILT_IN] changes, so the next update shows the new set once. */
-  private const val HIGHLIGHTS_VERSION = 3
+  private const val HIGHLIGHTS_VERSION = 4
 
-  /** 0.31.0's highlights, the welcome's carousel: the settings' live pictures and the night page are Expressive design's. */
+  /** 0.32.0's highlights, the welcome's carousel: the same in both designs. */
   val BUILT_IN: List<XgramFeature>
-    get() = if (XgramExpressive.isEnabled()) listOf(XgramFeature.LIVE, XgramFeature.GESTURES, XgramFeature.NIGHT, XgramFeature.FONTS) else listOf(XgramFeature.FONTS, XgramFeature.HIDDEN_FINGER, XgramFeature.GUIDE)
+    get() = listOf(XgramFeature.FLOATING_BOX, XgramFeature.FAVORITE_CHATS, XgramFeature.VOICE_HQ, XgramFeature.READ_ALOUD)
 
   private val pmc
     get() = Settings.instance().pmc()

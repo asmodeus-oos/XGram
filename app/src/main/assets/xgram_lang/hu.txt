@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	A rejtett csevegések sosem jelennek meg widgetben, és attól,
 XgramWidgetsSub	Olvasatlan vagy kitűzött csevegések a telefonod kezdőképernyőjén
 XgramWnAccounts	Fiókok mozgásban
 XgramWnAccountsText	A megkoppintott profilképből kinő a csevegéslistája.
+XgramWnAiOwnText	Mondd meg a MI-szerkesztőnek, mit tegyen a szövegeddel, és tartsd meg legközelebbre.
 XgramWnAttach	Új csatolási menü
 XgramWnAttachText	Húzással válthatsz a fülei között. A szavazások helyben készülnek, Telegram Premiummal a feladatlisták is.
 XgramWnBefore	A korábbi frissítésekben
@@ -4822,6 +4823,7 @@ XgramWnEditor	Új fotószerkesztő
 XgramWnEditorText	Körbevágás, színek, rajz, szöveg, matricák és kivágás, minden egy helyen.
 XgramWnFace	Az arcod emodzsiként
 XgramWnFaceText	Készíts matrica- és emodzsicsomagot a saját képeidből. Emodzsit másoknak küldeni Telegram Premiummal lehet.
+XgramWnFavoritesText	Tarts nyomva egy csevegést a megosztási panelen, és hozzáadódik. Onnantól az lesz elöl.
 XgramWnFeed	Hírfolyam és Aktivitás, újrarajzolva
 XgramWnFeedText	Nagyobb képek, lapozható albumok, és saját szín és forma az újdonságoknak.
 XgramWnFinger	Rejtett csevegések ujjlenyomattal
@@ -4852,19 +4854,27 @@ XgramWnLive	Beállítások, amelyeket látsz
 XgramWnLiveText	Kis élő kép az oldal tetején. Kapcsolj át valamit, és ott helyben változik.
 XgramWnLoading	Mozgó alakzatok
 XgramWnLoadingText	A világos és a sötét egy alakzatban nyílik ki, és egy másik forog, amíg valami betöltődik.
+XgramWnLockText	Tartsd nyomva az app ikonját, és zárold egy koppintással. Jelkód kell hozzá.
 XgramWnMatch	Igazodás az ikoncsomaghoz
 XgramWnMatchText	A profilképek és a betöltés átveszi az ikonjaid formáját.
 XgramWnMenus	Rövidebb menük, a te módodon
 XgramWnMenusText	A legtöbbet használtak vannak felül. Tarts nyomva egy lehetőséget a nyitott menüben az áthelyezéséhez vagy elrejtéséhez.
+XgramWnMoment	Válasz pont arra a pillanatra
+XgramWnMomentText	Amíg egy videó vagy hangüzenet szól, a menüjében ott van: Válasz erre: 0:34. Az időre koppintva onnan indul a lejátszás.
+XgramWnMusicText	Játszd le itt, vagy nyisd meg a kedvenc appodban.
 XgramWnNight	Színek és éjszakai mód
 XgramWnNightText	Világos vagy sötét kézzel, időzítve, napnyugtakor vagy a telefonod fényérzékelője szerint.
-XgramWnNow	Új a 0.31.0 verzióban
+XgramWnNow	Új a 0.32.0 verzióban
+XgramWnOffline	Hangból szöveg, internet nélkül
+XgramWnOfflineText	Tölts le egy nyelvet, és a hangüzenetekből internet nélkül is szöveg lesz.
+XgramWnOutlineText	Vékony vonal minden üzenet körül.
 XgramWnPictures	Képek az üzenetmezőben
 XgramWnPicturesText	Add őket a szövegedhez, nézd meg az egész üzenetet, aztán küldd el.
 XgramWnPreviews	Fotó-előnézetek
 XgramWnPreviewsText	A csevegéslistában látszik az utolsó fotó, videó vagy GIF.
 XgramWnQuick	Gyors eredmények
 XgramWnQuickText	Írd be: =12*7, 100 usd in eur vagy time in Tokyo, és ott az eredmény.
+XgramWnSelMenuText	Válaszd ki, mi jelenjen meg szöveg kijelölésekor, és milyen sorrendben.
 XgramWnSettings	Új Beállítások oldal
 XgramWnSettingsText	Felül gyorskapcsolók, alattuk lista vagy kártyák. Minden oldal a saját kártyájából nő ki.
 XgramWnShapes	Formára vágott profilképek
@@ -4881,6 +4891,8 @@ XgramWnTint	Profilképek a te színeidben
 XgramWnTintText	A profilképek felvehetik a témád színét.
 XgramWnTopics	Témák és közösségek
 XgramWnTopicsText	Jelölj ki több témát egyszerre, nézd meg a témákat botokban is, és működtess saját közösségeket.
+XgramWnUrdu	Urdu mindkét írással
+XgramWnUrduText	Írj urduul latin betűkkel, és urdu írást kapsz, vagy fordítva.
 XgramWordEmoji	Emodzsik ajánlása szavakhoz
 XgramWordEmojiSub	Egy rövid üzenet végén álló szó, például a „szerelem”, felkínálja az emodzsiját
 XgramWordFilters	Szószűrők

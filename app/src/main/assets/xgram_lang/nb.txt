@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Skjulte chatter vises aldri i en modul, og ingenting merkes som
 XgramWidgetsSub	Uleste eller festede chatter på telefonens startskjerm
 XgramWnAccounts	Kontoer i bevegelse
 XgramWnAccountsText	Bildet du trykker på, vokser til chatlisten for den kontoen.
+XgramWnAiOwnText	Fortell KI-redigeringen hva den skal gjøre med teksten din, og ta vare på det til neste gang.
 XgramWnAttach	En ny vedleggsmeny
 XgramWnAttachText	Sveip mellom fanene. Avstemninger lages rett der, og sjekklister med Telegram Premium.
 XgramWnBefore	I oppdateringene før
@@ -4822,6 +4823,7 @@ XgramWnEditor	Ny bilderedigering
 XgramWnEditorText	Beskjæring, farger, tegning, tekst, klistremerker og utklipping, alt på ett sted.
 XgramWnFace	Ansiktet ditt som emoji
 XgramWnFaceText	Lag klistremerke- og emojipakker av dine egne bilder. For å sende emojier til andre trengs Telegram Premium.
+XgramWnFavoritesText	Hold inne en chat i delingsmenyen for å legge den til. Da kommer den først.
 XgramWnFeed	Feed og Aktivitet i ny drakt
 XgramWnFeedText	Større bilder, album du kan sveipe i, og en farge og en form for det som er nytt.
 XgramWnFinger	Skjulte chatter med fingeravtrykket ditt
@@ -4852,19 +4854,27 @@ XgramWnLive	Innstillinger du kan se
 XgramWnLiveText	Et lite, levende bilde øverst på siden. Trykk på en bryter, så endres det med en gang.
 XgramWnLoading	Former i bevegelse
 XgramWnLoadingText	Lyst og mørkt åpner seg i en form, og en form snurrer mens noe lastes inn.
+XgramWnLockText	Hold inne appikonet og lås med ett trykk. Krever en kode.
 XgramWnMatch	Følg ikonpakken
 XgramWnMatchText	Profilbilder og lasting får samme form som ikonene dine.
 XgramWnMenus	Kortere menyer, slik du vil ha dem
 XgramWnMenusText	Det du bruker mest, er øverst. Hold inne et valg i en åpen meny for å flytte eller skjule det.
+XgramWnMoment	Svar på akkurat det øyeblikket
+XgramWnMomentText	Mens en video eller talemelding spilles, har menyen Svar på 0:34. Trykk på tiden for å spille derfra.
+XgramWnMusicText	Spill dem her, eller åpne appen du liker.
 XgramWnNight	Farger og nattmodus
 XgramWnNightText	Lyst eller mørkt manuelt, etter en tidsplan, ved solnedgang eller med telefonens lyssensor.
-XgramWnNow	Nytt i 0.31.0
+XgramWnNow	Nytt i 0.32.0
+XgramWnOffline	Tale til tekst uten nett
+XgramWnOfflineText	Last ned et språk, så blir talemeldinger til tekst uten internett.
+XgramWnOutlineText	En tynn strek rundt hver melding.
 XgramWnPictures	Bilder i meldingsfeltet
 XgramWnPicturesText	Legg dem til i teksten, se hele meldingen, og send den.
 XgramWnPreviews	Bildeforhåndsvisning
 XgramWnPreviewsText	Chatlisten viser det siste bildet, den siste videoen eller GIF-en.
 XgramWnQuick	Hurtigresultater
 XgramWnQuickText	Skriv =12*7, 100 usd in eur eller time in Tokyo, så har du svaret.
+XgramWnSelMenuText	Velg hva som vises når du merker tekst, og i hvilken rekkefølge.
 XgramWnSettings	En ny innstillingsside
 XgramWnSettingsText	Hurtigbrytere øverst, som liste eller som kort. Hver side vokser ut av kortet sitt.
 XgramWnShapes	Bilder med form
@@ -4881,6 +4891,8 @@ XgramWnTint	Bilder i dine farger
 XgramWnTintText	Profilbilder kan få fargen fra temaet ditt.
 XgramWnTopics	Emner og fellesskap
 XgramWnTopicsText	Velg mange emner samtidig, se emner også i boter, og driv dine egne fellesskap.
+XgramWnUrdu	Urdu med begge alfabeter
+XgramWnUrduText	Skriv urdu med latinske bokstaver og få urdu, eller omvendt.
 XgramWordEmoji	Foreslå emojier for ord
 XgramWordEmojiSub	Et ord som «kjærlighet» på slutten av en kort melding foreslår emojien som passer
 XgramWordFilters	Ordfiltre

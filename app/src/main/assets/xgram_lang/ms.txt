@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Sembang tersembunyi tidak akan muncul dalam widget, dan melihat
 XgramWidgetsSub	Sembang belum dibaca atau disemat pada skrin utama telefon anda
 XgramWnAccounts	Akaun yang bergerak
 XgramWnAccountsText	Foto yang anda ketik membesar menjadi senarai sembangnya.
+XgramWnAiOwnText	Beritahu editor AI apa yang perlu dibuat dengan teks anda, dan simpan untuk lain kali.
 XgramWnAttach	Menu lampiran baharu
 XgramWnAttachText	Leret antara tabnya. Undian dibuat terus di situ, dan senarai semak dengan Telegram Premium.
 XgramWnBefore	Dalam kemas kini sebelum ini
@@ -4822,6 +4823,7 @@ XgramWnEditor	Penyunting foto baharu
 XgramWnEditorText	Pangkas, warna, lukisan, teks, pelekat dan potong latar, semuanya di satu tempat.
 XgramWnFace	Wajah anda sebagai emoji
 XgramWnFaceText	Buat pek pelekat dan emoji daripada gambar anda sendiri. Menghantar emoji kepada orang lain memerlukan Telegram Premium.
+XgramWnFavoritesText	Tahan sembang dalam helaian kongsi untuk menambahnya. Selepas itu ia sentiasa dahulu.
 XgramWnFeed	Suapan dan Aktiviti, rupa baharu
 XgramWnFeedText	Gambar lebih besar, album untuk dileret, serta warna dan bentuk untuk yang baharu.
 XgramWnFinger	Sembang tersembunyi dengan cap jari anda
@@ -4852,19 +4854,27 @@ XgramWnLive	Tetapan yang boleh dilihat
 XgramWnLiveText	Gambar langsung yang kecil di bahagian atas halaman. Tukar suis dan ia berubah terus di situ.
 XgramWnLoading	Bentuk yang bergerak
 XgramWnLoadingText	Cerah dan gelap dibuka dalam satu bentuk, dan satu berputar semasa sesuatu dimuatkan.
+XgramWnLockText	Tahan ikon aplikasi dan kunci dengan satu ketikan. Perlukan kod laluan.
 XgramWnMatch	Padankan dengan pek ikon
 XgramWnMatchText	Foto profil dan pemuatan mengikut bentuk ikon anda.
 XgramWnMenus	Menu lebih pendek, cara anda
 XgramWnMenusText	Yang paling kerap anda gunakan berada di atas. Tahan pilihan dalam menu yang terbuka untuk mengalih atau menyembunyikannya.
+XgramWnMoment	Balas pada saat itu
+XgramWnMomentText	Semasa video atau mesej suara dimainkan, menunya menawarkan Balas pada 0:34. Ketik masanya untuk main dari situ.
+XgramWnMusicText	Mainkan di sini, atau buka aplikasi yang anda suka.
 XgramWnNight	Warna dan mod malam
 XgramWnNightText	Cerah atau gelap secara manual, ikut jadual, waktu matahari terbenam atau penderia cahaya telefon anda.
-XgramWnNow	Baharu dalam 0.31.0
+XgramWnNow	Baharu dalam 0.32.0
+XgramWnOffline	Suara kepada teks, luar talian
+XgramWnOfflineText	Muat turun satu bahasa, dan mesej suara menjadi teks tanpa internet.
+XgramWnOutlineText	Garis halus di sekeliling setiap mesej.
 XgramWnPictures	Gambar dalam kotak mesej
 XgramWnPicturesText	Tambahnya pada teks anda, lihat keseluruhan mesej, kemudian hantar.
 XgramWnPreviews	Pratonton foto
 XgramWnPreviewsText	Senarai sembang menunjukkan foto, video atau GIF terakhir.
 XgramWnQuick	Jawapan pantas
 XgramWnQuickText	Taip =12*7, 100 usd in eur atau time in Tokyo, dan jawapannya ada di situ.
+XgramWnSelMenuText	Pilih apa yang muncul apabila anda memilih teks, dan susunannya.
 XgramWnSettings	Halaman Tetapan baharu
 XgramWnSettingsText	Suis pantas di atas, sebagai senarai atau kad. Setiap halaman membesar daripada kadnya.
 XgramWnShapes	Foto dalam bentuk
@@ -4881,6 +4891,8 @@ XgramWnTint	Foto dalam warna anda
 XgramWnTintText	Foto profil boleh mengikut warna tema anda.
 XgramWnTopics	Topik dan komuniti
 XgramWnTopicsText	Pilih banyak topik sekali gus, lihat topik dalam bot juga, dan urus komuniti anda sendiri.
+XgramWnUrdu	Urdu dalam dua tulisan
+XgramWnUrduText	Taip Urdu dengan huruf Rumi dan dapatkan tulisan Urdu, atau sebaliknya.
 XgramWordEmoji	Cadangkan emoji untuk perkataan
 XgramWordEmojiSub	Perkataan seperti "sayang" di hujung mesej pendek mencadangkan emojinya
 XgramWordFilters	Penapis kata

@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Piilotetut keskustelut eivät koskaan näy widgetissä, eikä w
 XgramWidgetsSub	Lukemattomat tai kiinnitetyt keskustelut puhelimesi aloitusnäytöllä
 XgramWnAccounts	Tilit liikkeessä
 XgramWnAccountsText	Napauttamasi kuva kasvaa tilin keskustelulistaksi.
+XgramWnAiOwnText	Kerro tekoälymuokkaimelle, mitä tekstillesi tehdään, ja säilytä ohje seuraavaan kertaan.
 XgramWnAttach	Uusi liitevalikko
 XgramWnAttachText	Pyyhkäise välilehtien välillä. Kyselyt tehdään suoraan siinä, samoin tarkistuslistat Telegram Premiumilla.
 XgramWnBefore	Aiemmissa päivityksissä
@@ -4822,6 +4823,7 @@ XgramWnEditor	Uusi kuvankäsittely
 XgramWnEditorText	Rajaus, värit, piirtäminen, teksti, tarrat ja irti leikkaaminen yhdessä paikassa.
 XgramWnFace	Kasvosi emojina
 XgramWnFaceText	Tee tarra- ja emojipaketteja omista kuvistasi. Emojien lähettäminen muille vaatii Telegram Premiumin.
+XgramWnFavoritesText	Lisää keskustelu pitämällä sitä painettuna jakovalikossa. Siitä lähtien se on ensimmäisenä.
 XgramWnFeed	Syöte ja Toiminta uudessa asussa
 XgramWnFeedText	Suurempia kuvia, pyyhkäistäviä albumeja sekä väri ja muoto uutuuksille.
 XgramWnFinger	Piilotetut keskustelut sormenjäljellä
@@ -4852,19 +4854,27 @@ XgramWnLive	Asetukset, jotka näet
 XgramWnLiveText	Pieni elävä kuva sivun yläreunassa. Napauta kytkintä, niin kuva muuttuu heti.
 XgramWnLoading	Liikkuvat muodot
 XgramWnLoadingText	Vaalea ja tumma tila avautuvat muodon sisältä, ja yksi pyörii latauksen aikana.
+XgramWnLockText	Pidä sovelluksen kuvaketta painettuna ja lukitse se yhdellä napautuksella. Vaatii pääsykoodin.
 XgramWnMatch	Sovita kuvakepakettiin
 XgramWnMatchText	Profiilikuvat ja lataus saavat kuvakkeidesi muodon.
 XgramWnMenus	Lyhyemmät valikot mieleisiksesi
 XgramWnMenusText	Eniten käyttämäsi ovat ylhäällä. Siirrä tai piilota kohta pitämällä sitä painettuna avoimessa valikossa.
+XgramWnMoment	Vastaa juuri siihen kohtaan
+XgramWnMomentText	Kun video tai ääniviesti soi, sen valikossa on Vastaa kohtaan 0:34. Ajan napautus toistaa siitä eteenpäin.
+XgramWnMusicText	Kuuntele ne täällä tai avaa mieluisesi sovellus.
 XgramWnNight	Värit ja yötila
 XgramWnNightText	Vaalea tai tumma käsin, aikataululla, auringonlaskun mukaan tai puhelimesi valoanturilla.
-XgramWnNow	Uutta versiossa 0.31.0
+XgramWnNow	Uutta versiossa 0.32.0
+XgramWnOffline	Puhe tekstiksi ilman nettiä
+XgramWnOfflineText	Lataa kieli, niin ääniviestit muuttuvat tekstiksi ilman internetiä.
+XgramWnOutlineText	Ohut viiva jokaisen viestin ympärillä.
 XgramWnPictures	Kuvat viestikentässä
 XgramWnPicturesText	Lisää ne tekstiisi, katso koko viesti ja lähetä se sitten.
 XgramWnPreviews	Kuvien esikatselut
 XgramWnPreviewsText	Keskustelulista näyttää viimeisimmän kuvan, videon tai GIF-kuvan.
 XgramWnQuick	Pikatulokset
 XgramWnQuickText	Kirjoita =12*7, 100 usd in eur tai time in Tokyo, ja vastaus on siinä.
+XgramWnSelMenuText	Valitse, mitä tekstiä valittaessa näkyy ja missä järjestyksessä.
 XgramWnSettings	Uusi Asetukset-sivu
 XgramWnSettingsText	Pikakytkimet ylhäällä, luettelona tai kortteina. Jokainen sivu kasvaa omasta kortistaan.
 XgramWnShapes	Muotoillut kuvat
@@ -4881,6 +4891,8 @@ XgramWnTint	Kuvat sinun väreissäsi
 XgramWnTintText	Profiilikuvat voivat saada teemasi värin.
 XgramWnTopics	Aiheet ja yhteisöt
 XgramWnTopicsText	Valitse monta aihetta kerralla, näe aiheet myös boteissa ja pyöritä omia yhteisöjä.
+XgramWnUrdu	Urdu molemmilla kirjaimilla
+XgramWnUrduText	Kirjoita urdua latinalaisin kirjaimin ja saat urdua, tai toisin päin.
 XgramWordEmoji	Ehdota emojeja sanoille
 XgramWordEmojiSub	Lyhyen viestin lopussa oleva sana, kuten ”rakkaus”, saa emojiehdotuksen
 XgramWordFilters	Sanasuodattimet

@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What's new (Settings, About): com.fahadali.xgram.guide.XgramWhatsNew. A Stable's list: what was new goes down to the updates before. -->
 <resources>
-  <string name="XgramWnNow">New in 0.31.0</string>
+  <string name="XgramWnNow">New in 0.32.0</string>
+  <string name="XgramWnMoment">Reply at that moment</string>
+  <string name="XgramWnMomentText">While a video or voice message plays, its menu offers Reply at 0:34. A tap on the time plays from there.</string>
+  <string name="XgramWnFavoritesText">Hold a chat in the share sheet to add it. From then on it comes first.</string>
+  <string name="XgramWnOffline">Voice to text, offline</string>
+  <string name="XgramWnOfflineText">Download a language, and voice messages become text without internet.</string>
+  <string name="XgramWnSelMenuText">Choose what shows when you select text, and in what order.</string>
+  <string name="XgramWnUrdu">Urdu in both letters</string>
+  <string name="XgramWnUrduText">Type Roman Urdu and get Urdu, or the other way round.</string>
+  <string name="XgramWnAiOwnText">Tell the AI editor what to do with your text, and keep it for next time.</string>
+  <string name="XgramWnMusicText">Play them here, or open the app you like.</string>
+  <string name="XgramWnLockText">Hold the app’s icon and lock it with one tap. Needs a passcode.</string>
+  <string name="XgramWnOutlineText">A thin line around every message.</string>
   <string name="XgramWnLive">Settings you can see</string>
   <string name="XgramWnLiveText">A small live picture on top of the page. Flip a switch and it changes right there.</string>
   <string name="XgramWnGestures">Gestures to try out</string>

@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Skryté chaty sa vo widgete nikdy neukážu a pohľad naň nič
 XgramWidgetsSub	Neprečítané alebo pripnuté chaty na ploche telefónu
 XgramWnAccounts	Účty v pohybe
 XgramWnAccountsText	Fotka, na ktorú klepnete, sa rozrastie do zoznamu chatov daného účtu.
+XgramWnAiOwnText	Povedzte editoru s AI, čo má s textom urobiť, a uložte si to na nabudúce.
 XgramWnAttach	Nové menu príloh
 XgramWnAttachText	Medzi jeho kartami prechádzajte potiahnutím. Ankety vytvoríte priamo tam, s Telegram Premium aj zoznamy úloh.
 XgramWnBefore	V predchádzajúcich aktualizáciách
@@ -4822,6 +4823,7 @@ XgramWnEditor	Nový editor fotiek
 XgramWnEditorText	Orezanie, farby, kreslenie, text, nálepky a vystrihnutie, všetko na jednom mieste.
 XgramWnFace	Vaša tvár ako emoji
 XgramWnFaceText	Vytvorte balíky nálepiek a emoji z vlastných obrázkov. Posielanie emoji ostatným vyžaduje Telegram Premium.
+XgramWnFavoritesText	Podržte chat v paneli zdieľania a pridáte ho. Odvtedy je prvý.
 XgramWnFeed	Novinky a Aktivita v novom šate
 XgramWnFeedText	Väčšie obrázky, albumy na listovanie a farba a tvar pre to, čo je nové.
 XgramWnFinger	Skryté chaty s odtlačkom prsta
@@ -4852,19 +4854,27 @@ XgramWnLive	Nastavenia, ktoré vidíte
 XgramWnLiveText	Malý živý obrázok v hornej časti stránky. Prepnite prepínač a hneď sa zmení.
 XgramWnLoading	Tvary v pohybe
 XgramWnLoadingText	Svetlý a tmavý režim sa otvoria v tvare a ďalší sa točí, kým sa niečo načítava.
+XgramWnLockText	Podržte ikonu aplikácie a zamknite ju jedným ťuknutím. Vyžaduje kód.
 XgramWnMatch	Prispôsobiť balíku ikon
 XgramWnMatchText	Profilové fotky a načítavanie prevezmú tvar vašich ikon.
 XgramWnMenus	Kratšie menu podľa vás
 XgramWnMenusText	Čo používate najčastejšie, je hore. Podržte možnosť v otvorenom menu, ak ju chcete presunúť alebo skryť.
+XgramWnMoment	Odpoveď na daný okamih
+XgramWnMomentText	Kým sa prehráva video alebo hlasová správa, ich ponuka má Odpovedať na 0:34. Ťuknutie na čas prehrá od toho miesta.
+XgramWnMusicText	Prehrajte ich tu alebo otvorte aplikáciu, ktorú máte radi.
 XgramWnNight	Farby a nočný režim
 XgramWnNightText	Svetlý alebo tmavý ručne, podľa času, pri západe slnka alebo podľa svetelného senzora telefónu.
-XgramWnNow	Nové vo verzii 0.31.0
+XgramWnNow	Nové vo verzii 0.32.0
+XgramWnOffline	Hlas na text offline
+XgramWnOfflineText	Stiahnite si jazyk a hlasové správy sa zmenia na text bez internetu.
+XgramWnOutlineText	Tenká čiara okolo každej správy.
 XgramWnPictures	Obrázky v poli správy
 XgramWnPicturesText	Pridajte ich k textu, pozrite si celú správu a potom ju odošlite.
 XgramWnPreviews	Náhľady fotiek
 XgramWnPreviewsText	Zoznam chatov ukazuje poslednú fotku, video alebo GIF.
 XgramWnQuick	Rýchle výsledky
 XgramWnQuickText	Napíšte =12*7, 100 usd in eur alebo time in Tokyo a výsledok je tu.
+XgramWnSelMenuText	Vyberte, čo sa zobrazí pri výbere textu a v akom poradí.
 XgramWnSettings	Nová stránka nastavení
 XgramWnSettingsText	Rýchle prepínače hore, ako zoznam alebo ako karty. Každá stránka vyrastie zo svojej karty.
 XgramWnShapes	Fotky v tvaroch
@@ -4881,6 +4891,8 @@ XgramWnTint	Fotky vo vašich farbách
 XgramWnTintText	Profilové fotky môžu prevziať farbu motívu.
 XgramWnTopics	Témy a komunity
 XgramWnTopicsText	Vyberte naraz viac tém, pozrite si témy aj v botoch a veďte vlastné komunity.
+XgramWnUrdu	Urdčina oboma písmami
+XgramWnUrduText	Píšte po urdsky latinkou a dostanete urdské písmo, alebo naopak.
 XgramWordEmoji	Navrhovať emoji k slovám
 XgramWordEmojiSub	Pri slove ako „láska“ na konci krátkej správy sa ponúkne jeho emoji
 XgramWordFilters	Filtre slov

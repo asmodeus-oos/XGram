@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	隐藏的聊天绝不会出现在小组件中，查看小组件
 XgramWidgetsSub	在手机主屏幕上显示未读或置顶聊天
 XgramWnAccounts	灵动的账号切换
 XgramWnAccountsText	您点按的头像会展开为其聊天列表。
+XgramWnAiOwnText	告诉 AI 编辑器如何处理你的文字，并保存下来供下次使用。
 XgramWnAttach	全新的附件菜单
 XgramWnAttachText	在标签页之间滑动切换。投票可直接在其中创建，拥有 Telegram Premium 还可创建清单。
 XgramWnBefore	以往更新
@@ -4822,6 +4823,7 @@ XgramWnEditor	全新的照片编辑器
 XgramWnEditorText	裁剪、调色、涂鸦、文字、贴纸和抠图，全在一处。
 XgramWnFace	把自己的脸变成表情
 XgramWnFaceText	用自己的图片制作贴纸包和表情包。向他人发送自定义表情需要 Telegram Premium。
+XgramWnFavoritesText	在分享面板中长按聊天即可添加，之后它总排在最前面。
 XgramWnFeed	重新设计的信息流和互动
 XgramWnFeedText	更大的图片、可滑动的相册，新内容用颜色和形状标示。
 XgramWnFinger	用指纹打开隐藏的聊天
@@ -4852,19 +4854,27 @@ XgramWnLive	看得见的设置
 XgramWnLiveText	页面顶部有一个实时小预览。拨动开关，效果立刻呈现。
 XgramWnLoading	会动的形状
 XgramWnLoadingText	切换浅色和深色时以形状展开，加载时也有形状在转动。
+XgramWnLockText	长按应用图标，点一下即可锁定。需要设置密码。
 XgramWnMatch	与图标包保持一致
 XgramWnMatchText	头像和加载动画会采用您图标的形状。
 XgramWnMenus	更精简的菜单，随您定制
 XgramWnMenusText	最常用的在顶部。在打开的菜单中长按选项，即可移动或隐藏。
+XgramWnMoment	回复那一刻
+XgramWnMomentText	播放视频或语音消息时，菜单中会出现“回复 0:34 处”。点按时间即可从那里开始播放。
+XgramWnMusicText	在这里播放，或打开你喜欢的应用。
 XgramWnNight	颜色和夜间模式
 XgramWnNightText	浅色或深色可以手动选择，也可以按时间表、日落时间或手机的光线传感器切换。
-XgramWnNow	0.31.0 新功能
+XgramWnNow	0.32.0 新功能
+XgramWnOffline	离线语音转文字
+XgramWnOfflineText	下载一种语言，无需联网即可将语音消息转成文字。
+XgramWnOutlineText	每条消息周围的一条细线。
 XgramWnPictures	输入框中的图片
 XgramWnPicturesText	将图片加入文字，看到完整消息后再发送。
 XgramWnPreviews	图片预览
 XgramWnPreviewsText	聊天列表会显示最近的照片、视频或 GIF。
 XgramWnQuick	即时结果
 XgramWnQuickText	输入 =12*7、100 usd in eur 或 time in Tokyo，答案立刻出现。
+XgramWnSelMenuText	选择选中文本时显示哪些选项，以及它们的顺序。
 XgramWnSettings	全新的设置页面
 XgramWnSettingsText	顶部有快捷开关，可显示为列表或卡片。每个页面都从其卡片中展开。
 XgramWnShapes	各种形状的头像
@@ -4881,6 +4891,8 @@ XgramWnTint	头像融入您的配色
 XgramWnTintText	头像可以染上您主题的颜色。
 XgramWnTopics	话题和社群
 XgramWnTopicsText	一次选择多个话题，在机器人中也能查看话题，还可以管理自己的社群。
+XgramWnUrdu	两种文字的乌尔都语
+XgramWnUrduText	输入罗马字乌尔都语即可得到乌尔都文，反过来也可以。
 XgramWordEmoji	根据文字推荐表情
 XgramWordEmojiSub	短消息末尾出现“爱”这样的词时，推荐对应的表情
 XgramWordFilters	关键词过滤器

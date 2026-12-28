@@ -94,7 +94,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_link_24, R.string.XgramAllPrivacy12, R.string.XgramAllPrivacy12Text, "ui/cleanLinks"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllPrivacy13, R.string.XgramAllPrivacy13Text, "privacy/allowScreenshots"),
       Feature(R.drawable.baseline_file_download_24, R.string.XgramAllPrivacy14, R.string.XgramAllPrivacy14Text, "privacy/allowSaving"),
-      Feature(R.drawable.baseline_security_24, R.string.XgramAllPrivacy15, R.string.XgramAllPrivacy15Text, "privacy/contentCapture")
+      Feature(R.drawable.baseline_security_24, R.string.XgramAllPrivacy15, R.string.XgramAllPrivacy15Text, "privacy/contentCapture"),
+      Feature(R.drawable.baseline_lock_24, R.string.XgramLockShortcut, R.string.XgramWnLockText, "privacy/passcode")
     )),
     Group("lost", R.drawable.baseline_history_24, R.string.XgramAllLost, XgramShapes.FLOWER, listOf(
       Feature(R.drawable.baseline_delete_24, R.string.XgramAllLost1, R.string.XgramAllLost1Text, "HistorySaveDeleted"),
@@ -114,6 +115,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_schedule_24, R.string.XgramAllWrite3, R.string.XgramAllWrite3Text),
       Feature(R.drawable.baseline_repeat_24, R.string.XgramAllWrite4, R.string.XgramAllWrite4Text),
       Feature(R.drawable.baseline_auto_awesome_24, R.string.XgramAllWrite5, R.string.XgramAllWrite5Text, "AiTools"),
+      Feature(R.drawable.baseline_auto_awesome_24, R.string.XgramAiOwn, R.string.XgramWnAiOwnText, "AiTools"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramAllWrite6, R.string.XgramAllWrite6Text),
       Feature(R.drawable.baseline_mic_24, R.string.XgramAllWrite7, R.string.XgramAllWrite7Text, "TapToRecord"),
       Feature(R.drawable.baseline_music_note_24, R.string.XgramAllWrite8, R.string.XgramAllWrite8Text),
@@ -122,6 +124,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_code_24, R.string.XgramAllWrite11, R.string.XgramAllWrite11Text),
       Feature(R.drawable.baseline_emoticon_outline_24, R.string.XgramAllWrite12, R.string.XgramAllWrite12Text, "WordEmoji"),
       Feature(R.drawable.baseline_tune_24, R.string.XgramAllWrite13, R.string.XgramAllWrite13Text, "InputButtons"),
+      Feature(R.drawable.baseline_chat_bubble_24, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub, "FloatingBox"),
+      Feature(R.drawable.baseline_keyboard_24, R.string.XgramWnUrdu, R.string.XgramWnUrduText, "UrduToUrdu,InputButtons"),
       Feature(R.drawable.baseline_link_24, R.string.XgramAllWrite14, R.string.XgramAllWrite14Text, "ui/fixLinkPreviews"),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllWrite15, R.string.XgramAllWrite15Text),
       Feature(R.drawable.baseline_reply_24, R.string.XgramAllWrite16, R.string.XgramAllWrite16Text)
@@ -131,9 +135,12 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllMessages2, R.string.XgramAllMessages2Text, "MessageMenu"),
       Feature(R.drawable.baseline_more_horiz_24, R.string.XgramAllMessages3, R.string.XgramAllMessages3Text, "ShortMenus"),
       Feature(R.drawable.baseline_share_24, R.string.XgramAllMessages4, R.string.XgramAllMessages4Text),
+      Feature(R.drawable.baseline_star_24, R.string.XgramFavoriteChats, R.string.XgramWnFavoritesText, "FavoriteChats"),
       Feature(R.drawable.baseline_reply_24, R.string.XgramAllMessages5, R.string.XgramAllMessages5Text, "SwipeLeft"),
       Feature(R.drawable.baseline_favorite_24, R.string.XgramAllMessages6, R.string.XgramAllMessages6Text, "DoubleTapReaction"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllMessages7, R.string.XgramAllMessages7Text, "TextSelectDrag"),
+      Feature(R.drawable.baseline_format_text_24, R.string.XgramSelMenu, R.string.XgramWnSelMenuText, "SelectionMenu"),
+      Feature(R.drawable.baseline_schedule_24, R.string.XgramWnMoment, R.string.XgramWnMomentText),
       Feature(R.drawable.baseline_replay_24, R.string.XgramAllMessages8, R.string.XgramAllMessages8Text, "MessageMenu"),
       Feature(R.drawable.baseline_info_24, R.string.XgramAllMessages9, R.string.XgramAllMessages9Text, "TapTimeDetails"),
       Feature(R.drawable.baseline_access_time_24, R.string.XgramAllMessages10, R.string.XgramAllMessages10Text, "x:look/seconds,ShowSeconds"),
@@ -155,7 +162,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_gesture_24, R.string.XgramAllChats10, R.string.XgramAllChats10Text, "x:navbar/glide", expressiveOnly = true),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllChats11, R.string.XgramAllChats11Text, "x:navbar/accountSwipe", expressiveOnly = true),
       Feature(R.drawable.xgram_menu_24, R.string.XgramAllChats12, R.string.XgramAllChats12Text, "SideMenu"),
-      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text)
+      Feature(R.drawable.baseline_person_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text),
+      Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets")
     )),
     Group("groups", R.drawable.baseline_forum_24, R.string.XgramAllGroups, XgramShapes.COOKIE_7, listOf(
       Feature(R.drawable.baseline_forum_24, R.string.XgramAllGroups1, R.string.XgramAllGroups1Text),
@@ -181,6 +189,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_image_24, R.string.XgramAllMedia8, R.string.XgramAllMedia8Text),
       Feature(R.drawable.baseline_grid_view_24, R.string.XgramAllMedia9, R.string.XgramAllMedia9Text),
       Feature(R.drawable.baseline_search_24, R.string.XgramAllMedia10, R.string.XgramAllMedia10Text),
+      Feature(R.drawable.baseline_search_24, R.string.XgramPictureText, R.string.XgramPictureTextSub, "ui/pictureText"),
       Feature(R.drawable.baseline_videocam_24, R.string.XgramAllMedia11, R.string.XgramAllMedia11Text, "ui/inlineVideo"),
       Feature(R.drawable.baseline_insert_drive_file_24, R.string.XgramAllMedia12, R.string.XgramAllMedia12Text),
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllMedia13, R.string.XgramAllMedia13Text, "AttachTabs")
@@ -199,9 +208,15 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_music_note_24, R.string.XgramAllSound1, R.string.XgramAllSound1Text, "ui/playerLyrics"),
       Feature(R.drawable.baseline_translate_24, R.string.XgramAllSound2, R.string.XgramAllSound2Text),
       Feature(R.drawable.baseline_mic_24, R.string.XgramAllSound3, R.string.XgramAllSound3Text, "Speech"),
+      Feature(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllSound4, R.string.XgramAllSound4Text, "LiveCaptions"),
       Feature(R.drawable.baseline_music_note_24, R.string.XgramAllSound5, R.string.XgramAllSound5Text),
-      Feature(R.drawable.baseline_file_download_24, R.string.XgramAllSound6, R.string.XgramAllSound6Text)
+      Feature(R.drawable.baseline_file_download_24, R.string.XgramAllSound6, R.string.XgramAllSound6Text),
+      Feature(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub, "ui/readAloud"),
+      Feature(R.drawable.baseline_music_note_24, R.string.XgramSkipSilence, R.string.XgramSkipSilenceSub, "ui/skipSilence"),
+      Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq"),
+      Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter"),
+      Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks")
     )),
     Group("drive", R.drawable.baseline_cloud_24, R.string.XgramAllDrive, XgramShapes.PUFFY, listOf(
       Feature(R.drawable.baseline_cloud_24, R.string.XgramAllDrive1, R.string.XgramAllDrive1Text, "@XDRIVE"),
@@ -214,12 +229,14 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_translate_24, R.string.XgramAllLanguage1, R.string.XgramAllLanguage1Text, "TrAutoAll"),
       Feature(R.drawable.baseline_translate_24, R.string.XgramAllLanguage2, R.string.XgramAllLanguage2Text, "TrProvider"),
       Feature(R.drawable.baseline_block_24, R.string.XgramAllLanguage3, R.string.XgramAllLanguage3Text, "TrDoNotTranslate"),
-      Feature(R.drawable.baseline_chat_bubble_24, R.string.XgramAllLanguage4, R.string.XgramAllLanguage4Text, "TrStyle")
+      Feature(R.drawable.baseline_chat_bubble_24, R.string.XgramAllLanguage4, R.string.XgramAllLanguage4Text, "TrStyle"),
+      Feature(R.drawable.baseline_translate_24, R.string.XgramTrList, R.string.XgramTrListSub, "TrList")
     )),
     Group("look", R.drawable.baseline_palette_24, R.string.XgramAllLook, XgramShapes.SOFT_BURST, listOf(
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook1, R.string.XgramAllLook1Text, "ColorSource", expressiveOnly = true),
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook2, R.string.XgramAllLook2Text, "MaterialYou,ColorSource"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllLook3, R.string.XgramAllLook3Text, "x:look/wallpaper"),
+      Feature(R.drawable.baseline_palette_24, R.string.XgramBubbleOutline, R.string.XgramWnOutlineText, "x:look/bubbleOutline"),
       Feature(R.drawable.baseline_layers_24, R.string.XgramAllLook4, R.string.XgramAllLook4Text, "FrostedBars", expressiveOnly = true),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "x:look/avatarShape,AvatarCorners"),
       Feature(R.drawable.baseline_palette_24, R.string.XgramWnTint, R.string.XgramWnTintText, "x:look/avatarTint", expressiveOnly = true),

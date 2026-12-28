@@ -47,6 +47,26 @@ public final class XgramWhatsNew {
   }
 
   private static final Entry[] NOW = {
+    new Entry(R.drawable.baseline_chat_bubble_24, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub, "FloatingBox", false),
+    new Entry(R.drawable.baseline_star_24, R.string.XgramFavoriteChats, R.string.XgramWnFavoritesText, "FavoriteChats", false),
+    new Entry(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq", false),
+    new Entry(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter", false),
+    new Entry(R.drawable.baseline_schedule_24, R.string.XgramWnMoment, R.string.XgramWnMomentText, null, false),
+    new Entry(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub, "ui/readAloud", false),
+    new Entry(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech", false),
+    new Entry(R.drawable.baseline_music_note_24, R.string.XgramSkipSilence, R.string.XgramSkipSilenceSub, "ui/skipSilence", false),
+    new Entry(R.drawable.baseline_search_24, R.string.XgramPictureText, R.string.XgramPictureTextSub, "ui/pictureText", false),
+    new Entry(R.drawable.baseline_format_text_24, R.string.XgramSelMenu, R.string.XgramWnSelMenuText, "SelectionMenu", false),
+    new Entry(R.drawable.baseline_auto_awesome_24, R.string.XgramAiOwn, R.string.XgramWnAiOwnText, "AiTools", false),
+    new Entry(R.drawable.baseline_translate_24, R.string.XgramTrList, R.string.XgramTrListSub, "TrList", false),
+    new Entry(R.drawable.baseline_keyboard_24, R.string.XgramWnUrdu, R.string.XgramWnUrduText, "UrduToUrdu,InputButtons", false),
+    new Entry(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets", false),
+    new Entry(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks", false),
+    new Entry(R.drawable.baseline_lock_24, R.string.XgramLockShortcut, R.string.XgramWnLockText, "privacy/passcode", false),
+    new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleOutline, R.string.XgramWnOutlineText, "x:look/bubbleOutline", false)
+  };
+
+  private static final Entry[] BEFORE = {
     new Entry(R.drawable.baseline_visibility_24, R.string.XgramWnLive, R.string.XgramWnLiveText, "ChatListView", true),
     new Entry(R.drawable.baseline_gesture_24, R.string.XgramWnGestures, R.string.XgramWnGesturesText, "SwipeLeft", true),
     new Entry(R.drawable.baseline_ghost_24, R.string.XgramWnGhost, R.string.XgramWnGhostText, "GhostMode", true),
@@ -58,10 +78,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_eye_off_24, R.string.XgramWnFinger, R.string.XgramWnFingerText, "privacy/hiddenChatsFinger", false),
     new Entry(R.drawable.baseline_layers_24, R.string.XgramWnGlass, R.string.XgramWnGlassText, "FrostedBars", true),
     new Entry(R.drawable.baseline_translate_24, R.string.XgramWnLanguages, R.string.XgramWnLanguagesText, null, false),
-    new Entry(R.drawable.baseline_favorite_24, R.string.XgramWnSupport, R.string.XgramWnSupportText, "@SUPPORT", false)
-  };
-
-  private static final Entry[] BEFORE = {
+    new Entry(R.drawable.baseline_favorite_24, R.string.XgramWnSupport, R.string.XgramWnSupportText, "@SUPPORT", false),
     new Entry(R.drawable.baseline_settings_24, R.string.XgramWnSettings, R.string.XgramWnSettingsText, "SettingsHome", true),
     new Entry(R.drawable.baseline_image_24, R.string.XgramWnChatStyle, R.string.XgramWnChatStyleText, "x:look/wallpaper", false),
     new Entry(R.drawable.baseline_edit_24, R.string.XgramWnEditor, R.string.XgramWnEditorText, null, true),

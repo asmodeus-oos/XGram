@@ -9484,6 +9484,7 @@ XgramWidgetsInfo	پوشیدہ چیٹس ویجٹ میں کبھی نظر نہیں 
 XgramWidgetsSub	فون کی ہوم اسکرین پر بغیر پڑھی یا پن کی گئی چیٹس
 XgramWnAccounts	حرکت کرتے اکاؤنٹس
 XgramWnAccountsText	جس فوٹو پر آپ ٹیپ کریں وہ پھیل کر اپنی چیٹ لسٹ بن جاتی ہے۔
+XgramWnAiOwnText	اے آئی ایڈیٹر کو بتائیں کہ آپ کے ٹیکسٹ کا کیا کرے، اور اسے اگلی بار کے لیے محفوظ رکھیں۔
 XgramWnAttach	نیا اٹیچ مینیو
 XgramWnAttachText	اس کے ٹیبز سوائپ سے بدلیں۔ پولز وہیں بنتے ہیں، اور Telegram Premium کے ساتھ چیک لسٹس بھی۔
 XgramWnBefore	پچھلی اپ ڈیٹس میں
@@ -9493,6 +9494,7 @@ XgramWnEditor	نیا فوٹو ایڈیٹر
 XgramWnEditorText	کراپ، رنگ، ڈرائنگ، ٹیکسٹ، اسٹیکرز اور کٹ آؤٹ، سب ایک ہی جگہ۔
 XgramWnFace	آپ کا چہرہ، ایک ایموجی
 XgramWnFaceText	اپنی تصویروں سے اسٹیکر اور ایموجی پیک بنائیں۔ دوسروں کو ایموجی بھیجنے کے لیے Telegram Premium چاہیے۔
+XgramWnFavoritesText	شامل کرنے کے لیے شیئر شیٹ میں چیٹ کو دبا کر رکھیں۔ پھر وہ ہمیشہ سب سے پہلے آتی ہے۔
 XgramWnFeed	فیڈ اور سرگرمی، نئے انداز میں
 XgramWnFeedText	بڑی تصویریں، سوائپ والے البم، اور نئی چیزوں کا اپنا رنگ اور شکل۔
 XgramWnFinger	پوشیدہ چیٹس آپ کے فنگر پرنٹ سے
@@ -9523,19 +9525,27 @@ XgramWnLive	سیٹنگز جو نظر آئیں
 XgramWnLiveText	صفحے کے اوپر ایک چھوٹی لائیو تصویر۔ سوئچ بدلیں، وہ وہیں بدل جاتی ہے۔
 XgramWnLoading	حرکت کرتی شکلیں
 XgramWnLoadingText	لائٹ اور ڈارک ایک شکل میں سے کھلتے ہیں، اور لوڈنگ کے وقت ایک شکل گھومتی ہے۔
+XgramWnLockText	ایپ کا آئیکن دبا کر رکھیں اور ایک ٹیپ سے لاک کریں۔ پاس کوڈ ضروری ہے۔
 XgramWnMatch	آئیکن پیک سے میل کھائے
 XgramWnMatchText	پروفائل فوٹوز اور لوڈنگ آپ کے آئیکنز کی شکل لے لیتے ہیں۔
 XgramWnMenus	مختصر مینیوز، آپ کی مرضی کے
 XgramWnMenusText	جو آپ زیادہ استعمال کرتے ہیں وہ سب سے اوپر ہے۔ آپشن کی جگہ بدلنے یا اسے چھپانے کے لیے کھلے مینیو میں اسے دبا کر رکھیں۔
+XgramWnMoment	عین اُسی لمحے پر جواب
+XgramWnMomentText	ویڈیو یا صوتی پیغام چلتے وقت اس کے مینیو میں ”0:34 پر جواب دیں“ آتا ہے۔ وقت پر ٹیپ کریں تو وہیں سے چلتا ہے۔
+XgramWnMusicText	انہیں یہیں چلائیں، یا اپنی پسند کی ایپ کھولیں۔
 XgramWnNight	رنگ اور نائٹ موڈ
 XgramWnNightText	لائٹ یا ڈارک: اپنے ہاتھ سے، شیڈول پر، سورج ڈوبنے پر یا فون کے لائٹ سینسر سے۔
-XgramWnNow	0.31.0 میں نیا
+XgramWnNow	0.32.0 میں نیا
+XgramWnOffline	آواز سے ٹیکسٹ، آف لائن
+XgramWnOfflineText	کوئی زبان ڈاؤن لوڈ کریں، اور صوتی پیغامات انٹرنیٹ کے بغیر ٹیکسٹ بن جاتے ہیں۔
+XgramWnOutlineText	ہر پیغام کے گرد ایک باریک لکیر۔
 XgramWnPictures	پیغام کے خانے میں تصویریں
 XgramWnPicturesText	انہیں اپنے ٹیکسٹ میں لگائیں، پورا پیغام دیکھیں، پھر بھیجیں۔
 XgramWnPreviews	تصویروں کے پریویو
 XgramWnPreviewsText	چیٹ لسٹ میں آخری تصویر، ویڈیو یا GIF دکھتی ہے۔
 XgramWnQuick	فوری نتائج
 XgramWnQuickText	لکھیں ‎=12*7، ‎100 usd in eur یا time in Tokyo، اور جواب حاضر ہے۔
+XgramWnSelMenuText	چنیں کہ ٹیکسٹ منتخب کرنے پر کیا آئے، اور کس ترتیب میں۔
 XgramWnSettings	سیٹنگز کا نیا صفحہ
 XgramWnSettingsText	اوپر فوری سوئچز، لسٹ یا کارڈز کی شکل میں۔ ہر صفحہ اپنے کارڈ میں سے کھلتا ہے۔
 XgramWnShapes	شکل والی فوٹوز
@@ -9552,6 +9562,8 @@ XgramWnTint	فوٹوز آپ کے رنگوں میں
 XgramWnTintText	پروفائل فوٹوز آپ کی تھیم کا رنگ لے سکتی ہیں۔
 XgramWnTopics	ٹاپکس اور کمیونٹیز
 XgramWnTopicsText	ایک ساتھ کئی ٹاپکس چنیں، بوٹس میں بھی ٹاپکس دیکھیں، اور اپنی کمیونٹیز چلائیں۔
+XgramWnUrdu	اردو دونوں رسم الخط میں
+XgramWnUrduText	رومن اردو لکھیں اور اردو پائیں، یا اس کے برعکس۔
 XgramWordEmoji	الفاظ کے لیے ایموجی تجویز کریں
 XgramWordEmojiSub	چھوٹے پیغام کے آخر میں “پیار” جیسا لفظ اپنا ایموجی تجویز کرتا ہے
 XgramWordFilters	الفاظ کے فلٹرز

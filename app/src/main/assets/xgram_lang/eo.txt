@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Kaŝitaj babilejoj neniam aperas en fenestraĵo, kaj rigardi ĝ
 XgramWidgetsSub	Nelegitaj aŭ alpinglitaj babilejoj sur la hejmekrano de via telefono
 XgramWnAccounts	Kontoj en movo
 XgramWnAccountsText	La bildo, kiun vi tuŝas, kreskas al sia listo de babilejoj.
+XgramWnAiOwnText	Diru al la AI-redaktilo, kion fari pri via teksto, kaj konservu tion por la venonta fojo.
 XgramWnAttach	Nova alkroĉa menuo
 XgramWnAttachText	Ŝovu inter ĝiaj langetoj. Enketojn vi faras tuj tie, kaj tasklistojn kun Telegram Premium.
 XgramWnBefore	En la antaŭaj ĝisdatigoj
@@ -4822,6 +4823,7 @@ XgramWnEditor	Nova fotoredaktilo
 XgramWnEditorText	Stucado, koloroj, desegnado, teksto, glumarkoj kaj eltondado, ĉio en unu loko.
 XgramWnFace	Via vizaĝo kiel emoĝio
 XgramWnFaceText	Faru glumarkarojn kaj emoĝiarojn el viaj propraj bildoj. Sendi emoĝiojn al aliaj bezonas Telegram Premium.
+XgramWnFavoritesText	Longe premu babilon en la kunhaviga panelo por aldoni ĝin. De tiam ĝi venas unue.
 XgramWnFeed	Fluo kaj Aktiveco, redesegnitaj
 XgramWnFeedText	Pli grandaj bildoj, ŝoveblaj albumoj, kaj koloro kaj formo por tio, kio novas.
 XgramWnFinger	Kaŝitaj babilejoj per via fingrospuro
@@ -4852,19 +4854,27 @@ XgramWnLive	Agordoj, kiujn vi povas vidi
 XgramWnLiveText	Malgranda viva bildo supre en la paĝo. Uzu ŝaltilon, kaj ĝi ŝanĝiĝas tuj tie.
 XgramWnLoading	Formoj, kiuj moviĝas
 XgramWnLoadingText	Hela kaj malhela malfermiĝas en formo, kaj unu turniĝas, dum io ŝargiĝas.
+XgramWnLockText	Longe premu la bildsimbolon de la aplikaĵo kaj ŝlosu ĝin per unu tuŝo. Necesas paskodo.
 XgramWnMatch	Kongruigi kun la ikonaro
 XgramWnMatchText	Profilbildoj kaj ŝargado prenas la formon de viaj ikonoj.
 XgramWnMenus	Pli mallongaj menuoj, laŭ via plaĉo
 XgramWnMenusText	Kion vi plej uzas, tio estas supre. Longe premu opcion en malfermita menuo por movi aŭ kaŝi ĝin.
+XgramWnMoment	Respondi al tiu momento
+XgramWnMomentText	Dum filmeto aŭ voĉmesaĝo ludas, ĝia menuo proponas «Respondi al 0:34». Tuŝo de la tempo ludas de tie.
+XgramWnMusicText	Ludu ilin ĉi tie, aŭ malfermu la aplikaĵon, kiun vi ŝatas.
 XgramWnNight	Koloroj kaj nokta reĝimo
 XgramWnNightText	Hela aŭ malhela permane, laŭ horaro, ĉe sunsubiro aŭ laŭ la lumsensilo de via telefono.
-XgramWnNow	Kio novas en 0.31.0
+XgramWnNow	Kio novas en 0.32.0
+XgramWnOffline	Voĉo al teksto, senkonekte
+XgramWnOfflineText	Elŝutu lingvon, kaj voĉmesaĝoj fariĝas teksto sen interreto.
+XgramWnOutlineText	Maldika linio ĉirkaŭ ĉiu mesaĝo.
 XgramWnPictures	Bildoj en la mesaĝkampo
 XgramWnPicturesText	Aldonu ilin al via teksto, vidu la tutan mesaĝon, poste sendu ĝin.
 XgramWnPreviews	Fotaj antaŭrigardoj
 XgramWnPreviewsText	La listo de babilejoj montras la lastan foton, videon aŭ GIF-on.
 XgramWnQuick	Rapidaj rezultoj
 XgramWnQuickText	Tajpu =12*7, 100 usd in eur aŭ time in Tokyo, kaj la respondo estas tie.
+XgramWnSelMenuText	Elektu, kio aperas, kiam vi elektas tekston, kaj en kiu ordo.
 XgramWnSettings	Nova paĝo de Agordoj
 XgramWnSettingsText	Rapidaj ŝaltiloj supre, kiel listo aŭ kiel kartoj. Ĉiu paĝo kreskas el sia karto.
 XgramWnShapes	Bildoj en formo
@@ -4881,6 +4891,8 @@ XgramWnTint	Bildoj en viaj koloroj
 XgramWnTintText	Profilbildoj povas preni la koloron de via etoso.
 XgramWnTopics	Temoj kaj komunumoj
 XgramWnTopicsText	Elektu multajn temojn samtempe, vidu temojn ankaŭ en robotoj, kaj mastrumu proprajn komunumojn.
+XgramWnUrdu	Urduo en ambaŭ skriboj
+XgramWnUrduText	Tajpu la urduan per latinaj literoj kaj ricevu urduan skribon, aŭ inverse.
 XgramWordEmoji	Proponi emoĝiojn por vortoj
 XgramWordEmojiSub	Vorto kiel “amo” ĉe la fino de mallonga mesaĝo proponas sian emoĝion
 XgramWordFilters	Vortfiltriloj

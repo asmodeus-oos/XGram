@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Conversațiile ascunse nu apar niciodată într-un widget, iar 
 XgramWidgetsSub	Conversații necitite sau fixate, pe ecranul de pornire al telefonului
 XgramWnAccounts	Conturi în mișcare
 XgramWnAccountsText	Fotografia atinsă crește și devine lista de conversații a contului.
+XgramWnAiOwnText	Spune-i editorului AI ce să facă cu textul tău și păstrează instrucțiunea pentru data viitoare.
 XgramWnAttach	Un nou meniu de atașare
 XgramWnAttachText	Glisează între filele lui. Sondajele se fac chiar acolo, la fel și listele de sarcini, cu Telegram Premium.
 XgramWnBefore	În actualizările anterioare
@@ -4822,6 +4823,7 @@ XgramWnEditor	Un nou editor foto
 XgramWnEditorText	Tăiere, culori, desen, text, stickere și decupaj, toate într-un singur loc.
 XgramWnFace	Fața ta ca emoji
 XgramWnFaceText	Creează pachete de stickere și emoji din propriile imagini. Ca să trimiți emoji altora ai nevoie de Telegram Premium.
+XgramWnFavoritesText	Ține apăsat pe un chat în panoul de distribuire ca să-l adaugi. De atunci apare primul.
 XgramWnFeed	Flux și Activitate, redesenate
 XgramWnFeedText	Imagini mai mari, albume prin care glisezi și o culoare și o formă pentru ce e nou.
 XgramWnFinger	Conversații ascunse, cu amprenta ta
@@ -4852,19 +4854,27 @@ XgramWnLive	Setări pe care le vezi
 XgramWnLiveText	O mică previzualizare live în partea de sus a paginii. Atinge un comutator și se schimbă pe loc.
 XgramWnLoading	Forme în mișcare
 XgramWnLoadingText	Trecerea între luminos și întunecat se deschide într-o formă, iar alta se rotește cât timp se încarcă ceva.
+XgramWnLockText	Ține apăsat pe pictograma aplicației și blocheaz-o cu o atingere. Necesită un cod.
 XgramWnMatch	Ca pachetul de pictograme
 XgramWnMatchText	Fotografiile de profil și încărcarea preiau forma pictogramelor tale.
 XgramWnMenus	Meniuri mai scurte, după gustul tău
 XgramWnMenusText	Ce folosești cel mai des e sus. Ține apăsat pe o opțiune dintr-un meniu deschis ca s-o muți sau s-o ascunzi.
+XgramWnMoment	Răspunde la acel moment
+XgramWnMomentText	Cât timp rulează un videoclip sau un mesaj vocal, meniul lui oferă „Răspunde la 0:34”. Atinge timpul ca să pornească de acolo.
+XgramWnMusicText	Ascultă-le aici sau deschide aplicația preferată.
 XgramWnNight	Culori și mod noapte
 XgramWnNightText	Luminos sau întunecat manual, după program, la apus sau după senzorul de lumină al telefonului.
-XgramWnNow	Nou în 0.31.0
+XgramWnNow	Nou în 0.32.0
+XgramWnOffline	Voce în text, offline
+XgramWnOfflineText	Descarcă o limbă, iar mesajele vocale devin text fără internet.
+XgramWnOutlineText	O linie subțire în jurul fiecărui mesaj.
 XgramWnPictures	Imagini în caseta de mesaj
 XgramWnPicturesText	Adaugă-le la text, vezi mesajul întreg, apoi trimite-l.
 XgramWnPreviews	Previzualizări de fotografii
 XgramWnPreviewsText	Lista de conversații arată ultima fotografie, videoclip sau GIF.
 XgramWnQuick	Rezultate rapide
 XgramWnQuickText	Scrie =12*7, 100 usd in eur sau time in Tokyo și rezultatul apare imediat.
+XgramWnSelMenuText	Alege ce apare când selectezi text și în ce ordine.
 XgramWnSettings	O nouă pagină Setări
 XgramWnSettingsText	Comutatoare rapide sus, ca listă sau sub formă de carduri. Fiecare pagină crește din cardul ei.
 XgramWnShapes	Fotografii cu formă
@@ -4881,6 +4891,8 @@ XgramWnTint	Fotografii în culorile tale
 XgramWnTintText	Fotografiile de profil pot prelua culoarea temei tale.
 XgramWnTopics	Subiecte și comunități
 XgramWnTopicsText	Alege mai multe subiecte deodată, vezi subiecte și în boți și condu propriile tale comunități.
+XgramWnUrdu	Urdu în ambele alfabete
+XgramWnUrduText	Scrie urdu cu litere latine și primești urdu, sau invers.
 XgramWordEmoji	Sugerează emoji pentru cuvinte
 XgramWordEmojiSub	Un cuvânt ca „iubire” la sfârșitul unui mesaj scurt îi sugerează emoji-ul
 XgramWordFilters	Filtre de cuvinte

@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	צ'אטים מוסתרים אף פעם לא מופיעים בו
 XgramWidgetsSub	צ'אטים שלא נקראו או צ'אטים מוצמדים במסך הבית של הטלפון
 XgramWnAccounts	חשבונות בתנועה
 XgramWnAccountsText	התמונה שמקישים עליה גדלה והופכת לרשימת הצ'אטים שלה.
+XgramWnAiOwnText	אפשר לומר לעורך ה-AI מה לעשות עם הטקסט, ולשמור את זה לפעם הבאה.
 XgramWnAttach	תפריט צירוף חדש
 XgramWnAttachText	מחליקים בין הלשוניות שלו. סקרים יוצרים ישר שם, וגם רשימות משימות עם Telegram Premium.
 XgramWnBefore	בעדכונים הקודמים
@@ -4822,6 +4823,7 @@ XgramWnEditor	עורך תמונות חדש
 XgramWnEditorText	חיתוך, צבעים, ציור, טקסט, מדבקות וגזירה, הכול במקום אחד.
 XgramWnFace	הפנים שלך כאימוג'י
 XgramWnFaceText	אפשר ליצור חבילות מדבקות ואימוג'י מהתמונות שלך. כדי לשלוח אימוג'י לאחרים נדרש Telegram Premium.
+XgramWnFavoritesText	לחיצה ארוכה על צ'אט בחלון השיתוף מוסיפה אותו. מאז הוא מופיע ראשון.
 XgramWnFeed	הפיד והפעילות בעיצוב חדש
 XgramWnFeedText	תמונות גדולות יותר, אלבומים שאפשר להחליק ביניהם, וצבע וצורה למה שחדש.
 XgramWnFinger	צ'אטים מוסתרים עם טביעת האצבע
@@ -4852,19 +4854,27 @@ XgramWnLive	הגדרות שאפשר לראות
 XgramWnLiveText	תמונה קטנה וחיה בראש העמוד. מזיזים מתג והיא משתנה במקום.
 XgramWnLoading	צורות שזזות
 XgramWnLoadingText	בהיר וכהה נפתחים בתוך צורה, וצורה מסתובבת בזמן שמשהו נטען.
+XgramWnLockText	לחיצה ארוכה על סמל האפליקציה ונעילה בהקשה אחת. נדרש קוד גישה.
 XgramWnMatch	התאמה לחבילת הסמלים
 XgramWnMatchText	תמונות הפרופיל והטעינה מקבלות את הצורה של הסמלים שלך.
 XgramWnMenus	תפריטים קצרים יותר, כמו שנוח לך
 XgramWnMenusText	מה שהכי שימושי נמצא למעלה. לחיצה ארוכה על אפשרות בתפריט פתוח מאפשרת להזיז או להסתיר אותה.
+XgramWnMoment	תשובה לרגע המדויק
+XgramWnMomentText	בזמן שסרטון או הודעה קולית מתנגנים, בתפריט שלהם יש "השב ל-0:34". הקשה על הזמן מנגנת משם.
+XgramWnMusicText	אפשר לנגן אותם כאן, או לפתוח את האפליקציה המועדפת.
 XgramWnNight	צבעים ומצב לילה
 XgramWnNightText	בהיר או כהה ידנית, לפי שעות, בשקיעה או לפי חיישן האור של הטלפון.
-XgramWnNow	חדש בגרסה 0.31.0
+XgramWnNow	חדש בגרסה 0.32.0
+XgramWnOffline	קול לטקסט, ללא חיבור
+XgramWnOfflineText	אחרי הורדת שפה, הודעות קוליות הופכות לטקסט בלי אינטרנט.
+XgramWnOutlineText	קו דק סביב כל הודעה.
 XgramWnPictures	תמונות בתיבת ההודעה
 XgramWnPicturesText	מוסיפים אותן לטקסט, רואים את ההודעה בשלמותה ואז שולחים.
 XgramWnPreviews	תצוגה מקדימה של תמונות
 XgramWnPreviewsText	ברשימת הצ'אטים מוצגים התמונה, הסרטון או ה-GIF האחרונים.
 XgramWnQuick	תוצאות מהירות
 XgramWnQuickText	מקלידים ‎=12*7, 100 usd in eur או time in Tokyo, והתשובה שם.
+XgramWnSelMenuText	בחירה מה מופיע כשמסמנים טקסט, ובאיזה סדר.
 XgramWnSettings	עמוד הגדרות חדש
 XgramWnSettingsText	מתגים מהירים למעלה, כרשימה או ככרטיסים. כל עמוד נפתח מתוך הכרטיס שלו.
 XgramWnShapes	תמונות בצורות
@@ -4881,6 +4891,8 @@ XgramWnTint	תמונות בצבעים שלך
 XgramWnTintText	תמונות הפרופיל יכולות לקבל את הצבע של ערכת הנושא שלך.
 XgramWnTopics	נושאים וקהילות
 XgramWnTopicsText	אפשר לבחור הרבה נושאים בבת אחת, לראות נושאים גם בבוטים ולנהל קהילות משלך.
+XgramWnUrdu	אורדו בשני הכתבים
+XgramWnUrduText	כתיבת אורדו באותיות לטיניות וקבלת אורדו, או להפך.
 XgramWordEmoji	הצעת אימוג'י למילים
 XgramWordEmojiSub	מילה כמו "אהבה" בסוף הודעה קצרה מציעה את האימוג'י שלה
 XgramWordFilters	סינון מילים

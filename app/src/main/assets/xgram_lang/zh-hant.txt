@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	隱藏的對話絕不會出現在小工具中，查看小工具
 XgramWidgetsSub	在手機主畫面上顯示未讀或置頂對話
 XgramWnAccounts	帳號切換動畫
 XgramWnAccountsText	您點的大頭貼會放大成它的對話列表。
+XgramWnAiOwnText	告訴 AI 編輯器如何處理你的文字，並儲存下來供下次使用。
 XgramWnAttach	全新的附件選單
 XgramWnAttachText	滑動切換分頁。可以直接在那裡建立投票，使用 Telegram Premium 還能建立待辦清單。
 XgramWnBefore	先前的更新
@@ -4822,6 +4823,7 @@ XgramWnEditor	全新的相片編輯器
 XgramWnEditorText	裁切、色彩、繪圖、文字、貼圖和去背，全部集中在一處。
 XgramWnFace	把臉變成表情符號
 XgramWnFaceText	用自己的圖片製作貼圖包和表情符號包。將表情符號傳送給他人需要 Telegram Premium。
+XgramWnFavoritesText	在分享面板中長按對話即可加入，之後它總排在最前面。
 XgramWnFeed	重新設計的動態消息與互動
 XgramWnFeedText	更大的圖片、可滑動的相簿，並以顏色和形狀標示新內容。
 XgramWnFinger	以指紋開啟隱藏的對話
@@ -4852,19 +4854,27 @@ XgramWnLive	看得見的設定
 XgramWnLiveText	頁面頂端有小型的即時畫面。切換開關，馬上就能看到變化。
 XgramWnLoading	會動的圖形
 XgramWnLoadingText	切換淺色和深色時會從圖形中展開，載入時也有圖形轉動。
+XgramWnLockText	長按應用程式圖示，點一下即可鎖定。需要設定密碼。
 XgramWnMatch	配合圖示包
 XgramWnMatchText	大頭貼和載入圖形會使用圖示的形狀。
 XgramWnMenus	更精簡的選單，由您安排
 XgramWnMenusText	最常用的在頂端。在開啟的選單中長按選項，即可移動或隱藏。
+XgramWnMoment	回覆那一刻
+XgramWnMomentText	播放影片或語音訊息時，選單中會出現「回覆 0:34 處」。點一下時間即可從那裡開始播放。
+XgramWnMusicText	在這裡播放，或開啟你喜歡的應用程式。
 XgramWnNight	色彩與夜間模式
 XgramWnNightText	淺色或深色可以手動切換，也可以依排程、日落或手機的光線感應器切換。
-XgramWnNow	0.31.0 的新功能
+XgramWnNow	0.32.0 的新功能
+XgramWnOffline	離線語音轉文字
+XgramWnOfflineText	下載一種語言，不必連網也能將語音訊息轉成文字。
+XgramWnOutlineText	每則訊息周圍的一條細線。
 XgramWnPictures	輸入框中的圖片
 XgramWnPicturesText	將圖片加入文字，看過整則訊息再傳送。
 XgramWnPreviews	相片預覽
 XgramWnPreviewsText	對話列表會顯示最後一張相片、影片或 GIF。
 XgramWnQuick	快速結果
 XgramWnQuickText	輸入 =12*7、100 usd in eur 或 time in Tokyo，答案立刻出現。
+XgramWnSelMenuText	選擇選取文字時顯示哪些選項，以及它們的順序。
 XgramWnSettings	全新的設定頁面
 XgramWnSettingsText	頂端有快速開關，可用列表或卡片顯示。每個頁面都從它的卡片展開。
 XgramWnShapes	有造型的大頭貼
@@ -4881,6 +4891,8 @@ XgramWnTint	大頭貼換上您的顏色
 XgramWnTintText	大頭貼可以套用主題的顏色。
 XgramWnTopics	話題與社群
 XgramWnTopicsText	一次選取多個話題，在機器人中也能查看話題，還能經營自己的社群。
+XgramWnUrdu	兩種文字的烏爾都語
+XgramWnUrduText	輸入羅馬字烏爾都語即可得到烏爾都文，反過來也可以。
 XgramWordEmoji	依字詞建議表情符號
 XgramWordEmojiSub	在短訊息的結尾輸入「愛」之類的字詞時，會建議對應的表情符號
 XgramWordFilters	字詞過濾

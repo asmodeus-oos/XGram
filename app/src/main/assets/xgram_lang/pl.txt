@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Ukryte czaty nigdy nie pojawiają się w widżecie, a samo spoj
 XgramWidgetsSub	Nieprzeczytane lub przypięte czaty na ekranie głównym telefonu
 XgramWnAccounts	Konta w ruchu
 XgramWnAccountsText	Dotknięte zdjęcie rozwija się w listę czatów tego konta.
+XgramWnAiOwnText	Powiedz edytorowi AI, co ma zrobić z tekstem, i zachowaj to na następny raz.
 XgramWnAttach	Nowe menu załączników
 XgramWnAttachText	Przesuwaj między jego kartami. Ankiety tworzysz od razu tam, a z Telegram Premium także listy zadań.
 XgramWnBefore	W poprzednich aktualizacjach
@@ -4822,6 +4823,7 @@ XgramWnEditor	Nowy edytor zdjęć
 XgramWnEditorText	Kadrowanie, kolory, rysowanie, tekst, naklejki i wycinanie tła, wszystko w jednym miejscu.
 XgramWnFace	Twoja twarz jako emoji
 XgramWnFaceText	Twórz pakiety naklejek i emoji z własnych obrazów. Wysyłanie emoji innym wymaga Telegram Premium.
+XgramWnFavoritesText	Przytrzymaj czat w panelu udostępniania, aby go dodać. Odtąd będzie pierwszy.
 XgramWnFeed	Aktualności i Aktywność od nowa
 XgramWnFeedText	Większe zdjęcia, albumy do przesuwania oraz kolor i kształt dla tego, co nowe.
 XgramWnFinger	Ukryte czaty na odcisk palca
@@ -4852,19 +4854,27 @@ XgramWnLive	Ustawienia, które widać
 XgramWnLiveText	Mały podgląd na żywo u góry strony. Przestaw przełącznik, a od razu zobaczysz zmianę.
 XgramWnLoading	Kształty w ruchu
 XgramWnLoadingText	Jasny i ciemny wygląd rozwijają się z jednego kształtu, a inny obraca się podczas ładowania.
+XgramWnLockText	Przytrzymaj ikonę aplikacji i zablokuj ją jednym dotknięciem. Wymaga kodu.
 XgramWnMatch	Dopasuj do pakietu ikon
 XgramWnMatchText	Zdjęcia profilowe i ładowanie przyjmują kształt twoich ikon.
 XgramWnMenus	Krótsze menu, po twojemu
 XgramWnMenusText	To, czego używasz najczęściej, jest u góry. Przytrzymaj opcję w otwartym menu, aby ją przenieść lub ukryć.
+XgramWnMoment	Odpowiedź na ten moment
+XgramWnMomentText	Gdy odtwarzasz film lub głosówkę, ich menu ma „Odpowiedz na 0:34”. Dotknięcie czasu odtwarza od tego miejsca.
+XgramWnMusicText	Odtwórz je tutaj albo otwórz ulubioną aplikację.
 XgramWnNight	Kolory i tryb nocny
 XgramWnNightText	Jasny lub ciemny ręcznie, według harmonogramu, o zachodzie słońca albo według czujnika światła w telefonie.
-XgramWnNow	Nowości w 0.31.0
+XgramWnNow	Nowości w 0.32.0
+XgramWnOffline	Zamiana głosu na tekst offline
+XgramWnOfflineText	Pobierz język, a wiadomości głosowe zmienią się w tekst bez internetu.
+XgramWnOutlineText	Cienka linia wokół każdej wiadomości.
 XgramWnPictures	Zdjęcia w polu wiadomości
 XgramWnPicturesText	Dodaj je do tekstu, zobacz całą wiadomość, a potem wyślij.
 XgramWnPreviews	Podgląd zdjęć
 XgramWnPreviewsText	Lista czatów pokazuje ostatnie zdjęcie, film lub GIF.
 XgramWnQuick	Szybkie wyniki
 XgramWnQuickText	Wpisz =12*7, 100 usd in eur lub time in Tokyo, a wynik od razu się pojawi.
+XgramWnSelMenuText	Wybierz, co pokazuje się po zaznaczeniu tekstu i w jakiej kolejności.
 XgramWnSettings	Nowa strona Ustawień
 XgramWnSettingsText	Szybkie przełączniki u góry, jako lista lub kafelki. Każda strona wyrasta ze swojego kafelka.
 XgramWnShapes	Zdjęcia w kształcie
@@ -4881,6 +4891,8 @@ XgramWnTint	Zdjęcia w twoich kolorach
 XgramWnTintText	Zdjęcia profilowe mogą przejąć kolor motywu.
 XgramWnTopics	Tematy i społeczności
 XgramWnTopicsText	Zaznaczaj wiele tematów naraz, korzystaj z tematów także w botach i prowadź własne społeczności.
+XgramWnUrdu	Urdu w obu alfabetach
+XgramWnUrduText	Pisz w urdu literami łacińskimi i otrzymuj pismo urdu, albo odwrotnie.
 XgramWordEmoji	Podpowiadaj emoji do słów
 XgramWordEmojiSub	Słowo takie jak „kocham” na końcu krótkiej wiadomości podpowiada pasujące emoji
 XgramWordFilters	Filtry słów

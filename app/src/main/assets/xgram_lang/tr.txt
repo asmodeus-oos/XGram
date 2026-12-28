@@ -4813,6 +4813,7 @@ XgramWidgetsInfo	Gizlenen sohbetler widget'larda asla görünmez ve bir widget'a
 XgramWidgetsSub	Okunmamış veya sabitlenen sohbetler telefonunuzun ana ekranında
 XgramWnAccounts	Hesaplar hareket hâlinde
 XgramWnAccountsText	Dokunduğunuz fotoğraf büyüyüp o hesabın sohbet listesine dönüşür.
+XgramWnAiOwnText	Yapay zekâ düzenleyicisine metninizle ne yapacağını söyleyin ve bir dahaki sefere saklayın.
 XgramWnAttach	Yeni bir ek menüsü
 XgramWnAttachText	Sekmeleri arasında kaydırın. Anketler hemen orada hazırlanır, Telegram Premium ile kontrol listeleri de.
 XgramWnBefore	Önceki güncellemelerde
@@ -4822,6 +4823,7 @@ XgramWnEditor	Yeni bir fotoğraf düzenleyici
 XgramWnEditorText	Kırpma, renkler, çizim, metin, çıkartmalar ve kesip çıkarma, hepsi tek yerde.
 XgramWnFace	Yüzünüz emoji olsun
 XgramWnFaceText	Kendi resimlerinizden çıkartma ve emoji paketleri yapın. Emojileri başkalarına göndermek için Telegram Premium gerekir.
+XgramWnFavoritesText	Eklemek için paylaşım panelinde bir sohbeti basılı tutun. Artık en başta çıkar.
 XgramWnFeed	Akış ve Hareketler, yeniden çizildi
 XgramWnFeedText	Daha büyük resimler, kaydırılan albümler, yeni olana bir renk ve bir şekil.
 XgramWnFinger	Gizlenen sohbetleri parmak iziyle açın
@@ -4852,19 +4854,27 @@ XgramWnLive	Görebildiğiniz ayarlar
 XgramWnLiveText	Sayfanın üstünde küçük, canlı bir resim. Bir anahtarı açıp kapatın, hemen orada değişsin.
 XgramWnLoading	Hareket eden şekiller
 XgramWnLoadingText	Açık ve koyu arasında geçiş bir şeklin içinden açılır; bir şey yüklenirken de bir şekil döner.
+XgramWnLockText	Uygulama simgesini basılı tutup tek dokunuşla kilitleyin. Parola kodu gerekir.
 XgramWnMatch	Simge paketine uyum
 XgramWnMatchText	Profil fotoğrafları ve yükleme, simgelerinizin şeklini alır.
 XgramWnMenus	Daha kısa menüler, istediğiniz gibi
 XgramWnMenusText	En çok kullandıklarınız üstte. Taşımak veya gizlemek için açık menüde bir seçeneği basılı tutun.
+XgramWnMoment	Tam o ana yanıt
+XgramWnMomentText	Bir video veya sesli mesaj oynarken menüsünde “0:34 anını yanıtla” çıkar. Süreye dokununca oradan oynar.
+XgramWnMusicText	Burada çalın ya da sevdiğiniz uygulamayı açın.
 XgramWnNight	Renkler ve gece modu
 XgramWnNightText	Açık veya koyu; elle, saate göre, gün batımında veya telefonunuzun ışık sensörüyle.
-XgramWnNow	0.31.0 sürümündeki yenilikler
+XgramWnNow	0.32.0 sürümündeki yenilikler
+XgramWnOffline	Sesten metne, çevrimdışı
+XgramWnOfflineText	Bir dil indirin, sesli mesajlar internet olmadan metne dönüşsün.
+XgramWnOutlineText	Her mesajın çevresinde ince bir çizgi.
 XgramWnPictures	Mesaj kutusunda resimler
 XgramWnPicturesText	Metninize ekleyin, mesajın bütün hâlini görün, sonra gönderin.
 XgramWnPreviews	Fotoğraf önizlemeleri
 XgramWnPreviewsText	Sohbet listesi son fotoğrafı, videoyu veya GIF'i gösterir.
 XgramWnQuick	Hızlı sonuçlar
 XgramWnQuickText	=12*7, 100 usd in eur veya time in Tokyo yazın, yanıt karşınızda.
+XgramWnSelMenuText	Metin seçince nelerin, hangi sırayla çıkacağını belirleyin.
 XgramWnSettings	Yeni bir Ayarlar sayfası
 XgramWnSettingsText	Üstte hızlı anahtarlar, liste veya kart olarak. Her sayfa kendi kartından büyüyerek açılır.
 XgramWnShapes	Şekilli fotoğraflar
@@ -4881,6 +4891,8 @@ XgramWnTint	Sizin renklerinizde fotoğraflar
 XgramWnTintText	Profil fotoğrafları temanızın rengini alabilir.
 XgramWnTopics	Konular ve topluluklar
 XgramWnTopicsText	Aynı anda birçok konu seçin, konuları botlarda da görün ve kendi topluluklarınızı yönetin.
+XgramWnUrdu	İki alfabeyle Urduca
+XgramWnUrduText	Latin harfleriyle Urduca yazıp Urdu yazısını alın ya da tam tersi.
 XgramWordEmoji	Kelimelere emoji öner
 XgramWordEmojiSub	Kısa bir mesajın sonundaki “aşk” gibi bir kelime için emojisini önerir
 XgramWordFilters	Kelime filtreleri
