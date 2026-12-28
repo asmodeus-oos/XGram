@@ -549,6 +549,15 @@
       </intent-filter>
     </activity>
 
+    <!-- XGram: "Lock XGram" of the app icon options on the home screen; it shows nothing itself. -->
+    <activity
+      android:name="com.fahadali.xgram.layout.XgramLockShortcut$LockActivity"
+      android:excludeFromRecents="true"
+      android:exported="false"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.NoDisplay" />
+
     <!-- XGram: Quick Settings tile for ghost mode. -->
     <service
       android:name="com.fahadali.xgram.ghost.XgramGhostTileService"

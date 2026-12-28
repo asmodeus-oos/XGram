@@ -153,6 +153,7 @@ public class MainActivity extends BaseActivity implements GlobalAccountListener,
     com.fahadali.xgram.call.XgramFullScreenCalls.addListener(xgramFullScreenCallsListener); // XGram: the ☰'s dot
     reloadTdlib();
     com.fahadali.xgram.export.XgramExport.onAppLaunch(); // XGram: chat export, what an export killed with the app left
+    com.fahadali.xgram.layout.XgramLockShortcut.sync(); // XGram: "Lock XGram" among the icon options
 
     tempSavedInstanceState = savedInstanceState;
     Intent intent = getIntent();

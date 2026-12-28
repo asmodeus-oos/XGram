@@ -178,6 +178,13 @@ public class Passcode implements UI.StateListener {
     }
   }
 
+  /** XGram: "Lock XGram" of the home screen icon. */
+  public void xgramLockNow () {
+    if (isEnabled()) {
+      setLocked(true);
+    }
+  }
+
   public boolean toggleLock () {
     setLocked(!isLocked);
     return isLocked;
@@ -340,6 +347,7 @@ public class Passcode implements UI.StateListener {
       mode = MODE_NONE;
       Settings.instance().putInt(KEY_PASSCODE_MODE, MODE_NONE);
       setLocked(false);
+      com.fahadali.xgram.layout.XgramLockShortcut.sync();
     }
   }
 
@@ -372,6 +380,7 @@ public class Passcode implements UI.StateListener {
     }
     edit.apply();
     if (turnedOn) {
+      com.fahadali.xgram.layout.XgramLockShortcut.sync(); // XGram
       TdlibManager.instance().onUpdateAllNotifications();
     }
   }
