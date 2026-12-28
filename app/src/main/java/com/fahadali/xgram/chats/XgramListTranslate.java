@@ -158,12 +158,31 @@ public final class XgramListTranslate {
     }
   }
 
+  /** "Haha. Nice.": the language of one or two words is a guess, so only words in other letters than one's own count. */
+  private static boolean isTooShort (String text, String to) {
+    final String[] words = text.trim().split("\\s+");
+    if (words.length > 2) {
+      return false;
+    }
+    final java.util.Locale target = java.util.Locale.forLanguageTag(XgramAutoTranslate.base(to));
+    return script(text) == script(target.getDisplayLanguage(target));
+  }
+
+  private static @Nullable Character.UnicodeScript script (String text) {
+    for (int i = 0; i < text.length(); i++) {
+      if (Character.isLetter(text.charAt(i))) {
+        return Character.UnicodeScript.of(text.charAt(i));
+      }
+    }
+    return null;
+  }
+
   private static void translate (Waiting waiting) {
     final Runnable timeout = () -> finish(waiting, null, FIRST_PAUSE);
     UI.post(timeout, TIMEOUT);
     LanguageDetector.detectLanguage(AppContext.get(), waiting.text.text, from -> UI.post(() -> {
       final String to = XgramAutoTranslate.targetLanguage();
-      if (StringUtils.isEmpty(from) || "und".equals(from) || StringUtils.isEmpty(to) || XgramAutoTranslate.sameLanguage(from, to) || Settings.instance().isNotTranslatableLanguage(from)) {
+      if (isTooShort(waiting.text.text, to) || StringUtils.isEmpty(from) || "und".equals(from) || StringUtils.isEmpty(to) || XgramAutoTranslate.sameLanguage(from, to) || Settings.instance().isNotTranslatableLanguage(from)) {
         UI.removePendingRunnable(timeout);
         finish(waiting, NOTHING, 0);
         return;

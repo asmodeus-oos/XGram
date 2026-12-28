@@ -87,9 +87,9 @@ public class MessagesSearchManager {
   /** XGram: photos with the words in them (XgramPictureText), for this search. */
   private java.util.List<TdApi.Message> xgramPhotos = Collections.emptyList();
 
-  /** XGram: only a plain search of the whole chat, not by sender, kind of message, tag or topic. */
-  private boolean xgramFindsPhotos (TdApi.MessageTopic topicId, TdApi.MessageSender fromSender, TdApi.SearchMessagesFilter filter, boolean isSecret, String input) {
-    return com.fahadali.xgram.XgramSettings.instance().pictureText() && topicId == null && fromSender == null && filter == null && xgramSavedTag == null && !isSecret && !input.trim().isEmpty();
+  /** XGram: only a plain search of the chat or topic, not by sender, kind of message or tag. */
+  private boolean xgramFindsPhotos (TdApi.MessageSender fromSender, TdApi.SearchMessagesFilter filter, boolean isSecret, String input) {
+    return com.fahadali.xgram.XgramSettings.instance().pictureText() && fromSender == null && filter == null && xgramSavedTag == null && !isSecret && !input.trim().isEmpty();
   }
 
   private int reset (long chatId, TdApi.MessageTopic topicId, String input) {
@@ -153,8 +153,8 @@ public class MessagesSearchManager {
     searchRunnable = new CancellableRunnable() {
       @Override
       public void act () {
-        if (xgramFindsPhotos(topicId, fromSender, filter, isSecret, input)) {
-          com.fahadali.xgram.chats.XgramPictureText.find(tdlib, chatId, input, photos -> UI.post(() -> {
+        if (xgramFindsPhotos(fromSender, filter, isSecret, input)) {
+          com.fahadali.xgram.chats.XgramPictureText.find(tdlib, chatId, topicId, input, photos -> UI.post(() -> {
             if (MessagesSearchManager.this.contextId == contextId) {
               xgramPhotos = photos;
               searchInternal(contextId, chatId, topicId, fromSender, filter, isSecret, input, 0, null, SEARCH_DIRECTION_TOP);

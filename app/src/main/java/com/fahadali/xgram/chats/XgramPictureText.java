@@ -18,11 +18,15 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.os.SystemClock;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
+import com.google.android.gms.common.moduleinstall.ModuleInstall;
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest;
+import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
@@ -54,9 +58,10 @@ import java.util.concurrent.TimeUnit;
 import me.vkryl.core.StringUtils;
 import me.vkryl.core.lambda.RunnableData;
 import tgx.td.ChatId;
+import tgx.td.Td;
 
 /**
- * The words in photos, read on the phone (ML Kit with its model in the app, Latin letters) and kept in a database of
+ * The words in photos, read on the phone (ML Kit, Latin letters; Google Play services downloads the reader once) and kept in a database of
  * its own, so the search in a chat finds them. Read are photos that are downloaded already: those on the screen, and the
  * last ones of a chat that is searched. Nothing is downloaded for it and nothing sent; secret chats are left out.
  */
@@ -171,8 +176,12 @@ public final class XgramPictureText {
   }
 
   private static void read (Tdlib tdlib, TdApi.Message message) {
+    if (SystemClock.uptimeMillis() < waitUntil) {
+      return;
+    }
     final TdApi.File file = message.id > 0 && message.chatId != 0 && message.selfDestructType == null ? downloaded(photoOf(message)) : null;
-    if (file == null || !seen.add(tdlib.id() + "_" + message.chatId + "_" + message.id)) {
+    final String key = tdlib.id() + "_" + message.chatId + "_" + message.id;
+    if (file == null || !seen.add(key)) {
       return;
     }
     final int account = tdlib.id();
@@ -180,6 +189,10 @@ public final class XgramPictureText {
     final String path = file.local.path;
     worker.execute(() -> {
       if (!XgramSettings.instance().pictureText()) {
+        return;
+      }
+      if (SystemClock.uptimeMillis() < waitUntil) {
+        seen.remove(key);
         return;
       }
       try {
@@ -197,6 +210,9 @@ public final class XgramPictureText {
           values.put("text", text.toLowerCase(Locale.ROOT).replaceAll("\\s+", " "));
           db().insertWithOnConflict("pictures", null, values, SQLiteDatabase.CONFLICT_REPLACE);
         }
+      } catch (NotReady e) {
+        seen.remove(key);
+        seen.remove(account + "_" + chat); // and the chat's last photos the next time it is searched
       } catch (Throwable t) {
         Log.w("XGram: a picture can't be read", t);
       }
@@ -233,13 +249,47 @@ public final class XgramPictureText {
     }
     final String[] result = new String[1];
     final CountDownLatch done = new CountDownLatch(1);
+    final boolean[] isMissing = new boolean[1];
     recognizer().process(InputImage.fromBitmap(bitmap, 0)).addOnCompleteListener(Runnable::run, task -> {
       if (task.isSuccessful() && task.getResult() != null) {
         result[0] = task.getResult().getText();
+      } else {
+        final Exception error = task.getException();
+        isMissing[0] = !(error instanceof MlKitException) || ((MlKitException) error).getErrorCode() == MlKitException.UNAVAILABLE;
       }
       done.countDown();
     });
-    return done.await(20, TimeUnit.SECONDS) ? result[0] : null;
+    final boolean isDone = done.await(20, TimeUnit.SECONDS);
+    if (isMissing[0]) {
+      prepare();
+      throw new NotReady();
+    }
+    return isDone ? result[0] : null;
+  }
+
+  /** Google Play services doesn't have the reader yet, or there is none on this phone. */
+  private static final class NotReady extends RuntimeException { }
+
+  /** No photo is tried before this time (uptime): the reader is on its way. */
+  private static volatile long waitUntil;
+
+  /** Asks Google Play services for the reader. */
+  private static void prepare () {
+    waitUntil = SystemClock.uptimeMillis() + 60_000;
+    try {
+      ModuleInstall.getClient(AppContext.get()).installModules(ModuleInstallRequest.newBuilder().addApi(recognizer()).build())
+        .addOnFailureListener(error -> Log.w("XGram: no text reader", error));
+    } catch (Throwable t) {
+      Log.w("XGram: no text reader", t);
+    }
+  }
+
+  /** The switch went on: the reader is there when the first photo is. */
+  public static void start () {
+    worker.execute(() -> {
+      prepare();
+      waitUntil = 0; // (it may be there already)
+    });
   }
 
   // The search in a chat
@@ -267,7 +317,7 @@ public final class XgramPictureText {
   }
 
   /** The photos of the chat with all the words of {@code query} in them, newest first (any thread but this one's). */
-  public static void find (Tdlib tdlib, long chatId, String query, RunnableData<List<TdApi.Message>> after) {
+  public static void find (Tdlib tdlib, long chatId, @Nullable TdApi.MessageTopic topic, String query, RunnableData<List<TdApi.Message>> after) {
     if (!XgramSettings.instance().pictureText() || ChatId.isSecret(chatId) || query.trim().length() < 2) {
       after.runWithData(Collections.emptyList());
       return;
@@ -301,7 +351,7 @@ public final class XgramPictureText {
         final List<TdApi.Message> found = new ArrayList<>();
         if (messages != null) {
           for (TdApi.Message message : messages.messages) {
-            if (message != null) { // (deleted since)
+            if (message != null && (topic == null || Td.equalsTo(message.topicId, topic))) { // (null: deleted since)
               found.add(message);
             }
           }
@@ -339,6 +389,11 @@ public final class XgramPictureText {
 
   // One picture: its text to copy
 
+  /** The photo of the message as far as it is on the phone; null for albums, whose menu doesn't say which was pressed. */
+  static @Nullable TdApi.File photoOf (TGMessage message) {
+    return message.getAllMessages().length == 1 && !message.isSecretChat() ? downloaded(photoOf(message.getMessage())) : null;
+  }
+
   public static boolean canCopy (@Nullable TdApi.File file) {
     return TD.isFileLoaded(file);
   }
@@ -349,6 +404,9 @@ public final class XgramPictureText {
       String text = null;
       try {
         text = recognize(path);
+      } catch (NotReady e) {
+        UI.showToast(R.string.XgramPictureTextWait, Toast.LENGTH_LONG);
+        return;
       } catch (Throwable t) {
         Log.w("XGram: a picture can't be read", t);
       }

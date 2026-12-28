@@ -42,4 +42,5 @@
   <string name="XgramPictureTextCopy">Text in the picture</string>
   <string name="XgramPictureTextNone">There is no text to read in this picture</string>
   <string name="XgramSearchKwPictureText">OCR, text in photos, scan, receipt, read, search pictures, recognize</string>
+  <string name="XgramPictureTextWait">The text reader comes from Google Play services and isn\'t there yet. Try again in a minute</string>
 </resources>

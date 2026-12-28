@@ -77,10 +77,10 @@ public final class XgramUrdu {
         final char mark = parts[0].charAt(0);
         final String urdu = (mark == '~' || mark == '=' ? parts[0].substring(1) : parts[0]).replace('|', ' ');
         for (int i = 1; i < parts.length; i++) {
-          final String roman = parts[i].toLowerCase(Locale.ROOT);
+          final String roman = parts[i];
           add(urdu, roman, mark != '~');
           if (mark == '=') {
-            english.add(roman);
+            english.add(roman.toLowerCase(Locale.ROOT));
           }
         }
       }
@@ -88,8 +88,9 @@ public final class XgramUrdu {
   }
 
   private void add (String urdu, String roman, boolean bothWays) {
-    if (bothWays && !toUrdu.containsKey(roman)) {
-      toUrdu.put(roman, urdu);
+    final String small = roman.toLowerCase(Locale.ROOT); // (places and people are in the list as they are written)
+    if (bothWays && !toUrdu.containsKey(small)) {
+      toUrdu.put(small, urdu);
     }
     if (urdu.indexOf(' ') == -1) {
       if (!toRoman.containsKey(urdu)) {
@@ -434,7 +435,7 @@ public final class XgramUrdu {
     return text.substring(start, end);
   }
 
-  private static final Set<String> AFTER_DID = new HashSet<>(Arrays.asList("", "ہے", "تھا", "گیا", "جائے", "جاتا", "جا", "ہو", "ہوا", "لیکن", "مگر", "اور", "تو", "کرو")),
+  private static final Set<String> AFTER_DID = new HashSet<>(Arrays.asList("", "تھا", "گیا", "جائے", "جاتا", "جا", "ہو", "ہوا", "لیکن", "مگر", "اور", "تو", "کرو")),
     BEFORE_WHAT = new HashSet<>(Arrays.asList("یہ", "وہ", "کہ", "نام", "بات", "مطلب", "تو", "اب", "اور")),
     AFTER_SLEEP = new HashSet<>(Arrays.asList("رہا", "رہی", "رہے", "گیا", "گئی", "گئے", "جاؤ", "جا", "کر"));
 

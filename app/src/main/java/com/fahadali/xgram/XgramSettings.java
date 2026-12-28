@@ -3697,7 +3697,9 @@ public final class XgramSettings {
   public void setPictureText (boolean on) {
     pictureText = on ? 1 : 0;
     put(KEY_PICTURE_TEXT, on);
-    if (!on) {
+    if (on) {
+      com.fahadali.xgram.chats.XgramPictureText.start();
+    } else {
       com.fahadali.xgram.chats.XgramPictureText.forgetAll();
     }
   }

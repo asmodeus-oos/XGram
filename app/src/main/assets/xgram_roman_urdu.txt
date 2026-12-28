@@ -331,18 +331,18 @@
 شہر shehar shahar
 گاؤں gaon gaaon
 ملک mulk
-پاکستان pakistan
-ہندوستان hindustan
-سعودی saudi
+پاکستان Pakistan
+ہندوستان Hindustan
+سعودی Saudi
 عرب arab
-ریاض riyadh
-جدہ jeddah
-مکہ makkah
-مدینہ madina madinah
-لاہور lahore
-کراچی karachi
-اسلام|آباد islamabad
-اردو urdu
+ریاض Riyadh
+جدہ Jeddah
+مکہ Makkah
+مدینہ Madina madinah
+لاہور Lahore
+کراچی Karachi
+اسلام|آباد Islamabad
+اردو Urdu
 انگریزی angrezi angraizi
 زبان zaban zubaan zuban
 راستہ rasta raasta
@@ -403,17 +403,17 @@
 السلام assalam asalam assalamu asslam
 علیکم alaikum alikum walaikum
 وعلیکم walekum walikum
-اللہ allah
+اللہ Allah
 خدا khuda
 حافظ hafiz
 رب rab
 رسول rasool
 نبی nabi
-قرآن quran
+قرآن Quran
 نماز namaz
 روزہ roza
-رمضان ramzan ramadan
-عید eid
+رمضان Ramzan ramadan
+عید Eid
 مبارک mubarak mobarak
 دعا dua duaa
 دعائیں duaein duain
@@ -530,7 +530,7 @@
 =بل bill
 بجلی bijli
 =گیس gas
-مالک malik
+مالک Malik
 نوکری naukri nokri
 تنخواہ tankhwah tankha
 محنت mehnat
@@ -1119,77 +1119,77 @@ w کھو kho
 چاندی chandi
 زیور zewar
 انگوٹھی angoothi
-احمد ahmed ahmad
-محمد muhammad mohammad mohammed
-علی ali
-حسن hassan hasan
-حسین hussain husain hussein
-عمر umar umer omar
-عثمان usman osman
-ابراہیم ibrahim
-اسماعیل ismail
-یوسف yousuf yusuf yousaf
-عبداللہ abdullah
-عبدالرحمن abdulrehman abdurrahman
-خالد khalid
-طارق tariq
-اکرم akram
-اسلم aslam
-عمران imran
-کامران kamran
-سلمان salman
-عرفان irfan
-رضوان rizwan
-فیصل faisal
-شاہد shahid
-زاہد zahid
-وقاص waqas
-حمزہ hamza
-سعد saad
-زین zain
-عاطف atif
-آصف asif
-کاشف kashif
-ناصر nasir
-یاسر yasir
-جاوید javed javaid
-اقبال iqbal
-خان khan
-ملک malik
-شیخ sheikh shaikh
-بٹ butt
-چوہدری chaudhry chaudhary choudhary
-عائشہ ayesha aisha
-فاطمہ fatima
-خدیجہ khadija
-مریم maryam mariam
-زینب zainab
-سارہ sara sarah
-ثنا sana
-حنا hina
-صدف sadaf
-ندا nida
-اقرا iqra
-ماریہ maria
-بنگلہ|دیش bangladesh
-~بنگلہ bangla
-~دیش desh
-انڈیا india
-دبئی dubai
-راولپنڈی rawalpindi
-پشاور peshawar
-کوئٹہ quetta
-ملتان multan
-فیصل|آباد faisalabad
-پنجاب punjab
-سندھ sindh
-بلوچستان balochistan
-کشمیر kashmir
-پنجابی punjabi
-پشتو pashto
-عربی arabi
-فارسی farsi
+احمد Ahmed ahmad
+محمد Muhammad mohammad mohammed
+علی Ali
+حسن Hassan hasan
+حسین Hussain husain hussein
+عمر Umar umer omar
+عثمان Usman osman
+ابراہیم Ibrahim
+اسماعیل Ismail
+یوسف Yousuf yusuf yousaf
+عبداللہ Abdullah
+عبدالرحمن Abdulrehman abdurrahman
+خالد Khalid
+طارق Tariq
+اکرم Akram
+اسلم Aslam
+عمران Imran
+کامران Kamran
+سلمان Salman
+عرفان Irfan
+رضوان Rizwan
+فیصل Faisal
+شاہد Shahid
+زاہد Zahid
+وقاص Waqas
+حمزہ Hamza
+سعد Saad
+زین Zain
+عاطف Atif
+آصف Asif
+کاشف Kashif
+ناصر Nasir
+یاسر Yasir
+جاوید Javed javaid
+اقبال Iqbal
+خان Khan
+ملک Malik
+شیخ Sheikh shaikh
+بٹ Butt
+چوہدری Chaudhry chaudhary choudhary
+عائشہ Ayesha aisha
+فاطمہ Fatima
+خدیجہ Khadija
+مریم Maryam mariam
+زینب Zainab
+سارہ Sara sarah
+ثنا Sana
+حنا Hina
+صدف Sadaf
+ندا Nida
+اقرا Iqra
+ماریہ Maria
+بنگلہ|دیش Bangladesh
+~بنگلہ Bangla
+~دیش Desh
+انڈیا India
+دبئی Dubai
+راولپنڈی Rawalpindi
+پشاور Peshawar
+کوئٹہ Quetta
+ملتان Multan
+فیصل|آباد Faisalabad
+پنجاب Punjab
+سندھ Sindh
+بلوچستان Balochistan
+کشمیر Kashmir
+پنجابی Punjabi
+پشتو Pashto
+عربی Arabi
+فارسی Farsi
 مسلمان musalman
-اسلام islam
+اسلام Islam
 =پروگرام program
 =مسلم muslim

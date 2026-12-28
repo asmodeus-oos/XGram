@@ -203,7 +203,7 @@ public final class XgramMessageActions {
       strings.append(R.string.XgramCopyPhoto);
       icons.append(R.drawable.baseline_content_copy_24);
     }
-    if (downloadedPhoto(msg) != null) {
+    if (XgramPictureText.photoOf(msg) != null) {
       ids.append(R.id.btn_xgramPictureTextCopy);
       strings.append(R.string.XgramPictureTextCopy);
       icons.append(R.drawable.baseline_format_text_24);
@@ -256,7 +256,7 @@ public final class XgramMessageActions {
       return true;
     }
     if (id == R.id.btn_xgramPictureTextCopy) {
-      final TdApi.File photo = downloadedPhoto(msg);
+      final TdApi.File photo = XgramPictureText.photoOf(msg);
       if (photo != null) {
         XgramPictureText.show(m, photo);
       }
