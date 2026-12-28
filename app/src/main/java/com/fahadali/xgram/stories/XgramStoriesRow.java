@@ -71,7 +71,7 @@ import me.vkryl.core.lambda.Destroyable;
  * itself. Folded that way with the list at its top, it stays folded until pulled down again. The list's own jumps and
  * scrolls, another page and chat selection move it on a spring ({@link #check}).
  */
-public final class XgramStoriesRow extends HorizontalScrollView implements Destroyable, ThemeInvalidateListener {
+public final class XgramStoriesRow extends HorizontalScrollView implements Destroyable, ThemeInvalidateListener, SortedList.ListListener<TdApi.ChatActiveStories> {
   public static int heightPx () {
     return Screen.dp(96f);
   }
@@ -103,13 +103,24 @@ public final class XgramStoriesRow extends HorizontalScrollView implements Destr
   private @Nullable TdApi.ChatActiveStories mine;
   private boolean destroyed;
 
-  // Kept here: the list holds its listeners weakly
-  private final SortedList.ListListener<TdApi.ChatActiveStories> listListener = new SortedList.ListListener<>() {
-    @Override
-    public void onListChanged (SortedList<TdApi.ChatActiveStories> list) {
-      reload();
-    }
-  };
+  private boolean reloads;
+
+  /** The list holds its listeners weakly, so it is the row itself: a field nothing else reads is gone in a release build. */
+  @Override
+  public void onListChanged (SortedList<TdApi.ChatActiveStories> list) {
+    UI.post(() -> {
+      if (!destroyed && !reloads) {
+        reloads = true; // they come one by one
+        UI.post(() -> {
+          reloads = false;
+          if (!destroyed) {
+            reload();
+          }
+        }, 150L);
+      }
+    });
+  }
+
   private final ChatListener selfListener = new ChatListener() {
     @Override
     public void onChatActiveStoriesChanged (@NonNull TdApi.ChatActiveStories activeStories) {
@@ -167,7 +178,7 @@ public final class XgramStoriesRow extends HorizontalScrollView implements Destr
     }
     tdlib.listeners().xgramAddStoryListener(storyListener);
     XgramSettings.instance().addListener(settingsListener);
-    tdlib.getStoryList(new TdApi.StoryListMain()).initializeList(null, listListener, items -> UI.post(() -> setOthers(items)), LOAD_COUNT, null);
+    tdlib.getStoryList(new TdApi.StoryListMain()).initializeList(null, this, items -> UI.post(() -> setOthers(items)), LOAD_COUNT, null);
     requestMine();
   }
 
