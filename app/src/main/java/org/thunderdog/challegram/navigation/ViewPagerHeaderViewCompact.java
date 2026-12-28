@@ -336,6 +336,10 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
       return;
     }
 
+    // XGram: right to left, everything here is counted from the right edge, where the first tab is: the spare room for the
+    // labels that don't show is at the strip's left then (the open tab's label was cut off at its start), and a scroll
+    // goes the other way
+    final boolean rtl = Lang.rtl();
     final int viewWidth;
     final int topViewMarginRightDiff;
     final ViewPagerTopView topView = getTopView();
@@ -344,11 +348,13 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
       final int totalWidth = topView.getTotalWidth();
       final int itemsWidth = topView.getItemsWidth(selectionFactor);
       int widthDiff = Math.min(itemsWidth - totalWidth, 0);
-      topViewMarginRightDiff = widthDiff - Views.getRightMargin(topView);
-      Views.setRightMargin(topView, widthDiff);
+      topViewMarginRightDiff = widthDiff - (rtl ? Views.getLeftMargin(topView) : Views.getRightMargin(topView));
+      Views.setLeftMargin(topView, rtl ? widthDiff : 0);
+      Views.setRightMargin(topView, rtl ? 0 : widthDiff);
       viewWidth = itemsWidth;
     } else {
       topViewMarginRightDiff = 0;
+      Views.setLeftMargin(topView, 0);
       Views.setRightMargin(topView, 0);
       viewWidth = topView.getMeasuredWidth();
     }
@@ -365,8 +371,10 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
       - headerView.getPaddingRight()
       - Views.getLeftMargin(this)
       - Views.getRightMargin(this), selfWidth);
-    final int parentPaddingLeft = recyclerView.getPaddingLeft();
-    final int parentPaddingRight = recyclerView.getPaddingRight();
+    final int parentPaddingLeft = rtl ? recyclerView.getPaddingRight() : recyclerView.getPaddingLeft();
+    final int parentPaddingRight = rtl ? recyclerView.getPaddingLeft() : recyclerView.getPaddingRight();
+    final int currentLeft = rtl ? parentWidth - view.getRight() : view.getLeft();
+    final int direction = rtl ? -1 : 1;
     final int parentMaxWidth = Math.max(selfMaxWidth
       - getPaddingLeft()
       - getPaddingRight()
@@ -379,15 +387,15 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
     if (minViewLeft > maxViewLeft) {
       return;
     }
-    final int viewLeft = MathUtils.clamp(view.getLeft(), minViewLeft, maxViewLeft); // TODO RTL
+    final int viewLeft = MathUtils.clamp(currentLeft, minViewLeft, maxViewLeft);
     final int viewMaxNonScrollableWidth = parentMaxWidth - parentPaddingLeft - parentPaddingRight;
     final float topViewTranslationX;
     if (animated && topViewMarginRightDiff != 0) {
       int oldViewWidth = viewWidth - topViewMarginRightDiff;
       if (oldViewWidth < viewMaxNonScrollableWidth && isCenteredHorizontally()) {
-        topViewTranslationX = (Math.min(viewWidth, viewMaxNonScrollableWidth) - oldViewWidth) / 2f;
+        topViewTranslationX = direction * (Math.min(viewWidth, viewMaxNonScrollableWidth) - oldViewWidth) / 2f;
       } else {
-        topViewTranslationX = view.getLeft() - viewLeft;
+        topViewTranslationX = direction * (currentLeft - viewLeft);
       }
     } else {
       topViewTranslationX = 0f;
@@ -408,9 +416,9 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
     if (xgramCenterSelected) {
       // XGram: Material 3 scrollable tabs keep the selected tab centred, clamped to the strip's ends (so the first tab
       // rests at the start, the last one is fully reachable); a tap springs the strip there
-      final float selectionCenter = Lang.rtl() ? viewWidth - (selectionLeft + selectionWidth / 2f) : selectionLeft + selectionWidth / 2f;
-      final int desiredViewLeft = MathUtils.clamp(Math.round(parentWidthAfterLayout / 2f - selectionCenter), minViewLeft, maxViewLeft);
+      final float selectionCenter = selectionLeft + selectionWidth / 2f;
       final int currentViewLeft = view.getLeft();
+      final int desiredViewLeft = currentViewLeft + direction * (MathUtils.clamp(Math.round(parentWidthAfterLayout / 2f - selectionCenter), minViewLeft, maxViewLeft) - currentLeft);
       xgramScrollTo(desiredViewLeft, currentViewLeft, animated || (hasUserInteraction && Math.abs(desiredViewLeft - currentViewLeft) >= Screen.dp(2f)));
       if (animated && topViewTranslationX != 0f) {
         animateTopViewTranslationX(topViewTranslationX, interpolator, computeScrollDuration(topViewTranslationX, parentWidthAfterLayout));
@@ -423,7 +431,7 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
     if ((selfWidth < selfMaxWidth) || (topView.getMaxStableWidth() - parentWidth) < lastItemWidth / 2) {
       int desiredViewLeft = (int) (maxViewLeft * (1f - totalFactor) + minViewLeft * totalFactor);
       if (viewLeft != desiredViewLeft) {
-        int diff = (viewLeft - desiredViewLeft)/* * (Lang.rtl() ? -1 : 1)*/;  // TODO RTL
+        int diff = (viewLeft - desiredViewLeft) * direction;
         if (animated) {
           if (topViewTranslationX != 0f) {
             animationDuration = computeScrollDuration(diff, parentWidthAfterLayout);
@@ -457,7 +465,7 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
         int newViewLeft = viewLeft + (desiredSelectionX - visibleSelectionX);
         newViewLeft = MathUtils.clamp(newViewLeft, minViewLeft, maxViewLeft);
         if (newViewLeft != viewLeft) {
-          int offset = (viewLeft - newViewLeft)/* * (Lang.rtl() ? -1 : 1)*/; // TODO RTL
+          int offset = (viewLeft - newViewLeft) * direction;
           if (animated) {
             if (topViewTranslationX != 0f) {
               animationDuration = computeScrollDuration(offset, parentWidthAfterLayout);

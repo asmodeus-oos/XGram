@@ -1968,10 +1968,13 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
           avail = Screen.dp(topicName != null ? 190f : 120f);
         }
         if (avail > 0) {
-          Text.Builder b = new Text.Builder(fullPrefix, avail, getTextStyleProvider(listMode), BitwiseUtils.hasFlag(flags, FLAG_TEXT_DRAFT) ? TextColorSets.Regular.NEGATIVE : TextColorSets.Regular.NORMAL)
+          final boolean isSuffixed = needSuffix && listMode == Settings.CHAT_MODE_2LINE;
+          // XGram: right to left, an English "Topic › Sender" stays as it is and the colon goes to its other end, before the text
+          final boolean isLtrName = isSuffixed && Lang.rtl() && com.fahadali.xgram.appearance.XgramRtl.isLtr(fullPrefix);
+          Text.Builder b = new Text.Builder(isLtrName ? com.fahadali.xgram.appearance.XgramRtl.LRM + " :" + fullPrefix : fullPrefix, avail, getTextStyleProvider(listMode), BitwiseUtils.hasFlag(flags, FLAG_TEXT_DRAFT) ? TextColorSets.Regular.NEGATIVE : TextColorSets.Regular.NORMAL)
             .singleLine()
             .textFlags(Text.FLAG_ELLIPSIZE_NO_FILL);
-          if (needSuffix && listMode == Settings.CHAT_MODE_2LINE) {
+          if (isSuffixed && !isLtrName) {
             b.suffix(": ");
           }
           this.prefix = b.build();

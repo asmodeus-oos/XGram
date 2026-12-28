@@ -41,10 +41,14 @@ public final class XgramRtl {
 
   /** A left to right text inside an Urdu line: its first and last sign ("@", "!", "?") stay on their own side. */
   public static @NonNull String mark (@NonNull String text) {
-    return Lang.rtl() && !text.isEmpty() && !TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(text, 0, text.length()) ? LRM + text + LRM : text;
+    return Lang.rtl() && !text.isEmpty() && isLtr(text) ? LRM + text + LRM : text;
   }
 
-  private static final String LRM = "\u200E";
+  public static boolean isLtr (@NonNull String text) {
+    return !TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(text, 0, text.length());
+  }
+
+  public static final String LRM = "\u200E";
 
   /** From here on everything is drawn mirrored; {@link #unflip} each text and picture. The caller restores the canvas. */
   public static boolean flip (@NonNull Canvas c, int viewWidth) {
