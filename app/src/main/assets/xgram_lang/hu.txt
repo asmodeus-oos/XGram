@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Alul, telefonokon és a külső kijelzőn
 XgramBottomNavSaved	Mentett
 XgramBubbleCorners	Buborékok sarkai
 XgramBubbleMergedCorners	Buborékok közti sarkok
+XgramBubbleOutline	Buborék körvonala
 XgramBubbleTail	Buborék csücske
 XgramBubblesChannels	Buborékok a csatornákban
 XgramBubblesChats	Buborékok a csevegésekben
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Új csevegés
 XgramFabNewStory	Új történet
 XgramFactCheck	Tényellenőrzés
 XgramFailureMessageText	Ezt az üzenetet egy hiba miatt nem sikerült megjeleníteni. Másold ki az alábbi részleteket, és küldd el privátban egy XGram-adminnak. Azt, hogy kinek küldd, az @XGramTD csoport Support témájában kérdezheted meg. Köszönjük!
+XgramFavoriteChats	Kedvenc csevegések
+XgramFavoriteChatsAdd	Csevegés hozzáadása
+XgramFavoriteChatsGone	A csevegés nem érhető el
+XgramFavoriteChatsInfo	Megosztáskor és továbbításkor ezek a csevegések vannak elöl, közvetlenül a Mentett üzenetek után. Húzással rendezheted őket, koppintással eltávolíthatod valamelyiket. Vagy tarts nyomva egy csevegést a megosztási panelen.
+XgramFavoriteChatsList	A kedvenceid
+XgramFavoriteChatsPreview	A megosztási panel előnézete, elöl a kedvenc csevegéseiddel
+XgramFavoriteChatsRemove	Eltávolítod a kedvencek közül: %1$s?
+XgramFavoriteChatsSaved	A Mentett üzenetek mindig az első
 XgramFeed	Hírfolyam
 XgramFeedAgeHours	%1$d órája
 XgramFeedAgeMinutes	%1$d perce
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emodzsi|emoji|emodzsikategória|kategóriák|emodzsipane
 XgramSearchKwExportProtected	csevegés exportálása|csevegésexport|védett exportálása|mentés korlátozása
 XgramSearchKwExpressive	material 3|m3|expressive|új dizájn|kinézet
 XgramSearchKwFaq	segítség|gyik|kérdések|súgó
+XgramSearchKwFavoriteChats	kedvencek, megosztás, továbbítás, rögzítés, csillag, első, sorrend
 XgramSearchKwFolderStyle	mappastílus|ikonok|címkék|felül|alul
 XgramSearchKwFolders	mappák|fülek|szűrők|csevegéslista
 XgramSearchKwFont	betűtípus|betűméret|szövegméret|nagyobb szöveg|font
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	béta|nightly|ci|csatorna
 XgramSearchKwUrdu	urdu, Roman Urdu, átírás, transzliteráció, írás, betűk, latin betűk, hindi, billentyűzet
 XgramSearchKwUsername	felhasználónév|@|név|link|t.me
 XgramSearchKwVersion	verzió|build|névjegy|frissítés|változások
+XgramSearchKwVoiceHq	hangüzenet, minőség, HQ, HD, tiszta, hang, bitráta, felvétel, mikrofon
+XgramSearchKwVoiceNoiseFilter	zaj, háttér, ventilátor, forgalom, szél, szűrő, zajszűrés, hangüzenet, felvétel, mikrofon
 XgramSearchKwWallpaper	háttérkép|háttér|tapéta
 XgramSearchKwWebsites	webhelyek|botok|bejelentkezés
 XgramSearchKwWidgets	widget, widgetek, modul, kezdőképernyő, indító, launcher, olvasatlan, kitűzött, kedvencek
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Egyszer
 XgramViewOnceTimer	Önmegsemmisítő időzítő…
 XgramViewOnceVideo	Egyszer megtekinthető videó
 XgramVoiceCall	Hanghívás
+XgramVoiceHq	Hangüzenetek felvétele HQ-ban
+XgramVoiceHqSub	Tisztább hang, nagyjából kétszeres méret
+XgramVoiceNoiseFilter	Kevesebb háttérzaj
+XgramVoiceNoiseFilterSub	Halkabb ventilátor és forgalom a hangüzeneteidben
 XgramVoicePreview	Egy hangüzenet a szövegével
 XgramVoiceTextEdit	Szerkesztés
 XgramVoiceTextFailed	Nem sikerült szöveggé alakítani

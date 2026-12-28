@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Abajo, en teléfonos y en la pantalla exterior
 XgramBottomNavSaved	Guardados
 XgramBubbleCorners	Esquinas de las burbujas
 XgramBubbleMergedCorners	Esquinas entre burbujas
+XgramBubbleOutline	Contorno de la burbuja
 XgramBubbleTail	Pico de la burbuja
 XgramBubblesChannels	Burbujas en los canales
 XgramBubblesChats	Burbujas en los chats
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Nuevo chat
 XgramFabNewStory	Nueva historia
 XgramFactCheck	Verificación de datos
 XgramFailureMessageText	No se pudo mostrar este mensaje por un error. Copia los detalles de abajo y envíalos en privado a un administrador de XGram. Pregunta en Support, en @XGramTD, a quién enviarlos. ¡Gracias!
+XgramFavoriteChats	Chats favoritos
+XgramFavoriteChatsAdd	Añadir un chat
+XgramFavoriteChatsGone	Chat no disponible
+XgramFavoriteChatsInfo	Estos chats aparecen primero cuando compartes o reenvías algo, justo después de Mensajes guardados. Arrástralos para ordenarlos y toca uno para quitarlo. O mantén pulsado un chat en el panel para compartir.
+XgramFavoriteChatsList	Tus favoritos
+XgramFavoriteChatsPreview	Vista previa del panel para compartir con tus chats favoritos al principio
+XgramFavoriteChatsRemove	¿Quitar %1$s de tus favoritos?
+XgramFavoriteChatsSaved	Mensajes guardados siempre va primero
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emojis|categoría de emojis|categorías de emojis|
 XgramSearchKwExportProtected	exportar chat|exportación|exportar protegido|restringir guardado
 XgramSearchKwExpressive	material 3|m3|expressive|expresivo|nuevo diseño|aspecto
 XgramSearchKwFaq	ayuda|preguntas frecuentes|preguntas|faq
+XgramSearchKwFavoriteChats	favoritos, compartir, reenviar, fijar, estrella, primero, orden
 XgramSearchKwFolderStyle	estilo de carpetas|iconos|nombres|arriba|abajo
 XgramSearchKwFolders	carpetas|pestañas|filtros|lista de chats
 XgramSearchKwFont	fuente|letra|tamaño del texto|tamaño de letra|texto más grande|tipografía
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdu, urdu romanizado, roman urdu, transliteración, alfabeto, escritura, letras, hindi, teclado
 XgramSearchKwUsername	alias|nombre de usuario|usuario|@|enlace|t.me
 XgramSearchKwVersion	versión|compilación|acerca de|actualizar|actualización|novedades|cambios
+XgramSearchKwVoiceHq	mensaje de voz, nota de voz, calidad, HQ, HD, claro, sonido, audio, bitrate, grabar, micrófono
+XgramSearchKwVoiceNoiseFilter	ruido, fondo, ventilador, tráfico, viento, filtro, supresión, mensaje de voz, grabar, micrófono
 XgramSearchKwWallpaper	fondo|fondo de pantalla|fondo de chat|papel tapiz
 XgramSearchKwWebsites	sitios web|bots|inicio de sesión
 XgramSearchKwWidgets	widget, pantalla de inicio, launcher, no leídos, anclados, favoritos
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Una vez
 XgramViewOnceTimer	Temporizador de autodestrucción…
 XgramViewOnceVideo	Video para ver una vez
 XgramVoiceCall	Llamada de voz
+XgramVoiceHq	Grabar mensajes de voz en HQ
+XgramVoiceHqSub	Sonido más claro, cerca del doble de tamaño
+XgramVoiceNoiseFilter	Menos ruido de fondo
+XgramVoiceNoiseFilterSub	Ventiladores y tráfico más bajos en los mensajes de voz que grabas
 XgramVoicePreview	Un mensaje de voz con su texto
 XgramVoiceTextEdit	Editar
 XgramVoiceTextFailed	No se pudo transcribir

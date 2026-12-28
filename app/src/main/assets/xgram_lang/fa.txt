@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	پایین صفحه در گوشی و صفحهٔ بیرو
 XgramBottomNavSaved	ذخیره‌شده
 XgramBubbleCorners	گوشه‌های حباب
 XgramBubbleMergedCorners	گوشه‌های بین حباب‌ها
+XgramBubbleOutline	خط دور حباب
 XgramBubbleTail	دنبالهٔ حباب
 XgramBubblesChannels	حباب در کانال‌ها
 XgramBubblesChats	حباب در گفتگوها
@@ -1545,6 +1546,14 @@ XgramFabNewChat	گفتگوی جدید
 XgramFabNewStory	استوری جدید
 XgramFactCheck	راستی‌آزمایی
 XgramFailureMessageText	این پیام به‌دلیل یک خطا نمایش داده نشد. جزئیات زیر را کپی کنید و خصوصی برای یکی از مدیران XGram بفرستید. در بخش Support در ‎@XGramTD بپرسید برای چه کسی بفرستید. سپاسگزاریم!
+XgramFavoriteChats	گفتگوهای محبوب
+XgramFavoriteChatsAdd	افزودن گفتگو
+XgramFavoriteChatsGone	گفتگو در دسترس نیست
+XgramFavoriteChatsInfo	وقتی چیزی را به اشتراک می‌گذارید یا هدایت می‌کنید، این گفتگوها اول می‌آیند، درست بعد از پیام‌های ذخیره‌شده. برای تغییر ترتیب آن‌ها را بکشید و برای حذف روی گفتگو بزنید. یا گفتگویی را در برگهٔ اشتراک‌گذاری نگه دارید.
+XgramFavoriteChatsList	علاقه‌مندی‌های شما
+XgramFavoriteChatsPreview	پیش‌نمایش برگهٔ اشتراک‌گذاری با گفتگوهای محبوب شما در ابتدا
+XgramFavoriteChatsRemove	‏%1$s از علاقه‌مندی‌ها حذف شود؟
+XgramFavoriteChatsSaved	پیام‌های ذخیره‌شده همیشه اول می‌آید
 XgramFeed	فید
 XgramFeedAgeHours	%1$d ساعت
 XgramFeedAgeMinutes	%1$d دقیقه
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	ایموجی|دستهٔ ایموجی|دسته‌بندی
 XgramSearchKwExportProtected	برون‌بری گفتگو|خروجی گرفتن از چت|گفتگوی محافظت‌شده|محدودیت ذخیره
 XgramSearchKwExpressive	‏material 3|m3|expressive|طراحی جدید|ظاهر
 XgramSearchKwFaq	راهنما|پرسش‌های متداول|سؤالات|faq
+XgramSearchKwFavoriteChats	علاقه‌مندی, محبوب, موردعلاقه, اشتراک‌گذاری, هدایت, فوروارد, سنجاق, ستاره, اول, ترتیب
 XgramSearchKwFolderStyle	سبک پوشه|آیکون‌ها|نام‌ها|بالا|پایین
 XgramSearchKwFolders	پوشه‌ها|فولدر|زبانه‌ها|تب|فیلترها|فهرست گفتگوها
 XgramSearchKwFont	قلم|فونت|اندازه متن|اندازه قلم|متن بزرگ‌تر
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	بتا|آزمایشی|ci|کانال به‌روزرس
 XgramSearchKwUrdu	اردو, اردوی لاتین, رومن اردو, Roman Urdu, فینگلیش, نویسه‌گردانی, خط, حروف, هندی, صفحه‌کلید, کیبورد
 XgramSearchKwUsername	نام کاربری|یوزرنیم|@|آیدی|لینک|t.me
 XgramSearchKwVersion	نسخه|بیلد|درباره|به‌روزرسانی|آپدیت|تغییرات
+XgramSearchKwVoiceHq	پیام صوتی, ویس, کیفیت, کیفیت بالا, واضح, صدا, ضبط, میکروفون, HQ, HD
+XgramSearchKwVoiceNoiseFilter	نویز, سروصدا, پس‌زمینه, پنکه, خیابان, باد, فیلتر, حذف نویز, پیام صوتی, ویس, ضبط, میکروفون
 XgramSearchKwWallpaper	کاغذدیواری|والپیپر|پس‌زمینه|تصویر زمینه
 XgramSearchKwWebsites	وب‌سایت‌ها|ربات‌ها|ورود
 XgramSearchKwWidgets	ویجت, ابزارک, ابزاره, صفحهٔ اصلی, لانچر, خوانده‌نشده, سنجاق‌شده, علاقه‌مندی‌ها, widget
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	یک بار
 XgramViewOnceTimer	زمان‌سنج خودتخریبی…
 XgramViewOnceVideo	ویدیوی یک‌بارمصرف
 XgramVoiceCall	تماس صوتی
+XgramVoiceHq	ضبط پیام صوتی با کیفیت بالا
+XgramVoiceHqSub	صدای واضح‌تر، حجم حدود دو برابر
+XgramVoiceNoiseFilter	نویز پس‌زمینهٔ کمتر
+XgramVoiceNoiseFilterSub	صدای کمتر پنکه و خیابان در پیام‌های صوتی که ضبط می‌کنید
 XgramVoicePreview	یک پیام صوتی با متن آن
 XgramVoiceTextEdit	ویرایش
 XgramVoiceTextFailed	به متن تبدیل نشد

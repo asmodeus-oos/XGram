@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Унизу на телефонах і зовнішньо
 XgramBottomNavSaved	Збережене
 XgramBubbleCorners	Кути бульбашок
 XgramBubbleMergedCorners	Кути між бульбашками
+XgramBubbleOutline	Контур бульбашки
 XgramBubbleTail	Хвостик бульбашки
 XgramBubblesChannels	Бульбашки в каналах
 XgramBubblesChats	Бульбашки в чатах
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Новий чат
 XgramFabNewStory	Нова історія
 XgramFactCheck	Перевірка фактів
 XgramFailureMessageText	Це повідомлення не вдалося показати через помилку. Скопіюйте подробиці нижче й надішліть їх приватно адміністратору XGram. Спитайте в темі Support у @XGramTD, кому їх надіслати. Дякуємо!
+XgramFavoriteChats	Улюблені чати
+XgramFavoriteChatsAdd	Додати чат
+XgramFavoriteChatsGone	Чат недоступний
+XgramFavoriteChatsInfo	Ці чати йдуть першими, коли ви ділитеся чи пересилаєте, одразу після «Збереженого». Перетягніть їх, щоб змінити порядок, торкніться чату, щоб прибрати його. Або утримуйте чат у меню «Поділитися».
+XgramFavoriteChatsList	Ваші улюблені
+XgramFavoriteChatsPreview	Приклад меню «Поділитися» з улюбленими чатами попереду
+XgramFavoriteChatsRemove	Прибрати чат «%1$s» з улюблених?
+XgramFavoriteChatsSaved	«Збережене» завжди на першому місці
 XgramFeed	Стрічка
 XgramFeedAgeHours	%1$d год
 XgramFeedAgeMinutes	%1$d хв
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	емодзі|смайли|категорія емодз�
 XgramSearchKwExportProtected	експорт чату|експортувати чат|експорт захищеного|заборона збереження
 XgramSearchKwExpressive	material 3|m3|expressive|новий дизайн|вигляд
 XgramSearchKwFaq	допомога|довідка|faq|запитання|питання
+XgramSearchKwFavoriteChats	улюблені, обране, поділитися, переслати, закріпити, зірка, перші, порядок
 XgramSearchKwFolderStyle	стиль папок|іконки|назви|вгорі|внизу
 XgramSearchKwFolders	папки|вкладки|фільтри|список чатів
 XgramSearchKwFont	шрифт|розмір тексту|розмір шрифту|більший текст|гарнітура
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	бета|nightly|ci|канал
 XgramSearchKwUrdu	урду, урду латиницею, латиниця, трансліт, транслітерація, абетка, літери, гінді, клавіатура
 XgramSearchKwUsername	ім'я користувача|юзернейм|нік|@|посилання|t.me
 XgramSearchKwVersion	версія|збірка|про застосунок|оновлення|зміни
+XgramSearchKwVoiceHq	голосове повідомлення, голосові, якість, HQ, HD, чистий звук, звук, аудіо, бітрейт, запис, мікрофон
+XgramSearchKwVoiceNoiseFilter	шум, фон, вентилятор, машини, вітер, фільтр, шумозаглушення, голосове повідомлення, запис, мікрофон
 XgramSearchKwWallpaper	шпалери|фон|тло
 XgramSearchKwWebsites	вебсайти|сайти|боти|вхід
 XgramSearchKwWidgets	віджет, віджети, головний екран, робочий стіл, лаунчер, непрочитані, закріплені, вибрані, обране
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Один раз
 XgramViewOnceTimer	Таймер самознищення…
 XgramViewOnceVideo	Одноразове відео
 XgramVoiceCall	Голосовий дзвінок
+XgramVoiceHq	Записувати голосові в HQ
+XgramVoiceHqSub	Чистіший звук, розмір приблизно вдвічі більший
+XgramVoiceNoiseFilter	Менше фонового шуму
+XgramVoiceNoiseFilterSub	Вентилятори й машини тихіші в голосових, які ви записуєте
 XgramVoicePreview	Голосове повідомлення з його текстом
 XgramVoiceTextEdit	Редагувати
 XgramVoiceTextFailed	Не вдалося розшифрувати

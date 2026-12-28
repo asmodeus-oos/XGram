@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	בתחתית המסך בטלפונים ובמסך החי
 XgramBottomNavSaved	שמורות
 XgramBubbleCorners	פינות הבועה
 XgramBubbleMergedCorners	פינות בין בועות
+XgramBubbleOutline	קו מתאר לבועה
 XgramBubbleTail	זנב הבועה
 XgramBubblesChannels	בועות בערוצים
 XgramBubblesChats	בועות בצ'אטים
@@ -1545,6 +1546,14 @@ XgramFabNewChat	צ'אט חדש
 XgramFabNewStory	סטורי חדש
 XgramFactCheck	בדיקת עובדות
 XgramFailureMessageText	לא ניתן היה להציג את ההודעה הזאת בגלל שגיאה. אפשר להעתיק את הפרטים שלמטה ולשלוח אותם בפרטי למנהל של XGram. בנושא Support בקבוצה ‎@XGramTD אפשר לשאול למי לשלוח. תודה!
+XgramFavoriteChats	צ'אטים מועדפים
+XgramFavoriteChatsAdd	הוספת צ'אט
+XgramFavoriteChatsGone	הצ'אט לא זמין
+XgramFavoriteChatsInfo	הצ'אטים האלה מופיעים ראשונים בשיתוף או בהעברה, מיד אחרי ההודעות השמורות. גרירה משנה את הסדר, והקשה על צ'אט מסירה אותו. אפשר גם ללחוץ לחיצה ארוכה על צ'אט בחלון השיתוף.
+XgramFavoriteChatsList	המועדפים שלך
+XgramFavoriteChatsPreview	תצוגה מקדימה של חלון השיתוף עם הצ'אטים המועדפים בהתחלה
+XgramFavoriteChatsRemove	להסיר את %1$s מהמועדפים?
+XgramFavoriteChatsSaved	ההודעות השמורות תמיד ראשונות
 XgramFeed	פיד
 XgramFeedAgeHours	%1$d שע'
 XgramFeedAgeMinutes	%1$d דק'
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	אימוג'י|קטגוריות אימוג'י|לוח אי
 XgramSearchKwExportProtected	ייצוא צ'אט|ייצוא|ייצוא מוגן|הגבלת שמירה
 XgramSearchKwExpressive	‏material 3|m3|אקספרסיבי|עיצוב חדש|מראה
 XgramSearchKwFaq	עזרה|שאלות נפוצות|שאלות|faq
+XgramSearchKwFavoriteChats	מועדפים, אהובים, שיתוף, העברה, הצמדה, כוכב, ראשון, סדר
 XgramSearchKwFolderStyle	סגנון תיקיות|סמלים|תוויות|למעלה|למטה
 XgramSearchKwFolders	תיקיות|לשוניות|טאבים|מסננים|רשימת צ'אטים
 XgramSearchKwFont	גופן|פונט|גודל טקסט|גודל גופן|טקסט גדול
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	בטא|beta|nightly|ci|ערוץ
 XgramSearchKwUrdu	אורדו, אורדו באותיות לטיניות, Roman Urdu, תעתיק, כתב, אותיות, הינדי, מקלדת
 XgramSearchKwUsername	שם משתמש|@|קישור|t.me
 XgramSearchKwVersion	גרסה|אודות|עדכון|מה חדש|version
+XgramSearchKwVoiceHq	הודעה קולית, איכות, HQ, HD, ברור, צליל, קול, הקלטה, מיקרופון
+XgramSearchKwVoiceNoiseFilter	רעש, רקע, מאוורר, תנועה, רוח, סינון, הפחתת רעש, הודעה קולית, הקלטה, מיקרופון
 XgramSearchKwWallpaper	טפט|רקע
 XgramSearchKwWebsites	אתרים|בוטים|התחברות
 XgramSearchKwWidgets	ווידג'ט, ווידג'טים, וידג'ט, מסך הבית, לאנצ'ר, לא נקראו, מוצמדים, מועדפים, widget
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	פעם אחת
 XgramViewOnceTimer	טיימר השמדה עצמית…
 XgramViewOnceVideo	סרטון לצפייה חד-פעמית
 XgramVoiceCall	שיחה קולית
+XgramVoiceHq	הקלטת הודעות קוליות ב-HQ
+XgramVoiceHqSub	צליל ברור יותר, בערך פי שניים בגודל
+XgramVoiceNoiseFilter	פחות רעשי רקע
+XgramVoiceNoiseFilterSub	מאווררים ותנועה נשמעים חלש יותר בהודעות הקוליות שהקלטת
 XgramVoicePreview	הודעה קולית עם הטקסט שלה
 XgramVoiceTextEdit	עריכה
 XgramVoiceTextFailed	התמלול נכשל

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Telefonlarda ve kapak ekranında altta
 XgramBottomNavSaved	Kayıtlı
 XgramBubbleCorners	Balon köşeleri
 XgramBubbleMergedCorners	Balonlar arasındaki köşeler
+XgramBubbleOutline	Balon çerçevesi
 XgramBubbleTail	Balon kuyruğu
 XgramBubblesChannels	Kanallarda balonlar
 XgramBubblesChats	Sohbetlerde balonlar
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Yeni sohbet
 XgramFabNewStory	Yeni hikâye
 XgramFactCheck	Doğruluk kontrolü
 XgramFailureMessageText	Bu mesaj bir hata nedeniyle gösterilemedi. Aşağıdaki ayrıntıları kopyalayıp özelden bir XGram yöneticisine gönderin. Kime göndereceğinizi @XGramTD içindeki Support konusunda sorun. Teşekkürler!
+XgramFavoriteChats	Favori sohbetler
+XgramFavoriteChatsAdd	Sohbet ekle
+XgramFavoriteChatsGone	Sohbet kullanılamıyor
+XgramFavoriteChatsInfo	Bir şey paylaşırken veya iletirken bu sohbetler Kayıtlı Mesajlar'dan hemen sonra, en başta çıkar. Sıralamak için sürükleyin, çıkarmak için dokunun. Ya da paylaşım panelinde bir sohbeti basılı tutun.
+XgramFavoriteChatsList	Favorileriniz
+XgramFavoriteChatsPreview	Favori sohbetlerin başta olduğu paylaşım panelinin önizlemesi
+XgramFavoriteChatsRemove	%1$s favorilerden çıkarılsın mı?
+XgramFavoriteChatsSaved	Kayıtlı Mesajlar her zaman en başta
 XgramFeed	Akış
 XgramFeedAgeHours	%1$d sa
 XgramFeedAgeMinutes	%1$d dk
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emoji kategorisi|emoji kategorileri|emoji paneli|e
 XgramSearchKwExportProtected	sohbeti dışa aktar|sohbet dışa aktarma|korumalı dışa aktarma|kaydetmeyi kısıtla
 XgramSearchKwExpressive	material 3|m3|expressive|yeni tasarım|görünüm
 XgramSearchKwFaq	yardım|sss|sorular
+XgramSearchKwFavoriteChats	favoriler, paylaş, ilet, sabitle, yıldız, önce, sıra
 XgramSearchKwFolderStyle	klasör stili|simgeler|adlar|üst|alt
 XgramSearchKwFolders	klasörler|sekmeler|filtreler|sohbet listesi
 XgramSearchKwFont	yazı tipi|font|yazı boyutu|metin boyutu|daha büyük yazı
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	Urduca, Latin harfleriyle Urduca, roman urdu, harf çevirisi, transliterasyon, alfabe, harfler, Hintçe, klavye
 XgramSearchKwUsername	kullanıcı adı|@|bağlantı|link|t.me
 XgramSearchKwVersion	sürüm|versiyon|derleme|hakkında|güncelleme|yenilikler
+XgramSearchKwVoiceHq	sesli mesaj, kalite, HQ, HD, net, ses, bit hızı, kayıt, mikrofon
+XgramSearchKwVoiceNoiseFilter	gürültü, arka plan, fan, trafik, rüzgâr, filtre, gürültü engelleme, sesli mesaj, kayıt, mikrofon
 XgramSearchKwWallpaper	duvar kağıdı|duvar kâğıdı|arka plan
 XgramSearchKwWebsites	web siteleri|siteler|botlar|giriş
 XgramSearchKwWidgets	widget, ana ekran, launcher, okunmamış, sabitlenen, favoriler
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Bir kez
 XgramViewOnceTimer	Kendini imha sayacı…
 XgramViewOnceVideo	Tek seferlik video
 XgramVoiceCall	Sesli arama
+XgramVoiceHq	Sesli mesajları HQ kaydet
+XgramVoiceHqSub	Daha net ses, yaklaşık iki kat boyut
+XgramVoiceNoiseFilter	Daha az arka plan gürültüsü
+XgramVoiceNoiseFilterSub	Kaydettiğiniz sesli mesajlarda fan ve trafik sesi azalır
 XgramVoicePreview	Metniyle birlikte bir sesli mesaj
 XgramVoiceTextEdit	Düzenle
 XgramVoiceTextFailed	Metne dönüştürülemedi

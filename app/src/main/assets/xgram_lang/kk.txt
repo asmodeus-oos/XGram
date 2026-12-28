@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Телефондарда және сыртқы экра�
 XgramBottomNavSaved	Сақталған
 XgramBubbleCorners	Көпіршік бұрыштары
 XgramBubbleMergedCorners	Көпіршіктер арасындағы бұрыштар
+XgramBubbleOutline	Көпіршік жиегі
 XgramBubbleTail	Көпіршік құйрығы
 XgramBubblesChannels	Арналардағы көпіршіктер
 XgramBubblesChats	Чаттардағы көпіршіктер
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Жаңа чат
 XgramFabNewStory	Жаңа сторис
 XgramFactCheck	Фактіні тексеру
 XgramFailureMessageText	Қатеге байланысты бұл хабарламаны көрсету мүмкін болмады. Төмендегі мәліметтерді көшіріп, XGram әкімшісіне жеке хабарламамен жіберіңіз. Кімге жіберу керегін @XGramTD тобындағы Support бөлімінен сұраңыз. Рақмет!
+XgramFavoriteChats	Таңдаулы чаттар
+XgramFavoriteChatsAdd	Чат қосу
+XgramFavoriteChatsGone	Чат қолжетімсіз
+XgramFavoriteChatsInfo	Бірдеңе бөліскенде не қайта жібергенде осы чаттар бірінші тұрады, Сақталған хабарламалардан кейін бірден. Ретін өзгерту үшін сүйреңіз, алып тастау үшін чатты түртіңіз. Немесе бөлісу терезесінде чатты басып тұрыңыз.
+XgramFavoriteChatsList	Таңдаулыларыңыз
+XgramFavoriteChatsPreview	Таңдаулы чаттар басында тұрған бөлісу терезесінің көрінісі
+XgramFavoriteChatsRemove	«%1$s» чатын таңдаулылардан алып тастау керек пе?
+XgramFavoriteChatsSaved	Сақталған хабарламалар әрқашан бірінші тұрады
 XgramFeed	Таспа
 XgramFeedAgeHours	%1$d сағ
 XgramFeedAgeMinutes	%1$d мин
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	эмодзи|эмодзи санаты|эмодзи са
 XgramSearchKwExportProtected	чатты экспорттау|чат экспорты|қорғалғанды экспорттау|сақтауды шектеу
 XgramSearchKwExpressive	material 3|m3|expressive|жаңа дизайн|көрініс
 XgramSearchKwFaq	көмек|faq|сұрақтар
+XgramSearchKwFavoriteChats	таңдаулы, сүйікті, бөлісу, қайта жіберу, бекіту, жұлдыз, бірінші, рет
 XgramSearchKwFolderStyle	қалта стилі|белгішелер|атаулар|жоғарыда|төменде
 XgramSearchKwFolders	қалталар|қойындылар|сүзгілер|чаттар тізімі|папки
 XgramSearchKwFont	қаріп|мәтін өлшемі|қаріп өлшемі|ірі мәтін|шрифт
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	бета|nightly|ci|арна
 XgramSearchKwUrdu	урду, латын әрпіндегі урду, Roman Urdu, транслитерация, жазу, әріптер, латын, хинди, пернетақта
 XgramSearchKwUsername	пайдаланушы аты|@|юзернейм|сілтеме|t.me
 XgramSearchKwVersion	нұсқа|құрастыру|туралы|жаңарту|өзгерістер|версия
+XgramSearchKwVoiceHq	дауыстық хабарлама, сапа, HQ, HD, анық, дыбыс, аудио, жазу, микрофон
+XgramSearchKwVoiceNoiseFilter	шу, фон, желдеткіш, көлік, жел, сүзгі, дауыстық хабарлама, жазу, микрофон
 XgramSearchKwWallpaper	тұсқағаз|фон|обои
 XgramSearchKwWebsites	веб-сайттар|боттар|кіру
 XgramSearchKwWidgets	виджет, виджеттер, негізгі экран, лаунчер, оқылмаған, бекітілген, таңдаулы, widget, главный экран
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Бір рет
 XgramViewOnceTimer	Өздігінен жойылу таймері…
 XgramViewOnceVideo	Бір рет көрілетін бейне
 XgramVoiceCall	Дауыстық қоңырау
+XgramVoiceHq	Дауыстық хабарламаны HQ сапада жазу
+XgramVoiceHqSub	Дыбысы анығырақ, көлемі екі есеге жуық
+XgramVoiceNoiseFilter	Фондық шу азырақ
+XgramVoiceNoiseFilterSub	Сіз жазған дауыстық хабарламаларда желдеткіш пен көлік дыбысы бәсеңдейді
 XgramVoicePreview	Мәтіні бар дауыстық хабарлама
 XgramVoiceTextEdit	Өзгерту
 XgramVoiceTextFailed	Мәтінге айналдыру мүмкін болмады

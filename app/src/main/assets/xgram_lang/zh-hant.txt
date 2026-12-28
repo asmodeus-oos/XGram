@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	在手機和外螢幕的底部
 XgramBottomNavSaved	儲存的訊息
 XgramBubbleCorners	氣泡圓角
 XgramBubbleMergedCorners	氣泡之間的圓角
+XgramBubbleOutline	氣泡外框
 XgramBubbleTail	氣泡尾巴
 XgramBubblesChannels	頻道中的氣泡
 XgramBubblesChats	對話中的氣泡
@@ -1545,6 +1546,14 @@ XgramFabNewChat	新對話
 XgramFabNewStory	新增限時動態
 XgramFactCheck	事實查核
 XgramFailureMessageText	發生錯誤，無法顯示這則訊息。請複製下方的詳細資訊，私下傳給 XGram 管理員。可以在 @XGramTD 的 Support 詢問該傳給誰。謝謝您！
+XgramFavoriteChats	最愛的對話
+XgramFavoriteChatsAdd	加入對話
+XgramFavoriteChatsGone	無法使用此對話
+XgramFavoriteChatsInfo	分享或轉傳時，這些對話會排在最前面，緊接在「儲存的訊息」之後。拖曳可調整順序，點一下可移除。也可以在分享面板中長按對話。
+XgramFavoriteChatsList	你的最愛
+XgramFavoriteChatsPreview	分享面板預覽，最愛的對話排在最前面
+XgramFavoriteChatsRemove	要從最愛中移除「%1$s」嗎？
+XgramFavoriteChatsSaved	「儲存的訊息」永遠排在最前面
 XgramFeed	動態消息
 XgramFeedAgeHours	%1$d 時
 XgramFeedAgeMinutes	%1$d 分
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	表情符號|表情符號類別|類別|表情符號面�
 XgramSearchKwExportProtected	匯出對話|對話匯出|匯出受保護|限制儲存
 XgramSearchKwExpressive	material 3|m3|expressive|新設計|外觀
 XgramSearchKwFaq	說明|常見問題|問題|faq
+XgramSearchKwFavoriteChats	最愛, 常用, 分享, 轉傳, 釘選, 星號, 優先, 順序
 XgramSearchKwFolderStyle	資料夾樣式|圖示|文字|頂端|底部
 XgramSearchKwFolders	資料夾|分頁|篩選|對話列表
 XgramSearchKwFont	字型|字體|文字大小|字型大小|放大文字
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	測試版|beta|nightly|ci|更新管道
 XgramSearchKwUrdu	烏爾都語, 烏爾都文, 羅馬烏爾都語, 拉丁字母, 轉寫, 音譯, 文字, 字母, 印地語, 鍵盤
 XgramSearchKwUsername	使用者名稱|用戶名|@|帳號|連結|t.me
 XgramSearchKwVersion	版本|關於|更新|更新紀錄|build
+XgramSearchKwVoiceHq	語音訊息, 音質, 高音質, HQ, HD, 清晰, 聲音, 位元率, 錄音, 麥克風
+XgramSearchKwVoiceNoiseFilter	噪音, 背景, 雜音, 風扇, 車流, 風聲, 降噪, 過濾, 語音訊息, 錄音, 麥克風
 XgramSearchKwWallpaper	背景|桌布|背景圖片
 XgramSearchKwWebsites	網站|機器人|登入
 XgramSearchKwWidgets	小工具, widget, 主畫面, 桌面, 啟動器, 未讀, 置頂, 我的最愛
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	一次
 XgramViewOnceTimer	自動銷毀計時器…
 XgramViewOnceVideo	限看一次的影片
 XgramVoiceCall	語音通話
+XgramVoiceHq	以高音質錄製語音訊息
+XgramVoiceHqSub	聲音更清晰，檔案約為兩倍大
+XgramVoiceNoiseFilter	減少背景噪音
+XgramVoiceNoiseFilterSub	錄製的語音訊息中，風扇聲和車流聲更小
 XgramVoicePreview	附有文字的語音訊息
 XgramVoiceTextEdit	編輯
 XgramVoiceTextFailed	無法轉為文字

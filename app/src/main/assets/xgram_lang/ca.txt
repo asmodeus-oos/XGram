@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	A la part de baix en telèfons i a la pantalla exterior
 XgramBottomNavSaved	Desats
 XgramBubbleCorners	Cantonades de les bombolles
 XgramBubbleMergedCorners	Cantonades entre bombolles
+XgramBubbleOutline	Contorn de la bombolla
 XgramBubbleTail	Cua de la bombolla
 XgramBubblesChannels	Bombolles als canals
 XgramBubblesChats	Bombolles als xats
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Xat nou
 XgramFabNewStory	Història nova
 XgramFactCheck	Verificació de fets
 XgramFailureMessageText	Aquest missatge no s'ha pogut mostrar a causa d'un error. Copia els detalls de sota i envia'ls en privat a un administrador de XGram. Pregunta a Support, a @XGramTD, a qui els has d'enviar. Gràcies!
+XgramFavoriteChats	Xats preferits
+XgramFavoriteChatsAdd	Afegeix un xat
+XgramFavoriteChatsGone	El xat no està disponible
+XgramFavoriteChatsInfo	Aquests xats surten primer quan comparteixes o reenvies alguna cosa, just després de Missatges desats. Arrossega'ls per ordenar-los i toca'n un per treure'l. O mantén premut un xat al panell per compartir.
+XgramFavoriteChatsList	Els teus preferits
+XgramFavoriteChatsPreview	Previsualització del panell per compartir amb els xats preferits al davant
+XgramFavoriteChatsRemove	Vols treure %1$s dels preferits?
+XgramFavoriteChatsSaved	Missatges desats sempre va primer
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|categoria d'emojis|categories d'emojis|tauler d'em
 XgramSearchKwExportProtected	exporta el xat|exportació de xats|exporta contingut protegit|restringeix desar
 XgramSearchKwExpressive	material 3|m3|expressive|disseny nou|aspecte
 XgramSearchKwFaq	ajuda|preguntes freqüents|preguntes|faq
+XgramSearchKwFavoriteChats	preferits, favorits, compartir, reenviar, fixar, estrella, primer, ordre
 XgramSearchKwFolderStyle	estil de carpetes|icones|etiquetes|a dalt|a baix
 XgramSearchKwFolders	carpetes|pestanyes|filtres|llista de xats
 XgramSearchKwFont	tipus de lletra|font|mida del text|mida de la lletra|text més gran|tipografia
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdú, urdu, urdú romanitzat, roman urdu, transliteració, alfabet, escriptura, lletres, hindi, teclat
 XgramSearchKwUsername	nom d'usuari|@|àlies|enllaç|t.me
 XgramSearchKwVersion	versió|compilació|quant a|actualització|novetats
+XgramSearchKwVoiceHq	missatge de veu, qualitat, HQ, HD, clar, so, àudio, gravar, micròfon, bitrate
+XgramSearchKwVoiceNoiseFilter	soroll, fons, ventilador, trànsit, vent, filtre, supressió, missatge de veu, gravar, micròfon
 XgramSearchKwWallpaper	fons|fons de pantalla|fons del xat
 XgramSearchKwWebsites	llocs web|bots|inici de sessió
 XgramSearchKwWidgets	widget, giny, pantalla d'inici, launcher, no llegits, fixats, preferits
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Un cop
 XgramViewOnceTimer	Temporitzador d'autodestrucció…
 XgramViewOnceVideo	Vídeo d'una sola visualització
 XgramVoiceCall	Trucada de veu
+XgramVoiceHq	Grava missatges de veu en HQ
+XgramVoiceHqSub	So més clar, el doble de mida aproximadament
+XgramVoiceNoiseFilter	Menys soroll de fons
+XgramVoiceNoiseFilterSub	Ventiladors i trànsit més fluixos als missatges de veu que graves
 XgramVoicePreview	Un missatge de veu amb el seu text
 XgramVoiceTextEdit	Edita
 XgramVoiceTextFailed	No s'ha pogut transcriure

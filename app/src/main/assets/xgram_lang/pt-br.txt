@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na parte de baixo em telefones e na tela externa
 XgramBottomNavSaved	Salvas
 XgramBubbleCorners	Cantos dos balões
 XgramBubbleMergedCorners	Cantos entre balões
+XgramBubbleOutline	Contorno do balão
 XgramBubbleTail	Ponta do balão
 XgramBubblesChannels	Balões em canais
 XgramBubblesChats	Balões em chats
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Novo chat
 XgramFabNewStory	Novo story
 XgramFactCheck	Checagem de fatos
 XgramFailureMessageText	Não foi possível mostrar esta mensagem por causa de um erro. Copie os detalhes abaixo e envie em particular a um admin do XGram. Pergunte em Support no @XGramTD para quem enviar. Agradecemos!
+XgramFavoriteChats	Chats favoritos
+XgramFavoriteChatsAdd	Adicionar um chat
+XgramFavoriteChatsGone	Chat indisponível
+XgramFavoriteChatsInfo	Esses chats vêm primeiro quando você compartilha ou encaminha algo, logo depois das Mensagens salvas. Arraste para mudar a ordem e toque em um para remover. Ou segure um chat no menu de compartilhamento.
+XgramFavoriteChatsList	Seus favoritos
+XgramFavoriteChatsPreview	Prévia do menu de compartilhamento com seus chats favoritos no início
+XgramFavoriteChatsRemove	Remover %1$s dos favoritos?
+XgramFavoriteChatsSaved	Mensagens salvas sempre vem primeiro
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|categoria de emojis|categorias de emojis|painel de
 XgramSearchKwExportProtected	exportar chat|exportar conversa|exportação|exportar protegido|restringir salvamento
 XgramSearchKwExpressive	material 3|m3|expressive|expressivo|novo design|visual
 XgramSearchKwFaq	ajuda|faq|perguntas|dúvidas
+XgramSearchKwFavoriteChats	favoritos, compartilhar, encaminhar, fixar, estrela, primeiro, ordem
 XgramSearchKwFolderStyle	estilo das pastas|ícones|nomes|topo|embaixo
 XgramSearchKwFolders	pastas|abas|filtros|lista de chats
 XgramSearchKwFont	fonte|tamanho do texto|tamanho da fonte|texto maior|letra maior|tipografia
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdu, urdu romanizado, roman urdu, transliteração, escrita, alfabeto, letras, hindi, teclado
 XgramSearchKwUsername	nome de usuário|@|usuário|link|t.me
 XgramSearchKwVersion	versão|build|sobre|atualização|novidades
+XgramSearchKwVoiceHq	mensagem de voz, áudio, qualidade, HQ, HD, claro, som, gravar, microfone
+XgramSearchKwVoiceNoiseFilter	ruído, barulho, fundo, ventilador, trânsito, vento, filtro, redução, mensagem de voz, gravar, microfone
 XgramSearchKwWallpaper	papel de parede|fundo|plano de fundo
 XgramSearchKwWebsites	sites|bots|login
 XgramSearchKwWidgets	widget, tela inicial, tela de início, launcher, não lidos, fixados, favoritos
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Uma vez
 XgramViewOnceTimer	Timer de autodestruição…
 XgramViewOnceVideo	Vídeo de visualização única
 XgramVoiceCall	Chamada de voz
+XgramVoiceHq	Gravar mensagens de voz em HQ
+XgramVoiceHqSub	Som mais claro, cerca do dobro do tamanho
+XgramVoiceNoiseFilter	Menos ruído de fundo
+XgramVoiceNoiseFilterSub	Ventiladores e trânsito mais baixos nas mensagens de voz que você grava
 XgramVoicePreview	Uma mensagem de voz com o texto dela
 XgramVoiceTextEdit	Editar
 XgramVoiceTextFailed	Não foi possível transcrever

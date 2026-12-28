@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Längst ned på telefoner och den yttre skärmen
 XgramBottomNavSaved	Sparat
 XgramBubbleCorners	Bubblornas hörn
 XgramBubbleMergedCorners	Hörn mellan bubblor
+XgramBubbleOutline	Kontur runt bubblan
 XgramBubbleTail	Bubblans svans
 XgramBubblesChannels	Bubblor i kanaler
 XgramBubblesChats	Bubblor i chattar
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Ny chatt
 XgramFabNewStory	Ny händelse
 XgramFactCheck	Faktakoll
 XgramFailureMessageText	Det här meddelandet kunde inte visas på grund av ett fel. Kopiera detaljerna nedan och skicka dem privat till en XGram-administratör. Fråga i Support i @XGramTD vem du ska skicka dem till. Tack!
+XgramFavoriteChats	Favoritchattar
+XgramFavoriteChatsAdd	Lägg till en chatt
+XgramFavoriteChatsGone	Chatten är inte tillgänglig
+XgramFavoriteChatsInfo	De här chattarna kommer först när du delar eller vidarebefordrar något, direkt efter Sparade meddelanden. Dra dem i den ordning du vill, tryck på en för att ta bort den. Eller håll ned en chatt i delningsmenyn.
+XgramFavoriteChatsList	Dina favoriter
+XgramFavoriteChatsPreview	Förhandsvisning av delningsmenyn med dina favoritchattar först
+XgramFavoriteChatsRemove	Ta bort %1$s från favoriterna?
+XgramFavoriteChatsSaved	Sparade meddelanden kommer alltid först
 XgramFeed	Flöde
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emojikategori|emojikategorier|emojipanel|emojitang
 XgramSearchKwExportProtected	exportera chatt|chattexport|exportera skyddad|begränsa sparande
 XgramSearchKwExpressive	material 3|m3|expressive|expressiv|ny design|utseende
 XgramSearchKwFaq	hjälp|faq|frågor|vanliga frågor
+XgramSearchKwFavoriteChats	favoriter, dela, vidarebefordra, fäst, stjärna, först, ordning
 XgramSearchKwFolderStyle	mappstil|ikoner|namn|högst upp|längst ned
 XgramSearchKwFolders	mappar|flikar|filter|chattlista
 XgramSearchKwFont	typsnitt|teckensnitt|font|textstorlek|större text
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	urdu, romaniserad urdu, roman urdu, translitterering, skrift, bokstäver, hindi, tangentbord
 XgramSearchKwUsername	användarnamn|@|alias|länk|t.me
 XgramSearchKwVersion	version|bygge|om|uppdatering|ändringslogg|nyheter
+XgramSearchKwVoiceHq	röstmeddelande, kvalitet, HQ, HD, klart, ljud, bithastighet, inspelning, mikrofon
+XgramSearchKwVoiceNoiseFilter	brus, buller, bakgrund, fläkt, trafik, vind, filter, brusreducering, röstmeddelande, inspelning, mikrofon
 XgramSearchKwWallpaper	bakgrund|bakgrundsbild|tapet
 XgramSearchKwWebsites	webbplatser|botar|inloggning
 XgramSearchKwWidgets	widget, widgetar, startskärm, hemskärm, launcher, olästa, fästa, favoriter
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	En gång
 XgramViewOnceTimer	Självförstöringstimer…
 XgramViewOnceVideo	Engångsvideo
 XgramVoiceCall	Röstsamtal
+XgramVoiceHq	Spela in röstmeddelanden i HQ
+XgramVoiceHqSub	Klarare ljud, ungefär dubbelt så stort
+XgramVoiceNoiseFilter	Mindre bakgrundsljud
+XgramVoiceNoiseFilterSub	Tystare fläktar och trafik i röstmeddelanden du spelar in
 XgramVoicePreview	Ett röstmeddelande med sin text
 XgramVoiceTextEdit	Redigera
 XgramVoiceTextFailed	Det gick inte att transkribera

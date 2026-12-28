@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na dole, w telefonach i na ekranie zewnętrznym
 XgramBottomNavSaved	Zapisane
 XgramBubbleCorners	Rogi dymków
 XgramBubbleMergedCorners	Rogi między dymkami
+XgramBubbleOutline	Obrys dymka
 XgramBubbleTail	Ogonek dymka
 XgramBubblesChannels	Dymki w kanałach
 XgramBubblesChats	Dymki w czatach
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Nowy czat
 XgramFabNewStory	Nowa relacja
 XgramFactCheck	Weryfikacja faktów
 XgramFailureMessageText	Z powodu błędu nie można pokazać tej wiadomości. Skopiuj poniższe szczegóły i wyślij je prywatnie administratorowi XGrama. O to, komu je wysłać, zapytaj w temacie „Support” w @XGramTD. Dziękujemy!
+XgramFavoriteChats	Ulubione czaty
+XgramFavoriteChatsAdd	Dodaj czat
+XgramFavoriteChatsGone	Czat niedostępny
+XgramFavoriteChatsInfo	Te czaty są pierwsze, gdy coś udostępniasz lub przekazujesz, zaraz po Zapisanych wiadomościach. Przeciągnij je, aby zmienić kolejność, dotknij czatu, aby go usunąć. Możesz też przytrzymać czat w panelu udostępniania.
+XgramFavoriteChatsList	Twoje ulubione
+XgramFavoriteChatsPreview	Podgląd panelu udostępniania z ulubionymi czatami na początku
+XgramFavoriteChatsRemove	Usunąć %1$s z ulubionych?
+XgramFavoriteChatsSaved	Zapisane wiadomości są zawsze pierwsze
 XgramFeed	Aktualności
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|kategoria emoji|kategorie emoji|panel emoji|klawia
 XgramSearchKwExportProtected	eksportuj czat|eksport czatu|eksport chronionych|ograniczenie zapisywania
 XgramSearchKwExpressive	material 3|m3|expressive|nowy wygląd|wygląd
 XgramSearchKwFaq	pomoc|faq|pytania
+XgramSearchKwFavoriteChats	ulubione, udostępnij, przekaż, przypnij, gwiazdka, pierwsze, kolejność
 XgramSearchKwFolderStyle	styl folderów|ikony|podpisy|góra|dół
 XgramSearchKwFolders	foldery|karty|filtry|lista czatów
 XgramSearchKwFont	czcionka|rozmiar tekstu|rozmiar czcionki|większy tekst|krój pisma|font
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanał
 XgramSearchKwUrdu	urdu, Roman Urdu, transliteracja, łacinka, pismo, alfabet, litery, hindi, klawiatura
 XgramSearchKwUsername	nazwa użytkownika|@|nick|link|t.me
 XgramSearchKwVersion	wersja|kompilacja|o aplikacji|aktualizacja|lista zmian
+XgramSearchKwVoiceHq	wiadomość głosowa, głosówka, jakość, HQ, HD, wyraźny, dźwięk, nagrywanie, mikrofon
+XgramSearchKwVoiceNoiseFilter	szum, hałas, tło, wentylator, ruch uliczny, wiatr, filtr, redukcja szumów, wiadomość głosowa, nagrywanie, mikrofon
 XgramSearchKwWallpaper	tapeta|tło
 XgramSearchKwWebsites	witryny|strony|boty|logowanie
 XgramSearchKwWidgets	widżet, widget, ekran główny, pulpit, launcher, nieprzeczytane, przypięte, ulubione
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Raz
 XgramViewOnceTimer	Licznik samozniszczenia…
 XgramViewOnceVideo	Jednorazowy film
 XgramVoiceCall	Połączenie głosowe
+XgramVoiceHq	Nagrywaj głosówki w HQ
+XgramVoiceHqSub	Wyraźniejszy dźwięk, rozmiar około dwa razy większy
+XgramVoiceNoiseFilter	Mniej szumu w tle
+XgramVoiceNoiseFilterSub	Cichsze wentylatory i ruch uliczny w nagrywanych wiadomościach głosowych
 XgramVoicePreview	Wiadomość głosowa i jej tekst
 XgramVoiceTextEdit	Edytuj
 XgramVoiceTextFailed	Transkrypcja się nie udała

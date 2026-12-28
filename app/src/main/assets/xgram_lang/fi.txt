@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Alareunassa puhelimissa ja kansinäytöllä
 XgramBottomNavSaved	Tallennetut
 XgramBubbleCorners	Kuplien kulmat
 XgramBubbleMergedCorners	Kulmat kuplien välissä
+XgramBubbleOutline	Kuplan ääriviiva
 XgramBubbleTail	Kuplan häntä
 XgramBubblesChannels	Kuplat kanavissa
 XgramBubblesChats	Kuplat keskusteluissa
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Uusi keskustelu
 XgramFabNewStory	Uusi tarina
 XgramFactCheck	Faktantarkistus
 XgramFailureMessageText	Tätä viestiä ei voitu näyttää virheen vuoksi. Kopioi alla olevat tiedot ja lähetä ne yksityisesti XGramin ylläpitäjälle. Kysy ryhmän @XGramTD Support-aiheessa, kenelle ne lähetetään. Kiitos!
+XgramFavoriteChats	Suosikkikeskustelut
+XgramFavoriteChatsAdd	Lisää keskustelu
+XgramFavoriteChatsGone	Keskustelu ei ole käytettävissä
+XgramFavoriteChatsInfo	Nämä keskustelut ovat ensimmäisinä, kun jaat tai välität jotain, heti Tallennettujen viestien jälkeen. Järjestä ne vetämällä ja poista napauttamalla. Tai pidä keskustelua painettuna jakovalikossa.
+XgramFavoriteChatsList	Suosikkisi
+XgramFavoriteChatsPreview	Esikatselu jakovalikosta, jossa suosikkikeskustelut ovat ensimmäisinä
+XgramFavoriteChatsRemove	Poistetaanko %1$s suosikeista?
+XgramFavoriteChatsSaved	Tallennetut viestit on aina ensimmäisenä
 XgramFeed	Syöte
 XgramFeedAgeHours	%1$d t
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emojit|emojiluokka|emojiluokat|emojipaneeli|emojin
 XgramSearchKwExportProtected	vie keskustelu|keskustelun vienti|vie suojattu|tallennuksen rajoitus
 XgramSearchKwExpressive	material 3|m3|expressive|uusi ulkoasu|ilme
 XgramSearchKwFaq	ohje|ukk|usein kysytyt|kysymykset
+XgramSearchKwFavoriteChats	suosikit, suosikki, jaa, välitä, kiinnitä, tähti, ensimmäisenä, järjestys
 XgramSearchKwFolderStyle	kansioiden tyyli|kuvakkeet|nimet|ylhäällä|alhaalla
 XgramSearchKwFolders	kansiot|välilehdet|suodattimet|keskustelulista
 XgramSearchKwFont	fontti|kirjasin|tekstikoko|fonttikoko|suurempi teksti
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanava|testi
 XgramSearchKwUrdu	urdu, latinisoitu urdu, roman urdu, translitterointi, kirjaimet, kirjoitusjärjestelmä, hindi, näppäimistö
 XgramSearchKwUsername	käyttäjänimi|@|tunnus|linkki|t.me
 XgramSearchKwVersion	versio|koontiversio|tietoja|päivitys|muutosloki
+XgramSearchKwVoiceHq	ääniviesti, laatu, HQ, HD, selkeä, ääni, bittinopeus, nauhoita, tallennus, mikrofoni
+XgramSearchKwVoiceNoiseFilter	melu, kohina, tausta, tuuletin, liikenne, tuuli, suodatin, vaimennus, ääniviesti, nauhoita, mikrofoni
 XgramSearchKwWallpaper	taustakuva|tausta
 XgramSearchKwWebsites	sivustot|verkkosivustot|botit|kirjautuminen
 XgramSearchKwWidgets	widget, pienoisohjelma, aloitusnäyttö, kotinäyttö, launcher, lukemattomat, kiinnitetyt, suosikit
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Kerran
 XgramViewOnceTimer	Itsetuhoajastin…
 XgramViewOnceVideo	Kerran katsottava video
 XgramVoiceCall	Äänipuhelu
+XgramVoiceHq	Nauhoita ääniviestit HQ-laadulla
+XgramVoiceHqSub	Selkeämpi ääni, noin kaksinkertainen koko
+XgramVoiceNoiseFilter	Vähemmän taustamelua
+XgramVoiceNoiseFilterSub	Hiljaisemmat tuulettimet ja liikenne nauhoittamissasi ääniviesteissä
 XgramVoicePreview	Ääniviesti tekstinsä kanssa
 XgramVoiceTextEdit	Muokkaa
 XgramVoiceTextFailed	Litterointi ei onnistunut

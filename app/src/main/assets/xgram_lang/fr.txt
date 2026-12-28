@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	En bas sur les téléphones et l'écran externe
 XgramBottomNavSaved	Enregistrés
 XgramBubbleCorners	Coins des bulles
 XgramBubbleMergedCorners	Coins entre les bulles
+XgramBubbleOutline	Contour des bulles
 XgramBubbleTail	Pointe des bulles
 XgramBubblesChannels	Bulles dans les canaux
 XgramBubblesChats	Bulles dans les échanges
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Nouvel échange
 XgramFabNewStory	Nouvelle story
 XgramFactCheck	Vérification des faits
 XgramFailureMessageText	Ce message n'a pas pu s'afficher à cause d'une erreur. Copiez les détails ci-dessous et envoyez-les en privé à un admin de XGram. Demandez dans Support, sur @XGramTD, à qui les envoyer. Merci !
+XgramFavoriteChats	Chats favoris
+XgramFavoriteChatsAdd	Ajouter un chat
+XgramFavoriteChatsGone	Chat indisponible
+XgramFavoriteChatsInfo	Ces chats passent en premier quand vous partagez ou transférez quelque chose, juste après Messages enregistrés. Faites-les glisser pour les ranger, touchez-en un pour le retirer. Ou maintenez un chat dans le panneau de partage.
+XgramFavoriteChatsList	Vos favoris
+XgramFavoriteChatsPreview	Aperçu du panneau de partage avec vos chats favoris en premier
+XgramFavoriteChatsRemove	Retirer %1$s de vos favoris ?
+XgramFavoriteChatsSaved	Messages enregistrés passe toujours en premier
 XgramFeed	Fil
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	émoji|emoji|catégorie d'émojis|catégories|panneau d'
 XgramSearchKwExportProtected	exporter un échange|export|exporter protégé|interdire l'enregistrement
 XgramSearchKwExpressive	material 3|m3|expressif|expressive|nouveau design|style
 XgramSearchKwFaq	aide|faq|questions
+XgramSearchKwFavoriteChats	favoris, partager, transférer, épingler, étoile, premier, ordre
 XgramSearchKwFolderStyle	style des dossiers|icônes|noms|haut|bas
 XgramSearchKwFolders	dossiers|onglets|filtres|liste des échanges
 XgramSearchKwFont	police|taille du texte|taille de police|texte plus grand|caractères
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	bêta|nightly|ci|canal
 XgramSearchKwUrdu	ourdou, urdu, roman urdu, ourdou romanisé, translittération, alphabet, écriture, lettres, hindi, clavier
 XgramSearchKwUsername	nom d'utilisateur|pseudo|@|identifiant|lien|t.me
 XgramSearchKwVersion	version|build|à propos|mise à jour|nouveautés
+XgramSearchKwVoiceHq	message vocal, vocal, qualité, HQ, HD, clair, son, audio, débit, enregistrer, micro
+XgramSearchKwVoiceNoiseFilter	bruit, fond, ventilateur, circulation, vent, filtre, réduction de bruit, message vocal, enregistrer, micro
 XgramSearchKwWallpaper	fond d'écran|arrière-plan|fond
 XgramSearchKwWebsites	sites web|bots|connexion
 XgramSearchKwWidgets	widget, écran d'accueil, launcher, lanceur, non lus, épinglés, favoris
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Unique
 XgramViewOnceTimer	Minuteur d'autodestruction…
 XgramViewOnceVideo	Vidéo à vue unique
 XgramVoiceCall	Appel vocal
+XgramVoiceHq	Messages vocaux en HQ
+XgramVoiceHqSub	Son plus clair, taille environ doublée
+XgramVoiceNoiseFilter	Moins de bruit de fond
+XgramVoiceNoiseFilterSub	Ventilateurs et circulation atténués dans vos messages vocaux
 XgramVoicePreview	Un message vocal avec son texte
 XgramVoiceTextEdit	Modifier
 XgramVoiceTextFailed	Transcription impossible

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Jos, pe telefoane și pe ecranul exterior
 XgramBottomNavSaved	Salvate
 XgramBubbleCorners	Colțurile baloanelor
 XgramBubbleMergedCorners	Colțurile dintre baloane
+XgramBubbleOutline	Conturul balonului
 XgramBubbleTail	Coada balonului
 XgramBubblesChannels	Baloane în canale
 XgramBubblesChats	Baloane în conversații
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Conversație nouă
 XgramFabNewStory	Poveste nouă
 XgramFactCheck	Verificarea faptelor
 XgramFailureMessageText	Acest mesaj nu a putut fi afișat din cauza unei erori. Copiază detaliile de mai jos și trimite-le în privat unui administrator XGram. Întreabă la Support în @XGramTD cui să le trimiți. Mulțumim!
+XgramFavoriteChats	Chaturi favorite
+XgramFavoriteChatsAdd	Adaugă un chat
+XgramFavoriteChatsGone	Chat indisponibil
+XgramFavoriteChatsInfo	Aceste chaturi apar primele când distribui sau redirecționezi ceva, imediat după Mesaje salvate. Trage-le ca să le ordonezi, atinge unul ca să-l elimini. Sau ține apăsat pe un chat în panoul de distribuire.
+XgramFavoriteChatsList	Favoritele tale
+XgramFavoriteChatsPreview	Previzualizarea panoului de distribuire cu chaturile favorite la început
+XgramFavoriteChatsRemove	Elimini %1$s din favorite?
+XgramFavoriteChatsSaved	Mesaje salvate apare mereu primul
 XgramFeed	Flux
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|categorie de emoji|categorii de emoji|panou de emo
 XgramSearchKwExportProtected	exportă conversația|export de conversație|export protejat|restricționează salvarea
 XgramSearchKwExpressive	material 3|m3|expressive|expresiv|design nou|aspect
 XgramSearchKwFaq	ajutor|întrebări frecvente|întrebări|faq
+XgramSearchKwFavoriteChats	favorite, preferate, distribuie, redirecționează, fixează, stea, primele, ordine
 XgramSearchKwFolderStyle	stilul dosarelor|pictograme|etichete|sus|jos
 XgramSearchKwFolders	dosare|foldere|file|filtre|lista de conversații
 XgramSearchKwFont	font|dimensiunea textului|dimensiunea fontului|text mai mare|caractere
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdu, Roman Urdu, transliterare, alfabet, litere latine, scriere, hindi, tastatură
 XgramSearchKwUsername	nume de utilizator|@|username|link|t.me
 XgramSearchKwVersion	versiune|build|despre|actualizare|noutăți
+XgramSearchKwVoiceHq	mesaj vocal, calitate, HQ, HD, clar, sunet, audio, înregistrare, microfon
+XgramSearchKwVoiceNoiseFilter	zgomot, fundal, ventilator, trafic, vânt, filtru, reducere, mesaj vocal, înregistrare, microfon
 XgramSearchKwWallpaper	fundal|imagine de fundal|tapet|wallpaper
 XgramSearchKwWebsites	site-uri|boți|conectare
 XgramSearchKwWidgets	widget, widgeturi, ecran de pornire, ecran principal, lansator, launcher, necitite, fixate, favorite
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	O dată
 XgramViewOnceTimer	Temporizator de autodistrugere…
 XgramViewOnceVideo	Videoclip cu vizualizare unică
 XgramVoiceCall	Apel vocal
+XgramVoiceHq	Înregistrează mesaje vocale HQ
+XgramVoiceHqSub	Sunet mai clar, dimensiune cam dublă
+XgramVoiceNoiseFilter	Mai puțin zgomot de fundal
+XgramVoiceNoiseFilterSub	Ventilatoare și trafic mai încet în mesajele vocale pe care le înregistrezi
 XgramVoicePreview	Un mesaj vocal cu textul lui
 XgramVoiceTextEdit	Editează
 XgramVoiceTextFailed	Nu s-a putut transcrie

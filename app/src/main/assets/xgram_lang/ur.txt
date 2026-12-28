@@ -5348,6 +5348,7 @@ XgramBottomNavOptionSub	عام فون اور کور اسکرین پر نیچے
 XgramBottomNavSaved	محفوظ
 XgramBubbleCorners	ببل کے کونے
 XgramBubbleMergedCorners	ببلز کے درمیان والے کونے
+XgramBubbleOutline	ببل کی آؤٹ لائن
 XgramBubbleTail	ببل کی نوک
 XgramBubblesChannels	چینلز میں ببلز
 XgramBubblesChats	چیٹس میں ببلز
@@ -6216,6 +6217,14 @@ XgramFabNewChat	نئی چیٹ
 XgramFabNewStory	نئی اسٹوری
 XgramFactCheck	فیکٹ چیک
 XgramFailureMessageText	کسی خرابی کی وجہ سے یہ پیغام نہیں دکھایا جا سکا۔ نیچے دی گئی تفصیل کاپی کریں اور پرائیویٹ میں XGram کے کسی ایڈمن کو بھیجیں۔ کسے بھیجنا ہے، یہ ‎@XGramTD کے Support میں پوچھیں۔ شکریہ!
+XgramFavoriteChats	پسندیدہ چیٹس
+XgramFavoriteChatsAdd	چیٹ شامل کریں
+XgramFavoriteChatsGone	چیٹ دستیاب نہیں
+XgramFavoriteChatsInfo	کچھ شیئر یا فارورڈ کرتے وقت یہ چیٹس سب سے پہلے آتی ہیں، محفوظ پیغامات کے فوراً بعد۔ ترتیب بدلنے کے لیے انہیں کھینچیں، ہٹانے کے لیے چیٹ پر ٹیپ کریں۔ یا شیئر شیٹ میں کسی چیٹ کو دبا کر رکھیں۔
+XgramFavoriteChatsList	آپ کی پسندیدہ
+XgramFavoriteChatsPreview	شیئر شیٹ کی جھلک جس میں آپ کی پسندیدہ چیٹس پہلے ہیں
+XgramFavoriteChatsRemove	‏%1$s کو پسندیدہ سے ہٹائیں؟
+XgramFavoriteChatsSaved	محفوظ پیغامات ہمیشہ سب سے پہلے آتے ہیں
 XgramFeed	فیڈ
 XgramFeedAgeHours	%1$d {1|گھنٹہ|گھنٹے}
 XgramFeedAgeMinutes	%1$d منٹ
@@ -8543,6 +8552,7 @@ XgramSearchKwEmojiSwipe	ایموجی|ایموجی کیٹیگری|ایموجی ک
 XgramSearchKwExportProtected	چیٹ ایکسپورٹ|چیٹ ایکسپورٹ کریں|پروٹیکٹڈ ایکسپورٹ|محفوظ کرنے پر پابندی|export
 XgramSearchKwExpressive	ایکسپریسو|نیا ڈیزائن|انداز|material 3|m3|expressive
 XgramSearchKwFaq	مدد|سوالات|سوال جواب|faq|help
+XgramSearchKwFavoriteChats	پسندیدہ, فیورٹ, شیئر, فارورڈ, پن, ستارہ, پہلے, ترتیب, favorites, share
 XgramSearchKwFolderStyle	فولڈر کا انداز|آئیکنز|نام|اوپر|نیچے|folder
 XgramSearchKwFolders	فولڈر|فولڈرز|ٹیبز|فلٹرز|چیٹ لسٹ|folders
 XgramSearchKwFont	فونٹ|ٹیکسٹ کا سائز|فونٹ کا سائز|بڑا ٹیکسٹ|لکھائی|font
@@ -8622,6 +8632,8 @@ XgramSearchKwUpdateChannel	بیٹا|چینل|اپ ڈیٹ چینل|beta|ci
 XgramSearchKwUrdu	اردو, رومن اردو, رومن, Urdu, Roman Urdu, حروف, رسم الخط, انگریزی حروف, ہندی, کی بورڈ
 XgramSearchKwUsername	یوزر نیم|@|لنک|username|t.me
 XgramSearchKwVersion	ورژن|بلڈ|اپ ڈیٹ|نیا کیا ہے|کے بارے میں|version
+XgramSearchKwVoiceHq	صوتی پیغام, وائس میسج, کوالٹی, معیار, HQ, HD, صاف آواز, آواز, ریکارڈ, مائیک, voice
+XgramSearchKwVoiceNoiseFilter	شور, پس منظر, پنکھا, ٹریفک, ہوا, فلٹر, صوتی پیغام, وائس میسج, ریکارڈ, مائیک, noise
 XgramSearchKwWallpaper	وال پیپر|بیک گراؤنڈ|wallpaper
 XgramSearchKwWebsites	ویب سائٹس|بوٹس|لاگ ان|websites
 XgramSearchKwWidgets	ویجٹ, ویجٹس, ویجیٹ, ہوم اسکرین, لانچر, بغیر پڑھے, پن, پسندیدہ, widget
@@ -9397,6 +9409,10 @@ XgramViewOnceShort	ایک بار
 XgramViewOnceTimer	سیلف ڈسٹرکٹ ٹائمر…
 XgramViewOnceVideo	ایک بار دکھنے والی ویڈیو
 XgramVoiceCall	وائس کال
+XgramVoiceHq	صوتی پیغامات HQ میں ریکارڈ کریں
+XgramVoiceHqSub	زیادہ صاف آواز، سائز تقریباً دگنا
+XgramVoiceNoiseFilter	پس منظر کا شور کم
+XgramVoiceNoiseFilterSub	آپ کے ریکارڈ کیے صوتی پیغامات میں پنکھے اور ٹریفک کی آواز کم
 XgramVoicePreview	ایک صوتی پیغام اپنے ٹیکسٹ کے ساتھ
 XgramVoiceTextEdit	ترمیم کریں
 XgramVoiceTextFailed	ٹیکسٹ میں نہیں بدلا جا سکا

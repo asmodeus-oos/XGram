@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Dole v telefónoch a na vonkajšom displeji
 XgramBottomNavSaved	Uložené
 XgramBubbleCorners	Rohy bublín
 XgramBubbleMergedCorners	Rohy medzi bublinami
+XgramBubbleOutline	Obrys bubliny
 XgramBubbleTail	Chvostík bubliny
 XgramBubblesChannels	Bubliny v kanáloch
 XgramBubblesChats	Bubliny v chatoch
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Nový chat
 XgramFabNewStory	Nový príbeh
 XgramFactCheck	Overenie faktov
 XgramFailureMessageText	Túto správu sa pre chybu nepodarilo zobraziť. Skopírujte podrobnosti nižšie a pošlite ich súkromne správcovi XGramu. V téme Support v @XGramTD sa opýtajte, komu ich poslať. Ďakujeme!
+XgramFavoriteChats	Obľúbené chaty
+XgramFavoriteChatsAdd	Pridať chat
+XgramFavoriteChatsGone	Chat nie je dostupný
+XgramFavoriteChatsInfo	Tieto chaty sú pri zdieľaní alebo preposielaní prvé, hneď po Uložených správach. Poradie zmeníte potiahnutím, ťuknutím chat odstránite. Alebo podržte chat v paneli zdieľania.
+XgramFavoriteChatsList	Vaše obľúbené
+XgramFavoriteChatsPreview	Ukážka panela zdieľania s obľúbenými chatmi na začiatku
+XgramFavoriteChatsRemove	Odstrániť %1$s z obľúbených?
+XgramFavoriteChatsSaved	Uložené správy sú vždy prvé
 XgramFeed	Novinky
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|kategória emoji|kategórie emoji|panel emoji|emoj
 XgramSearchKwExportProtected	exportovať chat|export chatu|exportovať chránené|zakázať ukladanie
 XgramSearchKwExpressive	material 3|m3|expresívny|expressive|nový dizajn|vzhľad
 XgramSearchKwFaq	pomoc|faq|časté otázky|otázky
+XgramSearchKwFavoriteChats	obľúbené, zdieľať, preposlať, pripnúť, hviezda, prvé, poradie
 XgramSearchKwFolderStyle	štýl priečinkov|ikony|názvy|hore|dole
 XgramSearchKwFolders	priečinky|karty|filtre|zoznam chatov
 XgramSearchKwFont	písmo|font|veľkosť textu|veľkosť písma|väčší text
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanál
 XgramSearchKwUrdu	urdčina, urdu, Roman Urdu, prepis, transliterácia, latinka, písmo, abeceda, písmená, hindčina, klávesnica
 XgramSearchKwUsername	používateľské meno|@|prezývka|odkaz|t.me
 XgramSearchKwVersion	verzia|zostava|o aplikácii|aktualizácia|zoznam zmien
+XgramSearchKwVoiceHq	hlasová správa, hlasovka, kvalita, HQ, HD, čistý, zvuk, nahrávanie, mikrofón
+XgramSearchKwVoiceNoiseFilter	hluk, šum, pozadie, ventilátor, doprava, vietor, filter, potlačenie, hlasová správa, nahrávanie, mikrofón
 XgramSearchKwWallpaper	tapeta|pozadie
 XgramSearchKwWebsites	webové stránky|boty|prihlásenie
 XgramSearchKwWidgets	widget, widgety, miniaplikácia, plocha, domovská obrazovka, launcher, neprečítané, pripnuté, obľúbené
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Raz
 XgramViewOnceTimer	Časovač samozničenia…
 XgramViewOnceVideo	Jednorazové video
 XgramVoiceCall	Hlasový hovor
+XgramVoiceHq	Nahrávať hlasové správy v HQ
+XgramVoiceHqSub	Čistejší zvuk, asi dvojnásobná veľkosť
+XgramVoiceNoiseFilter	Menej hluku v pozadí
+XgramVoiceNoiseFilterSub	Tichšie ventilátory a doprava v hlasových správach, ktoré nahráte
 XgramVoicePreview	Hlasová správa s jej textom
 XgramVoiceTextEdit	Upraviť
 XgramVoiceTextFailed	Prepis sa nepodaril

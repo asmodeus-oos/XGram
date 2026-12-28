@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	На дну на телефонима и спољном 
 XgramBottomNavSaved	Сачувано
 XgramBubbleCorners	Углови облачића
 XgramBubbleMergedCorners	Углови између облачића
+XgramBubbleOutline	Контура облачића
 XgramBubbleTail	Реп облачића
 XgramBubblesChannels	Облачићи у каналима
 XgramBubblesChats	Облачићи у ћаскањима
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Ново ћаскање
 XgramFabNewStory	Нова прича
 XgramFactCheck	Провера чињеница
 XgramFailureMessageText	Ова порука не може да се прикаже због грешке. Копирајте детаље испод и пошаљите их приватно неком администратору XGram-а. У теми Support у групи @XGramTD питајте коме да их пошаљете. Хвала!
+XgramFavoriteChats	Омиљена ћаскања
+XgramFavoriteChatsAdd	Додај ћаскање
+XgramFavoriteChatsGone	Ћаскање није доступно
+XgramFavoriteChatsInfo	Ова ћаскања су прва када нешто делите или прослеђујете, одмах после Сачуваних порука. Превуците их да промените редослед, додирните ћаскање да га уклоните. Или дуго притисните ћаскање у панелу за дељење.
+XgramFavoriteChatsList	Ваша омиљена
+XgramFavoriteChatsPreview	Преглед панела за дељење са омиљеним ћаскањима на почетку
+XgramFavoriteChatsRemove	Уклонити %1$s из омиљених?
+XgramFavoriteChatsSaved	Сачуване поруке су увек прве
 XgramFeed	Новости
 XgramFeedAgeHours	%1$d ч
 XgramFeedAgeMinutes	%1$d мин
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	емоџи|емоџији|категорија емоџ�
 XgramSearchKwExportProtected	извези ћаскање|извоз ћаскања|извези заштићено|ограничи чување|izvezi|izvoz
 XgramSearchKwExpressive	material 3|m3|expressive|изражајни дизајн|нови дизајн|изглед|izrazajni dizajn|novi dizajn
 XgramSearchKwFaq	помоћ|честа питања|питања|pomoc|cesta pitanja|faq
+XgramSearchKwFavoriteChats	омиљено, омиљена, дели, проследи, закачи, звездица, прво, редослед, omiljeno
 XgramSearchKwFolderStyle	стил фасцикли|иконице|називи|горе|доле|stil fascikli
 XgramSearchKwFolders	фасцикле|картице|филтери|листа ћаскања|фолдери|fascikle|folderi|kartice
 XgramSearchKwFont	фонт|величина текста|величина фонта|већи текст|слова|font|velicina teksta|veci tekst
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	бета|канал ажурирања|beta|nightly|c
 XgramSearchKwUrdu	урду, урду латиницом, латиница, транслитерација, писмо, слова, хинди, тастатура, urdu, latinica, transliteracija, pismo, slova, hindi, tastatura
 XgramSearchKwUsername	корисничко име|линк|korisnicko ime|link|username|@|t.me
 XgramSearchKwVersion	верзија|издање|о апликацији|ажурирање|новине|verzija|azuriranje
+XgramSearchKwVoiceHq	гласовна порука, квалитет, HQ, HD, чисто, звук, снимање, микрофон, glasovna poruka, kvalitet
+XgramSearchKwVoiceNoiseFilter	бука, шум, позадина, вентилатор, саобраћај, ветар, филтер, гласовна порука, снимање, микрофон, buka
 XgramSearchKwWallpaper	позадина|тапет|pozadina|tapet
 XgramSearchKwWebsites	сајтови|ботови|пријава|sajtovi|botovi|prijava
 XgramSearchKwWidgets	виџет, виџети, почетни екран, лаунчер, непрочитано, закачено, омиљено, vidzet, widget, pocetni ekran, launcher, neprocitano, zakaceno, omiljeno
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Једном
 XgramViewOnceTimer	Тајмер самоуништења…
 XgramViewOnceVideo	Видео за један преглед
 XgramVoiceCall	Гласовни позив
+XgramVoiceHq	Снимај гласовне поруке у HQ
+XgramVoiceHqSub	Чистији звук, отприлике дупло већа величина
+XgramVoiceNoiseFilter	Мање буке у позадини
+XgramVoiceNoiseFilterSub	Тиши вентилатори и саобраћај у гласовним порукама које снимате
 XgramVoicePreview	Гласовна порука са својим текстом
 XgramVoiceTextEdit	Измени
 XgramVoiceTextFailed	Претварање у текст није успело

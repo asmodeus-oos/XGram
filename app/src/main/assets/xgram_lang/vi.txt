@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Ở cuối màn hình trên điện thoại và màn hì
 XgramBottomNavSaved	Đã lưu
 XgramBubbleCorners	Góc bong bóng
 XgramBubbleMergedCorners	Góc giữa các bong bóng
+XgramBubbleOutline	Viền bong bóng
 XgramBubbleTail	Đuôi bong bóng
 XgramBubblesChannels	Bong bóng trong kênh
 XgramBubblesChats	Bong bóng trong chat
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Chat mới
 XgramFabNewStory	Story mới
 XgramFactCheck	Kiểm chứng thông tin
 XgramFailureMessageText	Không hiện được tin nhắn này do có lỗi. Hãy sao chép chi tiết bên dưới và gửi riêng cho một quản trị viên XGram. Hỏi trong mục Support ở @XGramTD để biết gửi cho ai. Cảm ơn bạn!
+XgramFavoriteChats	Đoạn chat yêu thích
+XgramFavoriteChatsAdd	Thêm đoạn chat
+XgramFavoriteChatsGone	Đoạn chat không khả dụng
+XgramFavoriteChatsInfo	Những đoạn chat này hiện đầu tiên khi bạn chia sẻ hoặc chuyển tiếp, ngay sau Tin nhắn đã lưu. Kéo để đổi thứ tự, chạm vào một đoạn chat để bỏ. Hoặc nhấn giữ một đoạn chat trong bảng chia sẻ.
+XgramFavoriteChatsList	Mục yêu thích của bạn
+XgramFavoriteChatsPreview	Bản xem trước bảng chia sẻ với các đoạn chat yêu thích ở đầu
+XgramFavoriteChatsRemove	Bỏ %1$s khỏi mục yêu thích?
+XgramFavoriteChatsSaved	Tin nhắn đã lưu luôn đứng đầu
 XgramFeed	Bảng tin
 XgramFeedAgeHours	%1$d giờ
 XgramFeedAgeMinutes	%1$d phút
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|mục emoji|danh mục emoji|bảng emoji|bàn ph�
 XgramSearchKwExportProtected	xuất chat|xuất lịch sử chat|xuất chat được bảo vệ|hạn chế lưu
 XgramSearchKwExpressive	material 3|m3|expressive|thiết kế mới|diện mạo
 XgramSearchKwFaq	trợ giúp|faq|câu hỏi thường gặp|câu hỏi
+XgramSearchKwFavoriteChats	yêu thích, chia sẻ, chuyển tiếp, ghim, ngôi sao, đầu tiên, thứ tự
 XgramSearchKwFolderStyle	kiểu thư mục|biểu tượng|nhãn|trên|dưới
 XgramSearchKwFolders	thư mục|tab|bộ lọc|danh sách chat
 XgramSearchKwFont	phông chữ|font|cỡ chữ|chữ to|chữ lớn|kiểu chữ
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kênh
 XgramSearchKwUrdu	urdu, tiếng urdu, urdu latinh, chuyển tự, phiên âm, chữ viết, chữ cái, tiếng hindi, bàn phím
 XgramSearchKwUsername	tên người dùng|@|username|liên kết|t.me
 XgramSearchKwVersion	phiên bản|bản dựng|giới thiệu|cập nhật|có gì mới
+XgramSearchKwVoiceHq	tin nhắn thoại, chất lượng, HQ, HD, rõ, âm thanh, ghi âm, micrô
+XgramSearchKwVoiceNoiseFilter	tiếng ồn, tạp âm, nền, quạt, xe cộ, gió, bộ lọc, khử ồn, tin nhắn thoại, ghi âm, micrô
 XgramSearchKwWallpaper	hình nền|nền|ảnh nền
 XgramSearchKwWebsites	trang web|bot|đăng nhập
 XgramSearchKwWidgets	tiện ích, widget, màn hình chính, launcher, chưa đọc, đã ghim, yêu thích
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Một lần
 XgramViewOnceTimer	Hẹn giờ tự hủy…
 XgramViewOnceVideo	Video xem một lần
 XgramVoiceCall	Cuộc gọi thoại
+XgramVoiceHq	Ghi tin nhắn thoại HQ
+XgramVoiceHqSub	Âm thanh rõ hơn, dung lượng khoảng gấp đôi
+XgramVoiceNoiseFilter	Bớt tiếng ồn xung quanh
+XgramVoiceNoiseFilterSub	Tiếng quạt và xe cộ nhỏ hơn trong tin nhắn thoại bạn ghi
 XgramVoicePreview	Một tin nhắn thoại kèm văn bản
 XgramVoiceTextEdit	Chỉnh sửa
 XgramVoiceTextFailed	Không chuyển thành văn bản được

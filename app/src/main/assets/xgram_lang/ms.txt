@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Di bawah pada telefon dan skrin luar
 XgramBottomNavSaved	Tersimpan
 XgramBubbleCorners	Penjuru gelembung
 XgramBubbleMergedCorners	Penjuru antara gelembung
+XgramBubbleOutline	Garis luar gelembung
 XgramBubbleTail	Ekor gelembung
 XgramBubblesChannels	Gelembung dalam saluran
 XgramBubblesChats	Gelembung dalam sembang
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Sembang baharu
 XgramFabNewStory	Cerita baharu
 XgramFactCheck	Semakan fakta
 XgramFailureMessageText	Mesej ini tidak dapat ditunjukkan kerana ralat. Salin butiran di bawah dan hantarnya secara peribadi kepada pentadbir XGram. Tanya di Support dalam @XGramTD kepada siapa ia patut dihantar. Terima kasih!
+XgramFavoriteChats	Sembang kegemaran
+XgramFavoriteChatsAdd	Tambah sembang
+XgramFavoriteChatsGone	Sembang tidak tersedia
+XgramFavoriteChatsInfo	Sembang ini muncul dahulu apabila anda berkongsi atau memajukan sesuatu, sejurus selepas Mesej Tersimpan. Seret untuk mengubah susunan, ketik satu untuk membuangnya. Atau tahan sembang dalam helaian kongsi.
+XgramFavoriteChatsList	Kegemaran anda
+XgramFavoriteChatsPreview	Pratonton helaian kongsi dengan sembang kegemaran anda di hadapan
+XgramFavoriteChatsRemove	Buang %1$s daripada kegemaran anda?
+XgramFavoriteChatsSaved	Mesej Tersimpan sentiasa di hadapan
 XgramFeed	Suapan
 XgramFeedAgeHours	%1$d jam
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|kategori emoji|panel emoji|papan kekunci emoji|ler
 XgramSearchKwExportProtected	eksport sembang|eksport yang dilindungi|hadkan penyimpanan
 XgramSearchKwExpressive	material 3|m3|expressive|ekspresif|reka bentuk baharu|rupa
 XgramSearchKwFaq	bantuan|soalan lazim|faq|soalan
+XgramSearchKwFavoriteChats	kegemaran, kongsi, majukan, sematkan, bintang, dahulu, susunan
 XgramSearchKwFolderStyle	gaya folder|ikon|label|atas|bawah
 XgramSearchKwFolders	folder|tab|penapis|senarai sembang
 XgramSearchKwFont	fon|font|saiz teks|saiz fon|teks besar|tulisan
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|saluran
 XgramSearchKwUrdu	urdu, urdu rumi, roman urdu, transliterasi, tulisan, huruf, hindi, papan kekunci
 XgramSearchKwUsername	nama pengguna|username|@|pautan|t.me
 XgramSearchKwVersion	versi|binaan|perihal|kemas kini|log perubahan|update
+XgramSearchKwVoiceHq	mesej suara, kualiti, HQ, HD, jelas, bunyi, audio, rakam, mikrofon
+XgramSearchKwVoiceNoiseFilter	bising, bunyi latar, hingar, kipas, trafik, angin, penapis, mesej suara, rakam, mikrofon
 XgramSearchKwWallpaper	kertas dinding|wallpaper|latar|latar belakang
 XgramSearchKwWebsites	laman web|bot|log masuk
 XgramSearchKwWidgets	widget, skrin utama, pelancar, launcher, belum dibaca, disemat, kegemaran
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Sekali
 XgramViewOnceTimer	Pemasa musnah sendiri…
 XgramViewOnceVideo	Video lihat sekali
 XgramVoiceCall	Panggilan suara
+XgramVoiceHq	Rakam mesej suara HQ
+XgramVoiceHqSub	Bunyi lebih jelas, saiz kira-kira dua kali ganda
+XgramVoiceNoiseFilter	Kurang bunyi latar
+XgramVoiceNoiseFilterSub	Bunyi kipas dan trafik lebih perlahan dalam mesej suara yang anda rakam
 XgramVoicePreview	Mesej suara dengan teksnya
 XgramVoiceTextEdit	Sunting
 XgramVoiceTextFailed	Tidak dapat mentranskripsikan

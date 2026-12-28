@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na dnu, na telefonima i vanjskom zaslonu
 XgramBottomNavSaved	Spremljeno
 XgramBubbleCorners	Kutovi oblačića
 XgramBubbleMergedCorners	Kutovi između oblačića
+XgramBubbleOutline	Obrub oblačića
 XgramBubbleTail	Repić oblačića
 XgramBubblesChannels	Oblačići na kanalima
 XgramBubblesChats	Oblačići u razgovorima
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Novi razgovor
 XgramFabNewStory	Nova priča
 XgramFactCheck	Provjera činjenica
 XgramFailureMessageText	Ova se poruka nije mogla prikazati zbog pogreške. Kopirajte detalje u nastavku i pošaljite ih privatno administratoru XGrama. U temi Support u grupi @XGramTD pitajte kome ih poslati. Hvala!
+XgramFavoriteChats	Omiljeni razgovori
+XgramFavoriteChatsAdd	Dodaj razgovor
+XgramFavoriteChatsGone	Razgovor nije dostupan
+XgramFavoriteChatsInfo	Ovi su razgovori prvi kada nešto dijelite ili prosljeđujete, odmah nakon Spremljenih poruka. Povucite ih da promijenite redoslijed, dodirnite razgovor da ga uklonite. Ili dugo pritisnite razgovor u izborniku dijeljenja.
+XgramFavoriteChatsList	Vaši favoriti
+XgramFavoriteChatsPreview	Pregled izbornika dijeljenja s omiljenim razgovorima na početku
+XgramFavoriteChatsRemove	Ukloniti %1$s iz favorita?
+XgramFavoriteChatsSaved	Spremljene poruke uvijek su prve
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emojiji|kategorija emojija|kategorije emojija|pane
 XgramSearchKwExportProtected	izvezi razgovor|izvoz razgovora|izvezi zaštićeno|ograniči spremanje
 XgramSearchKwExpressive	material 3|m3|expressive|novi dizajn|izgled
 XgramSearchKwFaq	pomoć|česta pitanja|pitanja|faq
+XgramSearchKwFavoriteChats	favoriti, omiljeni, dijeli, proslijedi, prikvači, zvjezdica, prvi, redoslijed
 XgramSearchKwFolderStyle	stil mapa|ikone|nazivi|vrh|dno
 XgramSearchKwFolders	mape|kartice|filtri|popis razgovora
 XgramSearchKwFont	font|veličina teksta|veličina fonta|veći tekst|pismo
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	urdu, urdski, urdu latinicom, latinica, transliteracija, pismo, slova, hindi, tipkovnica
 XgramSearchKwUsername	korisničko ime|@|nadimak|poveznica|t.me
 XgramSearchKwVersion	verzija|izdanje|o aplikaciji|ažuriranje|popis promjena
+XgramSearchKwVoiceHq	glasovna poruka, kvaliteta, HQ, HD, čisto, zvuk, audio, snimanje, mikrofon
+XgramSearchKwVoiceNoiseFilter	buka, šum, pozadina, ventilator, promet, vjetar, filtar, glasovna poruka, snimanje, mikrofon
 XgramSearchKwWallpaper	pozadina|slika pozadine|tapeta
 XgramSearchKwWebsites	web-mjesta|botovi|prijava
 XgramSearchKwWidgets	widget, widgeti, početni zaslon, pokretač, launcher, nepročitano, prikvačeno, favoriti
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Jednom
 XgramViewOnceTimer	Vrijeme samouništenja…
 XgramViewOnceVideo	Jednokratni videozapis
 XgramVoiceCall	Glasovni poziv
+XgramVoiceHq	Snimaj glasovne poruke u HQ
+XgramVoiceHqSub	Čišći zvuk, otprilike dvostruko veća datoteka
+XgramVoiceNoiseFilter	Manje pozadinske buke
+XgramVoiceNoiseFilterSub	Tiši ventilatori i promet u glasovnim porukama koje snimite
 XgramVoicePreview	Glasovna poruka s tekstom
 XgramVoiceTextEdit	Uredi
 XgramVoiceTextFailed	Pretvaranje u tekst nije uspjelo

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	ഫോണുകളിലും കവർ സ്ക്ര
 XgramBottomNavSaved	സേവ്ഡ്
 XgramBubbleCorners	ബബിളിന്റെ കോണുകൾ
 XgramBubbleMergedCorners	ബബിളുകൾക്കിടയിലെ കോണുകൾ
+XgramBubbleOutline	ബബിളിന്റെ അരികുവര
 XgramBubbleTail	ബബിളിന്റെ വാൽ
 XgramBubblesChannels	ചാനലുകളിൽ ബബിളുകൾ
 XgramBubblesChats	ചാറ്റുകളിൽ ബബിളുകൾ
@@ -1545,6 +1546,14 @@ XgramFabNewChat	പുതിയ ചാറ്റ്
 XgramFabNewStory	പുതിയ സ്റ്റോറി
 XgramFactCheck	ഫാക്റ്റ് ചെക്ക്
 XgramFailureMessageText	ഒരു എറർ കാരണം ഈ മെസേജ് കാണിക്കാനായില്ല. താഴെയുള്ള വിശദാംശങ്ങൾ കോപ്പി ചെയ്ത് ഒരു XGram അഡ്മിന് പ്രൈവറ്റായി അയയ്ക്കുക. ആർക്കാണ് അയയ്ക്കേണ്ടതെന്ന് @XGramTD-യിലെ Support-ൽ ചോദിക്കുക. നന്ദി!
+XgramFavoriteChats	പ്രിയപ്പെട്ട ചാറ്റുകൾ
+XgramFavoriteChatsAdd	ചാറ്റ് ചേർക്കുക
+XgramFavoriteChatsGone	ചാറ്റ് ലഭ്യമല്ല
+XgramFavoriteChatsInfo	എന്തെങ്കിലും ഷെയർ ചെയ്യുമ്പോഴോ ഫോർവേഡ് ചെയ്യുമ്പോഴോ സേവ്ഡ് മെസേജുകൾ കഴിഞ്ഞാൽ ആദ്യം വരുന്നത് ഈ ചാറ്റുകളാണ്. ക്രമം മാറ്റാൻ വലിച്ചിടുക, ഒഴിവാക്കാൻ ചാറ്റിൽ ടാപ്പ് ചെയ്യുക. അല്ലെങ്കിൽ ഷെയർ ഷീറ്റിൽ ഒരു ചാറ്റ് അമർത്തിപ്പിടിക്കുക.
+XgramFavoriteChatsList	നിങ്ങളുടെ ഫേവറിറ്റുകൾ
+XgramFavoriteChatsPreview	പ്രിയപ്പെട്ട ചാറ്റുകൾ ആദ്യം വരുന്ന ഷെയർ ഷീറ്റിന്റെ പ്രിവ്യൂ
+XgramFavoriteChatsRemove	%1$s ഫേവറിറ്റുകളിൽ നിന്ന് ഒഴിവാക്കണോ?
+XgramFavoriteChatsSaved	സേവ്ഡ് മെസേജുകൾ എപ്പോഴും ആദ്യം വരും
 XgramFeed	ഫീഡ്
 XgramFeedAgeHours	%1$d മണിക്കൂർ
 XgramFeedAgeMinutes	%1$d മിനിറ്റ്
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	ഇമോജി|ഇമോജി വിഭാഗം|ഇ�
 XgramSearchKwExportProtected	ചാറ്റ് എക്സ്പോർട്ട്|എക്സ്പോർട്ട്|പ്രൊട്ടക്റ്റഡ്|സേവ് ചെയ്യുക|export chat|export protected
 XgramSearchKwExpressive	എക്സ്പ്രസീവ്|പുതിയ ഡിസൈൻ|ലുക്ക്|material 3|m3|expressive|new design
 XgramSearchKwFaq	സഹായം|ചോദ്യങ്ങൾ|സംശയങ്ങൾ|help|faq|questions
+XgramSearchKwFavoriteChats	ഫേവറിറ്റ്, പ്രിയപ്പെട്ട, ഷെയർ, ഫോർവേഡ്, പിൻ, നക്ഷത്രം, ആദ്യം, ക്രമം, favorites, share
 XgramSearchKwFolderStyle	ഫോൾഡർ സ്റ്റൈൽ|ഐക്കണുകൾ|പേരുകൾ|മുകളിൽ|താഴെ|folder style|icons|labels
 XgramSearchKwFolders	ഫോൾഡർ|ഫോൾഡറുകൾ|ടാബുകൾ|ഫിൽട്ടറുകൾ|ചാറ്റ് ലിസ്റ്റ്|folders|tabs
 XgramSearchKwFont	ഫോണ്ട്|ടെക്സ്റ്റ് വലുപ്പം|ഫോണ്ട് വലുപ്പം|വലിയ അക്ഷരം|font|text size|font size
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	ബീറ്റ|അപ്‌ഡേറ്റ് ചാ
 XgramSearchKwUrdu	ഉറുദു, റോമൻ ഉറുദു, ലിപി, ലിപ്യന്തരണം, അക്ഷരങ്ങൾ, ഹിന്ദി, കീബോർഡ്, Urdu, Roman Urdu, transliteration
 XgramSearchKwUsername	യൂസർനെയിം|ലിങ്ക്|username|@|handle|link|t.me
 XgramSearchKwVersion	വേർഷൻ|പതിപ്പ്|ബിൽഡ്|കുറിച്ച്|അപ്‌ഡേറ്റ്|version|build|about|update|changelog
+XgramSearchKwVoiceHq	വോയ്സ് മെസേജ്, ഗുണനിലവാരം, ക്വാളിറ്റി, HQ, HD, വ്യക്തത, ശബ്ദം, റെക്കോർഡ്, മൈക്ക്, voice, quality
+XgramSearchKwVoiceNoiseFilter	ശബ്ദം, പശ്ചാത്തലം, നോയ്സ്, ഫാൻ, ട്രാഫിക്, കാറ്റ്, ഫിൽട്ടർ, വോയ്സ് മെസേജ്, റെക്കോർഡ്, മൈക്ക്, noise
 XgramSearchKwWallpaper	വാൾപേപ്പർ|ബാക്ക്ഗ്രൗണ്ട്|പശ്ചാത്തലം|wallpaper|background
 XgramSearchKwWebsites	വെബ്സൈറ്റ്|വെബ്സൈറ്റുകൾ|ബോട്ടുകൾ|ലോഗിൻ|websites|bots|login
 XgramSearchKwWidgets	വിജറ്റ്, ഹോം സ്ക്രീൻ, ലോഞ്ചർ, വായിക്കാത്തവ, പിൻ ചെയ്തവ, പ്രിയപ്പെട്ടവ, widget, home screen, launcher
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	ഒറ്റത്തവണ
 XgramViewOnceTimer	സെൽഫ്-ഡിസ്ട്രക്റ്റ് ടൈമർ…
 XgramViewOnceVideo	ഒറ്റത്തവണ വീഡിയോ
 XgramVoiceCall	വോയ്സ് കോൾ
+XgramVoiceHq	വോയ്സ് മെസേജുകൾ HQ-ൽ റെക്കോർഡ് ചെയ്യുക
+XgramVoiceHqSub	കൂടുതൽ വ്യക്തമായ ശബ്ദം, ഏകദേശം ഇരട്ടി വലുപ്പം
+XgramVoiceNoiseFilter	പശ്ചാത്തല ശബ്ദം കുറയ്ക്കുക
+XgramVoiceNoiseFilterSub	നിങ്ങൾ റെക്കോർഡ് ചെയ്യുന്ന വോയ്സ് മെസേജുകളിൽ ഫാനിന്റെയും വാഹനങ്ങളുടെയും ശബ്ദം കുറയും
 XgramVoicePreview	ടെക്സ്റ്റോടുകൂടിയ ഒരു വോയ്സ് മെസേജ്
 XgramVoiceTextEdit	എഡിറ്റ് ചെയ്യുക
 XgramVoiceTextFailed	ടെക്സ്റ്റാക്കാനായില്ല

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	في الأسفل على الهواتف والشاشة �
 XgramBottomNavSaved	المحفوظة
 XgramBubbleCorners	زوايا الفقاعات
 XgramBubbleMergedCorners	الزوايا بين الفقاعات
+XgramBubbleOutline	إطار الفقاعة
 XgramBubbleTail	ذيل الفقاعة
 XgramBubblesChannels	الفقاعات في القنوات
 XgramBubblesChats	الفقاعات في المحادثات
@@ -1545,6 +1546,14 @@ XgramFabNewChat	محادثة جديدة
 XgramFabNewStory	قصة جديدة
 XgramFactCheck	تدقيق الحقائق
 XgramFailureMessageText	تعذّر عرض هذه الرسالة بسبب خطأ. يرجى نسخ التفاصيل أدناه وإرسالها على الخاص إلى أحد مشرفي XGram. يمكن السؤال في موضوع Support في @XGramTD عمّن تُرسل إليه. شكرًا لك!
+XgramFavoriteChats	الدردشات المفضلة
+XgramFavoriteChatsAdd	إضافة دردشة
+XgramFavoriteChatsGone	الدردشة غير متاحة
+XgramFavoriteChatsInfo	تظهر هذه الدردشات أولاً عند مشاركة شيء أو إعادة توجيهه، بعد الرسائل المحفوظة مباشرةً. السحب يغيّر ترتيبها، والنقر على دردشة يزيلها. يمكن أيضًا الضغط مطوّلاً على دردشة في لوحة المشاركة.
+XgramFavoriteChatsList	المفضلة
+XgramFavoriteChatsPreview	معاينة لوحة المشاركة والدردشات المفضلة في أولها
+XgramFavoriteChatsRemove	إزالة %1$s من المفضلة؟
+XgramFavoriteChatsSaved	الرسائل المحفوظة تأتي دائمًا أولاً
 XgramFeed	الموجز
 XgramFeedAgeHours	%1$d س
 XgramFeedAgeMinutes	%1$d د
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	رموز تعبيرية|إيموجي|فئات الإيم
 XgramSearchKwExportProtected	تصدير المحادثة|تصدير محمي|تقييد الحفظ|حفظ المحادثة
 XgramSearchKwExpressive	تصميم تعبيري|تعبيري|التصميم الجديد|المظهر|material 3|m3
 XgramSearchKwFaq	مساعدة|أسئلة|الأسئلة الشائعة
+XgramSearchKwFavoriteChats	المفضلة, دردشات مفضلة, مشاركة, إعادة توجيه, تثبيت, نجمة, أولاً, ترتيب
 XgramSearchKwFolderStyle	شكل المجلدات|أيقونات|أسماء|أعلى|أسفل
 XgramSearchKwFolders	مجلدات|مجلد|تبويبات|تصنيفات|قائمة المحادثات
 XgramSearchKwFont	خط|حجم النص|حجم الخط|تكبير الخط|نص أكبر|نوع الخط
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	تجريبي|بيتا|قناة التحديث|تحد�
 XgramSearchKwUrdu	أردو, الأردية, أوردو, رومن أردو, Roman Urdu, نقل حرفي, تحويل الحروف, حروف لاتينية, كتابة, هندي, لوحة المفاتيح, كيبورد
 XgramSearchKwUsername	اسم المستخدم|يوزر|معرف|رابط|@
 XgramSearchKwVersion	إصدار|نسخة|حول|تحديث|سجل التغييرات
+XgramSearchKwVoiceHq	رسالة صوتية, جودة, جودة عالية, وضوح, صوت, تسجيل, ميكروفون, HQ, HD, فويس
+XgramSearchKwVoiceNoiseFilter	ضوضاء, ضجيج, خلفية, مروحة, سيارات, ريح, تصفية, رسالة صوتية, تسجيل, ميكروفون
 XgramSearchKwWallpaper	خلفية|خلفيات|ورق الجدران|خلفية المحادثة
 XgramSearchKwWebsites	مواقع|مواقع الويب|بوتات|تسجيل الدخول
 XgramSearchKwWidgets	أداة, أدوات, ويدجت, تطبيقات مصغرة, الشاشة الرئيسية, لانشر, غير مقروءة, مثبتة, مفضلة, widget
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	مرة
 XgramViewOnceTimer	مؤقت التدمير الذاتي…
 XgramViewOnceVideo	فيديو يُعرض لمرة واحدة
 XgramVoiceCall	مكالمة صوتية
+XgramVoiceHq	تسجيل الرسائل الصوتية بجودة عالية
+XgramVoiceHqSub	صوت أوضح، والحجم نحو الضعف
+XgramVoiceNoiseFilter	ضوضاء أقل في الخلفية
+XgramVoiceNoiseFilterSub	خفض صوت المراوح والسيارات في الرسائل الصوتية التي تسجّلها
 XgramVoicePreview	رسالة صوتية مع نصها
 XgramVoiceTextEdit	تعديل
 XgramVoiceTextFailed	تعذّر التحويل إلى نص

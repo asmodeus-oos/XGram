@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Unten auf Handys und dem Außendisplay
 XgramBottomNavSaved	Gespeichertes
 XgramBubbleCorners	Ecken der Sprechblasen
 XgramBubbleMergedCorners	Ecken zwischen Sprechblasen
+XgramBubbleOutline	Umriss der Sprechblase
 XgramBubbleTail	Spitze der Sprechblase
 XgramBubblesChannels	Sprechblasen in Kanälen
 XgramBubblesChats	Sprechblasen in Chats
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Neuer Chat
 XgramFabNewStory	Neue Story
 XgramFactCheck	Faktencheck
 XgramFailureMessageText	Diese Nachricht konnte wegen eines Fehlers nicht angezeigt werden. Kopiere die Details unten und sende sie privat an einen XGram-Admin. Frag unter „Support“ in @XGramTD, an wen. Danke!
+XgramFavoriteChats	Lieblingschats
+XgramFavoriteChatsAdd	Chat hinzufügen
+XgramFavoriteChatsGone	Chat nicht verfügbar
+XgramFavoriteChatsInfo	Diese Chats kommen beim Teilen und Weiterleiten zuerst, direkt nach „Gespeichertes“. Zieh sie in deine Reihenfolge, tippe auf einen, um ihn zu entfernen. Oder halte einen Chat im Teilen-Menü gedrückt.
+XgramFavoriteChatsList	Deine Favoriten
+XgramFavoriteChatsPreview	Vorschau des Teilen-Menüs mit deinen Lieblingschats am Anfang
+XgramFavoriteChatsRemove	%1$s aus den Favoriten entfernen?
+XgramFavoriteChatsSaved	„Gespeichertes“ kommt immer zuerst
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoji|emoji-kategorie|emoji-kategorien|emoji-bereich|emo
 XgramSearchKwExportProtected	chat exportieren|chat-export|geschütztes exportieren|speichern einschränken
 XgramSearchKwExpressive	material 3|m3|expressive|neues design|aussehen
 XgramSearchKwFaq	hilfe|faq|fragen
+XgramSearchKwFavoriteChats	favoriten, lieblingschats, teilen, weiterleiten, anheften, stern, zuerst, reihenfolge
 XgramSearchKwFolderStyle	ordnerstil|symbole|beschriftungen|oben|unten
 XgramSearchKwFolders	ordner|tabs|filter|chatliste
 XgramSearchKwFont	schrift|schriftart|textgröße|schriftgröße|größerer text
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	urdu, roman urdu, romanisiert, transliteration, umschrift, schrift, alphabet, buchstaben, hindi, tastatur
 XgramSearchKwUsername	benutzername|@|link|t.me
 XgramSearchKwVersion	version|build|info|über|update|änderungen
+XgramSearchKwVoiceHq	sprachnachricht, qualität, HQ, HD, klar, ton, audio, bitrate, aufnehmen, aufnahme, mikrofon
+XgramSearchKwVoiceNoiseFilter	geräusche, lärm, rauschen, hintergrund, lüfter, verkehr, wind, filter, rauschunterdrückung, sprachnachricht, aufnahme, mikrofon
 XgramSearchKwWallpaper	hintergrund|hintergrundbild|wallpaper
 XgramSearchKwWebsites	websites|webseiten|bots|anmeldung
 XgramSearchKwWidgets	widget, startbildschirm, homescreen, launcher, ungelesen, angeheftet, favoriten
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Einmal
 XgramViewOnceTimer	Selbstzerstörungs-Timer…
 XgramViewOnceVideo	Einmal-Video
 XgramVoiceCall	Sprachanruf
+XgramVoiceHq	Sprachnachrichten in HQ aufnehmen
+XgramVoiceHqSub	Klarerer Ton, etwa doppelt so groß
+XgramVoiceNoiseFilter	Weniger Hintergrundgeräusche
+XgramVoiceNoiseFilterSub	Lüfter und Verkehr sind in deinen Sprachnachrichten leiser
 XgramVoicePreview	Eine Sprachnachricht mit ihrem Text
 XgramVoiceTextEdit	Bearbeiten
 XgramVoiceTextFailed	Transkribieren fehlgeschlagen

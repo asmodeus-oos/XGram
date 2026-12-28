@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	ஃபோன்களிலும் கவர் ஸ்
 XgramBottomNavSaved	சேமித்தவை
 XgramBubbleCorners	பபிள் மூலைகள்
 XgramBubbleMergedCorners	பபிள்களுக்கு இடையே மூலைகள்
+XgramBubbleOutline	பபிளின் விளிம்புக் கோடு
 XgramBubbleTail	பபிளின் வால்
 XgramBubblesChannels	சேனல்களில் பபிள்கள்
 XgramBubblesChats	அரட்டைகளில் பபிள்கள்
@@ -1545,6 +1546,14 @@ XgramFabNewChat	புதிய அரட்டை
 XgramFabNewStory	புதிய ஸ்டோரி
 XgramFactCheck	உண்மை சரிபார்ப்பு
 XgramFailureMessageText	ஒரு பிழையால் இந்தச் செய்தியைக் காட்ட முடியவில்லை. கீழே உள்ள விவரங்களை நகலெடுத்து, ஒரு XGram அட்மினுக்குத் தனிப்பட்ட முறையில் அனுப்புங்கள். யாருக்கு அனுப்புவது என்று @XGramTD குழுவின் Support-இல் கேளுங்கள். நன்றி!
+XgramFavoriteChats	பிடித்த அரட்டைகள்
+XgramFavoriteChatsAdd	அரட்டையைச் சேர்
+XgramFavoriteChatsGone	அரட்டை கிடைக்கவில்லை
+XgramFavoriteChatsInfo	எதையாவது பகிரும்போதோ முன்னனுப்பும்போதோ, சேமித்த செய்திகளுக்கு அடுத்து இந்த அரட்டைகள் முதலில் வரும். வரிசையை மாற்ற இழுக்கவும், நீக்க ஓர் அரட்டையைத் தட்டவும். அல்லது பகிரும் ஷீட்டில் ஓர் அரட்டையை அழுத்திப் பிடிக்கவும்.
+XgramFavoriteChatsList	உங்களுக்குப் பிடித்தவை
+XgramFavoriteChatsPreview	பிடித்த அரட்டைகள் முதலில் வரும் பகிரும் ஷீட்டின் முன்னோட்டம்
+XgramFavoriteChatsRemove	%1$s அரட்டையைப் பிடித்தவற்றிலிருந்து நீக்கவா?
+XgramFavoriteChatsSaved	சேமித்த செய்திகள் எப்போதும் முதலில் வரும்
 XgramFeed	ஃபீட்
 XgramFeedAgeHours	%1$d ம
 XgramFeedAgeMinutes	%1$d நி
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	எமோஜி|எமோஜி வகை|எமோஜ�
 XgramSearchKwExportProtected	அரட்டையை எக்ஸ்போர்ட் செய்|அரட்டை எக்ஸ்போர்ட்|சேமிப்பதைத் தடு|export chat|export protected
 XgramSearchKwExpressive	எக்ஸ்பிரசிவ்|புதிய டிசைன்|தோற்றம்|material 3|m3|expressive
 XgramSearchKwFaq	உதவி|கேள்விகள்|கேள்வி பதில்|help|faq
+XgramSearchKwFavoriteChats	பிடித்தவை, பகிர், முன்னனுப்பு, பின், நட்சத்திரம், முதலில், வரிசை, favorites, share
 XgramSearchKwFolderStyle	ஃபோல்டர் ஸ்டைல்|ஐகான்கள்|பெயர்கள்|மேலே|கீழே|folder style
 XgramSearchKwFolders	ஃபோல்டர்கள்|டேப்கள்|அரட்டைப் பட்டியல்|folders|tabs|filters
 XgramSearchKwFont	ஃபான்ட்|எழுத்துரு|எழுத்து அளவு|பெரிய எழுத்து|font|text size
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	பீட்டா|சேனல்|beta|nightly|ci|ch
 XgramSearchKwUrdu	உருது, ரோமன் உருது, எழுத்துப்பெயர்ப்பு, எழுத்து, இந்தி, ஹிந்தி, கீபோர்டு, Urdu, Roman Urdu, transliteration
 XgramSearchKwUsername	யூசர்நேம்|பயனர்பெயர்|லிங்க்|username|@|t.me
 XgramSearchKwVersion	பதிப்பு|அறிமுகம்|அப்டேட்|புதியது என்ன|version|build|update|changelog
+XgramSearchKwVoiceHq	குரல் செய்தி, தரம், HQ, HD, தெளிவு, ஒலி, பதிவு, மைக், voice, quality
+XgramSearchKwVoiceNoiseFilter	இரைச்சல், சத்தம், பின்னணி, மின்விசிறி, வாகனம், காற்று, வடிகட்டி, குரல் செய்தி, பதிவு, மைக், noise
 XgramSearchKwWallpaper	வால்பேப்பர்|பின்னணி|wallpaper|background
 XgramSearchKwWebsites	இணையதளங்கள்|பாட்கள்|உள்நுழைவு|websites|bots|login
 XgramSearchKwWidgets	விட்ஜெட், முகப்புத் திரை, ஹோம் ஸ்கிரீன், லாஞ்சர், படிக்காதவை, பின் செய்தவை, பிடித்தவை, widget, home screen
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	ஒருமுறை
 XgramViewOnceTimer	தானாக அழியும் டைமர்…
 XgramViewOnceVideo	ஒருமுறை பார்க்கும் வீடியோ
 XgramVoiceCall	குரல் அழைப்பு
+XgramVoiceHq	குரல் செய்திகளை HQ-இல் பதிவுசெய்
+XgramVoiceHqSub	தெளிவான ஒலி, அளவு சுமார் இரு மடங்கு
+XgramVoiceNoiseFilter	பின்னணி இரைச்சல் குறைவு
+XgramVoiceNoiseFilterSub	நீங்கள் பதிவுசெய்யும் குரல் செய்திகளில் மின்விசிறி, வாகன ஒலி குறையும்
 XgramVoicePreview	ஒரு குரல் செய்தியும் அதன் எழுத்தும்
 XgramVoiceTextEdit	திருத்து
 XgramVoiceTextFailed	எழுத்தாக்க முடியவில்லை

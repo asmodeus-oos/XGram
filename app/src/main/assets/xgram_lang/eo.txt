@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Malsupre en telefonoj kaj sur la ekstera ekrano
 XgramBottomNavSaved	Konservitaj
 XgramBubbleCorners	Anguloj de bobeloj
 XgramBubbleMergedCorners	Anguloj inter bobeloj
+XgramBubbleOutline	Konturo de bobelo
 XgramBubbleTail	Vosto de bobelo
 XgramBubblesChannels	Bobeloj en kanaloj
 XgramBubblesChats	Bobeloj en babilejoj
@@ -1545,6 +1546,14 @@ XgramFabNewChat	Nova babilejo
 XgramFabNewStory	Nova rakonto
 XgramFactCheck	Kontrolo de faktoj
 XgramFailureMessageText	Ĉi tiu mesaĝo ne povis esti montrata pro eraro. Kopiu la detalojn sube kaj sendu ilin private al administranto de XGram. Demandu en Support en @XGramTD, al kiu sendi ilin. Dankon!
+XgramFavoriteChats	Ŝatataj babiloj
+XgramFavoriteChatsAdd	Aldoni babilon
+XgramFavoriteChatsGone	La babilo ne disponeblas
+XgramFavoriteChatsInfo	Ĉi tiuj babiloj venas unue, kiam vi kunhavigas aŭ plusendas ion, tuj post Konservitaj mesaĝoj. Trenu ilin por ordigi, tuŝu unu por forigi ĝin. Aŭ longe premu babilon en la kunhaviga panelo.
+XgramFavoriteChatsList	Viaj ŝatataj
+XgramFavoriteChatsPreview	Antaŭrigardo de la kunhaviga panelo kun viaj ŝatataj babiloj komence
+XgramFavoriteChatsRemove	Ĉu forigi %1$s el la ŝatataj?
+XgramFavoriteChatsSaved	Konservitaj mesaĝoj ĉiam estas la unua
 XgramFeed	Fluo
 XgramFeedAgeHours	%1$d h
 XgramFeedAgeMinutes	%1$d min
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	emoĝio|emoĝioj|kategorio de emoĝioj|panelo de emoĝio
 XgramSearchKwExportProtected	eksporti babilejon|eksporto de babilejo|eksporti protektitan|limigi konservadon
 XgramSearchKwExpressive	material 3|m3|expressive|esprimplena|nova dezajno|aspekto
 XgramSearchKwFaq	helpo|oftaj demandoj|demandoj
+XgramSearchKwFavoriteChats	ŝatataj, plej ŝatataj, kunhavigi, plusendi, fiksi, stelo, unue, ordo
 XgramSearchKwFolderStyle	stilo de dosierujoj|ikonoj|nomoj|supre|malsupre
 XgramSearchKwFolders	dosierujoj|dosierujo|langetoj|filtriloj|listo de babilejoj
 XgramSearchKwFont	tiparo|tekstgrando|tipargrando|pli granda teksto|literoj
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanalo|testversio
 XgramSearchKwUrdu	urdua, latinigita urdua, roman urdu, transliterado, skribo, literoj, hindia, klavaro
 XgramSearchKwUsername	uzantnomo|@|ligilo|t.me
 XgramSearchKwVersion	versio|pri|ĝisdatigo|ŝanĝoj|novaĵoj
+XgramSearchKwVoiceHq	voĉmesaĝo, kvalito, HQ, HD, klara, sono, aŭdio, registri, mikrofono
+XgramSearchKwVoiceNoiseFilter	bruo, fono, ventumilo, trafiko, vento, filtrilo, voĉmesaĝo, registri, mikrofono
 XgramSearchKwWallpaper	fonbildo|fono|tapeto|bildo
 XgramSearchKwWebsites	retejoj|robotoj|ensaluto
 XgramSearchKwWidgets	fenestraĵo, widget, hejmekrano, lanĉilo, nelegitaj, alpinglitaj, plej ŝatataj
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	Unufoje
 XgramViewOnceTimer	Memdetrua tempumilo…
 XgramViewOnceVideo	Unufoja video
 XgramVoiceCall	Voĉvoko
+XgramVoiceHq	Registri voĉmesaĝojn en HQ
+XgramVoiceHqSub	Pli klara sono, ĉirkaŭ duobla grandeco
+XgramVoiceNoiseFilter	Malpli da fona bruo
+XgramVoiceNoiseFilterSub	Pli mallaŭtaj ventumiloj kaj trafiko en la voĉmesaĝoj, kiujn vi registras
 XgramVoicePreview	Voĉmesaĝo kun sia teksto
 XgramVoiceTextEdit	Redakti
 XgramVoiceTextFailed	Ne eblis transskribi

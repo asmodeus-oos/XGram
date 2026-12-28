@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	휴대전화와 커버 화면의 아래쪽에 표시
 XgramBottomNavSaved	저장됨
 XgramBubbleCorners	말풍선 모서리
 XgramBubbleMergedCorners	말풍선 사이의 모서리
+XgramBubbleOutline	말풍선 테두리
 XgramBubbleTail	말풍선 꼬리
 XgramBubblesChannels	채널에 말풍선 사용
 XgramBubblesChats	대화방에 말풍선 사용
@@ -1545,6 +1546,14 @@ XgramFabNewChat	새 대화
 XgramFabNewStory	새 스토리
 XgramFactCheck	팩트 체크
 XgramFailureMessageText	오류 때문에 이 메시지를 표시하지 못했습니다. 아래의 세부정보를 복사해 XGram 관리자에게 개인적으로 보내 주세요. 누구에게 보내야 하는지는 @XGramTD의 Support에서 물어보세요. 감사합니다!
+XgramFavoriteChats	즐겨찾는 채팅
+XgramFavoriteChatsAdd	채팅 추가
+XgramFavoriteChatsGone	사용할 수 없는 채팅입니다
+XgramFavoriteChatsInfo	공유하거나 전달할 때 저장한 메시지 바로 다음에 먼저 나오는 채팅입니다. 끌어서 순서를 바꾸고, 탭하여 뺄 수 있습니다. 공유 시트에서 채팅을 길게 눌러도 됩니다.
+XgramFavoriteChatsList	내 즐겨찾기
+XgramFavoriteChatsPreview	즐겨찾는 채팅이 먼저 나오는 공유 시트 미리보기
+XgramFavoriteChatsRemove	%1$s 채팅을 즐겨찾기에서 뺄까요?
+XgramFavoriteChatsSaved	저장한 메시지는 항상 맨 앞에 나옵니다
 XgramFeed	피드
 XgramFeedAgeHours	%1$d시간
 XgramFeedAgeMinutes	%1$d분
@@ -3872,6 +3881,7 @@ XgramSearchKwEmojiSwipe	이모지|이모티콘|이모지 카테고리|이모지 
 XgramSearchKwExportProtected	대화방 내보내기|채팅 내보내기|대화 내보내기|보호된 대화방|저장 제한
 XgramSearchKwExpressive	머티리얼 3|material 3|m3|expressive|새 디자인|디자인
 XgramSearchKwFaq	도움말|faq|자주 묻는 질문|질문
+XgramSearchKwFavoriteChats	즐겨찾기, 즐겨찾는 채팅, 공유, 전달, 고정, 별, 먼저, 순서
 XgramSearchKwFolderStyle	폴더 스타일|아이콘|이름|위쪽|아래쪽
 XgramSearchKwFolders	폴더|탭|필터|대화방 목록|채팅 목록
 XgramSearchKwFont	글꼴|폰트|글자 크기|텍스트 크기|큰 글씨|서체
@@ -3951,6 +3961,8 @@ XgramSearchKwUpdateChannel	베타|나이틀리|ci|채널|안정 버전
 XgramSearchKwUrdu	우르두어, 로마자 우르두어, 로마자 표기, 음역, 문자, 글자, 힌디어, 키보드
 XgramSearchKwUsername	사용자명|아이디|닉네임|@|링크|t.me
 XgramSearchKwVersion	버전|빌드|정보|업데이트|변경 내역
+XgramSearchKwVoiceHq	음성 메시지, 음질, 고음질, HQ, HD, 또렷한, 소리, 녹음, 마이크
+XgramSearchKwVoiceNoiseFilter	소음, 잡음, 배경, 선풍기, 교통, 바람, 필터, 노이즈, 음성 메시지, 녹음, 마이크
 XgramSearchKwWallpaper	배경|배경화면|대화방 배경|채팅 배경
 XgramSearchKwWebsites	웹사이트|봇|로그인
 XgramSearchKwWidgets	위젯, 홈 화면, 바탕화면, 런처, 읽지 않음, 안 읽은 메시지, 고정, 즐겨찾기
@@ -4726,6 +4738,10 @@ XgramViewOnceShort	한 번
 XgramViewOnceTimer	자동 삭제 타이머…
 XgramViewOnceVideo	한 번 보기 동영상
 XgramVoiceCall	음성 통화
+XgramVoiceHq	음성 메시지를 HQ로 녹음
+XgramVoiceHqSub	더 또렷한 소리, 크기는 약 두 배
+XgramVoiceNoiseFilter	주변 소음 줄이기
+XgramVoiceNoiseFilterSub	녹음하는 음성 메시지에서 선풍기나 차 소리를 줄입니다
 XgramVoicePreview	텍스트가 함께 표시된 음성 메시지
 XgramVoiceTextEdit	편집
 XgramVoiceTextFailed	텍스트로 변환하지 못했습니다
