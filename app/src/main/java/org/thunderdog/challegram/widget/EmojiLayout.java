@@ -1278,7 +1278,7 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     if (!isSearch && isVisible && xgramBackspaceInHeader) {
       return; // XGram: no backspace circle with Expressive design (the category row has the key)
     }
-    if (!isSearch || !noInlineSearch) {
+    if (!isSearch || !xgramNoSearchCircle()) {
       setCircleVisible(isVisible, true, isSearch ? R.drawable.baseline_search_24 : R.drawable.baseline_backspace_24, isSearch ? 0 : -Screen.dp(BACKSPACE_OFFSET));
     }
   }
@@ -1904,9 +1904,14 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     noInlineSearch = true;
   }
 
+  /** XGram: the GIF page has a search field at its top, so no round search button too (the owner, 28 Dec 2026). */
+  private boolean xgramNoSearchCircle () {
+    return noInlineSearch || xgramCanSearchEmoji();
+  }
+
   private boolean hasRightButton () {
     ViewController<?> c = adapter.getCachedItem(1);
-    return c != null && !noInlineSearch && ((EmojiMediaListController) c).needSearchButton();
+    return c != null && !xgramNoSearchCircle() && ((EmojiMediaListController) c).needSearchButton();
   }
 
   private void updatePositions () {
