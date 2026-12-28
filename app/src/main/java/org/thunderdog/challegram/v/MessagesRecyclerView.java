@@ -573,6 +573,48 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
     }
   }
 
+  // XGram: behind a floating message box the messages fade out, and nothing of them shows below it
+
+  private int xgramFadeEnd, xgramFadeLength;
+
+  /** {@code end}: where the last of them is gone, from the list's top; 0: they don't fade. */
+  public void xgramSetBottomFade (int end, int length) {
+    end = Math.max(0, Math.min(end, getHeight()));
+    if (end == xgramFadeEnd && (end == 0 || length == xgramFadeLength)) {
+      return;
+    }
+    xgramFadeEnd = end;
+    xgramFadeLength = length;
+    setVerticalFadingEdgeEnabled(end > 0);
+    if (end > 0) {
+      setFadingEdgeLength(length);
+      setClipBounds(new android.graphics.Rect(0, 0, getWidth(), end));
+    } else {
+      setClipBounds(null);
+    }
+    invalidate();
+  }
+
+  @Override
+  protected float getTopFadingEdgeStrength () {
+    return xgramFadeEnd > 0 ? 0f : super.getTopFadingEdgeStrength();
+  }
+
+  @Override
+  protected float getBottomFadingEdgeStrength () {
+    return xgramFadeEnd > 0 ? 1f : super.getBottomFadingEdgeStrength();
+  }
+
+  @Override
+  protected boolean isPaddingOffsetRequired () {
+    return xgramFadeEnd > 0 || super.isPaddingOffsetRequired();
+  }
+
+  @Override
+  protected int getBottomPaddingOffset () {
+    return xgramFadeEnd > 0 ? xgramFadeEnd - (getHeight() - getPaddingBottom()) : super.getBottomPaddingOffset();
+  }
+
   @Override
   public void draw (android.graphics.Canvas c) {
     xgramUpdateScrollTopInset(); // XGram: before the indicator (an item decoration) draws

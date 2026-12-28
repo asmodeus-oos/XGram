@@ -77,6 +77,7 @@ public final class XgramMediaSearch extends LinearLayout {
   private final boolean gifs;
   private final EditText field;
   private final RecyclerView results;
+  private final FrameLayout resultsWrap;
   private final TextView empty;
   private final Adapter adapter = new Adapter();
   private final Handler handler = new Handler(Looper.getMainLooper());
@@ -97,6 +98,7 @@ public final class XgramMediaSearch extends LinearLayout {
     final int onSurfaceVariant = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textPlaceholder);
     final int chipFill = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER) : Theme.getColor(ColorId.background);
     setBackgroundColor(surface);
+    setClickable(true); // it lies on the message box and its buttons
     setPadding(0, Screen.dp(6f), 0, Screen.dp(4f));
 
     LinearLayout row = new LinearLayout(context);
@@ -175,7 +177,7 @@ public final class XgramMediaSearch extends LinearLayout {
       }
     }));
 
-    FrameLayout resultsWrap = new FrameLayout(context);
+    resultsWrap = new FrameLayout(context);
     resultsWrap.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(CELL_DP) * 2 + Screen.dp(8f)));
     results = new RecyclerView(context);
     results.setItemAnimator(null);
@@ -228,6 +230,8 @@ public final class XgramMediaSearch extends LinearLayout {
           search(query, true); // the trending GIFs before anything is typed
         }
       }));
+    } else {
+      search("", true); // the stickers used last, then new ones
     }
   }
 
@@ -239,6 +243,12 @@ public final class XgramMediaSearch extends LinearLayout {
     view.setLayoutParams(new LinearLayout.LayoutParams(Screen.dp(FIELD_DP), Screen.dp(FIELD_DP)));
     view.setBackgroundResource(R.drawable.bg_btn_header);
     return view;
+  }
+
+  /** The results get {@code px} more than their two rows: the height of the message box, which this covers. */
+  public void setResultsRoom (int px) {
+    resultsWrap.getLayoutParams().height = Screen.dp(CELL_DP) * 2 + Screen.dp(8f) + px;
+    resultsWrap.requestLayout();
   }
 
   public boolean isGifs () {
@@ -296,7 +306,7 @@ public final class XgramMediaSearch extends LinearLayout {
       }));
     } else {
       if (text.isEmpty() && emojis == null) {
-        setResults(new ArrayList<>(), false);
+        suggest(id);
         return;
       }
       final String emojiQuery = emojis != null ? android.text.TextUtils.join("", emojis) : "";
@@ -312,6 +322,36 @@ public final class XgramMediaSearch extends LinearLayout {
         }
         setResults(items, true);
       }));
+    }
+  }
+
+  /** Before anything is typed: the stickers used last, then what Telegram shows as new. */
+  private void suggest (int id) {
+    tdlib.send(new TdApi.GetRecentStickers(false), (recent, error) ->
+      tdlib.send(new TdApi.GetTrendingStickerSets(new TdApi.StickerTypeRegular(), 0, 20), (trending, error2) -> UI.post(() -> {
+        if (id != requestId) {
+          return;
+        }
+        final List<Object> items = new ArrayList<>();
+        final java.util.Set<Long> known = new java.util.HashSet<>();
+        if (recent != null) {
+          add(items, known, recent.stickers);
+        }
+        if (trending != null) {
+          for (TdApi.StickerSetInfo set : trending.sets) {
+            add(items, known, set.covers);
+          }
+        }
+        setResults(items, false);
+      }))
+    );
+  }
+
+  private static void add (List<Object> items, java.util.Set<Long> known, TdApi.Sticker[] stickers) {
+    for (TdApi.Sticker sticker : stickers) {
+      if (known.add(sticker.id)) {
+        items.add(sticker);
+      }
     }
   }
 

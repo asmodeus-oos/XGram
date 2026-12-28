@@ -11,6 +11,9 @@
  */
 package com.fahadali.xgram.chats;
 
+import org.thunderdog.challegram.theme.ThemeManager;
+import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramAmoled;
 import org.thunderdog.challegram.theme.Theme;
 import android.graphics.Matrix;
 import android.content.Context;
@@ -51,7 +54,7 @@ public final class XgramFloatingBox {
    */
   public static void draw (@NonNull Context context, @NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, @Nullable XgramFrost.Panel frost, float joinTop, boolean joinBottom) {
     final int saved = c.save();
-    final float around = Screen.dp(8f);
+    final float around = Screen.dp(12f);
     c.clipRect(bounds.left - around, bounds.top - around * (1f - joinTop), bounds.right + around, bounds.bottom + (joinBottom ? 0f : around));
     drawSurface(context, c, shape, bounds, color, frost);
     final float width = Math.max(1, Screen.dp(1f)), half = width / 2f;
@@ -60,19 +63,28 @@ public final class XgramFloatingBox {
       shape.transform(lineMatrix, line);
       linePaint.setStyle(Paint.Style.STROKE);
       linePaint.setStrokeWidth(width);
-      linePaint.setColor((Theme.textAccentColor() & 0xffffff) | (OUTLINE_ALPHA << 24));
+      linePaint.setColor((Theme.textAccentColor() & 0xffffff) | (outlineAlpha() << 24));
       c.drawPath(line, linePaint);
     }
     c.restoreToCount(saved);
   }
 
-  private static final int OUTLINE_ALPHA = 0x24; // 14%
+  /** The floating bar's at the bottom of the main screen: the two look the same. */
+  public static @ColorInt int color () {
+    return !XgramExpressive.isEnabled() ? Theme.fillingColor() :
+      XgramExpressive.color(XgramAmoled.floatingRole(ThemeManager.instance().isCurrentThemeDark() ? XgramExpressive.SURFACE_CONTAINER_HIGH : XgramExpressive.SURFACE_CONTAINER_LOWEST));
+  }
+
+  /** In a light theme the shadow does most of it, on black only the outline shows. */
+  private static int outlineAlpha () {
+    return ThemeManager.instance().isCurrentThemeDark() ? 0x24 : 0x0f; // 14%, 6%
+  }
 
   private static void drawSurface (@NonNull Context context, @NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, @Nullable XgramFrost.Panel frost) {
-    final int radius = Screen.dp(3f);
+    final int radius = Screen.dp(5f);
     if (shadowRadius != radius && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) { // below, shadows only work in software
       shadowRadius = radius;
-      paint.setShadowLayer(radius, 0f, Screen.dp(1f), 0x33000000);
+      paint.setShadowLayer(radius, 0f, Screen.dp(1f), 0x24000000);
     }
     paint.setColor(color | 0xff000000);
     if (frost != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && XgramFrost.on(context)) {

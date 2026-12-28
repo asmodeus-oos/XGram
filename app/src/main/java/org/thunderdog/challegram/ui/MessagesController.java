@@ -960,6 +960,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramSyncEmojiPanelCorners();
       xgramSyncReplyBarAlpha();
     }
+    xgramSyncListFade();
+  }
+
+  /** Under a floating box the messages fade out behind the lower half of its field, and don't come out again below it. */
+  private void xgramSyncListFade () {
+    if (messagesView == null) {
+      return;
+    }
+    if (!xgramBoxFloated || inputView == null) {
+      messagesView.xgramSetBottomFade(0, 0);
+      return;
+    }
+    final float fieldBottom = bottomWrap.getTop() + bottomWrap.getTranslationY() + inputView.getBottom() - Screen.dpf(4.5f);
+    messagesView.xgramSetBottomFade(Math.round(fieldBottom - messagesView.getTop() - messagesView.getTranslationY()), Screen.dp(28f));
   }
 
   private int xgramUnderBoxRoom () {
@@ -10129,7 +10143,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram: the panel pulled up over the chat leaves no messages above the message box: the buttons fade out with them
       // instead of ending up on the pinned message (each fades itself in and out, its wrap is free for this)
-      final float panel = 1f - MathUtils.clamp(getKeyboardOffset() / Screen.dp(80f));
+      // Neither do a search and the keyboard under it: the arrow stood on the bars at the chat's top
+      final float panel = xgramSearchRowHeight > 0 ? 0f : 1f - MathUtils.clamp(getKeyboardOffset() / Screen.dp(80f));
       for (View wrap : xgramPanelFaded) {
         if (wrap != null && wrap.getAlpha() != panel) {
           wrap.setAlpha(panel);
@@ -10186,6 +10201,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramFieldReplyY = y;
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
+    xgramSyncListFade();
     checkScrollButtonOffsets();
     if (xgramImeOffset != 0f || xgramSearchRowAnimator != null || xgramIsPanelMoving()) {
       xgramOnBarsMoved(); // XGram: a step of the keyboard only moves things: the visible messages are checked once it rests
@@ -11431,7 +11447,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         path.rewind();
         path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
         if (!BitwiseUtils.hasFlag(inputBlockFlags, FLAG_INPUT_TEXT_DISABLED)) { // one surface with the reply above it
-          fieldColor = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST);
+          fieldColor = com.fahadali.xgram.chats.XgramFloatingBox.color();
         }
         // A disabled field's colour is see-through: over the surface it had behind it
         fieldColor = me.vkryl.core.ColorUtils.compositeColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE), fieldColor);
@@ -11504,6 +11520,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       updateRecordLayout();
     }
     xgramUpdateSnackbarRoom(); // XGram: the message box grew or shrank (more lines, the keyboard)
+    xgramSyncListFade();
+    if (xgramMediaSearch != null && xgramMediaSearchRoom != null) {
+      xgramMediaSearch.setTranslationY(bottomWrap.getTop() + xgramMediaSearchRoom.getTop() - getKeyboardOffset() + xgramImeOffset);
+    }
   }
 
   private long scheduledKeyboardMessageId;
@@ -13096,6 +13116,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     updateButtonsY();
     if (bottomWrap != null) {
       bottomWrap.setTranslationY(-getKeyboardOffset() + px);
+      xgramSyncListFade();
     }
     if (bottomSpace != null) {
       bottomSpace.setTranslationY(px); // the surface under the message box: no gap to the keyboard on its way down
@@ -13614,6 +13635,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
    * not by typing @gif into the message; ← or Back brings the panel back.
    */
   private @Nullable com.fahadali.xgram.chats.XgramMediaSearch xgramMediaSearch;
+  private @Nullable View xgramMediaSearchRoom;
 
   private void xgramOpenMediaSearch (boolean gifs) {
     if (xgramMediaSearch != null && xgramMediaSearch.getParent() != null) {
@@ -13644,8 +13666,28 @@ public class MessagesController extends ViewController<MessagesController.Argume
         return getChatId();
       }
     });
-    xgramMediaSearch.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    xgramAddSearchRow(xgramMediaSearch);
+    // It covers the message box too: nothing is written in it meanwhile, and it stood between the stickers and the keyboard
+    final com.fahadali.xgram.chats.XgramMediaSearch search = xgramMediaSearch;
+    final int width = bottomWrap.getWidth() > 0 ? bottomWrap.getWidth() : Screen.currentWidth();
+    final int boxHeight = inputView.getHeight();
+    search.setResultsRoom(boxHeight);
+    search.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+    final int height = search.getMeasuredHeight();
+    xgramMediaSearchRoom = new View(context()) { // its place in the row above the message box
+      @Override
+      public void setAlpha (float alpha) {
+        super.setAlpha(alpha);
+        search.setAlpha(alpha);
+      }
+
+      @Override
+      protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+        setMeasuredDimension(View.MeasureSpec.getSize(widthMeasureSpec), Math.max(0, height - boxHeight));
+      }
+    };
+    xgramMediaSearchRoom.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    contentView.addView(search, new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
+    xgramAddSearchRow(xgramMediaSearchRoom);
     xgramPanelToSearch();
     xgramMediaSearch.focus();
   }
@@ -13681,8 +13723,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return false;
     }
     xgramMediaSearch.hideKeyboard();
-    xgramRemoveSearchRow(xgramMediaSearch);
+    contentView.removeView(xgramMediaSearch);
     xgramMediaSearch = null;
+    final View room = xgramMediaSearchRoom;
+    xgramMediaSearchRoom = null;
+    xgramRemoveSearchRow(room);
     if (reopenPanel && !isDestroyed()) {
       xgramKeepPanel();
       openEmojiKeyboard();

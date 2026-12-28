@@ -353,7 +353,7 @@ public final class XgramM3Chat {
           frost.rest();
         }
         if (setBlock(b)) {
-          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), floatingFrost, 0f, true);
+          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, com.fahadali.xgram.chats.XgramFloatingBox.color(), floatingFrost, 0f, true);
         }
         return;
       }
