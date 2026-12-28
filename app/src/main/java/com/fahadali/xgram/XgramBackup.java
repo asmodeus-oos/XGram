@@ -117,31 +117,34 @@ public final class XgramBackup {
   }
 
   /** Every logged in account's per account settings, empty ones too, so a restore brings back what was shown. */
-  private static JSONObject exportAccounts () throws org.json.JSONException {
+  private static JSONObject exportAccounts () {
     JSONObject accounts = new JSONObject();
     for (TdlibAccount account : TdlibManager.instance()) {
       String user = accountUser(account);
-      if (user == null || accounts.has(user)) {
-        continue;
+      if (user != null && !accounts.has(user)) {
+        one(user, () -> accounts.put(user, exportAccount(account)));
       }
-      JSONArray hiddenFolders = new JSONArray();
-      int[] ids = Settings.instance().getIntArray(TdlibSettingsManager.key(HIDDEN_FOLDERS_KEY, account.id));
-      if (ids != null) {
-        for (int id : ids) {
-          hiddenFolders.put(id);
-        }
-      }
-      JSONObject values = new JSONObject();
-      values.put("hideFolders", XgramSettings.instance().hideFolders(account.id));
-      values.put("hideAllChats", XgramSettings.instance().hideAllChats(account.id));
-      values.put("hiddenFolders", hiddenFolders);
-      values.put("startFolder", XgramSettings.instance().startFolder(account.id)); // Start folder (Chat list)
-      values.put("hideArchive", TdlibSettingsManager.xgramHideArchive(account)); // Archive: pinned at the top or hidden (Chat list)
-      values.put("autoTranslate", com.fahadali.xgram.chats.XgramAutoTranslate.exportAccount(account.id)); // chats set in their menu
-      values.put("later", com.fahadali.xgram.later.XgramLater.exportAccount(account.id)); // Later: pending and due items
-      accounts.put(user, values);
     }
     return accounts;
+  }
+
+  private static JSONObject exportAccount (TdlibAccount account) throws org.json.JSONException {
+    JSONArray hiddenFolders = new JSONArray();
+    int[] ids = Settings.instance().getIntArray(TdlibSettingsManager.key(HIDDEN_FOLDERS_KEY, account.id));
+    if (ids != null) {
+      for (int id : ids) {
+        hiddenFolders.put(id);
+      }
+    }
+    JSONObject values = new JSONObject();
+    values.put("hideFolders", XgramSettings.instance().hideFolders(account.id));
+    values.put("hideAllChats", XgramSettings.instance().hideAllChats(account.id));
+    values.put("hiddenFolders", hiddenFolders);
+    values.put("startFolder", XgramSettings.instance().startFolder(account.id)); // Start folder (Chat list)
+    values.put("hideArchive", TdlibSettingsManager.xgramHideArchive(account)); // Archive: pinned at the top or hidden (Chat list)
+    values.put("autoTranslate", com.fahadali.xgram.chats.XgramAutoTranslate.exportAccount(account.id)); // chats set in their menu
+    values.put("later", com.fahadali.xgram.later.XgramLater.exportAccount(account.id)); // Later: pending and due items
+    return values;
   }
 
   /** Sets the per account settings of each account here whose user is in the backup; returns how many. */
@@ -321,6 +324,9 @@ public final class XgramBackup {
             count++;
           }
         }
+        if (!pmc().getBoolean(XgramSettings.KEY_PICTURE_TEXT, false)) { // Find text in pictures is off now
+          com.fahadali.xgram.chats.XgramPictureText.forgetNow();
+        }
         if (booleans.has(XgramSettings.KEY_INLINE_VIDEO)) {
           // The restored Play videos in chat choice counts as one made after the one-time switch-on
           // (XgramSettings.loadInlineVideo), which would otherwise turn it back on at the next start.
@@ -396,6 +402,7 @@ public final class XgramBackup {
     for (String prefix : INT_PREFIXES) {
       pmc().removeByPrefix(prefix);
     }
+    com.fahadali.xgram.chats.XgramPictureText.forgetNow(); // Find text in pictures is off again
     // Ghost mode is off after a reset: counters lowered on this device go back to the server's.
     com.fahadali.xgram.ghost.XgramLocalRead.clearAll();
     com.fahadali.xgram.chats.XgramAutoTranslate.reload();

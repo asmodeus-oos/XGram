@@ -118,14 +118,27 @@ public final class XgramPictureText {
 
   /** The switch went off: what was read goes. */
   public static void forgetAll () {
+    worker.execute(XgramPictureText::forgetNow);
+  }
+
+  /** The same at once: the app is about to start again. */
+  public static synchronized void forgetNow () {
+    seen.clear();
+    if (store != null) {
+      store.close();
+      store = null;
+    }
+    AppContext.get().deleteDatabase("xgram_pictures.db");
+  }
+
+  private static void forget (int account, long chatId, List<Long> messageIds) {
     worker.execute(() -> {
-      synchronized (XgramPictureText.class) {
-        seen.clear();
-        if (store != null) {
-          store.close();
-          store = null;
+      try {
+        for (long id : messageIds) {
+          db().delete("pictures", "account = ? AND chat = ? AND message = ?", args(account, chatId, id));
         }
-        AppContext.get().deleteDatabase("xgram_pictures.db");
+      } catch (Throwable t) {
+        Log.w("XGram: the words of deleted pictures stay", t);
       }
     });
   }
@@ -350,15 +363,39 @@ public final class XgramPictureText {
       tdlib.send(new TdApi.GetMessages(chatId, messageIds), (messages, error) -> {
         final List<TdApi.Message> found = new ArrayList<>();
         if (messages != null) {
-          for (TdApi.Message message : messages.messages) {
-            if (message != null && (topic == null || Td.equalsTo(message.topicId, topic))) { // (null: deleted since)
+          final List<Long> deleted = new ArrayList<>();
+          for (int i = 0; i < messages.messages.length; i++) {
+            final TdApi.Message message = messages.messages[i];
+            if (message == null) {
+              if (i < messageIds.length) {
+                deleted.add(messageIds[i]);
+              }
+            } else if ((topic == null || Td.equalsTo(message.topicId, topic)) && !isInCaption(message, query)) {
               found.add(message);
             }
+          }
+          if (!deleted.isEmpty()) {
+            forget(tdlib.id(), chatId, deleted);
           }
         }
         after.runWithData(found);
       });
     });
+  }
+
+  /** Telegram's own search finds this one: it would be counted twice. */
+  private static boolean isInCaption (TdApi.Message message, String query) {
+    final TdApi.FormattedText caption = Td.textOrCaption(message.content);
+    if (Td.isEmpty(caption)) {
+      return false;
+    }
+    final String text = caption.text.toLowerCase(Locale.ROOT);
+    for (String word : query.trim().toLowerCase(Locale.ROOT).split("\\s+")) {
+      if (!text.contains(word)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /**
@@ -389,9 +426,9 @@ public final class XgramPictureText {
 
   // One picture: its text to copy
 
-  /** The photo of the message as far as it is on the phone; null for albums, whose menu doesn't say which was pressed. */
+  /** The photo of the message as far as it is on the phone; null for albums, whose menu doesn't say which was pressed, and where copying isn't allowed. */
   static @Nullable TdApi.File photoOf (TGMessage message) {
-    return message.getAllMessages().length == 1 && !message.isSecretChat() ? downloaded(photoOf(message.getMessage())) : null;
+    return message.getAllMessages().length == 1 && !message.isSecretChat() && message.canBeSaved() && message.getMessage().selfDestructType == null ? downloaded(photoOf(message.getMessage())) : null;
   }
 
   public static boolean canCopy (@Nullable TdApi.File file) {

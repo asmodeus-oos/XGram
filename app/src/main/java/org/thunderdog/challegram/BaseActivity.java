@@ -1269,6 +1269,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     UI.setContext(this);
     xgramApplyKeepScreenOn(); // XGram: Keep screen on
     setActivityState(UI.State.RESUMED);
+    com.fahadali.xgram.chats.XgramListTranslate.onResume(); // XGram
     Passcode.instance().checkAutoLock();
     checkPasscode(false);
     if (isPasscodeShowing && lockBefore && passcodeController != null) {

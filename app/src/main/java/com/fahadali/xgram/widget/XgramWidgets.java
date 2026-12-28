@@ -11,6 +11,10 @@
  */
 package com.fahadali.xgram.widget;
 
+import android.os.SystemClock;
+import android.os.PowerManager;
+import android.content.IntentFilter;
+import android.content.BroadcastReceiver;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
@@ -111,10 +115,34 @@ public final class XgramWidgets {
   private static final GlobalCountersListener counters = new GlobalCountersListener() {
     @Override
     public void onUnreadCountersChanged (Tdlib tdlib, @NonNull TdApi.ChatList chatList, int count, boolean isMuted) {
-      refreshSoon();
+      UI.post(XgramWidgets::onChanged);
     }
   };
   private static final Runnable refresh = () -> refresh(null);
+
+  /** New messages: at most one refresh in this time, and none while the screen is off. */
+  private static final long BREAK = 15_000;
+  private static long lastRefresh;
+  private static boolean isWaiting, isMissed;
+
+  private static void onChanged () {
+    if (isWaiting || !isUsed()) {
+      return;
+    }
+    final PowerManager power = (PowerManager) AppContext.get().getSystemService(Context.POWER_SERVICE);
+    if (power != null && !power.isInteractive()) {
+      isMissed = true; // when it goes on
+      return;
+    }
+    isWaiting = true;
+    UI.post(later, Math.max(800, lastRefresh + BREAK - SystemClock.uptimeMillis()));
+  }
+
+  private static final Runnable later = () -> {
+    if (isWaiting) {
+      refresh(null);
+    }
+  };
   private static boolean isListening;
 
   /** The app is there: a message that comes or is read changes the widgets. */
@@ -122,10 +150,18 @@ public final class XgramWidgets {
     if (!isListening) {
       isListening = true;
       TdlibManager.instance().global().addCountersListener(counters);
+      AppContext.get().registerReceiver(new BroadcastReceiver() {
+        @Override
+        public void onReceive (Context context, Intent intent) {
+          if (isMissed) {
+            refreshSoon();
+          }
+        }
+      }, new IntentFilter(Intent.ACTION_SCREEN_ON));
     }
   }
 
-  /** In a moment, once for several messages. Also when the app is left: pinned chats and settings may have changed. */
+  /** In a moment: the app is left (what is pinned, read or set may have changed), or the screen goes on. */
   public static void refreshSoon () {
     if (isUsed()) {
       UI.removePendingRunnable(refresh);
@@ -135,6 +171,8 @@ public final class XgramWidgets {
 
   /** @param after always called, at the latest after 8 seconds */
   static void refresh (@Nullable Runnable after) {
+    isWaiting = isMissed = false;
+    lastRefresh = SystemClock.uptimeMillis();
     final Runnable[] done = {after};
     final Runnable finish = () -> UI.post(() -> {
       final Runnable once = done[0];
@@ -296,13 +334,13 @@ public final class XgramWidgets {
     return chat.unreadCount > 0 ? Strings.buildCounter(chat.unreadCount) : "\u2022";
   }
 
-  /** The last message as in the chat list; of a secret chat only that there is one. */
+  /** The last message as in the chat list; of a secret chat, and where notifications show no text, only that there is one. */
   private static String textOf (Tdlib tdlib, TdApi.Chat chat) {
     final TdApi.Message message = chat.lastMessage;
     if (message == null) {
       return "";
     }
-    if (ChatId.isSecret(chat.id)) {
+    if (ChatId.isSecret(chat.id) || !tdlib.notifications().needContentPreview(chat.id, false)) {
       return Lang.getString(R.string.YouHaveNewMessage);
     }
     if (XgramFilters.isHidden(tdlib, message)) {

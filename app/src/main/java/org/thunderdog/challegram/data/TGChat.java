@@ -2214,7 +2214,15 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
   }
 
   public boolean xgramIsOnScreen () {
-    return (flags & FLAG_ATTACHED) != 0 && listMode != Settings.CHAT_MODE_1LINE; // (one line shows no message)
+    if ((flags & FLAG_ATTACHED) == 0 || listMode == Settings.CHAT_MODE_1LINE) { // (one line shows no message)
+      return false;
+    }
+    for (android.view.View view : currentViews.getViewsList()) {
+      if (view.isAttachedToWindow()) { // a list under an open chat is taken out of the window
+        return true;
+      }
+    }
+    return false;
   }
 
   public Tdlib xgramTdlib () {

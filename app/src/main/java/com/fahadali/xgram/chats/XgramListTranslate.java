@@ -83,7 +83,7 @@ public final class XgramListTranslate {
       return null;
     }
     final TdApi.Message message = chat.lastMessage;
-    if (message == null || message.isOutgoing || !XgramAutoTranslate.isEnabled(tdlib, chat.id)) {
+    if (message == null || message.isOutgoing || tdlib.isServiceNotificationsChat(chat.id) || !XgramAutoTranslate.isEnabled(tdlib, chat.id)) { // (login codes)
       return null;
     }
     final TdApi.FormattedText text = preview.formattedText;
@@ -122,13 +122,20 @@ public final class XgramListTranslate {
 
   private static final Runnable pump = XgramListTranslate::pump;
 
+  /** The app is in front again: rows whose message changed meanwhile. */
+  public static void onResume () {
+    if (!queue.isEmpty()) {
+      pumpIn(QUIET);
+    }
+  }
+
   private static void pumpIn (long delay) {
     UI.removePendingRunnable(pump);
     UI.post(pump, Math.max(1, delay));
   }
 
   private static void pump () {
-    if (current != null || queue.isEmpty()) {
+    if (current != null || queue.isEmpty() || UI.getUiState() != UI.State.RESUMED) { // (goes on in onResume)
       return;
     }
     final long now = SystemClock.uptimeMillis();

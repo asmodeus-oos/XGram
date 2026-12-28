@@ -204,6 +204,8 @@ public final class XgramReadAloud {
       current = null;
       if (voice != null) {
         voice.stop();
+        UI.removePendingRunnable(release);
+        UI.post(release, KEEP);
       }
       final AudioManager manager = (AudioManager) AppContext.get().getSystemService(Context.AUDIO_SERVICE);
       if (manager != null) {
@@ -211,6 +213,15 @@ public final class XgramReadAloud {
       }
     }
   }
+
+  /** The phone's voice stays ready for the next message for a minute. */
+  private static final long KEEP = 60_000;
+  private static final Runnable release = () -> {
+    if (voice != null && current == null) {
+      voice.shutdown();
+      voice = null;
+    }
+  };
 
   /** Music and voice messages, here or in another app, take the focus back: then it stops. */
   private static final AudioManager.OnAudioFocusChangeListener onFocus = change -> {

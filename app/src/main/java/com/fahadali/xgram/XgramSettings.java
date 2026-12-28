@@ -1428,6 +1428,7 @@ public final class XgramSettings {
 
   public void setSpeechEngine (int engine) {
     pmc().remove(KEY_SPEECH_RUNS); // picked again: TinyASR gets another try
+    com.fahadali.xgram.chats.XgramTinySpeech.forgetCrashes();
     putInt(KEY_SPEECH_ENGINE, engine);
   }
 

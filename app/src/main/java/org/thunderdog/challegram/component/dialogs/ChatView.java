@@ -503,6 +503,14 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     return Math.round(multi + (single - multi) * oneLine);
   }
 
+  @Override
+  protected void onAttachedToWindow () {
+    super.onAttachedToWindow();
+    if (chat != null) {
+      chat.xgramCheckTranslation(); // XGram: back from a chat: what came meanwhile
+    }
+  }
+
   public void attach () {
     avatarReceiver.attach();
     textMediaReceiver.attach();

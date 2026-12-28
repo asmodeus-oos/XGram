@@ -11,6 +11,10 @@
  */
 package com.fahadali.xgram.chats;
 
+import android.os.Build;
+import android.content.Context;
+import android.app.ApplicationExitInfo;
+import android.app.ActivityManager;
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
@@ -24,6 +28,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.unsorted.AppContext;
 import org.thunderdog.challegram.unsorted.Settings;
 
 import java.io.ByteArrayOutputStream;
@@ -45,7 +50,7 @@ import java.util.concurrent.Executors;
  * on 2026-12-27: the recording is made louder first, and every stretch of 1.5 seconds without a word is heard once more
  * by itself, because the search sometimes loses a whole sentence.
  */
-final class XgramTinySpeech {
+public final class XgramTinySpeech {
   private XgramTinySpeech () { }
 
   interface Listener extends XgramLocalSpeech.Listener {
@@ -92,8 +97,53 @@ final class XgramTinySpeech {
     return !XgramSpeechPacks.ready().isEmpty() && !isStopped();
   }
 
+  private static int crashes = -1;
+
+  /**
+   * How many times in a row the library took the app with it. The stored number goes up before the library works and to
+   * 0 after it, so one that is left over means the app ended meanwhile: only counted when that was a crash in a library,
+   * not when it was closed, updated or ended by Android.
+   */
+  private static synchronized int crashes () {
+    if (crashes == -1) {
+      crashes = Settings.instance().getInt(XgramSettings.KEY_SPEECH_RUNS, 0);
+      if (crashes > 0 && !endedInLibrary()) {
+        crashes--;
+        Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, crashes);
+      }
+    }
+    return crashes;
+  }
+
+  private static synchronized void setCrashes (int count) {
+    crashes = count;
+  }
+
+  /** The user picked an engine again: another try. */
+  public static void forgetCrashes () {
+    setCrashes(0);
+  }
+
+  private static boolean endedInLibrary () {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+      return true;
+    }
+    try {
+      final Context context = AppContext.get();
+      final ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+      for (ApplicationExitInfo exit : manager.getHistoricalProcessExitReasons(null, 0, 10)) {
+        if (context.getPackageName().equals(exit.getProcessName())) {
+          return exit.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE; // the newest one
+        }
+      }
+    } catch (Throwable t) {
+      Log.w("XGram: how did the app end?", t);
+    }
+    return false;
+  }
+
   private static boolean isStopped () {
-    return Settings.instance().getInt(XgramSettings.KEY_SPEECH_RUNS, 0) >= MAX_CRASHES;
+    return crashes() >= MAX_CRASHES;
   }
 
   static void transcribe (Tdlib tdlib, TdApi.File file, XgramLocalSpeech.Listener listener) {
@@ -173,8 +223,7 @@ final class XgramTinySpeech {
     makeLouder(audio.data, audio.count);
 
     // From here to the end of the finally block the library works: when it takes the app with it, the number stays
-    final int runs = Settings.instance().getInt(XgramSettings.KEY_SPEECH_RUNS, 0);
-    Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, runs + 1);
+    Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, crashes() + 1);
     try {
       final int threads = XgramTinyAsr.pinToFastCores();
       final String language = languages.size() == 1 ? languages.get(0) : detect(audio, languages, threads);
@@ -199,6 +248,7 @@ final class XgramTinySpeech {
         listener.onText(text, true);
       });
     } finally {
+      setCrashes(0);
       Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, 0);
       UI.removePendingRunnable(release);
       UI.post(release, KEEP);
