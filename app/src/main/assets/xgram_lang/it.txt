@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Impossibile mostrare questo messaggio a causa di un erro
 XgramFavoriteChats	Chat preferite
 XgramFavoriteChatsAdd	Aggiungi una chat
 XgramFavoriteChatsGone	Chat non disponibile
-XgramFavoriteChatsInfo	Queste chat vengono per prime quando condividi o inoltri qualcosa, subito dopo Messaggi salvati. Trascinale per ordinarle, toccane una per rimuoverla. Oppure tieni premuta una chat nel menu di condivisione.
+XgramFavoriteChatsInfo	Queste chat vengono per prime quando condividi o inoltri qualcosa, subito dopo Messaggi salvati. Trascinale per ordinarle, scorrine una di lato per rimuoverla. Oppure tieni premuta una chat nel menu di condivisione.
 XgramFavoriteChatsList	I tuoi preferiti
 XgramFavoriteChatsPreview	Anteprima del menu di condivisione con le chat preferite all'inizio
 XgramFavoriteChatsRemove	Rimuovere %1$s dai preferiti?
+XgramFavoriteChatsRemoved	Rimossa dai preferiti
 XgramFavoriteChatsSaved	Messaggi salvati viene sempre per prima
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h

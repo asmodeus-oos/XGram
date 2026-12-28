@@ -1549,10 +1549,11 @@ XgramFailureMessageText	No se pudo mostrar este mensaje por un error. Copia los 
 XgramFavoriteChats	Chats favoritos
 XgramFavoriteChatsAdd	Añadir un chat
 XgramFavoriteChatsGone	Chat no disponible
-XgramFavoriteChatsInfo	Estos chats aparecen primero cuando compartes o reenvías algo, justo después de Mensajes guardados. Arrástralos para ordenarlos y toca uno para quitarlo. O mantén pulsado un chat en el panel para compartir.
+XgramFavoriteChatsInfo	Estos chats aparecen primero cuando compartes o reenvías algo, justo después de Mensajes guardados. Arrástralos para ordenarlos y desliza uno hacia un lado para quitarlo. O mantén pulsado un chat en el panel para compartir.
 XgramFavoriteChatsList	Tus favoritos
 XgramFavoriteChatsPreview	Vista previa del panel para compartir con tus chats favoritos al principio
 XgramFavoriteChatsRemove	¿Quitar %1$s de tus favoritos?
+XgramFavoriteChatsRemoved	Quitado de favoritos
 XgramFavoriteChatsSaved	Mensajes guardados siempre va primero
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h

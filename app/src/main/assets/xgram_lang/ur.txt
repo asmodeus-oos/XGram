@@ -6220,10 +6220,11 @@ XgramFailureMessageText	کسی خرابی کی وجہ سے یہ پیغام نہ�
 XgramFavoriteChats	پسندیدہ چیٹس
 XgramFavoriteChatsAdd	چیٹ شامل کریں
 XgramFavoriteChatsGone	چیٹ دستیاب نہیں
-XgramFavoriteChatsInfo	کچھ شیئر یا فارورڈ کرتے وقت یہ چیٹس سب سے پہلے آتی ہیں، محفوظ پیغامات کے فوراً بعد۔ ترتیب بدلنے کے لیے انہیں کھینچیں، ہٹانے کے لیے چیٹ پر ٹیپ کریں۔ یا شیئر شیٹ میں کسی چیٹ کو دبا کر رکھیں۔
+XgramFavoriteChatsInfo	کچھ شیئر یا فارورڈ کرتے وقت یہ چیٹس سب سے پہلے آتی ہیں، محفوظ پیغامات کے فوراً بعد۔ ترتیب بدلنے کے لیے انہیں کھینچیں، ہٹانے کے لیے چیٹ کو ایک طرف سوائپ کریں۔ یا شیئر شیٹ میں کسی چیٹ کو دبا کر رکھیں۔
 XgramFavoriteChatsList	آپ کی پسندیدہ
 XgramFavoriteChatsPreview	شیئر شیٹ کی جھلک جس میں آپ کی پسندیدہ چیٹس پہلے ہیں
 XgramFavoriteChatsRemove	‏%1$s کو پسندیدہ سے ہٹائیں؟
+XgramFavoriteChatsRemoved	پسندیدہ سے ہٹا دیا گیا
 XgramFavoriteChatsSaved	محفوظ پیغامات ہمیشہ سب سے پہلے آتے ہیں
 XgramFeed	فیڈ
 XgramFeedAgeHours	%1$d {1|گھنٹہ|گھنٹے}

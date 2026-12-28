@@ -453,6 +453,7 @@ public final class XgramReorder {
     private final @Nullable me.vkryl.core.lambda.RunnableData<List<String>> saver;
     private final ItemTouchHelper helper;
     private final HandleModifier handle = new HandleModifier();
+    private @Nullable me.vkryl.core.lambda.RunnableData<String> remover;
 
     /**
      * @param keyOf the stored key of a row that can be moved, null for any other row
@@ -482,6 +483,11 @@ public final class XgramReorder {
       }
       this.helper = RemoveHelper.attach(recyclerView, new Callback());
       recyclerView.addItemDecoration(new Separators());
+    }
+
+    /** Rows that can move can be swiped away too: {@code remover} gets the row's key. */
+    public void setRemover (me.vkryl.core.lambda.RunnableData<String> remover) {
+      this.remover = remover;
     }
 
     /** From setValuedSetting (or any bind): rows that can move get the handle, recycled ones lose it. */
@@ -549,11 +555,16 @@ public final class XgramReorder {
 
       @Override
       public boolean canRemove (RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, int position) {
-        return false;
+        return remover != null && keyOf(viewHolder.itemView.getTag()) != null;
       }
 
       @Override
-      public void onRemove (RecyclerView.ViewHolder viewHolder) { }
+      public void onRemove (RecyclerView.ViewHolder viewHolder) {
+        final String key = keyOf(viewHolder.itemView.getTag());
+        if (remover != null && key != null) {
+          remover.runWithData(key);
+        }
+      }
 
       @Override
       public boolean onMove (RecyclerView recyclerView, RecyclerView.ViewHolder source, RecyclerView.ViewHolder target) {

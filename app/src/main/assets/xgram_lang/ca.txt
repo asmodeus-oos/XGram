@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Aquest missatge no s'ha pogut mostrar a causa d'un error
 XgramFavoriteChats	Xats preferits
 XgramFavoriteChatsAdd	Afegeix un xat
 XgramFavoriteChatsGone	El xat no està disponible
-XgramFavoriteChatsInfo	Aquests xats surten primer quan comparteixes o reenvies alguna cosa, just després de Missatges desats. Arrossega'ls per ordenar-los i toca'n un per treure'l. O mantén premut un xat al panell per compartir.
+XgramFavoriteChatsInfo	Aquests xats surten primer quan comparteixes o reenvies alguna cosa, just després de Missatges desats. Arrossega'ls per ordenar-los i llisca'n un cap al costat per treure'l. O mantén premut un xat al panell per compartir.
 XgramFavoriteChatsList	Els teus preferits
 XgramFavoriteChatsPreview	Previsualització del panell per compartir amb els xats preferits al davant
 XgramFavoriteChatsRemove	Vols treure %1$s dels preferits?
+XgramFavoriteChatsRemoved	Tret dels preferits
 XgramFavoriteChatsSaved	Missatges desats sempre va primer
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h

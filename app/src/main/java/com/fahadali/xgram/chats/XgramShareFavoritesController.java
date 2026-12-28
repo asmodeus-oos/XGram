@@ -13,15 +13,18 @@ package com.fahadali.xgram.chats;
 
 import android.content.Context;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramReorder;
+import com.fahadali.xgram.activity.XgramActivityUndoBar;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.RecyclerViewController;
 import org.thunderdog.challegram.ui.SettingsAdapter;
@@ -39,6 +42,7 @@ public final class XgramShareFavoritesController extends RecyclerViewController<
   private SettingsAdapter adapter;
   private XgramReorder.Ui reorder;
   private boolean isLoaded;
+  private final XgramActivityUndoBar undoBar = new XgramActivityUndoBar(this);
 
   public XgramShareFavoritesController (Context context, Tdlib tdlib) {
     super(context, tdlib);
@@ -73,10 +77,37 @@ public final class XgramShareFavoritesController extends RecyclerViewController<
     rebuild();
     recyclerView.setAdapter(adapter);
     reorder = new XgramReorder.Ui(recyclerView, adapter, keys -> XgramShareFavorites.setOrder(tdlib, keys), item -> item.getId() == R.id.btn_xgramFavoriteChat ? (String) item.getData() : null);
+    reorder.setRemover(key -> remove(Long.parseLong(key)));
     XgramShareFavorites.load(tdlib, () -> runOnUiThreadOptional(() -> {
       isLoaded = true;
       rebuild();
     }));
+  }
+
+  /** Swiped away: gone at once, with Undo. */
+  private void remove (long chatId) {
+    final Runnable undo = XgramShareFavorites.remove(tdlib, chatId);
+    final int index = adapter.indexOfView(item -> item.getId() == R.id.btn_xgramFavoriteChat && Long.toString(chatId).equals(item.getData()));
+    if (index != -1 && !XgramShareFavorites.shown(tdlib).isEmpty()) {
+      adapter.removeItem(index);
+    } else {
+      rebuild(); // the last one takes the list's header along
+    }
+    final String text = Lang.getString(R.string.XgramFavoriteChatsRemoved);
+    if (!undoBar.show(text, Lang.getString(R.string.XgramR5SheetsUndo), () -> {
+      undo.run();
+      if (!isDestroyed()) {
+        rebuild();
+      }
+    }, extraBottomInset, 0)) {
+      UI.showToast(text, Toast.LENGTH_SHORT);
+    }
+  }
+
+  @Override
+  public void destroy () {
+    undoBar.destroy();
+    super.destroy();
   }
 
   private void rebuild () {

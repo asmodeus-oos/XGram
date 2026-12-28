@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Не удалось показать это сообще
 XgramFavoriteChats	Любимые чаты
 XgramFavoriteChatsAdd	Добавить чат
 XgramFavoriteChatsGone	Чат недоступен
-XgramFavoriteChatsInfo	Эти чаты идут первыми, когда вы делитесь или пересылаете, сразу после «Избранного». Перетащите их, чтобы изменить порядок, нажмите на чат, чтобы убрать его. Или удерживайте чат в окне пересылки.
+XgramFavoriteChatsInfo	Эти чаты идут первыми, когда вы делитесь или пересылаете, сразу после «Избранного». Перетащите их, чтобы изменить порядок, смахните чат в сторону, чтобы убрать его. Или удерживайте чат в окне пересылки.
 XgramFavoriteChatsList	Ваши любимые
 XgramFavoriteChatsPreview	Пример окна пересылки с любимыми чатами впереди
 XgramFavoriteChatsRemove	Убрать чат «%1$s» из любимых?
+XgramFavoriteChatsRemoved	Чат убран из любимых
 XgramFavoriteChatsSaved	«Избранное» всегда на первом месте
 XgramFeed	Лента
 XgramFeedAgeHours	%1$d ч

@@ -1549,10 +1549,11 @@ XgramFailureMessageText	오류 때문에 이 메시지를 표시하지 못했습
 XgramFavoriteChats	즐겨찾는 채팅
 XgramFavoriteChatsAdd	채팅 추가
 XgramFavoriteChatsGone	사용할 수 없는 채팅입니다
-XgramFavoriteChatsInfo	공유하거나 전달할 때 저장한 메시지 바로 다음에 먼저 나오는 채팅입니다. 끌어서 순서를 바꾸고, 탭하여 뺄 수 있습니다. 공유 시트에서 채팅을 길게 눌러도 됩니다.
+XgramFavoriteChatsInfo	공유하거나 전달할 때 저장한 메시지 바로 다음에 먼저 나오는 채팅입니다. 끌어서 순서를 바꾸고, 옆으로 밀어서 뺄 수 있습니다. 공유 시트에서 채팅을 길게 눌러도 됩니다.
 XgramFavoriteChatsList	내 즐겨찾기
 XgramFavoriteChatsPreview	즐겨찾는 채팅이 먼저 나오는 공유 시트 미리보기
 XgramFavoriteChatsRemove	%1$s 채팅을 즐겨찾기에서 뺄까요?
+XgramFavoriteChatsRemoved	즐겨찾기에서 뺐습니다
 XgramFavoriteChatsSaved	저장한 메시지는 항상 맨 앞에 나옵니다
 XgramFeed	피드
 XgramFeedAgeHours	%1$d시간

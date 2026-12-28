@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Ĉi tiu mesaĝo ne povis esti montrata pro eraro. Kopiu 
 XgramFavoriteChats	Ŝatataj babiloj
 XgramFavoriteChatsAdd	Aldoni babilon
 XgramFavoriteChatsGone	La babilo ne disponeblas
-XgramFavoriteChatsInfo	Ĉi tiuj babiloj venas unue, kiam vi kunhavigas aŭ plusendas ion, tuj post Konservitaj mesaĝoj. Trenu ilin por ordigi, tuŝu unu por forigi ĝin. Aŭ longe premu babilon en la kunhaviga panelo.
+XgramFavoriteChatsInfo	Ĉi tiuj babiloj venas unue, kiam vi kunhavigas aŭ plusendas ion, tuj post Konservitaj mesaĝoj. Trenu ilin por ordigi, ŝovu unu flanken por forigi ĝin. Aŭ longe premu babilon en la kunhaviga panelo.
 XgramFavoriteChatsList	Viaj ŝatataj
 XgramFavoriteChatsPreview	Antaŭrigardo de la kunhaviga panelo kun viaj ŝatataj babiloj komence
 XgramFavoriteChatsRemove	Ĉu forigi %1$s el la ŝatataj?
+XgramFavoriteChatsRemoved	Forigita el la ŝatataj
 XgramFavoriteChatsSaved	Konservitaj mesaĝoj ĉiam estas la unua
 XgramFeed	Fluo
 XgramFeedAgeHours	%1$d h

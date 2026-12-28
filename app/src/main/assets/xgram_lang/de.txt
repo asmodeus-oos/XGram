@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Diese Nachricht konnte wegen eines Fehlers nicht angezei
 XgramFavoriteChats	Lieblingschats
 XgramFavoriteChatsAdd	Chat hinzufügen
 XgramFavoriteChatsGone	Chat nicht verfügbar
-XgramFavoriteChatsInfo	Diese Chats kommen beim Teilen und Weiterleiten zuerst, direkt nach „Gespeichertes“. Zieh sie in deine Reihenfolge, tippe auf einen, um ihn zu entfernen. Oder halte einen Chat im Teilen-Menü gedrückt.
+XgramFavoriteChatsInfo	Diese Chats kommen beim Teilen und Weiterleiten zuerst, direkt nach „Gespeichertes“. Zieh sie in deine Reihenfolge, wisch einen zur Seite, um ihn zu entfernen. Oder halte einen Chat im Teilen-Menü gedrückt.
 XgramFavoriteChatsList	Deine Favoriten
 XgramFavoriteChatsPreview	Vorschau des Teilen-Menüs mit deinen Lieblingschats am Anfang
 XgramFavoriteChatsRemove	%1$s aus den Favoriten entfernen?
+XgramFavoriteChatsRemoved	Aus den Favoriten entfernt
 XgramFavoriteChatsSaved	„Gespeichertes“ kommt immer zuerst
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h

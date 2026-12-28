@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Tuto zprávu se kvůli chybě nepodařilo zobrazit. Zkop
 XgramFavoriteChats	Oblíbené chaty
 XgramFavoriteChatsAdd	Přidat chat
 XgramFavoriteChatsGone	Chat není dostupný
-XgramFavoriteChatsInfo	Tyto chaty jsou při sdílení nebo přeposílání první, hned po Uložených zprávách. Pořadí změníte přetažením, klepnutím chat odeberete. Nebo podržte chat v nabídce sdílení.
+XgramFavoriteChatsInfo	Tyto chaty jsou při sdílení nebo přeposílání první, hned po Uložených zprávách. Pořadí změníte přetažením, přejetím do strany chat odeberete. Nebo podržte chat v nabídce sdílení.
 XgramFavoriteChatsList	Vaše oblíbené
 XgramFavoriteChatsPreview	Náhled nabídky sdílení s oblíbenými chaty na začátku
 XgramFavoriteChatsRemove	Odebrat %1$s z oblíbených?
+XgramFavoriteChatsRemoved	Odebráno z oblíbených
 XgramFavoriteChatsSaved	Uložené zprávy jsou vždy první
 XgramFeed	Novinky
 XgramFeedAgeHours	%1$d h

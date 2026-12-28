@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Det här meddelandet kunde inte visas på grund av ett f
 XgramFavoriteChats	Favoritchattar
 XgramFavoriteChatsAdd	Lägg till en chatt
 XgramFavoriteChatsGone	Chatten är inte tillgänglig
-XgramFavoriteChatsInfo	De här chattarna kommer först när du delar eller vidarebefordrar något, direkt efter Sparade meddelanden. Dra dem i den ordning du vill, tryck på en för att ta bort den. Eller håll ned en chatt i delningsmenyn.
+XgramFavoriteChatsInfo	De här chattarna kommer först när du delar eller vidarebefordrar något, direkt efter Sparade meddelanden. Dra dem i den ordning du vill, svep en åt sidan för att ta bort den. Eller håll ned en chatt i delningsmenyn.
 XgramFavoriteChatsList	Dina favoriter
 XgramFavoriteChatsPreview	Förhandsvisning av delningsmenyn med dina favoritchattar först
 XgramFavoriteChatsRemove	Ta bort %1$s från favoriterna?
+XgramFavoriteChatsRemoved	Borttagen från favoriterna
 XgramFavoriteChatsSaved	Sparade meddelanden kommer alltid först
 XgramFeed	Flöde
 XgramFeedAgeHours	%1$d h

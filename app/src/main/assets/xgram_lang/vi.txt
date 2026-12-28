@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Không hiện được tin nhắn này do có lỗi. Hã
 XgramFavoriteChats	Đoạn chat yêu thích
 XgramFavoriteChatsAdd	Thêm đoạn chat
 XgramFavoriteChatsGone	Đoạn chat không khả dụng
-XgramFavoriteChatsInfo	Những đoạn chat này hiện đầu tiên khi bạn chia sẻ hoặc chuyển tiếp, ngay sau Tin nhắn đã lưu. Kéo để đổi thứ tự, chạm vào một đoạn chat để bỏ. Hoặc nhấn giữ một đoạn chat trong bảng chia sẻ.
+XgramFavoriteChatsInfo	Những đoạn chat này hiện đầu tiên khi bạn chia sẻ hoặc chuyển tiếp, ngay sau Tin nhắn đã lưu. Kéo để đổi thứ tự, vuốt một đoạn chat sang bên để bỏ. Hoặc nhấn giữ một đoạn chat trong bảng chia sẻ.
 XgramFavoriteChatsList	Mục yêu thích của bạn
 XgramFavoriteChatsPreview	Bản xem trước bảng chia sẻ với các đoạn chat yêu thích ở đầu
 XgramFavoriteChatsRemove	Bỏ %1$s khỏi mục yêu thích?
+XgramFavoriteChatsRemoved	Đã bỏ khỏi mục yêu thích
 XgramFavoriteChatsSaved	Tin nhắn đã lưu luôn đứng đầu
 XgramFeed	Bảng tin
 XgramFeedAgeHours	%1$d giờ

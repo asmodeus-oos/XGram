@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Ova se poruka nije mogla prikazati zbog pogreške. Kopir
 XgramFavoriteChats	Omiljeni razgovori
 XgramFavoriteChatsAdd	Dodaj razgovor
 XgramFavoriteChatsGone	Razgovor nije dostupan
-XgramFavoriteChatsInfo	Ovi su razgovori prvi kada nešto dijelite ili prosljeđujete, odmah nakon Spremljenih poruka. Povucite ih da promijenite redoslijed, dodirnite razgovor da ga uklonite. Ili dugo pritisnite razgovor u izborniku dijeljenja.
+XgramFavoriteChatsInfo	Ovi su razgovori prvi kada nešto dijelite ili prosljeđujete, odmah nakon Spremljenih poruka. Povucite ih da promijenite redoslijed, povucite razgovor u stranu da ga uklonite. Ili dugo pritisnite razgovor u izborniku dijeljenja.
 XgramFavoriteChatsList	Vaši favoriti
 XgramFavoriteChatsPreview	Pregled izbornika dijeljenja s omiljenim razgovorima na početku
 XgramFavoriteChatsRemove	Ukloniti %1$s iz favorita?
+XgramFavoriteChatsRemoved	Uklonjeno iz favorita
 XgramFavoriteChatsSaved	Spremljene poruke uvijek su prve
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d h

@@ -1549,10 +1549,11 @@ XgramFailureMessageText	לא ניתן היה להציג את ההודעה הזא
 XgramFavoriteChats	צ'אטים מועדפים
 XgramFavoriteChatsAdd	הוספת צ'אט
 XgramFavoriteChatsGone	הצ'אט לא זמין
-XgramFavoriteChatsInfo	הצ'אטים האלה מופיעים ראשונים בשיתוף או בהעברה, מיד אחרי ההודעות השמורות. גרירה משנה את הסדר, והקשה על צ'אט מסירה אותו. אפשר גם ללחוץ לחיצה ארוכה על צ'אט בחלון השיתוף.
+XgramFavoriteChatsInfo	הצ'אטים האלה מופיעים ראשונים בשיתוף או בהעברה, מיד אחרי ההודעות השמורות. גרירה משנה את הסדר, והחלקה של צ'אט הצידה מסירה אותו. אפשר גם ללחוץ לחיצה ארוכה על צ'אט בחלון השיתוף.
 XgramFavoriteChatsList	המועדפים שלך
 XgramFavoriteChatsPreview	תצוגה מקדימה של חלון השיתוף עם הצ'אטים המועדפים בהתחלה
 XgramFavoriteChatsRemove	להסיר את %1$s מהמועדפים?
+XgramFavoriteChatsRemoved	הוסר מהמועדפים
 XgramFavoriteChatsSaved	ההודעות השמורות תמיד ראשונות
 XgramFeed	פיד
 XgramFeedAgeHours	%1$d שע'

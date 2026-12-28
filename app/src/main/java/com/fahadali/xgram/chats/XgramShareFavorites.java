@@ -106,6 +106,27 @@ public final class XgramShareFavorites {
     }
   }
 
+  /** Takes a favorite away; the result puts it back where it was (Undo). */
+  public static synchronized Runnable remove (Tdlib tdlib, long chatId) {
+    final int accountId = tdlib.id();
+    final List<Long> list = list(accountId);
+    final int index = list.indexOf(chatId);
+    if (index == -1) {
+      return () -> { };
+    }
+    list.remove(index);
+    save(accountId, list);
+    return () -> putBack(accountId, chatId, index);
+  }
+
+  private static synchronized void putBack (int accountId, long chatId, int index) {
+    final List<Long> list = list(accountId);
+    if (!list.contains(chatId)) {
+      list.add(Math.min(index, list.size()), chatId);
+      save(accountId, list);
+    }
+  }
+
   /** The ones to show in the settings: a hidden chat's name stays out of them. */
   public static List<Long> shown (Tdlib tdlib) {
     final List<Long> list = list(tdlib.id());

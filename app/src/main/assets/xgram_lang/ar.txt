@@ -1549,10 +1549,11 @@ XgramFailureMessageText	تعذّر عرض هذه الرسالة بسبب خطأ.
 XgramFavoriteChats	الدردشات المفضلة
 XgramFavoriteChatsAdd	إضافة دردشة
 XgramFavoriteChatsGone	الدردشة غير متاحة
-XgramFavoriteChatsInfo	تظهر هذه الدردشات أولاً عند مشاركة شيء أو إعادة توجيهه، بعد الرسائل المحفوظة مباشرةً. السحب يغيّر ترتيبها، والنقر على دردشة يزيلها. يمكن أيضًا الضغط مطوّلاً على دردشة في لوحة المشاركة.
+XgramFavoriteChatsInfo	تظهر هذه الدردشات أولاً عند مشاركة شيء أو إعادة توجيهه، بعد الرسائل المحفوظة مباشرةً. السحب يغيّر ترتيبها، وسحب دردشة إلى الجانب يزيلها. يمكن أيضًا الضغط مطوّلاً على دردشة في لوحة المشاركة.
 XgramFavoriteChatsList	المفضلة
 XgramFavoriteChatsPreview	معاينة لوحة المشاركة والدردشات المفضلة في أولها
 XgramFavoriteChatsRemove	إزالة %1$s من المفضلة؟
+XgramFavoriteChatsRemoved	تمت الإزالة من المفضلة
 XgramFavoriteChatsSaved	الرسائل المحفوظة تأتي دائمًا أولاً
 XgramFeed	الموجز
 XgramFeedAgeHours	%1$d س

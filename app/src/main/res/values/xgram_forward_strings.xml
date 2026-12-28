@@ -48,10 +48,12 @@
   <string name="XgramSearchKwShareOptions">forward, forwarding, share menu, order, reorder, hold send, send options, schedule, silent</string>
   <!-- Settings → Message box and sending: the chats that come first in the share sheet -->
   <string name="XgramFavoriteChats">Favorite chats</string>
-  <string name="XgramFavoriteChatsInfo">These chats come first when you share or forward something, right after Saved Messages. Drag them into the order you like, tap one to remove it. Or hold a chat in the share sheet.</string>
+  <string name="XgramFavoriteChatsInfo">These chats come first when you share or forward something, right after Saved Messages. Drag them into the order you like, swipe one away to remove it. Or hold a chat in the share sheet.</string>
   <string name="XgramFavoriteChatsAdd">Add a chat</string>
   <string name="XgramFavoriteChatsList">Your favorites</string>
   <string name="XgramFavoriteChatsRemove">Remove %1$s from your favorites?</string>
+  <!-- After a favorite was swiped away, next to Undo -->
+  <string name="XgramFavoriteChatsRemoved">Removed from favorites</string>
   <!-- Saved Messages was picked as a favorite -->
   <string name="XgramFavoriteChatsSaved">Saved Messages always comes first</string>
   <!-- In place of the name of a favorite that was deleted -->

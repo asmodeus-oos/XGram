@@ -1549,10 +1549,11 @@ XgramFailureMessageText	این پیام به‌دلیل یک خطا نمایش �
 XgramFavoriteChats	گفتگوهای محبوب
 XgramFavoriteChatsAdd	افزودن گفتگو
 XgramFavoriteChatsGone	گفتگو در دسترس نیست
-XgramFavoriteChatsInfo	وقتی چیزی را به اشتراک می‌گذارید یا هدایت می‌کنید، این گفتگوها اول می‌آیند، درست بعد از پیام‌های ذخیره‌شده. برای تغییر ترتیب آن‌ها را بکشید و برای حذف روی گفتگو بزنید. یا گفتگویی را در برگهٔ اشتراک‌گذاری نگه دارید.
+XgramFavoriteChatsInfo	وقتی چیزی را به اشتراک می‌گذارید یا هدایت می‌کنید، این گفتگوها اول می‌آیند، درست بعد از پیام‌های ذخیره‌شده. برای تغییر ترتیب آن‌ها را بکشید و برای حذف، گفتگو را به کنار بکشید. یا گفتگویی را در برگهٔ اشتراک‌گذاری نگه دارید.
 XgramFavoriteChatsList	علاقه‌مندی‌های شما
 XgramFavoriteChatsPreview	پیش‌نمایش برگهٔ اشتراک‌گذاری با گفتگوهای محبوب شما در ابتدا
 XgramFavoriteChatsRemove	‏%1$s از علاقه‌مندی‌ها حذف شود؟
+XgramFavoriteChatsRemoved	از علاقه‌مندی‌ها حذف شد
 XgramFavoriteChatsSaved	پیام‌های ذخیره‌شده همیشه اول می‌آید
 XgramFeed	فید
 XgramFeedAgeHours	%1$d ساعت

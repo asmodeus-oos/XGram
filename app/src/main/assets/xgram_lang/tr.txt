@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Bu mesaj bir hata nedeniyle gösterilemedi. Aşağıdaki
 XgramFavoriteChats	Favori sohbetler
 XgramFavoriteChatsAdd	Sohbet ekle
 XgramFavoriteChatsGone	Sohbet kullanılamıyor
-XgramFavoriteChatsInfo	Bir şey paylaşırken veya iletirken bu sohbetler Kayıtlı Mesajlar'dan hemen sonra, en başta çıkar. Sıralamak için sürükleyin, çıkarmak için dokunun. Ya da paylaşım panelinde bir sohbeti basılı tutun.
+XgramFavoriteChatsInfo	Bir şey paylaşırken veya iletirken bu sohbetler Kayıtlı Mesajlar'dan hemen sonra, en başta çıkar. Sıralamak için sürükleyin, çıkarmak için yana kaydırın. Ya da paylaşım panelinde bir sohbeti basılı tutun.
 XgramFavoriteChatsList	Favorileriniz
 XgramFavoriteChatsPreview	Favori sohbetlerin başta olduğu paylaşım panelinin önizlemesi
 XgramFavoriteChatsRemove	%1$s favorilerden çıkarılsın mı?
+XgramFavoriteChatsRemoved	Favorilerden çıkarıldı
 XgramFavoriteChatsSaved	Kayıtlı Mesajlar her zaman en başta
 XgramFeed	Akış
 XgramFeedAgeHours	%1$d sa

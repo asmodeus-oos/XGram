@@ -1549,10 +1549,11 @@ XgramFailureMessageText	發生錯誤，無法顯示這則訊息。請複製下�
 XgramFavoriteChats	最愛的對話
 XgramFavoriteChatsAdd	加入對話
 XgramFavoriteChatsGone	無法使用此對話
-XgramFavoriteChatsInfo	分享或轉傳時，這些對話會排在最前面，緊接在「儲存的訊息」之後。拖曳可調整順序，點一下可移除。也可以在分享面板中長按對話。
+XgramFavoriteChatsInfo	分享或轉傳時，這些對話會排在最前面，緊接在「儲存的訊息」之後。拖曳可調整順序，向旁邊滑動可移除。也可以在分享面板中長按對話。
 XgramFavoriteChatsList	你的最愛
 XgramFavoriteChatsPreview	分享面板預覽，最愛的對話排在最前面
 XgramFavoriteChatsRemove	要從最愛中移除「%1$s」嗎？
+XgramFavoriteChatsRemoved	已從最愛中移除
 XgramFavoriteChatsSaved	「儲存的訊息」永遠排在最前面
 XgramFeed	動態消息
 XgramFeedAgeHours	%1$d 時

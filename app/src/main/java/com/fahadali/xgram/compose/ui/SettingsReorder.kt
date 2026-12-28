@@ -24,7 +24,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -65,19 +67,33 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.positionChangeIgnoreConsumed
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -91,9 +107,11 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import kotlinx.coroutines.CoroutineScope
@@ -102,7 +120,11 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.tool.UI
 import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 // A card group whose rows can be dragged into a new order (side menu items, message menu, chat actions): the
 // Android 16 Settings look of SettingsGroup, plus a drag handle on every row. Lists are short, so a plain Column.
@@ -144,7 +166,8 @@ private val NO_SWIPE_EVERYWHERE: () -> android.graphics.Rect? = {
 /**
  * A reorderable card group. [id] is the classic rows' id (search and highlight use it with the row's key).
  * [onToggle] gets a row's new switch state, [onDrop] the keys in their new order after a row was moved; both are
- * followed by host.changed(). Rows move only inside their own group.
+ * followed by host.changed(). Rows move only inside their own group. [onSwipeAway]: a row swiped to the side (as a chat of
+ * the chat list) leaves the group; called once it is gone, followed by host.changed() too.
  */
 fun PageScope.reorderGroup(
   key: String,
@@ -152,6 +175,7 @@ fun PageScope.reorderGroup(
   rows: List<ReorderRow>,
   onToggle: (key: String, checked: Boolean) -> Unit = { _, _ -> },
   onMore: (key: String, inMore: Boolean) -> Unit = { _, _ -> },
+  onSwipeAway: ((key: String) -> Unit)? = null,
   onDrop: (keys: List<String>) -> Unit
 ) {
   if (rows.isEmpty()) {
@@ -162,7 +186,7 @@ fun PageScope.reorderGroup(
   // The rows are listed for the page's highlight lookup (search results scroll to this group); the block draws them.
   // Unlike PageScope.group the group stays one item: rows are dragged inside it.
   val lookup = rows.map { row -> GroupRow(id, row.key, "$id:${row.key}", TYPE_REORDER) { _ -> } }
-  add("r:$key", TYPE_REORDER, lookup) { ReorderGroupBlock(id, rows, gap, onToggle, onMore, onDrop) }
+  add("r:$key", TYPE_REORDER, lookup) { ReorderGroupBlock(id, rows, gap, onToggle, onMore, onSwipeAway, onDrop) }
 }
 
 private const val OWNER_HANDLE = 1
@@ -200,6 +224,9 @@ private class ReorderState(val host: XgramComposeHost, val scope: CoroutineScope
   var incoming: List<String> = emptyList()
   var onDrop: (List<String>) -> Unit = {}
 
+  /** The row being swiped out of the group, if rows of this group can be. */
+  val swipe = SwipeState(host, scope) { hapticView }
+
   fun offset(key: String): MutableFloatState = offsets.getOrPut(key) { mutableFloatStateOf(0f) }
 
   fun slot(key: String): Slot = slots.getOrPut(key) { Slot() }
@@ -215,12 +242,13 @@ private class ReorderState(val host: XgramComposeHost, val scope: CoroutineScope
   fun isMoving(key: String): Boolean = dragged == key || settling == key
 
   /** A tap on the row flips its switch, unless it is the release of a row that was held (or of its handle). */
-  fun acceptsClick(): Boolean = dragged == null && SystemClock.uptimeMillis() - droppedAt > 250
+  fun acceptsClick(): Boolean = dragged == null && !swipe.isBusy && SystemClock.uptimeMillis() - droppedAt > 250
 
   fun start(key: String, by: Int): Boolean {
-    if (dragged != null) {
+    if (dragged != null || swipe.isBusy) {
       return false
     }
+    swipe.clear()
     settleJob?.cancel()
     jobs.remove(key)?.cancel()
     val shift = offset(key)
@@ -383,6 +411,231 @@ private class ReorderState(val host: XgramComposeHost, val scope: CoroutineScope
   }
 }
 
+// A swiped row, in the numbers of the chat list's swipe (chats/XgramChatSwipe): dragged that far it comes loose, and
+// holds on again only well before that; a flick lets it go earlier. Held, it follows the finger slowly and its neighbors
+// lean along.
+private val SWIPE_LOOSE = 84.dp
+private val SWIPE_HOLD = 60.dp
+private val SWIPE_FLICK = 40.dp
+private val SWIPE_FLICK_VELOCITY = 900.dp
+private const val SWIPE_HELD = .62f
+private const val SWIPE_NEAR = .22f
+private const val SWIPE_FAR = .07f
+
+/**
+ * One row on its way out of the group. Lengths are in px towards the side it goes to. Its place and size are read only
+ * while laying out and drawing. Changed on the main thread only.
+ */
+@Stable
+private class SwipeState(val host: XgramComposeHost, val scope: CoroutineScope, val hapticView: () -> View?) {
+  var key by mutableStateOf<String?>(null)
+    private set
+  /** 0: held, 1: loose (a little more in the bounce). */
+  var free by mutableFloatStateOf(0f)
+    private set
+  /** How far the place of a row that left has closed, 0..1. */
+  var closed by mutableFloatStateOf(0f)
+    private set
+  private var isDragging by mutableStateOf(false)
+  private var isLeaving by mutableStateOf(false)
+  private var dragged by mutableFloatStateOf(0f)
+  /** The row's way once the finger is off it. */
+  private var way by mutableFloatStateOf(0f)
+  private var width = 0f
+  private var index = 0
+  private var isLoose = false
+  private var isRemoved = false
+  private var isStill = false
+  private var job: Job? = null
+  private var freeJob: Job? = null
+
+  // Updated after every composition.
+  var density: Density = Density(1f)
+  var spatial: FiniteAnimationSpec<Float> = spring()
+  var fastSpatial: FiniteAnimationSpec<Float> = spring()
+  var effects: FiniteAnimationSpec<Float> = spring()
+  var onSwipeAway: (String) -> Unit = {}
+
+  /** Under the finger or leaving; a row only coming back can be caught, or make place for another gesture. */
+  val isBusy: Boolean
+    get() = isDragging || isLeaving
+
+  private fun px(value: Dp): Float = with(density) { value.toPx() }
+
+  /** How far the row is from its place. */
+  fun shift(): Float = when {
+    !isDragging -> way
+    isStill -> dragged
+    else -> dragged * (SWIPE_HELD + (1f - SWIPE_HELD) * free)
+  }
+
+  /** How far the row at [other] leans along with the held one. */
+  fun lean(other: Int): Float {
+    if (key == null || isLeaving || isStill) {
+      return 0f
+    }
+    val part = when (abs(other - index)) {
+      1 -> SWIPE_NEAR
+      2 -> SWIPE_FAR
+      else -> return 0f
+    }
+    return shift() * (1f - free) * part
+  }
+
+  /** The row fades on the last part of its way out: there may be room beside the group. */
+  fun alpha(): Float = if (isLeaving && width > 0f) 1f - ((way / width - .5f) / .4f).coerceIn(0f, 1f) else 1f
+
+  fun start(rowKey: String, index: Int, width: Float): Boolean {
+    if (isBusy || index < 0) {
+      return false
+    }
+    clear()
+    this.index = index
+    this.width = width
+    isStill = XgramMotion.reduce()
+    key = rowKey
+    isDragging = true
+    host.noSwipeBack(this, NO_SWIPE_EVERYWHERE)
+    return true
+  }
+
+  fun drag(distance: Float) {
+    if (!isDragging) {
+      return
+    }
+    dragged = max(0f, distance)
+    setLoose(dragged >= px(if (isLoose) SWIPE_HOLD else SWIPE_LOOSE))
+  }
+
+  private fun setLoose(loose: Boolean) {
+    if (isLoose == loose) {
+      return
+    }
+    isLoose = loose
+    XgramHaptics.gestureThreshold(hapticView(), loose)
+    animateFree(if (loose) 1f else 0f)
+  }
+
+  private fun animateFree(target: Float) {
+    freeJob?.cancel()
+    freeJob = scope.launch {
+      animate(free, target, animationSpec = fastSpatial) { value, _ -> free = value }
+    }
+  }
+
+  /** The finger is off the row; [speed] in px per second. [isCancelled]: the gesture was taken away, nothing happens. */
+  fun release(speed: Float, isCancelled: Boolean) {
+    if (!isDragging) {
+      return
+    }
+    val flick = px(SWIPE_FLICK_VELOCITY)
+    if (!isCancelled && (if (isLoose) speed < -flick else speed > flick && dragged >= px(SWIPE_FLICK))) {
+      setLoose(!isLoose) // thrown back, or thrown away
+    }
+    val from = shift()
+    way = from
+    isDragging = false
+    host.noSwipeBack(this, null)
+    job?.cancel()
+    if (isLoose && !isCancelled) {
+      isLeaving = true
+      job = scope.launch {
+        launch {
+          animate(from, width, max(0f, speed), effects) { value, _ -> way = value }
+        }
+        // Its place closes once it is nearly out
+        snapshotFlow { way >= width * .8f }.first { it }
+        animate(0f, 1f, animationSpec = effects) { value, _ -> closed = value.coerceIn(0f, 1f) }
+        closed = 1f
+        remove()
+      }
+    } else {
+      isLoose = false
+      animateFree(0f)
+      job = scope.launch {
+        animate(from, 0f, animationSpec = spatial) { value, _ -> way = value }
+        clear()
+      }
+    }
+  }
+
+  private fun remove() {
+    val rowKey = key
+    if (rowKey != null && !isRemoved) {
+      isRemoved = true
+      onSwipeAway(rowKey) // the page takes the row out; its place stays closed until then
+    }
+  }
+
+  /** The row is off the page: removed, or the page was closed or scrolled away while it was still leaving. */
+  fun forget(rowKey: String) {
+    if (key != rowKey) {
+      return
+    }
+    if (isLeaving && !isRemoved) {
+      val away = onSwipeAway
+      UI.post { away(rowKey) }
+    }
+    clear()
+  }
+
+  fun clear() {
+    if (key == null) {
+      return
+    }
+    if (isDragging) {
+      host.noSwipeBack(this, null)
+    }
+    key = null
+    isDragging = false
+    isLeaving = false
+    isLoose = false
+    isRemoved = false
+    dragged = 0f
+    way = 0f
+    free = 0f
+    closed = 0f
+    freeJob?.cancel()
+    freeJob = null
+    val last = job
+    job = null
+    last?.cancel()
+  }
+}
+
+/** What a swiped row leaves behind: Remove, squeezed out of the gap, then as tall as the row once it is loose. */
+private fun DrawScope.drawSwipeAction(swipe: SwipeState, toLeft: Boolean, icon: Painter, held: Color, loose: Color, onHeld: Color, onLoose: Color) {
+  val w = min(swipe.shift() - 8.dp.toPx(), size.width)
+  if (w <= 0f) {
+    return
+  }
+  val free = swipe.free
+  val part = free.coerceIn(0f, 1f)
+  val alpha = 1f - swipe.closed
+  val full = size.height * (1f - swipe.closed)
+  val h = min(full, full * (.7f + .3f * free))
+  if (h <= 0f || alpha <= 0f) {
+    return
+  }
+  val left = if (toLeft) size.width - w else 0f
+  val pill = min(w, h) / 2f
+  val radius = min(pill, pill + (16.dp.toPx() - pill) * part)
+  drawRoundRect(lerp(held, loose, part), Offset(left, (full - h) / 2f), Size(w, h), CornerRadius(radius), alpha = alpha)
+  val seen = ((w - 20.dp.toPx()) / 20.dp.toPx()).coerceIn(0f, 1f)
+  if (seen > 0f) {
+    val side = 24.dp.toPx()
+    withTransform({
+      translate(left + (w - side) / 2f, (full - side) / 2f)
+      val grown = seen * (.85f + .25f * free)
+      scale(grown, grown, Offset(side / 2f, side / 2f))
+    }) {
+      with(icon) {
+        draw(Size(side, side), seen * alpha, ColorFilter.tint(lerp(onHeld, onLoose, part)))
+      }
+    }
+  }
+}
+
 /** Holds the coordinates of one row's slot (set as it is placed, read only while a row is held). */
 private class Slot {
   var coordinates: LayoutCoordinates? = null
@@ -395,6 +648,7 @@ private fun ReorderGroupBlock(
   topGap: Dp,
   onToggle: (String, Boolean) -> Unit,
   onMore: (String, Boolean) -> Unit,
+  onSwipeAway: ((String) -> Unit)?,
   onDrop: (List<String>) -> Unit
 ) {
   val host = LocalXgramHost.current
@@ -403,7 +657,10 @@ private fun ReorderGroupBlock(
   val scope = rememberCoroutineScope()
   val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
   val state = remember { ReorderState(host, scope) }
+  val fastSpatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+  val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
   val currentOnDrop by rememberUpdatedState(onDrop)
+  val currentOnSwipeAway by rememberUpdatedState(onSwipeAway)
   val incoming = rows.map { it.key }
   val gapPx = with(density) { ListItemDefaults.SegmentedGap.toPx() }
 
@@ -414,6 +671,14 @@ private fun ReorderGroupBlock(
     state.incoming = incoming
     state.onDrop = { keys ->
       currentOnDrop(keys)
+      host.changed()
+    }
+    state.swipe.density = density
+    state.swipe.spatial = spec
+    state.swipe.fastSpatial = fastSpatial
+    state.swipe.effects = effects
+    state.swipe.onSwipeAway = { key ->
+      currentOnSwipeAway?.invoke(key)
       host.changed()
     }
   }
@@ -466,7 +731,7 @@ private fun ReorderGroupBlock(
     ) {
       shown.forEachIndexed { index, rowKey ->
         key(rowKey) {
-          ReorderItem(id, byKey.getValue(rowKey), index, shown.size, state, onToggle, onMore, compact)
+          ReorderItem(id, byKey.getValue(rowKey), index, shown.size, state, onToggle, onMore, compact, canSwipe = onSwipeAway != null)
         }
       }
     }
@@ -482,7 +747,8 @@ private fun ReorderItem(
   state: ReorderState,
   onToggle: (String, Boolean) -> Unit,
   onMore: (String, Boolean) -> Unit,
-  compact: Boolean
+  compact: Boolean,
+  canSwipe: Boolean
 ) {
   val host = LocalXgramHost.current
   val view = LocalView.current
@@ -490,8 +756,9 @@ private fun ReorderItem(
   val isDragged = state.dragged == rowKey
   val slide = state.offset(rowKey)
   val slot = remember(rowKey) { state.slot(rowKey) }
-  // A held row is a card of its own; the others keep the group's corners for their place in it.
-  val shapes = if (isDragged) {
+  val swipe = state.swipe
+  // A held or swiped row is a card of its own; the others keep the group's corners for their place in it.
+  val shapes = if (isDragged || swipe.key == rowKey) {
     ListItemDefaults.segmentedShapes(index = 0, count = 1)
   } else {
     ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -525,9 +792,14 @@ private fun ReorderItem(
 
   val moveUp = str(R.string.XgramComposeMoveUp)
   val moveDown = str(R.string.XgramComposeMoveDown)
+  val removeLabel = str(R.string.Remove)
+  val swipeModifier = if (canSwipe) Modifier.swipeAway(rowKey, state) else Modifier
+  // The side a swiped row goes to: 1 right, -1 left (as in the chat list)
+  val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
   val modifier = Modifier
     .zIndex(if (state.isMoving(rowKey)) 1f else 0f)
     .bringIntoViewRequester(requester)
+    .then(swipeModifier)
     .onPlaced { coordinates -> slot.coordinates = coordinates }
     .pointerInput(rowKey) {
       // Holding a row anywhere picks it up too.
@@ -545,14 +817,22 @@ private fun ReorderItem(
     }
     .graphicsLayer {
       translationY = if (state.isMoving(rowKey)) state.dragOffset else slide.floatValue
+      if (canSwipe) {
+        val isSwiped = swipe.key == rowKey
+        translationX = side * (if (isSwiped) swipe.shift() else swipe.lean(index))
+        alpha = if (isSwiped) swipe.alpha() else 1f
+      }
     }
     .semantics {
-      val actions = ArrayList<CustomAccessibilityAction>(2)
+      val actions = ArrayList<CustomAccessibilityAction>(3)
       if (index > 0) {
         actions.add(CustomAccessibilityAction(moveUp) { state.moveBy(rowKey, -1); true })
       }
       if (index < count - 1) {
         actions.add(CustomAccessibilityAction(moveDown) { state.moveBy(rowKey, 1); true })
+      }
+      if (canSwipe) {
+        actions.add(CustomAccessibilityAction(removeLabel) { swipe.onSwipeAway(rowKey); true })
       }
       customActions = actions
     }
@@ -647,6 +927,67 @@ private fun ReorderItem(
       content = { Text(row.title) }
     )
   }
+}
+
+/**
+ * Lets a row be swiped out of its group: the gesture, Remove in the gap behind the row, and the place that closes after
+ * it. A row that comes back (Undo) opens its place again. The row itself moves in its own layer, further in.
+ */
+@Composable
+private fun Modifier.swipeAway(rowKey: String, state: ReorderState): Modifier {
+  val swipe = state.swipe
+  val toLeft = LocalLayoutDirection.current != LayoutDirection.Rtl
+  val scheme = MaterialTheme.colorScheme
+  val icon = tgxIcon(R.drawable.baseline_delete_24)
+  // A row that wasn't in the group a moment ago; not when the page opens
+  val open = remember(rowKey) { mutableFloatStateOf(if (state.incoming.isEmpty() || state.incoming.contains(rowKey)) 1f else 0f) }
+  LaunchedEffect(rowKey) {
+    if (open.floatValue < 1f) {
+      animate(open.floatValue, 1f, animationSpec = swipe.effects) { value, _ -> open.floatValue = value.coerceIn(0f, 1f) }
+    }
+  }
+  DisposableEffect(rowKey) {
+    onDispose { swipe.forget(rowKey) }
+  }
+  return this
+    .layout { measurable, constraints ->
+      val placeable = measurable.measure(constraints)
+      val part = open.floatValue * (if (swipe.key == rowKey) 1f - swipe.closed else 1f)
+      layout(placeable.width, (placeable.height * part).roundToInt()) {
+        placeable.placeWithLayer(0, 0) { alpha = open.floatValue }
+      }
+    }
+    .drawBehind {
+      if (swipe.key == rowKey) {
+        drawSwipeAction(swipe, toLeft, icon, scheme.errorContainer, scheme.error, scheme.onErrorContainer, scheme.onError)
+      }
+    }
+    .pointerInput(rowKey, toLeft) {
+      val side = if (toLeft) -1f else 1f
+      awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        var distance = 0f
+        val first = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+          val moved = change.position - down.position
+          if (over * side > 0f && abs(moved.x) > abs(moved.y) && state.dragged == null && swipe.start(rowKey, state.incoming.indexOf(rowKey), size.width.toFloat())) {
+            change.consume()
+            distance = over * side
+          }
+        } ?: return@awaitEachGesture
+        val tracker = VelocityTracker()
+        tracker.addPosition(down.uptimeMillis, down.position)
+        tracker.addPointerInputChange(first)
+        swipe.drag(distance)
+        // Every move is this row's now, also one that only goes up or down (horizontalDrag leaves those to the page)
+        val isDone = drag(down.id) { change ->
+          distance += change.positionChange().x * side
+          tracker.addPointerInputChange(change)
+          change.consume()
+          swipe.drag(distance)
+        }
+        swipe.release(tracker.calculateVelocity().x * side, isCancelled = !isDone)
+      }
+    }
 }
 
 /**

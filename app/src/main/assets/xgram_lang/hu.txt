@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Ezt az üzenetet egy hiba miatt nem sikerült megjelení
 XgramFavoriteChats	Kedvenc csevegések
 XgramFavoriteChatsAdd	Csevegés hozzáadása
 XgramFavoriteChatsGone	A csevegés nem érhető el
-XgramFavoriteChatsInfo	Megosztáskor és továbbításkor ezek a csevegések vannak elöl, közvetlenül a Mentett üzenetek után. Húzással rendezheted őket, koppintással eltávolíthatod valamelyiket. Vagy tarts nyomva egy csevegést a megosztási panelen.
+XgramFavoriteChatsInfo	Megosztáskor és továbbításkor ezek a csevegések vannak elöl, közvetlenül a Mentett üzenetek után. A sorrendjüket húzással módosíthatod, oldalra húzva eltávolíthatod valamelyiket. Vagy tarts nyomva egy csevegést a megosztási panelen.
 XgramFavoriteChatsList	A kedvenceid
 XgramFavoriteChatsPreview	A megosztási panel előnézete, elöl a kedvenc csevegéseiddel
 XgramFavoriteChatsRemove	Eltávolítod a kedvencek közül: %1$s?
+XgramFavoriteChatsRemoved	Eltávolítva a kedvencek közül
 XgramFavoriteChatsSaved	A Mentett üzenetek mindig az első
 XgramFeed	Hírfolyam
 XgramFeedAgeHours	%1$d órája

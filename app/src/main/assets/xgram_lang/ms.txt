@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Mesej ini tidak dapat ditunjukkan kerana ralat. Salin bu
 XgramFavoriteChats	Sembang kegemaran
 XgramFavoriteChatsAdd	Tambah sembang
 XgramFavoriteChatsGone	Sembang tidak tersedia
-XgramFavoriteChatsInfo	Sembang ini muncul dahulu apabila anda berkongsi atau memajukan sesuatu, sejurus selepas Mesej Tersimpan. Seret untuk mengubah susunan, ketik satu untuk membuangnya. Atau tahan sembang dalam helaian kongsi.
+XgramFavoriteChatsInfo	Sembang ini muncul dahulu apabila anda berkongsi atau memajukan sesuatu, sejurus selepas Mesej Tersimpan. Seret untuk mengubah susunan, leret satu ke tepi untuk membuangnya. Atau tahan sembang dalam helaian kongsi.
 XgramFavoriteChatsList	Kegemaran anda
 XgramFavoriteChatsPreview	Pratonton helaian kongsi dengan sembang kegemaran anda di hadapan
 XgramFavoriteChatsRemove	Buang %1$s daripada kegemaran anda?
+XgramFavoriteChatsRemoved	Dibuang daripada kegemaran
 XgramFavoriteChatsSaved	Mesej Tersimpan sentiasa di hadapan
 XgramFeed	Suapan
 XgramFeedAgeHours	%1$d jam

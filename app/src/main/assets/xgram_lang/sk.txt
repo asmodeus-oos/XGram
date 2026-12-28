@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Túto správu sa pre chybu nepodarilo zobraziť. Skopír
 XgramFavoriteChats	Obľúbené chaty
 XgramFavoriteChatsAdd	Pridať chat
 XgramFavoriteChatsGone	Chat nie je dostupný
-XgramFavoriteChatsInfo	Tieto chaty sú pri zdieľaní alebo preposielaní prvé, hneď po Uložených správach. Poradie zmeníte potiahnutím, ťuknutím chat odstránite. Alebo podržte chat v paneli zdieľania.
+XgramFavoriteChatsInfo	Tieto chaty sú pri zdieľaní alebo preposielaní prvé, hneď po Uložených správach. Poradie zmeníte potiahnutím, potiahnutím do strany chat odstránite. Alebo podržte chat v paneli zdieľania.
 XgramFavoriteChatsList	Vaše obľúbené
 XgramFavoriteChatsPreview	Ukážka panela zdieľania s obľúbenými chatmi na začiatku
 XgramFavoriteChatsRemove	Odstrániť %1$s z obľúbených?
+XgramFavoriteChatsRemoved	Odstránené z obľúbených
 XgramFavoriteChatsSaved	Uložené správy sú vždy prvé
 XgramFeed	Novinky
 XgramFeedAgeHours	%1$d h

@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.appearance.XgramSnackbar
 import com.fahadali.xgram.chats.XgramShareFavorites
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -96,6 +97,13 @@ fun FavoriteChatsPage() {
               )
             }
           )
+        },
+        onSwipeAway = { key ->
+          val undo = XgramShareFavorites.remove(tdlib, key.toLong())
+          XgramSnackbar.showUndo(s(R.string.XgramFavoriteChatsRemoved)) {
+            undo.run()
+            host.changed()
+          }
         }
       ) { order ->
         XgramShareFavorites.setOrder(tdlib, order)

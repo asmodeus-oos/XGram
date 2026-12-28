@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Ова порука не може да се прикаж
 XgramFavoriteChats	Омиљена ћаскања
 XgramFavoriteChatsAdd	Додај ћаскање
 XgramFavoriteChatsGone	Ћаскање није доступно
-XgramFavoriteChatsInfo	Ова ћаскања су прва када нешто делите или прослеђујете, одмах после Сачуваних порука. Превуците их да промените редослед, додирните ћаскање да га уклоните. Или дуго притисните ћаскање у панелу за дељење.
+XgramFavoriteChatsInfo	Ова ћаскања су прва када нешто делите или прослеђујете, одмах после Сачуваних порука. Превуците их да промените редослед, превуците ћаскање у страну да га уклоните. Или дуго притисните ћаскање у панелу за дељење.
 XgramFavoriteChatsList	Ваша омиљена
 XgramFavoriteChatsPreview	Преглед панела за дељење са омиљеним ћаскањима на почетку
 XgramFavoriteChatsRemove	Уклонити %1$s из омиљених?
+XgramFavoriteChatsRemoved	Уклоњено из омиљених
 XgramFavoriteChatsSaved	Сачуване поруке су увек прве
 XgramFeed	Новости
 XgramFeedAgeHours	%1$d ч

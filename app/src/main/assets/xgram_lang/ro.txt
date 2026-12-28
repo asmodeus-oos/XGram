@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Acest mesaj nu a putut fi afișat din cauza unei erori. 
 XgramFavoriteChats	Chaturi favorite
 XgramFavoriteChatsAdd	Adaugă un chat
 XgramFavoriteChatsGone	Chat indisponibil
-XgramFavoriteChatsInfo	Aceste chaturi apar primele când distribui sau redirecționezi ceva, imediat după Mesaje salvate. Trage-le ca să le ordonezi, atinge unul ca să-l elimini. Sau ține apăsat pe un chat în panoul de distribuire.
+XgramFavoriteChatsInfo	Aceste chaturi apar primele când distribui sau redirecționezi ceva, imediat după Mesaje salvate. Trage-le ca să le ordonezi, glisează unul într-o parte ca să-l elimini. Sau ține apăsat pe un chat în panoul de distribuire.
 XgramFavoriteChatsList	Favoritele tale
 XgramFavoriteChatsPreview	Previzualizarea panoului de distribuire cu chaturile favorite la început
 XgramFavoriteChatsRemove	Elimini %1$s din favorite?
+XgramFavoriteChatsRemoved	Eliminat din favorite
 XgramFavoriteChatsSaved	Mesaje salvate apare mereu primul
 XgramFeed	Flux
 XgramFeedAgeHours	%1$d h

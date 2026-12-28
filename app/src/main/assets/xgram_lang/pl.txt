@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Z powodu błędu nie można pokazać tej wiadomości. Sk
 XgramFavoriteChats	Ulubione czaty
 XgramFavoriteChatsAdd	Dodaj czat
 XgramFavoriteChatsGone	Czat niedostępny
-XgramFavoriteChatsInfo	Te czaty są pierwsze, gdy coś udostępniasz lub przekazujesz, zaraz po Zapisanych wiadomościach. Przeciągnij je, aby zmienić kolejność, dotknij czatu, aby go usunąć. Możesz też przytrzymać czat w panelu udostępniania.
+XgramFavoriteChatsInfo	Te czaty są pierwsze, gdy coś udostępniasz lub przekazujesz, zaraz po Zapisanych wiadomościach. Przeciągnij je, aby zmienić kolejność, przesuń czat w bok, aby go usunąć. Możesz też przytrzymać czat w panelu udostępniania.
 XgramFavoriteChatsList	Twoje ulubione
 XgramFavoriteChatsPreview	Podgląd panelu udostępniania z ulubionymi czatami na początku
 XgramFavoriteChatsRemove	Usunąć %1$s z ulubionych?
+XgramFavoriteChatsRemoved	Usunięto z ulubionych
 XgramFavoriteChatsSaved	Zapisane wiadomości są zawsze pierwsze
 XgramFeed	Aktualności
 XgramFeedAgeHours	%1$d h

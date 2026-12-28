@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Tätä viestiä ei voitu näyttää virheen vuoksi. Kopi
 XgramFavoriteChats	Suosikkikeskustelut
 XgramFavoriteChatsAdd	Lisää keskustelu
 XgramFavoriteChatsGone	Keskustelu ei ole käytettävissä
-XgramFavoriteChatsInfo	Nämä keskustelut ovat ensimmäisinä, kun jaat tai välität jotain, heti Tallennettujen viestien jälkeen. Järjestä ne vetämällä ja poista napauttamalla. Tai pidä keskustelua painettuna jakovalikossa.
+XgramFavoriteChatsInfo	Nämä keskustelut ovat ensimmäisinä, kun jaat tai välität jotain, heti Tallennettujen viestien jälkeen. Järjestä ne vetämällä ja poista pyyhkäisemällä sivuun. Tai pidä keskustelua painettuna jakovalikossa.
 XgramFavoriteChatsList	Suosikkisi
 XgramFavoriteChatsPreview	Esikatselu jakovalikosta, jossa suosikkikeskustelut ovat ensimmäisinä
 XgramFavoriteChatsRemove	Poistetaanko %1$s suosikeista?
+XgramFavoriteChatsRemoved	Poistettu suosikeista
 XgramFavoriteChatsSaved	Tallennetut viestit on aina ensimmäisenä
 XgramFeed	Syöte
 XgramFeedAgeHours	%1$d t

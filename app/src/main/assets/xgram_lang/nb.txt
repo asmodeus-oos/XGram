@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Denne meldingen kunne ikke vises på grunn av en feil. K
 XgramFavoriteChats	Favorittchatter
 XgramFavoriteChatsAdd	Legg til en chat
 XgramFavoriteChatsGone	Chatten er ikke tilgjengelig
-XgramFavoriteChatsInfo	Disse chattene kommer først når du deler eller videresender noe, rett etter Lagrede meldinger. Dra dem i den rekkefølgen du vil, trykk på en for å fjerne den. Eller hold inne en chat i delingsmenyen.
+XgramFavoriteChatsInfo	Disse chattene kommer først når du deler eller videresender noe, rett etter Lagrede meldinger. Dra dem i den rekkefølgen du vil, sveip en til siden for å fjerne den. Eller hold inne en chat i delingsmenyen.
 XgramFavoriteChatsList	Favorittene dine
 XgramFavoriteChatsPreview	Forhåndsvisning av delingsmenyen med favorittchattene først
 XgramFavoriteChatsRemove	Fjerne %1$s fra favorittene?
+XgramFavoriteChatsRemoved	Fjernet fra favorittene
 XgramFavoriteChatsSaved	Lagrede meldinger kommer alltid først
 XgramFeed	Feed
 XgramFeedAgeHours	%1$d t

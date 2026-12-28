@@ -1549,10 +1549,11 @@ XgramFailureMessageText	Гэта паведамленне не ўдалося п
 XgramFavoriteChats	Любімыя чаты
 XgramFavoriteChatsAdd	Дадаць чат
 XgramFavoriteChatsGone	Чат недаступны
-XgramFavoriteChatsInfo	Гэтыя чаты ідуць першымі, калі вы дзеліцеся ці перасылаеце, адразу пасля «Захаваных паведамленняў». Перацягвайце іх, каб змяніць парадак, націсніце на чат, каб прыбраць яго. Або ўтрымлівайце чат у меню «Падзяліцца».
+XgramFavoriteChatsInfo	Гэтыя чаты ідуць першымі, калі вы дзеліцеся ці перасылаеце, адразу пасля «Захаваных паведамленняў». Перацягвайце іх, каб змяніць парадак, змахніце чат убок, каб прыбраць яго. Або ўтрымлівайце чат у меню «Падзяліцца».
 XgramFavoriteChatsList	Вашы любімыя
 XgramFavoriteChatsPreview	Прыклад меню «Падзяліцца» з любімымі чатамі наперадзе
 XgramFavoriteChatsRemove	Прыбраць чат «%1$s» з любімых?
+XgramFavoriteChatsRemoved	Прыбрана з любімых
 XgramFavoriteChatsSaved	«Захаваныя паведамленні» заўсёды першыя
 XgramFeed	Стужка
 XgramFeedAgeHours	%1$d гадз

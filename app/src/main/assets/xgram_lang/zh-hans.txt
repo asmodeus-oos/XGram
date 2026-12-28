@@ -1549,10 +1549,11 @@ XgramFailureMessageText	由于出错，无法显示此消息。请复制下方�
 XgramFavoriteChats	常用聊天
 XgramFavoriteChatsAdd	添加聊天
 XgramFavoriteChatsGone	聊天不可用
-XgramFavoriteChatsInfo	分享或转发时，这些聊天排在最前面，紧跟在收藏夹之后。拖动可调整顺序，点按可移除。也可以在分享面板中长按聊天。
+XgramFavoriteChatsInfo	分享或转发时，这些聊天排在最前面，紧跟在收藏夹之后。拖动可调整顺序，向旁边滑动可移除。也可以在分享面板中长按聊天。
 XgramFavoriteChatsList	你的常用聊天
 XgramFavoriteChatsPreview	分享面板预览，常用聊天排在最前面
 XgramFavoriteChatsRemove	将“%1$s”从常用聊天中移除？
+XgramFavoriteChatsRemoved	已从常用聊天中移除
 XgramFavoriteChatsSaved	收藏夹始终排在最前面
 XgramFeed	信息流
 XgramFeedAgeHours	%1$d 小时

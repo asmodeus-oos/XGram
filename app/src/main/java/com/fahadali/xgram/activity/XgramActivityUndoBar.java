@@ -92,7 +92,7 @@ public final class XgramActivityUndoBar {
   }
 
   @UiThread
-  void destroy () {
+  public void destroy () {
     UI.cancel(dismiss);
   }
 }
