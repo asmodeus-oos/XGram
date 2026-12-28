@@ -11389,7 +11389,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private final class XgramInputFieldBackground extends android.graphics.drawable.Drawable {
     private final android.graphics.RectF rect = new android.graphics.RectF();
     private final @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel frost =
-      com.fahadali.xgram.appearance.XgramFrost.isAvailable() ? new com.fahadali.xgram.appearance.XgramFrost.Panel(inputView).insidePopup() : null;
+      com.fahadali.xgram.appearance.XgramFrost.isAvailable() ? new com.fahadali.xgram.appearance.XgramFrost.Panel(inputView).insidePopup().asMenu() : null;
 
     @Override
     public void draw (@NonNull Canvas c) {
@@ -11428,6 +11428,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         fieldColor = me.vkryl.core.ColorUtils.compositeColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE), fieldColor);
         com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, fieldColor, frost);
         return;
+      }
+      if (frost != null) {
+        frost.rest();
       }
       if (connect <= 0f) {
         c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(fieldColor));

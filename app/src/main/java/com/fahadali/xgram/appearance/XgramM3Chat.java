@@ -333,6 +333,8 @@ public final class XgramM3Chat {
 
     private final View host;
     private final @Nullable XgramFrost.Panel frost;
+    /** In a floating box: more of its own colour, there is text right on a picture. */
+    private final @Nullable XgramFrost.Panel floatingFrost;
     private final Path surface = new Path();
 
     /** {@code host}: the view it is the background of. */
@@ -340,16 +342,23 @@ public final class XgramM3Chat {
       this.trailing = trailing;
       this.host = host;
       this.frost = XgramFrost.isAvailable() ? new XgramFrost.Panel(host).insidePopup() : null;
+      this.floatingFrost = XgramFrost.isAvailable() ? new XgramFrost.Panel(host).insidePopup().asMenu() : null;
     }
 
     @Override
     public void draw (@NonNull Canvas c) {
       Rect b = getBounds();
       if (trailing.isFloating()) {
+        if (frost != null) {
+          frost.rest();
+        }
         if (setBlock(b)) {
-          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), frost);
+          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), floatingFrost);
         }
         return;
+      }
+      if (floatingFrost != null) {
+        floatingFrost.rest();
       }
       // The composer panel is one surface: the preview row shares it with the field row below.
       final int surfaceColor = XgramExpressive.color(XgramExpressive.SURFACE);
