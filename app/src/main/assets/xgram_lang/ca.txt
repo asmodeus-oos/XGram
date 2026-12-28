@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Cada mes
 XgramRepeatTitle	Repetició
 XgramRepeatWeekly	Cada setmana
 XgramRepeatYearly	Cada any
+XgramReplyAtMoment	Respon al minut %1$s
+XgramReplyAtMomentOption	Respon al moment que es reprodueix
 XgramReplyCancel	No responguis
 XgramReplyElsewhere	Respon en un altre xat
 XgramReplyElsewhereOther	Altres xats

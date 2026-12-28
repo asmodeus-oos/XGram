@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Mỗi tháng
 XgramRepeatTitle	Lặp lại
 XgramRepeatWeekly	Mỗi tuần
 XgramRepeatYearly	Mỗi năm
+XgramReplyAtMoment	Trả lời tại %1$s
+XgramReplyAtMomentOption	Trả lời khoảnh khắc đang phát
 XgramReplyCancel	Không trả lời
 XgramReplyElsewhere	Trả lời trong chat khác
 XgramReplyElsewhereOther	Chat khác

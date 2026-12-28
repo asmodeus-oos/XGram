@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Her ay
 XgramRepeatTitle	Yineleme
 XgramRepeatWeekly	Her hafta
 XgramRepeatYearly	Her yıl
+XgramReplyAtMoment	%1$s anını yanıtla
+XgramReplyAtMomentOption	Oynatılan anı yanıtla
 XgramReplyCancel	Yanıtlamaktan vazgeç
 XgramReplyElsewhere	Başka sohbette yanıtla
 XgramReplyElsewhereOther	Diğer sohbetler

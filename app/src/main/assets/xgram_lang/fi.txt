@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Joka kuukausi
 XgramRepeatTitle	Toisto
 XgramRepeatWeekly	Joka viikko
 XgramRepeatYearly	Joka vuosi
+XgramReplyAtMoment	Vastaa kohtaan %1$s
+XgramReplyAtMomentOption	Vastaa toistettavaan kohtaan
 XgramReplyCancel	Älä vastaa
 XgramReplyElsewhere	Vastaa toisessa keskustelussa
 XgramReplyElsewhereOther	Muut keskustelut

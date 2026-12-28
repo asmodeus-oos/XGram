@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	매월
 XgramRepeatTitle	반복
 XgramRepeatWeekly	매주
 XgramRepeatYearly	매년
+XgramReplyAtMoment	%1$s에 답장
+XgramReplyAtMomentOption	재생 중인 순간에 답장
 XgramReplyCancel	답장 취소
 XgramReplyElsewhere	다른 대화방에서 답장
 XgramReplyElsewhereOther	다른 대화방

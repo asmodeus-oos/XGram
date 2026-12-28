@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Svaki mjesec
 XgramRepeatTitle	Ponavljanje
 XgramRepeatWeekly	Svaki tjedan
 XgramRepeatYearly	Svake godine
+XgramReplyAtMoment	Odgovori na %1$s
+XgramReplyAtMomentOption	Odgovori na trenutak koji se reproducira
 XgramReplyCancel	Ne odgovaraj
 XgramReplyElsewhere	Odgovori u drugom razgovoru
 XgramReplyElsewhereOther	Drugi razgovori

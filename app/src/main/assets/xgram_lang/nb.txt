@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Hver måned
 XgramRepeatTitle	Gjenta
 XgramRepeatWeekly	Hver uke
 XgramRepeatYearly	Hvert år
+XgramReplyAtMoment	Svar på %1$s
+XgramReplyAtMomentOption	Svar på øyeblikket som spilles
 XgramReplyCancel	Ikke svar
 XgramReplyElsewhere	Svar i en annen chat
 XgramReplyElsewhereOther	Andre chatter

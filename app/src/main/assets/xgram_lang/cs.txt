@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Každý měsíc
 XgramRepeatTitle	Opakovat
 XgramRepeatWeekly	Každý týden
 XgramRepeatYearly	Každý rok
+XgramReplyAtMoment	Odpovědět na %1$s
+XgramReplyAtMomentOption	Odpovědět na právě přehrávaný okamžik
 XgramReplyCancel	Neodpovídat
 XgramReplyElsewhere	Odpovědět v jiném chatu
 XgramReplyElsewhereOther	Jiné chaty

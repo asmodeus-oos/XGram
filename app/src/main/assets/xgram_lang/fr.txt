@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Tous les mois
 XgramRepeatTitle	Répéter
 XgramRepeatWeekly	Toutes les semaines
 XgramRepeatYearly	Tous les ans
+XgramReplyAtMoment	Répondre à %1$s
+XgramReplyAtMomentOption	Répondre au moment en cours de lecture
 XgramReplyCancel	Ne pas répondre
 XgramReplyElsewhere	Répondre dans un autre échange
 XgramReplyElsewhereOther	Autres échanges

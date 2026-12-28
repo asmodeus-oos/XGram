@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Setiap bulan
 XgramRepeatTitle	Ulang
 XgramRepeatWeekly	Setiap minggu
 XgramRepeatYearly	Setiap tahun
+XgramReplyAtMoment	Balas pada %1$s
+XgramReplyAtMomentOption	Balas pada saat yang sedang dimainkan
 XgramReplyCancel	Jangan balas
 XgramReplyElsewhere	Balas dalam sembang lain
 XgramReplyElsewhereOther	Sembang lain

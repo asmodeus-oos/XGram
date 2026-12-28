@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	എല്ലാ മാസവും
 XgramRepeatTitle	ആവർത്തിക്കുക
 XgramRepeatWeekly	എല്ലാ ആഴ്ചയും
 XgramRepeatYearly	എല്ലാ വർഷവും
+XgramReplyAtMoment	%1$s-ന് മറുപടി നൽകുക
+XgramReplyAtMomentOption	പ്ലേ ചെയ്യുന്ന നിമിഷത്തിന് മറുപടി നൽകുക
 XgramReplyCancel	റിപ്ലൈ വേണ്ട
 XgramReplyElsewhere	മറ്റൊരു ചാറ്റിൽ റിപ്ലൈ ചെയ്യുക
 XgramReplyElsewhereOther	മറ്റ് ചാറ്റുകൾ

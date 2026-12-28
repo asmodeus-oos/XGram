@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Ĉiumonate
 XgramRepeatTitle	Ripeti
 XgramRepeatWeekly	Ĉiusemajne
 XgramRepeatYearly	Ĉiujare
+XgramReplyAtMoment	Respondi al %1$s
+XgramReplyAtMomentOption	Respondi al la ludata momento
 XgramReplyCancel	Ne respondi
 XgramReplyElsewhere	Respondi en alia babilejo
 XgramReplyElsewhereOther	Aliaj babilejoj

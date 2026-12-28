@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Щомісяця
 XgramRepeatTitle	Повторювати
 XgramRepeatWeekly	Щотижня
 XgramRepeatYearly	Щороку
+XgramReplyAtMoment	Відповісти на %1$s
+XgramReplyAtMomentOption	Відповісти на момент, що відтворюється
 XgramReplyCancel	Не відповідати
 XgramReplyElsewhere	Відповісти в іншому чаті
 XgramReplyElsewhereOther	Інші чати

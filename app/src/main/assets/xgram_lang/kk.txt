@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Ай сайын
 XgramRepeatTitle	Қайталау
 XgramRepeatWeekly	Апта сайын
 XgramRepeatYearly	Жыл сайын
+XgramReplyAtMoment	%1$s сәтіне жауап беру
+XgramReplyAtMomentOption	Ойнатылып жатқан сәтке жауап беру
 XgramReplyCancel	Жауап бермеу
 XgramReplyElsewhere	Басқа чатта жауап беру
 XgramReplyElsewhereOther	Басқа чаттар

@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Havonta
 XgramRepeatTitle	Ismétlés
 XgramRepeatWeekly	Hetente
 XgramRepeatYearly	Évente
+XgramReplyAtMoment	Válasz erre: %1$s
+XgramReplyAtMomentOption	Válasz az éppen lejátszott pillanatra
 XgramReplyCancel	Mégsem válaszolok
 XgramReplyElsewhere	Válasz másik csevegésben
 XgramReplyElsewhereOther	Egyéb csevegések

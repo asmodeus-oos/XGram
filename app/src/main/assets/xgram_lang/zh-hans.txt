@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	每月
 XgramRepeatTitle	重复
 XgramRepeatWeekly	每周
 XgramRepeatYearly	每年
+XgramReplyAtMoment	回复 %1$s 处
+XgramReplyAtMomentOption	回复正在播放的时刻
 XgramReplyCancel	不回复
 XgramReplyElsewhere	在其他聊天中回复
 XgramReplyElsewhereOther	其他聊天

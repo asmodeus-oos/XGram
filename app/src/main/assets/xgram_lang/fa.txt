@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	هر ماه
 XgramRepeatTitle	تکرار
 XgramRepeatWeekly	هر هفته
 XgramRepeatYearly	هر سال
+XgramReplyAtMoment	پاسخ به %1$s
+XgramReplyAtMomentOption	پاسخ به لحظه‌ای که در حال پخش است
 XgramReplyCancel	پاسخ نده
 XgramReplyElsewhere	پاسخ در گفتگوی دیگر
 XgramReplyElsewhereOther	گفتگوهای دیگر

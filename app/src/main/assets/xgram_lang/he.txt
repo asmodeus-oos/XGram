@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	כל חודש
 XgramRepeatTitle	חזרה
 XgramRepeatWeekly	כל שבוע
 XgramRepeatYearly	כל שנה
+XgramReplyAtMoment	השב ל-%1$s
+XgramReplyAtMomentOption	השב לרגע שמתנגן
 XgramReplyCancel	לא להשיב
 XgramReplyElsewhere	תשובה בצ'אט אחר
 XgramReplyElsewhereOther	צ'אטים אחרים

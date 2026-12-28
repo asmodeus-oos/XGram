@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	În fiecare lună
 XgramRepeatTitle	Repetare
 XgramRepeatWeekly	În fiecare săptămână
 XgramRepeatYearly	În fiecare an
+XgramReplyAtMoment	Răspunde la %1$s
+XgramReplyAtMomentOption	Răspunde la momentul redat
 XgramReplyCancel	Nu răspunde
 XgramReplyElsewhere	Răspunde în altă conversație
 XgramReplyElsewhereOther	Alte conversații

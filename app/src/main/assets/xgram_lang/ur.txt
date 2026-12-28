@@ -8435,6 +8435,8 @@ XgramRepeatMonthly	ہر مہینے
 XgramRepeatTitle	دہرائیں
 XgramRepeatWeekly	ہر ہفتے
 XgramRepeatYearly	ہر سال
+XgramReplyAtMoment	‏%1$s پر جواب دیں
+XgramReplyAtMomentOption	جو لمحہ چل رہا ہے اس پر جواب دیں
 XgramReplyCancel	جواب نہ دیں
 XgramReplyElsewhere	کسی اور چیٹ میں جواب دیں
 XgramReplyElsewhereOther	دیگر چیٹس

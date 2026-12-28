@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	كل شهر
 XgramRepeatTitle	التكرار
 XgramRepeatWeekly	كل أسبوع
 XgramRepeatYearly	كل سنة
+XgramReplyAtMoment	الرد عند %1$s
+XgramReplyAtMomentOption	الرد عند اللحظة التي يجري تشغيلها
 XgramReplyCancel	عدم الرد
 XgramReplyElsewhere	الرد في محادثة أخرى
 XgramReplyElsewhereOther	محادثات أخرى

@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	மாதம் ஒருமுறை
 XgramRepeatTitle	ரிப்பீட்
 XgramRepeatWeekly	வாரம் ஒருமுறை
 XgramRepeatYearly	ஆண்டுக்கு ஒருமுறை
+XgramReplyAtMoment	%1$s-க்கு பதிலளி
+XgramReplyAtMomentOption	இயங்கும் தருணத்திற்கு பதிலளி
 XgramReplyCancel	பதிலளிக்க வேண்டாம்
 XgramReplyElsewhere	வேறொரு அரட்டையில் பதிலளி
 XgramReplyElsewhereOther	மற்ற அரட்டைகள்

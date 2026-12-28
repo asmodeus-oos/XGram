@@ -3764,6 +3764,8 @@ XgramRepeatMonthly	Сваког месеца
 XgramRepeatTitle	Понављање
 XgramRepeatWeekly	Сваке недеље
 XgramRepeatYearly	Сваке године
+XgramReplyAtMoment	Одговори на %1$s
+XgramReplyAtMomentOption	Одговори на тренутак који се пушта
 XgramReplyCancel	Не одговарај
 XgramReplyElsewhere	Одговори у другом ћаскању
 XgramReplyElsewhereOther	Друга ћаскања
