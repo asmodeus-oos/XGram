@@ -233,6 +233,11 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     this.xgramSheetInRoot = true;
   }
 
+  /** XGram: {@link #xgramSetSheetInRoot}: a sheet over the page, among the activity's own views. */
+  public boolean xgramIsSheetInRoot () {
+    return xgramSheetInRoot;
+  }
+
   private boolean needFullScreen;
 
   public void setNeedFullScreen (boolean needFullScreen) {

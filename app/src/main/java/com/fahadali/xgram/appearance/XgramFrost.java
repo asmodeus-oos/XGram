@@ -432,6 +432,8 @@ public final class XgramFrost {
     private final android.graphics.Matrix viewMatrix = new android.graphics.Matrix(), recordedMatrix = new android.graphics.Matrix();
     private float solid;
     private long calm, recordedAt;
+    /** {@link #calm} for one that lies under a sheet. The same as the sheets' own: with another they would wake each other. */
+    private static final long CALM_UNDER = 100L;
     private boolean waiting;
 
     /** A sheet's background: asked for its place before every frame, and drawn again when it moved. */
@@ -707,6 +709,7 @@ public final class XgramFrost {
         return true;
       }
       stillVersion = 0;
+      final long calm = this.calm > 0L || !recorded ? this.calm : isUnderSheet() ? CALM_UNDER : 0L;
       if (calm > 0L && recorded && recordedBox.contains(box) && SystemClock.uptimeMillis() - recordedAt < calm && !hasMoved()) {
         if (!waiting) {
           waiting = true;
@@ -729,6 +732,30 @@ public final class XgramFrost {
         }
       }
       return true;
+    }
+
+    /**
+     * The side menu or a sheet lies over it: nothing scrolls down there, and it is seen dimmed or through their glass. The
+     * bar and the round buttons of the page were blurred anew all the same for every frame of the menu above them.
+     */
+    private boolean isUnderSheet () {
+      View v = view;
+      while (v.getParent() instanceof ViewGroup) {
+        final ViewGroup parent = (ViewGroup) v.getParent();
+        if (parent.getId() == R.id.app_container || parent instanceof org.thunderdog.challegram.widget.RootFrameLayout) {
+          for (int i = parent.getChildCount() - 1; i >= 0; i--) {
+            final View over = parent.getChildAt(i);
+            if (over == v) {
+              break;
+            }
+            if (over.getVisibility() == View.VISIBLE && (over instanceof org.thunderdog.challegram.navigation.DrawerContentView || over instanceof PopupLayout && ((PopupLayout) over).xgramIsSheetInRoot())) {
+              return true;
+            }
+          }
+        }
+        v = parent;
+      }
+      return false;
     }
 
     private boolean hasMoved () {
