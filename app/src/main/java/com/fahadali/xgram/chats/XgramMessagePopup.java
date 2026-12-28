@@ -290,7 +290,7 @@ public final class XgramMessagePopup {
       state = new MessageOptionsPagerController.State(msg, options, onReaction::onReactionClick);
       if (state.availableReactions != null && state.availableReactions.length > 0 && XgramReactionBar.mode(msg, true) != XgramSettings.REACTION_BAR_OFF) {
         final MessageOptionsPagerController.State pillState = state;
-        root.pill = newPill(context, state, m3, () -> {
+        root.pill = newPill(context, state, m3, state.needShowReactionsPopupPicker, () -> {
           // Every reaction in place of the pill and the card; the grid's last cell opens the sheet's whole picker
           View grid = newReactionGrid(context, tdlib, pillState, m3, maxWidth, onReaction, pillState.needShowReactionsPopupPicker ? () -> {
             afterClose[0] = host::openReactionPicker;
@@ -679,11 +679,13 @@ public final class XgramMessagePopup {
     if (state.availableReactions == null || state.availableReactions.length == 0) {
       return null;
     }
-    return newPill(c.context(), state, XgramExpressive.isEnabled(), onExpand);
+    // (its state has no options, so it doesn't say that there is a picker; without one, the strip scrolls to all of them)
+    final boolean hasPicker = msg.needShowReactionPopupPicker();
+    return newPill(c.context(), state, XgramExpressive.isEnabled(), hasPicker, hasPicker ? onExpand : null);
   }
 
   /** The reactions pill: the strip, and the expand button (every reaction, in a grid in place of the popup). */
-  private static View newPill (Context context, MessageOptionsPagerController.State state, boolean m3, @NonNull Runnable onExpand) {
+  private static View newPill (Context context, MessageOptionsPagerController.State state, boolean m3, boolean hasPicker, @Nullable Runnable onExpand) {
     final FrameLayout pill = new FrameLayout(context) {
       @Override
       protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
@@ -695,7 +697,7 @@ public final class XgramMessagePopup {
         final View expand = getChildCount() > 1 ? getChildAt(1) : null;
         final int height = Screen.dp(PILL_HEIGHT);
         final int room = Math.max(0, max - getPaddingLeft() - getPaddingRight());
-        boolean needExpand = expand != null && state.needShowReactionsPopupPicker;
+        boolean needExpand = expand != null && hasPicker;
         if (expand != null && !needExpand) {
           // the strip is as wide as its reactions when they fit: as wide as the room, they don't (or only just do)
           strip.measure(MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
@@ -749,6 +751,11 @@ public final class XgramMessagePopup {
       });
     }
     pill.addView(strip);
+    applyContainer(pill, m3, PILL_HEIGHT / 2f);
+    pill.setPadding(Screen.dp(m3 ? 0f : 4f), 0, Screen.dp(4f), 0);
+    if (onExpand == null) {
+      return pill;
+    }
     ImageView expand = new ImageView(context);
     expand.setLayoutParams(new FrameLayout.LayoutParams(Screen.dp(48f), Screen.dp(PILL_HEIGHT)));
     expand.setScaleType(ImageView.ScaleType.CENTER);
@@ -765,8 +772,6 @@ public final class XgramMessagePopup {
     expand.setOnClickListener(v -> onExpand.run());
     Views.setClickable(expand);
     pill.addView(expand);
-    applyContainer(pill, m3, PILL_HEIGHT / 2f);
-    pill.setPadding(Screen.dp(m3 ? 0f : 4f), 0, Screen.dp(4f), 0);
     return pill;
   }
 

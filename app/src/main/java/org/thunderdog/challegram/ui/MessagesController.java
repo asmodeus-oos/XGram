@@ -16440,7 +16440,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
         com.fahadali.xgram.chats.XgramMessagePopup.newSelectionPill(this, msg, () -> finishSelectMode(-1), () -> {
           finishSelectMode(-1);
           if (!msg.isDestroyed()) {
-            PopupLayout sheet = showMessageOptions(null, msg, null, newMessageOptionDelegate(msg, null, null));
+            // With the message's own options: without them the sheet had no picker, and no page at all when nobody had
+            // reacted yet (it crashed). They aren't seen: leaving the picker closes the sheet
+            final IntList ids = new IntList(10), icons = new IntList(10);
+            final StringList strings = new StringList(10);
+            final Object tag = MessageView.fillMessageOptions(this, msg, null, ids, icons, strings, false);
+            final Options options = getOptions(null, ids.get(), strings.get(), null, icons.size() == ids.size() ? icons.get() : null, 0);
+            PopupLayout sheet = showMessageOptions(options, msg, null, newMessageOptionDelegate(msg, null, tag));
             if (sheet != null && sheet.getBoundController() instanceof MessageOptionsPagerController) {
               ((MessageOptionsPagerController) sheet.getBoundController()).xgramExpandPickerOnShow();
             }
