@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.chats.XgramMusicLinks
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +53,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val MEDIA_PREVIEW = 262.dp
+internal val MEDIA_PREVIEW = 303.dp
 
 /** A chat with a GIF, a video, a hidden photo, a voice message and a link, and the player, as Media, links and camera makes them. */
 @Composable
@@ -73,6 +74,7 @@ internal fun MediaPreview() {
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence())
       Link(settings.cleanLinks())
+      MusicLink(settings.musicLinks())
       Player(settings.playerLyrics())
     }
   }
@@ -144,6 +146,19 @@ private fun Voice(mode: Int, isTight: Boolean) {
 private fun Bars(vararg heights: Int) {
   Row(verticalAlignment = Alignment.CenterVertically) {
     for (height in heights) Box(Modifier.padding(end = 2.dp).size(2.dp, height.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+  }
+}
+
+/** A link to YouTube Music, and what a tap on it does. */
+@Composable
+private fun MusicLink(choice: String) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.from(R.id.btn_xgramMusicLinks, bubbleShape()).background(scheme.surface).padding(start = 12.dp, end = 14.dp).height(34.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    Icon(tgxIcon(XgramMusicLinks.icon(choice)), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
+    Text(XgramMusicLinks.currentName(), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 

@@ -822,14 +822,41 @@ public class Intents {
     return intent;
   }
 
+  /** XGram: in the browser, also when an app takes such links: in the app's own look, or in the browser itself. */
+  public static boolean xgramOpenInBrowser (Activity context, Uri uri) {
+    String browser = null;
+    try {
+      final ResolveInfo info = context.getPackageManager().resolveActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/")).addCategory(Intent.CATEGORY_BROWSABLE), PackageManager.MATCH_DEFAULT_ONLY);
+      if (info != null && info.activityInfo != null && !"android".equals(info.activityInfo.packageName)) { // android: its list to pick from
+        browser = info.activityInfo.packageName;
+      }
+    } catch (Throwable t) {
+      Log.w("XGram: no default browser", t);
+    }
+    if (browser == null) {
+      return openLink(uri);
+    }
+    if (openInAppBrowser(context, uri, false, browser)) {
+      return true;
+    }
+    final Intent intent = new Intent(Intent.ACTION_VIEW, uri).setPackage(browser).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    com.fahadali.xgram.layout.XgramOpenBeside.apply(intent);
+    return openExcludeCurrentImpl(intent, null);
+  }
+
   public static boolean openInAppBrowser (Activity context, Uri uri, boolean ignoreSetting) {
+    return openInAppBrowser(context, uri, ignoreSetting, null);
+  }
+
+  /** @param browser XGram: this browser and no app, or null */
+  private static boolean openInAppBrowser (Activity context, Uri uri, boolean ignoreSetting, @Nullable String browser) {
     if (context == null || uri == null) {
       return false;
     }
     try {
       String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase(Locale.ROOT) : "";
       if (Config.IN_APP_BROWSER_AVAILABLE && (ignoreSetting || org.thunderdog.challegram.unsorted.Settings.instance().useInAppBrowser()) && !scheme.equals("tel")) {
-        if (xgramOpenInNativeApp(context, uri, scheme)) {
+        if (browser == null && xgramOpenInNativeApp(context, uri, scheme)) {
           return true;
         }
         Intent share = new Intent(UI.getContext(), TGShareBroadcastReceiver.class);
@@ -847,6 +874,9 @@ public class Intents {
         builder.setActionButton(Drawables.getBitmap(R.drawable.baseline_share_24), Lang.getString(R.string.Share), PendingIntent.getBroadcast(UI.getContext(), 0, share, Intents.mutabilityFlags(true)), true);
         }
         CustomTabsIntent intent = builder.build();
+        if (browser != null) {
+          intent.intent.setPackage(browser);
+        }
         if (xgramPartial && !TD.isTelegramMeHost(uri)) {
           // XGram M3E r5: the partial Custom Tab of the cover screen only works when started for a result, in this task
           intent.intent.setData(uri);

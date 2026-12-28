@@ -232,6 +232,7 @@ public class EmbeddedService {
       int viewType = 0;
       String viewIdentifier;
       switch (host) {
+        case "music.youtube.com": // XGram: songs too
         case "youtube.com": {
           // https://youtu.be/zg-HMBwYckc
           // https://www.youtube.com/embed/zg-HMBwYckc

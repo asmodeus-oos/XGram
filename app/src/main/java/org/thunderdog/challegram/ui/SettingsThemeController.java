@@ -515,6 +515,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.OpenEmbedDesc), false));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramMusicLinks, 0, R.string.XgramMusicLinks));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramCleanLinks, 0, R.string.XgramCleanLinks));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramFixLinkPreviews, 0, R.string.XgramFixLinkPreviews));
@@ -1237,6 +1239,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramPlayerLyrics) {
       v.setData(R.string.XgramPlayerLyricsSub);
       v.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
+    } else if (itemId == R.id.btn_xgramMusicLinks) {
+      v.setData(com.fahadali.xgram.chats.XgramMusicLinks.currentName());
     } else if (itemId == R.id.btn_xgramCleanLinks) {
       v.setData(R.string.XgramCleanLinksSub);
       v.getToggler().setRadioEnabled(settings.cleanLinks(), isUpdate);
@@ -1281,6 +1285,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setSkipSilence(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPlayerLyrics) {
       settings.setPlayerLyrics(adapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramMusicLinks) {
+      com.fahadali.xgram.chats.XgramMusicLinks.pick(this, choice -> adapter.updateValuedSettingById(R.id.btn_xgramMusicLinks));
     } else if (viewId == R.id.btn_xgramCleanLinks) {
       settings.setCleanLinks(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramFixLinkPreviews) {

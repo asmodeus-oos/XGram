@@ -680,6 +680,7 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/playerLyrics", R.string.XgramPlayerLyrics, RowRef(R.id.btn_xgramPlayerLyrics), group = R.string.XgramHeaderMusic, kw = kw(R.string.XgramSearchKwMedia))
     row(chatOptions, "ui/inAppBrowser", R.string.UseInAppBrowser, RowRef(R.id.btn_useInAppBrowser), group = links, kw = kw(R.string.XgramSearchKwBrowser),
       visible = { Config.IN_APP_BROWSER_AVAILABLE })
+    row(chatOptions, "ui/musicLinks", R.string.XgramMusicLinks, RowRef(R.id.btn_xgramMusicLinks), group = links, kw = kw(R.string.XgramSearchKwMusicLinks))
     row(chatOptions, "ui/cleanLinks", R.string.XgramCleanLinks, RowRef(R.id.btn_xgramCleanLinks), group = links)
     row(chatOptions, "ui/fixLinkPreviews", R.string.XgramFixLinkPreviews, RowRef(R.id.btn_xgramFixLinkPreviews), group = links, kw = kw(R.string.XgramSearchKwEmbeds))
     // Reduce motion and Use system fonts are on XGram's Appearance page: XGram's part of the index

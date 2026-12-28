@@ -3633,6 +3633,17 @@ public final class XgramSettings {
     put(KEY_SKIP_SILENCE, skip);
   }
 
+  /** What a link to YouTube Music does (XgramMusicLinks): empty to ask, one of its words, or an app's package. */
+  public static final String KEY_MUSIC_LINKS = "xgram_music_links";
+
+  public String musicLinks () {
+    return pmc().getString(KEY_MUSIC_LINKS, "");
+  }
+
+  public void setMusicLinks (String choice) {
+    pmc().putString(KEY_MUSIC_LINKS, choice);
+  }
+
   // XGram: a Lyrics button in the music player (lyrics from the song file or LRCLIB)
   public static final String KEY_PLAYER_LYRICS = "xgram_player_lyrics";
 

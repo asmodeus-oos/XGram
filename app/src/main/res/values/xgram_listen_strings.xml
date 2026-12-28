@@ -4,4 +4,12 @@
   <string name="XgramSkipSilence">Skip silence</string>
   <string name="XgramSkipSilenceSub">Voice messages jump over the pauses</string>
   <string name="XgramSearchKwSkipSilence">skip silence, pause, gap, quiet, faster, voice message</string>
+  <!-- Links to YouTube Music (Media, links and camera, Links), and the sheet that opens for one -->
+  <string name="XgramMusicLinks">YouTube Music links</string>
+  <string name="XgramMusicLinksInfo">What a tap on a link to YouTube Music does</string>
+  <string name="XgramMusicLinksAsk">Ask each time</string>
+  <string name="XgramMusicLinksHere">Play here</string>
+  <string name="XgramMusicLinksBrowser">Open in the browser</string>
+  <string name="XgramMusicLinksAlways">Always do the same…</string>
+  <string name="XgramSearchKwMusicLinks">music, song, YouTube Music, OneMusic, player, open with, link</string>
 </resources>

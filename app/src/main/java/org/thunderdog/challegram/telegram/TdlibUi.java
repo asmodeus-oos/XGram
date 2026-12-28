@@ -3299,6 +3299,15 @@ public class TdlibUi extends Handler {
 
     Uri uri = Strings.wrapHttps(url);
 
+    // XGram: YouTube Music: here, in an app or in the browser. The sheet shows the link, as the prompt below does
+    if (com.fahadali.xgram.chats.XgramMusicLinks.open(
+      context instanceof ViewController<?> ? (ViewController<?>) context : context.context().navigation().getCurrentStackItem(), url,
+      (options != null && options.requireOpenPrompt && !skipOpenPrompt) || (options != null && options.messageId != null && ChatId.isSecret(options.messageId.getChatId())),
+      after, options != null ? options.openPromptCancellationCallback : null
+    )) {
+      return;
+    }
+
     if (
       options != null && options.requireOpenPrompt && !skipOpenPrompt &&
       (uri == null || StringUtils.isEmpty(uri.getHost()) || !tdlib.isTrustedHost(url, true))
