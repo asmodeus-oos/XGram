@@ -357,17 +357,19 @@ public final class XgramAiTools {
   /** Inserted and replaced parts in bold, removed parts struck through (diffText holds both). */
   /** A text with Copy. */
   static void showText (ViewController<?> c, String title, String text) {
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // Its text can be selected: a part of it to copy
+      com.fahadali.xgram.appearance.XgramR5SheetsInfo.showText(c, title, text,
+        new com.fahadali.xgram.appearance.XgramR5SheetsInfo.Action(Lang.getString(R.string.Copy), com.fahadali.xgram.appearance.XgramR5SheetsInfo.ACTION_TONAL, () -> com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(text)));
+      return;
+    }
     final TdApi.FormattedText body = new TdApi.FormattedText(text, new TdApi.TextEntity[0]);
-    showSheet(c, title, body, null, new ViewController.OptionItem[] {
+    showSheet(c, title, body, true, null, new ViewController.OptionItem[] {
       item(R.id.btn_copyText, R.string.Copy, R.drawable.baseline_content_copy_24),
       item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24)
     }, (v, id) -> {
       if (id == R.id.btn_copyText) {
-        if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-          com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(text);
-        } else {
-          UI.copyText(text, R.string.CopiedText);
-        }
+        UI.copyText(text, R.string.CopiedText);
       }
       return true;
     });
@@ -514,6 +516,11 @@ public final class XgramAiTools {
    * the screen, then buttons that stay visible. Views are built once when it opens; nothing runs while scrolling.
    */
   private static void showSheet (ViewController<?> c, CharSequence title, @Nullable TdApi.FormattedText body, @Nullable ViewController.OptionItem[] scrollingItems, ViewController.OptionItem[] items, OptionDelegate delegate) {
+    showSheet(c, title, body, false, scrollingItems, items, delegate);
+  }
+
+  /** @param isSelectable plain text, a part of which can be selected and copied (classic design; the other has XgramR5SheetsInfo.showText) */
+  private static void showSheet (ViewController<?> c, CharSequence title, @Nullable TdApi.FormattedText body, boolean isSelectable, @Nullable ViewController.OptionItem[] scrollingItems, ViewController.OptionItem[] items, OptionDelegate delegate) {
     if (c.isDestroyed()) {
       return;
     }
@@ -533,7 +540,16 @@ public final class XgramAiTools {
       LinearLayout content = new LinearLayout(context);
       content.setOrientation(LinearLayout.VERTICAL);
       int contentHeight = 0;
-      if (body != null && !StringUtils.isEmpty(body.text)) {
+      if (isSelectable && body != null) {
+        final android.widget.TextView textView = org.thunderdog.challegram.tool.Views.newTextView(context, 15f, org.thunderdog.challegram.theme.Theme.getColor(ColorId.text), Lang.gravity(), 0);
+        c.addThemeTextColorListener(textView, ColorId.text);
+        textView.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), Screen.dp(12f));
+        textView.setTextIsSelectable(true);
+        textView.setText(body.text);
+        content.addView(textView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        textView.measure(View.MeasureSpec.makeMeasureSpec(c.context().getControllerWidth(optionsLayout), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        contentHeight += textView.getMeasuredHeight();
+      } else if (body != null && !StringUtils.isEmpty(body.text)) {
         CustomTextView textView = new CustomTextView(context, tdlib);
         textView.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), Screen.dp(12f));
         textView.setTextColorId(ColorId.text);
