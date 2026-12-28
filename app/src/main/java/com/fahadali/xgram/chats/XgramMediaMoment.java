@@ -74,7 +74,7 @@ public final class XgramMediaMoment {
     if (offered != null) {
       ids.append(R.id.btn_xgramReplyAtMoment);
       strings.append(label(offeredSecond));
-      icons.append(R.drawable.deproko_baseline_clock_24);
+      icons.append(R.drawable.baseline_schedule_24); // follows the icon pack; the sending clock does not
     }
   }
 

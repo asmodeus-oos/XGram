@@ -151,6 +151,7 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_saveToGallery, R.drawable.baseline_file_download_24,
         R.id.btn_xgramCopyPhoto, R.drawable.baseline_content_copy_24,
         R.id.btn_xgramPictureTextCopy, R.drawable.baseline_format_text_24,
+        R.id.btn_xgramReplyAtMoment, R.drawable.baseline_schedule_24,
         R.id.btn_xgramCopyFrame, R.drawable.baseline_content_copy_24,
         R.id.btn_xgramSaveFrame, R.drawable.baseline_image_24,
         R.id.btn_saveGif, R.drawable.deproko_baseline_gif_24,
