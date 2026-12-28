@@ -560,6 +560,15 @@ XgramArrangeUp	העברה למעלה
 XgramArticle	מאמר
 XgramArticleHint	אפשר לכתוב הודעה ארוכה: כותרות, רשימות, ציטוטים, קוד, טבלאות…
 XgramArticleOpen	כתיבה כמאמר
+XgramAskGifs	לשאול לפני שליחת GIF
+XgramAskSend	לשאול לפני השליחה
+XgramAskSendGif	לשלוח את ה-GIF הזה?
+XgramAskSendSticker	לשלוח את הסטיקר הזה?
+XgramAskSendText	שום סטיקר, GIF או הקלטה לא יישלחו בטעות
+XgramAskStickers	לשאול לפני שליחת סטיקר
+XgramAskSub	קודם רואים אותו, ואז שולחים או מבטלים
+XgramAskVoice	לבדוק הקלטה לפני השליחה
+XgramAskVoiceSub	אחרי שמרימים את האצבע, ההודעה הקולית או הווידאו ממתינה: אפשר לנגן אותה, ואז לשלוח או למחוק
 XgramAttachBotAdd	להוסיף את %1$s לתפריט הצירוף?
 XgramAttachBotAddButton	הוספה ופתיחה
 XgramAttachBotAddWrite	להוסיף את %1$s לתפריט הצירוף? הבוט גם יוכל לשלוח לך הודעות.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	סמל מסך הבית|סמל האפליקציה|אייקו
 XgramSearchKwArchive	ארכיון|בארכיון
 XgramSearchKwArchivePull	הסתרת ארכיון|הצמדת ארכיון|ארכיון מוסתר|משיכה למטה|החלקה למטה|צ'אטים בארכיון
 XgramSearchKwArrangeMenu	תפריט, סדר, שינוי סדר, סידור, הזזה, גרירה, הסתרה, אפשרויות, לחיצה ארוכה, צירוף, אטב
+XgramSearchKwAskSend	אישור, בטעות, לא בכוונה, שאלה
 XgramSearchKwAutoLock	זמן קצוב|נעילה אחרי
 XgramSearchKwAutoNight	תזמון|שקיעה|מערכת|חיישן אור
 XgramSearchKwAvatarShape	תמונת פרופיל|אווטאר|תמונה|פינות|עגול|ריבוע|עוגייה|תלתן|לב|צורות|avatar

@@ -99,6 +99,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramShowPeerIds, R.id.btn_xgramProfileTab -> intArrayOf(R.string.XgramSearchKwProfile)
     R.id.btn_xgramProfileLocalTime -> intArrayOf(R.string.XgramSearchKwLocalTime)
     R.id.btn_xgramUndoSend, R.id.btn_xgramUndoSendVoice, R.id.btn_xgramUndoSendBubbles, R.id.btn_xgramUndoSendNewest -> intArrayOf(R.string.XgramSearchKwUnsend, R.string.XgramSearchKwDelaySend)
+    R.id.btn_xgramAskSendStickers, R.id.btn_xgramAskSendGifs, R.id.btn_xgramAskSendVoice -> intArrayOf(R.string.XgramSearchKwAskSend)
     R.id.btn_xgramForwardSender -> intArrayOf(R.string.XgramSearchKwForward)
     R.id.btn_xgramUrduToUrdu, R.id.btn_xgramUrduToRoman -> intArrayOf(R.string.XgramSearchKwUrdu)
     R.id.btn_xgramQuickResults, R.id.btn_xgramQuickResultsHelp -> intArrayOf(R.string.XgramSearchKwQuickResults)

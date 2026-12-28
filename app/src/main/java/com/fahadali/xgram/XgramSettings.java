@@ -3715,6 +3715,36 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_STAY_ON_SEND, stay).apply();
   }
 
+  // Ask before sending (Message box and sending): a tapped sticker or GIF is shown first with Cancel and Send
+  // (XgramAskSend); a voice or video message waits in its preview after letting go. All off by default.
+  public static final String KEY_ASK_SEND_STICKERS = "xgram_ask_send_stickers";
+  public static final String KEY_ASK_SEND_GIFS = "xgram_ask_send_gifs";
+  public static final String KEY_ASK_SEND_VOICE = "xgram_ask_send_voice";
+
+  public boolean askSendStickers () {
+    return pmc().getBoolean(KEY_ASK_SEND_STICKERS, false);
+  }
+
+  public void setAskSendStickers (boolean ask) {
+    pmc().edit().putBoolean(KEY_ASK_SEND_STICKERS, ask).apply();
+  }
+
+  public boolean askSendGifs () {
+    return pmc().getBoolean(KEY_ASK_SEND_GIFS, false);
+  }
+
+  public void setAskSendGifs (boolean ask) {
+    pmc().edit().putBoolean(KEY_ASK_SEND_GIFS, ask).apply();
+  }
+
+  public boolean askSendVoice () {
+    return pmc().getBoolean(KEY_ASK_SEND_VOICE, false);
+  }
+
+  public void setAskSendVoice (boolean ask) {
+    pmc().edit().putBoolean(KEY_ASK_SEND_VOICE, ask).apply();
+  }
+
   // XGram: media under a spoiler shows dimmed with the sparkles instead of blurred
   public static final String KEY_SPOILER_NO_BLUR = "xgram_spoiler_no_blur";
 

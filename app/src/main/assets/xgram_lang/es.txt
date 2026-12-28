@@ -560,6 +560,15 @@ XgramArrangeUp	Subir
 XgramArticle	Artículo
 XgramArticleHint	Escribe un mensaje largo: títulos, listas, citas, código, tablas…
 XgramArticleOpen	Escribir como artículo
+XgramAskGifs	Preguntar antes de enviar un GIF
+XgramAskSend	Preguntar antes de enviar
+XgramAskSendGif	¿Enviar este GIF?
+XgramAskSendSticker	¿Enviar este sticker?
+XgramAskSendText	Ningún sticker, GIF ni grabación se envía sin querer
+XgramAskStickers	Preguntar antes de enviar un sticker
+XgramAskSub	Primero lo ves, luego lo envías o cancelas
+XgramAskVoice	Revisar la grabación antes de enviarla
+XgramAskVoiceSub	Suelta el botón y tu mensaje de voz o de vídeo espera: reprodúcelo y luego envíalo o elimínalo
 XgramAttachBotAdd	¿Añadir %1$s al menú de adjuntar?
 XgramAttachBotAddButton	Añadir y abrir
 XgramAttachBotAddWrite	¿Añadir %1$s al menú de adjuntar? También podrá enviarte mensajes.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	icono de la app|icono del lanzador|pantalla de inicio
 XgramSearchKwArchive	archivar|archivados|chats archivados
 XgramSearchKwArchivePull	ocultar archivados|anclar archivados|archivados ocultos|deslizar hacia abajo|tirar hacia abajo|chats archivados|archivo
 XgramSearchKwArrangeMenu	menú, orden, ordenar, reordenar, organizar, mover, arrastrar, ocultar, opciones, mantener pulsado, adjuntar, adjunto, clip
+XgramSearchKwAskSend	confirmar, sin querer, por error, pregunta
 XgramSearchKwAutoLock	bloqueo automático|tiempo|bloquear después
 XgramSearchKwAutoNight	horario|programar|puesta de sol|atardecer|sistema|sensor de luz
 XgramSearchKwAvatarShape	avatar|foto de perfil|imagen de perfil|esquinas|redondo|cuadrado|galleta|trébol|corazón|formas

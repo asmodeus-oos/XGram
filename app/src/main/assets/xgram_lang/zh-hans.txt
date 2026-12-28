@@ -560,6 +560,15 @@ XgramArrangeUp	上移
 XgramArticle	文章
 XgramArticleHint	撰写长消息：标题、列表、引用、代码、表格…
 XgramArticleOpen	以文章形式撰写
+XgramAskGifs	发送 GIF 前询问
+XgramAskSend	发送前询问
+XgramAskSendGif	发送这个 GIF？
+XgramAskSendSticker	发送这张贴纸？
+XgramAskSendText	贴纸、GIF 和录音不会误发
+XgramAskStickers	发送贴纸前询问
+XgramAskSub	先看到它，再发送或取消
+XgramAskVoice	发送前检查录音
+XgramAskVoiceSub	松开手指后，语音或视频消息会先等着：播放一下，再发送或删除
 XgramAttachBotAdd	将 %1$s 添加到附件菜单？
 XgramAttachBotAddButton	添加并打开
 XgramAttachBotAddWrite	将 %1$s 添加到附件菜单？它还将被允许给您发送消息。
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	桌面图标|应用图标
 XgramSearchKwArchive	归档|已归档
 XgramSearchKwArchivePull	隐藏归档|固定归档|归档|下拉|已归档的聊天
 XgramSearchKwArrangeMenu	菜单|顺序|排序|自定义菜单|调整|移动|拖动|隐藏|选项|长按|附件|回形针
+XgramSearchKwAskSend	确认, 误发, 不小心, 询问
 XgramSearchKwAutoLock	自动锁定|超时|锁定时间
 XgramSearchKwAutoNight	定时|日落|系统|光线传感器
 XgramSearchKwAvatarShape	头像|头像形状|圆角|圆形|方形|曲奇|四叶草|爱心|形状

@@ -601,7 +601,8 @@ public class StickerSmallView extends View implements FactorAnimator.Target, Sti
   }
 
   public boolean onSendSticker (View view, TGStickerObj sticker, TdApi.MessageSendOptions sendOptions) {
-    return callback != null && callback.onStickerClick(this, view, sticker, true, sendOptions);
+    // XGram: Send in the menu of a held sticker: Ask before sending doesn't ask on top of it
+    return callback != null && com.fahadali.xgram.chats.XgramAskSend.withoutAsking(() -> callback.onStickerClick(this, view, sticker, true, sendOptions));
   }
 
   public long getStickerOutputChatId () {

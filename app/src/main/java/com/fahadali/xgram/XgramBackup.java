@@ -67,6 +67,8 @@ public final class XgramBackup {
     XgramSettings.KEY_BUBBLE_OUTLINE, XgramSettings.KEY_BUBBLE_LINE_ACCENT,
     // Bigger text, kept for three lines (Chat list view)
     XgramSettings.KEY_CHAT_LIST_BIG_TEXT,
+    // Ask before sending (Message box and sending)
+    XgramSettings.KEY_ASK_SEND_STICKERS, XgramSettings.KEY_ASK_SEND_GIFS, XgramSettings.KEY_ASK_SEND_VOICE,
     // Undo send: voice and video messages wait too, faded bubbles in the chat, only the newest waits (Message box and sending)
     XgramSettings.KEY_UNDO_SEND_VOICE, XgramSettings.KEY_UNDO_SEND_BUBBLES, XgramSettings.KEY_UNDO_SEND_NEWEST,
     // Activity (Chat list), one by one: no prefix may match the per-viewer filter "xgram_actview_filter" (not a setting)

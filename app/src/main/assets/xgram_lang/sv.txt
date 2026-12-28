@@ -560,6 +560,15 @@ XgramArrangeUp	Flytta upp
 XgramArticle	Artikel
 XgramArticleHint	Skriv ett långt meddelande: rubriker, listor, citat, kod, tabeller…
 XgramArticleOpen	Skriv som artikel
+XgramAskGifs	Fråga innan en GIF skickas
+XgramAskSend	Fråga innan du skickar
+XgramAskSendGif	Skicka den här GIF:en?
+XgramAskSendSticker	Skicka det här klistermärket?
+XgramAskSendText	Inget klistermärke, ingen GIF eller inspelning skickas av misstag
+XgramAskStickers	Fråga innan ett klistermärke skickas
+XgramAskSub	Du ser det först, sedan skickar du eller avbryter
+XgramAskVoice	Kontrollera inspelningen innan den skickas
+XgramAskVoiceSub	Släpp knappen så väntar ditt röst- eller videomeddelande: spela upp det och skicka eller radera det sedan
 XgramAttachBotAdd	Lägg till %1$s i bifogamenyn?
 XgramAttachBotAddButton	Lägg till och öppna
 XgramAttachBotAddWrite	Lägg till %1$s i bifogamenyn? Den får också skicka meddelanden till dig.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	startikon|appikon|ikon
 XgramSearchKwArchive	arkiv|arkiverade|arkivera
 XgramSearchKwArchivePull	dölj arkiv|fäst arkiv|dolt arkiv|dra ned|dra ner|svep nedåt|arkiverade chattar
 XgramSearchKwArrangeMenu	meny, ordning, ändra ordning, ordna, flytta, dra, dölja, alternativ, håll ned, långt tryck, bifoga, bilaga, gem
+XgramSearchKwAskSend	bekräfta, av misstag, oavsiktligt, fråga
 XgramSearchKwAutoLock	tidsgräns|lås efter
 XgramSearchKwAutoNight	schema|solnedgång|system|ljussensor
 XgramSearchKwAvatarShape	profilbild|avatar|profilfoto|hörn|rund|fyrkantig|kvadrat|kaka|klöver|hjärta|form|former

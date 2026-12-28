@@ -560,6 +560,15 @@ XgramArrangeUp	Mou amunt
 XgramArticle	Article
 XgramArticleHint	Escriu un missatge llarg: títols, llistes, citacions, codi, taules…
 XgramArticleOpen	Escriu com a article
+XgramAskGifs	Pregunta abans d'enviar un GIF
+XgramAskSend	Pregunta abans d'enviar
+XgramAskSendGif	Vols enviar aquest GIF?
+XgramAskSendSticker	Vols enviar aquest adhesiu?
+XgramAskSendText	Cap adhesiu, GIF ni gravació s'envia sense voler
+XgramAskStickers	Pregunta abans d'enviar un adhesiu
+XgramAskSub	Primer el veus, després l'envies o ho cancel·les
+XgramAskVoice	Revisa la gravació abans d'enviar-la
+XgramAskVoiceSub	Deixa anar el botó i el missatge de veu o de vídeo espera: reprodueix-lo i després envia'l o elimina'l
 XgramAttachBotAdd	Vols afegir %1$s al menú d'adjuncions?
 XgramAttachBotAddButton	Afegeix i obre
 XgramAttachBotAddWrite	Vols afegir %1$s al menú d'adjuncions? També podrà enviar-te missatges.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	icona del llançador|icona de l'app
 XgramSearchKwArchive	arxiu|arxivats
 XgramSearchKwArchivePull	oculta l'arxiu|fixa l'arxiu|arxiu ocult|estira avall|llisca avall|xats arxivats
 XgramSearchKwArrangeMenu	menú, ordre, reordena, ordena, organitza, mou, arrossega, oculta, opcions, mantén premut, adjunt, clip
+XgramSearchKwAskSend	confirmar, sense voler, per error, pregunta
 XgramSearchKwAutoLock	temps d'espera|bloqueja després de
 XgramSearchKwAutoNight	horari|posta de sol|sistema|sensor de llum
 XgramSearchKwAvatarShape	avatar|foto de perfil|imatge de perfil|cantonades|rodó|quadrat|galeta|trèvol|cor|formes

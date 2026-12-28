@@ -5231,6 +5231,15 @@ XgramArrangeUp	اوپر کریں
 XgramArticle	مضمون
 XgramArticleHint	لمبا پیغام لکھیں: سرخیاں، لسٹیں، اقتباس، کوڈ، ٹیبل…
 XgramArticleOpen	مضمون کی طرح لکھیں
+XgramAskGifs	‏GIF بھیجنے سے پہلے پوچھیں
+XgramAskSend	بھیجنے سے پہلے پوچھیں
+XgramAskSendGif	یہ GIF بھیجیں؟
+XgramAskSendSticker	یہ اسٹیکر بھیجیں؟
+XgramAskSendText	کوئی اسٹیکر، GIF یا ریکارڈنگ غلطی سے نہیں جائے گی
+XgramAskStickers	اسٹیکر بھیجنے سے پہلے پوچھیں
+XgramAskSub	پہلے آپ اسے دیکھتے ہیں، پھر بھیجیں یا منسوخ کریں
+XgramAskVoice	ریکارڈنگ بھیجنے سے پہلے چیک کریں
+XgramAskVoiceSub	انگلی اٹھائیں تو آپ کا وائس یا ویڈیو پیغام رکا رہے گا: اسے چلا کر دیکھیں، پھر بھیجیں یا حذف کریں
 XgramAttachBotAdd	کیا %1$s کو اٹیچ مینیو میں شامل کریں؟
 XgramAttachBotAddButton	شامل کریں اور کھولیں
 XgramAttachBotAddWrite	کیا %1$s کو اٹیچ مینیو میں شامل کریں؟ اسے آپ کو پیغامات بھیجنے کی اجازت بھی مل جائے گی۔
@@ -8524,6 +8533,7 @@ XgramSearchKwAppIcon	لانچر آئیکن|ایپ آئیکن|app icon
 XgramSearchKwArchive	آرکائیو|آرکائیو شدہ|archive
 XgramSearchKwArchivePull	آرکائیو چھپائیں|آرکائیو پن|چھپا ہوا آرکائیو|نیچے کھینچیں|نیچے سوائپ|آرکائیو چیٹس|archive
 XgramSearchKwArrangeMenu	مینیو|ترتیب|ترتیب دیں|جگہ بدلیں|گھسیٹیں|چھپائیں|آپشنز|دبا کر رکھیں|اٹیچ|پیپر کلپ|menu
+XgramSearchKwAskSend	تصدیق، غلطی سے، بے دھیانی میں، سوال
 XgramSearchKwAutoLock	آٹو لاک|کتنی دیر بعد لاک|ٹائم آؤٹ|auto-lock
 XgramSearchKwAutoNight	شیڈول|سورج|غروب|سسٹم|لائٹ سینسر|schedule
 XgramSearchKwAvatarShape	پروفائل فوٹو|پروفائل پکچر|ڈی پی|کونے|گول|چوکور|کوکی|کلوور|دل|شکلیں|شکل|avatar|dp

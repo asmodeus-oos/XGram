@@ -1222,7 +1222,7 @@ public class InlineResultsWrap extends FrameLayoutFix implements View.OnClickLis
     if (tag instanceof InlineResult) {
       InlineResult<?> result = (InlineResult<?>) tag;
       MessagesController c = findMessagesController();
-      if (c != null) {
+      if (c != null && !c.xgramAskBeforeSending(clickView, sticker.getSticker(), null, sendOptions, () -> c.sendInlineQueryResult(result.getQueryId(), result.getId(), true, true, sendOptions))) { // XGram: Ask before sending
         c.sendInlineQueryResult(result.getQueryId(), result.getId(), true, true, sendOptions);
       }
     }

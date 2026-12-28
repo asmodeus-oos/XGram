@@ -560,6 +560,15 @@ XgramArrangeUp	Mozgatás felfelé
 XgramArticle	Cikk
 XgramArticleHint	Írj hosszú üzenetet: címsorok, listák, idézetek, kód, táblázatok…
 XgramArticleOpen	Írás cikként
+XgramAskGifs	Kérdezzen GIF küldése előtt
+XgramAskSend	Kérdezzen küldés előtt
+XgramAskSendGif	Elküldöd ezt a GIF-et?
+XgramAskSendSticker	Elküldöd ezt a matricát?
+XgramAskSendText	Egy matrica, GIF vagy felvétel sem megy el véletlenül
+XgramAskStickers	Kérdezzen matrica küldése előtt
+XgramAskSub	Előbb látod, aztán elküldöd vagy mégsem
+XgramAskVoice	Felvétel ellenőrzése küldés előtt
+XgramAskVoiceSub	Engedd el a gombot, és a hang- vagy videoüzeneted vár: játszd le, aztán küldd el vagy töröld
 XgramAttachBotAdd	Hozzáadod a csatolási menühöz: %1$s?
 XgramAttachBotAddButton	Hozzáadás és megnyitás
 XgramAttachBotAddWrite	Hozzáadod a csatolási menühöz: %1$s? Üzeneteket is küldhet majd neked.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	indítóikon|alkalmazásikon
 XgramSearchKwArchive	archívum|archivált|archiválás
 XgramSearchKwArchivePull	archívum elrejtése|archívum kitűzése|rejtett archívum|lehúzás|húzás lefelé|archivált csevegések
 XgramSearchKwArrangeMenu	menü, sorrend, átrendezés, rendezés, mozgatás, húzás, elrejtés, lehetőségek, nyomva tartás, hosszú nyomás, csatolás, gemkapocs
+XgramSearchKwAskSend	megerősítés, véletlenül, tévedésből, kérdés
 XgramSearchKwAutoLock	időkorlát|zárolás ennyi idő után|automatikus zárolás
 XgramSearchKwAutoNight	időzítés|napnyugta|rendszer|fényérzékelő
 XgramSearchKwAvatarShape	avatar|profilkép|profilfotó|sarkok|kerek|négyzet|keksz|lóhere|szív|alakzatok|forma

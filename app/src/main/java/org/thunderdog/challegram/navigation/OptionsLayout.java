@@ -574,6 +574,11 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
     }
   }
 
+  /** XGram: a picture between the title and the text (ViewController.Options.xgramPicture). */
+  public void xgramAddPicture (View picture) {
+    addView(picture, indexOfChild(textWrap));
+  }
+
   public int getTextHeight () {
     if (textWrap.getVisibility() == View.VISIBLE) {
       int width = UI.getContext(getContext()).getControllerWidth(textView);

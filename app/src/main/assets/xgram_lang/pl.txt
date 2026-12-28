@@ -560,6 +560,15 @@ XgramArrangeUp	Przesuń w górę
 XgramArticle	Artykuł
 XgramArticleHint	Napisz długą wiadomość: nagłówki, listy, cytaty, kod, tabele…
 XgramArticleOpen	Napisz jako artykuł
+XgramAskGifs	Pytaj przed wysłaniem GIF-a
+XgramAskSend	Pytaj przed wysłaniem
+XgramAskSendGif	Wysłać tego GIF-a?
+XgramAskSendSticker	Wysłać tę naklejkę?
+XgramAskSendText	Żadna naklejka, GIF ani nagranie nie wyśle się przypadkiem
+XgramAskStickers	Pytaj przed wysłaniem naklejki
+XgramAskSub	Najpierw widzisz podgląd, potem wysyłasz lub anulujesz
+XgramAskVoice	Sprawdź nagranie przed wysłaniem
+XgramAskVoiceSub	Puść przycisk, a wiadomość głosowa lub wideo poczeka: odtwórz ją, a potem wyślij lub usuń
 XgramAttachBotAdd	Dodać %1$s do menu załączników?
 XgramAttachBotAddButton	Dodaj i otwórz
 XgramAttachBotAddWrite	Dodać %1$s do menu załączników? Ten bot będzie mógł też wysyłać ci wiadomości.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ikona launchera|ikona aplikacji
 XgramSearchKwArchive	archiwum|zarchiwizowane|archiwizuj
 XgramSearchKwArchivePull	ukryj archiwum|przypnij archiwum|ukryte archiwum|pociągnij w dół|przesuń w dół|zarchiwizowane czaty
 XgramSearchKwArrangeMenu	menu, kolejność, zmień kolejność, ułóż, uporządkuj, przenieś, przeciągnij, ukryj, opcje, przytrzymaj, długie naciśnięcie, załącznik, spinacz
+XgramSearchKwAskSend	potwierdź, przypadkiem, przez pomyłkę, pytanie
 XgramSearchKwAutoLock	limit czasu|zablokuj po|automatyczna blokada
 XgramSearchKwAutoNight	harmonogram|zachód słońca|system|czujnik światła
 XgramSearchKwAvatarShape	awatar|zdjęcie profilowe|zdjęcie|rogi|okrągły|kwadrat|ciastko|koniczyna|serce|kształty|kształt

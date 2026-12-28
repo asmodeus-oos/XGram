@@ -560,6 +560,15 @@ XgramArrangeUp	Жоғары жылжыту
 XgramArticle	Мақала
 XgramArticleHint	Ұзын хабарлама жазыңыз: тақырыпшалар, тізімдер, дәйексөздер, код, кестелер…
 XgramArticleOpen	Мақала ретінде жазу
+XgramAskGifs	GIF жіберер алдында сұрау
+XgramAskSend	Жіберер алдында сұрау
+XgramAskSendGif	Осы GIF жіберілсін бе?
+XgramAskSendSticker	Осы стикерді жіберу керек пе?
+XgramAskSendText	Стикер, GIF немесе жазба кездейсоқ кетпейді
+XgramAskStickers	Стикер жіберер алдында сұрау
+XgramAskSub	Алдымен көресіз, содан кейін жібересіз немесе бас тартасыз
+XgramAskVoice	Жазбаны жіберер алдында тексеру
+XgramAskVoiceSub	Түймені жіберсеңіз, дауыстық немесе бейнехабар күтеді: ойнатып көріп, жіберіңіз немесе жойыңыз
 XgramAttachBotAdd	Тіркеу мәзіріне қосу керек пе: %1$s?
 XgramAttachBotAddButton	Қосу және ашу
 XgramAttachBotAddWrite	Тіркеу мәзіріне қосу керек пе: %1$s? Сондай-ақ ол сізге хабарлама жібере алады.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	лаунчер белгішесі|қолданба белг
 XgramSearchKwArchive	мұрағат|мұрағатталған|архив
 XgramSearchKwArchivePull	мұрағатты жасыру|мұрағатты бекіту|жасырын мұрағат|төмен тарту|төмен сырғыту|мұрағатталған чаттар|архив
 XgramSearchKwArrangeMenu	мәзір, рет, ретін өзгерту, реттеу, жылжыту, сүйреу, жасыру, опциялар, басып тұру, ұзақ басу, тіркеу, қыстырғыш
+XgramSearchKwAskSend	растау, кездейсоқ, қателесіп, сұрақ
 XgramSearchKwAutoLock	күту уақыты|автоматты құлыптау
 XgramSearchKwAutoNight	кесте|күннің батуы|жүйелік|жарық датчигі
 XgramSearchKwAvatarShape	аватар|профиль фотосы|профиль суреті|бұрыштар|дөңгелек|шаршы|печенье|беде|жүрек|пішіндер|фигура

@@ -13,8 +13,10 @@ package com.fahadali.xgram.compose.pages
 
 import com.fahadali.xgram.chats.XgramUrduText
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
@@ -66,6 +68,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramInputButtonsController
 import com.fahadali.xgram.chats.XgramUndoSend
@@ -86,7 +89,7 @@ internal val MESSAGE_BOX_PREVIEW = 268.dp
 internal val INPUT_BUTTONS_PREVIEW = 188.dp
 
 /** What was sent last in the picture: the setting that was just changed picks it. */
-private enum class Sent { PHOTO, VIDEO, LINK }
+private enum class Sent { PHOTO, VIDEO, LINK, STICKER, GIF, VOICE }
 
 /** The end of a chat as Message box and sending makes it: what was sent, what still waits, and the message box. */
 @Composable
@@ -96,12 +99,25 @@ internal fun MessageBoxPreview() {
   val motion = MaterialTheme.motionScheme
   var sent by remember { mutableStateOf(Sent.PHOTO) }
   var isTyping by remember { mutableStateOf(false) }
+  // What Ask before sending holds back: nothing waits to be undone then, and nothing is typed
+  val asks = sent == Sent.STICKER && settings.askSendStickers() || sent == Sent.GIF && settings.askSendGifs()
+  val isRecorded = sent == Sent.VOICE && settings.askSendVoice()
   OnChange(settings.photosHd()) { sent = Sent.PHOTO }
   OnChange(settings.silentVideosAsGifs()) { sent = Sent.VIDEO }
   OnChange(settings.noLinkPreviews()) { sent = Sent.LINK }
-  OnChange(listOf(settings.wordEmoji(), settings.mentionComma(), XgramKeyboard.enterToSend())) { isTyping = true }
-  OnChange(settings.tapToRecord()) { isTyping = false }
-  val delay = settings.undoSendSeconds()
+  OnChange(settings.askSendStickers()) { sent = Sent.STICKER; isTyping = false }
+  OnChange(settings.askSendGifs()) { sent = Sent.GIF; isTyping = false }
+  OnChange(settings.askSendVoice()) { sent = Sent.VOICE; isTyping = false }
+  OnChange(listOf(settings.wordEmoji(), settings.mentionComma(), XgramKeyboard.enterToSend())) {
+    isTyping = true
+    if (sent >= Sent.STICKER) sent = Sent.PHOTO
+  }
+  OnChange(listOf(settings.undoSendSeconds(), settings.undoSendBubbles())) { if (sent >= Sent.STICKER) sent = Sent.PHOTO }
+  OnChange(settings.tapToRecord()) {
+    isTyping = false
+    if (isRecorded) sent = Sent.PHOTO
+  }
+  val delay = if (asks || isRecorded) 0 else settings.undoSendSeconds()
   Picture(MESSAGE_BOX_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
       // The older messages leave at the top when there is less room, as in a chat; the message box keeps its size
@@ -122,6 +138,12 @@ internal fun MessageBoxPreview() {
             Sent.LINK -> Link(!settings.noLinkPreviews())
             Sent.PHOTO -> Media(0, if (settings.photosHd()) "HD" else null, R.id.btn_xgramPhotosHd)
             Sent.VIDEO -> Media(if (settings.silentVideosAsGifs()) 0 else R.drawable.baseline_play_arrow_36_white, if (settings.silentVideosAsGifs()) "GIF" else "0:04", R.id.btn_xgramSilentVideoGif)
+            Sent.STICKER -> Asked(settings.askSendStickers(), R.string.XgramAskSendSticker, R.id.btn_xgramAskSendStickers, { Sticker(48f) }) { Sticker(64f) }
+            Sent.GIF -> Asked(settings.askSendGifs(), R.string.XgramAskSendGif, R.id.btn_xgramAskSendGifs, { Lake(Modifier.size(96.dp, 56.dp).clip(RoundedCornerShape(12.dp))) }) {
+              Media(0, "GIF", R.id.btn_xgramAskSendGifs)
+            }
+            // Held back, it is still in the message box
+            Sent.VOICE -> Appear(!settings.askSendVoice()) { VoiceBubble() }
           }
         }
         Appear(delay > 0 && settings.undoSendBubbles()) { Waiting() }
@@ -140,7 +162,20 @@ internal fun MessageBoxPreview() {
         drawRect(surface, Offset(-side, -5.dp.toPx()), Size(size.width + side * 2f, size.height + 5.dp.toPx() + side), alpha = bar)
       }) {
         Box(Modifier.matchParentSize().from(R.id.btn_xgramFloatingBox))
-        Composer(isTyping, hasHint = true, lift = 1f - bar) { isTyping = !isTyping }
+        AnimatedContent(
+          isRecorded, label = "xgramRecorded",
+          transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) using SizeTransform(clip = false) }
+        ) { recorded ->
+          settingsVersion()
+          if (recorded) {
+            Recorded()
+          } else {
+            Composer(isTyping, hasHint = true, lift = 1f - bar) {
+              isTyping = !isTyping
+              if (sent >= Sent.STICKER) sent = Sent.PHOTO
+            }
+          }
+        }
       }
       Appear(isTyping) { Keyboard() }
     }
@@ -220,6 +255,82 @@ private fun Link(hasPreview: Boolean) {
           Text(s(R.string.XgramPreviewLinkText), style = MaterialTheme.typography.bodySmall, color = scheme.onPrimary.copy(alpha = .8f), maxLines = 1)
         }
       }
+    }
+  }
+}
+
+/** A tapped sticker or GIF: the sheet that asks first, or, without it, the message. */
+@Composable
+private fun Asked(asks: Boolean, @StringRes question: Int, id: Int, picture: @Composable () -> Unit, message: @Composable () -> Unit) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  AnimatedContent(
+    asks, contentAlignment = Alignment.BottomEnd, label = "xgramAsked",
+    transitionSpec = { scaleIn(motion.defaultSpatialSpec(), initialScale = .8f) + fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }
+  ) { ask ->
+    if (ask) {
+      Column(Modifier.from(id, RoundedCornerShape(24.dp)).width(228.dp).background(scheme.surfaceContainerLow).padding(start = 16.dp, end = 10.dp, top = 10.dp, bottom = 8.dp)) {
+        Text(s(question), style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(58.dp), contentAlignment = Alignment.Center) { picture() }
+        Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+          Text(s(R.string.Cancel), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+          Text(s(R.string.Send), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimary, maxLines = 1, modifier = Modifier.background(scheme.primary, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp))
+        }
+      }
+    } else {
+      Box(Modifier.from(id, RoundedCornerShape(18.dp))) { message() }
+    }
+  }
+}
+
+@Composable
+private fun Sticker(size: Float) {
+  Text("\uD83E\uDD86", fontSize = size.sp, lineHeight = (size * 1.15f).sp, maxLines = 1)
+}
+
+/** A voice message that went as soon as the button was let go. */
+@Composable
+private fun VoiceBubble() {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.from(R.id.btn_xgramAskSendVoice, bubbleShape()).background(scheme.primary).height(46.dp).padding(start = 7.dp, end = 14.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)
+  ) {
+    Box(Modifier.size(32.dp).background(scheme.onPrimary, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(21.dp))
+    }
+    Sound(scheme.onPrimary)
+    Text("0:07", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1)
+  }
+}
+
+/** The message box with a recording that waits: delete it, play it, send it. */
+@Composable
+private fun Recorded() {
+  val scheme = MaterialTheme.colorScheme
+  val height = XgramSettings.composerRowDp().dp
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+      Modifier.weight(1f).height(height).from(R.id.btn_xgramAskSendVoice, RoundedCornerShape(26.dp)).background(scheme.surfaceContainerHigh).padding(start = 12.dp, end = 14.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+      Icon(tgxIcon(R.drawable.baseline_delete_24), contentDescription = null, tint = scheme.error, modifier = Modifier.size(22.dp))
+      Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(24.dp))
+      Box(Modifier.weight(1f)) { Sound(scheme.primary) }
+      Text("0:07", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
+    }
+    Box(Modifier.size(height.coerceAtMost(56.dp)).background(scheme.primary, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(R.drawable.deproko_baseline_send_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(23.dp))
+    }
+  }
+}
+
+/** What was said, as a voice message draws it. */
+@Composable
+private fun Sound(color: Color) {
+  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    for (bar in intArrayOf(4, 9, 14, 7, 17, 12, 5, 3, 10, 16, 11, 6, 13, 8, 4)) {
+      Box(Modifier.size(2.5.dp, bar.dp).background(color, CircleShape))
     }
   }
 }

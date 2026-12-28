@@ -560,6 +560,15 @@ XgramArrangeUp	மேலே நகர்த்து
 XgramArticle	கட்டுரை
 XgramArticleHint	நீளமான செய்தியை எழுதுங்கள்: தலைப்புகள், பட்டியல்கள், மேற்கோள்கள், கோட், அட்டவணைகள்…
 XgramArticleOpen	கட்டுரையாக எழுது
+XgramAskGifs	GIF அனுப்பும் முன் கேள்
+XgramAskSend	அனுப்பும் முன் கேள்
+XgramAskSendGif	இந்த GIF-ஐ அனுப்பவா?
+XgramAskSendSticker	இந்த ஸ்டிக்கரை அனுப்பவா?
+XgramAskSendText	ஸ்டிக்கர், GIF அல்லது பதிவு தவறுதலாகச் செல்லாது
+XgramAskStickers	ஸ்டிக்கர் அனுப்பும் முன் கேள்
+XgramAskSub	முதலில் அதைப் பார்ப்பீர்கள், பிறகு அனுப்பலாம் அல்லது ரத்து செய்யலாம்
+XgramAskVoice	பதிவை அனுப்பும் முன் சரிபார்
+XgramAskVoiceSub	விரலை எடுத்தால் குரல் அல்லது வீடியோ செய்தி காத்திருக்கும்: இயக்கிப் பாருங்கள், பிறகு அனுப்புங்கள் அல்லது நீக்குங்கள்
 XgramAttachBotAdd	அட்டாச் மெனுவில் %1$s சேர்க்கவா?
 XgramAttachBotAddButton	சேர்த்துத் திற
 XgramAttachBotAddWrite	அட்டாச் மெனுவில் %1$s சேர்க்கவா? உங்களுக்குச் செய்திகள் அனுப்பவும் அதற்கு அனுமதி கிடைக்கும்.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ஆப்ஸ் ஐகான்|லாஞ்சர் ஐ�
 XgramSearchKwArchive	காப்பகம்|காப்பகப்படுத்து|ஆர்கைவ்|archive
 XgramSearchKwArchivePull	காப்பகத்தை மறை|காப்பகத்தை பின் செய்|மறைத்த காப்பகம்|கீழே இழு|காப்பக அரட்டைகள்|archive|hide archive|pull down
 XgramSearchKwArrangeMenu	மெனு, வரிசை, வரிசையை மாற்று, வரிசைப்படுத்து, நகர்த்து, இழு, மறை, விருப்பங்கள், அழுத்திப் பிடி, அட்டாச், menu, order, reorder, hide, attachment
+XgramSearchKwAskSend	உறுதிப்படுத்து, தவறுதலாக, தற்செயலாக, கேள்வி
 XgramSearchKwAutoLock	ஆட்டோ-லாக்|நேரம் கழித்து லாக்|timeout|lock after
 XgramSearchKwAutoNight	அட்டவணை|சூரிய அஸ்தமனம்|சிஸ்டம்|ஒளி சென்சார்|schedule|sunset
 XgramSearchKwAvatarShape	புரொஃபைல் ஃபோட்டோ|புரொஃபைல் படம்|அவதார்|மூலைகள்|வட்டம்|சதுரம்|குக்கீ|இதயம்|வடிவங்கள்|avatar|dp|shape

@@ -1547,7 +1547,8 @@ public class RecordAudioVideoController implements
   }
 
   public boolean finishRecording (boolean needPreview) {
-    boolean forcePreview = tdlib.getSlowModeRestrictionText(targetChatId) != null;
+    boolean forcePreview = tdlib.getSlowModeRestrictionText(targetChatId) != null ||
+      com.fahadali.xgram.XgramSettings.instance().askSendVoice(); // XGram: Check a recording before sending: it waits to be played, a locked one too
     return stopRecording(canSendRecording() ? (needPreview || forcePreview ? CLOSE_MODE_PREVIEW : (hasValidOutputTarget() && targetController.areScheduledOnly()) ? CLOSE_MODE_PREVIEW_SCHEDULE : CLOSE_MODE_SEND) : CLOSE_MODE_CANCEL, true);
   }
 

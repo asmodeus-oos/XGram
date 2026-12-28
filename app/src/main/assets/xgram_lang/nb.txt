@@ -560,6 +560,15 @@ XgramArrangeUp	Flytt opp
 XgramArticle	Artikkel
 XgramArticleHint	Skriv en lang melding: overskrifter, lister, sitater, kode, tabeller…
 XgramArticleOpen	Skriv som en artikkel
+XgramAskGifs	Spør før en GIF sendes
+XgramAskSend	Spør før sending
+XgramAskSendGif	Sende denne GIF-en?
+XgramAskSendSticker	Sende dette klistremerket?
+XgramAskSendText	Ingen klistremerker, GIF-er eller opptak sendes ved et uhell
+XgramAskStickers	Spør før et klistremerke sendes
+XgramAskSub	Du ser det først, og så sender du eller avbryter
+XgramAskVoice	Sjekk opptaket før det sendes
+XgramAskVoiceSub	Slipp knappen, så venter tale- eller videomeldingen: spill den av, og send eller slett den etterpå
 XgramAttachBotAdd	Legge til %1$s i vedleggsmenyen?
 XgramAttachBotAddButton	Legg til og åpne
 XgramAttachBotAddWrite	Legge til %1$s i vedleggsmenyen? Den får også lov til å sende deg meldinger.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	startskjermikon|appikon
 XgramSearchKwArchive	arkiv|arkiver|arkivert
 XgramSearchKwArchivePull	skjul arkiv|fest arkiv|skjult arkiv|dra ned|sveip ned|arkiverte chatter
 XgramSearchKwArrangeMenu	meny, rekkefølge, sorter, ordne, flytt, dra, skjul, valg, hold inne, langt trykk, vedlegg, binders
+XgramSearchKwAskSend	bekreft, ved et uhell, ved en feil, spørsmål
 XgramSearchKwAutoLock	tidsavbrudd|lås etter|autolås
 XgramSearchKwAutoNight	tidsplan|solnedgang|system|lyssensor
 XgramSearchKwAvatarShape	avatar|profilbilde|profilfoto|hjørner|rund|firkantet|kjeks|kløver|hjerte|former|fasong

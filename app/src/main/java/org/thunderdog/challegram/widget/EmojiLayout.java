@@ -1412,16 +1412,21 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
 
   public boolean sendSticker (View view, TGStickerObj sticker, TdApi.MessageSendOptions sendOptions) {
     if (listener != null && listener.onSendSticker(view, sticker, sendOptions)) {
-      final boolean xgramNoPack = sticker.getSticker() != null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker.getSticker()); // XGram: its pack doesn't move then
-      if (!sticker.isCustomEmoji() && !xgramNoPack && sendOptions != null && sendOptions.updateOrderOfInstalledStickerSets) {
-        ViewController<?> c = adapter.getCachedItem(1);
-        if (c != null) {
-          ((EmojiMediaListController) c).expectReorder(sticker);
-        }
-      }
+      xgramOnStickerSent(sticker, sendOptions);
       return true;
     }
     return false;
+  }
+
+  /** XGram: its own method, for a sticker that went after Ask before sending too. */
+  public void xgramOnStickerSent (TGStickerObj sticker, TdApi.MessageSendOptions sendOptions) {
+    final boolean xgramNoPack = sticker.getSticker() != null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker.getSticker()); // XGram: its pack doesn't move then
+    if (!sticker.isCustomEmoji() && !xgramNoPack && sendOptions != null && sendOptions.updateOrderOfInstalledStickerSets) {
+      ViewController<?> c = adapter.getCachedItem(1);
+      if (c != null) {
+        ((EmojiMediaListController) c).expectReorder(sticker);
+      }
+    }
   }
 
   public void onEnterCustomEmoji (TGStickerObj sticker) {

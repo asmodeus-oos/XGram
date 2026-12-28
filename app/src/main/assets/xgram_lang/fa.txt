@@ -560,6 +560,15 @@ XgramArrangeUp	انتقال به بالا
 XgramArticle	مقاله
 XgramArticleHint	پیامی طولانی بنویسید: عنوان، فهرست، نقل‌قول، کد، جدول…
 XgramArticleOpen	نوشتن به‌صورت مقاله
+XgramAskGifs	پرسیدن پیش از فرستادن گیف
+XgramAskSend	پرسیدن پیش از فرستادن
+XgramAskSendGif	این گیف فرستاده شود؟
+XgramAskSendSticker	این استیکر فرستاده شود؟
+XgramAskSendText	هیچ استیکر، گیف یا ضبطی اشتباهی فرستاده نمی‌شود
+XgramAskStickers	پرسیدن پیش از فرستادن استیکر
+XgramAskSub	اول آن را می‌بینید، بعد می‌فرستید یا لغو می‌کنید
+XgramAskVoice	بررسی ضبط پیش از فرستادن
+XgramAskVoiceSub	دکمه را رها کنید تا پیام صوتی یا ویدیویی منتظر بماند: پخشش کنید، بعد بفرستید یا حذفش کنید
 XgramAttachBotAdd	‏%1$s به منوی پیوست اضافه شود؟
 XgramAttachBotAddButton	افزودن و باز کردن
 XgramAttachBotAddWrite	‏%1$s به منوی پیوست اضافه شود؟ اجازهٔ فرستادن پیام به شما را هم خواهد داشت.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	آیکون لانچر|آیکون برنامه|لوگو
 XgramSearchKwArchive	بایگانی|بایگانی‌شده|آرشیو
 XgramSearchKwArchivePull	پنهان کردن بایگانی|سنجاق کردن بایگانی|بایگانی پنهان|آرشیو|پایین کشیدن|گفتگوهای بایگانی‌شده|چت‌های آرشیو
 XgramSearchKwArrangeMenu	منو|ترتیب|مرتب‌سازی|چیدن|جابه‌جایی|کشیدن|پنهان کردن|گزینه‌ها|نگه داشتن|پیوست|گیره کاغذ
+XgramSearchKwAskSend	تأیید، اشتباهی، ناخواسته، پرسش
 XgramSearchKwAutoLock	مهلت|قفل بعد از|قفل خودکار
 XgramSearchKwAutoNight	برنامه زمانی|غروب|سیستم|حسگر نور
 XgramSearchKwAvatarShape	آواتار|عکس نمایه|عکس پروفایل|گوشه‌ها|گرد|دایره|مربع|کلوچه|شبدر|قلب|شکل‌ها

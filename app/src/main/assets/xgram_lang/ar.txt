@@ -560,6 +560,15 @@ XgramArrangeUp	نقل للأعلى
 XgramArticle	مقال
 XgramArticleHint	كتابة رسالة طويلة: عناوين وقوائم واقتباسات وأكواد وجداول…
 XgramArticleOpen	الكتابة كمقال
+XgramAskGifs	السؤال قبل إرسال GIF
+XgramAskSend	السؤال قبل الإرسال
+XgramAskSendGif	إرسال صورة GIF هذه؟
+XgramAskSendSticker	إرسال هذا الملصق؟
+XgramAskSendText	لن يُرسل ملصق أو GIF أو تسجيل بالخطأ
+XgramAskStickers	السؤال قبل إرسال ملصق
+XgramAskSub	تراه أولًا، ثم ترسله أو تلغيه
+XgramAskVoice	مراجعة التسجيل قبل إرساله
+XgramAskVoiceSub	ارفع إصبعك وستنتظر رسالتك الصوتية أو المرئية: شغّلها، ثم أرسلها أو احذفها
 XgramAttachBotAdd	إضافة %1$s إلى قائمة الإرفاق؟
 XgramAttachBotAddButton	إضافة وفتح
 XgramAttachBotAddWrite	إضافة %1$s إلى قائمة الإرفاق؟ سيُسمح له أيضًا بإرسال رسائل إليك.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	أيقونة التطبيق|أيقونة|شعار التط�
 XgramSearchKwArchive	أرشيف|أرشفة|مؤرشفة|الأرشيف
 XgramSearchKwArchivePull	إخفاء الأرشيف|تثبيت الأرشيف|الأرشيف المخفي|سحب للأسفل|المحادثات المؤرشفة|أرشيف
 XgramSearchKwArrangeMenu	قائمة|ترتيب|إعادة ترتيب|تنظيم|نقل|سحب|إخفاء|خيارات|ضغط مطول|إرفاق|مرفقات|مشبك
+XgramSearchKwAskSend	تأكيد، بالخطأ، دون قصد، سؤال
 XgramSearchKwAutoLock	قفل تلقائي|مهلة|القفل بعد
 XgramSearchKwAutoNight	جدولة|غروب الشمس|النظام|مستشعر الضوء|تلقائي
 XgramSearchKwAvatarShape	الصورة الشخصية|صورة الملف الشخصي|زوايا|دائري|دائرة|مربع|كعكة|برسيم|قلب|أشكال|شكل الصورة

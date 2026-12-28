@@ -560,6 +560,15 @@ XgramArrangeUp	Nach oben
 XgramArticle	Artikel
 XgramArticleHint	Schreib eine lange Nachricht: Überschriften, Listen, Zitate, Code, Tabellen…
 XgramArticleOpen	Als Artikel schreiben
+XgramAskGifs	Vor dem Senden eines GIFs fragen
+XgramAskSend	Vor dem Senden fragen
+XgramAskSendGif	Dieses GIF senden?
+XgramAskSendSticker	Diesen Sticker senden?
+XgramAskSendText	Kein Sticker, GIF und keine Aufnahme geht aus Versehen raus
+XgramAskStickers	Vor dem Senden eines Stickers fragen
+XgramAskSub	Du siehst ihn zuerst und sendest ihn dann oder brichst ab
+XgramAskVoice	Aufnahme vor dem Senden prüfen
+XgramAskVoiceSub	Lass los, und deine Sprach- oder Videonachricht wartet: Spiel sie ab, dann sende oder lösche sie
 XgramAttachBotAdd	%1$s zum Anhangsmenü hinzufügen?
 XgramAttachBotAddButton	Hinzufügen und öffnen
 XgramAttachBotAddWrite	%1$s zum Anhangsmenü hinzufügen? Du erlaubst damit auch, dir Nachrichten zu senden.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	launcher-symbol|app-symbol|app-icon
 XgramSearchKwArchive	archiv|archiviert|archivieren
 XgramSearchKwArchivePull	archiv ausblenden|archiv verstecken|archiv anheften|verstecktes archiv|nach unten ziehen|nach unten wischen|archivierte chats
 XgramSearchKwArrangeMenu	menü, reihenfolge, sortieren, anordnen, verschieben, ziehen, ausblenden, optionen, gedrückt halten, anhang, büroklammer
+XgramSearchKwAskSend	bestätigen, aus Versehen, versehentlich, Frage
 XgramSearchKwAutoLock	zeitlimit|sperren nach|automatisch sperren
 XgramSearchKwAutoNight	zeitplan|sonnenuntergang|system|lichtsensor
 XgramSearchKwAvatarShape	avatar|profilbild|profilfoto|ecken|rund|eckig|quadrat|keks|kleeblatt|herz|form|formen

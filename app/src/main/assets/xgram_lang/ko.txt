@@ -560,6 +560,15 @@ XgramArrangeUp	위로 이동
 XgramArticle	긴 글
 XgramArticleHint	긴 메시지를 써 보세요: 제목, 목록, 인용, 코드, 표…
 XgramArticleOpen	긴 글로 쓰기
+XgramAskGifs	GIF를 보내기 전에 확인
+XgramAskSend	보내기 전에 확인
+XgramAskSendGif	이 GIF를 보낼까요?
+XgramAskSendSticker	이 스티커를 보낼까요?
+XgramAskSendText	스티커, GIF, 녹음이 실수로 전송되지 않습니다
+XgramAskStickers	스티커를 보내기 전에 확인
+XgramAskSub	먼저 보고 나서 보내거나 취소합니다
+XgramAskVoice	녹음을 보내기 전에 확인
+XgramAskVoiceSub	손을 떼면 음성 또는 영상 메시지가 기다립니다. 재생해 본 뒤 보내거나 삭제하세요
 XgramAttachBotAdd	첨부 메뉴에 %1$s 봇을 추가할까요?
 XgramAttachBotAddButton	추가하고 열기
 XgramAttachBotAddWrite	첨부 메뉴에 %1$s 봇을 추가할까요? 이 봇이 나에게 메시지를 보낼 수도 있게 됩니다.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	런처 아이콘|앱 아이콘
 XgramSearchKwArchive	보관|보관함|보관한 대화방|아카이브
 XgramSearchKwArchivePull	보관함 숨기기|보관함 고정|숨긴 보관함|아래로 당기기|아래로 스와이프|보관한 대화방|보관된 채팅
 XgramSearchKwArrangeMenu	메뉴, 순서, 순서 변경, 정리, 옮기기, 이동, 끌기, 숨기기, 옵션, 길게 누르기, 첨부, 클립
+XgramSearchKwAskSend	확인, 실수로, 잘못 보냄, 질문
 XgramSearchKwAutoLock	자동 잠금|잠금 시간|시간 후 잠금
 XgramSearchKwAutoNight	예약|일몰|시스템|조도 센서|자동 야간 모드
 XgramSearchKwAvatarShape	아바타|프로필 사진|프사|모서리|둥글게|원형|사각형|쿠키|클로버|하트|모양

@@ -1967,7 +1967,13 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
   @Override
   public void onInlineQueryResultPick (InlineResult<?> result) {
     if (controller != null) {
-      controller.sendInlineQueryResult(result.getQueryId(), result.getId(), true, true, Td.newSendOptions());
+      // XGram: Ask before sending, a bot's sticker or GIF
+      final Runnable send = () -> controller.sendInlineQueryResult(result.getQueryId(), result.getId(), true, true, Td.newSendOptions());
+      final TdApi.Sticker sticker = result.data() instanceof TdApi.InlineQueryResultSticker ? ((TdApi.InlineQueryResultSticker) result.data()).sticker : null;
+      final TdApi.Animation animation = result.data() instanceof TdApi.InlineQueryResultAnimation ? ((TdApi.InlineQueryResultAnimation) result.data()).animation : null;
+      if (!controller.xgramAskBeforeSending(this, sticker, animation, null, send)) {
+        send.run();
+      }
     }
   }
 
@@ -2091,10 +2097,10 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
             content = tdlib.filegen().createThumbnail(new TdApi.InputMessagePhoto(new TdApi.InputPhoto(generated, null, null, null, imageWidth, imageHeight), null, false, null, false), isSecretChat);
           }
 
-          UI.post(() -> {
-            if (controller.showRestriction(this, tdlib.getRestrictionText(chat, content))) {
-              return;
-            }
+          // XGram: Ask before sending, a sticker or GIF of the phone's keyboard
+          final boolean xgramAsks = com.fahadali.xgram.chats.XgramAskSend.asksFromKeyboard(content);
+          final android.graphics.drawable.Drawable xgramPicture = xgramAsks ? com.fahadali.xgram.chats.XgramAskSend.decode(uri) : null;
+          final Runnable xgramSend = () -> {
             if (needMenu) {
               tdlib.ui().showScheduleOptions(controller, chatId, false,
                 (sendOptions, disableMarkdown) -> {
@@ -2116,6 +2122,16 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
                 silent
               );
               tdlib.sendMessage(chatId, topicId, replyTo, sendOptions, content);
+            }
+          };
+          UI.post(() -> {
+            if (controller.showRestriction(this, tdlib.getRestrictionText(chat, content))) {
+              return;
+            }
+            if (xgramAsks && !controller.isDestroyed()) {
+              com.fahadali.xgram.chats.XgramAskSend.show(controller, content instanceof TdApi.InputMessageAnimation, xgramPicture, xgramSend);
+            } else {
+              xgramSend.run();
             }
           });
         });

@@ -25,7 +25,18 @@
   <string name="XgramUndoSendRestoredDrafts">%1$d unsent messages were saved as drafts</string>
   <string name="XgramUndoSendRestoredHint">A message you were sending wasn\'t sent. It\'s back in the message box.</string>
 
+  <!-- Ask before sending (Settings, Message box and sending): the switches, then what the sheet asks -->
+  <string name="XgramAskStickers">Ask before sending a sticker</string>
+  <string name="XgramAskGifs">Ask before sending a GIF</string>
+  <string name="XgramAskSub">You see it first, then send it or cancel</string>
+  <string name="XgramAskVoice">Check a recording before sending</string>
+  <string name="XgramAskVoiceSub">Let go, and your voice or video message waits: play it, then send it or delete it</string>
+  <string name="XgramAskSendSticker">Send this sticker?</string>
+  <string name="XgramAskSendGif">Send this GIF?</string>
+  <string name="XgramAskSend">Ask before sending</string>
+  <string name="XgramAskSendText">No sticker, GIF or recording goes by accident</string>
   <!-- Settings search -->
+  <string name="XgramSearchKwAskSend">confirm, by accident, by mistake, question</string>
   <string name="XgramSearchKwUnsend">unsend, recall, take back, undo</string>
   <string name="XgramSearchKwDelaySend">delay, cancel sending, gmail, imessage</string>
 

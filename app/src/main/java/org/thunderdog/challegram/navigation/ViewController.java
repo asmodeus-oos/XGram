@@ -2932,6 +2932,14 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     /** XGram: a message's menu: loads what its More has, which then opens in the sheet itself (MessageOptionsController). */
     public @Nullable me.vkryl.core.lambda.RunnableData<com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver> xgramMore;
 
+    /** XGram: a picture under the sheet's title (XgramAskSend): its height comes from its LayoutParams. */
+    public @Nullable View xgramPicture;
+
+    public Options xgramSetPicture (@Nullable View picture) {
+      this.xgramPicture = picture;
+      return this;
+    }
+
     public Options xgramSetSheetOnly () {
       this.xgramSheetOnly = true;
       return this;
@@ -3116,6 +3124,10 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       };
     }
     int totalHeight = shadowView.getLayoutParams().height + optionsWrap.getTextHeight() + extraBottomInsetWithoutIme;
+    if (options.xgramPicture != null) {
+      optionsWrap.xgramAddPicture(options.xgramPicture);
+      totalHeight += options.xgramPicture.getLayoutParams().height;
+    }
     int index = 0;
 
     // XGram M3E r5: an action with a Cancel tile is the M3E confirm sheet (title, info, then [Cancel] [action] at the end).

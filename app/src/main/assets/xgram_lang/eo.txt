@@ -560,6 +560,15 @@ XgramArrangeUp	Movi supren
 XgramArticle	Artikolo
 XgramArticleHint	Skribu longan mesaĝon: titolojn, listojn, citaĵojn, kodon, tabelojn…
 XgramArticleOpen	Skribi kiel artikolon
+XgramAskGifs	Demandi antaŭ ol sendi GIF
+XgramAskSend	Demandi antaŭ sendo
+XgramAskSendGif	Ĉu sendi ĉi tiun GIF?
+XgramAskSendSticker	Ĉu sendi ĉi tiun glumarkon?
+XgramAskSendText	Neniu glumarko, GIF aŭ registraĵo foriras hazarde
+XgramAskStickers	Demandi antaŭ ol sendi glumarkon
+XgramAskSub	Vi unue vidas ĝin, poste sendas aŭ nuligas
+XgramAskVoice	Kontroli registraĵon antaŭ ol sendi
+XgramAskVoiceSub	Lasu la butonon, kaj via voĉa aŭ videa mesaĝo atendas: ludu ĝin, poste sendu aŭ forigu ĝin
 XgramAttachBotAdd	Ĉu aldoni %1$s al la alkroĉa menuo?
 XgramAttachBotAddButton	Aldoni kaj malfermi
 XgramAttachBotAddWrite	Ĉu aldoni %1$s al la alkroĉa menuo? La roboto ankaŭ rajtos sendi al vi mesaĝojn.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ikono de la aplikaĵo|ikono de hejmekrano|ikono
 XgramSearchKwArchive	arkivo|arkivigitaj|arkivigi
 XgramSearchKwArchivePull	kaŝi arkivon|alpingli arkivon|kaŝita arkivo|tiri malsupren|ŝovi malsupren|arkivigitaj babilejoj
 XgramSearchKwArrangeMenu	menuo, ordo, reordigi, aranĝi, movi, treni, kaŝi, opcioj, longa premo, alkroĉi, alkroĉaĵo, paperklipo
+XgramSearchKwAskSend	konfirmi, hazarde, erare, demando
 XgramSearchKwAutoLock	tempolimo|ŝlosi post
 XgramSearchKwAutoNight	horaro|sunsubiro|sistemo|lumsensilo
 XgramSearchKwAvatarShape	profilbildo|avataro|profila foto|formo|formoj|anguloj|ronda|cirklo|kvadrato|kekso|trifolio|koro|avatar

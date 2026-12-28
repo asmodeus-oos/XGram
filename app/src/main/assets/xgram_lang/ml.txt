@@ -560,6 +560,15 @@ XgramArrangeUp	മുകളിലേക്ക് നീക്കുക
 XgramArticle	ലേഖനം
 XgramArticleHint	നീണ്ട മെസേജ് എഴുതൂ: തലക്കെട്ടുകൾ, ലിസ്റ്റുകൾ, ക്വോട്ടുകൾ, കോഡ്, ടേബിളുകൾ…
 XgramArticleOpen	ലേഖനമായി എഴുതുക
+XgramAskGifs	GIF അയയ്ക്കുന്നതിന് മുമ്പ് ചോദിക്കുക
+XgramAskSend	അയയ്ക്കുന്നതിന് മുമ്പ് ചോദിക്കുക
+XgramAskSendGif	ഈ GIF അയയ്ക്കണോ?
+XgramAskSendSticker	ഈ സ്റ്റിക്കർ അയയ്ക്കണോ?
+XgramAskSendText	സ്റ്റിക്കറോ GIF-ഓ റെക്കോർഡിംഗോ അബദ്ധത്തിൽ പോകില്ല
+XgramAskStickers	സ്റ്റിക്കർ അയയ്ക്കുന്നതിന് മുമ്പ് ചോദിക്കുക
+XgramAskSub	ആദ്യം അത് കാണാം, പിന്നെ അയയ്ക്കാം അല്ലെങ്കിൽ റദ്ദാക്കാം
+XgramAskVoice	റെക്കോർഡിംഗ് അയയ്ക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക
+XgramAskVoiceSub	വിരൽ എടുത്താൽ വോയ്‌സ് അല്ലെങ്കിൽ വീഡിയോ സന്ദേശം കാത്തിരിക്കും: കേട്ടുനോക്കി അയയ്ക്കുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക
 XgramAttachBotAdd	%1$s അറ്റാച്ച് മെനുവിൽ ചേർക്കണോ?
 XgramAttachBotAddButton	ചേർത്ത് തുറക്കുക
 XgramAttachBotAddWrite	%1$s അറ്റാച്ച് മെനുവിൽ ചേർക്കണോ? നിങ്ങൾക്ക് മെസേജുകൾ അയയ്ക്കാനും അതിനെ അനുവദിക്കും.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ആപ്പ് ഐക്കൺ|ലോഞ്ചർ ഐക�
 XgramSearchKwArchive	ആർക്കൈവ്|ആർക്കൈവ് ചെയ്തവ|archive|archived
 XgramSearchKwArchivePull	ആർക്കൈവ് മറയ്ക്കുക|ആർക്കൈവ് പിൻ|മറച്ച ആർക്കൈവ്|താഴേക്ക് വലിക്കുക|താഴേക്ക് സ്വൈപ്പ്|ആർക്കൈവ് ചെയ്ത ചാറ്റുകൾ|archive|hide archive|pin archive
 XgramSearchKwArrangeMenu	മെനു, ക്രമം, ക്രമീകരിക്കുക, നീക്കുക, വലിക്കുക, മറയ്ക്കുക, ഓപ്ഷനുകൾ, അമർത്തിപ്പിടിക്കുക, അറ്റാച്ച്, menu, order, arrange, hide, attach
+XgramSearchKwAskSend	സ്ഥിരീകരിക്കുക, അബദ്ധത്തിൽ, തെറ്റി, ചോദ്യം
 XgramSearchKwAutoLock	ഓട്ടോ ലോക്ക്|ടൈംഔട്ട്|ലോക്ക് സമയം|timeout|lock after|auto-lock
 XgramSearchKwAutoNight	ഷെഡ്യൂൾ|സൂര്യാസ്തമയം|സിസ്റ്റം|ലൈറ്റ് സെൻസർ|schedule|sunset|light sensor
 XgramSearchKwAvatarShape	പ്രൊഫൈൽ ഫോട്ടോ|പ്രൊഫൈൽ പിക്ചർ|ഡിപി|അവതാർ|കോണുകൾ|വട്ടം|ചതുരം|കുക്കി|ക്ലോവർ|ഹാർട്ട്|രൂപം|avatar|dp|shape

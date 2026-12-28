@@ -112,6 +112,7 @@ object XgramFeatureList {
     Group("write", R.drawable.baseline_edit_24, R.string.XgramAllWrite, XgramShapes.COOKIE_4, listOf(
       Feature(R.drawable.baseline_keyboard_24, R.string.XgramAllWrite1, R.string.XgramAllWrite1Text, "@QUICK_RESULTS"),
       Feature(R.drawable.baseline_undo_24, R.string.XgramAllWrite2, R.string.XgramAllWrite2Text, "UndoSend"),
+      Feature(R.drawable.deproko_baseline_stickers_24, R.string.XgramAskSend, R.string.XgramAskSendText, "AskSendStickers"),
       Feature(R.drawable.baseline_schedule_24, R.string.XgramAllWrite3, R.string.XgramAllWrite3Text),
       Feature(R.drawable.baseline_repeat_24, R.string.XgramAllWrite4, R.string.XgramAllWrite4Text),
       Feature(R.drawable.baseline_auto_awesome_24, R.string.XgramAllWrite5, R.string.XgramAllWrite5Text, "AiTools"),

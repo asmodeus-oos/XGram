@@ -560,6 +560,15 @@ XgramArrangeUp	Posunout nahoru
 XgramArticle	Článek
 XgramArticleHint	Napište dlouhou zprávu: nadpisy, seznamy, citace, kód, tabulky…
 XgramArticleOpen	Napsat jako článek
+XgramAskGifs	Ptát se před odesláním GIFu
+XgramAskSend	Ptát se před odesláním
+XgramAskSendGif	Odeslat tento GIF?
+XgramAskSendSticker	Odeslat tuto nálepku?
+XgramAskSendText	Žádná nálepka, GIF ani nahrávka neodejde omylem
+XgramAskStickers	Ptát se před odesláním nálepky
+XgramAskSub	Nejdřív ji uvidíte, pak ji odešlete nebo zrušíte
+XgramAskVoice	Zkontrolovat nahrávku před odesláním
+XgramAskVoiceSub	Pusťte tlačítko a hlasová nebo videozpráva počká: přehrajte si ji, pak ji odešlete nebo smažte
 XgramAttachBotAdd	Přidat %1$s do nabídky příloh?
 XgramAttachBotAddButton	Přidat a otevřít
 XgramAttachBotAddWrite	Přidat %1$s do nabídky příloh? Bude vám také moci posílat zprávy.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ikona launcheru|ikona aplikace
 XgramSearchKwArchive	archiv|archivované
 XgramSearchKwArchivePull	skrýt archiv|připnout archiv|skrytý archiv|potáhnout dolů|archivované chaty
 XgramSearchKwArrangeMenu	nabídka, menu, pořadí, přeuspořádat, uspořádat, přesunout, přetáhnout, skrýt, možnosti, podržet, příloha, sponka
+XgramSearchKwAskSend	potvrdit, omylem, nechtěně, dotaz
 XgramSearchKwAutoLock	časový limit|zamknout po
 XgramSearchKwAutoNight	rozvrh|západ slunce|systém|senzor světla
 XgramSearchKwAvatarShape	avatar|profilová fotka|profilový obrázek|rohy|kulatý|hranatý|sušenka|čtyřlístek|srdce|tvary

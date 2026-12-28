@@ -560,6 +560,15 @@ XgramArrangeUp	Pomakni gore
 XgramArticle	Članak
 XgramArticleHint	Napišite dugu poruku: naslovi, popisi, citati, kod, tablice…
 XgramArticleOpen	Napiši kao članak
+XgramAskGifs	Pitaj prije slanja GIF-a
+XgramAskSend	Pitaj prije slanja
+XgramAskSendGif	Poslati ovaj GIF?
+XgramAskSendSticker	Poslati ovu naljepnicu?
+XgramAskSendText	Nijedna naljepnica, GIF ni snimka ne odlaze slučajno
+XgramAskStickers	Pitaj prije slanja naljepnice
+XgramAskSub	Najprije je vidite, a zatim pošaljete ili odustanete
+XgramAskVoice	Provjeri snimku prije slanja
+XgramAskVoiceSub	Pustite gumb i glasovna ili videoporuka čeka: poslušajte je, a zatim pošaljite ili izbrišite
 XgramAttachBotAdd	Dodati %1$s u izbornik privitaka?
 XgramAttachBotAddButton	Dodaj i otvori
 XgramAttachBotAddWrite	Dodati %1$s u izbornik privitaka? Moći će vam i slati poruke.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ikona pokretača|ikona aplikacije
 XgramSearchKwArchive	arhiva|arhivirano
 XgramSearchKwArchivePull	sakrij arhivu|prikvači arhivu|skrivena arhiva|povuci dolje|arhivirani razgovori|arhiva
 XgramSearchKwArrangeMenu	izbornik, redoslijed, preuredi, rasporedi, premjesti, povuci, sakrij, opcije, dugi pritisak, privitak, spajalica
+XgramSearchKwAskSend	potvrda, slučajno, greškom, pitanje
 XgramSearchKwAutoLock	istek vremena|zaključaj nakon
 XgramSearchKwAutoNight	raspored|zalazak sunca|sustav|senzor svjetla
 XgramSearchKwAvatarShape	avatar|fotografija profila|profilna slika|kutovi|okruglo|kvadrat|keks|djetelina|srce|oblici

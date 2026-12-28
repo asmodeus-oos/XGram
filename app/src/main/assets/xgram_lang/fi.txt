@@ -560,6 +560,15 @@ XgramArrangeUp	Siirrä ylös
 XgramArticle	Artikkeli
 XgramArticleHint	Kirjoita pitkä viesti: otsikoita, luetteloita, lainauksia, koodia, taulukoita…
 XgramArticleOpen	Kirjoita artikkelina
+XgramAskGifs	Kysy ennen GIFin lähettämistä
+XgramAskSend	Kysy ennen lähettämistä
+XgramAskSendGif	Lähetetäänkö tämä GIF?
+XgramAskSendSticker	Lähetetäänkö tämä tarra?
+XgramAskSendText	Tarra, GIF tai tallenne ei lähde vahingossa
+XgramAskStickers	Kysy ennen tarran lähettämistä
+XgramAskSub	Näet sen ensin, sitten lähetät tai perut
+XgramAskVoice	Tarkista tallenne ennen lähettämistä
+XgramAskVoiceSub	Päästä irti, niin ääni- tai videoviestisi odottaa: toista se ja lähetä tai poista se sitten
 XgramAttachBotAdd	Lisätäänkö %1$s liitevalikkoon?
 XgramAttachBotAddButton	Lisää ja avaa
 XgramAttachBotAddWrite	Lisätäänkö %1$s liitevalikkoon? Se saa myös luvan lähettää sinulle viestejä.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	aloitusnäytön kuvake|sovelluskuvake
 XgramSearchKwArchive	arkisto|arkistoitu|arkistoi
 XgramSearchKwArchivePull	piilota arkisto|kiinnitä arkisto|piilotettu arkisto|vedä alas|pyyhkäise alas|arkistoidut keskustelut
 XgramSearchKwArrangeMenu	valikko, järjestys, järjestä, siirrä, vedä, piilota, kohdat, pidä painettuna, pitkä painallus, liite, klemmari
+XgramSearchKwAskSend	vahvista, vahingossa, epähuomiossa, kysymys
 XgramSearchKwAutoLock	aikakatkaisu|lukitse jälkeen|automaattinen lukitus
 XgramSearchKwAutoNight	aikataulu|auringonlasku|järjestelmä|valoanturi
 XgramSearchKwAvatarShape	profiilikuva|avatar|kuva|kulmat|pyöreä|neliö|keksi|apila|sydän|muodot|muoto

@@ -752,7 +752,10 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
     if (actionId == R.id.btn_deleteGif) {
       removeGif((TdApi.Animation) arg);
     } else if (actionId == R.id.btn_send) {
-      sendGif(context.getSourceView(), (TdApi.Animation) arg);
+      com.fahadali.xgram.chats.XgramAskSend.withoutAsking(() -> { // XGram: Send in its preview, nothing to ask
+        sendGif(context.getSourceView(), (TdApi.Animation) arg);
+        return true;
+      });
     } else if (actionId == R.id.btn_xgramGifSticker) {
       xgramGifAsSticker((TdApi.Animation) arg);
     }

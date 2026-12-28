@@ -560,6 +560,15 @@ XgramArrangeUp	Mută în sus
 XgramArticle	Articol
 XgramArticleHint	Scrie un mesaj lung: titluri, liste, citate, cod, tabele…
 XgramArticleOpen	Scrie ca articol
+XgramAskGifs	Întreabă înainte de a trimite un GIF
+XgramAskSend	Întreabă înainte de trimitere
+XgramAskSendGif	Trimiți acest GIF?
+XgramAskSendSticker	Trimiți acest sticker?
+XgramAskSendText	Niciun sticker, GIF sau nicio înregistrare nu pleacă din greșeală
+XgramAskStickers	Întreabă înainte de a trimite un sticker
+XgramAskSub	Îl vezi mai întâi, apoi îl trimiți sau anulezi
+XgramAskVoice	Verifică înregistrarea înainte de trimitere
+XgramAskVoiceSub	Ridică degetul și mesajul vocal sau video așteaptă: redă-l, apoi trimite-l sau șterge-l
 XgramAttachBotAdd	Adaugi %1$s în meniul de atașare?
 XgramAttachBotAddButton	Adaugă și deschide
 XgramAttachBotAddWrite	Adaugi %1$s în meniul de atașare? Va putea și să-ți trimită mesaje.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	pictogramă lansator|pictograma aplicației|iconița aplica
 XgramSearchKwArchive	arhivă|arhivate
 XgramSearchKwArchivePull	ascunde arhiva|fixează arhiva|arhivă ascunsă|trage în jos|glisează în jos|conversații arhivate
 XgramSearchKwArrangeMenu	meniu, ordine, reordonează, aranjează, rearanjează, mută, trage, ascunde, opțiuni, ține apăsat, apăsare lungă, atașament, agrafă
+XgramSearchKwAskSend	confirmare, din greșeală, accidental, întrebare
 XgramSearchKwAutoLock	blocare automată|blochează după|expirare
 XgramSearchKwAutoNight	program|apus|sistem|senzor de lumină
 XgramSearchKwAvatarShape	avatar|fotografie de profil|poză de profil|colțuri|rotund|pătrat|biscuite|trifoi|inimă|forme

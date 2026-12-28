@@ -560,6 +560,15 @@ XgramArrangeUp	Перамясціць вышэй
 XgramArticle	Артыкул
 XgramArticleHint	Напішыце доўгае паведамленне: загалоўкі, спісы, цытаты, код, табліцы…
 XgramArticleOpen	Напісаць як артыкул
+XgramAskGifs	Пытацца перад адпраўкай GIF
+XgramAskSend	Пытацца перад адпраўкай
+XgramAskSendGif	Адправіць гэты GIF?
+XgramAskSendSticker	Адправіць гэты стыкер?
+XgramAskSendText	Стыкер, GIF або запіс не адправіцца выпадкова
+XgramAskStickers	Пытацца перад адпраўкай стыкера
+XgramAskSub	Спачатку вы бачыце яго, потым адпраўляеце або скасоўваеце
+XgramAskVoice	Правяраць запіс перад адпраўкай
+XgramAskVoiceSub	Адпусціце кнопку, і галасавое або відэапаведамленне пачакае: праслухайце яго, потым адпраўце або выдаліце
 XgramAttachBotAdd	Дадаць «%1$s» у меню далучэнняў?
 XgramAttachBotAddButton	Дадаць і адкрыць
 XgramAttachBotAddWrite	Дадаць «%1$s» у меню далучэнняў? Бот таксама зможа пісаць вам паведамленні.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	значок праграмы|іконка праграмы
 XgramSearchKwArchive	архіў|архіваваныя
 XgramSearchKwArchivePull	схаваць архіў|замацаваць архіў|схаваны архіў|пацягнуць уніз|свайп уніз|архіваваныя чаты|архіў
 XgramSearchKwArrangeMenu	меню, парадак, змяніць парадак, наладзіць, перамясціць, перацягнуць, схаваць, пункты, утрымліваць, доўгае націсканне, далучэнне, сашчэпка
+XgramSearchKwAskSend	пацвярджэнне, выпадкова, памылкова, пытанне
 XgramSearchKwAutoLock	час чакання|заблакіраваць праз
 XgramSearchKwAutoNight	расклад|захад сонца|сістэма|датчык святла
 XgramSearchKwAvatarShape	аватар|фота профілю|вуглы|круглы|круг|квадрат|пячэнька|канюшына|сэрца|фігуры|форма

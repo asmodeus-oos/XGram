@@ -560,6 +560,15 @@ XgramArrangeUp	Alih ke atas
 XgramArticle	Artikel
 XgramArticleHint	Tulis mesej panjang: tajuk, senarai, petikan, kod, jadual…
 XgramArticleOpen	Tulis sebagai artikel
+XgramAskGifs	Tanya sebelum menghantar GIF
+XgramAskSend	Tanya sebelum menghantar
+XgramAskSendGif	Hantar GIF ini?
+XgramAskSendSticker	Hantar pelekat ini?
+XgramAskSendText	Tiada pelekat, GIF atau rakaman dihantar secara tidak sengaja
+XgramAskStickers	Tanya sebelum menghantar pelekat
+XgramAskSub	Anda melihatnya dahulu, kemudian hantar atau batalkan
+XgramAskVoice	Semak rakaman sebelum menghantar
+XgramAskVoiceSub	Lepaskan butang, dan mesej suara atau video anda menunggu: mainkan, kemudian hantar atau padamkan
 XgramAttachBotAdd	Tambah %1$s ke menu lampiran?
 XgramAttachBotAddButton	Tambah dan buka
 XgramAttachBotAddWrite	Tambah %1$s ke menu lampiran? Ia juga akan dibenarkan menghantar mesej kepada anda.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	ikon pelancar|ikon aplikasi
 XgramSearchKwArchive	arkib|diarkibkan|archive
 XgramSearchKwArchivePull	sembunyikan arkib|semat arkib|arkib tersembunyi|tarik ke bawah|leret ke bawah|sembang diarkibkan|archive
 XgramSearchKwArrangeMenu	menu, susunan, susun, susun semula, alih, seret, sembunyikan, pilihan, tahan, tekan lama, lampiran, klip kertas
+XgramSearchKwAskSend	sahkan, tidak sengaja, tersilap, soalan
 XgramSearchKwAutoLock	tamat masa|kunci selepas
 XgramSearchKwAutoNight	jadual|matahari terbenam|sistem|penderia cahaya
 XgramSearchKwAvatarShape	avatar|foto profil|gambar profil|penjuru|bulat|segi empat|biskut|semanggi|hati|bentuk

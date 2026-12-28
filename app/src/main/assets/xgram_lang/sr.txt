@@ -560,6 +560,15 @@ XgramArrangeUp	Помери нагоре
 XgramArticle	Чланак
 XgramArticleHint	Напишите дугу поруку: наслови, листе, цитати, кôд, табеле…
 XgramArticleOpen	Напиши као чланак
+XgramAskGifs	Питај пре слања GIF-а
+XgramAskSend	Питај пре слања
+XgramAskSendGif	Послати овај GIF?
+XgramAskSendSticker	Послати ову налепницу?
+XgramAskSendText	Ниједна налепница, GIF ни снимак не одлазе случајно
+XgramAskStickers	Питај пре слања налепнице
+XgramAskSub	Прво је видите, па је пошаљете или одустанете
+XgramAskVoice	Провери снимак пре слања
+XgramAskVoiceSub	Пустите дугме и гласовна или видео порука чека: пустите је, па је пошаљите или избришите
 XgramAttachBotAdd	Додати %1$s у мени за прилоге?
 XgramAttachBotAddButton	Додај и отвори
 XgramAttachBotAddWrite	Додати %1$s у мени за прилоге? Моћи ће и да вам шаље поруке.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	иконица апликације|иконица|ikonica 
 XgramSearchKwArchive	архива|архивирано|arhiva|arhivirano
 XgramSearchKwArchivePull	сакриј архиву|закачи архиву|скривена архива|повуци надоле|архивирана ћаскања|архива|arhiva|sakrij arhivu|arhivirana caskanja
 XgramSearchKwArrangeMenu	мени|редослед|промени редослед|распореди|премести|превуци|сакриј|опције|дуг притисак|прилог|спајалица|meni|redosled|rasporedi|sakrij
+XgramSearchKwAskSend	потврда, случајно, грешком, питање
 XgramSearchKwAutoLock	време до закључавања|закључај после|zakljucaj posle|automatsko zakljucavanje
 XgramSearchKwAutoNight	распоред|залазак сунца|систем|сензор светла|raspored|zalazak sunca|senzor svetla
 XgramSearchKwAvatarShape	аватар|слика профила|профилна слика|облик аватара|углови|округло|квадратно|кекс|детелина|срце|облици|avatar|slika profila|oblik

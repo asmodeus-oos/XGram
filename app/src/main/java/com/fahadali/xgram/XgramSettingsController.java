@@ -869,6 +869,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.silentVideosAsGifs(), isUpdate);
         } else if (id == R.id.btn_xgramStayOnSend) {
           view.getToggler().setRadioEnabled(settings.stayOnSend(), isUpdate);
+        } else if (id == R.id.btn_xgramAskSendStickers) {
+          view.getToggler().setRadioEnabled(settings.askSendStickers(), isUpdate);
+        } else if (id == R.id.btn_xgramAskSendGifs) {
+          view.getToggler().setRadioEnabled(settings.askSendGifs(), isUpdate);
+        } else if (id == R.id.btn_xgramAskSendVoice) {
+          view.getToggler().setRadioEnabled(settings.askSendVoice(), isUpdate);
         } else if (id == R.id.btn_xgramFloatingBox) {
           view.getToggler().setRadioEnabled(settings.floatingBox(), isUpdate);
         } else if (id == R.id.btn_xgramTapToRecord) {
@@ -1435,6 +1441,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       tgxToggle(R.id.btn_mosaic, R.string.RememberAlbumSetting), // Telegram X's (it was on Media, links and camera)
       toggle(R.id.btn_xgramNoLinkPreviews, R.string.XgramNoLinkPreviews, R.string.XgramNoLinkPreviewsSub),
       toggle(R.id.btn_xgramStayOnSend, R.string.XgramStayOnSend, R.string.XgramStayOnSendSub)
+    );
+
+    // Ask before sending: no header, each row says it
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items,
+      toggle(R.id.btn_xgramAskSendStickers, R.string.XgramAskStickers, R.string.XgramAskSub),
+      toggle(R.id.btn_xgramAskSendGifs, R.string.XgramAskGifs, R.string.XgramAskSub),
+      toggle(R.id.btn_xgramAskSendVoice, R.string.XgramAskVoice, R.string.XgramAskVoiceSub)
     );
 
     // No header: the first row is called Undo send
@@ -2674,6 +2688,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setSilentVideosAsGifs(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramStayOnSend) {
       settings.setStayOnSend(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramAskSendStickers) {
+      settings.setAskSendStickers(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramAskSendGifs) {
+      settings.setAskSendGifs(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramAskSendVoice) {
+      settings.setAskSendVoice(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramFloatingBox) {
       settings.setFloatingBox(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTapToRecord) {

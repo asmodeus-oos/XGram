@@ -560,6 +560,15 @@ XgramArrangeUp	Yukarı taşı
 XgramArticle	Makale
 XgramArticleHint	Uzun bir mesaj yazın: başlıklar, listeler, alıntılar, kod, tablolar…
 XgramArticleOpen	Makale olarak yaz
+XgramAskGifs	GIF göndermeden önce sor
+XgramAskSend	Göndermeden önce sor
+XgramAskSendGif	Bu GIF gönderilsin mi?
+XgramAskSendSticker	Bu çıkartma gönderilsin mi?
+XgramAskSendText	Hiçbir çıkartma, GIF veya kayıt yanlışlıkla gitmez
+XgramAskStickers	Çıkartma göndermeden önce sor
+XgramAskSub	Önce görürsünüz, sonra gönderir veya vazgeçersiniz
+XgramAskVoice	Kaydı göndermeden önce kontrol et
+XgramAskVoiceSub	Parmağınızı kaldırın, sesli veya görüntülü mesajınız beklesin: oynatın, sonra gönderin veya silin
 XgramAttachBotAdd	%1$s ek menüsüne eklensin mi?
 XgramAttachBotAddButton	Ekle ve aç
 XgramAttachBotAddWrite	%1$s ek menüsüne eklensin mi? Size mesaj göndermesine de izin verilir.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	başlatıcı simgesi|uygulama simgesi|ikon
 XgramSearchKwArchive	arşiv|arşivlenen
 XgramSearchKwArchivePull	arşivi gizle|arşivi sabitle|gizli arşiv|aşağı çek|aşağı kaydır|arşivlenen sohbetler
 XgramSearchKwArrangeMenu	menü, sıra, sıralama, düzenle, yeniden düzenle, taşı, sürükle, gizle, seçenekler, basılı tut, uzun basma, ek, ataş
+XgramSearchKwAskSend	onay, yanlışlıkla, kazara, soru
 XgramSearchKwAutoLock	zaman aşımı|otomatik kilit|kilitlenme süresi
 XgramSearchKwAutoNight	program|zamanlama|gün batımı|sistem|ışık sensörü
 XgramSearchKwAvatarShape	avatar|profil fotoğrafı|profil resmi|köşeler|yuvarlak|kare|kurabiye|yonca|kalp|şekiller

@@ -13635,7 +13635,23 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public boolean onSendSticker (View view, TGStickerObj sticker, TdApi.MessageSendOptions sendOptions) {
+    return xgramSendSticker(view, sticker, sendOptions, () -> {
+      if (emojiLayout != null) {
+        emojiLayout.xgramOnStickerSent(sticker, sendOptions);
+      }
+    });
+  }
+
+  /** XGram: true when it went at once. With Ask before sending it is false, and {@code onSentLater} runs once it went. */
+  public boolean xgramSendSticker (View view, TGStickerObj sticker, TdApi.MessageSendOptions sendOptions, Runnable onSentLater) {
     if (lastJunkTime == 0l || SystemClock.uptimeMillis() - lastJunkTime >= JUNK_MINIMUM_DELAY) {
+      if (xgramAskBeforeSending(view, sticker.getSticker(), null, sendOptions, () -> {
+        if (onSendSticker(view, sticker, sendOptions)) {
+          onSentLater.run();
+        }
+      })) {
+        return false;
+      }
       if (sendSticker(view, sticker.getSticker(), sticker.getFoundByEmoji(), true, sendOptions)) {
         lastJunkTime = SystemClock.uptimeMillis();
         return true;
@@ -13646,7 +13662,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public boolean onSendGIF (View view, TdApi.Animation animation) {
+    return xgramSendGif(view, animation, () -> { });
+  }
+
+  /** XGram: as {@link #xgramSendSticker}, a GIF. */
+  private boolean xgramSendGif (View view, TdApi.Animation animation, Runnable onSentLater) {
     if (lastJunkTime == 0l || SystemClock.uptimeMillis() - lastJunkTime >= JUNK_MINIMUM_DELAY) {
+      if (xgramAskBeforeSending(view, null, animation, null, () -> {
+        if (onSendGIF(view, animation)) {
+          onSentLater.run();
+        }
+      })) {
+        return false;
+      }
       if (sendAnimation(view, animation, true)) {
         lastJunkTime = SystemClock.uptimeMillis();
         return true;
@@ -13692,14 +13720,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramMediaSearch = new com.fahadali.xgram.chats.XgramMediaSearch(context(), tdlib, gifs, new com.fahadali.xgram.chats.XgramMediaSearch.Host() {
       @Override
       public void onStickerPicked (View view, TGStickerObj sticker) {
-        if (onSendSticker(view, sticker, Td.newSendOptions())) {
+        if (xgramSendSticker(view, sticker, Td.newSendOptions(), () -> xgramCloseMediaSearch(false))) {
           xgramCloseMediaSearch(false);
         }
       }
 
       @Override
       public void onGifPicked (View view, TdApi.Animation animation) {
-        if (onSendGIF(view, animation)) {
+        if (xgramSendGif(view, animation, () -> xgramCloseMediaSearch(false))) {
           xgramCloseMediaSearch(false);
         }
       }
@@ -14223,6 +14251,40 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private boolean sendContent (View view, int rightId, int defaultRes, int specificRes, int specificUntilRes, boolean canReply, TdApi.MessageSendOptions sendOptions, Future<TdApi.InputMessageContent> content) {
     return sendContent(view, rightId, defaultRes, specificRes, specificUntilRes, canReply ? this::obtainReplyTo : null, sendOptions, content);
+  }
+
+  /**
+   * XGram: Ask before sending (Message box and sending): shows the sticker or the GIF with Cancel and Send. True when
+   * nothing is to be sent now: it asked, and {@code send} runs after Send, or it said why nothing can be sent here.
+   */
+  public boolean xgramAskBeforeSending (View view, @Nullable TdApi.Sticker sticker, @Nullable TdApi.Animation animation, @Nullable TdApi.MessageSendOptions sendOptions, Runnable send) {
+    final boolean isSticker = com.fahadali.xgram.chats.XgramAskSend.asks(sticker);
+    if (!isSticker && !com.fahadali.xgram.chats.XgramAskSend.asks(animation)) {
+      return false;
+    }
+    if (isSticker && Td.isPremium(sticker) && tdlib.ui().showPremiumAlert(this, view, TdlibUi.PremiumFeature.STICKER)) {
+      return true;
+    }
+    if (showSlowModeRestriction(view, sendOptions) || (isSticker ?
+      showRestriction(view, RightId.SEND_OTHER_MESSAGES, R.string.ChatDisabledStickers, R.string.ChatRestrictedStickers, R.string.ChatRestrictedStickersUntil) :
+      showRestriction(view, RightId.SEND_OTHER_MESSAGES, R.string.ChatDisabledGifs, R.string.ChatRestrictedGifs, R.string.ChatRestrictedGifsUntil))) {
+      return true;
+    }
+    final long chatId = getChatId();
+    final Runnable confirmed = () -> {
+      if (!isDestroyed() && getChatId() == chatId) {
+        com.fahadali.xgram.chats.XgramAskSend.withoutAsking(() -> {
+          send.run();
+          return true;
+        });
+      }
+    };
+    if (isSticker) {
+      com.fahadali.xgram.chats.XgramAskSend.show(this, sticker, confirmed);
+    } else {
+      com.fahadali.xgram.chats.XgramAskSend.show(this, animation, confirmed);
+    }
+    return true;
   }
 
   private boolean showGifRestriction (View view) {
@@ -19744,6 +19806,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       if (showGifRestriction(view))
         return false;
+      if (xgramAskBeforeSending(view, sticker.getSticker(), null, initialSendOptions, () -> {
+        if (onSendStickerSuggestion(view, sticker, initialSendOptions)) {
+          hideEmojiAndStickerSuggestionsFinally();
+        }
+      })) {
+        return false; // XGram: the suggestions stay until it went
+      }
       final boolean xgramNoPack = sticker.getSticker() != null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker.getSticker()); // XGram: read now, a date may be picked first
       pickDateOrProceed(initialSendOptions, (modifiedSendOptions, disableMarkdown) -> {
         final Runnable send = () -> {

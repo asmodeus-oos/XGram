@@ -134,6 +134,20 @@ fun MessageBoxPage() {
       }
     }
 
+    // Ask before sending: no header, each row says it
+    group {
+      switch(R.id.btn_xgramAskSendStickers, s(R.string.XgramAskStickers), s(R.string.XgramAskSub), checked = settings.askSendStickers()) {
+        settings.setAskSendStickers(it)
+      }
+      switch(R.id.btn_xgramAskSendGifs, s(R.string.XgramAskGifs), s(R.string.XgramAskSub), checked = settings.askSendGifs()) {
+        settings.setAskSendGifs(it)
+      }
+      // No question: letting go opens the preview a recording can have (RecordAudioVideoController.finishRecording)
+      switch(R.id.btn_xgramAskSendVoice, s(R.string.XgramAskVoice), s(R.string.XgramAskVoiceSub), checked = settings.askSendVoice()) {
+        settings.setAskSendVoice(it)
+      }
+    }
+
     // No header: the first row is called Undo send
     group {
       // Undo send: how long a message waits; voice and video messages only wait while it is on.

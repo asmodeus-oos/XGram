@@ -305,7 +305,7 @@ public class StickerSetWrap extends FrameLayoutFix implements StickersListContro
           ((MessagesController) c).onEnterCustomEmoji(sticker);
           popupLayout.hideWindow(true);
           return true;
-        } else if (((MessagesController) c).onSendSticker(view, sticker, sendOptions)) {
+        } else if (((MessagesController) c).xgramSendSticker(view, sticker, sendOptions, () -> popupLayout.hideWindow(true))) { // XGram: or later, after Ask before sending
           popupLayout.hideWindow(true);
           return true;
         }

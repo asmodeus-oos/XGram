@@ -560,6 +560,15 @@ XgramArrangeUp	Chuyển lên
 XgramArticle	Bài viết
 XgramArticleHint	Viết một tin nhắn dài: tiêu đề, danh sách, trích dẫn, mã, bảng…
 XgramArticleOpen	Viết thành bài viết
+XgramAskGifs	Hỏi trước khi gửi GIF
+XgramAskSend	Hỏi trước khi gửi
+XgramAskSendGif	Gửi GIF này?
+XgramAskSendSticker	Gửi nhãn dán này?
+XgramAskSendText	Không nhãn dán, GIF hay bản ghi nào bị gửi nhầm
+XgramAskStickers	Hỏi trước khi gửi nhãn dán
+XgramAskSub	Bạn xem trước, rồi gửi hoặc hủy
+XgramAskVoice	Kiểm tra bản ghi trước khi gửi
+XgramAskVoiceSub	Thả nút ra, tin nhắn thoại hoặc video của bạn sẽ chờ: phát thử, rồi gửi hoặc xóa
 XgramAttachBotAdd	Thêm %1$s vào menu đính kèm?
 XgramAttachBotAddButton	Thêm và mở
 XgramAttachBotAddWrite	Thêm %1$s vào menu đính kèm? Bot cũng sẽ được phép gửi tin nhắn cho bạn.
@@ -3853,6 +3862,7 @@ XgramSearchKwAppIcon	biểu tượng ứng dụng|biểu tượng màn hình ch�
 XgramSearchKwArchive	lưu trữ|đã lưu trữ
 XgramSearchKwArchivePull	ẩn lưu trữ|ghim lưu trữ|kéo xuống|vuốt xuống|chat đã lưu trữ|archive
 XgramSearchKwArrangeMenu	menu, thứ tự, sắp xếp, di chuyển, kéo, ẩn, tùy chọn, nhấn giữ, đính kèm, kẹp giấy
+XgramSearchKwAskSend	xác nhận, gửi nhầm, vô tình, câu hỏi
 XgramSearchKwAutoLock	thời gian chờ|khóa sau
 XgramSearchKwAutoNight	lịch|mặt trời lặn|hệ thống|cảm biến ánh sáng
 XgramSearchKwAvatarShape	ảnh đại diện|avatar|ảnh hồ sơ|hình dạng|bo góc|tròn|vuông|bánh quy|cỏ bốn lá|trái tim
