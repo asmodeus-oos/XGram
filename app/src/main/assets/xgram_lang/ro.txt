@@ -4333,6 +4333,15 @@ XgramStyleSizes	Dimensiuni
 XgramStyleStickers	Stickere
 XgramStyleText	Text
 XgramStyleTime	Oră
+XgramSubtitles	Subtitrări
+XgramSubtitlesAdd	Adaugă subtitrări
+XgramSubtitlesEarlier	Cu 0,5 secunde mai devreme
+XgramSubtitlesLater	Cu 0,5 secunde mai târziu
+XgramSubtitlesNone	XGram nu a găsit subtitrări în %1$s. Citește fișiere SRT, VTT, ASS și SSA.
+XgramSubtitlesOther	Alege alt fișier
+XgramSubtitlesRemove	Elimină subtitrările
+XgramSubtitlesShift	Subtitrări: %1$s s
+XgramSubtitlesText	Adaugă un fișier de subtitrări la un videoclip: ⋮ deasupra, Adaugă subtitrări
 XgramSuggestedApprove	Aprobă postarea
 XgramSuggestedApproveConfirm	Publici în canal această postare sugerată?
 XgramSuggestedApproved	Postare aprobată

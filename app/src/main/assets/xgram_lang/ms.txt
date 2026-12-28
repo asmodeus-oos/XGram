@@ -4333,6 +4333,15 @@ XgramStyleSizes	Saiz
 XgramStyleStickers	Pelekat
 XgramStyleText	Teks
 XgramStyleTime	Masa
+XgramSubtitles	Sari kata
+XgramSubtitlesAdd	Tambah sari kata
+XgramSubtitlesEarlier	0.5 saat lebih awal
+XgramSubtitlesLater	0.5 saat lebih lewat
+XgramSubtitlesNone	XGram tidak menemui sari kata dalam %1$s. Ia membaca fail SRT, VTT, ASS dan SSA.
+XgramSubtitlesOther	Pilih fail lain
+XgramSubtitlesRemove	Buang sari kata
+XgramSubtitlesShift	Sari kata: %1$s s
+XgramSubtitlesText	Tambah fail sari kata pada video: ⋮ di atasnya, Tambah sari kata
 XgramSuggestedApprove	Luluskan siaran
 XgramSuggestedApproveConfirm	Terbitkan siaran yang dicadangkan ini dalam saluran?
 XgramSuggestedApproved	Siaran diluluskan

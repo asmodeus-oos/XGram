@@ -4333,6 +4333,15 @@ XgramStyleSizes	Mides
 XgramStyleStickers	Adhesius
 XgramStyleText	Text
 XgramStyleTime	Hora
+XgramSubtitles	Subtítols
+XgramSubtitlesAdd	Afegeix subtítols
+XgramSubtitlesEarlier	0,5 segons abans
+XgramSubtitlesLater	0,5 segons després
+XgramSubtitlesNone	XGram no ha trobat subtítols a %1$s. Llegeix fitxers SRT, VTT, ASS i SSA.
+XgramSubtitlesOther	Tria un altre fitxer
+XgramSubtitlesRemove	Treu els subtítols
+XgramSubtitlesShift	Subtítols: %1$s s
+XgramSubtitlesText	Afegeix un fitxer de subtítols a un vídeo: ⋮ a sobre, Afegeix subtítols
 XgramSuggestedApprove	Aprova la publicació
 XgramSuggestedApproveConfirm	Vols que aquesta publicació suggerida surti al canal?
 XgramSuggestedApproved	Publicació aprovada

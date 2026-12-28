@@ -1651,9 +1651,72 @@ public class MediaCellView extends ViewGroup implements
     return true;
   }
 
+  // XGram: subtitles from a file (com.fahadali.xgram.media.XgramSubtitles)
+
+  private @Nullable com.fahadali.xgram.media.XgramSubtitles.Track xgramSubtitles;
+  private @Nullable MediaItem xgramSubtitlesOf; // the video they were asked for
+  private @Nullable String xgramSubtitleText;
+  private com.fahadali.xgram.media.XgramSubtitles.Painter xgramSubtitlePainter;
+
+  public @Nullable com.fahadali.xgram.media.XgramSubtitles.Track xgramSubtitles () {
+    return xgramSubtitlesOf == media ? xgramSubtitles : null;
+  }
+
+  /** The subtitles of the video were picked, moved or removed. */
+  public void xgramUpdateSubtitles () {
+    xgramSubtitlesOf = null;
+    xgramCheckSubtitles();
+  }
+
+  /** What shows over the subtitles' place has changed. */
+  public void xgramInvalidateSubtitles () {
+    if (xgramSubtitleText != null) {
+      invalidate();
+    }
+  }
+
+  private void xgramCheckSubtitles () {
+    final MediaItem item = media;
+    if (item != null && item != xgramSubtitlesOf && item.isVideo() && !item.isGifType() && !item.isSecret() && item.getSourceGalleryFile() == null) {
+      xgramSubtitlesOf = item;
+      xgramSubtitles = null;
+      com.fahadali.xgram.media.XgramSubtitles.get(item.getTargetFile(), track -> {
+        if (xgramSubtitlesOf == item) {
+          xgramSubtitles = track;
+          xgramCheckSubtitleText();
+        }
+      });
+    }
+    xgramCheckSubtitleText();
+  }
+
+  private void xgramCheckSubtitleText () {
+    final com.fahadali.xgram.media.XgramSubtitles.Track track = hideStaticView ? xgramSubtitles() : null;
+    final String text = track != null && timeNow >= 0 ? track.at(timeNow) : null;
+    if (!me.vkryl.core.StringUtils.equalsOrBothEmpty(text, xgramSubtitleText)) {
+      xgramSubtitleText = text;
+      invalidate();
+    }
+  }
+
+  private void xgramDrawSubtitles (Canvas c) {
+    final View video = xgramSubtitleText != null && playerView != null ? playerView.getTargetView() : null;
+    if (video == null || video.getWidth() <= 0) {
+      return;
+    }
+    if (xgramSubtitlePainter == null) {
+      xgramSubtitlePainter = new com.fahadali.xgram.media.XgramSubtitles.Painter();
+    }
+    // At the bottom of the picture, and over the caption and the controls while they show
+    final int height = getMeasuredHeight();
+    final int bottom = Math.min(video.getBottom() - Screen.dp(8f), height - Math.max(Screen.dp(20f), callback != null ? callback.xgramCoveredBottom() : 0) - Screen.dp(8f));
+    xgramSubtitlePainter.draw(c, xgramSubtitleText, getMeasuredWidth(), video.getWidth(), bottom);
+  }
+
   @Override
   protected void dispatchDraw (Canvas c) {
     super.dispatchDraw(c);
+    xgramDrawSubtitles(c);
     if (xgramSeekSide == 0) {
       return;
     }
@@ -1998,6 +2061,8 @@ public class MediaCellView extends ViewGroup implements
     void onSeekSecondaryProgress (MediaItem item, float offset, float progress);
     /** XGram: the video started or stopped waiting for data (Hide controls while playing waits for it). */
     default void onBufferingStateChanged (MediaItem item, boolean isBuffering) { }
+    /** XGram: how much of the bottom the caption and the controls cover now, in px; subtitles stay over them. */
+    default int xgramCoveredBottom () { return 0; }
   }
 
   private Callback callback;
@@ -2071,6 +2136,7 @@ public class MediaCellView extends ViewGroup implements
     videoReady = false;
     timeNow = -1;
     timeTotal = -1;
+    xgramCheckSubtitleText(); // XGram: none without a video
     setBuffering(false); // XGram
     // TODO other
   }
@@ -2112,6 +2178,7 @@ public class MediaCellView extends ViewGroup implements
   public void onPlayProgress (long totalDuration, long now) {
     this.timeNow = now;
     this.timeTotal = totalDuration;
+    xgramCheckSubtitles(); // XGram
     if (callback != null) {
       callback.onSeekProgress(media, now, totalDuration, (float) ((double) now / (double) totalDuration));
     }

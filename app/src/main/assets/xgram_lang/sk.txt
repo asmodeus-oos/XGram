@@ -4333,6 +4333,15 @@ XgramStyleSizes	Veľkosti
 XgramStyleStickers	Nálepky
 XgramStyleText	Text
 XgramStyleTime	Čas
+XgramSubtitles	Titulky
+XgramSubtitlesAdd	Pridať titulky
+XgramSubtitlesEarlier	O 0,5 sekundy skôr
+XgramSubtitlesLater	O 0,5 sekundy neskôr
+XgramSubtitlesNone	XGram v súbore %1$s nenašiel titulky. Číta súbory SRT, VTT, ASS a SSA.
+XgramSubtitlesOther	Vybrať iný súbor
+XgramSubtitlesRemove	Odstrániť titulky
+XgramSubtitlesShift	Titulky: %1$s s
+XgramSubtitlesText	Pridajte k videu súbor s titulkami: ⋮ nad ním, Pridať titulky
 XgramSuggestedApprove	Schváliť príspevok
 XgramSuggestedApproveConfirm	Zverejniť tento navrhovaný príspevok v kanáli?
 XgramSuggestedApproved	Príspevok bol schválený

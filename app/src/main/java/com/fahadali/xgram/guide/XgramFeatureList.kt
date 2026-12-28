@@ -217,7 +217,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_music_note_24, R.string.XgramSkipSilence, R.string.XgramSkipSilenceSub, "ui/skipSilence"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter"),
-      Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks")
+      Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks"),
+      Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText)
     )),
     Group("drive", R.drawable.baseline_cloud_24, R.string.XgramAllDrive, XgramShapes.PUFFY, listOf(
       Feature(R.drawable.baseline_cloud_24, R.string.XgramAllDrive1, R.string.XgramAllDrive1Text, "@XDRIVE"),

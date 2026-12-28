@@ -4333,6 +4333,15 @@ XgramStyleSizes	Koot
 XgramStyleStickers	Tarrat
 XgramStyleText	Teksti
 XgramStyleTime	Aika
+XgramSubtitles	Tekstitys
+XgramSubtitlesAdd	Lisää tekstitys
+XgramSubtitlesEarlier	0,5 sekuntia aiemmin
+XgramSubtitlesLater	0,5 sekuntia myöhemmin
+XgramSubtitlesNone	XGram ei löytänyt tekstitystä tiedostosta %1$s. Se lukee SRT-, VTT-, ASS- ja SSA-tiedostoja.
+XgramSubtitlesOther	Valitse toinen tiedosto
+XgramSubtitlesRemove	Poista tekstitys
+XgramSubtitlesShift	Tekstitys: %1$s s
+XgramSubtitlesText	Lisää videoon tekstitystiedosto: ⋮ sen päällä, Lisää tekstitys
 XgramSuggestedApprove	Hyväksy julkaisu
 XgramSuggestedApproveConfirm	Julkaistaanko tämä ehdotettu julkaisu kanavalla?
 XgramSuggestedApproved	Julkaisu hyväksytty

@@ -4333,6 +4333,15 @@ XgramStyleSizes	Méretek
 XgramStyleStickers	Matricák
 XgramStyleText	Szöveg
 XgramStyleTime	Idő
+XgramSubtitles	Felirat
+XgramSubtitlesAdd	Felirat hozzáadása
+XgramSubtitlesEarlier	0,5 másodperccel korábban
+XgramSubtitlesLater	0,5 másodperccel később
+XgramSubtitlesNone	Az XGram nem talált feliratot itt: %1$s. SRT, VTT, ASS és SSA fájlokat olvas.
+XgramSubtitlesOther	Másik fájl választása
+XgramSubtitlesRemove	Felirat eltávolítása
+XgramSubtitlesShift	Felirat: %1$s mp
+XgramSubtitlesText	Adj feliratfájlt egy videóhoz: ⋮ felette, Felirat hozzáadása
 XgramSuggestedApprove	Bejegyzés elfogadása
 XgramSuggestedApproveConfirm	Közzéteszed ezt a javasolt bejegyzést a csatornában?
 XgramSuggestedApproved	Bejegyzés elfogadva

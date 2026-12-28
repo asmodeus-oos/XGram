@@ -4333,6 +4333,15 @@ XgramStyleSizes	اندازه‌ها
 XgramStyleStickers	استیکرها
 XgramStyleText	متن
 XgramStyleTime	زمان
+XgramSubtitles	زیرنویس
+XgramSubtitlesAdd	افزودن زیرنویس
+XgramSubtitlesEarlier	۰٫۵ ثانیه زودتر
+XgramSubtitlesLater	۰٫۵ ثانیه دیرتر
+XgramSubtitlesNone	‏XGram در %1$s زیرنویسی پیدا نکرد. فایل‌های SRT، VTT، ASS و SSA را می‌خواند.
+XgramSubtitlesOther	انتخاب فایل دیگر
+XgramSubtitlesRemove	حذف زیرنویس
+XgramSubtitlesShift	زیرنویس: %1$s ثانیه
+XgramSubtitlesText	به ویدیو فایل زیرنویس اضافه کنید: ⋮ روی آن، افزودن زیرنویس
 XgramSuggestedApprove	تأیید پست
 XgramSuggestedApproveConfirm	این پست پیشنهادی در کانال منتشر شود؟
 XgramSuggestedApproved	پست تأیید شد

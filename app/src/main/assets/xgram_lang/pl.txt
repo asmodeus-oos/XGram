@@ -4333,6 +4333,15 @@ XgramStyleSizes	Rozmiary
 XgramStyleStickers	Naklejki
 XgramStyleText	Tekst
 XgramStyleTime	Godzina
+XgramSubtitles	Napisy
+XgramSubtitlesAdd	Dodaj napisy
+XgramSubtitlesEarlier	0,5 sekundy wcześniej
+XgramSubtitlesLater	0,5 sekundy później
+XgramSubtitlesNone	XGram nie znalazł napisów w %1$s. Czyta pliki SRT, VTT, ASS i SSA.
+XgramSubtitlesOther	Wybierz inny plik
+XgramSubtitlesRemove	Usuń napisy
+XgramSubtitlesShift	Napisy: %1$s s
+XgramSubtitlesText	Dodaj plik z napisami do filmu: ⋮ nad nim, Dodaj napisy
 XgramSuggestedApprove	Zatwierdź post
 XgramSuggestedApproveConfirm	Opublikować ten proponowany post w kanale?
 XgramSuggestedApproved	Post zatwierdzony

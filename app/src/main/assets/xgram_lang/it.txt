@@ -4333,6 +4333,15 @@ XgramStyleSizes	Dimensioni
 XgramStyleStickers	Sticker
 XgramStyleText	Testo
 XgramStyleTime	Orario
+XgramSubtitles	Sottotitoli
+XgramSubtitlesAdd	Aggiungi sottotitoli
+XgramSubtitlesEarlier	0,5 secondi prima
+XgramSubtitlesLater	0,5 secondi dopo
+XgramSubtitlesNone	XGram non ha trovato sottotitoli in %1$s. Legge file SRT, VTT, ASS e SSA.
+XgramSubtitlesOther	Scegli un altro file
+XgramSubtitlesRemove	Rimuovi sottotitoli
+XgramSubtitlesShift	Sottotitoli: %1$s s
+XgramSubtitlesText	Aggiungi un file di sottotitoli a un video: ⋮ sopra, Aggiungi sottotitoli
 XgramSuggestedApprove	Approva post
 XgramSuggestedApproveConfirm	Pubblicare nel canale questo post suggerito?
 XgramSuggestedApproved	Post approvato

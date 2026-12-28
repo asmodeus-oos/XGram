@@ -4333,6 +4333,15 @@ XgramStyleSizes	الأحجام
 XgramStyleStickers	الملصقات
 XgramStyleText	النص
 XgramStyleTime	الوقت
+XgramSubtitles	الترجمة النصية
+XgramSubtitlesAdd	إضافة ترجمة نصية
+XgramSubtitlesEarlier	أبكر بـ 0.5 ثانية
+XgramSubtitlesLater	متأخرة بـ 0.5 ثانية
+XgramSubtitlesNone	لم يجد XGram ترجمة نصية في %1$s. يقرأ ملفات SRT وVTT وASS وSSA.
+XgramSubtitlesOther	اختيار ملف آخر
+XgramSubtitlesRemove	إزالة الترجمة النصية
+XgramSubtitlesShift	الترجمة النصية: %1$s ث
+XgramSubtitlesText	أضف ملف ترجمة إلى فيديو: ⋮ فوقه، إضافة ترجمة نصية
 XgramSuggestedApprove	قبول المنشور
 XgramSuggestedApproveConfirm	نشر هذا المنشور المقترح في القناة؟
 XgramSuggestedApproved	تم قبول المنشور

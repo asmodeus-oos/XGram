@@ -4333,6 +4333,15 @@ XgramStyleSizes	Grandoj
 XgramStyleStickers	Glumarkoj
 XgramStyleText	Teksto
 XgramStyleTime	Horo
+XgramSubtitles	Subtekstoj
+XgramSubtitlesAdd	Aldoni subtekstojn
+XgramSubtitlesEarlier	0,5 sekundojn pli frue
+XgramSubtitlesLater	0,5 sekundojn pli malfrue
+XgramSubtitlesNone	XGram ne trovis subtekstojn en %1$s. Ĝi legas dosierojn SRT, VTT, ASS kaj SSA.
+XgramSubtitlesOther	Elekti alian dosieron
+XgramSubtitlesRemove	Forigi subtekstojn
+XgramSubtitlesShift	Subtekstoj: %1$s s
+XgramSubtitlesText	Aldonu dosieron de subtekstoj al video: ⋮ super ĝi, Aldoni subtekstojn
 XgramSuggestedApprove	Aprobi afiŝon
 XgramSuggestedApproveConfirm	Ĉu publikigi ĉi tiun proponitan afiŝon en la kanalo?
 XgramSuggestedApproved	Afiŝo aprobita

@@ -4333,6 +4333,15 @@ XgramStyleSizes	அளவுகள்
 XgramStyleStickers	ஸ்டிக்கர்கள்
 XgramStyleText	எழுத்து
 XgramStyleTime	நேரம்
+XgramSubtitles	வசனங்கள்
+XgramSubtitlesAdd	வசனங்களைச் சேர்
+XgramSubtitlesEarlier	0.5 வினாடி முன்னதாக
+XgramSubtitlesLater	0.5 வினாடி தாமதமாக
+XgramSubtitlesNone	%1$s இல் XGram வசனங்களைக் கண்டறியவில்லை. SRT, VTT, ASS, SSA கோப்புகளைப் படிக்கும்.
+XgramSubtitlesOther	வேறு கோப்பைத் தேர்ந்தெடு
+XgramSubtitlesRemove	வசனங்களை அகற்று
+XgramSubtitlesShift	வசனங்கள்: %1$s வி
+XgramSubtitlesText	வீடியோவில் வசனக் கோப்பைச் சேர்க்கவும்: அதன் மேலுள்ள ⋮, வசனங்களைச் சேர்
 XgramSuggestedApprove	பதிவை ஏற்றுக்கொள்
 XgramSuggestedApproveConfirm	பரிந்துரைத்த இந்தப் பதிவைச் சேனலில் வெளியிடவா?
 XgramSuggestedApproved	பதிவு ஏற்கப்பட்டது

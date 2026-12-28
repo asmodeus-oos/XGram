@@ -9004,6 +9004,15 @@ XgramStyleSizes	سائز
 XgramStyleStickers	اسٹیکرز
 XgramStyleText	ٹیکسٹ
 XgramStyleTime	وقت
+XgramSubtitles	سب ٹائٹلز
+XgramSubtitlesAdd	سب ٹائٹلز شامل کریں
+XgramSubtitlesEarlier	0.5 سیکنڈ پہلے
+XgramSubtitlesLater	0.5 سیکنڈ بعد
+XgramSubtitlesNone	‏XGram کو %1$s میں سب ٹائٹلز نہیں ملے۔ یہ SRT، VTT، ASS اور SSA فائلیں پڑھتا ہے۔
+XgramSubtitlesOther	دوسری فائل چنیں
+XgramSubtitlesRemove	سب ٹائٹلز ہٹائیں
+XgramSubtitlesShift	سب ٹائٹلز: %1$s سیکنڈ
+XgramSubtitlesText	ویڈیو میں سب ٹائٹل فائل شامل کریں: اوپر ⋮، سب ٹائٹلز شامل کریں
 XgramSuggestedApprove	پوسٹ منظور کریں
 XgramSuggestedApproveConfirm	یہ تجویز کردہ پوسٹ چینل میں شائع کریں؟
 XgramSuggestedApproved	پوسٹ منظور ہو گئی

@@ -250,6 +250,9 @@
   <item type="id" name="btn_xgramCopyPhoto" />
   <item type="id" name="btn_xgramCopyFrame" />
   <item type="id" name="btn_xgramSaveFrame" />
+  <item type="id" name="btn_xgramSubtitles" />
+  <item type="id" name="btn_xgramSubtitlesEarlier" />
+  <item type="id" name="btn_xgramSubtitlesLater" />
   <item type="id" name="btn_xgramShareAsImage" />
   <item type="id" name="menu_btn_xgramShareAsImage" />
   <item type="id" name="btn_xgramQuote" />

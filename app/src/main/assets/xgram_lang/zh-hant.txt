@@ -4333,6 +4333,15 @@ XgramStyleSizes	大小
 XgramStyleStickers	貼圖
 XgramStyleText	文字
 XgramStyleTime	時間
+XgramSubtitles	字幕
+XgramSubtitlesAdd	加入字幕
+XgramSubtitlesEarlier	提早 0.5 秒
+XgramSubtitlesLater	延後 0.5 秒
+XgramSubtitlesNone	XGram 在 %1$s 中找不到字幕。可讀取 SRT、VTT、ASS 和 SSA 檔案。
+XgramSubtitlesOther	選擇其他檔案
+XgramSubtitlesRemove	移除字幕
+XgramSubtitlesShift	字幕：%1$s 秒
+XgramSubtitlesText	為影片加入字幕檔：點一下上方的 ⋮，加入字幕
 XgramSuggestedApprove	核准貼文
 XgramSuggestedApproveConfirm	要在頻道中發布這則建議的貼文嗎？
 XgramSuggestedApproved	貼文已核准

@@ -4333,6 +4333,15 @@ XgramStyleSizes	Размеры
 XgramStyleStickers	Стикеры
 XgramStyleText	Текст
 XgramStyleTime	Время
+XgramSubtitles	Субтитры
+XgramSubtitlesAdd	Добавить субтитры
+XgramSubtitlesEarlier	На 0,5 секунды раньше
+XgramSubtitlesLater	На 0,5 секунды позже
+XgramSubtitlesNone	XGram не нашёл субтитров в %1$s. Он читает файлы SRT, VTT, ASS и SSA.
+XgramSubtitlesOther	Выбрать другой файл
+XgramSubtitlesRemove	Убрать субтитры
+XgramSubtitlesShift	Субтитры: %1$s с
+XgramSubtitlesText	Добавьте к видео файл субтитров: ⋮ над ним, Добавить субтитры
 XgramSuggestedApprove	Принять пост
 XgramSuggestedApproveConfirm	Опубликовать этот предложенный пост в канале?
 XgramSuggestedApproved	Пост принят

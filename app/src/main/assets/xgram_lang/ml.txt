@@ -4333,6 +4333,15 @@ XgramStyleSizes	വലുപ്പങ്ങൾ
 XgramStyleStickers	സ്റ്റിക്കറുകൾ
 XgramStyleText	ടെക്സ്റ്റ്
 XgramStyleTime	സമയം
+XgramSubtitles	സബ്ടൈറ്റിലുകൾ
+XgramSubtitlesAdd	സബ്ടൈറ്റിൽ ചേർക്കുക
+XgramSubtitlesEarlier	0.5 സെക്കൻഡ് നേരത്തെ
+XgramSubtitlesLater	0.5 സെക്കൻഡ് വൈകി
+XgramSubtitlesNone	%1$s എന്നതിൽ XGram സബ്ടൈറ്റിലുകൾ കണ്ടെത്തിയില്ല. SRT, VTT, ASS, SSA ഫയലുകൾ വായിക്കും.
+XgramSubtitlesOther	മറ്റൊരു ഫയൽ തിരഞ്ഞെടുക്കുക
+XgramSubtitlesRemove	സബ്ടൈറ്റിൽ നീക്കുക
+XgramSubtitlesShift	സബ്ടൈറ്റിലുകൾ: %1$s സെ
+XgramSubtitlesText	വീഡിയോയിൽ സബ്ടൈറ്റിൽ ഫയൽ ചേർക്കുക: അതിനു മുകളിലെ ⋮, സബ്ടൈറ്റിൽ ചേർക്കുക
 XgramSuggestedApprove	പോസ്റ്റ് അംഗീകരിക്കുക
 XgramSuggestedApproveConfirm	നിർദ്ദേശിച്ച ഈ പോസ്റ്റ് ചാനലിൽ പ്രസിദ്ധീകരിക്കണോ?
 XgramSuggestedApproved	പോസ്റ്റ് അംഗീകരിച്ചു

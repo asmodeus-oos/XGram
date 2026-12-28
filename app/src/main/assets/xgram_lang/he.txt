@@ -4333,6 +4333,15 @@ XgramStyleSizes	גדלים
 XgramStyleStickers	מדבקות
 XgramStyleText	טקסט
 XgramStyleTime	שעה
+XgramSubtitles	כתוביות
+XgramSubtitlesAdd	הוספת כתוביות
+XgramSubtitlesEarlier	מוקדם ב-0.5 שניות
+XgramSubtitlesLater	מאוחר ב-0.5 שניות
+XgramSubtitlesNone	‏XGram לא מצא כתוביות ב-%1$s. הוא קורא קובצי SRT, VTT, ASS ו-SSA.
+XgramSubtitlesOther	בחירת קובץ אחר
+XgramSubtitlesRemove	הסרת הכתוביות
+XgramSubtitlesShift	כתוביות: %1$s שנ׳
+XgramSubtitlesText	הוסיפו קובץ כתוביות לסרטון: ⋮ מעליו, הוספת כתוביות
 XgramSuggestedApprove	אישור הפוסט
 XgramSuggestedApproveConfirm	לפרסם את הפוסט המוצע הזה בערוץ?
 XgramSuggestedApproved	הפוסט אושר

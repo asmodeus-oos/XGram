@@ -4333,6 +4333,15 @@ XgramStyleSizes	Kích thước
 XgramStyleStickers	Nhãn dán
 XgramStyleText	Chữ
 XgramStyleTime	Giờ
+XgramSubtitles	Phụ đề
+XgramSubtitlesAdd	Thêm phụ đề
+XgramSubtitlesEarlier	Sớm hơn 0,5 giây
+XgramSubtitlesLater	Muộn hơn 0,5 giây
+XgramSubtitlesNone	XGram không tìm thấy phụ đề trong %1$s. Ứng dụng đọc tệp SRT, VTT, ASS và SSA.
+XgramSubtitlesOther	Chọn tệp khác
+XgramSubtitlesRemove	Xóa phụ đề
+XgramSubtitlesShift	Phụ đề: %1$s giây
+XgramSubtitlesText	Thêm tệp phụ đề vào video: ⋮ phía trên, Thêm phụ đề
 XgramSuggestedApprove	Duyệt bài đăng
 XgramSuggestedApproveConfirm	Đăng bài đề xuất này lên kênh?
 XgramSuggestedApproved	Đã duyệt bài đăng

@@ -4333,6 +4333,15 @@ XgramStyleSizes	Boyutlar
 XgramStyleStickers	Çıkartmalar
 XgramStyleText	Yazı
 XgramStyleTime	Saat
+XgramSubtitles	Altyazılar
+XgramSubtitlesAdd	Altyazı ekle
+XgramSubtitlesEarlier	0,5 saniye daha erken
+XgramSubtitlesLater	0,5 saniye daha geç
+XgramSubtitlesNone	XGram %1$s içinde altyazı bulamadı. SRT, VTT, ASS ve SSA dosyalarını okur.
+XgramSubtitlesOther	Başka bir dosya seç
+XgramSubtitlesRemove	Altyazıyı kaldır
+XgramSubtitlesShift	Altyazılar: %1$s sn
+XgramSubtitlesText	Bir videoya altyazı dosyası ekleyin: üstündeki ⋮, Altyazı ekle
 XgramSuggestedApprove	Gönderiyi onayla
 XgramSuggestedApproveConfirm	Bu önerilen gönderi kanalda yayınlansın mı?
 XgramSuggestedApproved	Gönderi onaylandı

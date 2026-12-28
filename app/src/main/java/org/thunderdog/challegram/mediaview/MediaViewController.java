@@ -2116,6 +2116,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       strings.append(R.string.XgramSaveFrame);
     }
 
+    if (xgramSubtitlesCell() != null) {
+      ids.append(R.id.btn_xgramSubtitles); // XGram: from a file
+      strings.append(xgramSubtitlesCell().xgramSubtitles() != null ? R.string.XgramSubtitles : R.string.XgramSubtitlesAdd);
+    }
+
     if (mode != MODE_SECRET && mode != MODE_GALLERY && item.canBeSaved() && item.canBeShared()) {
       ids.append(R.id.btn_share);
       strings.append(R.string.Share);
@@ -2215,6 +2220,81 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
   }
   
+  // XGram: subtitles from a file (com.fahadali.xgram.media.XgramSubtitles)
+
+  /** The cell of the current video when it can have subtitles, null otherwise. */
+  private @Nullable MediaCellView xgramSubtitlesCell () {
+    final MediaItem item = stack.getCurrent();
+    if (mode == MODE_SECRET || mode == MODE_GALLERY || !item.isVideo() || item.isGifType() || item.isSecret() || !com.fahadali.xgram.media.XgramSubtitles.canHave(item.getTargetFile())) {
+      return null;
+    }
+    return mediaView.findCellForItem(item);
+  }
+
+  private void xgramOpenSubtitles () {
+    final MediaCellView cell = xgramSubtitlesCell();
+    if (cell == null) {
+      return;
+    }
+    final MediaItem item = stack.getCurrent();
+    final Runnable onChanged = () -> {
+      final MediaCellView shown = isDestroyed() ? null : mediaView.findCellForItem(item);
+      if (shown != null) {
+        shown.xgramUpdateSubtitles();
+      }
+    };
+    final com.fahadali.xgram.media.XgramSubtitles.Track track = cell.xgramSubtitles();
+    if (track == null) {
+      com.fahadali.xgram.media.XgramSubtitles.pick(context, item.getTargetFile(), onChanged);
+      return;
+    }
+    showOptions(track.name, new int[] {R.id.btn_xgramSubtitlesEarlier, R.id.btn_xgramSubtitlesLater, R.id.btn_xgramSubtitles, R.id.btn_delete},
+      new String[] {Lang.getString(R.string.XgramSubtitlesEarlier), Lang.getString(R.string.XgramSubtitlesLater), Lang.getString(R.string.XgramSubtitlesOther), Lang.getString(R.string.XgramSubtitlesRemove)},
+      new int[] {OptionColor.NORMAL, OptionColor.NORMAL, OptionColor.NORMAL, OptionColor.RED},
+      new int[] {R.drawable.baseline_remove_24, R.drawable.baseline_add_24, R.drawable.baseline_insert_drive_file_24, R.drawable.baseline_delete_24}, (itemView, id) -> {
+        if (id == R.id.btn_xgramSubtitlesEarlier || id == R.id.btn_xgramSubtitlesLater) {
+          final int step = com.fahadali.xgram.media.XgramSubtitles.STEP;
+          final int shift = com.fahadali.xgram.media.XgramSubtitles.move(item.getTargetFile(), track, id == R.id.btn_xgramSubtitlesLater ? step : -step);
+          onChanged.run();
+          final String seconds = (shift > 0 ? "+" : shift < 0 ? "\u2212" : "") + String.format(java.util.Locale.getDefault(), "%.1f", Math.abs(shift) / 1000f);
+          UI.showToast(Lang.getString(R.string.XgramSubtitlesShift, seconds), Toast.LENGTH_SHORT);
+          return false; // the menu stays, for the next step
+        }
+        if (id == R.id.btn_xgramSubtitles) {
+          com.fahadali.xgram.media.XgramSubtitles.pick(context, item.getTargetFile(), onChanged);
+        } else if (id == R.id.btn_delete) {
+          com.fahadali.xgram.media.XgramSubtitles.remove(item.getTargetFile());
+          onChanged.run();
+        }
+        return true;
+      }, getForcedTheme());
+  }
+
+  @Override
+  public int xgramCoveredBottom () {
+    if (bottomWrap == null || !(bottomWrap.getParent() instanceof View) || pipFactor != 0f) {
+      return 0;
+    }
+    final float captionAlpha = Views.isValid(captionWrapView) && captionWrapView.getParent() == bottomWrap && hasCaption() ? captionWrapView.getAlpha() : 0f;
+    final float sliderAlpha = Views.isValid(videoSliderView) && videoSliderView.getParent() == bottomWrap ? videoSliderView.getAlpha() * videoSliderView.getInnerAlpha() : 0f;
+    final float bottom = ((View) bottomWrap.getParent()).getHeight() - bottomWrap.getTop() - bottomWrap.getTranslationY();
+    float covered = 0f;
+    if (sliderAlpha > 0f) {
+      covered = (bottom - videoSliderView.getTop() - videoSliderView.getTranslationY()) * sliderAlpha;
+    }
+    if (captionAlpha > 0f) {
+      covered = Math.max(covered, (bottom - captionWrapView.getTop() - captionWrapView.getTranslationY()) * captionAlpha);
+    }
+    return Math.round(covered);
+  }
+
+  private void xgramInvalidateSubtitles () {
+    final MediaCellView cell = mediaView != null ? mediaView.getBaseCell() : null;
+    if (cell != null) {
+      cell.xgramInvalidateSubtitles();
+    }
+  }
+
   private @Nullable MediaCellView getVideoDecoderCell () {
     MediaItem item = stack.getCurrent();
     MediaCellView cell = mediaView.findCellForItem(item);
@@ -2319,6 +2399,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           com.fahadali.xgram.chats.XgramVideoFrame.save(context, frame);
         }
       }
+    } else if (id == R.id.btn_xgramSubtitles) {
+      xgramOpenSubtitles();
     } else if (id == R.id.btn_videoDecoder) {
       showVideoDecoders();
     } else if (id == R.id.btn_saveGif) {
@@ -3621,6 +3703,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private void setPipFactor (float factor, float fraction) {
     if (this.pipFactor != factor) {
+      xgramInvalidateSubtitles();
       if (Float.isNaN(factor))
         throw new IllegalArgumentException();
 
@@ -4458,6 +4541,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramUpdateBottomScrim () {
+    xgramInvalidateSubtitles();
     final com.fahadali.xgram.appearance.XgramW2MediaViewer.ControlsScrimDrawable scrim = xgramBottomScrim();
     if (scrim == null) {
       return;

@@ -4333,6 +4333,15 @@ XgramStyleSizes	Størrelser
 XgramStyleStickers	Klistremerker
 XgramStyleText	Tekst
 XgramStyleTime	Klokkeslett
+XgramSubtitles	Undertekster
+XgramSubtitlesAdd	Legg til undertekster
+XgramSubtitlesEarlier	0,5 sekunder tidligere
+XgramSubtitlesLater	0,5 sekunder senere
+XgramSubtitlesNone	XGram fant ingen undertekster i %1$s. Den leser SRT-, VTT-, ASS- og SSA-filer.
+XgramSubtitlesOther	Velg en annen fil
+XgramSubtitlesRemove	Fjern undertekster
+XgramSubtitlesShift	Undertekster: %1$s s
+XgramSubtitlesText	Legg til en undertekstfil i en video: ⋮ over den, Legg til undertekster
 XgramSuggestedApprove	Godkjenn innlegget
 XgramSuggestedApproveConfirm	Publisere dette foreslåtte innlegget i kanalen?
 XgramSuggestedApproved	Innlegget er godkjent

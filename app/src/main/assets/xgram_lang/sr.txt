@@ -4333,6 +4333,15 @@ XgramStyleSizes	Величине
 XgramStyleStickers	Налепнице
 XgramStyleText	Текст
 XgramStyleTime	Време
+XgramSubtitles	Титлови
+XgramSubtitlesAdd	Додај титлове
+XgramSubtitlesEarlier	0,5 секунди раније
+XgramSubtitlesLater	0,5 секунди касније
+XgramSubtitlesNone	XGram није нашао титлове у %1$s. Чита датотеке SRT, VTT, ASS и SSA.
+XgramSubtitlesOther	Изабери другу датотеку
+XgramSubtitlesRemove	Уклони титлове
+XgramSubtitlesShift	Титлови: %1$s с
+XgramSubtitlesText	Додајте видеу датотеку са титловима: ⋮ изнад њега, Додај титлове
 XgramSuggestedApprove	Одобри објаву
 XgramSuggestedApproveConfirm	Објавити ову предложену објаву у каналу?
 XgramSuggestedApproved	Објава је одобрена

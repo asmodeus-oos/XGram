@@ -4333,6 +4333,15 @@ XgramStyleSizes	Өлшемдер
 XgramStyleStickers	Стикерлер
 XgramStyleText	Мәтін
 XgramStyleTime	Уақыт
+XgramSubtitles	Субтитрлер
+XgramSubtitlesAdd	Субтитр қосу
+XgramSubtitlesEarlier	0,5 секунд ертерек
+XgramSubtitlesLater	0,5 секунд кейінірек
+XgramSubtitlesNone	XGram %1$s ішінен субтитр таппады. Ол SRT, VTT, ASS және SSA файлдарын оқиды.
+XgramSubtitlesOther	Басқа файлды таңдау
+XgramSubtitlesRemove	Субтитрді алып тастау
+XgramSubtitlesShift	Субтитрлер: %1$s с
+XgramSubtitlesText	Бейнеге субтитр файлын қосыңыз: үстіндегі ⋮, Субтитр қосу
 XgramSuggestedApprove	Жазбаны мақұлдау
 XgramSuggestedApproveConfirm	Осы ұсынылған жазбаны арнада жариялау керек пе?
 XgramSuggestedApproved	Жазба мақұлданды

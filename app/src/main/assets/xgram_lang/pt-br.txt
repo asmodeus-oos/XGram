@@ -4333,6 +4333,15 @@ XgramStyleSizes	Tamanhos
 XgramStyleStickers	Stickers
 XgramStyleText	Texto
 XgramStyleTime	Horário
+XgramSubtitles	Legendas
+XgramSubtitlesAdd	Adicionar legendas
+XgramSubtitlesEarlier	0,5 segundo antes
+XgramSubtitlesLater	0,5 segundo depois
+XgramSubtitlesNone	O XGram não encontrou legendas em %1$s. Ele lê arquivos SRT, VTT, ASS e SSA.
+XgramSubtitlesOther	Escolher outro arquivo
+XgramSubtitlesRemove	Remover legendas
+XgramSubtitlesShift	Legendas: %1$s s
+XgramSubtitlesText	Adicione um arquivo de legendas a um vídeo: ⋮ acima dele, Adicionar legendas
 XgramSuggestedApprove	Aprovar post
 XgramSuggestedApproveConfirm	Publicar este post sugerido no canal?
 XgramSuggestedApproved	Post aprovado

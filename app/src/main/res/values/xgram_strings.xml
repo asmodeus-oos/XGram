@@ -381,6 +381,16 @@
   <string name="XgramSaveToDone">Saved %1$s</string>
   <string name="XgramSaveToCanceled">Saving canceled</string>
   <string name="XgramSaveToFailed">Couldn\'t save %1$s there. Check the connection and the free space, then try again.</string>
+  <!-- Videos: subtitles from a file -->
+  <string name="XgramSubtitles">Subtitles</string>
+  <string name="XgramSubtitlesAdd">Add subtitles</string>
+  <string name="XgramSubtitlesEarlier">0.5 seconds earlier</string>
+  <string name="XgramSubtitlesLater">0.5 seconds later</string>
+  <string name="XgramSubtitlesOther">Choose another file</string>
+  <string name="XgramSubtitlesRemove">Remove subtitles</string>
+  <string name="XgramSubtitlesShift">Subtitles: %1$s s</string>
+  <string name="XgramSubtitlesNone">XGram found no subtitles in %1$s. It reads SRT, VTT, ASS and SSA files.</string>
+  <string name="XgramSubtitlesText">Add a subtitle file to a video: ⋮ over it, Add subtitles</string>
   <!-- Data and storage: where Save puts things -->
   <string name="XgramSaveFolders">Saved files</string>
   <string name="XgramSaveFolderFiles">Files and music</string>
