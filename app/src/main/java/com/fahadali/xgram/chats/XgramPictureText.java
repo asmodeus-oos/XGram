@@ -1,0 +1,365 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.chats;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+
+import com.fahadali.xgram.XgramSettings;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+
+import org.drinkless.tdlib.TdApi;
+import org.thunderdog.challegram.Log;
+import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.data.TD;
+import org.thunderdog.challegram.data.TGMessage;
+import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.unsorted.AppContext;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+import me.vkryl.core.StringUtils;
+import me.vkryl.core.lambda.RunnableData;
+import tgx.td.ChatId;
+
+/**
+ * The words in photos, read on the phone (ML Kit with its model in the app, Latin letters) and kept in a database of
+ * its own, so the search in a chat finds them. Read are photos that are downloaded already: those on the screen, and the
+ * last ones of a chat that is searched. Nothing is downloaded for it and nothing sent; secret chats are left out.
+ */
+public final class XgramPictureText {
+  private XgramPictureText () { }
+
+  private static final int MAX_SIDE = 1600, LAST_PHOTOS = 300, MAX_FOUND = 100;
+
+  /** One photo at a time, behind everything else the app does. */
+  private static final ExecutorService worker = Executors.newSingleThreadExecutor(runnable -> {
+    final Thread thread = new Thread(() -> {
+      android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+      runnable.run();
+    }, "XgramPictureText");
+    thread.setDaemon(true);
+    return thread;
+  });
+
+  /** The search doesn't wait for photos that are still being read. */
+  private static final ExecutorService finder = Executors.newSingleThreadExecutor();
+
+  // What was read
+
+  private static final class Store extends SQLiteOpenHelper {
+    Store (Context context) {
+      super(context, "xgram_pictures.db", null, 1);
+    }
+
+    @Override
+    public void onCreate (SQLiteDatabase db) {
+      db.execSQL("CREATE TABLE pictures (account INTEGER, chat INTEGER, message INTEGER, text TEXT, PRIMARY KEY (account, chat, message))");
+    }
+
+    @Override
+    public void onUpgrade (SQLiteDatabase db, int from, int to) { }
+  }
+
+  private static @Nullable Store store;
+
+  private static synchronized SQLiteDatabase db () {
+    if (store == null) {
+      store = new Store(AppContext.get());
+    }
+    return store.getWritableDatabase();
+  }
+
+  private static String[] args (Object... values) {
+    final String[] args = new String[values.length];
+    for (int i = 0; i < args.length; i++) {
+      args[i] = String.valueOf(values[i]);
+    }
+    return args;
+  }
+
+  /** The switch went off: what was read goes. */
+  public static void forgetAll () {
+    worker.execute(() -> {
+      synchronized (XgramPictureText.class) {
+        seen.clear();
+        if (store != null) {
+          store.close();
+          store = null;
+        }
+        AppContext.get().deleteDatabase("xgram_pictures.db");
+      }
+    });
+  }
+
+  public static void forgetAccount (int accountId) {
+    worker.execute(() -> {
+      try {
+        if (AppContext.get().getDatabasePath("xgram_pictures.db").exists()) {
+          db().delete("pictures", "account = ?", args(accountId));
+        }
+      } catch (Throwable t) {
+        Log.w("XGram: the words of pictures stay", t);
+      }
+    });
+  }
+
+  // Reading
+
+  /** Photos that are read or waiting, by account, chat and message, while the app runs. */
+  private static final Set<String> seen = Collections.synchronizedSet(new HashSet<>());
+
+  private static @Nullable TdApi.File downloaded (@Nullable TdApi.Photo photo) {
+    TdApi.File best = null;
+    int width = 0;
+    if (photo != null) {
+      for (TdApi.PhotoSize size : photo.sizes) {
+        if (size.width > width && size.width >= 300 && TD.isFileLoaded(size.photo)) {
+          best = size.photo;
+          width = size.width;
+        }
+      }
+    }
+    return best;
+  }
+
+  private static @Nullable TdApi.Photo photoOf (TdApi.Message message) {
+    return message.content instanceof TdApi.MessagePhoto ? ((TdApi.MessagePhoto) message.content).photo : null;
+  }
+
+  /** The message came on the screen. */
+  public static void onMessageShown (TGMessage shown) {
+    if (!XgramSettings.instance().pictureText() || shown.isSecretChat() || shown.isSponsoredMessage() || shown.isEventLog()) {
+      return;
+    }
+    for (TdApi.Message message : shown.getAllMessages()) {
+      read(shown.tdlib(), message);
+    }
+  }
+
+  private static void read (Tdlib tdlib, TdApi.Message message) {
+    final TdApi.File file = message.id > 0 && message.chatId != 0 && message.selfDestructType == null ? downloaded(photoOf(message)) : null;
+    if (file == null || !seen.add(tdlib.id() + "_" + message.chatId + "_" + message.id)) {
+      return;
+    }
+    final int account = tdlib.id();
+    final long chat = message.chatId, id = message.id;
+    final String path = file.local.path;
+    worker.execute(() -> {
+      if (!XgramSettings.instance().pictureText()) {
+        return;
+      }
+      try {
+        try (Cursor c = db().rawQuery("SELECT 1 FROM pictures WHERE account = ? AND chat = ? AND message = ?", args(account, chat, id))) {
+          if (c.moveToNext()) {
+            return;
+          }
+        }
+        final String text = recognize(path);
+        if (text != null) {
+          final ContentValues values = new ContentValues();
+          values.put("account", account);
+          values.put("chat", chat);
+          values.put("message", id);
+          values.put("text", text.toLowerCase(Locale.ROOT).replaceAll("\\s+", " "));
+          db().insertWithOnConflict("pictures", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        }
+      } catch (Throwable t) {
+        Log.w("XGram: a picture can't be read", t);
+      }
+    });
+  }
+
+  private static @Nullable TextRecognizer recognizer;
+
+  private static TextRecognizer recognizer () {
+    if (recognizer == null) {
+      try {
+        recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+      } catch (IllegalStateException e) {
+        com.google.mlkit.common.sdkinternal.MlKitContext.zza(AppContext.get()); // as LanguageDetector starts it
+        recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+      }
+    }
+    return recognizer;
+  }
+
+  /** The text of the picture, empty when it has none, null when it couldn't be read. On the worker's thread. */
+  private static @Nullable String recognize (String path) throws InterruptedException {
+    final BitmapFactory.Options options = new BitmapFactory.Options();
+    options.inJustDecodeBounds = true;
+    BitmapFactory.decodeFile(path, options);
+    options.inSampleSize = 1;
+    while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > MAX_SIDE) {
+      options.inSampleSize *= 2;
+    }
+    options.inJustDecodeBounds = false;
+    final Bitmap bitmap = BitmapFactory.decodeFile(path, options);
+    if (bitmap == null) {
+      return null;
+    }
+    final String[] result = new String[1];
+    final CountDownLatch done = new CountDownLatch(1);
+    recognizer().process(InputImage.fromBitmap(bitmap, 0)).addOnCompleteListener(Runnable::run, task -> {
+      if (task.isSuccessful() && task.getResult() != null) {
+        result[0] = task.getResult().getText();
+      }
+      done.countDown();
+    });
+    return done.await(20, TimeUnit.SECONDS) ? result[0] : null;
+  }
+
+  // The search in a chat
+
+  /** The search is open: the chat's last photos are read, as far as they are on the phone. */
+  public static void onSearch (Tdlib tdlib, long chatId) {
+    if (!XgramSettings.instance().pictureText() || ChatId.isSecret(chatId) || !seen.add(tdlib.id() + "_" + chatId)) {
+      return;
+    }
+    readBefore(tdlib, chatId, 0, 0);
+  }
+
+  private static void readBefore (Tdlib tdlib, long chatId, long fromMessageId, int count) {
+    tdlib.send(new TdApi.SearchChatMessages(chatId, null, "", null, fromMessageId, 0, 100, new TdApi.SearchMessagesFilterPhoto()), (found, error) -> {
+      if (found == null || found.messages.length == 0) {
+        return;
+      }
+      for (TdApi.Message message : found.messages) {
+        read(tdlib, message);
+      }
+      if (found.nextFromMessageId != 0 && count + found.messages.length < LAST_PHOTOS) {
+        readBefore(tdlib, chatId, found.nextFromMessageId, count + found.messages.length);
+      }
+    });
+  }
+
+  /** The photos of the chat with all the words of {@code query} in them, newest first (any thread but this one's). */
+  public static void find (Tdlib tdlib, long chatId, String query, RunnableData<List<TdApi.Message>> after) {
+    if (!XgramSettings.instance().pictureText() || ChatId.isSecret(chatId) || query.trim().length() < 2) {
+      after.runWithData(Collections.emptyList());
+      return;
+    }
+    finder.execute(() -> {
+      final List<Long> ids = new ArrayList<>();
+      try {
+        final StringBuilder where = new StringBuilder("account = ? AND chat = ?");
+        final List<Object> values = new ArrayList<>(Arrays.asList(tdlib.id(), chatId));
+        for (String word : query.trim().toLowerCase(Locale.ROOT).split("\\s+")) {
+          where.append(" AND text LIKE ? ESCAPE '!'");
+          values.add("%" + word.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%");
+        }
+        try (Cursor c = db().query("pictures", new String[] {"message"}, where.toString(), args(values.toArray()), null, null, "message DESC", Integer.toString(MAX_FOUND))) {
+          while (c.moveToNext()) {
+            ids.add(c.getLong(0));
+          }
+        }
+      } catch (Throwable t) {
+        Log.w("XGram: the words of pictures can't be searched", t);
+      }
+      if (ids.isEmpty()) {
+        after.runWithData(Collections.emptyList());
+        return;
+      }
+      final long[] messageIds = new long[ids.size()];
+      for (int i = 0; i < messageIds.length; i++) {
+        messageIds[i] = ids.get(i);
+      }
+      tdlib.send(new TdApi.GetMessages(chatId, messageIds), (messages, error) -> {
+        final List<TdApi.Message> found = new ArrayList<>();
+        if (messages != null) {
+          for (TdApi.Message message : messages.messages) {
+            if (message != null) { // (deleted since)
+              found.add(message);
+            }
+          }
+        }
+        after.runWithData(found);
+      });
+    });
+  }
+
+  /**
+   * A page of the chat's search with the photos that belong between its messages.
+   *
+   * @param below the page's messages are older than this one (0: the newest page)
+   * @param isLast nothing older comes after it
+   */
+  public static TdApi.Message[] merge (@Nullable TdApi.Message[] page, List<TdApi.Message> photos, long below, boolean isLast) {
+    final List<TdApi.Message> merged = new ArrayList<>();
+    final Set<Long> ids = new HashSet<>();
+    long oldest = 0;
+    if (page != null) {
+      for (TdApi.Message message : page) {
+        merged.add(message);
+        ids.add(message.id);
+        oldest = message.id;
+      }
+    }
+    for (TdApi.Message photo : photos) {
+      if (!ids.contains(photo.id) && (below == 0 || photo.id < below) && (isLast || photo.id > oldest)) {
+        merged.add(photo);
+      }
+    }
+    Collections.sort(merged, (a, b) -> Long.compare(b.id, a.id));
+    return merged.toArray(new TdApi.Message[0]);
+  }
+
+  // One picture: its text to copy
+
+  public static boolean canCopy (@Nullable TdApi.File file) {
+    return TD.isFileLoaded(file);
+  }
+
+  public static void show (ViewController<?> c, TdApi.File file) {
+    final String path = file.local.path;
+    worker.execute(() -> {
+      String text = null;
+      try {
+        text = recognize(path);
+      } catch (Throwable t) {
+        Log.w("XGram: a picture can't be read", t);
+      }
+      final String result = text;
+      UI.post(() -> {
+        if (StringUtils.isEmptyOrBlank(result)) {
+          UI.showToast(R.string.XgramPictureTextNone, Toast.LENGTH_SHORT);
+        } else if (!c.isDestroyed()) {
+          XgramAiTools.showText(c, Lang.getString(R.string.XgramPictureTextCopy), result);
+        }
+      });
+    });
+  }
+}

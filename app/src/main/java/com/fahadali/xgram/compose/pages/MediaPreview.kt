@@ -70,7 +70,7 @@ internal fun MediaPreview() {
         val isInline = settings.inlineVideo()
         val playsVideo = isInline && plays && settings.inlineVideoStart() == XgramSettings.INLINE_VIDEO_START_AUTO
         Tile("0:24", if (playsVideo) 0 else R.drawable.baseline_play_arrow_36_white, if (isInline) (if (playsVideo) .35f else .001f) else 0f, R.id.btn_xgramInlineVideo)
-        Spoiler(settings.spoilerNoBlur())
+        Spoiler(settings.spoilerNoBlur(), settings.pictureText())
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence())
       Link(settings.cleanLinks())
@@ -106,14 +106,21 @@ private fun RowScope.Tile(label: String, @DrawableRes icon: Int, progress: Float
   }
 }
 
-/** A photo under a spoiler: blurred, or only dimmed. */
+/** A photo under a spoiler: blurred, or only dimmed; with a word found in it when pictures are read. */
 @Composable
-private fun RowScope.Spoiler(isClear: Boolean) {
+private fun RowScope.Spoiler(isClear: Boolean, isRead: Boolean) {
   val scheme = MaterialTheme.colorScheme
   Box(Modifier.weight(1f).fillMaxHeight().from(R.id.btn_xgramSpoilerNoBlur, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
     Lake(Modifier.fillMaxSize().then(if (isClear) Modifier else Modifier.blur(14.dp)))
     Box(Modifier.fillMaxSize().background(scheme.scrim.copy(alpha = if (isClear) .35f else .2f)))
     Icon(tgxIcon(R.drawable.baseline_auto_awesome_24), contentDescription = null, tint = scheme.inverseOnSurface, modifier = Modifier.size(24.dp))
+    // A word found in the photo
+    Appear(isRead, Modifier.align(Alignment.BottomCenter).padding(6.dp)) {
+      Row(Modifier.from(R.id.btn_xgramPictureText, CircleShape).background(scheme.primary).padding(start = 5.dp, end = 8.dp, top = 1.dp, bottom = 1.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(13.dp))
+        Text("abc", style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1)
+      }
+    }
   }
 }
 

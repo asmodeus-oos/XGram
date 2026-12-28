@@ -480,6 +480,13 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         }
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
+        // XGram: the words in photos, for the search in a chat
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderPictures));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramPictureText, 0, R.string.XgramPictureText));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramPictureTextInfo));
+
         // Telegram X's Playback through earpiece, for each kind of message; the camera rows are the video messages'
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderVoiceVideo));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -1235,6 +1242,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       v.getToggler().setRadioEnabled(settings.spoilerNoBlur(), isUpdate);
     } else if (itemId == R.id.btn_xgramKeepScreenOn) {
       v.setData(xgramKeepScreenOnName(settings.keepScreenOn()));
+    } else if (itemId == R.id.btn_xgramPictureText) {
+      v.setData(R.string.XgramPictureTextSub);
+      v.getToggler().setRadioEnabled(settings.pictureText(), isUpdate);
     } else if (itemId == R.id.btn_xgramReadAloudSetting) {
       v.setData(R.string.XgramReadAloudSettingSub);
       v.getToggler().setRadioEnabled(settings.readAloud(), isUpdate);
@@ -1286,6 +1296,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setSpoilerNoBlur(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramKeepScreenOn) {
       xgramShowKeepScreenOnOptions();
+    } else if (viewId == R.id.btn_xgramPictureText) {
+      settings.setPictureText(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramReadAloudSetting) {
       settings.setReadAloud(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramSkipSilence) {

@@ -39,7 +39,7 @@ public final class XgramMessageMenu {
    * Under More until the user says otherwise: the menu had grown to eighteen rows (owner, 2026-12-24). Answering,
    * passing on, copying, keeping and deleting stay in sight.
    */
-  private static final String DEFAULT_MORE = "forward_no_sender,stats,read_up_to_here,details,repeat,by_sender,reply_privately,reply_elsewhere,shadow_ban,share_as_image,profile_music,gif_sticker,save_to,cache,xdrive_folder";
+  private static final String DEFAULT_MORE = "forward_no_sender,stats,read_up_to_here,details,repeat,by_sender,reply_privately,reply_elsewhere,shadow_ban,share_as_image,picture_text,profile_music,gif_sticker,save_to,cache,xdrive_folder";
   /** Stored in place of an empty list under {@link #KEY_MORE}: nothing is under More, by choice. */
   private static final String NOTHING = "-";
   /** Reply, Share, Pin, Edit and Copy side by side at the top of the menu (XgramMessageQuick). On by default. */
@@ -114,6 +114,7 @@ public final class XgramMessageMenu {
     new Option("shadow_ban", R.string.XgramShadowBan, R.drawable.baseline_block_24, true, R.id.btn_xgramShadowBan),
     new Option("share_as_image", R.string.XgramShareAsImage, R.drawable.baseline_image_24, true, R.id.btn_xgramShareAsImage),
     new Option("copy_photo", R.string.XgramCopyPhoto, R.drawable.baseline_content_copy_24, true, R.id.btn_xgramCopyPhoto),
+    new Option("picture_text", R.string.XgramPictureTextCopy, R.drawable.baseline_format_text_24, true, R.id.btn_xgramPictureTextCopy),
     new Option("copy", R.string.Copy, R.drawable.baseline_content_copy_24, false, R.id.btn_messageCopy, R.id.btn_copyTranslation),
     new Option("select_text", R.string.XgramSelText, XgramTextSelection.ICON, true, R.id.btn_xgramSelectText),
     new Option("translate", R.string.Translate, R.drawable.baseline_translate_24, false, R.id.btn_chatTranslate, R.id.btn_chatTranslateOff),

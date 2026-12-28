@@ -65,6 +65,7 @@ public final class XgramAccountData {
       XgramLastSeen.forgetAccount(accountId);
       XgramGhost.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramAutoTranslate.forgetAccount(accountId);
+      com.fahadali.xgram.chats.XgramPictureText.forgetAccount(accountId);
       XgramFilters.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramLocalArchive.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramHiddenChats.forgetAccount(accountId);

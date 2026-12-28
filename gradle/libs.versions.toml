@@ -101,6 +101,7 @@ google-play-services-safetynet-latest = "18.1.0"
 google-play-services-mlkit-barcode-scanning-latest = "18.3.1"
 
 google-mlkit-language-id-latest = "17.0.6"
+google-mlkit-text-recognition = "16.0.1" # XGram: text in pictures, with its model in the app (no Play services needed)
 
 # marshmallow
 
@@ -328,6 +329,7 @@ google-play-services-mlkit-barcode-scanning-legacy = { module = "com.google.andr
 google-play-services-mlkit-barcode-scanning-latest = { module = "com.google.android.gms:play-services-mlkit-barcode-scanning", version.ref = "google-play-services-mlkit-barcode-scanning-latest" }
 
 google-mlkit-language-id-legacy = { module = "com.google.mlkit:language-id", version.ref = "google-mlkit-language-id-legacy" }
+google-mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "google-mlkit-text-recognition" }
 google-mlkit-language-id-latest = { module = "com.google.mlkit:language-id", version.ref = "google-mlkit-language-id-latest" }
 
 google-play-services-safetynet-legacy = { module = "com.google.android.gms:play-services-safetynet", version.ref = "google-play-services-safetynet-legacy" }

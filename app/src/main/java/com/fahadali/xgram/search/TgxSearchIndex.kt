@@ -698,6 +698,7 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = links,
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), kw = kw(R.string.XgramSearchKwSizeUnit))
+    row(chatOptions, "ui/pictureText", R.string.XgramPictureText, RowRef(R.id.btn_xgramPictureText), group = R.string.XgramHeaderPictures, kw = kw(R.string.XgramSearchKwPictureText))
     row(chatOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/skipSilence", R.string.XgramSkipSilence, RowRef(R.id.btn_xgramSkipSilence), group = voiceVideo, kw = kw(R.string.XgramSearchKwSkipSilence))

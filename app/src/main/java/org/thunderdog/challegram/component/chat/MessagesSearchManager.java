@@ -84,7 +84,16 @@ public class MessagesSearchManager {
     reset(0L, null, "");
   }
 
+  /** XGram: photos with the words in them (XgramPictureText), for this search. */
+  private java.util.List<TdApi.Message> xgramPhotos = Collections.emptyList();
+
+  /** XGram: only a plain search of the whole chat, not by sender, kind of message, tag or topic. */
+  private boolean xgramFindsPhotos (TdApi.MessageTopic topicId, TdApi.MessageSender fromSender, TdApi.SearchMessagesFilter filter, boolean isSecret, String input) {
+    return com.fahadali.xgram.XgramSettings.instance().pictureText() && topicId == null && fromSender == null && filter == null && xgramSavedTag == null && !isSecret && !input.trim().isEmpty();
+  }
+
   private int reset (long chatId, TdApi.MessageTopic topicId, String input) {
+    xgramPhotos = Collections.emptyList();
     currentChatId = chatId;
     currentTopicId = topicId;
     currentInput = input;
@@ -114,6 +123,9 @@ public class MessagesSearchManager {
   // Typing the search
   public void search (final long chatId, final TdApi.MessageTopic topicId, final TdApi.MessageSender fromSender, final TdApi.SearchMessagesFilter filter, final boolean isSecret, final String input, MessageId foundMsgId) {
     final int contextId = reset(chatId, topicId, input);
+    if (!isSecret) {
+      com.fahadali.xgram.chats.XgramPictureText.onSearch(tdlib, chatId); // XGram: reads its last photos, once
+    }
 
     if (input.length() == 0 && fromSender == null && filter == null && xgramSavedTag == null) {
       delegate.showSearchResult(STATE_NO_INPUT, 0, true, true, null);
@@ -141,6 +153,15 @@ public class MessagesSearchManager {
     searchRunnable = new CancellableRunnable() {
       @Override
       public void act () {
+        if (xgramFindsPhotos(topicId, fromSender, filter, isSecret, input)) {
+          com.fahadali.xgram.chats.XgramPictureText.find(tdlib, chatId, input, photos -> UI.post(() -> {
+            if (MessagesSearchManager.this.contextId == contextId) {
+              xgramPhotos = photos;
+              searchInternal(contextId, chatId, topicId, fromSender, filter, isSecret, input, 0, null, SEARCH_DIRECTION_TOP);
+            }
+          }));
+          return;
+        }
         searchInternal(contextId, chatId, topicId, fromSender, filter, isSecret, input, 0, null, SEARCH_DIRECTION_TOP);
       }
     };
@@ -162,7 +183,14 @@ public class MessagesSearchManager {
         }
         case TdApi.FoundChatMessages.CONSTRUCTOR: {
           TdApi.FoundChatMessages foundChatMessages = (TdApi.FoundChatMessages) object;
-          dispatchMessages(contextId, isMore, direction, foundChatMessages.messages, foundChatMessages.totalCount);
+          TdApi.Message[] found = foundChatMessages.messages;
+          int total = foundChatMessages.totalCount;
+          final java.util.List<TdApi.Message> photos = xgramPhotos; // XGram: the photos between them
+          if (!photos.isEmpty() && direction != SEARCH_DIRECTION_BOTTOM) {
+            found = com.fahadali.xgram.chats.XgramPictureText.merge(found, photos, direction == SEARCH_DIRECTION_TOP ? fromMessageId : found.length > 0 ? found[0].id + 1 : 0, foundChatMessages.nextFromMessageId == 0 || found.length == 0);
+            total += photos.size();
+          }
+          dispatchMessages(contextId, isMore, direction, found, total);
           break;
         }
         case TdApi.FoundMessages.CONSTRUCTOR: {

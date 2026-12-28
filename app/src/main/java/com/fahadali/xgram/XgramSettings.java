@@ -3683,6 +3683,25 @@ public final class XgramSettings {
     put(KEY_READ_ALOUD, on);
   }
 
+  /** Search in a chat finds words in its pictures too (XgramPictureText). */
+  public static final String KEY_PICTURE_TEXT = "xgram_picture_text";
+  private int pictureText = -1;
+
+  public boolean pictureText () {
+    if (pictureText < 0) {
+      pictureText = pmc().getBoolean(KEY_PICTURE_TEXT, false) ? 1 : 0;
+    }
+    return pictureText == 1;
+  }
+
+  public void setPictureText (boolean on) {
+    pictureText = on ? 1 : 0;
+    put(KEY_PICTURE_TEXT, on);
+    if (!on) {
+      com.fahadali.xgram.chats.XgramPictureText.forgetAll();
+    }
+  }
+
   /** What a link to YouTube Music does (XgramMusicLinks): empty to ask, one of its words, or an app's package. */
   public static final String KEY_MUSIC_LINKS = "xgram_music_links";
 

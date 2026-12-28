@@ -485,4 +485,6 @@
   <item type="id" name="xgram_widget_title" />
   <item type="id" name="btn_xgramReadAloud" />
   <item type="id" name="btn_xgramReadAloudSetting" />
+  <item type="id" name="btn_xgramPictureText" />
+  <item type="id" name="btn_xgramPictureTextCopy" />
 </resources>

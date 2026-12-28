@@ -2096,6 +2096,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       if (xgramCanCopyPhoto(item)) {
         ids.append(R.id.btn_xgramCopyPhoto); // XGram: any opened photo, also one of an album or a link preview
         strings.append(R.string.XgramCopyPhoto);
+        ids.append(R.id.btn_xgramPictureTextCopy); // XGram: the words in it
+        strings.append(R.string.XgramPictureTextCopy);
       }
     }
     // XGram: the frame on the screen now, as the video goes on behind the menu
@@ -2267,6 +2269,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       });
     } else if (id == R.id.btn_xgramCopyPhoto) {
       com.fahadali.xgram.chats.XgramMessageActions.copyPhoto(item.getShareFile());
+    } else if (id == R.id.btn_xgramPictureTextCopy) {
+      final TdApi.File photo = item.getShareFile();
+      if (com.fahadali.xgram.chats.XgramPictureText.canCopy(photo)) {
+        com.fahadali.xgram.chats.XgramPictureText.show(this, photo);
+      }
     } else if (id == R.id.btn_xgramCopyFrame || id == R.id.btn_xgramSaveFrame) {
       final Bitmap frame = xgramFrame;
       xgramFrame = null;
