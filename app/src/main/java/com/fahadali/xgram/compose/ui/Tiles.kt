@@ -11,6 +11,25 @@
  */
 package com.fahadali.xgram.compose.ui
 
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.LocalTextStyle
 import org.thunderdog.challegram.core.Lang
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.intl.LocaleList
@@ -74,8 +93,49 @@ internal fun TileRow(id: Int, shapes: ListItemShapes, title: String, value: Stri
  * For a name in a narrow place: a word that may be too long for its line ("Benachrichtigungen") is divided as its language
  * does it, with a hyphen, not at any letter. Only for long words, or shorter ones would be divided to fill the line.
  */
-internal fun TextStyle.forLongWords(text: String): TextStyle =
+private fun TextStyle.forLongWords(text: String): TextStyle =
   if (text.split(' ', '\u00a0').any { it.length >= 14 }) copy(hyphens = Hyphens.Auto, localeList = LocaleList(Lang.locale().toLanguageTag())) else this
+
+/**
+ * A name on a card, wrapped at its spaces: when its longest word is wider than the card the letters get smaller, down to
+ * three quarters, and only then the word is divided. (A layout of its own: the cards of a row ask each other for their
+ * height, and nothing that composes while it is measured can answer that.)
+ */
+@Composable
+internal fun FittedText(text: String, style: TextStyle, color: Color, maxLines: Int, modifier: Modifier = Modifier) {
+  val measurer = rememberTextMeasurer(cacheSize = 4)
+  val base = LocalTextStyle.current.merge(style).copy(color = color)
+  val drawn = remember { mutableStateOf<TextLayoutResult?>(null) }
+  fun fit(width: Int): TextLayoutResult {
+    val limits = Constraints(maxWidth = width)
+    var fitted = base
+    if (width != Constraints.Infinity) {
+      val longest = text.split(' ', '\u00a0', '-').maxOfOrNull { measurer.measure(it, base, softWrap = false, maxLines = 1).size.width } ?: 0
+      if (longest > width) {
+        val scale = width.toFloat() / (longest + 1)
+        val size = base.fontSize * scale.coerceAtLeast(.75f)
+        fitted = base.copy(fontSize = size, lineHeight = base.lineHeight * scale.coerceAtLeast(.75f))
+        if (scale < .75f) fitted = fitted.forLongWords(text)
+      }
+    }
+    return measurer.measure(text, fitted, TextOverflow.Ellipsis, maxLines = maxLines, constraints = limits)
+  }
+  Layout(
+    {}, modifier.semantics { this.text = AnnotatedString(text) }.drawBehind { drawn.value?.let { drawText(it) } },
+    object : MeasurePolicy {
+      override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val result = fit(constraints.maxWidth)
+        drawn.value = result
+        return layout(constraints.constrainWidth(result.size.width), constraints.constrainHeight(result.size.height)) {}
+      }
+
+      override fun IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int) = fit(width).size.height
+      override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int) = fit(width).size.height
+      override fun IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int) = 0
+      override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int) = fit(Constraints.Infinity).size.width
+    }
+  )
+}
 
 /** A tile on a card: a step above it, also in pure black, where the card has the usual color itself. */
 @Composable

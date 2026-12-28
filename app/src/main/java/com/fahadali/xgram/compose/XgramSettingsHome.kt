@@ -11,7 +11,7 @@
  */
 package com.fahadali.xgram.compose
 
-import com.fahadali.xgram.compose.ui.forLongWords
+import com.fahadali.xgram.compose.ui.FittedText
 import android.content.Context
 import android.graphics.RectF
 import android.view.View
@@ -282,7 +282,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
       }
       Column(Modifier.weight(1f)) {
         val name = s(quick.name)
-        Text(name, style = MaterialTheme.typography.titleSmall.forLongWords(name), color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        FittedText(name, MaterialTheme.typography.titleSmall, content, maxLines = 2)
         Text(state, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 1, modifier = Modifier.clearAndSetSemantics { }) // the switch says it
       }
     }
@@ -390,9 +390,9 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           middle()
         }
         Column(Modifier.padding(top = 8.dp)) {
-          Text(title, style = MaterialTheme.typography.titleMedium.forLongWords(title), color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+          FittedText(title, MaterialTheme.typography.titleMedium, content, maxLines = 2)
           if (!sub.isNullOrEmpty()) {
-            Text(sub, style = MaterialTheme.typography.bodySmall.forLongWords(sub), color = if (isError) content else content.copy(alpha = .8f), maxLines = if (isError) 3 else 2, overflow = TextOverflow.Ellipsis)
+            FittedText(sub, MaterialTheme.typography.bodySmall, if (isError) content else content.copy(alpha = .8f), maxLines = if (isError) 3 else 2)
           }
         }
       }

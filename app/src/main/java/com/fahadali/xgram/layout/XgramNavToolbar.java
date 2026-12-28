@@ -4159,7 +4159,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     void setBadge (int count, boolean dot) {
       count = Math.max(0, count);
       dot = dot && count == 0;
-      if (badgeCount == count && badgeDot == dot) {
+      if (badgeCount == count && badgeDot == dot && (count == 0 || XgramNavRail.badgeText(count).equals(drawText))) { // (another language has other digits)
         return;
       }
       badgeCount = count;
