@@ -37,6 +37,7 @@
         android:fontFamily="sans-serif-medium"
         android:singleLine="true"
         android:textColor="@color/xgram_widget_text"
+        android:textAlignment="viewStart"
         android:textSize="14sp" />
 
       <TextView
@@ -46,6 +47,7 @@
         android:ellipsize="end"
         android:singleLine="true"
         android:textColor="@color/xgram_widget_subtext"
+        android:textAlignment="viewStart"
         android:textSize="13sp" />
     </LinearLayout>
 

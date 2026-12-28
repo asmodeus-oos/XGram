@@ -286,6 +286,7 @@ public final class XgramSpeechPacks {
       }
       if (!isNeeded) {
         progress.remove(pack.name); // a download under way stops
+        runs.remove(pack.name);
         delete(pack);
       }
       if (!isAnyNeeded) {
@@ -308,6 +309,8 @@ public final class XgramSpeechPacks {
 
   /** Percent by pack, while it is downloading. */
   private static final Map<String, Integer> progress = new ConcurrentHashMap<>();
+  /** The download of each pack that counts: turned off and on again, the one before it is over. */
+  private static final Map<String, Object> runs = new ConcurrentHashMap<>();
   private static final Set<String> failed = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
   private static final List<Runnable> listeners = new CopyOnWriteArrayList<>();
   private static @Nullable ExecutorService loader;
@@ -331,6 +334,8 @@ public final class XgramSpeechPacks {
       return;
     }
     progress.put(pack.name, 0);
+    final Object run = new Object();
+    runs.put(pack.name, run);
     if (loader == null) {
       loader = Executors.newSingleThreadExecutor(runnable -> {
         final Thread thread = new Thread(runnable, "XgramSpeechPacks");
@@ -347,15 +352,18 @@ public final class XgramSpeechPacks {
         total += file.file().exists() ? 0 : file.size;
       }
       for (Pack file : files) {
-        if (ok && !file.file().exists() && progress.containsKey(pack.name)) {
-          ok = load(file, pack, before, total);
+        if (ok && !file.file().exists()) {
+          ok = runs.get(pack.name) == run && load(file, pack, run, before, total);
           before += file.size;
         }
       }
       final boolean isDone = ok;
       UI.post(() -> {
-        final boolean isWanted = progress.remove(pack.name) != null;
-        if (!isDone && isWanted) {
+        if (!runs.remove(pack.name, run)) {
+          return;
+        }
+        progress.remove(pack.name);
+        if (!isDone) {
           final Set<String> picked = picked();
           for (String code : pack.languages()) {
             if (picked.remove(code)) {
@@ -373,14 +381,16 @@ public final class XgramSpeechPacks {
   private static final class Counted extends FilterInputStream {
     final MessageDigest digest;
     final Pack pack;
+    final Object run;
     final long before, total;
     long count;
     int percent;
 
-    Counted (InputStream in, MessageDigest digest, Pack pack, long before, long total) {
+    Counted (InputStream in, MessageDigest digest, Pack pack, Object run, long before, long total) {
       super(in);
       this.digest = digest;
       this.pack = pack;
+      this.run = run;
       this.before = before;
       this.total = total;
     }
@@ -393,7 +403,7 @@ public final class XgramSpeechPacks {
 
     @Override
     public int read (byte[] b, int off, int len) throws IOException {
-      if (!progress.containsKey(pack.name)) {
+      if (runs.get(pack.name) != run) {
         throw new IOException("stopped");
       }
       final int read = super.read(b, off, len);
@@ -413,7 +423,7 @@ public final class XgramSpeechPacks {
   }
 
   /** @param pack the one [file] is downloaded for */
-  private static boolean load (Pack file, Pack pack, long before, long total) {
+  private static boolean load (Pack file, Pack pack, Object run, long before, long total) {
     final File folder = folder(), part = new File(folder, file.name + ".part");
     if (!folder.isDirectory() && !folder.mkdirs()) {
       return false;
@@ -426,7 +436,7 @@ public final class XgramSpeechPacks {
         throw new IOException("HTTP " + response.code());
       }
       final MessageDigest digest = MessageDigest.getInstance("SHA-256");
-      final Counted counted = new Counted(body.byteStream(), digest, pack, before, total);
+      final Counted counted = new Counted(body.byteStream(), digest, pack, run, before, total);
       final byte[] buffer = new byte[64 * 1024];
       try (InputStream in = new GZIPInputStream(counted, buffer.length); OutputStream out = new FileOutputStream(part)) {
         for (int read = in.read(buffer); read != -1; read = in.read(buffer)) {
