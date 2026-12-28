@@ -9,7 +9,6 @@
   <string name="XgramWidgetNoPinned">Pin a chat in XGram and it shows here</string>
   <string name="XgramWidgetLocked">Your passcode lock hides your chats here</string>
   <string name="XgramWidgetLogin">Log in to XGram first</string>
-  <string name="XgramWidgetMore">%s more</string>
   <string name="XgramWidgets">Home screen widgets</string>
   <string name="XgramWidgetsSub">Unread or pinned chats on your phone\'s home screen</string>
   <string name="XgramWidgetsInfo">Hidden chats never show in a widget, and looking at one marks nothing as read. With a passcode lock the chats only show if the lock allows them in notifications too.</string>

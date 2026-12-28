@@ -10,7 +10,7 @@
   <string name="XgramMusicLinksAsk">Ask each time</string>
   <string name="XgramMusicLinksHere">Play here</string>
   <string name="XgramMusicLinksBrowser">Open in the browser</string>
-  <string name="XgramMusicLinksAlways">Always do the same…</string>
+  <string name="XgramMusicLinksAlways">Always open with…</string>
   <string name="XgramSearchKwMusicLinks">music, song, YouTube Music, OneMusic, player, open with, link</string>
   <!-- Translation: the chat list -->
   <string name="XgramTrList">Translate the chat list</string>
@@ -38,7 +38,7 @@
   <string name="XgramHeaderPictures">Pictures</string>
   <string name="XgramPictureText">Find text in pictures</string>
   <string name="XgramPictureTextSub">Search in a chat also finds words inside its pictures</string>
-  <string name="XgramPictureTextInfo">Pictures are read on your phone and stay on it: the ones on your screen, and the last ones of a chat you search in, if they are downloaded. It reads Latin letters, not Urdu or Arabic.</string>
+  <string name="XgramPictureTextInfo">Pictures are read on your phone and stay on it: the ones on your screen, and the last ones of a chat you search in, if they are downloaded. It only reads Latin letters, not Urdu or Arabic.</string>
   <string name="XgramPictureTextCopy">Text in the picture</string>
   <string name="XgramPictureTextNone">There is no text to read in this picture</string>
   <string name="XgramSearchKwPictureText">OCR, text in photos, scan, receipt, read, search pictures, recognize</string>

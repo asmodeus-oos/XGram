@@ -48,14 +48,14 @@
   <string name="XgramSpeechTinyInfo">On this phone with TinyASR, Telegram\'s own speech model. Free, unlimited, and no voice message leaves the phone. Every language is a download of 30 to 40 MB.</string>
   <string name="XgramSpeechLanguages">Offline languages</string>
   <string name="XgramSpeechLanguagesNone">None yet</string>
-  <string name="XgramSpeechLanguagesInfo">Pick the languages people send you voice messages in. With several, XGram listens which one it is. Fewer languages make fewer mistakes. The downloads come from huggingface.co, where Telegram publishes them.</string>
+  <string name="XgramSpeechLanguagesInfo">Pick the languages people send you voice messages in. With several, XGram works out which one it is by listening. Fewer languages make fewer mistakes. The downloads come from huggingface.co, where Telegram publishes them.</string>
   <string name="XgramSpeechPackSize">%s to download</string>
   <string name="XgramSpeechPackLoading">Downloading, %s%%</string>
   <string name="XgramSpeechPackHere">On this phone, %s</string>
   <string name="XgramSpeechPackFailed">Couldn\'t download. Tap to try again</string>
-  <string name="XgramSpeechTinyNoLanguage">Pick a language first: Settings, Voice to text, Offline languages</string>
+  <string name="XgramSpeechTinyNoLanguage">Pick a language first: Settings › Chats and messages › Voice to text › Offline languages</string>
   <string name="XgramSpeechTinyWait">The language is still downloading</string>
-  <string name="XgramSpeechTinyOff">TinyASR closed the app twice on this phone, so it stopped. Pick it again in Voice to text to give it another try</string>
+  <string name="XgramSpeechTinyOff">TinyASR made the app close twice on this phone, so it was switched off. Pick it again in Voice to text to give it another try</string>
   <string name="XgramSpeechTinyMissing">TinyASR doesn\'t run on this phone</string>
   <string name="XgramSearchKwSpeechTiny">offline, TinyASR, on this phone, languages, download, transcribe, Urdu, private</string>
 </resources>
