@@ -2050,7 +2050,10 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
           }
         }
         long timestamp = System.currentTimeMillis();
-        MessagesController.ReplyInfo replyInfo = controller.obtainReplyTo();
+        // XGram: Ask before sending: the reply stays above the box until it is sent, Cancel keeps it
+        final boolean xgramMayAsk = com.fahadali.xgram.XgramSettings.instance().askSendStickers() || com.fahadali.xgram.XgramSettings.instance().askSendGifs();
+        com.fahadali.xgram.chats.XgramAskSend.hold(inputContentInfo);
+        MessagesController.ReplyInfo replyInfo = xgramMayAsk ? controller.getCurrentReplyId() : controller.obtainReplyTo();
         TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
         TdApi.MessageTopic topicId = controller.getMessageTopicId(replyInfo);
         boolean silent = controller.obtainSilentMode();
@@ -2101,6 +2104,9 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
           final boolean xgramAsks = com.fahadali.xgram.chats.XgramAskSend.asksFromKeyboard(content);
           final android.graphics.drawable.Drawable xgramPicture = xgramAsks ? com.fahadali.xgram.chats.XgramAskSend.decode(uri) : null;
           final Runnable xgramSend = () -> {
+            if (xgramMayAsk && replyInfo != null && !controller.isDestroyed() && controller.getChatId() == chatId) {
+              controller.closeReply(true, false);
+            }
             if (needMenu) {
               tdlib.ui().showScheduleOptions(controller, chatId, false,
                 (sendOptions, disableMarkdown) -> {
@@ -2128,8 +2134,10 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
             if (controller.showRestriction(this, tdlib.getRestrictionText(chat, content))) {
               return;
             }
-            if (xgramAsks && !controller.isDestroyed()) {
-              com.fahadali.xgram.chats.XgramAskSend.show(controller, content instanceof TdApi.InputMessageAnimation, xgramPicture, xgramSend);
+            if (xgramAsks) {
+              if (!controller.isDestroyed()) { // the chat was closed: nobody to ask, nothing to send
+                com.fahadali.xgram.chats.XgramAskSend.show(controller, content instanceof TdApi.InputMessageAnimation, xgramPicture, xgramSend);
+              }
             } else {
               xgramSend.run();
             }

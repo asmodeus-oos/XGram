@@ -117,6 +117,7 @@ internal fun MessageBoxPreview() {
     isTyping = false
     if (isRecorded) sent = Sent.PHOTO
   }
+  OnChange(settings.floatingBox()) { if (isRecorded) sent = Sent.PHOTO }
   val delay = if (asks || isRecorded) 0 else settings.undoSendSeconds()
   Picture(MESSAGE_BOX_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {

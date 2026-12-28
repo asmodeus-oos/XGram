@@ -19,6 +19,7 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -46,6 +47,8 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
+import java.util.ArrayDeque;
+
 import me.vkryl.core.lambda.FutureBool;
 
 /**
@@ -56,6 +59,9 @@ import me.vkryl.core.lambda.FutureBool;
 public final class XgramAskSend {
   /** What is sent right now was already confirmed. Main thread only. */
   private static boolean confirmed;
+  private static final long ASK_AGAIN_AFTER = 400L;
+  private static long lastAsked;
+  private static final ArrayDeque<Object> fromKeyboard = new ArrayDeque<>();
 
   private XgramAskSend () { }
 
@@ -107,6 +113,11 @@ public final class XgramAskSend {
   }
 
   private static void ask (ViewController<?> c, boolean isGif, @Nullable Preview preview, Runnable send) {
+    final long now = SystemClock.uptimeMillis();
+    if (lastAsked != 0 && now - lastAsked < ASK_AGAIN_AFTER) {
+      return; // a double tap: one sheet
+    }
+    lastAsked = now;
     final String question = Lang.getString(isGif ? R.string.XgramAskSendGif : R.string.XgramAskSendSticker);
     final boolean isExpressive = XgramExpressive.isEnabled();
     final ViewController.Options.Builder b = new ViewController.Options.Builder();
@@ -122,12 +133,26 @@ public final class XgramAskSend {
       .xgramSetSheetOnly()
       .xgramSetPicture(preview);
     options.setIgnoreOtherPopUps(true); // over an open sticker pack, which stays after Cancel
+    final boolean[] isAnswered = new boolean[1]; // the sheet still takes taps while it goes away
     c.showOptions(options, (itemView, id) -> {
-      if (id == R.id.btn_send) {
+      if (id == R.id.btn_send && !isAnswered[0]) {
+        isAnswered[0] = true;
         send.run();
       }
       return true;
     });
+  }
+
+  /**
+   * What the phone's keyboard gave can only be read while its {@code InputContentInfo} is around: the last ones stay,
+   * for the sheet and for the upload after it.
+   */
+  @UiThread
+  public static void hold (@NonNull Object contentInfo) {
+    fromKeyboard.addLast(contentInfo);
+    if (fromKeyboard.size() > 4) {
+      fromKeyboard.removeFirst();
+    }
   }
 
   /** The keyboard's sticker or GIF, moving when it can. Null when this phone can't read it. */
