@@ -976,6 +976,35 @@ public class MessagesController extends ViewController<MessagesController.Argume
     messagesView.xgramSetBottomFade(Math.round(fieldBottom - messagesView.getTop() - messagesView.getTranslationY()), Screen.dp(28f));
   }
 
+  /**
+   * The whole floating box in the chat's coordinates, the field and the reply above it as one shape, for its soft shadow
+   * (XgramFloatingBox.Shadow): the same places as in XgramInputFieldBackground, ComposerBlockDrawable and XgramClassicBoxPart.
+   * Returns the radius of its corners, 0 while nothing floats.
+   */
+  private float xgramFloatingBoxAt (android.graphics.RectF out) {
+    if (bottomWrap == null || bottomWrap.getVisibility() != View.VISIBLE || !xgramIsBoxFloating() || inputView.getVisibility() != View.VISIBLE) {
+      return 0f;
+    }
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final float start = expressive ? com.fahadali.xgram.appearance.XgramM3Chat.fieldStart() : Screen.dp(6f), end = expressive ? xgramFieldEndPx() : start;
+    final float gap = expressive ? (Screen.dp(49f) - Screen.dp(com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX)) / 2f : Screen.dpf(4.5f);
+    final float left = bottomWrap.getX() + inputView.getX(), top = bottomWrap.getY() + inputView.getY();
+    final float connect = replyBarView != null ? MathUtils.clamp(getReplyOffset() / (float) Screen.dp(48f)) : 0f;
+    final boolean rtl = expressive && Lang.rtl();
+    out.set(left + (rtl ? end : start), top + gap * (1f - connect), left + inputView.getWidth() - (rtl ? start : end), top + inputView.getHeight() - gap);
+    if (out.width() <= 0f || out.height() <= 0f) {
+      return 0f;
+    }
+    final float radius = Math.min(Screen.dp(expressive ? com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC : 22f), out.height() / 2f);
+    if (connect > 0f && replyBarView.getVisibility() == View.VISIBLE) {
+      final float replyTop = replyBarView.getY() + (expressive ? Screen.dp(4f) : Screen.dpf(4.5f));
+      if (replyTop < out.top) {
+        out.top += (replyTop - out.top) * replyBarView.getAlpha(); // it fades in as it comes out of the field
+      }
+    }
+    return radius;
+  }
+
   private int xgramUnderBoxRoom () {
     // The row, what is under it, and a few more lines of text: a taller box shows the chat's background further down
     return xgramBoxFrosted() || (xgramListBelowBox() && com.fahadali.xgram.XgramSettings.instance().floatingBox()) ? Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()) + xgramBarInsetWithoutIme() + Screen.dp(72f) : 0;
@@ -2071,6 +2100,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final boolean xgramListBelowBox = xgramListBelowBox(); // XGram: Frosted bars: the messages go on under the message box
     if (xgramListBelowBox) {
       contentView.addView(messagesView);
+      contentView.addView(new com.fahadali.xgram.chats.XgramFloatingBox.Shadow(context, this::xgramFloatingBoxAt), // XGram: a floating box's, in a light theme
+        new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
     if (!inPreviewMode) {
       contentView.addView(replyBarView);

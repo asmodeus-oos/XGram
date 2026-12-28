@@ -49,6 +49,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.fahadali.xgram.chats.XgramFloatingBox
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -133,7 +140,7 @@ internal fun MessageBoxPreview() {
         drawRect(surface, Offset(-side, -5.dp.toPx()), Size(size.width + side * 2f, size.height + 5.dp.toPx() + side), alpha = bar)
       }) {
         Box(Modifier.matchParentSize().from(R.id.btn_xgramFloatingBox))
-        Composer(isTyping, hasHint = true) { isTyping = !isTyping }
+        Composer(isTyping, hasHint = true, lift = 1f - bar) { isTyping = !isTyping }
       }
       Appear(isTyping) { Keyboard() }
     }
@@ -146,9 +153,9 @@ internal fun InputButtonsPreview() {
   settingsVersion()
   Picture(INPUT_BUTTONS_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-      Composer(false, hasHint = false, null)
+      Composer(false, hasHint = false, onTap = null)
       Appear(XgramUrduText.isOn()) { UrduChip() }
-      Composer(true, hasHint = false, null)
+      Composer(true, hasHint = false, onTap = null)
     }
   }
 }
@@ -246,18 +253,25 @@ private fun UndoBar(delay: Int) {
   }
 }
 
-/** The message box: empty with its buttons, or with something typed. [onTap] on its text types or clears it. */
+/** The message box: empty with its buttons, or with something typed. [lift]: 1 when it floats. [onTap] on its text types or clears it. */
 @Composable
-private fun Composer(isTyping: Boolean, hasHint: Boolean, onTap: (() -> Unit)?) {
+private fun Composer(isTyping: Boolean, hasHint: Boolean, lift: Float = 0f, onTap: (() -> Unit)?) {
   settingsVersion()
   val settings = XgramSettings.instance()
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val height by animateDpAsState(XgramSettings.composerRowDp().dp, motion.defaultSpatialSpec(), label = "xgramBox")
   val tap = Modifier.clickable(enabled = onTap != null) { onTap?.invoke() }
+  // Floating, it has the colour and the shadow it has in a chat (XgramFloatingBox)
+  val shape = RoundedCornerShape(26.dp)
+  val shadow = if (scheme.surface.luminance() > .5f) lift.coerceIn(0f, 1f) else 0f
+  val color = if (lift > 0f) lerp(scheme.surfaceContainerHigh, Color(XgramFloatingBox.color()), lift.coerceIn(0f, 1f)) else scheme.surfaceContainerHigh
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
     Row(
-      Modifier.weight(1f).height(height).clip(RoundedCornerShape(26.dp)).background(scheme.surfaceContainerHigh).padding(start = 9.dp, end = 4.dp),
+      Modifier.weight(1f).height(height)
+        .dropShadow(shape, Shadow(radius = 13.dp, color = Color.Black, offset = DpOffset(0.dp, 4.dp), alpha = .15f * shadow))
+        .dropShadow(shape, Shadow(radius = 3.dp, color = Color.Black, offset = DpOffset(0.dp, 1.dp), alpha = .13f * shadow))
+        .clip(shape).background(color).padding(start = 9.dp, end = 4.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
       // Held, it sends what was sent last
