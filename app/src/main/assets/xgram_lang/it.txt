@@ -353,6 +353,8 @@ XgramAllMedia13	Il tuo menu allegati
 XgramAllMedia13Text	Tieni premuta una scheda e trascinala. Quella al centro si apre per prima
 XgramAllMedia14	File PDF
 XgramAllMedia14Text	Leggili dentro XGram: cerca, copia il testo, vai a una pagina
+XgramAllMedia15	Grandangolo nei videomessaggi
+XgramAllMedia15Text	Tocca il pulsante del grandangolo mentre registri per mostrare di più intorno a te
 XgramAllMedia1Text	Ritaglio, colori, disegno, testo e sticker, con annulla
 XgramAllMedia2	Scontorna
 XgramAllMedia2Text	Bacchetta magica e gomma per sfondo, nell'editor di foto
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	I prelievi non sono ancora disponibili per questo canale
 XgramRichButtonOther	Questo pulsante qui non funziona ancora
 XgramRichMessageOpen	Apri in Visualizzazione rapida
 XgramRoundFlash	Flash
+XgramRoundWide	Grandangolo nei videomessaggi
+XgramRoundWideNeedsHq	Su questo telefono funziona con i videomessaggi in alta qualità
+XgramRoundWideSub	Un pulsante durante la registrazione mostra di più intorno a te
 XgramRowMenu	Menu di una chat nell'elenco
 XgramRowMenuInfo	Cosa mostra il menu di una chat nell'elenco chat, e in che ordine. Puoi anche tenere premuta un'opzione nel menu stesso e sistemarla lì. Un'opzione compare solo per le chat a cui si applica.
 XgramSantaHat	Cappello di Babbo Natale
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Dopo Invia un messaggio aspetta qualche secondo, così 
 XgramWhatsNew	Novità
 XgramWhatsNewIntro	Quasi tutte le righe aprono la funzione. Tutto ciò che XGram sa fare è in Scopri XGram.
 XgramWhatsNewOutro	Ritrovi questo elenco nelle Impostazioni, sotto Informazioni.
+XgramWideAngle	Grandangolo
 XgramWidgetLocked	Il blocco con codice nasconde qui le tue chat
 XgramWidgetLogin	Prima accedi a XGram
 XgramWidgetNoPinned	Fissa una chat in XGram e comparirà qui

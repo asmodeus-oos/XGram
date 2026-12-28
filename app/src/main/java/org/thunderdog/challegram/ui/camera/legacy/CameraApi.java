@@ -90,13 +90,65 @@ public abstract class CameraApi {
       mPreviewWidth = viewWidth;
       mPreviewHeight = viewHeight;
       onPreviewSizeChanged(viewWidth, viewHeight);
-      if (isCameraActive && !isCameraBusy()) {
+      if (isCameraActive && !isCameraBusy() && xgramFollowsViewSize()) { // XGram
         setCameraActive(false);
         setCameraActive(true);
       }
     }
   }
   protected abstract void onPreviewSizeChanged (int newWidth, int newHeight);
+
+  // XGram: for the camera of round videos (XgramRoundCamera)
+
+  /** Whether the camera opens again when its view gets another size. */
+  protected boolean xgramFollowsViewSize () {
+    return true;
+  }
+
+  /** Turns a camera picture's texture matrix with the screen, for a camera that doesn't do it by itself. */
+  public void xgramTurn (float[] matrix) { }
+
+  protected final void xgramSetZoom (float zoom) {
+    setZoom(zoom);
+  }
+
+  protected final boolean xgramHasRoundRecorder () {
+    return hasRoundRecorder();
+  }
+
+  /** A round video is being recorded with it. */
+  public final boolean xgramIsCapturing () {
+    final RoundVideoRecorder recorder = roundRecorder;
+    return Config.ROUND_VIDEOS_RECORD_SUPPORTED && recorder != null && recorder.isCapturing();
+  }
+
+  public final int xgramCameraIndex () {
+    return mRequestedCameraIndex;
+  }
+
+  /** Opens with this camera next; what another interface had open has the same number here (the preferred side is the first). */
+  public final void xgramStartWith (int cameraIndex) {
+    if (!checkCameraThread()) {
+      post(() -> xgramStartWith(cameraIndex), 0);
+      return;
+    }
+    if (!isCameraActive) {
+      mRequestedCameraIndex = cameraIndex;
+    }
+  }
+
+  /** Ends its threads, once they are through with what they have to do. Nothing may be asked of it from then on. */
+  public final void xgramQuit () {
+    cameraThread.post(() -> backgroundThread.post(() -> {
+      cameraThread.post(() -> cameraThread.quitLooper(true), 0);
+      backgroundThread.quitLooper(true);
+    }, 0), 1000L);
+  }
+
+  /** False while the recording still goes over from one camera to another. */
+  protected final boolean xgramCanChangeCamera () {
+    return !hasRoundRecorder() || roundRecorder.canSwitchToNewCamera();
+  }
 
   private boolean isCameraBusy () {
     return isVideoCapturing || (hasRoundRecorder() && roundRecorder.isCapturing());
@@ -845,7 +897,7 @@ public abstract class CameraApi {
       return;
     }
 
-    if (Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
+    if (hasRoundRecorder()) { // XGram: none while one camera interface hands over to the other
       roundRecorder.startCapture(delegate, key, outputPath);
     }
   }
@@ -856,7 +908,7 @@ public abstract class CameraApi {
       return;
     }
 
-    if (Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
+    if (hasRoundRecorder()) { // XGram
       roundRecorder.finishCapture(key, saveResult);
     }
   }

@@ -353,6 +353,8 @@ XgramAllMedia13	Size özel ek menüsü
 XgramAllMedia13Text	Bir sekmeyi basılı tutup sürükleyin. İlk olarak ortadaki açılır
 XgramAllMedia14	PDF dosyaları
 XgramAllMedia14Text	XGram içinde oku: ara, metin kopyala, sayfaya git
+XgramAllMedia15	Görüntülü mesajlarda geniş açı
+XgramAllMedia15Text	Çevrenizden daha fazlasını göstermek için kayıt sırasında geniş açı düğmesine dokunun
 XgramAllMedia1Text	Kırpma, renkler, çizim, metin ve çıkartmalar; geri alınabilir
 XgramAllMedia2	Kesip çıkarma
 XgramAllMedia2Text	Fotoğraf düzenleyicide sihirli değnek ve arka plan silgisi
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Bu kanal için para çekme henüz kullanılamıyor
 XgramRichButtonOther	Bu düğme burada henüz çalışmıyor
 XgramRichMessageOpen	Hızlı Görünüm'de aç
 XgramRoundFlash	Flaş
+XgramRoundWide	Görüntülü mesajlarda geniş açı
+XgramRoundWideNeedsHq	Bu telefonda yüksek kaliteli görüntülü mesajlarla çalışır
+XgramRoundWideSub	Kayıt sırasında bir düğme çevrenizden daha fazlasını gösterir
 XgramRowMenu	Listedeki sohbetin menüsü
 XgramRowMenuInfo	Sohbet listesindeki bir sohbetin menüsünde nelerin, hangi sırayla görüneceği. Menünün içinde de bir seçeneği basılı tutup hemen orada düzenleyebilirsiniz. Bir seçenek yalnızca geçerli olduğu sohbetlerde görünür.
 XgramSantaHat	Noel Baba şapkası
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Mesaj, Gönder'den sonra birkaç saniye bekler; kimseye
 XgramWhatsNew	Yenilikler
 XgramWhatsNewIntro	Çoğu satır özelliği açar. XGram'ın yapabildiği her şey XGram'ı tanıyın sayfasında.
 XgramWhatsNewOutro	Bu listeyi Ayarlar'da, Hakkında bölümünde yeniden bulabilirsiniz.
+XgramWideAngle	Geniş açı
 XgramWidgetLocked	Geçiş kodu kilidiniz sohbetlerinizi burada gizliyor
 XgramWidgetLogin	Önce XGram'a giriş yapın
 XgramWidgetNoPinned	XGram'da bir sohbet sabitleyin, burada görünsün

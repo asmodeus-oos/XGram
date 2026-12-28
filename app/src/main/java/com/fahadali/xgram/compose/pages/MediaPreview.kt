@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +44,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
@@ -50,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.camera.XgramRoundWide
 import com.fahadali.xgram.compose.ui.Appear
 import com.fahadali.xgram.compose.ui.Lake
 import com.fahadali.xgram.compose.ui.Picture
@@ -82,6 +87,8 @@ internal fun MediaPreview() {
         val playsVideo = isInline && plays && settings.inlineVideoStart() == XgramSettings.INLINE_VIDEO_START_AUTO
         Tile("0:24", if (playsVideo) 0 else R.drawable.baseline_play_arrow_36_white, if (isInline) (if (playsVideo) .35f else .001f) else 0f, R.id.btn_xgramInlineVideo)
         Spoiler(settings.spoilerNoBlur(), settings.pictureText())
+        // A phone whose cameras always show all they see has no such button
+        if (XgramRoundWide.isSupported(LocalContext.current)) RoundVideo(settings.roundWide())
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence(), settings.voiceHq(), settings.voiceNoiseFilter())
       Link(settings.cleanLinks())
@@ -131,6 +138,32 @@ private fun RowScope.Spoiler(isClear: Boolean, isRead: Boolean) {
       Row(Modifier.from(R.id.btn_xgramPictureText, CircleShape).background(scheme.primary).padding(start = 5.dp, end = 8.dp, top = 1.dp, bottom = 1.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(13.dp))
         Text("abc", style = MaterialTheme.typography.labelSmall, color = scheme.onPrimary, maxLines = 1)
+      }
+    }
+  }
+}
+
+/** A round video of somebody at the lake: close, or with more of the lake and the button that does it. */
+@Composable
+private fun RowScope.RoundVideo(hasWide: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val zoom by animateFloatAsState(if (hasWide) 1f else 1.9f, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "xgramRoundWide")
+  Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+    Box(Modifier.aspectRatio(1f)) {
+      Box(Modifier.fillMaxSize().from(R.id.btn_xgramRoundWide, CircleShape)) {
+        Box(Modifier.fillMaxSize().graphicsLayer {
+          scaleX = zoom
+          scaleY = zoom
+          transformOrigin = TransformOrigin(.5f, .85f)
+        }) {
+          Lake(Modifier.fillMaxSize())
+          Icon(tgxIcon(R.drawable.baseline_person_24), contentDescription = null, tint = scheme.inverseSurface, modifier = Modifier.align(Alignment.BottomCenter).fillMaxSize(.55f))
+        }
+      }
+      Appear(hasWide, Modifier.align(Alignment.BottomEnd)) {
+        Box(Modifier.size(24.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(R.drawable.baseline_zoom_out_map_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(15.dp))
+        }
       }
     }
   }

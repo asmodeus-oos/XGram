@@ -353,6 +353,8 @@ XgramAllMedia13	您的附件菜单
 XgramAllMedia13Text	长按标签页并拖动。中间的标签页会首先打开
 XgramAllMedia14	PDF 文件
 XgramAllMedia14Text	在 XGram 中阅读：搜索、复制文字、转到页面
+XgramAllMedia15	圆形视频广角
+XgramAllMedia15Text	录制时点按广角按钮，显示周围更多画面
 XgramAllMedia1Text	裁剪、调色、涂鸦、文字和贴纸，支持撤销
 XgramAllMedia2	抠图
 XgramAllMedia2Text	照片编辑器中的魔棒和背景橡皮擦
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	此频道暂不支持提现
 XgramRichButtonOther	此按钮在这里暂不可用
 XgramRichMessageOpen	在即时预览中打开
 XgramRoundFlash	闪光灯
+XgramRoundWide	圆形视频广角
+XgramRoundWideNeedsHq	在这部手机上适用于高清圆形视频
+XgramRoundWideSub	录制时可用按钮显示周围更多画面
 XgramRowMenu	列表中聊天的菜单
 XgramRowMenuInfo	聊天列表中聊天的菜单所显示的选项及其顺序。您也可以在菜单中直接长按任意选项进行调整。选项只会对适用的聊天显示。
 XgramSantaHat	圣诞帽
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	点按发送后，消息会等待几秒，您可以在�
 XgramWhatsNew	新功能
 XgramWhatsNewIntro	点按大多数行可打开对应功能。XGram 的全部功能都在“玩转 XGram”中。
 XgramWhatsNewOutro	您可以在“设置”的“关于”中再次找到此列表。
+XgramWideAngle	广角
 XgramWidgetLocked	密码锁已开启，此处不显示您的聊天
 XgramWidgetLogin	请先登录 XGram
 XgramWidgetNoPinned	在 XGram 中置顶聊天，就会显示在这里

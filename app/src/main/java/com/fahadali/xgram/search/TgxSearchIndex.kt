@@ -712,6 +712,8 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera))
     row(chatOptions, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera),
       visible = { !Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED })
+    row(chatOptions, "ui/roundWide", R.string.XgramRoundWide, RowRef(R.id.btn_xgramRoundWide), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera),
+      visible = { com.fahadali.xgram.camera.XgramRoundWide.isSupported(org.thunderdog.challegram.tool.UI.getAppContext()) })
     row(chatOptions, "ui/cameraType", R.string.CameraType, RowRef(R.id.btn_cameraType), group = camera, kw = kw(R.string.XgramSearchKwCamera),
       visible = { Config.CUSTOM_CAMERA_AVAILABLE && Config.CAMERA_X_AVAILABLE })
     row(chatOptions, "ui/systemCamera", R.string.CameraUseSystem, RowRef(R.id.btn_cameraType), group = camera, kw = kw(R.string.XgramSearchKwCamera),

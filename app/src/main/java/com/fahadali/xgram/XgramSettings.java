@@ -3748,6 +3748,25 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_STAY_ON_SEND, stay).apply();
   }
 
+  // Wide angle in round videos (Media, links and camera, XgramRoundCamera): the button, and whether it was on last
+  public static final String KEY_ROUND_WIDE = "xgram_round_wide", KEY_ROUND_WIDE_ON = "xgram_round_wide_on";
+
+  public boolean roundWide () {
+    return pmc().getBoolean(KEY_ROUND_WIDE, true);
+  }
+
+  public void setRoundWide (boolean hasButton) {
+    pmc().edit().putBoolean(KEY_ROUND_WIDE, hasButton).apply();
+  }
+
+  public boolean roundWideOn () {
+    return pmc().getBoolean(KEY_ROUND_WIDE_ON, false);
+  }
+
+  public void setRoundWideOn (boolean isWide) {
+    pmc().edit().putBoolean(KEY_ROUND_WIDE_ON, isWide).apply();
+  }
+
   // PDF files open in XGram (Media, links and camera, XgramPdf)
   public static final String KEY_PDF = "xgram_pdf_files";
 

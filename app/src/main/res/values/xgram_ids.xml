@@ -501,6 +501,7 @@
   <item type="id" name="btn_xgramReadAloudSetting" />
   <item type="id" name="btn_xgramPictureText" />
   <item type="id" name="btn_xgramPdf" />
+  <item type="id" name="btn_xgramRoundWide" />
   <item type="id" name="btn_xgramPictureTextCopy" />
   <item type="id" name="btn_xgramReplyAtMoment" />
   <item type="id" name="btn_xgramSelectionMenu" />

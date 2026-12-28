@@ -353,6 +353,8 @@ XgramAllMedia13	Ваш мени за прилоге
 XgramAllMedia13Text	Дуго притисните картицу и превуците је. Средња се отвара прва
 XgramAllMedia14	PDF датотеке
 XgramAllMedia14Text	Читајте их у XGram-у: претрага, копирање текста, одлазак на страницу
+XgramAllMedia15	Широки угао у округлим видео-порукама
+XgramAllMedia15Text	Додирните дугме за широки угао док снимате да прикажете више око себе
 XgramAllMedia1Text	Исецање, боје, цртање, текст и налепнице, уз опозив
 XgramAllMedia2	Издвајање
 XgramAllMedia2Text	Чаробни штапић и гумица за позадину, у уређивачу фотографија
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Подизање још није доступно за �
 XgramRichButtonOther	Ово дугме овде још не ради
 XgramRichMessageOpen	Отвори у брзом прегледу
 XgramRoundFlash	Блиц
+XgramRoundWide	Широки угао у округлим видео-порукама
+XgramRoundWideNeedsHq	На овом телефону ради са округлим видео-порукама у HQ
+XgramRoundWideSub	Дугме током снимања приказује више око вас
 XgramRowMenu	Мени ћаскања на листи
 XgramRowMenuInfo	Шта приказује мени ћаскања на листи ћаскања и којим редом. Било коју опцију можете дуго да притиснете и у самом менију и тамо је преместите. Опција се приказује само за ћаскања за која важи.
 XgramSantaHat	Капа Деда Мраза
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Порука сачека неколико секунд
 XgramWhatsNew	Шта је ново
 XgramWhatsNewIntro	Већина редова отвара функцију. Све што XGram може налази се у одељку Упознајте XGram.
 XgramWhatsNewOutro	Ову листу ћете поново наћи у Подешавањима, у одељку О апликацији.
+XgramWideAngle	Широки угао
 XgramWidgetLocked	Закључавање шифром овде скрива ваша ћаскања
 XgramWidgetLogin	Прво се пријавите у XGram
 XgramWidgetNoPinned	Закачите ћаскање у XGram-у и појавиће се овде

@@ -353,6 +353,8 @@ XgramAllMedia13	Oma liitevalikkosi
 XgramAllMedia13Text	Pidä välilehteä painettuna ja vedä sitä. Keskimmäinen avautuu ensin
 XgramAllMedia14	PDF-tiedostot
 XgramAllMedia14Text	Lue niitä XGramissa: hae, kopioi tekstiä, siirry sivulle
+XgramAllMedia15	Laajakulma pyöreissä videoissa
+XgramAllMedia15Text	Napauta kuvatessa laajakulmapainiketta, niin ympäriltäsi näkyy enemmän
 XgramAllMedia1Text	Rajaus, värit, piirtäminen, teksti ja tarrat, ja kaiken voi kumota
 XgramAllMedia2	Leikkaa irti
 XgramAllMedia2Text	Taikasauva ja taustan poisto kuvankäsittelyssä
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Nostot eivät ole vielä käytettävissä tällä kanava
 XgramRichButtonOther	Tämä painike ei vielä toimi täällä
 XgramRichMessageOpen	Avaa pikakatselussa
 XgramRoundFlash	Salama
+XgramRoundWide	Laajakulma pyöreissä videoissa
+XgramRoundWideNeedsHq	Toimii tässä puhelimessa HQ-laatuisissa pyöreissä videoissa
+XgramRoundWideSub	Painike näyttää kuvatessa enemmän ympäriltäsi
 XgramRowMenu	Keskustelun valikko listalla
 XgramRowMenuInfo	Mitä keskustelun valikko näyttää keskustelulistalla ja missä järjestyksessä. Voit myös pitää valikon kohtaa painettuna itse valikossa ja järjestää sen siinä. Kohta näkyy vain niissä keskusteluissa, joihin se soveltuu.
 XgramSantaHat	Tonttulakki
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Viesti odottaa muutaman sekunnin lähettämisen jälkee
 XgramWhatsNew	Uutuudet
 XgramWhatsNewIntro	Useimmat rivit avaavat ominaisuuden. Kaikki, mihin XGram pystyy, on kohdassa Tutustu XGramiin.
 XgramWhatsNewOutro	Löydät tämän luettelon myöhemmin Asetuksista kohdasta Tietoja.
+XgramWideAngle	Laajakulma
 XgramWidgetLocked	Pääsykoodilukitus piilottaa keskustelusi tästä
 XgramWidgetLogin	Kirjaudu ensin XGramiin
 XgramWidgetNoPinned	Kiinnitä keskustelu XGramissa, niin se näkyy tässä

@@ -353,6 +353,8 @@ XgramAllMedia13	Menu đính kèm của bạn
 XgramAllMedia13Text	Nhấn giữ một tab rồi kéo. Tab ở giữa mở trước tiên
 XgramAllMedia14	Tệp PDF
 XgramAllMedia14Text	Đọc ngay trong XGram: tìm kiếm, sao chép văn bản, đi đến trang
+XgramAllMedia15	Góc rộng trong video tròn
+XgramAllMedia15Text	Chạm vào nút góc rộng khi quay để cho thấy nhiều hơn xung quanh bạn
 XgramAllMedia1Text	Cắt, màu sắc, vẽ, chữ và nhãn dán, có hoàn tác
 XgramAllMedia2	Tách nền
 XgramAllMedia2Text	Đũa thần và tẩy nền, trong trình chỉnh sửa ảnh
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Kênh này chưa thể rút doanh thu
 XgramRichButtonOther	Nút này chưa hoạt động ở đây
 XgramRichMessageOpen	Mở trong Xem nhanh
 XgramRoundFlash	Đèn flash
+XgramRoundWide	Góc rộng trong video tròn
+XgramRoundWideNeedsHq	Trên điện thoại này, hoạt động với video tròn chất lượng cao
+XgramRoundWideSub	Một nút khi quay cho thấy nhiều hơn xung quanh bạn
 XgramRowMenu	Menu của chat trong danh sách
 XgramRowMenuInfo	Menu của một chat trong danh sách chat hiện những gì và theo thứ tự nào. Bạn cũng có thể nhấn giữ bất kỳ tùy chọn nào ngay trong menu và sắp xếp tại chỗ. Mỗi tùy chọn chỉ hiện với những chat dùng được nó.
 XgramSantaHat	Mũ ông già Noel
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Tin nhắn chờ vài giây sau khi chạm Gửi, để
 XgramWhatsNew	Có gì mới
 XgramWhatsNewIntro	Hầu hết các hàng mở thẳng tính năng. Mọi thứ XGram làm được nằm trong Khám phá XGram.
 XgramWhatsNewOutro	Tìm lại danh sách này trong Cài đặt, ở mục Giới thiệu.
+XgramWideAngle	Góc rộng
 XgramWidgetLocked	Chat của bạn được ẩn ở đây vì đang bật khóa bằng mật mã
 XgramWidgetLogin	Hãy đăng nhập XGram trước
 XgramWidgetNoPinned	Ghim một chat trong XGram, chat đó sẽ hiện ở đây

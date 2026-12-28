@@ -353,6 +353,8 @@ XgramAllMedia13	منوی پیوست شما
 XgramAllMedia13Text	زبانه‌ای را نگه دارید و جابه‌جا کنید. زبانهٔ وسطی اول باز می‌شود
 XgramAllMedia14	فایل‌های PDF
 XgramAllMedia14Text	آن‌ها را داخل XGram بخوانید: جستجو، کپی متن، رفتن به صفحه
+XgramAllMedia15	زاویهٔ باز در ویدیوهای گرد
+XgramAllMedia15Text	هنگام ضبط روی دکمهٔ زاویهٔ باز بزنید تا اطرافتان بیشتر دیده شود
 XgramAllMedia1Text	برش، رنگ‌ها، نقاشی، متن و استیکر، با واگرد
 XgramAllMedia2	برش دور سوژه
 XgramAllMedia2Text	عصای جادویی و پاک‌کن پس‌زمینه، در ویرایشگر عکس
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	برداشت هنوز برای این کانال ممک�
 XgramRichButtonOther	این دکمه هنوز اینجا کار نمی‌کند
 XgramRichMessageOpen	باز کردن در نمایش فوری
 XgramRoundFlash	فلش
+XgramRoundWide	زاویهٔ باز در ویدیوهای گرد
+XgramRoundWideNeedsHq	در این گوشی با ویدیوی گرد باکیفیت کار می‌کند
+XgramRoundWideSub	دکمه‌ای هنگام ضبط که اطرافتان را بیشتر نشان می‌دهد
 XgramRowMenu	منوی گفتگو در فهرست
 XgramRowMenuInfo	منوی گفتگو در فهرست گفتگوها چه نشان دهد و به چه ترتیبی. می‌توانید در خود منو هم هر گزینه‌ای را نگه دارید و همان‌جا مرتبش کنید. هر گزینه فقط برای گفتگوهایی دیده می‌شود که به آن‌ها مربوط است.
 XgramSantaHat	کلاه بابانوئل
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	پیام پس از «ارسال» چند ثانیه م�
 XgramWhatsNew	تازه‌ها
 XgramWhatsNewIntro	بیشتر ردیف‌ها قابلیت را باز می‌کنند. هر کاری که XGram می‌تواند بکند در «آشنایی با XGram» است.
 XgramWhatsNewOutro	این فهرست را دوباره در تنظیمات، زیر «درباره» پیدا می‌کنید.
+XgramWideAngle	زاویهٔ باز
 XgramWidgetLocked	قفل با رمز، گفتگوهایتان را اینجا پنهان می‌کند
 XgramWidgetLogin	اول وارد XGram شوید
 XgramWidgetNoPinned	گفتگویی را در XGram سنجاق کنید تا اینجا دیده شود

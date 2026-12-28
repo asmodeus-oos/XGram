@@ -194,7 +194,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_videocam_24, R.string.XgramAllMedia11, R.string.XgramAllMedia11Text, "ui/inlineVideo"),
       Feature(R.drawable.baseline_insert_drive_file_24, R.string.XgramAllMedia12, R.string.XgramAllMedia12Text),
       Feature(R.drawable.baseline_drag_handle_24, R.string.XgramAllMedia13, R.string.XgramAllMedia13Text, "AttachTabs"),
-      Feature(R.drawable.baseline_description_24, R.string.XgramAllMedia14, R.string.XgramAllMedia14Text, "ui/pdf")
+      Feature(R.drawable.baseline_description_24, R.string.XgramAllMedia14, R.string.XgramAllMedia14Text, "ui/pdf"),
+      Feature(R.drawable.baseline_zoom_out_map_24, R.string.XgramAllMedia15, R.string.XgramAllMedia15Text, "ui/roundWide")
     )),
     Group("stickers", R.drawable.baseline_emoticon_outline_24, R.string.XgramAllStickers, XgramShapes.HEART, listOf(
       Feature(R.drawable.deproko_baseline_stickers_24, R.string.XgramAllStickers1, R.string.XgramAllStickers1Text, "stickers/myPacks"),

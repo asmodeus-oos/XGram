@@ -353,6 +353,8 @@ XgramAllMedia13	قائمة الإرفاق على ذوقك
 XgramAllMedia13Text	بالضغط المطوّل على تبويب وسحبه. التبويب الأوسط يُفتح أولًا
 XgramAllMedia14	ملفات PDF
 XgramAllMedia14Text	اقرأها داخل XGram: ابحث، وانسخ النص، وانتقل إلى صفحة
+XgramAllMedia15	زاوية واسعة في الفيديو الدائري
+XgramAllMedia15Text	اضغط زر الزاوية الواسعة أثناء التسجيل لإظهار المزيد من حولك
 XgramAllMedia1Text	اقتصاص وألوان ورسم ونصوص وملصقات، مع إمكانية التراجع
 XgramAllMedia2	التفريغ
 XgramAllMedia2Text	العصا السحرية وممحاة الخلفية، في محرر الصور
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	السحب غير متاح لهذه القناة بعد
 XgramRichButtonOther	هذا الزر لا يعمل هنا بعد
 XgramRichMessageOpen	فتح في العرض الفوري
 XgramRoundFlash	الفلاش
+XgramRoundWide	زاوية واسعة في الفيديو الدائري
+XgramRoundWideNeedsHq	تعمل مع الفيديو الدائري بجودة عالية على هذا الهاتف
+XgramRoundWideSub	زر أثناء التسجيل يُظهر المزيد من حولك
 XgramRowMenu	خيارات المحادثة في قائمة المحادثات
 XgramRowMenuInfo	ما تعرضه قائمة الخيارات لكل محادثة في قائمة المحادثات، وبأي ترتيب. ويمكن أيضًا الضغط المطوّل على أي خيار في القائمة نفسها لترتيبه هناك مباشرة. لا يظهر الخيار إلا للمحادثات التي ينطبق عليها.
 XgramSantaHat	قبعة سانتا
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	تنتظر الرسالة بضع ثوانٍ بعد ال
 XgramWhatsNew	الجديد
 XgramWhatsNewIntro	معظم الصفوف تفتح الميزة. وكل ما يستطيع XGram فعله موجود في «دليل XGram».
 XgramWhatsNewOutro	هذه القائمة موجودة دائمًا في الإعدادات، تحت «حول التطبيق».
+XgramWideAngle	زاوية واسعة
 XgramWidgetLocked	رمز القفل يخفي محادثاتك هنا
 XgramWidgetLogin	يجب تسجيل الدخول إلى XGram أولًا
 XgramWidgetNoPinned	عند تثبيت محادثة في XGram تظهر هنا

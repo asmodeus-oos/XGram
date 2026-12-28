@@ -14,6 +14,7 @@ package org.thunderdog.challegram.ui.camera;
 
 import android.graphics.RectF;
 
+import androidx.annotation.AnyThread;
 import androidx.annotation.Nullable;
 
 import org.thunderdog.challegram.loader.ImageGalleryFile;
@@ -57,6 +58,10 @@ public interface CameraDelegate {
    * or when switching to other camera from zoomed one.
    * */
   void onZoomChanged (float zoom);
+
+  /** XGram: whether the camera of a round video can show more than it usually does (wide-angle), and whether it does now. */
+  @AnyThread
+  default void xgramOnRoundWide (boolean isAvailable, boolean isWide) { }
 
   /**
    * Called when camera source has been changed.

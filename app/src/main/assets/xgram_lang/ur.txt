@@ -5024,6 +5024,8 @@ XgramAllMedia13	آپ کا اٹیچ مینیو
 XgramAllMedia13Text	کسی ٹیب کو دبا کر گھسیٹیں۔ درمیان والا سب سے پہلے کھلتا ہے
 XgramAllMedia14	‏PDF فائلیں
 XgramAllMedia14Text	انہیں XGram میں ہی پڑھیں: تلاش کریں، متن کاپی کریں، صفحے پر جائیں
+XgramAllMedia15	گول ویڈیوز میں وائڈ اینگل
+XgramAllMedia15Text	ارد گرد زیادہ دکھانے کے لیے ریکارڈنگ کے دوران وائڈ اینگل بٹن دبائیں
 XgramAllMedia1Text	کراپ، رنگ، ڈرائنگ، ٹیکسٹ اور اسٹیکرز، واپس لینے کے آپشن کے ساتھ
 XgramAllMedia2	کٹ آؤٹ
 XgramAllMedia2Text	میجک وینڈ اور بیک گراؤنڈ مٹانا، فوٹو ایڈیٹر میں
@@ -8514,6 +8516,9 @@ XgramRevenueWithdrawOff	اس چینل کے لیے رقم نکلوانا ابھی
 XgramRichButtonOther	یہ بٹن ابھی یہاں کام نہیں کرتا
 XgramRichMessageOpen	انسٹنٹ ویو میں کھولیں
 XgramRoundFlash	فلیش
+XgramRoundWide	گول ویڈیوز میں وائڈ اینگل
+XgramRoundWideNeedsHq	اس فون پر HQ گول ویڈیوز کے ساتھ کام کرتا ہے
+XgramRoundWideSub	ریکارڈنگ کے دوران ایک بٹن آپ کے ارد گرد زیادہ دکھاتا ہے
 XgramRowMenu	لسٹ میں چیٹ کا مینیو
 XgramRowMenuInfo	چیٹ لسٹ میں کسی چیٹ کا مینیو کیا دکھائے، اور کس ترتیب سے۔ آپ خود مینیو میں بھی کسی آپشن کو دبا کر رکھ سکتے ہیں اور وہیں ترتیب دے سکتے ہیں۔ آپشن صرف انہی چیٹس پر دکھتا ہے جن پر وہ چلتا ہے۔
 XgramSantaHat	سانتا ہیٹ
@@ -9537,6 +9542,7 @@ XgramWelcomeUndoSendInfo	بھیجنے کے بعد پیغام چند سیکنڈ �
 XgramWhatsNew	نیا کیا ہے
 XgramWhatsNewIntro	زیادہ تر قطاریں فیچر کھول دیتی ہیں۔ XGram جو کچھ کر سکتا ہے وہ سب “اپنے XGram کو جانیں” میں ہے۔
 XgramWhatsNewOutro	یہ لسٹ سیٹنگز میں “ایپ کے بارے میں” کے نیچے پھر مل جائے گی۔
+XgramWideAngle	وائڈ اینگل
 XgramWidgetLocked	پاس کوڈ لاک آپ کی چیٹس یہاں چھپا دیتا ہے
 XgramWidgetLogin	پہلے XGram میں لاگ ان کریں
 XgramWidgetNoPinned	کوئی چیٹ XGram میں پن کریں، وہ یہاں نظر آئے گی

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: wide angle in round videos (Media, links and camera, com.fahadali.xgram.camera.XgramRoundCamera) -->
+  <string name="XgramRoundWide">Wide angle in round videos</string>
+  <string name="XgramRoundWideSub">A button while recording shows more around you</string>
+  <string name="XgramRoundWideNeedsHq">Works with HQ round videos on this phone</string>
+  <string name="XgramWideAngle">Wide angle</string>
+</resources>

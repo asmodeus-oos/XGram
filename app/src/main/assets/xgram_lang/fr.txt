@@ -353,6 +353,8 @@ XgramAllMedia13	Votre menu des pièces jointes
 XgramAllMedia13Text	Maintenez un onglet et faites-le glisser. Celui du milieu s'ouvre en premier
 XgramAllMedia14	Fichiers PDF
 XgramAllMedia14Text	Lisez-les dans XGram : cherchez, copiez du texte, allez à une page
+XgramAllMedia15	Grand angle dans les vidéos rondes
+XgramAllMedia15Text	Touchez le bouton grand angle pendant l'enregistrement pour montrer plus de ce qui vous entoure
 XgramAllMedia1Text	Rognage, couleurs, dessin, texte et stickers, avec annulation
 XgramAllMedia2	Détourer
 XgramAllMedia2Text	Baguette magique et gomme d'arrière-plan, dans l'éditeur de photos
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Les retraits ne sont pas encore disponibles pour ce cana
 XgramRichButtonOther	Ce bouton ne fonctionne pas encore ici
 XgramRichMessageOpen	Ouvrir en aperçu instantané
 XgramRoundFlash	Flash
+XgramRoundWide	Grand angle dans les vidéos rondes
+XgramRoundWideNeedsHq	Fonctionne avec les vidéos rondes en HQ sur ce téléphone
+XgramRoundWideSub	Un bouton pendant l'enregistrement montre plus de ce qui vous entoure
 XgramRowMenu	Menu d'un échange dans la liste
 XgramRowMenuInfo	Ce que le menu d'un échange affiche dans la liste des échanges, et dans quel ordre. Vous pouvez aussi maintenir une option dans le menu lui-même et l'organiser sur place. Une option ne s'affiche que pour les échanges concernés.
 XgramSantaHat	Bonnet de Père Noël
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Un message attend quelques secondes après l'envoi : v
 XgramWhatsNew	Nouveautés
 XgramWhatsNewIntro	La plupart des lignes ouvrent la fonctionnalité. Tout ce que XGram sait faire est dans Découvrir XGram.
 XgramWhatsNewOutro	Retrouvez cette liste dans les paramètres, sous À propos.
+XgramWideAngle	Grand angle
 XgramWidgetLocked	Votre verrouillage par code masque vos échanges ici
 XgramWidgetLogin	Connectez-vous d'abord à XGram
 XgramWidgetNoPinned	Épinglez un échange dans XGram et il apparaîtra ici

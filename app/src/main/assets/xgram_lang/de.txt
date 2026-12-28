@@ -353,6 +353,8 @@ XgramAllMedia13	Dein Anhangsmenü
 XgramAllMedia13Text	Halte einen Tab gedrückt und ziehe ihn. Der mittlere öffnet sich zuerst
 XgramAllMedia14	PDF-Dateien
 XgramAllMedia14Text	Lies sie direkt in XGram: suchen, Text kopieren, zu einer Seite gehen
+XgramAllMedia15	Weitwinkel in Videonachrichten
+XgramAllMedia15Text	Tippe beim Aufnehmen auf die Weitwinkel-Taste, um mehr um dich herum zu zeigen
 XgramAllMedia1Text	Zuschneiden, Farben, Zeichnen, Text und Sticker, mit Rückgängig
 XgramAllMedia2	Freistellen
 XgramAllMedia2Text	Zauberstab und Hintergrundradierer, im Fotoeditor
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Auszahlungen sind für diesen Kanal noch nicht verfügba
 XgramRichButtonOther	Dieser Button funktioniert hier noch nicht
 XgramRichMessageOpen	In Schnellansicht öffnen
 XgramRoundFlash	Blitz
+XgramRoundWide	Weitwinkel in Videonachrichten
+XgramRoundWideNeedsHq	Geht auf diesem Handy mit Videonachrichten in HQ
+XgramRoundWideSub	Eine Taste beim Aufnehmen zeigt mehr um dich herum
 XgramRowMenu	Menü eines Chats in der Liste
 XgramRowMenuInfo	Was das Menü eines Chats in der Chatliste zeigt und in welcher Reihenfolge. Du kannst auch jede Option im Menü selbst gedrückt halten und gleich dort anordnen. Eine Option erscheint nur bei Chats, zu denen sie passt.
 XgramSantaHat	Weihnachtsmütze
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Eine Nachricht wartet nach „Senden“ ein paar Sekund
 XgramWhatsNew	Neuigkeiten
 XgramWhatsNewIntro	Die meisten Zeilen öffnen die Funktion. Alles, was XGram kann, steht unter „XGram kennenlernen“.
 XgramWhatsNewOutro	Du findest diese Liste in den Einstellungen unter „Info“ wieder.
+XgramWideAngle	Weitwinkel
 XgramWidgetLocked	Deine Pincode-Sperre verbirgt hier deine Chats
 XgramWidgetLogin	Melde dich zuerst bei XGram an
 XgramWidgetNoPinned	Hefte in XGram einen Chat an, dann erscheint er hier

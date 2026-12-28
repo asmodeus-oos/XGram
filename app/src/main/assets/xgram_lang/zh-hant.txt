@@ -353,6 +353,8 @@ XgramAllMedia13	您的附件選單
 XgramAllMedia13Text	長按分頁並拖曳。中間的分頁會最先開啟
 XgramAllMedia14	PDF 檔案
 XgramAllMedia14Text	在 XGram 中閱讀：搜尋、複製文字、前往頁面
+XgramAllMedia15	圓形影片廣角
+XgramAllMedia15Text	錄製時點按廣角按鈕，顯示周圍更多畫面
 XgramAllMedia1Text	裁切、色彩、繪圖、文字和貼圖，並可復原
 XgramAllMedia2	去背
 XgramAllMedia2Text	相片編輯器中的魔術棒和背景橡皮擦
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	這個頻道還無法提領
 XgramRichButtonOther	這個按鈕還無法在這裡使用
 XgramRichMessageOpen	以即時預覽開啟
 XgramRoundFlash	閃光燈
+XgramRoundWide	圓形影片廣角
+XgramRoundWideNeedsHq	在這部手機上適用於高畫質圓形影片
+XgramRoundWideSub	錄製時可用按鈕顯示周圍更多畫面
 XgramRowMenu	列表中的對話選單
 XgramRowMenuInfo	對話列表中的對話選單要顯示哪些選項，以及順序。也可以在選單中長按任一選項，直接在那裡調整。選項只在適用的對話中顯示。
 XgramSantaHat	聖誕帽
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	按下傳送後，訊息會等待幾秒，讓您在對�
 XgramWhatsNew	新功能
 XgramWhatsNewIntro	點大部分的項目會開啟該功能。XGram 的所有功能都在「認識 XGram」中。
 XgramWhatsNewOutro	之後可以在「設定」的「關於」中再次找到這份列表。
+XgramWideAngle	廣角
 XgramWidgetLocked	密碼鎖定已開啟，這裡不會顯示您的對話
 XgramWidgetLogin	請先登入 XGram
 XgramWidgetNoPinned	在 XGram 中置頂對話，就會顯示在這裡

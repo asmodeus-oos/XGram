@@ -353,6 +353,8 @@ XgramAllMedia13	Өз тіркеу мәзіріңіз
 XgramAllMedia13Text	Қойындыны басып тұрып сүйреңіз. Бірінші болып ортадағысы ашылады
 XgramAllMedia14	PDF файлдары
 XgramAllMedia14Text	Оларды XGram ішінде оқыңыз: іздеу, мәтінді көшіру, бетке өту
+XgramAllMedia15	Дөңгелек бейнедегі кең бұрыш
+XgramAllMedia15Text	Айналаңызды көбірек көрсету үшін жазу кезінде кең бұрыш түймесін түртіңіз
 XgramAllMedia1Text	Қию, түстер, сурет салу, мәтін мен стикерлер, қайтаруға да болады
 XgramAllMedia2	Қиып алу
 XgramAllMedia2Text	Фото өңдегіштегі сиқырлы таяқша және фон өшіргіші
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Бұл арна үшін қаражат шығару ә�
 XgramRichButtonOther	Бұл түйме мұнда әлі жұмыс істемейді
 XgramRichMessageOpen	Жылдам көру режимінде ашу
 XgramRoundFlash	Жарқыл
+XgramRoundWide	Дөңгелек бейнедегі кең бұрыш
+XgramRoundWideNeedsHq	Бұл телефонда HQ сапасындағы дөңгелек бейнемен жұмыс істейді
+XgramRoundWideSub	Жазу кезіндегі түйме айналаңызды көбірек көрсетеді
 XgramRowMenu	Тізімдегі чаттың мәзірі
 XgramRowMenuInfo	Чаттар тізіміндегі чат мәзірінде не көрінетіні және қандай ретпен тұратыны. Мәзірдің өзінде де кез келген опцияны басып тұрып, сол жерде реттеуге болады. Опция тек өзіне сай чаттарда көрінеді.
 XgramSantaHat	Аяз ата қалпағы
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	«Жіберу» түймесінен кейін хаб
 XgramWhatsNew	Не жаңалық
 XgramWhatsNewIntro	Жолдардың көбі функцияның өзін ашады. XGram-ның бар мүмкіндігі «XGram-мен танысу» бөлімінде.
 XgramWhatsNewOutro	Бұл тізімді параметрлердегі «Қолданба туралы» бөлімінен қайта табасыз.
+XgramWideAngle	Кең бұрыш
 XgramWidgetLocked	Құлып коды чаттарыңызды мұнда жасырады
 XgramWidgetLogin	Алдымен XGram-ға кіріңіз
 XgramWidgetNoPinned	XGram-да чатты бекітсеңіз, осында көрінеді

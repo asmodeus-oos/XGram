@@ -112,6 +112,7 @@ public class CameraController extends ViewController<Void> implements CameraDele
   public interface ReadyListener {
     void onCameraCompletelyReady (CameraController camera);
     void onCameraSwitched (boolean isForward, boolean toFrontFace);
+    default void xgramOnRoundWide (boolean isAvailable, boolean isWide) { } // XGram
   }
 
   public interface QrCodeListener {
@@ -970,6 +971,18 @@ public class CameraController extends ViewController<Void> implements CameraDele
       return;
     }
     button.setActualZoom(zoom);
+  }
+
+  /** XGram: the wide-angle button of round videos is with whoever records one. */
+  @Override
+  public void xgramOnRoundWide (boolean isAvailable, boolean isWide) {
+    if (!UI.inUiThread()) {
+      UI.post(() -> xgramOnRoundWide(isAvailable, isWide));
+      return;
+    }
+    if (readyListener != null) {
+      readyListener.xgramOnRoundWide(isAvailable, isWide);
+    }
   }
 
   private boolean isSwitchingCamera;

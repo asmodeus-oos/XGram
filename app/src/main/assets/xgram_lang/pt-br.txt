@@ -353,6 +353,8 @@ XgramAllMedia13	Seu menu de anexos
 XgramAllMedia13Text	Segure uma aba e arraste. A do meio abre primeiro
 XgramAllMedia14	Arquivos PDF
 XgramAllMedia14Text	Leia dentro do XGram: busque, copie texto, vá para uma página
+XgramAllMedia15	Grande angular em vídeos redondos
+XgramAllMedia15Text	Toque no botão de grande angular enquanto grava para mostrar mais ao seu redor
 XgramAllMedia1Text	Corte, cores, desenho, texto e stickers, com desfazer
 XgramAllMedia2	Recorte
 XgramAllMedia2Text	Varinha mágica e apagador de fundo, no editor de fotos
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Saques ainda não estão disponíveis para este canal
 XgramRichButtonOther	Este botão ainda não funciona aqui
 XgramRichMessageOpen	Abrir na Visualização rápida
 XgramRoundFlash	Flash
+XgramRoundWide	Grande angular em vídeos redondos
+XgramRoundWideNeedsHq	Neste telefone, funciona com vídeos redondos em HQ
+XgramRoundWideSub	Um botão durante a gravação mostra mais ao seu redor
 XgramRowMenu	Menu de um chat na lista
 XgramRowMenuInfo	O que o menu de um chat na lista de chats mostra e em que ordem. Você também pode segurar qualquer opção no próprio menu e organizar ali mesmo. Uma opção só aparece nos chats em que faz sentido.
 XgramSantaHat	Gorro de Papai Noel
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Uma mensagem espera alguns segundos depois de Enviar, p
 XgramWhatsNew	Novidades
 XgramWhatsNewIntro	A maioria das linhas abre o recurso. Tudo o que o XGram sabe fazer está em Conheça o XGram.
 XgramWhatsNewOutro	Encontre esta lista de novo nas Configurações, em Sobre.
+XgramWideAngle	Grande angular
 XgramWidgetLocked	Sua senha de bloqueio oculta seus chats aqui
 XgramWidgetLogin	Primeiro, entre no XGram
 XgramWidgetNoPinned	Fixe um chat no XGram e ele aparece aqui

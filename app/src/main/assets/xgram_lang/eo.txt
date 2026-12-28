@@ -353,6 +353,8 @@ XgramAllMedia13	Via alkroĉa menuo
 XgramAllMedia13Text	Longe premu langeton kaj trenu ĝin. La meza malfermiĝas unue
 XgramAllMedia14	PDF-dosieroj
 XgramAllMedia14Text	Legu ilin en XGram: serĉu, kopiu tekston, iru al paĝo
+XgramAllMedia15	Larĝa angulo en videomesaĝoj
+XgramAllMedia15Text	Tuŝu la butonon de larĝa angulo dum registrado por montri pli ĉirkaŭ vi
 XgramAllMedia1Text	Stucado, koloroj, desegnado, teksto kaj glumarkoj, kun malfaro
 XgramAllMedia2	Eltondi
 XgramAllMedia2Text	Magia vergeto kaj viŝilo de fono, en la fotoredaktilo
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Elpagoj ankoraŭ ne disponeblas por ĉi tiu kanalo
 XgramRichButtonOther	Ĉi tiu butono ankoraŭ ne funkcias ĉi tie
 XgramRichMessageOpen	Malfermi en Tuja vido
 XgramRoundFlash	Fulmo
+XgramRoundWide	Larĝa angulo en videomesaĝoj
+XgramRoundWideNeedsHq	En ĉi tiu telefono funkcias kun videomesaĝoj en alta kvalito
+XgramRoundWideSub	Butono dum registrado montras pli ĉirkaŭ vi
 XgramRowMenu	Menuo de babilejo en la listo
 XgramRowMenuInfo	Kion montras la menuo de babilejo en la listo de babilejoj, kaj en kiu ordo. Vi povas ankaŭ longe premi ajnan opcion en la menuo mem kaj aranĝi ĝin tuj tie. Opcio aperas nur por la babilejoj, por kiuj ĝi taŭgas.
 XgramSantaHat	Kristnaska ĉapo
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Mesaĝo atendas kelkajn sekundojn post Sendi, do vi pov
 XgramWhatsNew	Kio novas
 XgramWhatsNewIntro	La plej multaj vicoj malfermas la funkcion. Ĉio, kion XGram povas, estas en Ekkoni XGram.
 XgramWhatsNewOutro	Retrovu ĉi tiun liston en Agordoj, sub Pri.
+XgramWideAngle	Larĝa angulo
 XgramWidgetLocked	Via ŝlosado per alirkodo kaŝas viajn babilejojn ĉi tie
 XgramWidgetLogin	Unue ensalutu en XGram
 XgramWidgetNoPinned	Alpinglu babilejon en XGram, kaj ĝi aperos ĉi tie

@@ -353,6 +353,8 @@ XgramAllMedia13	Din bifogameny
 XgramAllMedia13Text	Håll ned en flik och dra den. Den i mitten öppnas först
 XgramAllMedia14	PDF-filer
 XgramAllMedia14Text	Läs dem i XGram: sök, kopiera text, gå till en sida
+XgramAllMedia15	Vidvinkel i runda videor
+XgramAllMedia15Text	Tryck på vidvinkelknappen medan du spelar in för att visa mer omkring dig
 XgramAllMedia1Text	Beskärning, färger, ritning, text och klistermärken, och du kan ångra
 XgramAllMedia2	Klipp ut
 XgramAllMedia2Text	Trollstav och bakgrundssudd, i fotoredigeraren
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Uttag är inte tillgängliga för den här kanalen än
 XgramRichButtonOther	Den här knappen fungerar inte här än
 XgramRichMessageOpen	Öppna i Snabbvisning
 XgramRoundFlash	Blixt
+XgramRoundWide	Vidvinkel i runda videor
+XgramRoundWideNeedsHq	Fungerar med runda videor i hög kvalitet på den här telefonen
+XgramRoundWideSub	En knapp under inspelningen visar mer omkring dig
 XgramRowMenu	Meny för en chatt i listan
 XgramRowMenuInfo	Vad menyn för en chatt i chattlistan visar, och i vilken ordning. Du kan också hålla ned ett alternativ i själva menyn och ordna det direkt där. Ett alternativ visas bara för de chattar det gäller.
 XgramSantaHat	Tomteluva
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Ett meddelande väntar några sekunder efter Skicka, s�
 XgramWhatsNew	Nyheter
 XgramWhatsNewIntro	De flesta rader öppnar funktionen. Allt som XGram kan finns i Lär känna XGram.
 XgramWhatsNewOutro	Du hittar listan igen i Inställningar, under Om.
+XgramWideAngle	Vidvinkel
 XgramWidgetLocked	Ditt kodlås döljer dina chattar här
 XgramWidgetLogin	Logga in i XGram först
 XgramWidgetNoPinned	Fäst en chatt i XGram så visas den här

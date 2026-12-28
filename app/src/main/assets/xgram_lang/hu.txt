@@ -353,6 +353,8 @@ XgramAllMedia13	A te csatolási menüd
 XgramAllMedia13Text	Tarts nyomva egy fület, és húzd át. A középső nyílik meg először
 XgramAllMedia14	PDF-fájlok
 XgramAllMedia14Text	Olvasd őket az XGramban: keresés, szöveg másolása, ugrás oldalra
+XgramAllMedia15	Nagy látószög a kerek videókban
+XgramAllMedia15Text	Koppints felvétel közben a nagy látószög gombjára, hogy több látsszon a környezetedből
 XgramAllMedia1Text	Körbevágás, színek, rajz, szöveg és matricák, visszavonással
 XgramAllMedia2	Kivágás
 XgramAllMedia2Text	Varázspálca és háttérradír a fotószerkesztőben
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Ennél a csatornánál még nem lehet pénzt kivenni
 XgramRichButtonOther	Ez a gomb itt még nem működik
 XgramRichMessageOpen	Megnyitás Gyorsnézetben
 XgramRoundFlash	Vaku
+XgramRoundWide	Nagy látószög a kerek videókban
+XgramRoundWideNeedsHq	Ezen a telefonon HQ minőségű kerek videókkal működik
+XgramRoundWideSub	Egy gomb felvétel közben többet mutat a környezetedből
 XgramRowMenu	A lista csevegéseinek menüje
 XgramRowMenuInfo	Mi látszik a csevegéslista egy csevegésének menüjében, és milyen sorrendben. Magában a menüben is nyomva tarthatsz bármelyik lehetőséget, és ott helyben rendezheted. Egy lehetőség csak azoknál a csevegéseknél látszik, amelyekre érvényes.
 XgramSantaHat	Mikulássapka
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Az üzenet a Küldés után vár pár másodpercet, íg
 XgramWhatsNew	Újdonságok
 XgramWhatsNewIntro	A legtöbb sor megnyitja a funkciót. Mindent, amit az XGram tud, az „Ismerd meg az XGramot” oldalon találsz.
 XgramWhatsNewOutro	Ezt a listát később a Beállításokban, „Az alkalmazásról” részben találod.
+XgramWideAngle	Nagy látószög
 XgramWidgetLocked	A kódzár itt elrejti a csevegéseidet
 XgramWidgetLogin	Előbb jelentkezz be az XGramba
 XgramWidgetNoPinned	Tűzz ki egy csevegést az XGramban, és itt megjelenik

@@ -353,6 +353,8 @@ XgramAllMedia13	Menu lampiran anda
 XgramAllMedia13Text	Tahan tab dan seretnya. Yang di tengah dibuka dahulu
 XgramAllMedia14	Fail PDF
 XgramAllMedia14Text	Baca dalam XGram: cari, salin teks, pergi ke halaman
+XgramAllMedia15	Sudut lebar dalam video bulat
+XgramAllMedia15Text	Ketik butang sudut lebar semasa merakam untuk menunjukkan lebih banyak di sekeliling anda
 XgramAllMedia1Text	Pangkas, warna, lukisan, teks dan pelekat, semuanya boleh dibuat asal
 XgramAllMedia2	Potong latar
 XgramAllMedia2Text	Tongkat ajaib dan pemadam latar, dalam penyunting foto
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Pengeluaran belum tersedia untuk saluran ini
 XgramRichButtonOther	Butang ini belum berfungsi di sini
 XgramRichMessageOpen	Buka dalam Paparan Segera
 XgramRoundFlash	Denyar
+XgramRoundWide	Sudut lebar dalam video bulat
+XgramRoundWideNeedsHq	Berfungsi dengan video bulat HQ pada telefon ini
+XgramRoundWideSub	Butang semasa merakam menunjukkan lebih banyak di sekeliling anda
 XgramRowMenu	Menu sembang dalam senarai
 XgramRowMenuInfo	Apa yang ditunjukkan dalam menu sembang dalam senarai sembang, dan susunannya. Anda juga boleh menahan mana-mana pilihan dalam menu itu sendiri dan menyusunnya terus di situ. Pilihan hanya muncul untuk sembang yang berkenaan.
 XgramSantaHat	Topi Santa
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Mesej menunggu beberapa saat selepas Hantar, supaya and
 XgramWhatsNew	Apa yang baharu
 XgramWhatsNewIntro	Kebanyakan baris membuka cirinya. Semua yang boleh dilakukan oleh XGram ada dalam Kenali XGram.
 XgramWhatsNewOutro	Cari senarai ini semula di Tetapan, di bawah Perihal.
+XgramWideAngle	Sudut lebar
 XgramWidgetLocked	Kunci kod laluan menyembunyikan sembang anda di sini
 XgramWidgetLogin	Log masuk ke XGram dahulu
 XgramWidgetNoPinned	Semat sembang dalam XGram dan ia akan muncul di sini

@@ -353,6 +353,8 @@ XgramAllMedia13	Twoje menu załączników
 XgramAllMedia13Text	Przytrzymaj kartę i przeciągnij. Środkowa otwiera się pierwsza
 XgramAllMedia14	Pliki PDF
 XgramAllMedia14Text	Czytaj je w XGram: szukaj, kopiuj tekst, przejdź do strony
+XgramAllMedia15	Szeroki kąt w wiadomościach wideo
+XgramAllMedia15Text	Dotknij przycisku szerokiego kąta podczas nagrywania, aby pokazać więcej wokół siebie
 XgramAllMedia1Text	Kadrowanie, kolory, rysowanie, tekst i naklejki, z cofaniem
 XgramAllMedia2	Wytnij tło
 XgramAllMedia2Text	Magiczna różdżka i gumka tła, w edytorze zdjęć
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Wypłaty nie są jeszcze dostępne dla tego kanału
 XgramRichButtonOther	Ten przycisk jeszcze tu nie działa
 XgramRichMessageOpen	Otwórz w szybkim podglądzie
 XgramRoundFlash	Lampa
+XgramRoundWide	Szeroki kąt w wiadomościach wideo
+XgramRoundWideNeedsHq	Na tym telefonie działa z wiadomościami wideo w HQ
+XgramRoundWideSub	Przycisk podczas nagrywania pokazuje więcej wokół ciebie
 XgramRowMenu	Menu czatu na liście
 XgramRowMenuInfo	Co i w jakiej kolejności pokazuje menu czatu na liście czatów. Możesz też przytrzymać dowolną opcję w samym menu i od razu ją przestawić. Opcja pojawia się tylko w czatach, w których ma sens.
 XgramSantaHat	Czapka Mikołaja
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Po dotknięciu „Wyślij” wiadomość czeka kilka se
 XgramWhatsNew	Co nowego
 XgramWhatsNewIntro	Większość wierszy otwiera funkcję. Wszystko, co potrafi XGram, jest w „Poznaj XGram”.
 XgramWhatsNewOutro	Tę listę znajdziesz też w Ustawieniach, w sekcji „O aplikacji”.
+XgramWideAngle	Szeroki kąt
 XgramWidgetLocked	Blokada kodem ukrywa tu twoje czaty
 XgramWidgetLogin	Najpierw zaloguj się do XGrama
 XgramWidgetNoPinned	Przypnij czat w XGramie, a pojawi się tutaj

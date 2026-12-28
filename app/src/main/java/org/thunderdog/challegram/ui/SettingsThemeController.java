@@ -517,6 +517,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
           items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hqRounds, 0, R.string.UseHqRoundVideos));
         }
+        if (com.fahadali.xgram.camera.XgramRoundWide.isSupported(context)) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramRoundWide, 0, R.string.XgramRoundWide));
+        }
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderMusic));
@@ -1066,6 +1070,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       }
     } else if (viewId == R.id.btn_hqRounds) {
       Settings.instance().setNeedHqRoundVideos(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramRoundWide); // XGram: what it says depends on the quality
     } else if (viewId == R.id.btn_rearRounds) {
       Settings.instance().setStartRoundWithRear(adapter.toggleView(v));
     } else if (viewId == R.id.btn_autoNightModeScheduled_location) {
@@ -1259,6 +1264,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramPictureText) {
       v.setData(R.string.XgramPictureTextSub);
       v.getToggler().setRadioEnabled(settings.pictureText(), isUpdate);
+    } else if (itemId == R.id.btn_xgramRoundWide) {
+      v.setData(com.fahadali.xgram.camera.XgramRoundWide.needsHq(context) ? R.string.XgramRoundWideNeedsHq : R.string.XgramRoundWideSub);
+      v.getToggler().setRadioEnabled(settings.roundWide(), isUpdate);
     } else if (itemId == R.id.btn_xgramPdf) {
       v.setData(R.string.XgramPdfSub);
       v.getToggler().setRadioEnabled(settings.pdfFiles(), isUpdate);
@@ -1319,6 +1327,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setSpoilerNoBlur(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramKeepScreenOn) {
       xgramShowKeepScreenOnOptions();
+    } else if (viewId == R.id.btn_xgramRoundWide) {
+      settings.setRoundWide(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPdf) {
       settings.setPdfFiles(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPictureText) {

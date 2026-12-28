@@ -353,6 +353,8 @@ XgramAllMedia13	Ваше меню вложений
 XgramAllMedia13Text	Удерживайте вкладку и перетащите её. Первой открывается средняя
 XgramAllMedia14	Файлы PDF
 XgramAllMedia14Text	Читайте их в XGram: поиск, копирование текста, переход к странице
+XgramAllMedia15	Широкий угол в круглых видео
+XgramAllMedia15Text	Нажмите кнопку широкого угла во время записи, чтобы показать больше вокруг себя
 XgramAllMedia1Text	Обрезка, цвета, рисование, текст и стикеры, с отменой
 XgramAllMedia2	Вырезание
 XgramAllMedia2Text	Волшебная палочка и ластик фона, в фоторедакторе
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Для этого канала вывод пока не�
 XgramRichButtonOther	Эта кнопка здесь пока не работает
 XgramRichMessageOpen	Быстрый просмотр
 XgramRoundFlash	Вспышка
+XgramRoundWide	Широкий угол в круглых видео
+XgramRoundWideNeedsHq	На этом телефоне работает с круглыми видео в HQ
+XgramRoundWideSub	Кнопка во время записи показывает больше вокруг вас
 XgramRowMenu	Меню чата в списке
 XgramRowMenuInfo	Что показывает меню чата в списке чатов и в каком порядке. Можно также удерживать любой пункт в самом меню и настроить всё там. Пункт виден только у тех чатов, к которым он применим.
 XgramSantaHat	Шапка Санты
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	После нажатия на «Отправить» �
 XgramWhatsNew	Что нового
 XgramWhatsNewIntro	Большинство строк открывают функцию. Всё, что умеет XGram, есть в разделе «Знакомство с XGram».
 XgramWhatsNewOutro	Этот список всегда можно найти в настройках, в разделе «О приложении».
+XgramWideAngle	Широкий угол
 XgramWidgetLocked	Код-пароль скрывает здесь ваши чаты
 XgramWidgetLogin	Сначала войдите в XGram
 XgramWidgetNoPinned	Закрепите чат в XGram, и он появится здесь

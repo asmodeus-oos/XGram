@@ -353,6 +353,8 @@ XgramAllMedia13	Vedleggsmenyen din
 XgramAllMedia13Text	Hold inne en fane og dra den. Den midterste åpnes først
 XgramAllMedia14	PDF-filer
 XgramAllMedia14Text	Les dem i XGram: søk, kopier tekst, gå til en side
+XgramAllMedia15	Vidvinkel i runde videoer
+XgramAllMedia15Text	Trykk på vidvinkelknappen under opptak for å vise mer rundt deg
 XgramAllMedia1Text	Beskjæring, farger, tegning, tekst og klistremerker, med angreknapp
 XgramAllMedia2	Klipp ut
 XgramAllMedia2Text	Tryllestav og bakgrunnsviskelær, i bilderedigeringen
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Uttak er ikke tilgjengelig for denne kanalen ennå
 XgramRichButtonOther	Denne knappen virker ikke her ennå
 XgramRichMessageOpen	Åpne i Hurtigvisning
 XgramRoundFlash	Blits
+XgramRoundWide	Vidvinkel i runde videoer
+XgramRoundWideNeedsHq	Virker med runde videoer i HQ på denne telefonen
+XgramRoundWideSub	En knapp under opptak viser mer rundt deg
 XgramRowMenu	Menyen til en chat i listen
 XgramRowMenuInfo	Hva menyen til en chat i chatlisten viser, og i hvilken rekkefølge. Du kan også holde inne et valg i selve menyen og ordne den der. Et valg vises bare for chattene det gjelder.
 XgramSantaHat	Nisselue
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	En melding venter noen sekunder etter Send, så du kan 
 XgramWhatsNew	Nyheter
 XgramWhatsNewIntro	De fleste radene åpner funksjonen. Alt XGram kan gjøre, finner du i Bli kjent med XGram.
 XgramWhatsNewOutro	Du finner denne listen igjen i Innstillinger, under Om.
+XgramWideAngle	Vidvinkel
 XgramWidgetLocked	Kodelåsen skjuler chattene dine her
 XgramWidgetLogin	Logg inn i XGram først
 XgramWidgetNoPinned	Fest en chat i XGram, så vises den her

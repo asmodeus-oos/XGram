@@ -382,6 +382,7 @@ public class RoundVideoRecorder {
   }
 
   private volatile boolean cameraReady;
+  private boolean xgramHasFrame; // the camera in use has shown something
 
   private FloatBuffer vertexBuffer;
   private FloatBuffer textureBuffer;
@@ -718,8 +719,15 @@ public class RoundVideoRecorder {
       return;
     }
 
-    if (cameraSurface != null) {
+    if (cameraSurface != null && !xgramHasFrame && oldCameraTexture[0] != 0) {
+      // XGram: this camera never had a picture: the video goes on from the one before it, not from black
+      cameraSurface.setOnFrameAvailableListener(null);
+      cameraSurface.release();
+      GLES20.glDeleteTextures(1, cameraTexture, 0);
+      cameraTexture[0] = 0;
+    } else if (cameraSurface != null) {
       cameraSurface.getTransformMatrix(moldSTMatrix);
+      context.xgramTurn(moldSTMatrix); // XGram
       cameraSurface.setOnFrameAvailableListener(null);
       cameraSurface.release();
       oldCameraTexture[0] = cameraTexture[0];
@@ -728,6 +736,7 @@ public class RoundVideoRecorder {
     }
     cameraId++;
     cameraReady = false;
+    xgramHasFrame = false;
 
     GLES20.glGenTextures(1, cameraTexture, 0);
     GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, cameraTexture[0]);
@@ -764,6 +773,7 @@ public class RoundVideoRecorder {
       }
     }
     cameraSurface.updateTexImage();
+    xgramHasFrame = xgramHasFrame || this.cameraId.equals(cameraId); // XGram
 
     if (isCapturing()) {
       if (!recording) {
@@ -792,6 +802,7 @@ public class RoundVideoRecorder {
     }
 
     cameraSurface.getTransformMatrix(mSTMatrix);
+    context.xgramTurn(mSTMatrix); // XGram
 
     GLES20.glUseProgram(drawProgram);
     GLES20.glActiveTexture(GLES20.GL_TEXTURE0);

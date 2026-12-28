@@ -353,6 +353,8 @@ XgramAllMedia13	Meniul tău de atașare
 XgramAllMedia13Text	Ține apăsat pe o filă și trage-o. Cea din mijloc se deschide prima
 XgramAllMedia14	Fișiere PDF
 XgramAllMedia14Text	Citește-le în XGram: caută, copiază text, mergi la o pagină
+XgramAllMedia15	Unghi larg în videoclipurile rotunde
+XgramAllMedia15Text	Atinge butonul de unghi larg în timp ce filmezi ca să arăți mai mult din jurul tău
 XgramAllMedia1Text	Tăiere, culori, desen, text și stickere, cu anulare
 XgramAllMedia2	Decupaj
 XgramAllMedia2Text	Baghetă magică și radieră de fundal, în editorul foto
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Retragerile nu sunt încă disponibile pentru acest cana
 XgramRichButtonOther	Acest buton nu funcționează încă aici
 XgramRichMessageOpen	Deschide în Vizualizare rapidă
 XgramRoundFlash	Bliț
+XgramRoundWide	Unghi larg în videoclipurile rotunde
+XgramRoundWideNeedsHq	Pe acest telefon funcționează cu videoclipuri rotunde la calitate înaltă
+XgramRoundWideSub	Un buton în timpul filmării arată mai mult din jurul tău
 XgramRowMenu	Meniul unei conversații din listă
 XgramRowMenuInfo	Ce arată meniul unei conversații din lista de conversații și în ce ordine. Poți și să ții apăsat pe orice opțiune chiar în meniu și s-o aranjezi pe loc. O opțiune apare doar la conversațiile la care se aplică.
 XgramSantaHat	Căciula lui Moș Crăciun
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Un mesaj așteaptă câteva secunde după Trimite, ca s
 XgramWhatsNew	Noutăți
 XgramWhatsNewIntro	Cele mai multe rânduri deschid funcția. Tot ce poate face XGram este în Descoperă XGram.
 XgramWhatsNewOutro	Regăsești această listă în Setări, la Despre.
+XgramWideAngle	Unghi larg
 XgramWidgetLocked	Blocarea cu cod de acces îți ascunde conversațiile aici
 XgramWidgetLogin	Conectează-te mai întâi la XGram
 XgramWidgetNoPinned	Fixează o conversație în XGram și apare aici

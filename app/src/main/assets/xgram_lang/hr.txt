@@ -353,6 +353,8 @@ XgramAllMedia13	Vaš izbornik privitaka
 XgramAllMedia13Text	Dugo pritisnite karticu i povucite je. Srednja se otvara prva
 XgramAllMedia14	PDF datoteke
 XgramAllMedia14Text	Čitaj ih u XGramu: pretražuj, kopiraj tekst, idi na stranicu
+XgramAllMedia15	Široki kut u okruglim videozapisima
+XgramAllMedia15Text	Dodirnite gumb za široki kut dok snimate da pokažete više oko sebe
 XgramAllMedia1Text	Obrezivanje, boje, crtanje, tekst i naljepnice, uz poništavanje
 XgramAllMedia2	Izrezivanje
 XgramAllMedia2Text	Čarobni štapić i gumica za pozadinu, u uređivaču fotografija
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Isplate još nisu dostupne za ovaj kanal
 XgramRichButtonOther	Ovaj gumb ovdje još ne radi
 XgramRichMessageOpen	Otvori u Brzom prikazu
 XgramRoundFlash	Bljeskalica
+XgramRoundWide	Široki kut u okruglim videozapisima
+XgramRoundWideNeedsHq	Na ovom telefonu radi s okruglim videozapisima u visokoj kvaliteti
+XgramRoundWideSub	Gumb pri snimanju prikazuje više oko vas
 XgramRowMenu	Izbornik razgovora na popisu
 XgramRowMenuInfo	Što prikazuje izbornik razgovora na popisu razgovora i kojim redoslijedom. Možete i u samom izborniku dugo pritisnuti bilo koju opciju i odmah je rasporediti. Opcija se prikazuje samo za razgovore na koje se odnosi.
 XgramSantaHat	Božićna kapa
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Poruka nakon slanja pričeka nekoliko sekundi, da je mo
 XgramWhatsNew	Što je novo
 XgramWhatsNewIntro	Većina redaka otvara značajku. Sve što XGram može nalazi se u odjeljku Upoznajte XGram.
 XgramWhatsNewOutro	Ovaj popis ponovno pronađite u Postavkama, pod O aplikaciji.
+XgramWideAngle	Široki kut
 XgramWidgetLocked	Zaključavanje šifrom ovdje skriva vaše razgovore
 XgramWidgetLogin	Najprije se prijavite u XGram
 XgramWidgetNoPinned	Prikvačite razgovor u XGramu i pojavit će se ovdje

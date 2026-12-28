@@ -353,6 +353,8 @@ XgramAllMedia13	תפריט הצירוף שלך
 XgramAllMedia13Text	לחיצה ארוכה על לשונית וגרירה. האמצעית נפתחת ראשונה
 XgramAllMedia14	קובצי PDF
 XgramAllMedia14Text	לקרוא אותם בתוך XGram: חיפוש, העתקת טקסט, מעבר לעמוד
+XgramAllMedia15	זווית רחבה בסרטונים עגולים
+XgramAllMedia15Text	הקישו על כפתור הזווית הרחבה בזמן ההקלטה כדי להראות יותר ממה שסביבכם
 XgramAllMedia1Text	חיתוך, צבעים, ציור, טקסט ומדבקות, עם אפשרות ביטול
 XgramAllMedia2	גזירה
 XgramAllMedia2Text	מטה קסם ומחק רקע, בעורך התמונות
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	משיכות עדיין לא זמינות בערוץ ה�
 XgramRichButtonOther	הכפתור הזה עדיין לא עובד כאן
 XgramRichMessageOpen	פתיחה בתצוגה מהירה
 XgramRoundFlash	פלאש
+XgramRoundWide	זווית רחבה בסרטונים עגולים
+XgramRoundWideNeedsHq	בטלפון הזה זה עובד עם סרטונים עגולים באיכות גבוהה
+XgramRoundWideSub	כפתור בזמן ההקלטה מראה יותר ממה שסביבך
 XgramRowMenu	התפריט של צ'אט ברשימה
 XgramRowMenuInfo	מה מוצג בתפריט של צ'אט ברשימת הצ'אטים, ובאיזה סדר. אפשר גם ללחוץ לחיצה ארוכה על אפשרות בתפריט עצמו ולסדר אותו שם. כל אפשרות מוצגת רק בצ'אטים שהיא רלוונטית להם.
 XgramSantaHat	כובע סנטה
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	ההודעה ממתינה כמה שניות אחרי "�
 XgramWhatsNew	מה חדש
 XgramWhatsNewIntro	רוב השורות פותחות את התכונה. כל מה ש-XGram יודעת לעשות נמצא תחת "היכרות עם XGram".
 XgramWhatsNewOutro	אפשר למצוא את הרשימה הזאת שוב בהגדרות, תחת "אודות".
+XgramWideAngle	זווית רחבה
 XgramWidgetLocked	הנעילה בקוד מסתירה כאן את הצ'אטים שלך
 XgramWidgetLogin	צריך קודם להתחבר ל-XGram
 XgramWidgetNoPinned	צ'אט שמצמידים ב-XGram יופיע כאן

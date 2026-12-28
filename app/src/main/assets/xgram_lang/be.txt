@@ -353,6 +353,8 @@ XgramAllMedia13	Ваша меню далучэнняў
 XgramAllMedia13Text	Утрымлівайце ўкладку і перацягніце яе. Сярэдняя адкрываецца першай
 XgramAllMedia14	Файлы PDF
 XgramAllMedia14Text	Чытайце іх у XGram: пошук, капіраванне тэксту, пераход да старонкі
+XgramAllMedia15	Шырокі вугал у круглых відэа
+XgramAllMedia15Text	Націсніце кнопку шырокага вугла падчас запісу, каб паказаць больш вакол сябе
 XgramAllMedia1Text	Абрэзка, колеры, маляванне, тэкст і стыкеры, усё можна скасаваць
 XgramAllMedia2	Выразанне
 XgramAllMedia2Text	Чарадзейная палачка і гумка для фону ў рэдактары фота
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Для гэтага канала вывад пакуль
 XgramRichButtonOther	Гэта кнопка тут пакуль не працуе
 XgramRichMessageOpen	Адкрыць у хуткім праглядзе
 XgramRoundFlash	Успышка
+XgramRoundWide	Шырокі вугал у круглых відэа
+XgramRoundWideNeedsHq	На гэтым тэлефоне працуе з круглымі відэа ў высокай якасці
+XgramRoundWideSub	Кнопка падчас запісу паказвае больш вакол вас
 XgramRowMenu	Меню чата ў спісе
 XgramRowMenuInfo	Што і ў якім парадку паказвае меню чата ў спісе чатаў. Можна таксама ўтрымліваць любы пункт у самім меню і наладзіць усё проста там. Пункт паказваецца толькі для тых чатаў, якім ён падыходзіць.
 XgramSantaHat	Каўпак Санты
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Пасля «Адправіць» паведамлен�
 XgramWhatsNew	Што новага
 XgramWhatsNewIntro	Большасць радкоў адкрывае функцыю. Усё, што ўмее XGram, ёсць у «Знаёмстве з XGram».
 XgramWhatsNewOutro	Гэты спіс заўсёды ёсць у «Наладах», у раздзеле «Пра праграму».
+XgramWideAngle	Шырокі вугал
 XgramWidgetLocked	Код-пароль хавае тут вашы чаты
 XgramWidgetLogin	Спачатку ўвайдзіце ў XGram
 XgramWidgetNoPinned	Замацуйце чат у XGram, і ён з’явіцца тут

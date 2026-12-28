@@ -353,6 +353,8 @@ XgramAllMedia13	Vaše menu príloh
 XgramAllMedia13Text	Podržte kartu a presuňte ju. Ako prvá sa otvorí tá v strede
 XgramAllMedia14	Súbory PDF
 XgramAllMedia14Text	Čítajte ich v XGram: hľadajte, kopírujte text, prejdite na stranu
+XgramAllMedia15	Široký uhol v okrúhlych videách
+XgramAllMedia15Text	Pri nahrávaní ťuknite na tlačidlo širokého uhla a ukážte viac z okolia
 XgramAllMedia1Text	Orezanie, farby, kreslenie, text a nálepky s možnosťou vrátiť zmeny
 XgramAllMedia2	Vystrihnúť
 XgramAllMedia2Text	Čarovný prútik a guma na pozadie v editore fotiek
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Výbery pre tento kanál zatiaľ nie sú dostupné
 XgramRichButtonOther	Toto tlačidlo tu zatiaľ nefunguje
 XgramRichMessageOpen	Otvoriť v Okamžitom zobrazení
 XgramRoundFlash	Blesk
+XgramRoundWide	Široký uhol v okrúhlych videách
+XgramRoundWideNeedsHq	Na tomto telefóne funguje s okrúhlymi videami v HQ
+XgramRoundWideSub	Tlačidlo pri nahrávaní ukáže viac z okolia
 XgramRowMenu	Menu chatu v zozname
 XgramRowMenuInfo	Čo zobrazuje menu chatu v zozname chatov a v akom poradí. Každú možnosť môžete podržať a usporiadať aj priamo v menu. Možnosť sa zobrazí iba pri chatoch, ktorých sa týka.
 XgramSantaHat	Vianočná čiapka
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Správa po odoslaní niekoľko sekúnd počká, takže 
 XgramWhatsNew	Čo je nové
 XgramWhatsNewIntro	Väčšina riadkov otvorí danú funkciu. Všetko, čo XGram dokáže, je v časti Spoznajte XGram.
 XgramWhatsNewOutro	Tento zoznam nájdete znova v Nastaveniach v časti O aplikácii.
+XgramWideAngle	Široký uhol
 XgramWidgetLocked	Uzamknutie kódom tu skrýva vaše chaty
 XgramWidgetLogin	Najprv sa prihláste do XGramu
 XgramWidgetNoPinned	Pripnite si v XGrame chat a zobrazí sa tu

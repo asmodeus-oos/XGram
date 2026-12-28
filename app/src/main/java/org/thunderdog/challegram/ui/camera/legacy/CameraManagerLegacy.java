@@ -56,6 +56,82 @@ public class CameraManagerLegacy extends CameraManagerTexture {
     }
   }
 
+  // XGram: round videos use Android's newer camera interface where it can show more (the wide-angle button, XgramRoundCamera)
+
+  private CameraApi xgramLegacyApi, xgramRoundApi;
+  private boolean xgramRoundFailed; // then this one stays with the old interface
+  private int xgramViewWidth, xgramViewHeight;
+
+  /** Takes the camera interface that is needed now; only while the camera is closed. */
+  @UiThread
+  private void xgramPickApi () {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.N) {
+      return;
+    }
+    final boolean isRound = useRoundRender() && !xgramRoundFailed && com.fahadali.xgram.camera.XgramRoundCamera.isAvailable(context, getMaxResolution());
+    if (isRound == (api instanceof com.fahadali.xgram.camera.XgramRoundCamera)) {
+      return;
+    }
+    final SurfaceTexture surface = getSurfaceTexture();
+    if (surface != null) {
+      api.onSurfaceTextureDestroyed(surface);
+    }
+    final int cameraIndex = xgramRoundFailed ? api.xgramCameraIndex() : 0; // the recording that failed may be on the other side already
+    if (isRound) {
+      xgramLegacyApi = api;
+      if (xgramRoundApi == null) {
+        xgramRoundApi = new com.fahadali.xgram.camera.XgramRoundCamera(context, this);
+      }
+      api = xgramRoundApi;
+    } else {
+      api = xgramLegacyApi;
+    }
+    api.resetRequestedSettings();
+    api.xgramStartWith(cameraIndex);
+    api.setDisplayOrientation(getDisplayRotation());
+    if (xgramViewWidth > 0 && xgramViewHeight > 0) {
+      api.setPreviewSize(xgramViewWidth, xgramViewHeight);
+    }
+    if (surface != null) {
+      api.onSurfaceTextureAvailable(surface, getTextureWidth(), getTextureHeight());
+    }
+  }
+
+  /** The newer interface didn't start: this round video goes on with the old one, once the new one let go of the view. */
+  @UiThread
+  private void xgramLeaveRoundApi () {
+    if (xgramRoundFailed || api.xgramIsCapturing()) { // a recording isn't thrown away for it: it keeps its last picture
+      return;
+    }
+    xgramRoundFailed = true;
+    com.fahadali.xgram.camera.XgramRoundCamera.onFailed();
+    delegate.xgramOnRoundWide(false, false);
+    final CameraApi failedApi = api;
+    failedApi.closePreview();
+    failedApi.destroyRoundRenderer();
+    failedApi.getCameraHandler().post(() -> failedApi.getBackgroundHandler().post(() -> UI.post(() -> {
+      if (api != failedApi || destroyedCamera == failedApi) {
+        return;
+      }
+      __isCameraActive = false;
+      checkCameraState();
+    })));
+  }
+
+  /** The widest view while a round video is recorded, or back to the usual one. */
+  @UiThread
+  public void xgramSetRoundWide (boolean isWide) {
+    if (api == xgramRoundApi && api != null) {
+      xgramCancelPinch();
+      ((com.fahadali.xgram.camera.XgramRoundCamera) api).setWide(isWide);
+    }
+  }
+
+  @AnyThread
+  public void xgramOnRoundWide (boolean isAvailable, boolean isWide) {
+    delegate.xgramOnRoundWide(isAvailable, isWide);
+  }
+
   public void onPreviewFrame (byte[] data, Camera camera) {
     if (cameraQrBridge != null && api.isCameraActive) {
       try {
@@ -282,6 +358,10 @@ public class CameraManagerLegacy extends CameraManagerTexture {
 
     destroyedCamera = api;
     checkCameraState();
+    if (xgramRoundApi != null) { // XGram: every round video has a camera manager of its own where photos are taken with Camera X
+      xgramRoundApi.xgramQuit();
+      xgramRoundApi = null;
+    }
   }
 
   // Internal
@@ -299,6 +379,7 @@ public class CameraManagerLegacy extends CameraManagerTexture {
       boolean success;
       boolean needSwitchToLegacyApi = false;
       if (isCameraActive) {
+        xgramPickApi(); // XGram
         int state = openCameraImpl();
         success = state == STATE_OK;
         needSwitchToLegacyApi = state == STATE_SWITCH_TO_LEGACY_API;
@@ -449,6 +530,8 @@ public class CameraManagerLegacy extends CameraManagerTexture {
 
   @Override
   public void setPreviewSize (int viewWidth, int viewHeight) {
+    xgramViewWidth = viewWidth; // XGram
+    xgramViewHeight = viewHeight;
     api.setPreviewSize(viewWidth, viewHeight);
   }
 
@@ -531,6 +614,12 @@ public class CameraManagerLegacy extends CameraManagerTexture {
 
     if (api instanceof CameraApiLegacy) {
       Log.e(Log.TAG_CAMERA, "Trying to switch to legacy API, when already using legacy API");
+      return;
+    }
+    if (api instanceof com.fahadali.xgram.camera.XgramRoundCamera) { // XGram
+      if (api != destroyedCamera) {
+        xgramLeaveRoundApi();
+      }
       return;
     }
 

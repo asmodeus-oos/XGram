@@ -353,6 +353,8 @@ XgramAllMedia13	El teu menú d'adjuncions
 XgramAllMedia13Text	Mantén premuda una pestanya i arrossega-la. La del mig s'obre primer
 XgramAllMedia14	Fitxers PDF
 XgramAllMedia14Text	Llegeix-los dins de XGram: cerca, copia text, ves a una pàgina
+XgramAllMedia15	Gran angular als vídeos rodons
+XgramAllMedia15Text	Toca el botó de gran angular mentre graves per mostrar més del que t'envolta
 XgramAllMedia1Text	Retalla, colors, dibuix, text i adhesius, amb opció de desfer
 XgramAllMedia2	Treu el fons
 XgramAllMedia2Text	Vareta màgica i goma de fons, a l'editor de fotos
@@ -3843,6 +3845,9 @@ XgramRevenueWithdrawOff	Encara no es poden retirar diners d'aquest canal
 XgramRichButtonOther	Aquest botó encara no funciona aquí
 XgramRichMessageOpen	Obre a la Visualització instantània
 XgramRoundFlash	Flaix
+XgramRoundWide	Gran angular als vídeos rodons
+XgramRoundWideNeedsHq	En aquest telèfon funciona amb els vídeos rodons en alta qualitat
+XgramRoundWideSub	Un botó mentre graves mostra més del que t'envolta
 XgramRowMenu	Menú d'un xat a la llista
 XgramRowMenuInfo	Què mostra el menú d'un xat a la llista de xats, i en quin ordre. També pots mantenir premuda qualsevol opció al mateix menú i ordenar-lo allà mateix. Una opció només es mostra als xats on té sentit.
 XgramSantaHat	Barret de Pare Noel
@@ -4866,6 +4871,7 @@ XgramWelcomeUndoSendInfo	Un missatge espera uns segons després de tocar Envia, 
 XgramWhatsNew	Novetats
 XgramWhatsNewIntro	La majoria de files obren la funció. Tot el que XGram pot fer és a Coneix XGram.
 XgramWhatsNewOutro	Tornaràs a trobar aquesta llista a Configuració, a Quant a.
+XgramWideAngle	Gran angular
 XgramWidgetLocked	El bloqueig amb codi oculta els teus xats aquí
 XgramWidgetLogin	Primer inicia la sessió a XGram
 XgramWidgetNoPinned	Fixa un xat a XGram i sortirà aquí
