@@ -55,6 +55,11 @@ public class InlineResultCommand extends InlineResult<TdApi.BotCommand> {
     return userContext.getUser() != null ? userContext.getUser().usernames : null;
   }
 
+  /** XGram: the bot it belongs to. */
+  public long xgramBotUserId () {
+    return userContext.getId();
+  }
+
   public String getCommand () {
     return "/" + data.command;
   }

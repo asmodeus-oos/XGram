@@ -102,6 +102,32 @@ public class BotHelper implements Runnable, InlineSearchContext.CommandListProvi
     return commands != null && !commands.isEmpty();
   }
 
+  /**
+   * XGram: the bot of the group that alone gets this text: it starts with one of its private commands (BotCommand.isEphemeral),
+   * as "/command" or "/command@bot", with or without more after it. 0: a message for everybody.
+   */
+  public long xgramPrivateCommandBot (@Nullable String text) {
+    if (type == TYPE_PRIVATE || commands == null || text == null || text.length() < 2 || text.charAt(0) != '/') {
+      return 0;
+    }
+    int end = 1;
+    while (end < text.length() && !Character.isWhitespace(text.charAt(end))) {
+      end++;
+    }
+    final int at = text.lastIndexOf('@', end - 1);
+    final String name = text.substring(1, at > 0 ? at : end);
+    final String username = at > 0 ? text.substring(at + 1, end) : null;
+    for (InlineResult<?> result : commands) {
+      if (result instanceof InlineResultCommand) {
+        final InlineResultCommand command = (InlineResultCommand) result;
+        if (command.data().isEphemeral && command.data().command.equalsIgnoreCase(name) && (username == null || username.equalsIgnoreCase(command.getUsername()))) {
+          return command.xgramBotUserId();
+        }
+      }
+    }
+    return 0;
+  }
+
   // Public utils
 
   public void destroy () {

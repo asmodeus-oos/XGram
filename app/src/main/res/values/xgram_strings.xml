@@ -574,6 +574,8 @@
   <string name="XgramAiOwnPrompt">What should the AI do?</string>
   <string name="XgramAiOwnPromptHint">For example: make it short and polite</string>
   <string name="XgramAiOwnName">Name</string>
+  <string name="XgramPrivateCommandSent">Only %1$s sees this command</string>
+  <string name="XgramPrivateCommandNoSchedule">A private command can\'t be scheduled</string>
   <string name="XgramAiOwnNameHint">For example: Work</string>
   <string name="XgramAiOwnInfo">Telegram keeps it in your account, with the other styles.</string>
   <string name="XgramAiOwnNew">New instruction</string>

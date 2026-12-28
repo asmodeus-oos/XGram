@@ -14937,9 +14937,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
       forceUpdateOrderOfInstalledStickerSets
     ));
     List<TdApi.Function<?>> functions = (List<TdApi.Function<?>>) (List<?>) TD.sendMessageText(chatId, topicId, replyTo, finalSendOptions, content, tdlib.maxMessageTextLength());
+    // XGram: a private command of a bot goes to that bot alone (it went out to the whole group)
+    final long xgramPrivateBot = botHelper != null && content.getConstructor() == TdApi.InputMessageText.CONSTRUCTOR && functions.size() == 1 ? botHelper.xgramPrivateCommandBot(msg.text) : 0;
+    if (xgramPrivateBot != 0) {
+      if (finalSendOptions.schedulingState != null) {
+        UI.showToast(R.string.XgramPrivateCommandNoSchedule, Toast.LENGTH_SHORT);
+        return;
+      }
+      functions = new ArrayList<>();
+      functions.add(new TdApi.SendEphemeralMessage(chatId, topicId, xgramPrivateBot, 0, false, replyTo, false, 0, false, null, content));
+    }
     // XGram: who charges Stars: ask before paying (unless told not to), then each part carries its price. A long text
     // first gets its own question (parts or a file); the price is asked below, once the parts are known.
-    final long xgramStars = xgramPaidStars();
+    final long xgramStars = xgramPrivateBot != 0 ? 0 : xgramPaidStars();
     final boolean xgramLongText = functions.size() > 1 && clearInput && content.getConstructor() == TdApi.InputMessageText.CONSTRUCTOR;
     if (xgramStars > 0 && finalSendOptions.schedulingState == null && !xgramLongText && !xgramPaidConfirmed && com.fahadali.xgram.chats.XgramPaidMessages.asksBeforeSending(chatId)) {
       long total = com.fahadali.xgram.chats.XgramPaidMessages.totalFor(functions, xgramStars);
@@ -14997,9 +15007,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (showSlowModeRestriction(sendButton != null ? sendButton : inputView, finalSendOptions)) {
       return;
     }
+    if (xgramPrivateBot != 0) {
+      showBottomHint(Lang.getString(R.string.XgramPrivateCommandSent, tdlib.cache().userName(xgramPrivateBot)), false);
+    }
 
     if (clearInput) {
-      if (xgramMayHold) {
+      if (xgramMayHold && xgramPrivateBot == 0) {
         // XGram: Undo send. The message waits on this device; the message box clears as after a send.
         int held = com.fahadali.xgram.chats.XgramUndoSend.tryHold(this, functions, msg, replyInfo, finalSendOptions, getMessageThreadChatId(), getMessageTopicId());
         if (held == com.fahadali.xgram.chats.XgramUndoSend.HELD) {
