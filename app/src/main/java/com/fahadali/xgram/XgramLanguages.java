@@ -11,6 +11,12 @@
  */
 package com.fahadali.xgram;
 
+import java.util.Map;
+import java.util.Locale;
+import java.util.HashMap;
+import android.os.Build;
+import android.content.res.Resources;
+import android.content.res.Configuration;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -38,6 +44,25 @@ public final class XgramLanguages {
   /** In the list it is a language like the others: official, not a beta, not one the user added. */
   private static TdApi.LanguagePackInfo urdu () {
     return new TdApi.LanguagePackInfo(URDU, null, "Urdu", "\u0627\u0631\u062F\u0648", "ur", true, true, false, false, 0, 0, 0, null);
+  }
+
+  /** XGram's language when it is the phone's first one: Telegram's servers can't suggest it. Null: it isn't. */
+  public static @Nullable TdApi.LanguagePackInfo suggested () {
+    final Configuration phone = Resources.getSystem().getConfiguration();
+    final Locale first = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ? phone.getLocales().get(0) : phone.locale;
+    return first != null && "ur".equals(first.getLanguage()) ? urdu() : null;
+  }
+
+  /** The texts with these names, as TDLib gives them for the other languages. */
+  public static Map<String, TdApi.LanguagePackString> strings (@NonNull TdApi.LanguagePackInfo language, @NonNull String[] keys) {
+    final Map<String, TdApi.LanguagePackString> map = new HashMap<>(keys.length * 2);
+    for (String key : keys) {
+      final String text = XgramTranslations.get(key, language);
+      if (text != null) {
+        map.put(key, new TdApi.LanguagePackString(key, new TdApi.LanguagePackStringValueOrdinary(text)));
+      }
+    }
+    return map;
   }
 
   /** The languages of the servers with XGram's among them, by their English names. */

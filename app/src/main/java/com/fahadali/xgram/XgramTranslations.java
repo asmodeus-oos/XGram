@@ -63,7 +63,7 @@ public final class XgramTranslations {
     }
   }
 
-  private static volatile @Nullable Table table;
+  private static volatile @Nullable Table table, previous;
   private static @Nullable Set<String> languages;
 
   /** {@code name}: the text's resource name. Null: there is no translation. */
@@ -132,6 +132,13 @@ public final class XgramTranslations {
   private static synchronized Table load (TdApi.LanguagePackInfo pack) {
     Table t = table;
     if (t == null || !t.isFor(pack)) {
+      final Table before = previous; // the first start shows two languages at a time
+      if (before != null && before.isFor(pack)) {
+        previous = t;
+        table = before;
+        return before;
+      }
+      previous = t;
       final String language = languageOf(pack);
       t = new Table(pack.id, pack.baseLanguagePackId != null ? pack.baseLanguagePackId : "", language != null ? read(language) : Collections.emptyMap());
       table = t;

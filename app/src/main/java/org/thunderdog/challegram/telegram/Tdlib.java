@@ -6229,14 +6229,25 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   }
 
   public @Nullable String suggestedLanguagePackId () {
+    final TdApi.LanguagePackInfo own = com.fahadali.xgram.XgramLanguages.suggested(); // XGram: Urdu on a phone in Urdu
+    if (own != null) {
+      return own.id;
+    }
     return suggestedLanguagePackId;
   }
 
   public @Nullable TdApi.LanguagePackInfo suggestedLanguagePackInfo () {
+    final TdApi.LanguagePackInfo own = com.fahadali.xgram.XgramLanguages.suggested(); // XGram
+    if (own != null) {
+      return own;
+    }
     return suggestedLanguagePackInfo;
   }
 
   private void setSuggestedLanguagePackInfo (String languagePackId, @Nullable TdApi.LanguagePackInfo languagePackInfo) {
+    if (com.fahadali.xgram.XgramLanguages.suggested() != null) { // XGram: what the servers suggest instead of Urdu isn't asked about
+      return;
+    }
     if (StringUtils.equalsOrBothEmpty(this.suggestedLanguagePackId, languagePackId) && this.suggestedLanguagePackInfo == null) {
       this.suggestedLanguagePackInfo = languagePackInfo;
       listeners().updateSuggestedLanguageChanged(languagePackId, languagePackInfo);
@@ -6244,6 +6255,12 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   }
 
   public void syncLanguage (@NonNull TdApi.LanguagePackInfo info, @Nullable RunnableBool callback) {
+    if (com.fahadali.xgram.XgramLanguages.isOwn(info.id)) { // XGram: all of it is in the app
+      if (callback != null) {
+        callback.runWithBool(true);
+      }
+      return;
+    }
     if (StringUtils.isEmpty(info.baseLanguagePackId)) {
       syncLanguage(info.id, callback);
     } else {
@@ -6304,6 +6321,12 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   }
 
   public void getStrings (@NonNull TdApi.LanguagePackInfo info, @NonNull String[] keys, @Nullable RunnableData<Map<String, TdApi.LanguagePackString>> callback) {
+    if (com.fahadali.xgram.XgramLanguages.isOwn(info.id)) { // XGram
+      if (callback != null) {
+        callback.runWithData(com.fahadali.xgram.XgramLanguages.strings(info, keys));
+      }
+      return;
+    }
     if (StringUtils.isEmpty(info.baseLanguagePackId)) {
       getStrings(info.id, keys, callback);
     } else {
@@ -6339,6 +6362,10 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       client.send(new TdApi.SetOption("language_pack_database_path", new TdApi.OptionValueString(context.languageDatabasePath())), okHandler());
       client.send(new TdApi.SetOption("localization_target", new TdApi.OptionValueString(BuildConfig.LANGUAGE_PACK)), okHandler());
     }
+    if (!isInitialization && com.fahadali.xgram.XgramLanguages.isOwn(languagePackId)) { // XGram: TDLib has to know it first
+      client.send(com.fahadali.xgram.XgramLanguages.setUp(), result -> client.send(new TdApi.SetOption("language_pack_id", new TdApi.OptionValueString(com.fahadali.xgram.XgramLanguages.URDU)), okHandler()));
+      return;
+    }
     client.send(new TdApi.SetOption("language_pack_id", new TdApi.OptionValueString(languagePackId)), okHandler());
   }
 
@@ -6346,8 +6373,8 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     Runnable act = () -> send(new TdApi.SetOption("language_pack_id", new TdApi.OptionValueString(languagePack.id)), (ok, error) -> ui().post(() -> {
       if (ok != null) {
         Lang.changeLanguage(languagePack);
-        if (!StringUtils.isEmpty(suggestedLanguagePackId)) {
-          Settings.instance().setRecommendedLanguagePackId(suggestedLanguagePackId); // XGram: a language was picked, don't ask about the phone's
+        if (!StringUtils.isEmpty(suggestedLanguagePackId())) {
+          Settings.instance().setRecommendedLanguagePackId(suggestedLanguagePackId()); // XGram: a language was picked, don't ask about the phone's
         }
         if (callback != null)
           callback.runWithBool(true);
@@ -10535,7 +10562,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         if (this.suggestedLanguagePackId == null || !this.suggestedLanguagePackId.equals(languagePackId)) {
           this.suggestedLanguagePackId = languagePackId;
           this.suggestedLanguagePackInfo = null;
-          listeners().updateSuggestedLanguageChanged(languagePackId, null);
+          listeners().updateSuggestedLanguageChanged(suggestedLanguagePackId(), suggestedLanguagePackInfo()); // XGram: the getters, for Urdu
           send(context.client, new TdApi.GetLanguagePackInfo(languagePackId), (languagePackInfo, error) -> {
             if (error != null) {
               Log.e("Failed to fetch suggested language, code: %s %s", languagePackId, TD.toErrorString(error));
