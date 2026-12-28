@@ -69,6 +69,17 @@ fun ChatMenusPage() {
       ) {
         host.openPage(XgramPage.PROFILE_MENU)
       }
+      val selectionMenuHidden = com.fahadali.xgram.chats.XgramListMenu.SELECTION.hiddenCount()
+      value(
+        R.id.btn_xgramSelectionMenu, s(com.fahadali.xgram.chats.XgramListMenu.SELECTION.title),
+        if (selectionMenuHidden > 0) {
+          s(R.string.XgramHiddenCount, selectionMenuHidden)
+        } else {
+          s(if (com.fahadali.xgram.chats.XgramListMenu.SELECTION.hasOrder()) R.string.XgramOrderCustom else R.string.XgramOrderDefault)
+        }
+      ) {
+        host.openPage(XgramPage.SELECTION_MENU)
+      }
       // Next to ⋮, in private chats
       switch(R.id.btn_xgramChatCallButtons, s(R.string.XgramChatCallButtons), s(R.string.XgramChatCallButtonsSub), checked = settings.chatCallButtons()) {
         settings.setChatCallButtons(it)

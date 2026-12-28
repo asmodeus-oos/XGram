@@ -73,7 +73,7 @@ internal fun ChatMenusPreview() {
       Column(Modifier.weight(1f).fillMaxWidth().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
           s(R.string.XgramTextIconsText1), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.background(scheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 8.dp)
+          modifier = Modifier.from(R.id.btn_xgramSelectionMenu, bubbleShape()).background(scheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 8.dp)
         )
         Column(Modifier.padding(start = 10.dp).width(196.dp).from(R.id.btn_xgramMessageMenu, RoundedCornerShape(18.dp)).background(scheme.surfaceContainer).padding(vertical = 5.dp)) {
           for (option in menuOptions()) {

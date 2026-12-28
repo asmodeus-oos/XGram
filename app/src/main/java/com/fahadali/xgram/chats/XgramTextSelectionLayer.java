@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.chats;
 
+import java.util.List;
+import com.fahadali.xgram.appearance.XgramMenuEditor;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -88,6 +90,8 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
   private @Nullable XgramExpressive.Spring toolbarSpring;
 
   private boolean touchHandle, touchToolbar;
+  /** Holding a button arranges the menu where it is, as in every menu. */
+  private final XgramMenuEditor.Hold hold;
 
   XgramTextSelectionLayer (Context context, XgramTextSelection selection) {
     super(context);
@@ -126,6 +130,7 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
     }
     toolbar.setAlpha(0f);
     toolbar.setVisibility(View.INVISIBLE);
+    hold = new XgramMenuEditor.Hold(toolbar, this::arrange);
     addView(toolbar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
   }
 
@@ -232,6 +237,7 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
       touchHandle = touchToolbar = false;
       if (isOnToolbar(e.getX(), e.getY())) {
         touchToolbar = true;
+        hold.onTouch(e);
         return super.dispatchTouchEvent(e);
       }
       if (selection.onLayerTouch(e)) {
@@ -250,13 +256,27 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
       return true;
     }
     if (touchToolbar) {
-      final boolean result = super.dispatchTouchEvent(e);
+      final boolean result = hold.onTouch(e) || super.dispatchTouchEvent(e);
       if (ends) {
         touchToolbar = false;
       }
       return result;
     }
     return false;
+  }
+
+  private void arrange () {
+    final MotionEvent cancel = XgramMenuEditor.Hold.newCancel();
+    super.dispatchTouchEvent(cancel); // the button under the finger lets go
+    cancel.recycle();
+    XgramMenuEditor.open(toolbar, 0, false, XgramMenuEditor.DIM_IN, XgramListMenu.selectionEditor(isArranging -> {
+      selection.setArranging(isArranging);
+      if (!isArranging) {
+        overflow = false;
+        rebuildToolbar();
+        toolbar.requestLayout();
+      }
+    }));
   }
 
   private boolean isOnToolbar (float x, float y) {
@@ -372,28 +392,37 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
 
   private void buildToolbar (boolean iconsOnly) {
     toolbar.removeAllViews();
-    if (overflow) {
-      addButton(~0, R.id.btn_xgramSelBack, R.string.XgramSelBack, R.drawable.baseline_arrow_back_24, true);
-      addButton(XgramTextSelection.ACTION_SELECT_ALL, R.id.btn_xgramSelAll, R.string.XgramSelAll, XgramTextSelection.ICON, iconsOnly);
-      addButton(XgramTextSelection.ACTION_SHARE, R.id.btn_xgramSelShare, R.string.XgramSelShareApps, R.drawable.baseline_share_24, iconsOnly);
+    // As the user arranged it (XgramListMenu.SELECTION); from the start Select all and Share to other apps are under ⋮:
+    // the row stays four labels wide, nothing cut off
+    final List<List<XgramListMenu.Option>> parts = XgramListMenu.selectionParts(id -> (toolbarActions & actionOf(id)) != 0);
+    final List<XgramListMenu.Option> more = parts.get(1);
+    if (overflow && !more.isEmpty()) {
+      addButton(R.id.btn_xgramSelBack, R.string.XgramSelBack, R.drawable.baseline_arrow_back_24, true);
+      addButtons(more, iconsOnly);
       return;
     }
-    addButton(XgramTextSelection.ACTION_COPY, R.id.btn_xgramSelCopy, R.string.Copy, R.drawable.baseline_content_copy_24, iconsOnly);
-    addButton(XgramTextSelection.ACTION_QUOTE, R.id.btn_xgramSelQuote, R.string.XgramQuote, R.drawable.baseline_format_quote_close_24, iconsOnly);
-    addButton(XgramTextSelection.ACTION_FORWARD, R.id.btn_xgramSelForward, R.string.XgramSelForward, R.drawable.baseline_forward_24, iconsOnly);
-    addButton(XgramTextSelection.ACTION_TRANSLATE, R.id.btn_xgramSelTranslate, R.string.Translate, R.drawable.baseline_translate_24, iconsOnly);
-    // Select all and Share to other apps under ⋮: the row stays four labels wide, nothing cut off
-    if ((toolbarActions & (XgramTextSelection.ACTION_SELECT_ALL | XgramTextSelection.ACTION_SHARE)) != 0) {
-      addButton(~0, R.id.btn_xgramSelMore, R.string.XgramSelMore, R.drawable.baseline_more_vert_24, true);
+    addButtons(parts.get(0), iconsOnly);
+    if (!more.isEmpty()) {
+      addButton(R.id.btn_xgramSelMore, R.string.XgramSelMore, R.drawable.baseline_more_vert_24, true);
     }
   }
 
-
-
-  private void addButton (int action, @IdRes int id, @StringRes int name, @DrawableRes int icon, boolean iconOnly) {
-    if ((toolbarActions & action) == 0) {
-      return;
+  private void addButtons (List<XgramListMenu.Option> options, boolean iconsOnly) {
+    for (XgramListMenu.Option option : options) {
+      addButton(option.ids[0], option.name, option.icon, iconsOnly);
     }
+  }
+
+  private static int actionOf (@IdRes int id) {
+    return id == R.id.btn_xgramSelCopy ? XgramTextSelection.ACTION_COPY :
+      id == R.id.btn_xgramSelQuote ? XgramTextSelection.ACTION_QUOTE :
+      id == R.id.btn_xgramSelForward ? XgramTextSelection.ACTION_FORWARD :
+      id == R.id.btn_xgramSelTranslate ? XgramTextSelection.ACTION_TRANSLATE :
+      id == R.id.btn_xgramSelAll ? XgramTextSelection.ACTION_SELECT_ALL :
+      XgramTextSelection.ACTION_SHARE;
+  }
+
+  private void addButton (@IdRes int id, @StringRes int name, @DrawableRes int icon, boolean iconOnly) {
     final Context context = getContext();
     final String label = Lang.getString(name);
     final View button;

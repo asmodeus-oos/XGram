@@ -601,6 +601,14 @@ public final class XgramTextSelection {
     layer.setToolbarShown(toolbar);
   }
 
+  /** The editor of the toolbar's buttons is there, in its place: it comes back when that is gone. */
+  void setArranging (boolean isArranging) {
+    if (!ended) {
+      toolbarOff = isArranging;
+      layer.invalidate();
+    }
+  }
+
   private int toolbarActions () {
     int actions = ACTION_COPY | ACTION_FORWARD | ACTION_SHARE;
     if (canQuote) {

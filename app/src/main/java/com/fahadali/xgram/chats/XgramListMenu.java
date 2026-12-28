@@ -37,7 +37,7 @@ import java.util.Set;
  * A menu the user arranges by holding one of its options (XgramMenuEditor) or on its settings page, both with the same
  * list: the menu of a chat in the chat list ({@link #ROW}) and a profile's ⋮ menu ({@link #PROFILE}). A chat's own ⋮ menu
  * and a message's menu have stores of their own (XgramChatMenu, XgramMessageMenu). The attach sheet's tabs ({@link #ATTACH})
- * are such a list too, dragged in their bar.
+ * are such a list too, dragged in their bar, and the little menu by a selected text ({@link #SELECTION}).
  * <p>
  * An option nobody touched stays where the menu puts it: in the profile's, the rarely used ones fold under More only when
  * the menu is long (XgramMenuParts.arrange).
@@ -134,6 +134,16 @@ public final class XgramListMenu {
     new Option("poll", R.string.CreatePoll, R.drawable.baseline_poll_24)
   );
 
+  /** The menu by a selected text (XgramTextSelectionLayer): a row of labels, the rest under ⋮. */
+  public static final XgramListMenu SELECTION = new XgramListMenu("text_selection", true, true, R.string.XgramSelMenu, R.string.XgramSelMenuInfo,
+    new Option("copy", R.string.Copy, R.drawable.baseline_content_copy_24, R.id.btn_xgramSelCopy),
+    new Option("quote", R.string.XgramQuote, R.drawable.baseline_format_quote_close_24, R.id.btn_xgramSelQuote),
+    new Option("forward", R.string.XgramSelForward, R.drawable.baseline_forward_24, R.id.btn_xgramSelForward),
+    new Option("translate", R.string.Translate, R.drawable.baseline_translate_24, R.id.btn_xgramSelTranslate),
+    new Option("select_all", R.string.XgramSelAll, XgramTextSelection.ICON, R.id.btn_xgramSelAll),
+    new Option("share", R.string.XgramSelShareApps, R.drawable.baseline_share_24, R.id.btn_xgramSelShare)
+  );
+
   /** The XgramReorder list with the user's order. */
   public final String list;
   /** Whether the menu can fold options under More. */
@@ -162,9 +172,14 @@ public final class XgramListMenu {
     this.keyInMenu = KEY_PREFIX + list + "_in";
   }
 
+  /** The menu a settings row opens the page of, null: none of these. */
+  public static @Nullable XgramListMenu ofRow (@IdRes int id) {
+    return id == R.id.btn_xgramRowMenu ? ROW : id == R.id.btn_xgramProfileMenu ? PROFILE : id == R.id.btn_xgramAttachTabs ? ATTACH : id == R.id.btn_xgramSelectionMenu ? SELECTION : null;
+  }
+
   /** After a backup was read or the settings were reset. */
   public static void reload () {
-    for (XgramListMenu menu : new XgramListMenu[] {ROW, PROFILE}) {
+    for (XgramListMenu menu : new XgramListMenu[] {ROW, PROFILE, SELECTION}) {
       menu.hidden = menu.more = menu.inMenu = null;
     }
   }
@@ -254,7 +269,60 @@ public final class XgramListMenu {
 
   /** Whether it goes under More, as its settings page shows it: chosen, or by itself when the menu is long. */
   public boolean goesUnderMore (Option option) {
-    return isUnderMore(option.key) || canFold && !isInMenu(option.key) && XgramMenuParts.isRare(option.ids[0]);
+    return isUnderMore(option.key) || canFold && !isInMenu(option.key) && (this == SELECTION ?
+      option.ids[0] == R.id.btn_xgramSelAll || option.ids[0] == R.id.btn_xgramSelShare : XgramMenuParts.isRare(option.ids[0]));
+  }
+
+  /** Whether it folds also with Short menus off (Appearance): the menu by a selected text is one row. */
+  public boolean alwaysFolds () {
+    return this == SELECTION;
+  }
+
+  /** Which options of {@link #SELECTION} apply. */
+  public interface Applies {
+    boolean test (@IdRes int id);
+  }
+
+  /** The options of {@link #SELECTION} that apply, in the user's order: those in its row, and those under ⋮ (only with something in the row). Never none. */
+  public static List<List<Option>> selectionParts (@NonNull Applies applies) {
+    final List<Option> all = new ArrayList<>(), row = new ArrayList<>(), more = new ArrayList<>();
+    for (Option option : SELECTION.ordered()) {
+      if (applies.test(option.ids[0])) {
+        all.add(option);
+        if (!SELECTION.isHidden(option.key)) {
+          (SELECTION.goesUnderMore(option) ? more : row).add(option);
+        }
+      }
+    }
+    if (row.isEmpty()) {
+      row.addAll(more.isEmpty() ? all : more);
+      more.clear();
+    }
+    return java.util.Arrays.asList(row, more);
+  }
+
+  /** Arranges {@link #SELECTION} where it is: all of its options, also those that don't apply to this text. {@code onArranging}: the editor is there, or gone again. */
+  static XgramMenuEditor.Model selectionEditor (@NonNull me.vkryl.core.lambda.RunnableBool onArranging) {
+    return SELECTION.new Editor(() -> { }) {
+      @NonNull
+      @Override
+      public List<XgramMenuEditor.Item> items () {
+        final List<XgramMenuEditor.Item> list = new ArrayList<>(SELECTION.options.length);
+        for (int place : new int[] {XgramMenuEditor.IN_MENU, XgramMenuEditor.UNDER_MORE, XgramMenuEditor.HIDDEN}) {
+          for (Option option : SELECTION.ordered()) {
+            if (place == (SELECTION.isHidden(option.key) ? XgramMenuEditor.HIDDEN : SELECTION.goesUnderMore(option) ? XgramMenuEditor.UNDER_MORE : XgramMenuEditor.IN_MENU)) {
+              list.add(new XgramMenuEditor.Item(option.key, org.thunderdog.challegram.core.Lang.getString(option.name), option.icon, XgramMenuEditor.IN_MENU, place, true, true));
+            }
+          }
+        }
+        return list;
+      }
+
+      @Override
+      public void onArranging (boolean isArranging) {
+        onArranging.runWithBool(isArranging);
+      }
+    };
   }
 
   public boolean hasOrder () {
@@ -425,7 +493,7 @@ public final class XgramListMenu {
 
     @Override
     public boolean hasMore () {
-      return canFold && XgramSettings.instance().shortMenus();
+      return canFold && (alwaysFolds() || XgramSettings.instance().shortMenus());
     }
 
     @Override

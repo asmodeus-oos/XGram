@@ -18,4 +18,7 @@
   <string name="XgramSelMore">More</string>
   <string name="XgramSelBack">Back</string>
   <string name="XgramSelShareApps">Share to other apps</string>
+  <string name="XgramSelMenu">Menu for selected text</string>
+  <string name="XgramSelMenuInfo">What shows when you hold a word in a message and select text, and in what order. You can also hold any option in the menu itself and arrange it right there.</string>
+  <string name="XgramSelMenuPreview">A message with a word selected and the menu by it</string>
 </resources>

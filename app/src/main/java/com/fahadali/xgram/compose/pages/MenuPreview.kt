@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.AnnotatedString
 import com.fahadali.xgram.compose.ui.Appear
 import com.fahadali.xgram.XgramSettings
 import androidx.compose.ui.unit.Dp
@@ -71,6 +73,7 @@ import org.thunderdog.challegram.R
 internal val MENU_PREVIEW = 252.dp
 internal val MESSAGE_MENU_PREVIEW = 292.dp
 internal val ATTACH_TABS_PREVIEW = 168.dp
+internal val SELECTION_MENU_PREVIEW = 148.dp
 
 private class MenuEntry(val key: String, val name: String, @param:DrawableRes val icon: Int)
 
@@ -123,6 +126,10 @@ internal fun ListMenuPreview(menu: XgramListMenu) {
   settingsVersion()
   if (menu === XgramListMenu.ATTACH) {
     AttachTabsPreview(menu)
+    return
+  }
+  if (menu === XgramListMenu.SELECTION) {
+    SelectionMenuPreview()
     return
   }
   val canFold = menu.canFold && XgramSettingDeps.shortMenusReason() == 0
@@ -251,6 +258,45 @@ private fun MenuPicture(
         }
         if (isSheet && reactions == XgramSettings.REACTION_BAR_BOTTOM) Reactions(Modifier)
       }
+    }
+  }
+}
+
+/** A message with a word selected and the menu by it, as it opens now: labels while they fit, else icons. */
+@Composable
+private fun SelectionMenuPreview() {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val parts = XgramListMenu.selectionParts { true }
+  val hasLabels = parts[0].size <= 4
+  Picture(SELECTION_MENU_PREVIEW, s(R.string.XgramSelMenuPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+      Row(Modifier.background(scheme.surfaceContainerHigh, CircleShape).height(44.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        LazyRow(userScrollEnabled = false, verticalAlignment = Alignment.CenterVertically) {
+          items(parts[0], key = { it.key }) { option ->
+            Box(
+              Modifier.animateItem(motion.defaultEffectsSpec(), motion.defaultSpatialSpec(), motion.fastEffectsSpec()).from(R.id.btn_xgramListMenuItem, CircleShape, option.key).height(36.dp).padding(horizontal = 9.dp),
+              contentAlignment = Alignment.Center
+            ) {
+              if (hasLabels) {
+                Text(s(option.name), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1)
+              } else {
+                Icon(tgxIcon(option.icon), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+              }
+            }
+          }
+        }
+        if (parts[1].isNotEmpty()) {
+          Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp).size(20.dp))
+        }
+      }
+      val text = s(R.string.XgramTextIconsText1)
+      val end = text.indexOf(' ').let { if (it > 0) it else text.length }
+      Text(
+        AnnotatedString(text, listOf(AnnotatedString.Range(SpanStyle(background = scheme.primary.copy(alpha = .3f)), 0, end))),
+        style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.background(scheme.surface, bubbleShape()).padding(horizontal = 14.dp, vertical = 8.dp)
+      )
     }
   }
 }

@@ -45,7 +45,7 @@ public final class XgramListMenuController extends RecyclerViewController<Void> 
 
   @Override
   public int getId () {
-    return menu == XgramListMenu.PROFILE ? R.id.controller_xgramProfileMenu : menu == XgramListMenu.ATTACH ? R.id.controller_xgramAttachTabs : R.id.controller_xgramRowMenu;
+    return menu == XgramListMenu.PROFILE ? R.id.controller_xgramProfileMenu : menu == XgramListMenu.ATTACH ? R.id.controller_xgramAttachTabs : menu == XgramListMenu.SELECTION ? R.id.controller_xgramSelectionMenu : R.id.controller_xgramRowMenu;
   }
 
   @Override
@@ -55,7 +55,7 @@ public final class XgramListMenuController extends RecyclerViewController<Void> 
 
   private boolean canFold () {
     // Short menus off (Appearance): nothing is under More, what was put there stays saved for when it is on again
-    return menu.canFold && XgramSettingDeps.shortMenusReason() == 0;
+    return menu.canFold && (menu.alwaysFolds() || XgramSettingDeps.shortMenusReason() == 0);
   }
 
   @Override

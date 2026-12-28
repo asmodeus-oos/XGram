@@ -156,9 +156,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages further in (their own controllers) that the settings search reads too. */
   static final int SUB_SIDE_MENU = 1, SUB_CHAT_ACTIONS = 2, SUB_MESSAGE_MENU = 3, SUB_INPUT_BUTTONS = 4,
-    SUB_WORD_FILTERS = 5, SUB_HIDDEN_PEOPLE = 6, SUB_HEADER_BUTTONS = 7, SUB_CHAT_MENU = 8, SUB_SHARE_OPTIONS = 9, SUB_ROW_MENU = 10, SUB_PROFILE_MENU = 11, SUB_ATTACH_TABS = 12;
+    SUB_WORD_FILTERS = 5, SUB_HIDDEN_PEOPLE = 6, SUB_HEADER_BUTTONS = 7, SUB_CHAT_MENU = 8, SUB_SHARE_OPTIONS = 9, SUB_ROW_MENU = 10, SUB_PROFILE_MENU = 11, SUB_ATTACH_TABS = 12, SUB_SELECTION_MENU = 13;
   static final int[] SEARCH_SUB_PAGES = {
-    SUB_SIDE_MENU, SUB_CHAT_ACTIONS, SUB_ROW_MENU, SUB_MESSAGE_MENU, SUB_CHAT_MENU, SUB_PROFILE_MENU, SUB_SHARE_OPTIONS, SUB_INPUT_BUTTONS, SUB_ATTACH_TABS, SUB_WORD_FILTERS, SUB_HIDDEN_PEOPLE, SUB_HEADER_BUTTONS
+    SUB_SIDE_MENU, SUB_CHAT_ACTIONS, SUB_ROW_MENU, SUB_MESSAGE_MENU, SUB_CHAT_MENU, SUB_PROFILE_MENU, SUB_SELECTION_MENU, SUB_SHARE_OPTIONS, SUB_INPUT_BUTTONS, SUB_ATTACH_TABS, SUB_WORD_FILTERS, SUB_HIDDEN_PEOPLE, SUB_HEADER_BUTTONS
   };
 
   private SettingsAdapter adapter;
@@ -285,7 +285,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_HEADER_BUTTONS: return SECTION_CHAT_LIST;
       case SUB_MESSAGE_MENU:
       case SUB_CHAT_MENU:
-      case SUB_PROFILE_MENU: return SECTION_CHAT_MENUS;
+      case SUB_PROFILE_MENU:
+      case SUB_SELECTION_MENU: return SECTION_CHAT_MENUS;
       case SUB_SHARE_OPTIONS:
       case SUB_ATTACH_TABS:
       case SUB_INPUT_BUTTONS: return SECTION_MESSAGE_BOX;
@@ -303,6 +304,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_CHAT_MENU: return R.string.XgramChatMenu;
       case SUB_ROW_MENU: return R.string.XgramRowMenu;
       case SUB_PROFILE_MENU: return R.string.XgramProfileMenu;
+      case SUB_SELECTION_MENU: return R.string.XgramSelMenu;
       case SUB_ATTACH_TABS: return R.string.XgramAttachTabs;
       case SUB_SHARE_OPTIONS: return R.string.XgramShareOptions;
       case SUB_INPUT_BUTTONS: return R.string.XgramInputButtons;
@@ -326,6 +328,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_CHAT_MENU: return com.fahadali.xgram.chats.XgramChatMenuController.buildItems();
       case SUB_ROW_MENU: return com.fahadali.xgram.chats.XgramListMenuController.buildItems(com.fahadali.xgram.chats.XgramListMenu.ROW);
       case SUB_PROFILE_MENU: return com.fahadali.xgram.chats.XgramListMenuController.buildItems(com.fahadali.xgram.chats.XgramListMenu.PROFILE);
+      case SUB_SELECTION_MENU: return com.fahadali.xgram.chats.XgramListMenuController.buildItems(com.fahadali.xgram.chats.XgramListMenu.SELECTION);
       case SUB_ATTACH_TABS: return com.fahadali.xgram.chats.XgramListMenuController.buildItems(com.fahadali.xgram.chats.XgramListMenu.ATTACH);
       case SUB_SHARE_OPTIONS: return com.fahadali.xgram.chats.XgramShareOptionsController.buildItems();
       case SUB_INPUT_BUTTONS: return com.fahadali.xgram.chats.XgramInputButtonsController.buildItems();
@@ -358,6 +361,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_CHAT_MENU: return new com.fahadali.xgram.chats.XgramChatMenuController(context, tdlib);
       case SUB_ROW_MENU: return new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, com.fahadali.xgram.chats.XgramListMenu.ROW);
       case SUB_PROFILE_MENU: return new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, com.fahadali.xgram.chats.XgramListMenu.PROFILE);
+      case SUB_SELECTION_MENU: return new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, com.fahadali.xgram.chats.XgramListMenu.SELECTION);
       case SUB_ATTACH_TABS: return new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, com.fahadali.xgram.chats.XgramListMenu.ATTACH);
       case SUB_SHARE_OPTIONS: return new com.fahadali.xgram.chats.XgramShareOptionsController(context, tdlib);
       case SUB_INPUT_BUTTONS: return new com.fahadali.xgram.chats.XgramInputButtonsController(context, tdlib);
@@ -582,8 +586,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramChatMenu) {
           int hidden = com.fahadali.xgram.chats.XgramChatMenu.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.CHAT_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
-        } else if (id == R.id.btn_xgramRowMenu || id == R.id.btn_xgramProfileMenu || id == R.id.btn_xgramAttachTabs) {
-          final com.fahadali.xgram.chats.XgramListMenu menu = id == R.id.btn_xgramRowMenu ? com.fahadali.xgram.chats.XgramListMenu.ROW : id == R.id.btn_xgramAttachTabs ? com.fahadali.xgram.chats.XgramListMenu.ATTACH : com.fahadali.xgram.chats.XgramListMenu.PROFILE;
+        } else if (com.fahadali.xgram.chats.XgramListMenu.ofRow(id) != null) {
+          final com.fahadali.xgram.chats.XgramListMenu menu = com.fahadali.xgram.chats.XgramListMenu.ofRow(id);
           final int hidden = menu.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(menu.hasOrder() ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
         } else if (id == R.id.btn_xgramShareOptions) {
@@ -1341,6 +1345,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramMessageMenu, R.string.XgramMessageMenu),
       link(R.id.btn_xgramChatMenu, R.string.XgramChatMenu),
       link(R.id.btn_xgramProfileMenu, R.string.XgramProfileMenu),
+      link(R.id.btn_xgramSelectionMenu, R.string.XgramSelMenu),
       toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
     );
 
@@ -3059,8 +3064,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramChatMenu) {
       navigateTo(new com.fahadali.xgram.chats.XgramChatMenuController(context, tdlib));
       return;
-    } else if (id == R.id.btn_xgramRowMenu || id == R.id.btn_xgramProfileMenu || id == R.id.btn_xgramAttachTabs) {
-      navigateTo(new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, id == R.id.btn_xgramRowMenu ? com.fahadali.xgram.chats.XgramListMenu.ROW : id == R.id.btn_xgramAttachTabs ? com.fahadali.xgram.chats.XgramListMenu.ATTACH : com.fahadali.xgram.chats.XgramListMenu.PROFILE));
+    } else if (com.fahadali.xgram.chats.XgramListMenu.ofRow(id) != null) {
+      navigateTo(new com.fahadali.xgram.chats.XgramListMenuController(context, tdlib, com.fahadali.xgram.chats.XgramListMenu.ofRow(id)));
       return;
     } else if (id == R.id.btn_xgramShareOptions) {
       navigateTo(new com.fahadali.xgram.chats.XgramShareOptionsController(context, tdlib));
