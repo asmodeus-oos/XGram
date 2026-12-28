@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.chats;
 
+import org.thunderdog.challegram.theme.Theme;
+import android.graphics.Matrix;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -34,10 +36,39 @@ public final class XgramFloatingBox {
   private XgramFloatingBox () { }
 
   private static final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private static final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private static final Path line = new Path();
+  private static final RectF lineRect = new RectF();
+  private static final Matrix lineMatrix = new Matrix();
   private static int shadowRadius;
 
-  /** {@code shape} in {@code color} with a soft shadow; with Frosted bars on, the messages under it shine through. */
-  public static void draw (@NonNull Context context, @NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, @Nullable XgramFrost.Panel frost) {
+  /**
+   * {@code shape} in {@code color} with a soft shadow and a thin outline (a bubble of the same colour may lie under it, and on
+   * black no shadow shows); with Frosted bars on, the messages under it shine through.
+   *
+   * @param joinTop    how far it has grown together with the part above it (0..1): no shadow on that one
+   * @param joinBottom another part goes on right below, and draws the line between the two
+   */
+  public static void draw (@NonNull Context context, @NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, @Nullable XgramFrost.Panel frost, float joinTop, boolean joinBottom) {
+    final int saved = c.save();
+    final float around = Screen.dp(8f);
+    c.clipRect(bounds.left - around, bounds.top - around * (1f - joinTop), bounds.right + around, bounds.bottom + (joinBottom ? 0f : around));
+    drawSurface(context, c, shape, bounds, color, frost);
+    final float width = Math.max(1, Screen.dp(1f)), half = width / 2f;
+    lineRect.set(bounds.left + half, bounds.top + half, bounds.right - half, joinBottom ? bounds.bottom + width : bounds.bottom - half);
+    if (lineRect.width() > 0f && lineRect.height() > 0f && lineMatrix.setRectToRect(bounds, lineRect, Matrix.ScaleToFit.FILL)) {
+      shape.transform(lineMatrix, line);
+      linePaint.setStyle(Paint.Style.STROKE);
+      linePaint.setStrokeWidth(width);
+      linePaint.setColor((Theme.textAccentColor() & 0xffffff) | (OUTLINE_ALPHA << 24));
+      c.drawPath(line, linePaint);
+    }
+    c.restoreToCount(saved);
+  }
+
+  private static final int OUTLINE_ALPHA = 0x24; // 14%
+
+  private static void drawSurface (@NonNull Context context, @NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color, @Nullable XgramFrost.Panel frost) {
     final int radius = Screen.dp(3f);
     if (shadowRadius != radius && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) { // below, shadows only work in software
       shadowRadius = radius;

@@ -353,7 +353,7 @@ public final class XgramM3Chat {
           frost.rest();
         }
         if (setBlock(b)) {
-          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), floatingFrost);
+          com.fahadali.xgram.chats.XgramFloatingBox.draw(host.getContext(), c, path, rect, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), floatingFrost, 0f, true);
         }
         return;
       }
@@ -392,7 +392,8 @@ public final class XgramM3Chat {
       }
       float max = Math.min(rect.width(), rect.height()) / 2f;
       float top = Math.min(max, Screen.dpf(XgramExpressive.CORNER_L_INC));
-      float bottom = Math.min(max, Screen.dpf(XgramExpressive.CORNER_XS));
+      // A floating box shows no slit between the two: the messages would show in it
+      float bottom = trailing.isFloating() ? 0f : Math.min(max, Screen.dpf(XgramExpressive.CORNER_XS));
       setRadii(radii, top, top, bottom, bottom);
       path.rewind();
       path.addRoundRect(rect, radii, Path.Direction.CW);

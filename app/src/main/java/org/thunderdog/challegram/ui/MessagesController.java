@@ -11364,18 +11364,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
         c.drawRect(b, Paints.fillingPaint(Theme.fillingColor()));
         return;
       }
-      final float side = Screen.dp(6f), gap = Screen.dp(3f), joined = Screen.dp(4f);
+      final float side = Screen.dp(6f), gap = Screen.dpf(4.5f); // a 40dp field, as in Expressive
       final float connect = isField && replyBarView != null ? MathUtils.clamp(getReplyOffset() / (float) Screen.dp(48f)) : 0f;
-      rect.set(b.left + side, b.top + (isField ? gap - (gap - Screen.dp(1f)) * connect : gap), b.right - side, b.bottom - (isField ? gap : Screen.dp(1f)));
+      rect.set(b.left + side, b.top + gap * (1f - connect), b.right - side, b.bottom - (isField ? gap : 0f));
       if (rect.width() <= 0f || rect.height() <= 0f) {
         return;
       }
       final float radius = Math.min(Screen.dp(22f), rect.height() / 2f);
-      radii[0] = radii[1] = radii[2] = radii[3] = isField ? radius + (Math.min(joined, radius) - radius) * connect : radius;
-      radii[4] = radii[5] = radii[6] = radii[7] = isField ? radius : Math.min(joined, radius);
+      // Grown together with the reply above it: no slit where the messages would show
+      radii[0] = radii[1] = radii[2] = radii[3] = radius * (1f - connect);
+      radii[4] = radii[5] = radii[6] = radii[7] = isField ? radius : 0f;
       path.rewind();
       path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
-      com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, Theme.fillingColor(), null);
+      com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, Theme.fillingColor(), null, connect, !isField);
     }
 
     @Override
@@ -11416,7 +11417,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       // While the reply, edit or link preview block shows above, the field joins it: 2dp gap, 4dp top corners.
       final float connect = replyBarView != null ? MathUtils.clamp(getReplyOffset() / (float) Screen.dp(48f)) : 0f;
-      final float topInset = verticalInset + (Screen.dp(2f) - verticalInset) * connect;
+      // (a floating box without the gap: the messages would show in it)
+      final float topInset = verticalInset + ((floating ? 0f : Screen.dp(2f)) - verticalInset) * connect;
       rect.set(bounds.left + (rtl ? end : start), bounds.top + topInset, bounds.right - (rtl ? start : end), bounds.bottom - verticalInset);
       if (rect.width() <= 0f || rect.height() <= 0f) {
         return;
@@ -11424,14 +11426,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // 20dp corners: a full pill on one line (40dp), the same 20dp corners as the field grows, not a stretched pill
       final float radius = Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC), rect.height() / 2f);
       if (floating) {
-        final float topRadius = radius + (Math.min(Screen.dp(4f), radius) - radius) * connect;
-        radii[0] = radii[1] = radii[2] = radii[3] = topRadius;
+        radii[0] = radii[1] = radii[2] = radii[3] = radius * (1f - connect);
         radii[4] = radii[5] = radii[6] = radii[7] = radius;
         path.rewind();
         path.addRoundRect(rect, radii, android.graphics.Path.Direction.CW);
+        if (!BitwiseUtils.hasFlag(inputBlockFlags, FLAG_INPUT_TEXT_DISABLED)) { // one surface with the reply above it
+          fieldColor = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST);
+        }
         // A disabled field's colour is see-through: over the surface it had behind it
         fieldColor = me.vkryl.core.ColorUtils.compositeColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE), fieldColor);
-        com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, fieldColor, frost);
+        com.fahadali.xgram.chats.XgramFloatingBox.draw(context(), c, path, rect, fieldColor, frost, connect, false);
         return;
       }
       if (frost != null) {
