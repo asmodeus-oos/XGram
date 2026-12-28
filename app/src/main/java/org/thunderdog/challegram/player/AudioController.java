@@ -410,6 +410,7 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
     Log.i(Log.TAG_PLAYER, "trackList position change id:%d, newIndex:%d, totalCount:%d, byUserRequest:%b", newTrack.id, newIndex, trackList.size(), byUserRequest);
 
     playIndex = newIndex;
+    xgramUpdateSkipSilence(); // switched since the list was made: from the next one on
     if (!ignoreNext) {
       seekTo(exoPlayer, newIndex, playList.size(), (playFlags & TGPlayerController.PLAYLIST_FLAG_REVERSE) != 0);
       exoPlayer.setPlayWhenReady(isPlaying);
@@ -1117,6 +1118,10 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
     return playList != null && !playList.isEmpty() && Td.isVoiceNote(playList.get(0).content);
   }
 
+  private void xgramUpdateSkipSilence () {
+    exoPlayer.setSkipSilenceEnabled(xgramIsVoiceList() && com.fahadali.xgram.XgramSettings.instance().skipSilence()); // never in music
+  }
+
   private void setExoPlayerSpeed () {
     setExoPlayerSpeed(Settings.instance().getPlaybackSpeed());
   }
@@ -1124,7 +1129,7 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
   private void setExoPlayerSpeed (int speed) {
     if (exoPlayer != null) {
       exoPlayer.setPlaybackParameters(TGPlayerController.newPlaybackParameters(false, speed));
-      exoPlayer.setSkipSilenceEnabled(xgramIsVoiceList() && com.fahadali.xgram.XgramSettings.instance().skipSilence()); // XGram: never in music
+      xgramUpdateSkipSilence();
     }
   }
 

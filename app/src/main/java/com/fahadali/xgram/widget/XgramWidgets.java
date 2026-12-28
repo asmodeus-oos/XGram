@@ -85,6 +85,7 @@ public final class XgramWidgets {
 
   private static final int MAX_ROWS = 12, MAX_LINES = 5, MAX_COLUMNS = 8;
   private static final int HEADER = 60, ROW = 60, LINE = 92, CELL = 76, AVATAR = 52; // dp, as in the layouts
+  private static final int LOW = 140; // no room for the title, a photo and its name
 
   private static @Nullable Boolean isUsed;
 
@@ -308,6 +309,9 @@ public final class XgramWidgets {
 
   private static RemoteViews pinned (Context context, Tdlib tdlib, List<TdApi.Chat> chats, int width, int height, Map<Long, Bitmap> avatars) {
     final RemoteViews views = frame(context, false, 0, chats.isEmpty() ? Lang.getString(R.string.XgramWidgetNoPinned) : null);
+    if (!chats.isEmpty() && height < LOW) {
+      views.setViewVisibility(R.id.xgram_widget_header, View.GONE); // the names need the room more than the title does
+    }
     final int columns = Math.max(1, Math.min(MAX_COLUMNS, (width - 16) / CELL)), lines = Math.max(1, Math.min(MAX_LINES, (height - HEADER) / LINE));
     for (int line = 0; line < lines && line * columns < chats.size(); line++) {
       final RemoteViews cells = new RemoteViews(context.getPackageName(), R.layout.xgram_widget_line);

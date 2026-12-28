@@ -752,8 +752,8 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
     c.drawText(label, rect.centerX() - paint.measureText(label) / 2f, cy + Screen.dp(4.5f), paint);
   }
 
-  // XGram: HQ after the duration of a voice message recorded in high quality, by whoever and with whatever app: about
-  // 64 kbit/s, where Telegram's own have up to 32
+  // XGram: HQ after the duration of a voice message recorded in high quality, by whoever and with whatever app: 64 kbit/s,
+  // where Telegram's own have up to 32. The file has more: each 20 ms are a page of their own, which adds 11 kbit/s
 
   private static final float XGRAM_HQ_HEIGHT = 16f, XGRAM_HQ_GAP = 6f;
   private boolean xgramHqLaid;
@@ -763,7 +763,7 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
       return false;
     }
     final long size = Math.max(voice.voice.size, voice.voice.expectedSize);
-    return size * 8 / (voice.duration + 1) >= 40000; // the duration is in whole seconds: up to one more
+    return size * 8 / voice.duration >= 55000; // between 43 and 75; the duration is rounded to whole seconds
   }
 
   private static android.text.TextPaint xgramHqPaint (@ColorInt int color) {

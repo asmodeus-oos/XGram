@@ -575,20 +575,22 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
 
   // XGram: behind a floating message box the messages fade out, and nothing of them shows below it
 
-  private int xgramFadeEnd, xgramFadeLength;
+  private int xgramFadeEnd, xgramFadeLength, xgramFadeWidth;
 
   /** {@code end}: where the last of them is gone, from the list's top; 0: they don't fade. */
   public void xgramSetBottomFade (int end, int length) {
     end = Math.max(0, Math.min(end, getHeight()));
-    if (end == xgramFadeEnd && (end == 0 || length == xgramFadeLength)) {
+    final int width = getWidth(); // two panes: the divider makes the chat wider without moving the box
+    if (end == xgramFadeEnd && (end == 0 || (length == xgramFadeLength && width == xgramFadeWidth))) {
       return;
     }
     xgramFadeEnd = end;
     xgramFadeLength = length;
+    xgramFadeWidth = width;
     setVerticalFadingEdgeEnabled(end > 0);
     if (end > 0) {
       setFadingEdgeLength(length);
-      setClipBounds(new android.graphics.Rect(0, 0, getWidth(), end));
+      setClipBounds(new android.graphics.Rect(0, 0, width, end));
     } else {
       setClipBounds(null);
     }

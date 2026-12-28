@@ -1021,7 +1021,11 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
         } else {
           c.drawLine(fromX, lineY, fromX + (float) (toX - fromX) * getResultRatio(optionId), lineY, Paints.getProgressPaint(ColorUtils.alphaColor(visibility, lineColor),
                   Screen.dp(3f)));
-          c.drawText(option.percentageStr, fromX - option.percentageStrWidth - Screen.dp(8f), optionTextY + textOffset, Paints.getMediumTextPaint(13f, ColorUtils.alphaColor(visibility, textColor), false));
+          // XGram: "100%" is wider than its place, and went over the bubble's edge
+          final boolean xgramWide = option.percentageStrWidth > Screen.dp(29f);
+          final android.text.TextPaint xgramPaint = Paints.getMediumTextPaint(xgramWide ? 11f : 13f, ColorUtils.alphaColor(visibility, textColor), false);
+          final float xgramWidth = xgramWide ? U.measureText(option.percentageStr, xgramPaint) + Screen.dp(5f) : option.percentageStrWidth + Screen.dp(8f);
+          c.drawText(option.percentageStr, fromX - xgramWidth, optionTextY + textOffset, xgramPaint);
         }
       }
 
