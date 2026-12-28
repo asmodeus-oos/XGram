@@ -60,30 +60,21 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
   public void checkRtl () {
     LinearLayoutManager manager = (LinearLayoutManager) getRecyclerView().getLayoutManager();
     if (manager.getReverseLayout() != Lang.rtl()) {
-      View view = manager.findViewByPosition(0);
-      boolean needScroll = false;
-      int scrollOffset = 0;
-      if (view != null) {
-        int parentWidth = getRecyclerView().getMeasuredWidth();
-        int viewWidth = view.getMeasuredWidth();
-        int viewOffset = view.getLeft();
-        if (viewWidth > parentWidth) {
-          int availScrollX = viewWidth - parentWidth;
-          int scrolledX;
-          if (Lang.rtl()) { // LTR -> RTL
-            scrolledX = -viewOffset;
-          } else { // RTL -> LTR
-            scrolledX = availScrollX + viewOffset;
-          }
-          scrollOffset = -scrolledX;
-          needScroll = true;
-        }
+      // XGram: the spare room for the labels that don't show changes sides too, and the strip starts anew: it was scrolled
+      // by that room (the first tab cut off) until another tab was opened. The open tab gets its place after the layout
+      final View topView = getTopView();
+      final int spare = Math.min(0, Math.min(Views.getLeftMargin(topView), Views.getRightMargin(topView)));
+      Views.setLeftMargin(topView, Lang.rtl() ? spare : 0);
+      Views.setRightMargin(topView, Lang.rtl() ? 0 : spare);
+      cancelSmoothScroll();
+      if (xgramScrollSpring != null) {
+        xgramScrollSpring.cancel();
       }
+      getRecyclerView().stopScroll();
       manager.setReverseLayout(Lang.rtl());
-      if (needScroll) {
-        manager.scrollToPositionWithOffset(0, scrollOffset);
-        hasUserInteraction = false;
-      }
+      manager.scrollToPositionWithOffset(0, 0);
+      hasUserInteraction = false;
+      xgramDirectionChanged = true;
     }
     getTopView().checkRtl();
   }
@@ -277,6 +268,7 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
   }
 
   private int xgramLaidOutWidth;
+  private boolean xgramDirectionChanged;
 
   /**
    * XGram: the strip has a new width (opened, turned, folded or unfolded): the selected tab goes back to its place at
@@ -286,8 +278,10 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
   @Override
   protected void onLayout (boolean changed, int left, int top, int right, int bottom) {
     super.onLayout(changed, left, top, right, bottom);
-    if (xgramCenterSelected && right - left > 0 && right - left != xgramLaidOutWidth) {
+    final boolean isNewWidth = xgramCenterSelected && right - left != xgramLaidOutWidth;
+    if (right - left > 0 && (isNewWidth || xgramDirectionChanged)) {
       xgramLaidOutWidth = right - left;
+      xgramDirectionChanged = false;
       getTopView().updateAnchorPosition(false);
     }
   }
