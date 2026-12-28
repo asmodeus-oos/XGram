@@ -1112,6 +1112,11 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
     }
   }
 
+  /** XGram: a list has only voice messages or only music. */
+  private boolean xgramIsVoiceList () {
+    return playList != null && !playList.isEmpty() && Td.isVoiceNote(playList.get(0).content);
+  }
+
   private void setExoPlayerSpeed () {
     setExoPlayerSpeed(Settings.instance().getPlaybackSpeed());
   }
@@ -1119,6 +1124,7 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
   private void setExoPlayerSpeed (int speed) {
     if (exoPlayer != null) {
       exoPlayer.setPlaybackParameters(TGPlayerController.newPlaybackParameters(false, speed));
+      exoPlayer.setSkipSilenceEnabled(xgramIsVoiceList() && com.fahadali.xgram.XgramSettings.instance().skipSilence()); // XGram: never in music
     }
   }
 

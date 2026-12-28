@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Media, links and camera, Voice and video messages -->
+  <string name="XgramSkipSilence">Skip silence</string>
+  <string name="XgramSkipSilenceSub">Voice messages jump over the pauses</string>
+  <string name="XgramSearchKwSkipSilence">skip silence, pause, gap, quiet, faster, voice message</string>
+</resources>

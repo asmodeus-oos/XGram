@@ -3622,6 +3622,17 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_SPOILER_NO_BLUR, noBlur).apply();
   }
 
+  /** Voice messages without their pauses (AudioController): from the next one that starts. */
+  public static final String KEY_SKIP_SILENCE = "xgram_skip_silence";
+
+  public boolean skipSilence () {
+    return pmc().getBoolean(KEY_SKIP_SILENCE, false);
+  }
+
+  public void setSkipSilence (boolean skip) {
+    put(KEY_SKIP_SILENCE, skip);
+  }
+
   // XGram: a Lyrics button in the music player (lyrics from the song file or LRCLIB)
   public static final String KEY_PLAYER_LYRICS = "xgram_player_lyrics";
 

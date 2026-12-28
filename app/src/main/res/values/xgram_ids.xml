@@ -461,4 +461,5 @@
   <item type="id" name="btn_xgramPlayerLyrics" />
   <item type="id" name="menu_btn_xgramLyrics" />
   <item type="id" name="controller_xgramLyrics" />
+  <item type="id" name="btn_xgramSkipSilence" />
 </resources>

@@ -71,7 +71,7 @@ internal fun MediaPreview() {
         Tile("0:24", if (playsVideo) 0 else R.drawable.baseline_play_arrow_36_white, if (isInline) (if (playsVideo) .35f else .001f) else 0f, R.id.btn_xgramInlineVideo)
         Spoiler(settings.spoilerNoBlur())
       }
-      Voice(tgx.getEarpieceMode(false))
+      Voice(tgx.getEarpieceMode(false), settings.skipSilence())
       Link(settings.cleanLinks())
       Player(settings.playerLyrics())
     }
@@ -114,7 +114,7 @@ private fun RowScope.Spoiler(isClear: Boolean) {
 
 /** A voice message and where it plays: always the earpiece, the earpiece at your ear, or the speaker. */
 @Composable
-private fun Voice(mode: Int) {
+private fun Voice(mode: Int, isTight: Boolean) {
   val scheme = MaterialTheme.colorScheme
   Row(
     Modifier.from(R.id.btn_earpieceMode, bubbleShape()).background(scheme.surface).height(38.dp).padding(start = 5.dp, end = 14.dp),
@@ -123,8 +123,11 @@ private fun Voice(mode: Int) {
     Box(Modifier.size(28.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
       Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(19.dp))
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-      for (height in intArrayOf(5, 9, 13, 8, 15, 11, 6, 12, 16, 9, 5, 10, 7)) Box(Modifier.size(2.dp, height.dp).background(scheme.primary, CircleShape))
+    // Its pause in the middle, or without it
+    Row(Modifier.from(R.id.btn_xgramSkipSilence, CircleShape), verticalAlignment = Alignment.CenterVertically) {
+      Bars(5, 9, 13, 8, 15, 11)
+      Appear(!isTight) { Bars(2, 2, 2, 2, 2, 2, 2) }
+      Bars(6, 12, 16, 9, 5, 10, 7)
     }
     Icon(tgxIcon(if (mode == Settings.EARPIECE_MODE_NEVER) R.drawable.baseline_volume_up_24 else R.drawable.baseline_phone_in_talk_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(17.dp))
     Text(
@@ -134,6 +137,13 @@ private fun Voice(mode: Int) {
         else -> R.string.XgramPreviewAtEar
       }), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
     )
+  }
+}
+
+@Composable
+private fun Bars(vararg heights: Int) {
+  Row(verticalAlignment = Alignment.CenterVertically) {
+    for (height in heights) Box(Modifier.padding(end = 2.dp).size(2.dp, height.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
   }
 }
 

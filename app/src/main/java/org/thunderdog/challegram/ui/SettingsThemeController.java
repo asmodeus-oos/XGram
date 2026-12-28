@@ -487,6 +487,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceModeVideo, 0, R.string.XgramEarpieceVideo));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramSkipSilence, 0, R.string.XgramSkipSilence));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
         if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -1229,6 +1231,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       v.getToggler().setRadioEnabled(settings.spoilerNoBlur(), isUpdate);
     } else if (itemId == R.id.btn_xgramKeepScreenOn) {
       v.setData(xgramKeepScreenOnName(settings.keepScreenOn()));
+    } else if (itemId == R.id.btn_xgramSkipSilence) {
+      v.setData(R.string.XgramSkipSilenceSub);
+      v.getToggler().setRadioEnabled(settings.skipSilence(), isUpdate);
     } else if (itemId == R.id.btn_xgramPlayerLyrics) {
       v.setData(R.string.XgramPlayerLyricsSub);
       v.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
@@ -1272,6 +1277,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setSpoilerNoBlur(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramKeepScreenOn) {
       xgramShowKeepScreenOnOptions();
+    } else if (viewId == R.id.btn_xgramSkipSilence) {
+      settings.setSkipSilence(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPlayerLyrics) {
       settings.setPlayerLyrics(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramCleanLinks) {
