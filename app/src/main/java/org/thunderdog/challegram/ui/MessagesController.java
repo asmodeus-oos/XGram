@@ -940,6 +940,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private boolean xgramBoxFloated;
 
+  /** The message box has no bar behind it right now. */
+  public boolean xgramBoxFloatsNow () {
+    return xgramBoxFloated;
+  }
+
   private void xgramSyncFloating () {
     final boolean floating = xgramIsBoxFloating();
     if (xgramBoxFloated != floating) {
@@ -15008,7 +15013,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     if (xgramPrivateBot != 0) {
-      showBottomHint(Lang.getString(R.string.XgramPrivateCommandSent, tdlib.cache().userName(xgramPrivateBot)), false);
+      UI.showToast(Lang.getString(R.string.XgramPrivateCommandSent, tdlib.cache().userName(xgramPrivateBot)), Toast.LENGTH_SHORT); // not at the Send button, which goes away now
     }
 
     if (clearInput) {

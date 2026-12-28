@@ -682,6 +682,13 @@ public class InlineResultsWrap extends FrameLayoutFix implements View.OnClickLis
   }
 
   private int getBackgroundColor () {
+    if (backgroundFactor != 0f && visibleFactor != 0f) {
+      // XGram: a floating message box has the chat right behind it: the dimming would end in a line above it
+      final ViewController<?> c = UI.getCurrentStackItem(getContext());
+      if (c instanceof MessagesController && ((MessagesController) c).xgramBoxFloatsNow()) {
+        return 0;
+      }
+    }
     return backgroundFactor == 0f || visibleFactor == 0f ? 0 : ColorUtils.color((int) ((float) 0x99 * backgroundFactor * visibleFactor), 0);
   }
 
