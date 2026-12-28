@@ -115,6 +115,7 @@ public final class N {
   public static native int isOpusFile (String path);
   public static native void readOpusFile (ByteBuffer buffer, int capacity, int[] args);
   public static native long getTotalPcmDuration ();
+  public static native short[] xgramDecodeOpus (String path, int maxSeconds); // XGram: 16 kHz, mono
   public static native byte[] getWaveform (String path);
   public static native byte[] getWaveform2 (short[] array, int length);
 

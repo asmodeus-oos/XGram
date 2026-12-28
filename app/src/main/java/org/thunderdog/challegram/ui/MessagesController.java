@@ -16736,6 +16736,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
   /** XGram: the composer's button row was built mirrored for RTL (the record button at the left edge), see onCreateView. */
   private boolean xgramAttachReversed;
 
+  public boolean xgramIsBuiltRtl () {
+    return xgramAttachReversed;
+  }
+
   /**
    * XGram: the command button's shift over an invisible slot next to it: toward the record button, which is to the
    * right in Telegram X's row and to the left in the mirrored RTL row.

@@ -566,10 +566,8 @@ public final class ForumTopicView extends SparseDrawableView {
       }
     }
 
-    // Title, mute and lock. In RTL Telegram X draws the title from the start without mirroring it (as ChatView); one
-    // line has the ticks and badges on the title's row, so there the whole row is mirrored. While the view changes the
-    // mirroring follows the spring (0 unmirrored, 1 mirrored), so nothing jumps across the row.
-    final float mirror = rtl ? oneLine : 0f;
+    // Title, mute and lock, mirrored as in ChatView
+    final float mirror = rtl ? 1f : 0f;
     Text title = topic.getTitle();
     if (title != null) {
       final int titleX = textLeft + titleDx;
@@ -699,7 +697,7 @@ public final class ForumTopicView extends SparseDrawableView {
         }
         int x = textLeft + titleDx;
         org.thunderdog.challegram.tool.DrawAlgorithms.drawStatus(c, state, rtl ? viewWidth - x : x, top + statusText.getLineHeight() / 2f, me.vkryl.core.ColorUtils.alphaColor(statusLinesAlpha, statusText.getTextColor()), this, statusLinesAlpha == 1f ? ColorId.textLight : ColorId.NONE);
-        statusText.draw(c, x, (int) top, null, statusLinesAlpha);
+        com.fahadali.xgram.appearance.XgramRtl.draw(c, statusText, x, (int) top, statusLinesAlpha, null, viewWidth);
       }
     }
 
@@ -720,7 +718,7 @@ public final class ForumTopicView extends SparseDrawableView {
     }
     int textTop = ChatView.getTextTop(mode) + dy;
     if (prefix != null) {
-      prefix.draw(c, ChatView.getLeftPadding(mode) + dx, textTop, null, alpha);
+      com.fahadali.xgram.appearance.XgramRtl.draw(c, prefix, ChatView.getLeftPadding(mode) + dx, textTop, alpha, null, viewWidth);
     }
     if (text == null) {
       return;
@@ -753,7 +751,7 @@ public final class ForumTopicView extends SparseDrawableView {
       final int x = textLeft + dx + (icons != null && icons.size() > 0 ? Screen.dp(2f) + Screen.dp(18f) * icons.size() : 0);
       thumb.draw(this, c, thumbReceiver, rtl ? viewWidth - x - size : x, textTop + (text.getLineHeight(false) - size) / 2, alpha);
     }
-    text.draw(c, textLeft + dx, textTop, null, alpha, receiver);
+    com.fahadali.xgram.appearance.XgramRtl.draw(c, text, textLeft + dx, textTop, alpha, receiver, viewWidth);
   }
 
   @Nullable

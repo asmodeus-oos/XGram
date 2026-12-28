@@ -19,6 +19,7 @@ import org.drinkless.tdlib.TdApi;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.thunderdog.challegram.Log;
+import org.thunderdog.challegram.N;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.Tdlib;
@@ -128,7 +129,7 @@ final class XgramTinySpeech {
   }
 
   private static final class Samples extends OutputStream {
-    short[] data = new short[RATE * 20];
+    short[] data = new short[RATE];
     int count;
     private int low = -1;
 
@@ -159,7 +160,13 @@ final class XgramTinySpeech {
       return;
     }
     final Samples audio = new Samples();
-    XgramSpeechAudio.decode(path, audio, () -> audio.count >= MAX_SECONDS * RATE);
+    final short[] opus = N.xgramDecodeOpus(path, MAX_SECONDS); // what voice messages are
+    if (opus != null && opus.length > 0) {
+      audio.data = opus;
+      audio.count = opus.length;
+    } else {
+      XgramSpeechAudio.decode(path, audio, () -> audio.count >= MAX_SECONDS * RATE);
+    }
     if (audio.count == 0) {
       throw new IOException("no audio");
     }

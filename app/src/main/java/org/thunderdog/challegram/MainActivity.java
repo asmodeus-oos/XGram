@@ -1704,6 +1704,13 @@ public class MainActivity extends BaseActivity implements GlobalAccountListener,
   public MessagesController getMessagesController (Tdlib tdlib, boolean createIfNeeded) {
     org.thunderdog.challegram.navigation.NavigationController.xgramFlushPendingDestroys(); // XGram, frame drops: a popped pooled chat is reset before it is reused
     MessagesController m = messageControllers.get(tdlib.id());
+    if (m != null && m.xgramIsBuiltRtl() != Lang.rtl() && !m.isAttachedToNavigationController()) {
+      // XGram: laid out for the language before: from the other side
+      m.setDestroyInstance();
+      m.destroy();
+      messageControllers.remove(tdlib.id());
+      m = null;
+    }
     return m != null ? m : createIfNeeded ? createMessagesController(tdlib) : null;
   }
 

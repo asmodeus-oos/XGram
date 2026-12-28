@@ -2889,6 +2889,11 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
     return lastPart.getY() + getLineHeight(lastPart.getLineIndex());
   }
 
+  /** XGram: its lines end at the right edge of where it is drawn (needs a draw with an end), see XgramRtl. */
+  public void xgramSetAlignRight (boolean alignRight) {
+    textFlags = BitwiseUtils.setFlag(textFlags, FLAG_ALIGN_RIGHT, alignRight);
+  }
+
   public boolean alignRight () {
     return (textFlags & FLAG_ALIGN_RIGHT) != 0;
   }
@@ -3847,7 +3852,7 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
           lineMargin = Math.max(getLineStartMargin(i, 0/*FIXME*/), lineMargin);
         }
       }
-      if (isFullyRtl() && startX != endX) {
+      if ((isFullyRtl() || alignRight()) && startX != endX) { // XGram: a text aligned to the right was clipped away at the left
         // c.drawRect(endX - lineMargin - getWidth() - bound, startY - bound, endX + bound, startY + getHeight() + bound, Paints.strokeSmallPaint(0xFF000000));
         c.clipRect(endX - lineMargin - getWidth() - bound, startY - bound, endX + bound, startY + getHeight() + bound);
       } else {

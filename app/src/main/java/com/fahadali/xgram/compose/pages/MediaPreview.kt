@@ -164,11 +164,11 @@ private fun Bars(vararg heights: Int) {
 private fun ReadAloud() {
   val scheme = MaterialTheme.colorScheme
   Row(
-    Modifier.from(R.id.btn_xgramReadAloudSetting, CircleShape).background(scheme.secondaryContainer).padding(start = 10.dp, end = 14.dp).height(34.dp),
+    Modifier.from(R.id.btn_xgramReadAloudSetting, CircleShape).background(scheme.surface).padding(start = 10.dp, end = 14.dp).height(34.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)
   ) {
-    Icon(tgxIcon(R.drawable.baseline_volume_up_24), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(17.dp))
-    Text(s(R.string.XgramReadAloud), style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer, maxLines = 1)
+    Icon(tgxIcon(R.drawable.baseline_volume_up_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
+    Text(s(R.string.XgramReadAloud), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
   }
 }
 
@@ -181,7 +181,7 @@ private fun MusicLink(choice: String) {
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     Icon(tgxIcon(XgramMusicLinks.icon(choice)), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(18.dp))
-    Text(XgramMusicLinks.currentName(), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text("YouTube Music: " + XgramMusicLinks.currentName(), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 

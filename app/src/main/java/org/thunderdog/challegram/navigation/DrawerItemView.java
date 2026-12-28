@@ -358,9 +358,10 @@ public class DrawerItemView extends BaseView implements FactorAnimator.Target, A
     }
     if (trimmedText != null) {
       int textTop = xgramM3 ? (getMeasuredHeight() - trimmedText.getLineHeight()) / 2 + Screen.dp(1f) : Screen.dp(17f); // XGram: its letters centred on the icon, not its line
-      trimmedText.draw(c, textLeft, textLeft + trimmedText.getWidth(), 0, textTop);
+      com.fahadali.xgram.appearance.XgramRtl.draw(c, trimmedText, textLeft, textTop, 1f, null, viewWidth);
     }
-    emojiStatusHelper.draw(c, textLeft + (trimmedText != null ? trimmedText.getWidth() + Screen.dp(6) : 0), xgramM3 && trimmedText != null ? (getMeasuredHeight() - trimmedText.getLineHeight()) / 2 : Screen.dp(17f));
+    final int statusLeft = textLeft + (trimmedText != null ? trimmedText.getWidth() + Screen.dp(6) : 0);
+    emojiStatusHelper.draw(c, rtl ? viewWidth - statusLeft - emojiStatusHelper.getWidth() : statusLeft, xgramM3 && trimmedText != null ? (getMeasuredHeight() - trimmedText.getLineHeight()) / 2 : Screen.dp(17f));
     if (receiver != null) {
       layoutReceiver();
       if (receiver.needPlaceholder()) {

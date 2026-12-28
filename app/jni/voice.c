@@ -864,6 +864,63 @@ JNIEXPORT jint Java_org_thunderdog_challegram_N_isOpusFile(JNIEnv *env, jclass c
     return result;
 }
 
+/* XGram: a whole voice message as 16 kHz mono samples, for speech to text on the phone. It has a decoder of its own, so
+ * what is being played isn't disturbed. NULL when the file isn't Opus. */
+JNIEXPORT jshortArray Java_org_thunderdog_challegram_N_xgramDecodeOpus(JNIEnv *env, jclass class, jstring path, jint maxSeconds) {
+    const char *pathStr = (*env)->GetStringUTFChars(env, path, 0);
+    if (pathStr == NULL) {
+        return NULL;
+    }
+    int error = OPUS_OK;
+    OggOpusFile *file = op_open_file(pathStr, &error);
+    (*env)->ReleaseStringUTFChars(env, path, pathStr);
+    if (file == NULL) {
+        return NULL;
+    }
+
+    const size_t limit = (size_t) maxSeconds * 16000;
+    size_t count = 0, capacity = 16000 * 60;
+    int16_t *samples = (int16_t *) malloc(capacity * sizeof(int16_t));
+    int16_t buffer[5760 * 2]; // 120 ms at 48 kHz, two channels: what one read returns at most
+    int32_t sum = 0;
+    int frames = 0, isFull = 0;
+    while (samples != NULL && count < limit && !isFull) {
+        const int read = op_read_stereo(file, buffer, sizeof(buffer) / sizeof(buffer[0]));
+        if (read == OP_HOLE) {
+            continue; // a lost page
+        }
+        if (read <= 0) {
+            break;
+        }
+        for (int i = 0; i < read; i++) {
+            sum += (buffer[i * 2] + buffer[i * 2 + 1]) / 2;
+            if (++frames == 3) { // 48 kHz to 16 kHz
+                if (count == capacity) {
+                    const size_t more = capacity + capacity / 2;
+                    int16_t *larger = (int16_t *) realloc(samples, more * sizeof(int16_t));
+                    if (larger == NULL) {
+                        isFull = 1; // its beginning, then
+                        break;
+                    }
+                    samples = larger;
+                    capacity = more;
+                }
+                samples[count++] = (int16_t) (sum / 3);
+                sum = 0;
+                frames = 0;
+            }
+        }
+    }
+    op_free(file);
+
+    jshortArray result = samples != NULL ? (*env)->NewShortArray(env, (jsize) count) : NULL;
+    if (result != NULL) {
+        (*env)->SetShortArrayRegion(env, result, 0, (jsize) count, samples);
+    }
+    free(samples);
+    return result;
+}
+
 int16_t *sampleBuffer = NULL;
 
 static inline void set_bits(uint8_t *bytes, int32_t bitOffset, int32_t value) {

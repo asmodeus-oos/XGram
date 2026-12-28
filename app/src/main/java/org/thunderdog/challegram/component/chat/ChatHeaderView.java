@@ -258,7 +258,7 @@ public class ChatHeaderView extends ComplexHeaderView {
         icon.draw(c);
       }
     }
-    xgramConnText.draw(c, (int) (left + Screen.dp(16f)), (int) subtitleTop, null, alpha);
+    xgramDrawText(c, xgramConnText, (int) (left + Screen.dp(16f)), (int) subtitleTop, alpha);
     c.restoreToCount(restore);
     if (xgramConnState == com.fahadali.xgram.appearance.XgramConnection.PROGRESS) {
       postInvalidateOnAnimation();

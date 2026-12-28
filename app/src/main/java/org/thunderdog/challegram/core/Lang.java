@@ -3749,10 +3749,11 @@ public class Lang {
   public static final int LANGUAGE_DIRECTION_LTR_RTL = 2;
 
   public static int getLanguageDirection () {
-    if (Config.RTL_BETA)
-      return LANGUAGE_DIRECTION_LTR;
+    // XGram: Urdu, Arabic, Persian and Hebrew are laid out from the right (Advanced › RTL layout turns it off again)
     if (Settings.instance().getLanguagePackInfo().isRtl)
       return LANGUAGE_DIRECTION_RTL;
+    if (Config.RTL_BETA)
+      return LANGUAGE_DIRECTION_LTR;
     return getLanguageDirection(getString(R.string.language_rtl));
   }
 

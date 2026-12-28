@@ -496,7 +496,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     final int restore = Views.save(c);
     c.translate(textLeft + Screen.dp(XGRAM_BELL_LEFT), centerY);
     c.scale(scale, scale);
-    Drawables.draw(c, drawable, -xgramGlyphLeft, -xgramGlyphCenterY, paint);
+    xgramDrawIcon(c, drawable, -xgramGlyphLeft, -xgramGlyphCenterY, paint);
     Views.restore(c, restore);
     paint.setAlpha(alpha);
   }
@@ -654,15 +654,15 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       c.save();
       c.translate(left, top);
       c.scale(centeredScale, centeredScale);
-      old.draw(c, 0, 0, null, alpha);
+      xgramDrawText(c, old, 0, 0, alpha);
       c.restore();
     } else if (xgramOldSubtitleExpanded != null && avatarExpandFactor > 0f) {
       if (avatarExpandFactor < 1f) {
-        old.draw(c, (int) left, (int) top, null, alpha * (1f - avatarExpandFactor));
+        xgramDrawText(c, old, (int) left, (int) top, alpha * (1f - avatarExpandFactor));
       }
-      xgramOldSubtitleExpanded.draw(c, (int) left, (int) top, null, alpha * avatarExpandFactor);
+      xgramDrawText(c, xgramOldSubtitleExpanded, (int) left, (int) top, alpha * avatarExpandFactor);
     } else {
-      old.draw(c, (int) left, (int) top, null, alpha);
+      xgramDrawText(c, old, (int) left, (int) top, alpha);
     }
   }
 
@@ -823,15 +823,47 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   /** Draws both layouts from the same start: what they share stays opaque, only the end of the line changes. */
+  /** XGram: the canvas is mirrored while the texts are drawn (right to left). */
+  protected boolean xgramFlipped;
+
+  protected final void xgramDrawText (@NonNull Canvas c, @NonNull Text text, int x, int y, float alpha) {
+    final boolean isTitle = xgramFlipped && (text == trimmedTitle || text == xgramOtherTitle);
+    final int saveCount = com.fahadali.xgram.appearance.XgramRtl.unflip(c, xgramFlipped, x, text.getWidth() + (isTitle || text == trimmedTitleExpanded ? getTextOffsetLeft() : 0));
+    if (isTitle) {
+      // The room for the lock and the badges is on the line's left then (TextPart.makeX), but it is counted already
+      x -= getTextOffsetLeft() * 2 + getTextOffsetRight();
+    }
+    text.draw(c, x, y, null, alpha);
+    com.fahadali.xgram.appearance.XgramRtl.restore(c, saveCount);
+  }
+
+  private void xgramDrawIcon (@NonNull Canvas c, @NonNull Drawable drawable, float x, float y, @Nullable Paint paint) {
+    final int saveCount = com.fahadali.xgram.appearance.XgramRtl.unflip(c, xgramFlipped, x, drawable.getMinimumWidth());
+    Drawables.draw(c, drawable, x, y, paint);
+    com.fahadali.xgram.appearance.XgramRtl.restore(c, saveCount);
+  }
+
+  private void xgramDrawStatus (@NonNull Canvas c, int x, int y, float alpha, float scale) {
+    final int saveCount = com.fahadali.xgram.appearance.XgramRtl.unflip(c, xgramFlipped, x, emojiStatusHelper.getWidth() * scale);
+    emojiStatusHelper.draw(c, x, y, alpha, scale);
+    com.fahadali.xgram.appearance.XgramRtl.restore(c, saveCount);
+  }
+
+  private void xgramMirror (@NonNull RectF rect, int viewWidth) {
+    if (xgramFlipped) {
+      rect.set(viewWidth - rect.right, rect.top, viewWidth - rect.left, rect.bottom);
+    }
+  }
+
   private void xgramDrawBoth (@NonNull Canvas c, @NonNull Text current, @NonNull Text other, float alpha) {
     final boolean wide = xgramWide();
     final float f = xgramWideF();
     final float narrowAlpha = Math.min(1f, 2f * (1f - f)), wideAlpha = Math.min(1f, 2f * f);
     if (narrowAlpha > 0f) {
-      (wide ? other : current).draw(c, 0, 0, null, alpha * narrowAlpha);
+      xgramDrawText(c, wide ? other : current, 0, 0, alpha * narrowAlpha);
     }
     if (wideAlpha > 0f) {
-      (wide ? current : other).draw(c, 0, 0, null, alpha * wideAlpha);
+      xgramDrawText(c, wide ? current : other, 0, 0, alpha * wideAlpha);
     }
   }
 
@@ -864,6 +896,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       float radius = MathUtils.fromTo(collapsedRadius, Screen.dp(52f), s);
       float centerX = MathUtils.fromTo(collapsedX, getMeasuredWidth() / 2f, s);
       float centerY = MathUtils.fromTo(collapsedY, currentHeaderOffset + Screen.dp(108f), s);
+      if (Lang.rtl()) {
+        centerX = getMeasuredWidth() - centerX; // XGram
+      }
       receiver.setDisplayFullSizeOnlyInFullScreen(false);
       receiver.forceFullScreen(false, 0f);
       receiver.setBounds(Math.round(centerX - radius), Math.round(centerY - radius), Math.round(centerX + radius), Math.round(centerY + radius));
@@ -890,6 +925,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     baseRadius += (viewCenterX - baseRadius) * expandFactor;
     baseCenterX += (viewCenterX - baseCenterX) * expandFactor;
     baseCenterY += (viewCenterY - baseCenterY) * expandFactor;
+    if (Lang.rtl()) {
+      baseCenterX = getMeasuredWidth() - baseCenterX; // XGram
+    }
     receiver.setBounds(Math.round(baseCenterX - baseRadius), Math.round(baseCenterY - baseRadius), Math.round(baseCenterX + baseRadius), Math.round(baseCenterY + baseRadius));
   }
 
@@ -1315,6 +1353,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         c.restore();
       }
 
+      // XGram: the texts and icons are placed from the left as before, on a canvas that is mirrored for Urdu, Arabic,
+      // Persian and Hebrew; each of them is turned back on its spot (XgramRtl). It ends with the canvas restored below
+      xgramFlipped = com.fahadali.xgram.appearance.XgramRtl.flip(c, viewWidth);
+
       float baseTextLeft = innerLeftMargin + Screen.dp(4f) + Screen.dp(getBaseAvatarRadiusDp()) * 2 + Screen.dp(9f);
       float baseTitleTop = currentHeaderOffset + Screen.dp(xgramM3 ? (xgramPreviewRow ? XGRAM_ROW_TITLE_TOP : 6f) : 7f);
       float baseSubtitleTop = currentHeaderOffset + Screen.dp(xgramM3 ? (xgramPreviewRow ? XGRAM_ROW_SUBTITLE_TOP : 34f) : 30f);
@@ -1358,21 +1400,21 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
         if (showLock) {
           Drawable drawable = getSparseDrawable(LOCK_ICON, 0);
-          Drawables.draw(c, drawable, -Screen.dp(5f), trimmedTitle.getHeight() / 2 - drawable.getMinimumHeight() / 2 + Screen.dp(1f), titleColor == Theme.headerTextColor() ? Paints.getHeaderPorterDuffPaint() : Paints.getPorterDuffPaint(titleColor));
+          xgramDrawIcon(c, drawable, -Screen.dp(5f), trimmedTitle.getHeight() / 2 - drawable.getMinimumHeight() / 2 + Screen.dp(1f), titleColor == Theme.headerTextColor() ? Paints.getHeaderPorterDuffPaint() : Paints.getPorterDuffPaint(titleColor));
         }
 
         float iconAlpha = 1f - avatarExpandFactor;
         if (trimmedTitleExpanded != null && avatarExpandFactor > 0f) {
           if (avatarExpandFactor < 1f) {
-            trimmedTitle.draw(c, 0, 0, null, 1f - avatarExpandFactor);
+            xgramDrawText(c, trimmedTitle, 0, 0, 1f - avatarExpandFactor);
           }
-          trimmedTitleExpanded.draw(c, 0, 0, null, avatarExpandFactor);
+          xgramDrawText(c, trimmedTitleExpanded, 0, 0, avatarExpandFactor);
           trimmedTitleClickRect.set(0, 0, trimmedTitleExpanded.getWidth(), trimmedTitleExpanded.getHeight());
         } else {
           if (xgramCentered && xgramOtherTitle != null) {
             xgramDrawBoth(c, trimmedTitle, xgramOtherTitle, 1f); // XGram
           } else {
-            trimmedTitle.draw(c, 0, 0, null, 1f);
+            xgramDrawText(c, trimmedTitle, 0, 0, 1f);
           }
           trimmedTitleClickRect.set(0, 0, trimmedTitle.getWidth(), trimmedTitle.getHeight());
         }
@@ -1382,6 +1424,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         trimmedTitleClickRect.right *= textScaleFactor;
         trimmedTitleClickRect.bottom *= textScaleFactor;
         trimmedTitleClickRect.offset(baseTextLeft, baseTitleTop);
+        xgramMirror(trimmedTitleClickRect, viewWidth);
         trimmedTitleClickRect.inset(-Screen.dp(8), -Screen.dp(8));
 
         final float xgramTitleWidth = xgramTextWidth(trimmedTitle, xgramCentered ? xgramOtherTitle : null);
@@ -1398,7 +1441,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
           int alpha = paint.getAlpha();
           paint.setAlpha((int) ((float) alpha * (VERIFY_ALPHA + (1f - VERIFY_ALPHA) * avatarExpandFactor)));
           Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_verify_24, 0);
-          Drawables.draw(c, drawable, iconLeft, iconTop + trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, paint);
+          xgramDrawIcon(c, drawable, iconLeft, iconTop + trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, paint);
           paint.setAlpha(alpha);
           iconsAdded += drawable.getMinimumWidth();
         }
@@ -1413,7 +1456,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         if (showMute) {
           float muteAlpha = (1f - this.muteFadeFactor) * iconAlpha;
           Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_notifications_off_24, 0);
-          Drawables.draw(c, drawable, baseIconLeft + iconsAdded, trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, xgramM3 ? // XGram: as the bell in the chat list (it was hardly there on black)
+          xgramDrawIcon(c, drawable, baseIconLeft + iconsAdded, trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, xgramM3 ? // XGram: as the bell in the chat list (it was hardly there on black)
             Paints.getPorterDuffPaint(ColorUtils.alphaColor(muteAlpha, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT))) :
             PorterDuffPaint.get(ColorId.headerText, muteAlpha * .4f));
           iconLeft += drawable.getMinimumWidth();
@@ -1426,14 +1469,14 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         int statusDrawTop = (int) (baseTitleTop + Math.max(0, trimmedTitle.getLineHeight(false) - xgramStatusSize) / 2f * textScaleFactor);
         if (trimmedTitleExpanded != null && avatarExpandFactor > 0f) {
           if (avatarExpandFactor < 1f) {
-            emojiStatusHelper.draw(c, statusDrawLeft, statusDrawTop, 1f - avatarExpandFactor, textScaleFactor);
+            xgramDrawStatus(c, statusDrawLeft, statusDrawTop, 1f - avatarExpandFactor, textScaleFactor);
           }
           int statusDrawLeft2 = (int) (baseTextLeft + (trimmedTitleExpanded.getLastLineWidth() + Screen.dp(6)) * textScaleFactor) + (showLock ? Screen.dp(16f) : 0);
           final int xgramLastLine = trimmedTitleExpanded.getLineHeight(trimmedTitleExpanded.getLineCount() - 1);
           int statusDrawTop2 = (int) (baseTitleTop + (trimmedTitleExpanded.getNextLineHeight() - xgramLastLine + Math.max(0, xgramLastLine - xgramStatusSize) / 2f) * textScaleFactor);
-          emojiStatusHelper.draw(c, statusDrawLeft2, statusDrawTop2, avatarExpandFactor, textScaleFactor);
+          xgramDrawStatus(c, statusDrawLeft2, statusDrawTop2, avatarExpandFactor, textScaleFactor);
         } else {
-          emojiStatusHelper.draw(c, statusDrawLeft, statusDrawTop, 1f, textScaleFactor);
+          xgramDrawStatus(c, statusDrawLeft, statusDrawTop, 1f, textScaleFactor);
         }
 
         emojiStatusClickRect.set(
@@ -1442,6 +1485,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
           emojiStatusHelper.getLastDrawX() + emojiStatusHelper.getWidth() * textScaleFactor,
           emojiStatusHelper.getLastDrawY() + emojiStatusHelper.getWidth() * textScaleFactor
         );
+        xgramMirror(emojiStatusClickRect, viewWidth);
         emojiStatusClickRect.inset(-Screen.dp(8), -Screen.dp(8));
       }
 
@@ -1457,17 +1501,17 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         if (xgramOtherSubtitle != null) {
           xgramDrawBoth(c, trimmedSubtitle, xgramOtherSubtitle, textAlpha * xgramSubIn);
         } else {
-          trimmedSubtitle.draw(c, 0, 0, null, textAlpha * xgramSubIn);
+          xgramDrawText(c, trimmedSubtitle, 0, 0, textAlpha * xgramSubIn);
         }
         c.restore();
       } else if (trimmedSubtitle != null) {
         if (trimmedSubtitleExpanded != null && avatarExpandFactor > 0f) {
           if (avatarExpandFactor < 1f) {
-            trimmedSubtitle.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * (1f - avatarExpandFactor) * xgramConnKeep * xgramSubIn);
+            xgramDrawText(c, trimmedSubtitle, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, textAlpha * (1f - avatarExpandFactor) * xgramConnKeep * xgramSubIn);
           }
-          trimmedSubtitleExpanded.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * avatarExpandFactor * xgramConnKeep * xgramSubIn);
+          xgramDrawText(c, trimmedSubtitleExpanded, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, textAlpha * avatarExpandFactor * xgramConnKeep * xgramSubIn);
         } else {
-          trimmedSubtitle.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * xgramConnKeep * xgramSubIn);
+          xgramDrawText(c, trimmedSubtitle, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, textAlpha * xgramConnKeep * xgramSubIn);
         }
       }
 
@@ -1508,8 +1552,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
             knownColorId = ColorId.chatListAction;
           }
           float statusLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - text.getWidth()) / 2f, xgramS) : baseTextLeft + xgramBellDx;
-          DrawAlgorithms.drawStatus(c, state, statusLeft, top + text.getLineHeight() / 2f, ColorUtils.alphaColor(statusVisibility * xgramConnKeep, statusTextColor), this, statusVisibility == 1f && xgramConnKeep == 1f ? knownColorId : 0);
-          text.draw(c, (int) statusLeft, (int) top, null, statusVisibility * xgramConnKeep);
+          final int xgramStatusSave = com.fahadali.xgram.appearance.XgramRtl.unflip(c, xgramFlipped, 0, viewWidth); // (it goes to the left by itself then)
+          DrawAlgorithms.drawStatus(c, state, xgramFlipped ? viewWidth - statusLeft : statusLeft, top + text.getLineHeight() / 2f, ColorUtils.alphaColor(statusVisibility * xgramConnKeep, statusTextColor), this, statusVisibility == 1f && xgramConnKeep == 1f ? knownColorId : 0);
+          com.fahadali.xgram.appearance.XgramRtl.restore(c, xgramStatusSave);
+          xgramDrawText(c, text, (int) statusLeft, (int) top, statusVisibility * xgramConnKeep);
         }
       }
     } finally {
@@ -1524,11 +1570,13 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     Paint textPaint = Paints.getMediumTextPaint(12, getSubtitleColor(), false);
     float textWidth = U.measureText(text, textPaint);
 
+    final int saveCount = com.fahadali.xgram.appearance.XgramRtl.unflip(c, xgramFlipped, cx, textWidth);
     RectF rct = Paints.getRectF();
     rct.set(cx - additionalPadding, cy + additionalPaddingVert, cx + textWidth + additionalPadding, cy + height - additionalPaddingVert);
     c.drawRoundRect(rct, Screen.dp(2f), Screen.dp(2f), Paints.getProgressPaint(getSubtitleColor(), Screen.dp(1.5f)));
 
     c.drawText(text, cx, cy + Screen.dp(16f), textPaint);
+    com.fahadali.xgram.appearance.XgramRtl.restore(c, saveCount);
   }
 
   private int getOutlinedWidth (String text) {
