@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Üstte
 XgramReadAloud	Sesli oku
 XgramReadAloudFailed	Telefonunuzun sesi yanıt vermedi
 XgramReadAloudNoVoice	Telefonunuzda bu dil için ses yok: %s. Telefonun ayarlarındaki Metin okuma bölümünden ekleyebilirsiniz
+XgramReadAloudNow	Sesli okunuyor
 XgramReadAloudSetting	Mesajları sesli oku
 XgramReadAloudSettingSub	Bir mesajı basılı tutup Sesli oku'ya dokunun, telefonunuzun sesi okusun
 XgramReadAloudStop	Okumayı durdur

@@ -3716,6 +3716,7 @@ XgramReactionBarTop	A dalt
 XgramReadAloud	Llegeix en veu alta
 XgramReadAloudFailed	La veu del telèfon no ha respost
 XgramReadAloudNoVoice	El telèfon no té cap veu per a aquest idioma: %s. Pots afegir-ne una a la configuració del telèfon, a Síntesi de veu
+XgramReadAloudNow	Llegint en veu alta
 XgramReadAloudSetting	Llegeix els missatges en veu alta
 XgramReadAloudSettingSub	Mantén premut un missatge i toca Llegeix en veu alta: la veu del telèfon te'l llegeix
 XgramReadAloudStop	Atura la lectura

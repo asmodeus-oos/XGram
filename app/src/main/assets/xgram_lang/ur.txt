@@ -8387,6 +8387,7 @@ XgramReactionBarTop	اوپر
 XgramReadAloud	پڑھ کر سنائیں
 XgramReadAloudFailed	آپ کے فون کی آواز نے جواب نہیں دیا
 XgramReadAloudNoVoice	آپ کے فون میں %s کی آواز نہیں ہے۔ آپ اسے فون کی سیٹنگز میں “ٹیکسٹ ٹو اسپیچ” سے شامل کر سکتے ہیں
+XgramReadAloudNow	پڑھ کر سنایا جا رہا ہے
 XgramReadAloudSetting	پیغامات پڑھ کر سنائیں
 XgramReadAloudSettingSub	پیغام کو دبا کر رکھیں اور “پڑھ کر سنائیں” پر ٹیپ کریں، فون اسے پڑھ کر سنا دے گا
 XgramReadAloudStop	پڑھنا بند کریں

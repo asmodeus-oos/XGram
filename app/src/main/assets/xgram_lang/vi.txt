@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Trên
 XgramReadAloud	Đọc to
 XgramReadAloudFailed	Giọng đọc của điện thoại không phản hồi
 XgramReadAloudNoVoice	Điện thoại của bạn không có giọng đọc cho %s. Bạn có thể thêm trong cài đặt của điện thoại, mục Chuyển văn bản sang lời nói
+XgramReadAloudNow	Đang đọc to
 XgramReadAloudSetting	Đọc to tin nhắn
 XgramReadAloudSettingSub	Nhấn giữ một tin nhắn rồi chạm Đọc to: giọng đọc của điện thoại sẽ đọc cho bạn nghe
 XgramReadAloudStop	Ngừng đọc

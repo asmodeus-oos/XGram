@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Felül
 XgramReadAloud	Felolvasás
 XgramReadAloudFailed	A telefon felolvasója nem válaszolt
 XgramReadAloudNoVoice	A telefonodon nincs hang ehhez a nyelvhez: %s. A telefon beállításaiban, a Szövegfelolvasás résznél adhatsz hozzá
+XgramReadAloudNow	Felolvasás folyamatban
 XgramReadAloudSetting	Üzenetek felolvasása
 XgramReadAloudSettingSub	Tarts nyomva egy üzenetet, és koppints a Felolvasásra: a telefonod felolvassa
 XgramReadAloudStop	Felolvasás leállítása

@@ -12,10 +12,13 @@
 package com.fahadali.xgram.chats;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -28,6 +31,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TGMessage;
 import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.unsorted.AppContext;
 import org.thunderdog.challegram.util.LanguageDetector;
 
@@ -37,6 +41,7 @@ import java.util.List;
 import java.util.Locale;
 
 import me.vkryl.core.StringUtils;
+import tgx.td.MessageId;
 import tgx.td.Td;
 
 /**
@@ -50,6 +55,8 @@ public final class XgramReadAloud {
 
   private static @Nullable TextToSpeech voice;
   private static @Nullable String current; // the message that is read, or about to be
+  private static @Nullable MessagesController chat; // where it is: a card on top says so, with a stop button
+  private static @Nullable MessageId currentId;
   private static int turn, left;
 
   private static String key (TGMessage message) {
@@ -70,6 +77,22 @@ public final class XgramReadAloud {
     return XgramSettings.instance().readAloud() && !message.isSecretChat() && !message.isSponsoredMessage() && !XgramHiddenChats.isHidden(message.tdlib(), message.getChatId()) && textOf(message) != null;
   }
 
+  /** The message of this chat that is read aloud now. */
+  public static @Nullable MessageId readingIn (MessagesController controller) {
+    return current != null && chat == controller ? currentId : null;
+  }
+
+  private static void updateCard () {
+    final MessagesController controller = chat;
+    if (current == null) {
+      chat = null;
+      currentId = null;
+    }
+    if (controller != null) {
+      controller.xgramUpdateReadBar();
+    }
+  }
+
   public static boolean isReading (TGMessage message) {
     return key(message).equals(current);
   }
@@ -86,6 +109,9 @@ public final class XgramReadAloud {
       return;
     }
     current = key(message);
+    chat = message.messagesController();
+    currentId = message.toMessageId();
+    updateCard();
     final int now = ++turn;
     LanguageDetector.detectLanguage(AppContext.get(), text, language -> UI.post(() -> prepare(text, language, now)), error -> UI.post(() -> prepare(text, null, now)));
   }
@@ -102,22 +128,75 @@ public final class XgramReadAloud {
       speak(words, locale, now);
       return;
     }
+    start(words, locale, now, isInstalled(GOOGLE) ? GOOGLE : null);
+  }
+
+  /** Google's voices sound the least like a robot and know the most languages; without them, the phone's own choice. */
+  private static final String GOOGLE = "com.google.android.tts";
+  private static @Nullable String engine;
+
+  private static boolean isInstalled (String engine) {
+    try {
+      for (ResolveInfo service : AppContext.get().getPackageManager().queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)) {
+        if (engine.equals(service.serviceInfo.packageName)) {
+          return true;
+        }
+      }
+    } catch (Throwable t) {
+      Log.w("XGram: which voices are there?", t);
+    }
+    return false;
+  }
+
+  private static void start (String words, Locale locale, int now, @Nullable String engine) {
     final TextToSpeech[] made = new TextToSpeech[1];
     made[0] = new TextToSpeech(AppContext.get(), status -> UI.post(() -> {
       if (status != TextToSpeech.SUCCESS) {
         made[0].shutdown();
         if (now == turn) {
-          fail(Lang.getString(R.string.XgramReadAloudFailed));
+          if (engine != null) {
+            start(words, locale, now, null);
+          } else {
+            fail(Lang.getString(R.string.XgramReadAloudFailed));
+          }
         }
         return;
       }
       if (voice == null) {
         voice = made[0];
+        XgramReadAloud.engine = engine;
+      } else if (voice != made[0]) {
+        made[0].shutdown();
       }
       if (now == turn) {
         speak(words, locale, now);
       }
-    }));
+    }), engine);
+  }
+
+  /** The best voice of the language that is on the phone: one that needs the network would send the text away. */
+  private static void pickVoice (TextToSpeech tts, Locale locale) {
+    try {
+      final Voice own = tts.getVoice(); // for this language, as chosen in the phone's settings
+      Voice best = own != null && !own.isNetworkConnectionRequired() ? own : null;
+      for (Voice voice : tts.getVoices()) {
+        final Locale language = voice.getLocale();
+        if (voice.isNetworkConnectionRequired() || !locale.getLanguage().equals(language.getLanguage()) || own != null && !own.getLocale().getCountry().equals(language.getCountry())) {
+          continue;
+        }
+        if (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
+          continue;
+        }
+        if (best == null || voice.getQuality() > best.getQuality()) {
+          best = voice;
+        }
+      }
+      if (best != null && !best.equals(own)) {
+        tts.setVoice(best);
+      }
+    } catch (Throwable t) {
+      Log.w("XGram: no better voice", t);
+    }
   }
 
   private static void speak (String words, Locale locale, int now) {
@@ -127,9 +206,17 @@ public final class XgramReadAloud {
     }
     try {
       if (voice.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
+        if (engine != null) {
+          // Google's doesn't have this language (yet): the phone's own voice may
+          voice.shutdown();
+          XgramReadAloud.voice = null;
+          start(words, locale, now, null);
+          return;
+        }
         fail(Lang.getString(R.string.XgramReadAloudNoVoice, XgramAutoTranslate.languageName(locale.getLanguage())));
         return;
       }
+      pickVoice(voice, locale);
       voice.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
       voice.setOnUtteranceProgressListener(new UtteranceProgressListener() {
         @Override
@@ -202,6 +289,7 @@ public final class XgramReadAloud {
     turn++;
     if (current != null) {
       current = null;
+      updateCard();
       if (voice != null) {
         voice.stop();
         UI.removePendingRunnable(release);

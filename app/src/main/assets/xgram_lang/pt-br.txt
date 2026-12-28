@@ -3716,6 +3716,7 @@ XgramReactionBarTop	No topo
 XgramReadAloud	Ler em voz alta
 XgramReadAloudFailed	A voz do seu telefone não respondeu
 XgramReadAloudNoVoice	Seu telefone não tem voz para este idioma: %s. Você pode adicionar uma nas configurações do telefone, em Conversão de texto em voz
+XgramReadAloudNow	Lendo em voz alta
 XgramReadAloudSetting	Ler mensagens em voz alta
 XgramReadAloudSettingSub	Segure uma mensagem e toque em Ler em voz alta: a voz do seu telefone faz a leitura
 XgramReadAloudStop	Parar leitura

@@ -3716,6 +3716,7 @@ XgramReactionBarTop	In alto
 XgramReadAloud	Leggi ad alta voce
 XgramReadAloudFailed	La voce del telefono non ha risposto
 XgramReadAloudNoVoice	Il telefono non ha una voce per questa lingua: %s. Puoi aggiungerne una nelle impostazioni del telefono, in Sintesi vocale
+XgramReadAloudNow	Lettura ad alta voce
 XgramReadAloudSetting	Leggi i messaggi ad alta voce
 XgramReadAloudSettingSub	Tieni premuto un messaggio e tocca Leggi ad alta voce: lo legge la voce del telefono
 XgramReadAloudStop	Interrompi lettura

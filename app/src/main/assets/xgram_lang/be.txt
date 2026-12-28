@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Уверсе
 XgramReadAloud	Прачытаць услых
 XgramReadAloudFailed	Голас тэлефона не адказвае
 XgramReadAloudNoVoice	На тэлефоне няма голасу для гэтай мовы: %s. Яго можна дадаць у наладах тэлефона, у раздзеле «Сінтэз маўлення»
+XgramReadAloudNow	Чытаецца ўслых
 XgramReadAloudSetting	Чытаць паведамленні ўслых
 XgramReadAloudSettingSub	Утрымлівайце паведамленне і націсніце «Прачытаць услых»: яго прачытае голас тэлефона
 XgramReadAloudStop	Спыніць чытанне

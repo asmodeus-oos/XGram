@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Atas
 XgramReadAloud	Bacakan
 XgramReadAloudFailed	Suara telefon anda tidak memberi respons
 XgramReadAloudNoVoice	Telefon anda tiada suara untuk %s. Anda boleh menambahnya dalam tetapan telefon, di bawah “Teks kepada pertuturan”
+XgramReadAloudNow	Sedang dibaca kuat
 XgramReadAloudSetting	Bacakan mesej
 XgramReadAloudSettingSub	Tahan mesej dan ketik “Bacakan”: suara telefon anda akan membacanya
 XgramReadAloudStop	Berhenti membaca

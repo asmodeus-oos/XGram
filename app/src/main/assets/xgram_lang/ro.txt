@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Sus
 XgramReadAloud	Citește cu voce tare
 XgramReadAloudFailed	Vocea telefonului nu a răspuns
 XgramReadAloudNoVoice	Telefonul tău nu are o voce pentru %s. O poți adăuga în setările telefonului, la Redare vocală a textului
+XgramReadAloudNow	Se citește cu voce tare
 XgramReadAloudSetting	Citește mesajele cu voce tare
 XgramReadAloudSettingSub	Ține apăsat pe un mesaj și atinge „Citește cu voce tare”: îl citește vocea telefonului
 XgramReadAloudStop	Oprește citirea

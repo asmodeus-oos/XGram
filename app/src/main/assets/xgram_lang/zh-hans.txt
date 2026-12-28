@@ -3716,6 +3716,7 @@ XgramReactionBarTop	顶部
 XgramReadAloud	朗读
 XgramReadAloudFailed	手机的朗读语音没有响应
 XgramReadAloudNoVoice	您的手机没有可朗读%s的语音。您可以在手机设置的“文字转语音”中添加
+XgramReadAloudNow	正在朗读
 XgramReadAloudSetting	朗读消息
 XgramReadAloudSettingSub	长按消息，然后点按“朗读”，手机就会读出来
 XgramReadAloudStop	停止朗读

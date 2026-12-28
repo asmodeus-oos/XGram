@@ -3716,6 +3716,7 @@ XgramReactionBarTop	למעלה
 XgramReadAloud	הקראה
 XgramReadAloudFailed	הקול של הטלפון לא הגיב
 XgramReadAloudNoVoice	אין בטלפון שלך קול עבור %s. אפשר להוסיף אחד בהגדרות הטלפון, תחת "המרת טקסט לדיבור"
+XgramReadAloudNow	מתבצעת הקראה
 XgramReadAloudSetting	הקראת הודעות
 XgramReadAloudSettingSub	לחיצה ארוכה על הודעה ואז "הקראה", והקול של הטלפון מקריא אותה
 XgramReadAloudStop	עצירת ההקראה

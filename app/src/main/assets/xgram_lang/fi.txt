@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Ylhäällä
 XgramReadAloud	Lue ääneen
 XgramReadAloudFailed	Puhelimesi ääni ei vastannut
 XgramReadAloudNoVoice	Puhelimessasi ei ole ääntä tälle kielelle: %s. Voit lisätä sen puhelimen asetuksissa kohdassa Tekstistä puheeksi
+XgramReadAloudNow	Luetaan ääneen
 XgramReadAloudSetting	Lue viestit ääneen
 XgramReadAloudSettingSub	Pidä viestiä painettuna ja napauta Lue ääneen: puhelimesi ääni lukee sen
 XgramReadAloudStop	Lopeta lukeminen

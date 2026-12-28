@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Угорі
 XgramReadAloud	Прочитати вголос
 XgramReadAloudFailed	Голос телефону не відповідає
 XgramReadAloudNoVoice	На телефоні немає голосу для цієї мови: %s. Його можна додати в налаштуваннях телефону, у розділі «Синтез мовлення»
+XgramReadAloudNow	Читається вголос
 XgramReadAloudSetting	Читати повідомлення вголос
 XgramReadAloudSettingSub	Утримуйте повідомлення й натисніть «Прочитати вголос»: його прочитає голос телефону
 XgramReadAloudStop	Зупинити читання

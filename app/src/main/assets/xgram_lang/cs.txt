@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Nahoře
 XgramReadAloud	Přečíst nahlas
 XgramReadAloudFailed	Hlas telefonu se neozval
 XgramReadAloudNoVoice	Telefon nemá hlas pro jazyk %s. Můžete ho přidat v nastavení telefonu v části Převod textu na řeč
+XgramReadAloudNow	Čte se nahlas
 XgramReadAloudSetting	Číst zprávy nahlas
 XgramReadAloudSettingSub	Podržte zprávu a klepněte na Přečíst nahlas: přečte ji hlas vašeho telefonu
 XgramReadAloudStop	Přestat číst

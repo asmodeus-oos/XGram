@@ -1230,6 +1230,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTranslateBar = new com.fahadali.xgram.chats.XgramAutoTranslateBar(context, this, v -> xgramShowAutoTranslateOptions(), v -> xgramStopAutoTranslate());
     com.fahadali.xgram.chats.XgramAutoTranslate.addListener(xgramTranslateListener);
 
+    // XGram: "Reading aloud" with a stop button; a tap goes to the message
+    xgramReadBar = com.fahadali.xgram.chats.XgramAutoTranslateBar.forReading(context, this, v -> {
+      final MessageId reading = com.fahadali.xgram.chats.XgramReadAloud.readingIn(this);
+      if (reading != null) {
+        highlightMessage(reading);
+      }
+    }, v -> com.fahadali.xgram.chats.XgramReadAloud.stop());
+    xgramReadBar.setText(Lang.getString(R.string.XgramReadAloudNow));
+
     // XGram: the bot connected to Telegram Business, in a chat it works in
     xgramBizBotBar = new com.fahadali.xgram.business.XgramBusinessBotBar(context, this);
 
@@ -1393,6 +1402,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       actionItem = new CollapseListView.ViewItem(actionView, actionBarHeight),
       xgramBizBotItem = new CollapseListView.ViewItem(xgramBizBotBar, com.fahadali.xgram.business.XgramBusinessBotBar.height()),
       xgramTranslateItem = new CollapseListView.ViewItem(xgramTranslateBar, com.fahadali.xgram.chats.XgramAutoTranslateBar.height()),
+      xgramReadItem = new CollapseListView.ViewItem(xgramReadBar, com.fahadali.xgram.chats.XgramAutoTranslateBar.height()),
       toastAlertItem
     }, this);
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
@@ -8627,6 +8637,17 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private CollapseListView topBar;
   private TopBarView actionView;
   private CollapseListView.Item actionItem;
+
+  // XGram: a message is read aloud (XgramReadAloud)
+
+  private com.fahadali.xgram.chats.XgramAutoTranslateBar xgramReadBar;
+  private CollapseListView.Item xgramReadItem;
+
+  public void xgramUpdateReadBar () {
+    if (xgramReadItem != null && topBar != null && !isDestroyed()) {
+      topBar.setItemVisible(xgramReadItem, com.fahadali.xgram.chats.XgramReadAloud.readingIn(this) != null, isFocused());
+    }
+  }
 
   // XGram: auto-translate
 

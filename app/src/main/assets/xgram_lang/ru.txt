@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Вверху
 XgramReadAloud	Прочитать вслух
 XgramReadAloudFailed	Голос телефона не отвечает
 XgramReadAloudNoVoice	На телефоне нет голоса для этого языка: %s. Его можно добавить в настройках телефона, в разделе «Синтез речи»
+XgramReadAloudNow	Читается вслух
 XgramReadAloudSetting	Читать сообщения вслух
 XgramReadAloudSettingSub	Удерживайте сообщение и нажмите «Прочитать вслух»: его прочтёт голос телефона
 XgramReadAloudStop	Остановить чтение

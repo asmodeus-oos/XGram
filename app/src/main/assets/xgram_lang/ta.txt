@@ -3716,6 +3716,7 @@ XgramReactionBarTop	மேலே
 XgramReadAloud	வாசித்துக் காட்டு
 XgramReadAloudFailed	ஃபோனின் குரல் பதிலளிக்கவில்லை
 XgramReadAloudNoVoice	இந்த மொழிக்கான குரல் உங்கள் ஃபோனில் இல்லை: %s. ஃபோனின் அமைப்புகளில், ‘உரையிலிருந்து பேச்சு’ பகுதியில் சேர்க்கலாம்
+XgramReadAloudNow	உரக்கப் படிக்கப்படுகிறது
 XgramReadAloudSetting	செய்திகளை வாசித்துக் காட்டு
 XgramReadAloudSettingSub	செய்தியை அழுத்திப் பிடித்து, ‘வாசித்துக் காட்டு’ என்பதைத் தட்டுங்கள்: ஃபோனின் குரல் அதை வாசிக்கும்
 XgramReadAloudStop	வாசிப்பதை நிறுத்து

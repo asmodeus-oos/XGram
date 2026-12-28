@@ -3716,6 +3716,7 @@ XgramReactionBarTop	بالا
 XgramReadAloud	خواندن با صدای بلند
 XgramReadAloudFailed	صدای گوشی پاسخی نداد
 XgramReadAloudNoVoice	گوشی شما صدایی برای زبان %s ندارد. می‌توانید آن را در تنظیمات گوشی، بخش «تبدیل متن به گفتار»، اضافه کنید
+XgramReadAloudNow	در حال خواندن با صدای بلند
 XgramReadAloudSetting	خواندن پیام‌ها با صدای بلند
 XgramReadAloudSettingSub	پیامی را نگه دارید و روی «خواندن با صدای بلند» ضربه بزنید تا گوشی آن را برایتان بخواند
 XgramReadAloudStop	توقف خواندن

@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Жоғарыда
 XgramReadAloud	Дауыстап оқу
 XgramReadAloudFailed	Телефоныңыздың дауысы жауап бермеді
 XgramReadAloudNoVoice	Телефоныңызда мына тілге арналған дауыс жоқ: %s. Оны телефон параметрлеріндегі мәтінді дыбыстау (TTS) бөлімінен қосуға болады
+XgramReadAloudNow	Дауыстап оқылуда
 XgramReadAloudSetting	Хабарламаларды дауыстап оқу
 XgramReadAloudSettingSub	Хабарламаны басып тұрып, «Дауыстап оқу» дегенді түртіңіз: телефон оны оқып береді
 XgramReadAloudStop	Оқуды тоқтату

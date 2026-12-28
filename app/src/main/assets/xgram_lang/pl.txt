@@ -3716,6 +3716,7 @@ XgramReactionBarTop	U góry
 XgramReadAloud	Przeczytaj na głos
 XgramReadAloudFailed	Głos telefonu nie odpowiada
 XgramReadAloudNoVoice	Telefon nie ma głosu dla języka: %s. Możesz go dodać w ustawieniach telefonu, w sekcji „Zamiana tekstu na mowę”
+XgramReadAloudNow	Czytanie na głos
 XgramReadAloudSetting	Czytaj wiadomości na głos
 XgramReadAloudSettingSub	Przytrzymaj wiadomość i dotknij „Przeczytaj na głos”, a przeczyta ją głos telefonu
 XgramReadAloudStop	Przestań czytać

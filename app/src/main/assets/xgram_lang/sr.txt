@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Горе
 XgramReadAloud	Прочитај наглас
 XgramReadAloudFailed	Глас телефона се није одазвао
 XgramReadAloudNoVoice	Телефон нема глас за овај језик: %s. Можете да га додате у подешавањима телефона, у одељку Претварање текста у говор
+XgramReadAloudNow	Чита се наглас
 XgramReadAloudSetting	Читај поруке наглас
 XgramReadAloudSettingSub	Дуго притисните поруку и додирните Прочитај наглас: прочитаће је глас телефона
 XgramReadAloudStop	Заустави читање

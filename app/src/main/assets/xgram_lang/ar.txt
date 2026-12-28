@@ -3716,6 +3716,7 @@ XgramReactionBarTop	الأعلى
 XgramReadAloud	قراءة بصوت عالٍ
 XgramReadAloudFailed	لم يستجب صوت هاتفك
 XgramReadAloudNoVoice	لا يوجد في هاتفك صوت للغة %s. يمكن إضافته من إعدادات الهاتف، ضمن «تحويل النص إلى كلام»
+XgramReadAloudNow	تتم القراءة بصوت عالٍ
 XgramReadAloudSetting	قراءة الرسائل بصوت عالٍ
 XgramReadAloudSettingSub	بالضغط المطوّل على رسالة ثم «قراءة بصوت عالٍ»، فيقرؤها صوت هاتفك
 XgramReadAloudStop	إيقاف القراءة

@@ -3716,6 +3716,7 @@ XgramReactionBarTop	മുകളിൽ
 XgramReadAloud	വായിച്ചു കേൾപ്പിക്കുക
 XgramReadAloudFailed	ഫോണിലെ വോയ്സ് പ്രതികരിച്ചില്ല
 XgramReadAloudNoVoice	നിങ്ങളുടെ ഫോണിൽ %s ഭാഷയ്ക്കുള്ള വോയ്സ് ഇല്ല. ഫോണിന്റെ സെറ്റിംഗ്സിൽ “ടെക്സ്റ്റ് ടു സ്പീച്ച്” എന്നതിൽ അത് ചേർക്കാം
+XgramReadAloudNow	ഉറക്കെ വായിക്കുന്നു
 XgramReadAloudSetting	മെസേജുകൾ വായിച്ചു കേൾപ്പിക്കുക
 XgramReadAloudSettingSub	മെസേജിൽ അമർത്തിപ്പിടിച്ച് “വായിച്ചു കേൾപ്പിക്കുക” ടാപ്പ് ചെയ്യുക: ഫോണിലെ വോയ്സ് അത് വായിക്കും
 XgramReadAloudStop	വായന നിർത്തുക

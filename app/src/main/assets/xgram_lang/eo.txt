@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Supre
 XgramReadAloud	Voĉlegi
 XgramReadAloudFailed	La voĉo de via telefono ne respondis
 XgramReadAloudNoVoice	Via telefono ne havas voĉon por ĉi tiu lingvo: %s. Vi povas aldoni voĉon en la agordoj de la telefono, sub Teksto al parolo
+XgramReadAloudNow	Voĉlegado
 XgramReadAloudSetting	Voĉlegi mesaĝojn
 XgramReadAloudSettingSub	Longe premu mesaĝon kaj tuŝu “Voĉlegi”: la voĉo de via telefono legas ĝin
 XgramReadAloudStop	Ĉesi voĉlegi

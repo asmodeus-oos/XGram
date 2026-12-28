@@ -38,7 +38,8 @@ import me.vkryl.android.widget.FrameLayoutFix;
 
 /**
  * The bar under the chat header while the chat is auto-translated: "Translating from Russian". Tapping it offers
- * Stop translating and Translate to; the cross stops translating right away.
+ * Stop translating and Translate to; the cross stops translating right away. The same card says that a message is read
+ * aloud (XgramReadAloud), with a stop button.
  */
 public final class XgramAutoTranslateBar extends FrameLayoutFix {
   public static int height () {
@@ -57,6 +58,15 @@ public final class XgramAutoTranslateBar extends FrameLayoutFix {
   @Nullable private View.OnClickListener xgramOnClose;
 
   public XgramAutoTranslateBar (Context context, @Nullable ViewController<?> themeProvider, View.OnClickListener onClick, View.OnClickListener onClose) {
+    this(context, themeProvider, R.drawable.baseline_translate_24, R.drawable.baseline_close_18, R.drawable.baseline_close_24, R.string.XgramStopTranslating, onClick, onClose);
+  }
+
+  /** The card while a message is read aloud. */
+  public static XgramAutoTranslateBar forReading (Context context, @Nullable ViewController<?> themeProvider, View.OnClickListener onClick, View.OnClickListener onStop) {
+    return new XgramAutoTranslateBar(context, themeProvider, R.drawable.baseline_volume_up_24, R.drawable.baseline_stop_24, R.drawable.baseline_stop_24, R.string.XgramReadAloudStop, onClick, onStop);
+  }
+
+  private XgramAutoTranslateBar (Context context, @Nullable ViewController<?> themeProvider, int iconRes, int closeRes, int closeM3Res, int closeText, View.OnClickListener onClick, View.OnClickListener onClose) {
     super(context);
     setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height()));
     RippleSupport.setSimpleWhiteBackground(this, themeProvider);
@@ -75,7 +85,7 @@ public final class XgramAutoTranslateBar extends FrameLayoutFix {
 
     ImageView icon = new ImageView(context);
     icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    icon.setImageResource(XgramIconPack.map(R.drawable.baseline_translate_24));
+    icon.setImageResource(XgramIconPack.map(iconRes));
     icon.setColorFilter(Theme.iconColor());
     int iconPadding = Screen.dp(8f);
     icon.setPadding(iconPadding, iconPadding, iconPadding, iconPadding);
@@ -90,11 +100,11 @@ public final class XgramAutoTranslateBar extends FrameLayoutFix {
 
     ImageView close = new ImageView(context);
     close.setScaleType(ImageView.ScaleType.CENTER);
-    close.setImageResource(XgramIconPack.map(R.drawable.baseline_close_18));
+    close.setImageResource(XgramIconPack.map(closeRes));
     close.setColorFilter(Theme.iconColor());
     close.setBackgroundResource(R.drawable.bg_btn_header);
     close.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(40f), ViewGroup.LayoutParams.MATCH_PARENT, otherSide | Gravity.TOP));
-    close.setContentDescription(Lang.getString(R.string.XgramStopTranslating));
+    close.setContentDescription(Lang.getString(closeText));
     Views.setClickable(close);
     close.setOnClickListener(onClose);
     addView(close);
@@ -112,7 +122,7 @@ public final class XgramAutoTranslateBar extends FrameLayoutFix {
       icon.setLayoutParams(FrameLayoutFix.newParams(iconSize, iconSize, side | Gravity.CENTER_VERTICAL, rtl ? 0 : Screen.dp(16f), 0, rtl ? Screen.dp(16f) : 0, 0));
       com.fahadali.xgram.appearance.XgramExpressive.applyText(label, com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_L, false);
       label.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, side | Gravity.TOP, Screen.dp(56f), 0, Screen.dp(56f), 0));
-      close.setImageResource(XgramIconPack.map(R.drawable.baseline_close_24));
+      close.setImageResource(XgramIconPack.map(closeM3Res));
       close.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(56f), ViewGroup.LayoutParams.MATCH_PARENT, otherSide | Gravity.TOP));
       com.fahadali.xgram.appearance.XgramAppMotion.iconButton(close); // the 40dp state layer, centred in the 56dp target
       xgramContent = new View[] {icon, label, close};

@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Øverst
 XgramReadAloud	Les høyt
 XgramReadAloudFailed	Telefonens stemme svarte ikke
 XgramReadAloudNoVoice	Telefonen har ingen stemme for %s. Du kan legge til en i telefonens innstillinger, under Tekst til tale
+XgramReadAloudNow	Leses høyt
 XgramReadAloudSetting	Les meldinger høyt
 XgramReadAloudSettingSub	Hold inne en melding og trykk på Les høyt, så leser telefonens stemme den for deg
 XgramReadAloudStop	Stopp opplesingen

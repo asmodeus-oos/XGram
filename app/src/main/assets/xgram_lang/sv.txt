@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Högst upp
 XgramReadAloud	Läs upp
 XgramReadAloudFailed	Telefonens röst svarade inte
 XgramReadAloudNoVoice	Telefonen har ingen röst för %s. Du kan lägga till en i telefonens inställningar, under Text till tal
+XgramReadAloudNow	Läses upp
 XgramReadAloudSetting	Läs upp meddelanden
 XgramReadAloudSettingSub	Håll ned ett meddelande och tryck på Läs upp, så läser telefonens röst det för dig
 XgramReadAloudStop	Sluta läsa upp

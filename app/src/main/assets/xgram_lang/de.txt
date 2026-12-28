@@ -3716,6 +3716,7 @@ XgramReactionBarTop	Oben
 XgramReadAloud	Vorlesen
 XgramReadAloudFailed	Die Stimme deines Handys hat nicht reagiert
 XgramReadAloudNoVoice	Dein Handy hat keine Stimme für %s. Du kannst eine in den Einstellungen des Handys unter „Text-in-Sprache-Ausgabe“ hinzufügen
+XgramReadAloudNow	Wird vorgelesen
 XgramReadAloudSetting	Nachrichten vorlesen
 XgramReadAloudSettingSub	Halte eine Nachricht gedrückt und tippe auf „Vorlesen“: Die Stimme deines Handys liest sie vor
 XgramReadAloudStop	Vorlesen beenden
