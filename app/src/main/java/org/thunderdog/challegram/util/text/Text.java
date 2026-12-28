@@ -191,6 +191,9 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
     }
   }
 
+  /** How far a particle of a hidden text drifts from its place. */
+  private static final float XGRAM_DRIFT_DP = 2.5f;
+
   private class Spoiler implements Destroyable {
     private final int startPartIndex;
     private int partsCount;
@@ -255,6 +258,9 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
       highlightRect.bottom = y + (part.getHeight() == -1 ? fm.descent - fm.ascent : part.getHeight()) + bound;
       highlightRect.offset(0, paint.baselineShift + getPartVerticalOffset(part));
       path.addRoundRect(highlightRect, radius, radius, Path.Direction.CW);
+      if (highlightRect.width() > 0f && highlightRect.height() > 0f) {
+        xgramRects.add(new RectF(highlightRect));
+      }
     }
 
     public boolean willDraw () {
@@ -264,21 +270,45 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
     // XGram: as Telegram, hidden text is a cloud of drifting particles (instead of a flat block), which scatter away
     // from the finger as the text fades in. With Reduce motion the particles stand still.
     private final RectF xgramBounds = new RectF();
-    private float[] xgramSeeds; // per particle: x, y (0..1 of the bounds), phase, speed
+    /** The words' own boxes: the particles have their places in them, so they need no clip, which cost the most per frame. */
+    private final List<RectF> xgramRects = new ArrayList<>();
+    private float[] xgramSeeds; // per particle: x, y (its place), phase, speed
     private float[] xgramPoints;
     private float xgramRevealX = Float.NaN, xgramRevealY;
 
     public void build () {
       // all parts have been added
       path.computeBounds(xgramBounds, true);
-      final float cell = Screen.dp(4.5f);
-      int count = (int) Math.min(600, Math.max(8, (xgramBounds.width() * xgramBounds.height()) / (cell * cell)));
+      final float cell = Screen.dp(4.5f), drift = Screen.dp(XGRAM_DRIFT_DP);
+      float area = 0f;
+      for (RectF rect : xgramRects) {
+        area += rect.width() * rect.height();
+      }
+      if (area <= 0f) {
+        return; // drawn as a flat block
+      }
+      final int count = (int) Math.min(600, Math.max(8, area / (cell * cell)));
       xgramSeeds = new float[count * 4];
       xgramPoints = new float[count * 2];
       long seed = 0x9E3779B97F4A7C15L ^ ((long) offset * 31 + length);
       for (int i = 0; i < xgramSeeds.length; i++) {
         seed ^= seed << 13; seed ^= seed >>> 7; seed ^= seed << 17;
         xgramSeeds[i] = (float) ((seed >>> 11) & 0xFFFFFF) / (float) 0x1000000;
+      }
+      // Evenly over the words: the i-th particle lies where the i-th part of their area does, and drifts inside its box
+      int index = 0;
+      float before = 0f;
+      for (int i = 0; i < count; i++) {
+        final float at = (i + xgramSeeds[i * 4]) / count * area;
+        while (index < xgramRects.size() - 1 && at >= before + xgramRects.get(index).width() * xgramRects.get(index).height()) {
+          before += xgramRects.get(index).width() * xgramRects.get(index).height();
+          index++;
+        }
+        final RectF rect = xgramRects.get(index);
+        final float insetX = Math.min(drift, rect.width() / 2f), insetY = Math.min(drift, rect.height() / 2f);
+        final float share = MathUtils.clamp((at - before) / (rect.width() * rect.height()));
+        xgramSeeds[i * 4] = rect.left + insetX + share * (rect.width() - insetX * 2f);
+        xgramSeeds[i * 4 + 1] = rect.top + insetY + xgramSeeds[i * 4 + 1] * (rect.height() - insetY * 2f);
       }
     }
 
@@ -298,24 +328,20 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
         return;
       }
       final boolean still = Settings.instance().needReduceMotion();
-      final float t = still ? 0f : (SystemClock.uptimeMillis() % 1000000L) / 1000f;
-      final float drift = Screen.dp(2.5f);
+      final float t = still ? 0f : (xgramParticleTime() % 1000000L) / 1000f;
+      final float drift = Screen.dp(XGRAM_DRIFT_DP);
       final float ox = Float.isNaN(xgramRevealX) ? xgramBounds.centerX() : xgramRevealX;
       final float oy = Float.isNaN(xgramRevealX) ? xgramBounds.centerY() : xgramRevealY;
       final float spread = revealed * 1.4f;
       final int count = xgramPoints.length / 2;
       final Paint paint = xgramParticlePaint();
-      final int saved = Views.save(c);
-      if (revealed == 0f) {
-        c.clipPath(path);
-      }
       // three brightness groups, each with its own flicker, drawn in one call each
       for (int group = 0; group < 3; group++) {
         int n = 0;
         for (int i = group; i < count; i += 3) {
           final float sx = xgramSeeds[i * 4], sy = xgramSeeds[i * 4 + 1], phase = xgramSeeds[i * 4 + 2] * 6.2832f, speed = .6f + xgramSeeds[i * 4 + 3] * 1.2f;
-          float x = xgramBounds.left + sx * xgramBounds.width() + (float) Math.sin(t * speed + phase) * drift;
-          float y = xgramBounds.top + sy * xgramBounds.height() + (float) Math.cos(t * speed * .8f + phase) * drift;
+          float x = sx + (float) Math.sin(t * speed + phase) * drift;
+          float y = sy + (float) Math.cos(t * speed * .8f + phase) * drift;
           if (spread > 0f) {
             x += (x - ox) * spread;
             y += (y - oy) * spread;
@@ -327,7 +353,6 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
         paint.setColor(ColorUtils.alphaColor(flicker * (1f - revealed), iconColor));
         c.drawPoints(xgramPoints, 0, n, paint);
       }
-      Views.restore(c, saved);
       if (!still) {
         xgramScheduleFrame();
       }
@@ -4814,12 +4839,47 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
 
   // XGram: the spoiler particles' next frame (about 30 per second, one request at a time per text)
   private boolean xgramFramePending;
-  private final Runnable xgramFrame = () -> {
+  private final Runnable xgramFrame = this::xgramOnFrame;
+
+  // While its list moves the particles hold still: each of their frames draws the whole message again, and the scroll
+  // stuttered. They go on where they stopped
+  private long xgramHeld, xgramHeldSince;
+
+  private long xgramParticleTime () {
+    final long now = SystemClock.uptimeMillis();
+    return now - xgramHeld - (xgramHeldSince != 0 ? now - xgramHeldSince : 0);
+  }
+
+  private void xgramOnFrame () {
     xgramFramePending = false;
-    if (viewProvider != null) {
-      viewProvider.invalidate();
+    if (viewProvider == null) {
+      return;
     }
-  };
+    final long now = SystemClock.uptimeMillis();
+    if (xgramIsListMoving()) {
+      if (xgramHeldSince == 0) {
+        xgramHeldSince = now;
+      }
+      xgramFramePending = true;
+      UI.post(xgramFrame, 100L);
+      return;
+    }
+    if (xgramHeldSince != 0) {
+      xgramHeld += now - xgramHeldSince;
+      xgramHeldSince = 0;
+    }
+    viewProvider.invalidate();
+  }
+
+  private boolean xgramIsListMoving () {
+    final View view = viewProvider.findAnyTarget();
+    for (android.view.ViewParent parent = view != null ? view.getParent() : null; parent != null; parent = parent.getParent()) {
+      if (parent instanceof androidx.recyclerview.widget.RecyclerView && ((androidx.recyclerview.widget.RecyclerView) parent).getScrollState() != androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   private void xgramScheduleFrame () {
     if (!xgramFramePending && viewProvider != null) {
