@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	این تنظیمات فقط برای این دستگاه اع�
 XgramPrivacyRules	چه کسی شما را ببیند و پیدا کند
 XgramPrivacyRulesPreview	نمایهٔ شما، آن‌طور که غریبه‌ها و مخاطبینتان می‌بینند
 XgramPrivacySummary	خواندن، نوشتن، وضعیت آنلاین، ارسال
+XgramPrivateCommandNoSchedule	دستور خصوصی را نمی‌توان زمان‌بندی کرد
+XgramPrivateCommandSent	فقط %1$s این دستور را می‌بیند
 XgramProfileColor	رنگ نمایه
 XgramProfileColorInfo	بالای نمایهٔ شما در برنامه‌های رسمی Telegram با این رنگ دیده می‌شود.
 XgramProfileColorNone	بدون رنگ

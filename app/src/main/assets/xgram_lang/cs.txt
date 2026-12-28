@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Tato nastavení platí jen pro toto zařízení.
 XgramPrivacyRules	Kdo vás vidí a může kontaktovat
 XgramPrivacyRulesPreview	Váš profil, jak ho vidí cizí lidé a jak vaše kontakty
 XgramPrivacySummary	Čtení, psaní, stav online, odesílání
+XgramPrivateCommandNoSchedule	Soukromý příkaz nelze naplánovat
+XgramPrivateCommandSent	Tento příkaz vidí jen %1$s
 XgramProfileColor	Barva profilu
 XgramProfileColorInfo	Tuto barvu má horní část vašeho profilu v oficiálních aplikacích Telegramu.
 XgramProfileColorNone	Bez barvy

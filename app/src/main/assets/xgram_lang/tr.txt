@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Bu ayarlar yalnızca bu cihazda geçerlidir.
 XgramPrivacyRules	Görünürlük ve erişim
 XgramPrivacyRulesPreview	Profiliniz, yabancıların ve kişilerinizin gördüğü hâliyle
 XgramPrivacySummary	Okuma, yazma, çevrimiçi durumu, gönderme
+XgramPrivateCommandNoSchedule	Özel bir komut zamanlanamaz
+XgramPrivateCommandSent	Bu komutu yalnızca %1$s görür
 XgramProfileColor	Profil rengi
 XgramProfileColorInfo	Profilinizin üst kısmı resmî Telegram uygulamalarında bu renkte görünür.
 XgramProfileColorNone	Renk yok

@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	ഈ സെറ്റിംഗ്സ് ഈ ഡിവൈസിന
 XgramPrivacyRules	ആർക്കൊക്കെ നിങ്ങളെ കാണാം, ബന്ധപ്പെടാം
 XgramPrivacyRulesPreview	അപരിചിതരും നിങ്ങളുടെ കോൺടാക്റ്റുകളും കാണുന്ന നിങ്ങളുടെ പ്രൊഫൈൽ
 XgramPrivacySummary	വായന, ടൈപ്പിംഗ്, ഓൺലൈൻ സ്റ്റാറ്റസ്, അയയ്ക്കൽ
+XgramPrivateCommandNoSchedule	സ്വകാര്യ കമാൻഡ് ഷെഡ്യൂൾ ചെയ്യാനാവില്ല
+XgramPrivateCommandSent	ഈ കമാൻഡ് %1$s മാത്രമേ കാണൂ
 XgramProfileColor	പ്രൊഫൈലിന്റെ നിറം
 XgramProfileColorInfo	ഔദ്യോഗിക Telegram ആപ്പുകളിൽ നിങ്ങളുടെ പ്രൊഫൈലിന്റെ മുകൾഭാഗം ഈ നിറത്തിൽ കാണും.
 XgramProfileColorNone	നിറമില്ല

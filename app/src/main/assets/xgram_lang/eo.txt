@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Ĉi tiuj agordoj validas nur por ĉi tiu aparato.
 XgramPrivacyRules	Kiu povas vidi kaj atingi vin
 XgramPrivacyRulesPreview	Via profilo, kiel nekonatoj kaj viaj kontaktoj vidas ĝin
 XgramPrivacySummary	Legado, tajpado, enreta stato, sendado
+XgramPrivateCommandNoSchedule	Privata komando ne povas esti planita
+XgramPrivateCommandSent	Nur %1$s vidas ĉi tiun komandon
 XgramProfileColor	Koloro de profilo
 XgramProfileColorInfo	La supro de via profilo montras ĉi tiun koloron en la oficialaj aplikaĵoj de Telegram.
 XgramProfileColorNone	Neniu koloro

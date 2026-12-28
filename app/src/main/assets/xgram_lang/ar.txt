@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	تنطبق هذه الإعدادات على هذا الجهاز
 XgramPrivacyRules	من يمكنه رؤيتك والوصول إليك
 XgramPrivacyRulesPreview	ملفك الشخصي كما يراه الغرباء وجهات اتصالك
 XgramPrivacySummary	القراءة والكتابة وحالة الاتصال والإرسال
+XgramPrivateCommandNoSchedule	لا يمكن جدولة أمر خاص
+XgramPrivateCommandSent	لا يرى هذا الأمر إلا %1$s
 XgramProfileColor	لون الملف الشخصي
 XgramProfileColorInfo	يظهر هذا اللون أعلى ملفك الشخصي في تطبيقات Telegram الرسمية.
 XgramProfileColorNone	بلا لون

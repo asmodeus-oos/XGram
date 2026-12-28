@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Queste impostazioni valgono solo per questo dispositivo.
 XgramPrivacyRules	Chi può vederti e contattarti
 XgramPrivacyRulesPreview	Il tuo profilo, come lo vedono gli sconosciuti e i tuoi contatti
 XgramPrivacySummary	Lettura, scrittura, stato online, invio
+XgramPrivateCommandNoSchedule	Un comando privato non può essere programmato
+XgramPrivateCommandSent	Solo %1$s vede questo comando
 XgramProfileColor	Colore del profilo
 XgramProfileColorInfo	La parte alta del tuo profilo ha questo colore nelle app ufficiali di Telegram.
 XgramProfileColorNone	Nessun colore

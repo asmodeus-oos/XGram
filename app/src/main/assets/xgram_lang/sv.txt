@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	De här inställningarna gäller bara på den här enheten.
 XgramPrivacyRules	Vem som kan se och nå dig
 XgramPrivacyRulesPreview	Din profil, som främlingar och som dina kontakter ser den
 XgramPrivacySummary	Läsa, skriva, onlinestatus, skicka
+XgramPrivateCommandNoSchedule	Ett privat kommando kan inte schemaläggas
+XgramPrivateCommandSent	Bara %1$s ser det här kommandot
 XgramProfileColor	Profilfärg
 XgramProfileColorInfo	Den översta delen av din profil visas i den här färgen i Telegrams officiella appar.
 XgramProfileColorNone	Ingen färg

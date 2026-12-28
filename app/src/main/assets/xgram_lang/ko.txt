@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	이 설정은 이 기기에만 적용됩니다.
 XgramPrivacyRules	공개 및 연락 범위
 XgramPrivacyRulesPreview	모르는 사람과 연락처에게 각각 보이는 내 프로필
 XgramPrivacySummary	읽기, 입력, 온라인 상태, 보내기
+XgramPrivateCommandNoSchedule	비공개 명령은 예약할 수 없습니다
+XgramPrivateCommandSent	이 명령은 %1$s에게만 보입니다
 XgramProfileColor	프로필 색상
 XgramProfileColorInfo	공식 Telegram 앱에서 내 프로필 상단에 이 색상이 표시됩니다.
 XgramProfileColorNone	색상 없음

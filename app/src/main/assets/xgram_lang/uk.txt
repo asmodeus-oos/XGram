@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Ці налаштування діють лише на цьом
 XgramPrivacyRules	Хто вас бачить і може писати
 XgramPrivacyRulesPreview	Ваш профіль очима незнайомців і ваших контактів
 XgramPrivacySummary	Читання, набір, онлайн-статус, надсилання
+XgramPrivateCommandNoSchedule	Приватну команду не можна відкласти
+XgramPrivateCommandSent	Цю команду бачить лише %1$s
 XgramProfileColor	Колір профілю
 XgramProfileColorInfo	Цей колір видно вгорі вашого профілю в офіційних застосунках Telegram.
 XgramProfileColorNone	Без кольору

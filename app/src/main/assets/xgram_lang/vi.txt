@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Các cài đặt này chỉ áp dụng cho thiết bị này.
 XgramPrivacyRules	Ai thấy và liên lạc được với bạn
 XgramPrivacyRulesPreview	Hồ sơ của bạn, theo cách người lạ và người trong danh bạ nhìn thấy
 XgramPrivacySummary	Đã đọc, đang nhập, trạng thái trực tuyến, gửi
+XgramPrivateCommandNoSchedule	Không thể hẹn giờ lệnh riêng tư
+XgramPrivateCommandSent	Chỉ %1$s thấy lệnh này
 XgramProfileColor	Màu hồ sơ
 XgramProfileColorInfo	Phần đầu hồ sơ của bạn hiện màu này trong các ứng dụng Telegram chính thức.
 XgramProfileColorNone	Không có màu

@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	这些设置仅适用于此设备。
 XgramPrivacyRules	谁可以看到和联系您
 XgramPrivacyRulesPreview	陌生人和联系人看到的您的个人资料
 XgramPrivacySummary	阅读、输入、在线状态、发送
+XgramPrivateCommandNoSchedule	私密命令无法定时发送
+XgramPrivateCommandSent	只有 %1$s 能看到此命令
 XgramProfileColor	个人资料颜色
 XgramProfileColorInfo	在 Telegram 官方应用中，您的个人资料顶部会显示此颜色。
 XgramProfileColorNone	无颜色

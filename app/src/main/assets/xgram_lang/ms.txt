@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Tetapan ini berkuat kuasa pada peranti ini sahaja.
 XgramPrivacyRules	Siapa boleh melihat dan menghubungi anda
 XgramPrivacyRulesPreview	Profil anda, seperti dilihat orang tidak dikenali dan kenalan anda
 XgramPrivacySummary	Membaca, menaip, status dalam talian, menghantar
+XgramPrivateCommandNoSchedule	Arahan peribadi tidak boleh dijadualkan
+XgramPrivateCommandSent	Hanya %1$s melihat arahan ini
 XgramProfileColor	Warna profil
 XgramProfileColorInfo	Bahagian atas profil anda menunjukkan warna ini dalam aplikasi rasmi Telegram.
 XgramProfileColorNone	Tiada warna

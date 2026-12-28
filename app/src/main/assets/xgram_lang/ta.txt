@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	இந்த அமைப்புகள் இந்தச் 
 XgramPrivacyRules	யார் உங்களைப் பார்க்கலாம், அணுகலாம்
 XgramPrivacyRulesPreview	அறிமுகமில்லாதவர்களும் உங்கள் தொடர்புகளும் பார்க்கும் உங்கள் புரொஃபைல்
 XgramPrivacySummary	படித்தல், டைப் செய்தல், ஆன்லைன் நிலை, அனுப்புதல்
+XgramPrivateCommandNoSchedule	தனிப்பட்ட கட்டளையைத் திட்டமிட முடியாது
+XgramPrivateCommandSent	இந்தக் கட்டளையை %1$s மட்டுமே பார்க்கும்
 XgramProfileColor	புரொஃபைல் நிறம்
 XgramProfileColorInfo	அதிகாரப்பூர்வ Telegram ஆப்ஸில் உங்கள் புரொஃபைலின் மேல் பகுதி இந்த நிறத்தில் தெரியும்.
 XgramProfileColorNone	நிறம் வேண்டாம்

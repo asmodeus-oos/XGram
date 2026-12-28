@@ -7694,6 +7694,8 @@ XgramPrivacyInfo	یہ سیٹنگز صرف اس ڈیوائس پر لاگو ہوت
 XgramPrivacyRules	کون آپ کو دیکھے اور رابطہ کرے
 XgramPrivacyRulesPreview	آپ کا پروفائل، جیسا انجان لوگوں کو اور آپ کے رابطوں کو دکھتا ہے
 XgramPrivacySummary	پڑھنا، ٹائپنگ، آن لائن اسٹیٹس، بھیجنا
+XgramPrivateCommandNoSchedule	نجی کمانڈ شیڈول نہیں ہو سکتی
+XgramPrivateCommandSent	یہ کمانڈ صرف %1$s دیکھتا ہے
 XgramProfileColor	پروفائل کا رنگ
 XgramProfileColorInfo	آفیشل Telegram ایپس میں آپ کے پروفائل کا اوپر والا حصہ اس رنگ میں دکھتا ہے۔
 XgramProfileColorNone	کوئی رنگ نہیں

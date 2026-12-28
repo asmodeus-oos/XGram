@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Ezek a beállítások csak erre az eszközre érvényesek.
 XgramPrivacyRules	Ki láthat és érhet el
 XgramPrivacyRulesPreview	A profilod, ahogy az idegenek és a névjegyeid látják
 XgramPrivacySummary	Olvasás, gépelés, online állapot, küldés
+XgramPrivateCommandNoSchedule	Privát parancs nem ütemezhető
+XgramPrivateCommandSent	Ezt a parancsot csak %1$s látja
 XgramProfileColor	Profil színe
 XgramProfileColorInfo	A hivatalos Telegram-alkalmazásokban ez a szín látszik a profilod tetején.
 XgramProfileColorNone	Nincs szín

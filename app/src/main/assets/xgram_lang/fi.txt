@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Nämä asetukset koskevat vain tätä laitetta.
 XgramPrivacyRules	Kuka näkee ja tavoittaa sinut
 XgramPrivacyRulesPreview	Profiilisi tuntemattomien ja yhteystietojesi silmin
 XgramPrivacySummary	Lukeminen, kirjoittaminen, paikallaolo, lähetys
+XgramPrivateCommandNoSchedule	Yksityistä komentoa ei voi ajastaa
+XgramPrivateCommandSent	Vain %1$s näkee tämän komennon
 XgramProfileColor	Profiilin väri
 XgramProfileColorInfo	Profiilisi yläosa näkyy tällä värillä virallisissa Telegram-sovelluksissa.
 XgramProfileColorNone	Ei väriä

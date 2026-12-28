@@ -3023,6 +3023,8 @@ XgramPrivacyInfo	Ove postavke vrijede samo za ovaj uređaj.
 XgramPrivacyRules	Tko vas može vidjeti i kontaktirati
 XgramPrivacyRulesPreview	Vaš profil kako ga vide nepoznati i vaši kontakti
 XgramPrivacySummary	Čitanje, tipkanje, status na mreži, slanje
+XgramPrivateCommandNoSchedule	Privatna naredba ne može se zakazati
+XgramPrivateCommandSent	Samo %1$s vidi ovu naredbu
 XgramProfileColor	Boja profila
 XgramProfileColorInfo	Vrh vašeg profila prikazuje ovu boju u službenim Telegram aplikacijama.
 XgramProfileColorNone	Bez boje
