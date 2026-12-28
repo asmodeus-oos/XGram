@@ -571,6 +571,8 @@ public class TdlibNotificationUtils {
       .setShortLabel(title)
       .setIntent(newCoreIntent(accountId, localChatId, messageId))
       .setIcon(chatIcon)
+      // XGram: every new message moves its chat to the top, and home screens show four or five: Lock XGram stays the first
+      .setRank(com.fahadali.xgram.layout.XgramLockShortcut.isOn() ? 1 : 0)
       .build();
   }
 

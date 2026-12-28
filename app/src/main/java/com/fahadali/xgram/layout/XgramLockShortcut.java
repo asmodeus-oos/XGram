@@ -40,6 +40,11 @@ public final class XgramLockShortcut {
 
   private static final String ID = "xgram_lock";
 
+  /** It is there, before the chats. */
+  public static boolean isOn () {
+    return Passcode.instance().isEnabled();
+  }
+
   /** There with a passcode, gone without: at the app's start, when the passcode changes and with a new language. */
   public static void sync () {
     Background.instance().post(() -> {
