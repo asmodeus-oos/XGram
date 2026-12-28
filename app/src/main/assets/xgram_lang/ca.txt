@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	A la part de baix en telèfons i a la pantalla exterior
 XgramBottomNavSaved	Desats
 XgramBubbleCorner	Cantonada
 XgramBubbleCorners	Cantonades de les bombolles
+XgramBubbleLineAccent	Contorn amb el color d'èmfasi
 XgramBubbleMergedCorners	Cantonades entre bombolles
 XgramBubbleOutline	Contorn de la bombolla
 XgramBubbleOwn	Personalitzada
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Vista per (%1$d)
 XgramStoryViewersFirst	Vista per %1$d; aquí hi ha els primers %2$d
 XgramStoryViewersTitle	Vista per %1$d
 XgramStoryWhoCanSee	Qui la pot veure
+XgramStyleAccentLine	Color d'èmfasi
 XgramStyleAvatarFirst	Primer missatge
 XgramStyleAvatarInside	A la bombolla
 XgramStyleAvatarLast	Últim missatge

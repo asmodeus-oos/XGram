@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Malsupre en telefonoj kaj sur la ekstera ekrano
 XgramBottomNavSaved	Konservitaj
 XgramBubbleCorner	Angulo
 XgramBubbleCorners	Anguloj de bobeloj
+XgramBubbleLineAccent	Konturo en la akcenta koloro
 XgramBubbleMergedCorners	Anguloj inter bobeloj
 XgramBubbleOutline	Konturo de bobelo
 XgramBubbleOwn	Propra
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Spektantoj (%1$d)
 XgramStoryViewersFirst	Vidis %1$d, jen la unuaj %2$d
 XgramStoryViewersTitle	Vidis %1$d
 XgramStoryWhoCanSee	Kiu povas vidi ĝin
+XgramStyleAccentLine	Akcenta koloro
 XgramStyleAvatarFirst	Unua mesaĝo
 XgramStyleAvatarInside	En la bobelo
 XgramStyleAvatarLast	Lasta mesaĝo

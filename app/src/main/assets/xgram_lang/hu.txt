@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Alul, telefonokon és a külső kijelzőn
 XgramBottomNavSaved	Mentett
 XgramBubbleCorner	Sarok
 XgramBubbleCorners	Buborékok sarkai
+XgramBubbleLineAccent	Körvonal a kiemelőszínnel
 XgramBubbleMergedCorners	Buborékok közti sarkok
 XgramBubbleOutline	Buborék körvonala
 XgramBubbleOwn	Saját
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Nézők (%1$d)
 XgramStoryViewersFirst	%1$d ember látta, itt az első %2$d
 XgramStoryViewersTitle	%1$d ember látta
 XgramStoryWhoCanSee	Ki láthatja
+XgramStyleAccentLine	Kiemelőszín
 XgramStyleAvatarFirst	Első üzenetnél
 XgramStyleAvatarInside	A buborékban
 XgramStyleAvatarLast	Utolsó üzenetnél

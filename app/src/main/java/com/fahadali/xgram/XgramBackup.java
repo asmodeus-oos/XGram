@@ -64,7 +64,7 @@ public final class XgramBackup {
     // Reactions in channels (Messages)
     XgramSettings.KEY_CHANNEL_REACTIONS,
     // Bubble outline (Chat style)
-    XgramSettings.KEY_BUBBLE_OUTLINE,
+    XgramSettings.KEY_BUBBLE_OUTLINE, XgramSettings.KEY_BUBBLE_LINE_ACCENT,
     // Bigger text, kept for three lines (Chat list view)
     XgramSettings.KEY_CHAT_LIST_BIG_TEXT,
     // Undo send: voice and video messages wait too, faded bubbles in the chat, only the newest waits (Message box and sending)

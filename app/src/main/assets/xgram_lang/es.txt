@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Abajo, en teléfonos y en la pantalla exterior
 XgramBottomNavSaved	Guardados
 XgramBubbleCorner	Esquina
 XgramBubbleCorners	Esquinas de las burbujas
+XgramBubbleLineAccent	Contorno con el color de acento
 XgramBubbleMergedCorners	Esquinas entre burbujas
 XgramBubbleOutline	Contorno de la burbuja
 XgramBubbleOwn	Personalizada
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Vistas (%1$d)
 XgramStoryViewersFirst	Vista por %1$d; aquí están las primeras %2$d personas
 XgramStoryViewersTitle	Vista por %1$d
 XgramStoryWhoCanSee	Quién puede verla
+XgramStyleAccentLine	Color de acento
 XgramStyleAvatarFirst	Primer mensaje
 XgramStyleAvatarInside	En la burbuja
 XgramStyleAvatarLast	Último mensaje

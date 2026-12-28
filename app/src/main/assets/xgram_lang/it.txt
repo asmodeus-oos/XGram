@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	In basso su telefoni e schermo esterno
 XgramBottomNavSaved	Salvati
 XgramBubbleCorner	Angolo
 XgramBubbleCorners	Angoli delle bolle
+XgramBubbleLineAccent	Contorno nel colore principale
 XgramBubbleMergedCorners	Angoli tra le bolle
 XgramBubbleOutline	Contorno delle bolle
 XgramBubbleOwn	Personalizzata
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Visualizzazioni (%1$d)
 XgramStoryViewersFirst	Vista da %1$d, qui le prime %2$d persone
 XgramStoryViewersTitle	Vista da %1$d
 XgramStoryWhoCanSee	Chi può vederla
+XgramStyleAccentLine	Colore principale
 XgramStyleAvatarFirst	Primo messaggio
 XgramStyleAvatarInside	Nella bolla
 XgramStyleAvatarLast	Ultimo messaggio

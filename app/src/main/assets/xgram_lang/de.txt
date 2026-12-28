@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Unten auf Handys und dem Außendisplay
 XgramBottomNavSaved	Gespeichertes
 XgramBubbleCorner	Ecke
 XgramBubbleCorners	Ecken der Sprechblasen
+XgramBubbleLineAccent	Umriss in der Akzentfarbe
 XgramBubbleMergedCorners	Ecken zwischen Sprechblasen
 XgramBubbleOutline	Umriss der Sprechblase
 XgramBubbleOwn	Eigene
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Aufrufe (%1$d)
 XgramStoryViewersFirst	Von %1$d gesehen, die ersten %2$d sind hier
 XgramStoryViewersTitle	Von %1$d gesehen
 XgramStoryWhoCanSee	Wer sie sehen kann
+XgramStyleAccentLine	Akzentfarbe
 XgramStyleAvatarFirst	Erste Nachricht
 XgramStyleAvatarInside	In der Sprechblase
 XgramStyleAvatarLast	Letzte Nachricht

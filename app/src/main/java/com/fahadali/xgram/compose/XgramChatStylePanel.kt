@@ -47,6 +47,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -607,12 +608,23 @@ class XgramChatStylePanel(
         }
       }
       val lines = XgramBubbleShape.LINES
-      Stops(
-        s(R.string.XgramBubbleOutline), 0, lines.size, { lines.indexOfClosest(settings.bubbleLine()) }, { XgramChatLook.lineText(lines[it]) },
-        Modifier.padding(horizontal = 20.dp)
-      ) {
-        settings.setBubbleLine(lines[it])
-        onBubble()
+      var hasLine by remember(version) { mutableStateOf(settings.bubbleLine() > 0) }
+      Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Bottom) {
+        Stops(
+          s(R.string.XgramBubbleOutline), 0, lines.size, { lines.indexOfClosest(settings.bubbleLine()) }, { XgramChatLook.lineText(lines[it]) },
+          Modifier.weight(1f)
+        ) {
+          settings.setBubbleLine(lines[it])
+          hasLine = lines[it] > 0
+          onBubble()
+        }
+        // In the middle of the slider beside it: a chip takes more height than that for a finger
+        Box(Modifier.height(40.dp), contentAlignment = Alignment.Center) {
+          Chip(R.string.XgramStyleAccentLine, { settings.bubbleLineAccent() }, Modifier.widthIn(max = 160.dp).wrapContentHeight(unbounded = true), isEnabled = hasLine) {
+            settings.setBubbleLineAccent(it)
+            onBubble()
+          }
+        }
       }
       Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(R.string.XgramBubbleTailed, { settings.bubbleTail() }) {
@@ -688,7 +700,7 @@ class XgramChatStylePanel(
   }
 
   @Composable
-  private fun Chip(@StringRes name: Int, get: () -> Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+  private fun Chip(@StringRes name: Int, get: () -> Boolean, modifier: Modifier = Modifier, isEnabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val view = LocalView.current
     var isOn by remember(version) { mutableStateOf(get()) }
     FilterChip(
@@ -699,6 +711,7 @@ class XgramChatStylePanel(
         onChange(isOn)
       },
       modifier = modifier,
+      enabled = isEnabled,
       label = { Text(s(name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       leadingIcon = if (isOn) {
         { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }

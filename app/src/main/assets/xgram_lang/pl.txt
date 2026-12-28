@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na dole, w telefonach i na ekranie zewnętrznym
 XgramBottomNavSaved	Zapisane
 XgramBubbleCorner	Róg
 XgramBubbleCorners	Rogi dymków
+XgramBubbleLineAccent	Obrys w kolorze akcentu
 XgramBubbleMergedCorners	Rogi między dymkami
 XgramBubbleOutline	Obrys dymka
 XgramBubbleOwn	Własny
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Oglądający (%1$d)
 XgramStoryViewersFirst	Wyświetlenia: %1$d, tu widać pierwsze %2$d
 XgramStoryViewersTitle	Wyświetlenia: %1$d
 XgramStoryWhoCanSee	Kto może ją zobaczyć
+XgramStyleAccentLine	Kolor akcentu
 XgramStyleAvatarFirst	Pierwsza wiadomość
 XgramStyleAvatarInside	W dymku
 XgramStyleAvatarLast	Ostatnia wiadomość

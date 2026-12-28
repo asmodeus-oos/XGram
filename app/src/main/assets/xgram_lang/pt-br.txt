@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na parte de baixo em telefones e na tela externa
 XgramBottomNavSaved	Salvas
 XgramBubbleCorner	Canto
 XgramBubbleCorners	Cantos dos balões
+XgramBubbleLineAccent	Contorno na cor de destaque
 XgramBubbleMergedCorners	Cantos entre balões
 XgramBubbleOutline	Contorno do balão
 XgramBubbleOwn	Personalizado
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Visualizações (%1$d)
 XgramStoryViewersFirst	Visto por %1$d; aqui estão os primeiros %2$d
 XgramStoryViewersTitle	Visto por %1$d
 XgramStoryWhoCanSee	Quem pode ver
+XgramStyleAccentLine	Cor de destaque
 XgramStyleAvatarFirst	Primeira mensagem
 XgramStyleAvatarInside	No balão
 XgramStyleAvatarLast	Última mensagem

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	在手机和外屏上显示于底部
 XgramBottomNavSaved	收藏夹
 XgramBubbleCorner	单角
 XgramBubbleCorners	气泡圆角
+XgramBubbleLineAccent	用强调色描边
 XgramBubbleMergedCorners	气泡之间的圆角
 XgramBubbleOutline	气泡描边
 XgramBubbleOwn	自定义
@@ -4282,6 +4283,7 @@ XgramStoryViewers	浏览者（%1$d）
 XgramStoryViewersFirst	%1$d 人看过，此处显示前 %2$d 人
 XgramStoryViewersTitle	%1$d 人看过
 XgramStoryWhoCanSee	谁可以看到
+XgramStyleAccentLine	强调色
 XgramStyleAvatarFirst	第一条消息
 XgramStyleAvatarInside	在气泡内
 XgramStyleAvatarLast	最后一条消息

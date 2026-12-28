@@ -317,6 +317,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   private int xgramShapeKey;
   /** The room for large corners the message was laid out with. */
   private int xgramSideLaid;
+  /** The same above and under the words. */
+  private int xgramRoomLaid;
   private float topRightRadius, topLeftRadius, bottomLeftRadius, bottomRightRadius;
   protected final RectF bubblePathRect, bubbleClipPathRect;
 
@@ -1295,6 +1297,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
     this.width = width;
     this.xgramSideLaid = Screen.dp(com.fahadali.xgram.appearance.XgramBubbleShape.side());
+    this.xgramRoomLaid = Screen.dp(com.fahadali.xgram.appearance.XgramBubbleShape.room());
 
     if (xgramTopicHeader && (flags & FLAG_SHOW_DATE) != 0 && forumTopicKey != null) {
       final boolean topicKnown;
@@ -2369,9 +2372,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       final float xgramLine = useCircleBubble() ? 0f : com.fahadali.xgram.appearance.XgramBubbleShape.line();
       if (xgramLine > 0f) {
         // XGram: a line along the bubble's edge, over a photo that reaches it. In the text's color, only fainter: a
-        // theme's own outline color is often the one of its background, where nobody would see it.
+        // theme's own outline color is often the one of its background, where nobody would see it. Or in the accent color.
+        final int xgramLineColor = com.fahadali.xgram.XgramSettings.instance().bubbleLineAccent() ?
+          com.fahadali.xgram.appearance.XgramBubbleShape.accent(isOutgoingBubble()) : ColorUtils.alphaColor(.22f, getTextColor());
         synchronized (bubblePath) {
-          c.drawPath(xgramLinePath, Paints.getProgressPaint(ColorUtils.alphaColor(.22f, getTextColor()), Screen.dpf(xgramLine)));
+          c.drawPath(xgramLinePath, Paints.getProgressPaint(xgramLineColor, Screen.dpf(xgramLine)));
         }
       }
     }
@@ -2433,10 +2438,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       // Author
       if (needName(true)) {
         int left = useBubbles ? xgramNameLeft() + (hAuthorNameT != null ? xgramInlineAvatarRoom() : 0) : xContentLeft;
-        int top = useBubbles ? topContentEdge + xBubbleNameTop : xNameTop + getHeaderPadding();
+        int top = useBubbles ? topContentEdge + xgramRoomTop() + xBubbleNameTop : xNameTop + getHeaderPadding();
         boolean isPsa = isPsa() && forceForwardOrImportInfo();
         if (hAuthorNameT != null) {
-          int newTop = useBubbles ? topContentEdge + Screen.dp(9f) : getHeaderPadding() + Screen.dp(1f);
+          int newTop = useBubbles ? topContentEdge + xgramRoomTop() + Screen.dp(9f) : getHeaderPadding() + Screen.dp(1f);
           if (isPsa && hPsaTextT != null) {
             final int psaX = xgramHeaderX(left, hPsaTextT.getWidth());
             hPsaTextT.draw(c, psaX, psaX + hPsaTextT.getWidth(), 0, newTop);
@@ -2657,7 +2662,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           drawReactionsWithBubbles(c, view, left, top - Screen.dp(6));
         } else {
           int x = (int) bubblePathRect.left + xReactionBubblePadding + xgramSide();
-          int y = bottomContentEdge - (int) messageReactions.getAnimatedHeight() - timeAddedHeight - xReactionBubblePaddingBottom;
+          int y = bottomContentEdge - xgramRoomBottom() - (int) messageReactions.getAnimatedHeight() - timeAddedHeight - xReactionBubblePaddingBottom;
           if (commentButton.isVisible() && commentButton.isInline()) {
             y -= commentButton.getAnimatedHeight(0, commentButton.getVisibility());
           }
@@ -2735,8 +2740,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       int lineWidth = Screen.dp(3f);
 
       if (useBubbles) {
-        lineTop = replyData != null ? (topContentEdge + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0)) : forwardY;
-        lineBottom = bottomContentEdge - xBubblePadding - xBubblePaddingSmall - (useBubbleTime() ? getBubbleTimePartHeight() : 0);
+        lineTop = replyData != null ? (topContentEdge + xgramRoomTop() + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0)) : forwardY;
+        lineBottom = bottomContentEdge - xgramRoomBottom() - xBubblePadding - xBubblePaddingSmall - (useBubbleTime() ? getBubbleTimePartHeight() : 0);
         if (useReactionBubbles) {
           lineBottom = (int) (lineBottom - (messageReactions.getAnimatedHeight() + xReactionBubblePaddingTop * messageReactions.getVisibility()) + (getBubbleTimePartHeight() * (1f - messageReactions.getTimeHeightExpand()) * messageReactions.getVisibility())); // - xReactionBubblePaddingBottom * messageReactions.getVisibility());
         }
@@ -2786,7 +2791,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       int width = replyData.width(useBubbles && !useBubble());
 
       if (useBubbles) {
-        top = topContentEdge + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0);
+        top = topContentEdge + xgramRoomTop() + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0);
         // XGram: right to left, the messages at the right are the received ones (their reply ran off the screen)
         if ((Lang.rtl() ? alignBubbleRight() : isOutgoing()) && (!useBubble() || separateReplyFromBubble())) {
           startX = getActualRightContentEdge() - width;
@@ -4715,7 +4720,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     } else {
       startX = getAbsolutelyRealRightContentEdge(view, innerWidth + Screen.dp(11f) + xgramChipShift + xgramTimeSide);
     }
-    int startY = bottomContentEdge - getBubbleTimePartHeight() - getBubbleTimePartOffsetY() - xgramTimeInset;
+    int startY = bottomContentEdge - xgramRoomBottom() - getBubbleTimePartHeight() - getBubbleTimePartOffsetY() - xgramTimeInset;
     if (commentButton.isVisible() && commentButton.isInline()) {
       startY -= commentButton.getAnimatedHeight(0, commentButton.getVisibility());
     }
@@ -5013,7 +5018,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   private void xgramLayoutInlineAvatar (AvatarReceiver receiver) {
     final int size = Screen.dp(XGRAM_INLINE_AVATAR_DP);
     final int left = xgramHeaderX(xgramNameLeft(), size);
-    int top = topContentEdge + Screen.dp(9f);
+    int top = topContentEdge + xgramRoomTop() + Screen.dp(9f);
     if (isPsa() && forceForwardOrImportInfo() && hPsaTextT != null) {
       top += getPsaTitleHeight();
     }
@@ -7470,6 +7475,27 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return getBubbleContentPadding() >= xBubblePadding ? xgramSide() : 0;
   }
 
+  /** XGram: the content starts at the bubble's own edge (a photo). */
+  protected boolean xgramContentAtTop () {
+    return getBubbleContentPadding() < xBubblePadding;
+  }
+
+  /** XGram: more room over the first line of a bubble, whatever that is: the name, a reply, or the words. */
+  private int xgramRoomTop () {
+    if (xgramRoomLaid == 0 || !useBubble() || useCircleBubble()) {
+      return 0;
+    }
+    return getBubbleSpecialPaddingTop() != 0 || !xgramContentAtTop() ? xgramRoomLaid : 0;
+  }
+
+  /** XGram: the same under the last line, where the time is; not under a photo with the time on it. */
+  private int xgramRoomBottom () {
+    if (xgramRoomLaid == 0 || !useBubble() || useCircleBubble()) {
+      return 0;
+    }
+    return drawBubbleTimeOverContent() && !useForward() ? 0 : xgramRoomLaid;
+  }
+
   /** XGram: how much narrower than the content the words over and under it are. */
   private int xgramSideOverContent () {
     return useForward() ? 0 : (xgramSide() - xgramContentSide()) * 2;
@@ -7513,7 +7539,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   private int getBubblePaddingTop () {
     int specialPadding = getBubbleSpecialPaddingTop();
-    return specialPadding != 0 ? specialPadding : getBubbleContentPadding();
+    return (specialPadding != 0 ? specialPadding : getBubbleContentPadding()) + xgramRoomTop();
   }
 
   protected final int getBubblePaddingRight () {
@@ -7522,12 +7548,12 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   private int getBubblePaddingBottom () {
     if (useForward()) {
-      return xBubblePadding + xBubblePaddingSmall;
+      return xBubblePadding + xBubblePaddingSmall + xgramRoomBottom();
     }
     if (drawBubbleTimeOverContent() && commentButton.isVisible() && commentButton.isInline()) {
       return Math.round(getBubbleContentPadding() * (1f - commentButton.getVisibility()));
     }
-    return getBubbleContentPadding();
+    return getBubbleContentPadding() + xgramRoomBottom();
   }
 
   public boolean setNeedExtraPadding (boolean needPadding) {
@@ -8993,7 +9019,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   protected final int getTextTopOffset () {
-    return (!needHeader() || !needName()) && (!useForward() || ((flags & FLAG_SELF_CHAT) != 0 && !isOutgoing())) && replyData == null ? 0 : -Screen.dp(useBubbles() ? 4f : 2f);
+    return (!needHeader() || !needName()) && (!useForward() || ((flags & FLAG_SELF_CHAT) != 0 && !isOutgoing())) && replyData == null ? 0 : -Screen.dp(useBubbles() && xgramRoomLaid == 0 ? 4f : 2f);
   }
 
   protected final int getVerticalLineColor () {

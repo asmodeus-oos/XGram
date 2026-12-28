@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Унізе на тэлефонах і знешнім э�
 XgramBottomNavSaved	Захаваныя
 XgramBubbleCorner	Вугал
 XgramBubbleCorners	Вуглы бурбалак
+XgramBubbleLineAccent	Контур колеру акцэнту
 XgramBubbleMergedCorners	Вуглы паміж бурбалкамі
 XgramBubbleOutline	Контур бурбалкі
 XgramBubbleOwn	Свая
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Гледачы (%1$d)
 XgramStoryViewersFirst	Прагледзелі: %1$d, тут першыя %2$d
 XgramStoryViewersTitle	Прагледзелі: %1$d
 XgramStoryWhoCanSee	Хто яе бачыць
+XgramStyleAccentLine	Колер акцэнту
 XgramStyleAvatarFirst	Першае паведамленне
 XgramStyleAvatarInside	У бурбалцы
 XgramStyleAvatarLast	Апошняе паведамленне

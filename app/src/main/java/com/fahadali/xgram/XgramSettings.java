@@ -1586,12 +1586,13 @@ public final class XgramSettings {
   /** Bubble outline until it had a width: on or off. */
   public static final String KEY_BUBBLE_OUTLINE = "xgram_bubble_outline";
   public static final String KEY_BUBBLE_LINE = "xgram_look_bubble_line";
+  public static final String KEY_BUBBLE_LINE_ACCENT = "xgram_bubble_line_accent";
   public static final String KEY_BUBBLE_SHAPE = "xgram_look_bubble_shape";
   public static final String KEY_AVATAR_AT_LAST = "xgram_avatar_last_message";
   public static final String KEY_AVATAR_INLINE = "xgram_avatar_inline";
 
   // Cached: read on every message layout.
-  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, bubbleLine = -1, bubbleShape = -1, avatarAtLast = -1, avatarInline = -1;
+  private volatile int stickerScale = -1, emojiScale = -1, bubbleRadius = -2, bubbleMergeRadius = -2, bubbleTail = -1, bubbleLine = -1, bubbleLineAccent = -1, bubbleShape = -1, avatarAtLast = -1, avatarInline = -1;
 
   /** Stickers in messages, percent of Telegram X's size. */
   public int stickerScale () {
@@ -1675,6 +1676,20 @@ public final class XgramSettings {
   public void setBubbleLine (int tenths) {
     bubbleLine = tenths;
     putInt(KEY_BUBBLE_LINE, tenths);
+  }
+
+  /** The outline in the accent color instead of a faint line in the text's. */
+  public boolean bubbleLineAccent () {
+    int value = bubbleLineAccent;
+    if (value < 0) {
+      bubbleLineAccent = value = pmc().getBoolean(KEY_BUBBLE_LINE_ACCENT, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setBubbleLineAccent (boolean value) {
+    bubbleLineAccent = value ? 1 : 0;
+    put(KEY_BUBBLE_LINE_ACCENT, value);
   }
 
   /** One of {@link com.fahadali.xgram.appearance.XgramBubbleShape}'s. */

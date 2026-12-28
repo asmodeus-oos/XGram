@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Ở cuối màn hình trên điện thoại và màn hì
 XgramBottomNavSaved	Đã lưu
 XgramBubbleCorner	Góc
 XgramBubbleCorners	Góc bong bóng
+XgramBubbleLineAccent	Viền bằng màu nhấn
 XgramBubbleMergedCorners	Góc giữa các bong bóng
 XgramBubbleOutline	Viền bong bóng
 XgramBubbleOwn	Tùy chỉnh
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Người xem (%1$d)
 XgramStoryViewersFirst	%1$d người đã xem, đây là %2$d người đầu tiên
 XgramStoryViewersTitle	%1$d người đã xem
 XgramStoryWhoCanSee	Ai có thể xem
+XgramStyleAccentLine	Màu nhấn
 XgramStyleAvatarFirst	Tin nhắn đầu
 XgramStyleAvatarInside	Trong bong bóng
 XgramStyleAvatarLast	Tin nhắn cuối

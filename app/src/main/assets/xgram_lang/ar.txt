@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	في الأسفل على الهواتف والشاشة �
 XgramBottomNavSaved	المحفوظة
 XgramBubbleCorner	زاوية
 XgramBubbleCorners	زوايا الفقاعات
+XgramBubbleLineAccent	إطار بلون التمييز
 XgramBubbleMergedCorners	الزوايا بين الفقاعات
 XgramBubbleOutline	إطار الفقاعة
 XgramBubbleOwn	من اختيارك
@@ -4282,6 +4283,7 @@ XgramStoryViewers	المشاهدون (%1$d)
 XgramStoryViewersFirst	شاهدها %1$d، وهنا أول %2$d
 XgramStoryViewersTitle	شاهدها %1$d
 XgramStoryWhoCanSee	من يمكنه رؤيتها
+XgramStyleAccentLine	لون التمييز
 XgramStyleAvatarFirst	أول رسالة
 XgramStyleAvatarInside	داخل الفقاعة
 XgramStyleAvatarLast	آخر رسالة

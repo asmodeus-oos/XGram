@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	پایین صفحه در گوشی و صفحهٔ بیرو
 XgramBottomNavSaved	ذخیره‌شده
 XgramBubbleCorner	گوشه
 XgramBubbleCorners	گوشه‌های حباب
+XgramBubbleLineAccent	خط دور با رنگ تأکیدی
 XgramBubbleMergedCorners	گوشه‌های بین حباب‌ها
 XgramBubbleOutline	خط دور حباب
 XgramBubbleOwn	دلخواه
@@ -4282,6 +4283,7 @@ XgramStoryViewers	بیننده‌ها (%1$d)
 XgramStoryViewersFirst	%1$d نفر دیده‌اند، %2$d نفر اول اینجا هستند
 XgramStoryViewersTitle	%1$d نفر دیده‌اند
 XgramStoryWhoCanSee	چه کسی آن را ببیند
+XgramStyleAccentLine	رنگ تأکیدی
 XgramStyleAvatarFirst	اولین پیام
 XgramStyleAvatarInside	داخل حباب
 XgramStyleAvatarLast	آخرین پیام

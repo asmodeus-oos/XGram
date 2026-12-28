@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Dole na telefonech a na vnějším displeji
 XgramBottomNavSaved	Uložené
 XgramBubbleCorner	Roh
 XgramBubbleCorners	Rohy bublin
+XgramBubbleLineAccent	Obrys v barvě zvýraznění
 XgramBubbleMergedCorners	Rohy mezi bublinami
 XgramBubbleOutline	Obrys bubliny
 XgramBubbleOwn	Vlastní
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Diváci (%1$d)
 XgramStoryViewersFirst	Vidělo: %1$d, prvních %2$d je tady
 XgramStoryViewersTitle	Vidělo: %1$d
 XgramStoryWhoCanSee	Kdo ho uvidí
+XgramStyleAccentLine	Barva zvýraznění
 XgramStyleAvatarFirst	První zpráva
 XgramStyleAvatarInside	V bublině
 XgramStyleAvatarLast	Poslední zpráva

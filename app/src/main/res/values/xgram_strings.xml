@@ -237,6 +237,7 @@
   <string name="XgramStyleCorners">Corners</string>
   <string name="XgramStyleShape">Shape</string>
   <string name="XgramStyleCornersInRow">In a row</string>
+  <string name="XgramStyleAccentLine">Accent color</string>
   <string name="XgramStyleCornersBetween">Corners between messages in a row</string>
   <!-- Avatars -->
   <string name="XgramStyleAvatarsInfo">Where they are in groups</string>
@@ -279,6 +280,7 @@
   <string name="XgramBubbleMergedCorners">Corners between bubbles</string>
   <string name="XgramBubbleTail">Bubble tail</string>
   <string name="XgramBubbleOutline">Bubble outline</string>
+  <string name="XgramBubbleLineAccent">Outline in accent color</string>
   <string name="XgramAvatarAtLast">Avatar next to the last message</string>
   <string name="XgramAvatarInline">Avatar next to the name, in the bubble</string>
   <string name="XgramLockButton">Lock button in the chat list</string>

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Nederst på telefoner og på ytterskjermen
 XgramBottomNavSaved	Lagret
 XgramBubbleCorner	Hjørne
 XgramBubbleCorners	Hjørner på bobler
+XgramBubbleLineAccent	Omriss i aksentfargen
 XgramBubbleMergedCorners	Hjørner mellom bobler
 XgramBubbleOutline	Omriss rundt boblen
 XgramBubbleOwn	Egen
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Seere (%1$d)
 XgramStoryViewersFirst	Sett av %1$d, de første %2$d vises her
 XgramStoryViewersTitle	Sett av %1$d
 XgramStoryWhoCanSee	Hvem som kan se den
+XgramStyleAccentLine	Aksentfarge
 XgramStyleAvatarFirst	Første melding
 XgramStyleAvatarInside	I boblen
 XgramStyleAvatarLast	Siste melding

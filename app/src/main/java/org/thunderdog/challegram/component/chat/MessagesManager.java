@@ -4827,7 +4827,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   // Colors
 
   public final int getOverlayColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
-    if (!useBubbles())
+    if (!useBubbles() && plainModeColorId != ColorId.NONE) // XGram: NONE has no color: a message laid out with bubbles may be drawn once more right after they were turned off
       return Theme.getColor(plainModeColorId);
     float transparency = controller().wallpaper().getBackgroundTransparency();
     if (transparency == 1f) {
@@ -4845,7 +4845,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   }
 
   public final int getColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
-    if (!useBubbles())
+    if (!useBubbles() && plainModeColorId != ColorId.NONE) // XGram: NONE has no color: a message laid out with bubbles may be drawn once more right after they were turned off
       return Theme.getColor(plainModeColorId);
     float transparency = controller().wallpaper().getBackgroundTransparency();
     if (transparency == 1f) {

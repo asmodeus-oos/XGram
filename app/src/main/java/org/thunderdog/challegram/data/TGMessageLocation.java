@@ -186,6 +186,12 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
     return venue == null;
   }
 
+  /** XGram: a map with the time on it has the same room on all sides. */
+  @Override
+  protected boolean xgramContentAtTop () {
+    return venue == null || super.xgramContentAtTop();
+  }
+
   @Override
   protected boolean needBubbleCornerFix () {
     if (xgramCardMode()) {

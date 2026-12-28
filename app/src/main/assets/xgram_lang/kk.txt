@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Телефондарда және сыртқы экра�
 XgramBottomNavSaved	Сақталған
 XgramBubbleCorner	Бұрыш
 XgramBubbleCorners	Көпіршік бұрыштары
+XgramBubbleLineAccent	Жиегі негізгі түспен
 XgramBubbleMergedCorners	Көпіршіктер арасындағы бұрыштар
 XgramBubbleOutline	Көпіршік жиегі
 XgramBubbleOwn	Өзіңіздікі
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Көргендер (%1$d)
 XgramStoryViewersFirst	Көргендер: %1$d, мұнда алғашқы %2$d
 XgramStoryViewersTitle	Көргендер: %1$d
 XgramStoryWhoCanSee	Кім көре алады
+XgramStyleAccentLine	Негізгі түс
 XgramStyleAvatarFirst	Бірінші хабарлама
 XgramStyleAvatarInside	Көпіршік ішінде
 XgramStyleAvatarLast	Соңғы хабарлама

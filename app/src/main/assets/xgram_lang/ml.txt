@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	ഫോണുകളിലും കവർ സ്ക്ര
 XgramBottomNavSaved	സേവ്ഡ്
 XgramBubbleCorner	കോൺ
 XgramBubbleCorners	ബബിളിന്റെ കോണുകൾ
+XgramBubbleLineAccent	ആക്സന്റ് നിറത്തിൽ അരികുവര
 XgramBubbleMergedCorners	ബബിളുകൾക്കിടയിലെ കോണുകൾ
 XgramBubbleOutline	ബബിളിന്റെ അരികുവര
 XgramBubbleOwn	നിങ്ങളുടേത്
@@ -4282,6 +4283,7 @@ XgramStoryViewers	കണ്ടവർ (%1$d)
 XgramStoryViewersFirst	%1$d പേർ കണ്ടു, ആദ്യത്തെ %2$d പേർ ഇവിടെ
 XgramStoryViewersTitle	%1$d പേർ കണ്ടു
 XgramStoryWhoCanSee	ആർക്കൊക്കെ കാണാം
+XgramStyleAccentLine	ആക്സന്റ് നിറം
 XgramStyleAvatarFirst	ആദ്യ മെസേജ്
 XgramStyleAvatarInside	ബബിളിനുള്ളിൽ
 XgramStyleAvatarLast	അവസാന മെസേജ്

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	На дну на телефонима и спољном 
 XgramBottomNavSaved	Сачувано
 XgramBubbleCorner	Угао
 XgramBubbleCorners	Углови облачића
+XgramBubbleLineAccent	Контура у истакнутој боји
 XgramBubbleMergedCorners	Углови између облачића
 XgramBubbleOutline	Контура облачића
 XgramBubbleOwn	Сопствени
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Гледаоци (%1$d)
 XgramStoryViewersFirst	Прегледи: %1$d, овде су првих %2$d
 XgramStoryViewersTitle	Прегледи: %1$d
 XgramStoryWhoCanSee	Ко може да је види
+XgramStyleAccentLine	Истакнута боја
 XgramStyleAvatarFirst	Прва порука
 XgramStyleAvatarInside	У облачићу
 XgramStyleAvatarLast	Последња порука

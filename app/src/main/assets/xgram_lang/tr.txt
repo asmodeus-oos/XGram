@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Telefonlarda ve kapak ekranında altta
 XgramBottomNavSaved	Kayıtlı
 XgramBubbleCorner	Köşe
 XgramBubbleCorners	Balon köşeleri
+XgramBubbleLineAccent	Vurgu renginde çerçeve
 XgramBubbleMergedCorners	Balonlar arasındaki köşeler
 XgramBubbleOutline	Balon çerçevesi
 XgramBubbleOwn	Kendi ayarın
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Görenler (%1$d)
 XgramStoryViewersFirst	%1$d kişi gördü, ilk %2$d kişi burada
 XgramStoryViewersTitle	%1$d kişi gördü
 XgramStoryWhoCanSee	Kimler görebilir
+XgramStyleAccentLine	Vurgu rengi
 XgramStyleAvatarFirst	İlk mesaj
 XgramStyleAvatarInside	Balonun içinde
 XgramStyleAvatarLast	Son mesaj

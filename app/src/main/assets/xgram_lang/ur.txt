@@ -5348,6 +5348,7 @@ XgramBottomNavOptionSub	عام فون اور کور اسکرین پر نیچے
 XgramBottomNavSaved	محفوظ
 XgramBubbleCorner	کونا
 XgramBubbleCorners	ببل کے کونے
+XgramBubbleLineAccent	خاص رنگ میں آؤٹ لائن
 XgramBubbleMergedCorners	ببلز کے درمیان والے کونے
 XgramBubbleOutline	ببل کی آؤٹ لائن
 XgramBubbleOwn	آپ کی اپنی
@@ -8953,6 +8954,7 @@ XgramStoryViewers	دیکھنے والے (%1$d)
 XgramStoryViewersFirst	%1$d لوگوں نے دیکھا، پہلے %2$d یہاں ہیں
 XgramStoryViewersTitle	%1$d لوگوں نے دیکھا
 XgramStoryWhoCanSee	کون دیکھ سکتا ہے
+XgramStyleAccentLine	خاص رنگ
 XgramStyleAvatarFirst	پہلا پیغام
 XgramStyleAvatarInside	ببل کے اندر
 XgramStyleAvatarLast	آخری پیغام

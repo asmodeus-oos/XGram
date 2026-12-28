@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	En bas sur les téléphones et l'écran externe
 XgramBottomNavSaved	Enregistrés
 XgramBubbleCorner	Coin
 XgramBubbleCorners	Coins des bulles
+XgramBubbleLineAccent	Contour dans la couleur d'accent
 XgramBubbleMergedCorners	Coins entre les bulles
 XgramBubbleOutline	Contour des bulles
 XgramBubbleOwn	Personnalisée
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Vues (%1$d)
 XgramStoryViewersFirst	Vue par %1$d {1|personne|personnes}, voici les %2$d premières
 XgramStoryViewersTitle	Vue par %1$d {1|personne|personnes}
 XgramStoryWhoCanSee	Qui peut la voir
+XgramStyleAccentLine	Couleur d'accent
 XgramStyleAvatarFirst	Premier message
 XgramStyleAvatarInside	Dans la bulle
 XgramStyleAvatarLast	Dernier message

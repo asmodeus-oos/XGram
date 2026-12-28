@@ -241,6 +241,7 @@ internal object XgramSearchIndex {
       item("mergedCorners", R.string.XgramBubbleMergedCorners, bubbles, XgramChatStylePanel.BUBBLES),
       item("bubbleTail", R.string.XgramBubbleTail, bubbles, XgramChatStylePanel.BUBBLES),
       item("bubbleOutline", R.string.XgramBubbleOutline, bubbles, XgramChatStylePanel.BUBBLES),
+      item("bubbleLineAccent", R.string.XgramBubbleLineAccent, intArrayOf(R.string.XgramSearchKwBubbles, R.string.XgramSearchKwColors), XgramChatStylePanel.BUBBLES),
       item("avatarAtLast", R.string.XgramAvatarAtLast, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS),
       item("avatarInline", R.string.XgramAvatarInline, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS)
     ) + if (!XgramExpressive.isEnabled()) emptyList() else listOf( // in the classic look they are rows of Appearance

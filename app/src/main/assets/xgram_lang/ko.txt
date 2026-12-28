@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	휴대전화와 커버 화면의 아래쪽에 표시
 XgramBottomNavSaved	저장됨
 XgramBubbleCorner	한쪽 각
 XgramBubbleCorners	말풍선 모서리
+XgramBubbleLineAccent	강조 색상 테두리
 XgramBubbleMergedCorners	말풍선 사이의 모서리
 XgramBubbleOutline	말풍선 테두리
 XgramBubbleOwn	직접 설정
@@ -4282,6 +4283,7 @@ XgramStoryViewers	조회한 사람(%1$d)
 XgramStoryViewersFirst	%1$d명이 봄, 처음 %2$d명만 표시
 XgramStoryViewersTitle	%1$d명이 봄
 XgramStoryWhoCanSee	볼 수 있는 사람
+XgramStyleAccentLine	강조 색상
 XgramStyleAvatarFirst	첫 번째 메시지
 XgramStyleAvatarInside	말풍선 안
 XgramStyleAvatarLast	마지막 메시지

@@ -517,6 +517,11 @@ public class TGMessageRichMessage extends TGMessage {
     return xBubblePadding + xBubblePaddingSmall; // as text messages have it, so their left edges line up
   }
 
+  @Override
+  protected boolean xgramContentAtTop () {
+    return startsWithPhoto();
+  }
+
   /** The message starts with a photo that takes the bubble's own upper corners. */
   private boolean startsWithPhoto () {
     return !entries.isEmpty() && bleedOf(entries.get(0)) > 0 && !useBubbleName() && msg.replyTo == null;

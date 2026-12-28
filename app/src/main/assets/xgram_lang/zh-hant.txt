@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	在手機和外螢幕的底部
 XgramBottomNavSaved	儲存的訊息
 XgramBubbleCorner	單角
 XgramBubbleCorners	氣泡圓角
+XgramBubbleLineAccent	用強調色顯示外框
 XgramBubbleMergedCorners	氣泡之間的圓角
 XgramBubbleOutline	氣泡外框
 XgramBubbleOwn	自訂
@@ -4282,6 +4283,7 @@ XgramStoryViewers	觀看者（%1$d）
 XgramStoryViewersFirst	%1$d 人看過，這裡顯示前 %2$d 人
 XgramStoryViewersTitle	%1$d 人看過
 XgramStoryWhoCanSee	誰可以看到
+XgramStyleAccentLine	強調色
 XgramStyleAvatarFirst	第一則訊息
 XgramStyleAvatarInside	在氣泡中
 XgramStyleAvatarLast	最後一則訊息

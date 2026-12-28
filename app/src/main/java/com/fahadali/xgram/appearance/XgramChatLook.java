@@ -168,10 +168,28 @@ public final class XgramChatLook {
     bottomWrap.addView(tail);
     shapeRows.add(() -> tail.getToggler().setRadioEnabled(settings.bubbleTail(), true));
 
+    SettingView accent = new SettingView(context, c.tdlib());
     addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
       @Override public int get () { return settings.bubbleLine(); }
-      @Override public void set (int value) { settings.setBubbleLine(value); }
+      @Override
+      public void set (int value) {
+        settings.setBubbleLine(value);
+        accent.setEnabledAnimated(value > 0);
+      }
     }, VALUE_LINE, rebuild);
+
+    accent.setId(R.id.btn_xgramBubbleLineAccent);
+    accent.setType(SettingView.TYPE_RADIO);
+    accent.setName(R.string.XgramBubbleLineAccent);
+    accent.getToggler().setRadioEnabled(settings.bubbleLineAccent(), false);
+    accent.setEnabledAnimated(settings.bubbleLine() > 0, false);
+    accent.addThemeListeners(c);
+    accent.setOnClickListener(v -> {
+      settings.setBubbleLineAccent(accent.getToggler().toggle(true));
+      rebuild.run();
+    });
+    accent.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
+    bottomWrap.addView(accent);
 
     // The sender's avatar next to the last message of a group (Telegram, Google Messages) instead of the first
     SettingView avatar = new SettingView(context, c.tdlib());

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	בתחתית המסך בטלפונים ובמסך החי
 XgramBottomNavSaved	שמורות
 XgramBubbleCorner	פינה
 XgramBubbleCorners	פינות הבועה
+XgramBubbleLineAccent	קו מתאר בצבע ההדגשה
 XgramBubbleMergedCorners	פינות בין בועות
 XgramBubbleOutline	קו מתאר לבועה
 XgramBubbleOwn	משלך
@@ -4282,6 +4283,7 @@ XgramStoryViewers	צופים (%1$d)
 XgramStoryViewersFirst	צופים: %1$d, הראשונים (%2$d) מוצגים כאן
 XgramStoryViewersTitle	צופים: %1$d
 XgramStoryWhoCanSee	מי יכול לראות
+XgramStyleAccentLine	צבע ההדגשה
 XgramStyleAvatarFirst	ההודעה הראשונה
 XgramStyleAvatarInside	בתוך הבועה
 XgramStyleAvatarLast	ההודעה האחרונה

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Längst ned på telefoner och den yttre skärmen
 XgramBottomNavSaved	Sparat
 XgramBubbleCorner	Hörn
 XgramBubbleCorners	Bubblornas hörn
+XgramBubbleLineAccent	Kontur i accentfärgen
 XgramBubbleMergedCorners	Hörn mellan bubblor
 XgramBubbleOutline	Kontur runt bubblan
 XgramBubbleOwn	Egen
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Tittare (%1$d)
 XgramStoryViewersFirst	Sedd av %1$d, de första %2$d visas här
 XgramStoryViewersTitle	Sedd av %1$d
 XgramStoryWhoCanSee	Vem som kan se den
+XgramStyleAccentLine	Accentfärg
 XgramStyleAvatarFirst	Första meddelandet
 XgramStyleAvatarInside	I bubblan
 XgramStyleAvatarLast	Sista meddelandet

@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Унизу на телефонах і зовнішньо
 XgramBottomNavSaved	Збережене
 XgramBubbleCorner	Кут
 XgramBubbleCorners	Кути бульбашок
+XgramBubbleLineAccent	Контур акцентного кольору
 XgramBubbleMergedCorners	Кути між бульбашками
 XgramBubbleOutline	Контур бульбашки
 XgramBubbleOwn	Своя
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Глядачі (%1$d)
 XgramStoryViewersFirst	Переглядів: %1$d, тут перші %2$d
 XgramStoryViewersTitle	Переглядів: %1$d
 XgramStoryWhoCanSee	Хто може бачити
+XgramStyleAccentLine	Акцентний колір
 XgramStyleAvatarFirst	Перше повідомлення
 XgramStyleAvatarInside	У бульбашці
 XgramStyleAvatarLast	Останнє повідомлення

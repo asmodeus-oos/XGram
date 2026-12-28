@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Jos, pe telefoane și pe ecranul exterior
 XgramBottomNavSaved	Salvate
 XgramBubbleCorner	Colț
 XgramBubbleCorners	Colțurile baloanelor
+XgramBubbleLineAccent	Contur în culoarea de accent
 XgramBubbleMergedCorners	Colțurile dintre baloane
 XgramBubbleOutline	Conturul balonului
 XgramBubbleOwn	Personalizat
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Vizualizări (%1$d)
 XgramStoryViewersFirst	Văzută de %1$d, aici apar primele %2$d {2|persoană|persoane|de persoane}
 XgramStoryViewersTitle	Văzută de %1$d
 XgramStoryWhoCanSee	Cine o poate vedea
+XgramStyleAccentLine	Culoare de accent
 XgramStyleAvatarFirst	Primul mesaj
 XgramStyleAvatarInside	În balon
 XgramStyleAvatarLast	Ultimul mesaj

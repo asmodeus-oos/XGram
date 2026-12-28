@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Внизу на телефонах и на внешне�
 XgramBottomNavSaved	Избранное
 XgramBubbleCorner	Угол
 XgramBubbleCorners	Углы блоков
+XgramBubbleLineAccent	Контур основного цвета
 XgramBubbleMergedCorners	Углы между блоками
 XgramBubbleOutline	Контур блока
 XgramBubbleOwn	Своя
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Зрители (%1$d)
 XgramStoryViewersFirst	Просмотры: %1$d, здесь первые %2$d
 XgramStoryViewersTitle	Просмотры: %1$d
 XgramStoryWhoCanSee	Кто может видеть
+XgramStyleAccentLine	Основной цвет
 XgramStyleAvatarFirst	Первое сообщение
 XgramStyleAvatarInside	В блоке
 XgramStyleAvatarLast	Последнее сообщение

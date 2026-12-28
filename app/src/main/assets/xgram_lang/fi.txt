@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Alareunassa puhelimissa ja kansinäytöllä
 XgramBottomNavSaved	Tallennetut
 XgramBubbleCorner	Kulma
 XgramBubbleCorners	Kuplien kulmat
+XgramBubbleLineAccent	Ääriviiva korostusvärillä
 XgramBubbleMergedCorners	Kulmat kuplien välissä
 XgramBubbleOutline	Kuplan ääriviiva
 XgramBubbleOwn	Oma
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Katsojat (%1$d)
 XgramStoryViewersFirst	Nähnyt %1$d, tässä ensimmäiset %2$d
 XgramStoryViewersTitle	Nähnyt %1$d
 XgramStoryWhoCanSee	Kuka näkee sen
+XgramStyleAccentLine	Korostusväri
 XgramStyleAvatarFirst	Ensimmäinen viesti
 XgramStyleAvatarInside	Kuplassa
 XgramStyleAvatarLast	Viimeinen viesti

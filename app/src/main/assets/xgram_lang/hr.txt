@@ -677,6 +677,7 @@ XgramBottomNavOptionSub	Na dnu, na telefonima i vanjskom zaslonu
 XgramBottomNavSaved	Spremljeno
 XgramBubbleCorner	Kut
 XgramBubbleCorners	Kutovi oblačića
+XgramBubbleLineAccent	Obrub u boji naglaska
 XgramBubbleMergedCorners	Kutovi između oblačića
 XgramBubbleOutline	Obrub oblačića
 XgramBubbleOwn	Vlastiti
@@ -4282,6 +4283,7 @@ XgramStoryViewers	Gledatelji (%1$d)
 XgramStoryViewersFirst	Vidjeli: %1$d, ovdje je prvih %2$d
 XgramStoryViewersTitle	Vidjeli: %1$d
 XgramStoryWhoCanSee	Tko je može vidjeti
+XgramStyleAccentLine	Boja naglaska
 XgramStyleAvatarFirst	Prva poruka
 XgramStyleAvatarInside	U oblačiću
 XgramStyleAvatarLast	Zadnja poruka

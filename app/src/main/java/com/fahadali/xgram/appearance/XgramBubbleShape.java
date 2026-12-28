@@ -25,6 +25,8 @@ import com.fahadali.xgram.XgramSettings;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.theme.ColorId;
+import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.DrawAlgorithms;
 import org.thunderdog.challegram.tool.Screen;
 
@@ -54,6 +56,9 @@ public final class XgramBubbleShape {
   private static final float[] LAST = {-1f, -1f, 4f, -1f, -1f, -1f, -1f};
   /** 0: a plain arc, 1: the longest way from the side into the corner. */
   private static final float[] SMOOTH = {0f, .6f, .6f, .3f, .6f, 1f, .4f};
+
+  /** Over and under the words, over what Telegram X leaves there: the name and the time sat close to the edges. */
+  private static final float[] ROOM = {0f, 3f, 3f, 4f, 3f, 3f, 2f};
 
   /** What is inside a bubble (the tiles of an album, a reply's picture) never gets rounder than this. */
   private static final float INNER_MAX = 8f;
@@ -148,6 +153,11 @@ public final class XgramBubbleShape {
     return current() == NONE ? 0f : radius() / 5f;
   }
 
+  /** Room above and under the words, over what Telegram X leaves there. */
+  public static float room () {
+    return ROOM[current()];
+  }
+
   /**
    * Two messages in a row as bubbles of {@code shape}, in the middle of {@code width} and as tall as {@code height}.
    * On the UI thread; the path and the rect are the caller's, for use over and over.
@@ -232,6 +242,11 @@ public final class XgramBubbleShape {
   /** The outline, in dp. */
   public static float line () {
     return XgramSettings.instance().bubbleLine() / 10f;
+  }
+
+  /** The outline in the accent color: the one of the line beside a reply, which is made to be seen on each bubble. */
+  public static int accent (boolean isOutgoing) {
+    return Theme.getColor(isOutgoing ? ColorId.bubbleOut_chatVerticalLine : ColorId.messageVerticalLine);
   }
 
   /** Changes with everything about the shape that the corners alone don't tell. */
