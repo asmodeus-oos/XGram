@@ -47,7 +47,12 @@ class XDriveTransfers private constructor(private val tdlib: Tdlib) : MessageLis
     /** Why it failed, or null: it is still going. */
     var error by mutableStateOf<String?>(null)
       internal set
-    val id: Long get() = message.id
+    /**
+     * The message's id while it is on its way, kept here: Telegram X writes the new id into the message object itself once
+     * it is sent (TdlibListeners.replaceMessage, of several sent together), and its row was never found again.
+     */
+    var id: Long = message.id
+      internal set
     val canRetry: Boolean get() = (message.sendingState as? TdApi.MessageSendingStateFailed)?.canRetry == true
   }
 
@@ -216,6 +221,7 @@ class XDriveTransfers private constructor(private val tdlib: Tdlib) : MessageLis
       val upload = find(oldMessageId)
       if (upload != null) {
         upload.message = message
+        upload.id = message.id
         upload.error = TD.toErrorString(error)
       } else {
         add(message)
