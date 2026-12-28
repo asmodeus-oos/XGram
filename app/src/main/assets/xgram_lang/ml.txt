@@ -414,6 +414,8 @@ XgramAllMore7	ഏത് സെറ്റിംഗും കണ്ടെത്ത�
 XgramAllMore7Text	സെറ്റിംഗ്സിൽ തിരഞ്ഞാൽ എല്ലാം കിട്ടും, Telegram X-ന്റേതും
 XgramAllMore8	സെറ്റിംഗുകളിലേക്കുള്ള ലിങ്കുകൾ
 XgramAllMore8Text	ഒരു വരി അമർത്തിപ്പിടിച്ച് അതിന്റെ ലിങ്ക് അയയ്ക്കുക. ടാപ്പ് ചെയ്താൽ തുറക്കും
+XgramAllMore9	നിങ്ങളുടെ സ്വന്തം ഫോൾഡറുകൾ
+XgramAllMore9Text	സേവ് ചെയ്ത ഫയലുകളും ഫോട്ടോകളും വീഡിയോകളും എവിടെ പോകണമെന്ന് തിരഞ്ഞെടുക്കുക
 XgramAllPlus	സ്റ്റാറുകൾ, Premium, Business
 XgramAllPlus1	സ്റ്റാറുകളും ഗിഫ്റ്റുകളും
 XgramAllPlus1Text	സ്റ്റാറുകൾ വാങ്ങാം; ഗിഫ്റ്റുകൾ കാണിക്കാം, അപ്‌ഗ്രേഡ് ചെയ്യാം, കൈമാറാം
@@ -3830,6 +3832,18 @@ XgramRowMenu	ലിസ്റ്റിലെ ചാറ്റിന്റെ മ�
 XgramRowMenuInfo	ചാറ്റ് ലിസ്റ്റിലെ ചാറ്റിന്റെ മെനുവിൽ എന്തൊക്കെ, ഏത് ക്രമത്തിൽ കാണിക്കണമെന്ന്. മെനുവിൽത്തന്നെ ഏത് ഓപ്ഷനും അമർത്തിപ്പിടിച്ച് അവിടെവച്ചും ക്രമീകരിക്കാം. ബാധകമായ ചാറ്റുകളിൽ മാത്രമേ ഒരു ഓപ്ഷൻ കാണിക്കൂ.
 XgramSantaHat	സാന്റ തൊപ്പി
 XgramSantaHatSub	നിങ്ങളുടെ ഫോട്ടോയിൽ. ജനുവരി 1-ന് പകരം പാർട്ടി തൊപ്പി വരും
+XgramSaveFolderChange	മറ്റൊരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക
+XgramSaveFolderDenied	XGram-ന് ഈ ഫോൾഡറിൽ സേവ് ചെയ്യാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.
+XgramSaveFolderDone	%1$s എന്നതിൽ സേവ് ചെയ്തു
+XgramSaveFolderDownloads	ഡൗൺലോഡുകളും സംഗീതവും
+XgramSaveFolderFailed	XGram-ന് ഇനി %1$s എന്നതിൽ സേവ് ചെയ്യാനാകില്ല, അതിനാൽ പതിവ് സ്ഥലത്ത് സേവ് ചെയ്തു
+XgramSaveFolderFiles	ഫയലുകളും സംഗീതവും
+XgramSaveFolderGallery	ഗാലറി
+XgramSaveFolderInfo	ചാറ്റുകളിൽ നിന്ന് സേവ് ചെയ്യുന്നത് ഈ സ്ഥലങ്ങളിലേക്ക് പോകും. സ്വന്തം ഫോൾഡർ തിരഞ്ഞെടുക്കാൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക.
+XgramSaveFolderMedia	ഫോട്ടോകളും വീഡിയോകളും
+XgramSaveFolderToDownloads	വീണ്ടും ഡൗൺലോഡുകളിലും സംഗീതത്തിലും സേവ് ചെയ്യുക
+XgramSaveFolderToGallery	വീണ്ടും ഗാലറിയിൽ സേവ് ചെയ്യുക
+XgramSaveFolders	സേവ് ചെയ്ത ഫയലുകൾ
 XgramSaveFrame	ഈ ഫ്രെയിം സേവ് ചെയ്യുക
 XgramSaveLastSeen	XGram കണ്ട ലാസ്റ്റ് സീൻ കാണിക്കുക
 XgramSaveLastSeenSub	ആരെങ്കിലും അത് മറച്ചാൽ
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	കാൽക്കുലേറ്റർ|കണക്�
 XgramSearchKwReactions	റിയാക്ഷൻ|റിയാക്ഷനുകൾ|ക്വിക്ക് റിയാക്ഷൻ|ഹാർട്ട്|ലൈക്ക്|reactions|like
 XgramSearchKwReadAloud	വായിച്ചു കേൾപ്പിക്കുക, ഉറക്കെ വായിക്കുക, കേൾക്കുക, ശബ്ദം, വോയ്സ്, read aloud, listen, text to speech, TTS
 XgramSearchKwRtl	വലത്തുനിന്ന് ഇടത്തേക്ക്|ദിശ|അറബിക്|rtl|direction|arabic|hebrew
+XgramSearchKwSaveFolder	ഫോൾഡർ, ഡൗൺലോഡ് സ്ഥാനം, സേവ് ചെയ്യുക, പാത, ഡയറക്ടറി
 XgramSearchKwScreenshot	സ്ക്രീൻഷോട്ട്|സ്ക്രീൻ റെക്കോർഡിംഗ്|സ്ക്രീൻ ക്യാപ്ചർ|പ്രൊട്ടക്റ്റഡ്|screenshot|screen recording|screen capture
 XgramSearchKwSecret	സീക്രട്ട് ചാറ്റ്|എൻക്രിപ്റ്റഡ്|എൻഡ് ടു എൻഡ്|രഹസ്യ ചാറ്റ്|secret chats|encrypted|e2e
 XgramSearchKwSecurity	സെക്യൂരിറ്റി|സുരക്ഷ|ലോക്ക്|പിൻ|പാസ്‌വേഡ്|ഫിംഗർപ്രിന്റ്|ഫേസ് അൺലോക്ക്|security|lock|password|fingerprint

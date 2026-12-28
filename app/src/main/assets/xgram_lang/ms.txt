@@ -414,6 +414,8 @@ XgramAllMore7	Cari sebarang tetapan
 XgramAllMore7Text	Carian dalam Tetapan mengenali semuanya, termasuk tetapan Telegram X
 XgramAllMore8	Pautan ke tetapan
 XgramAllMore8Text	Tahan pada baris dan hantar pautannya. Satu ketikan membukanya
+XgramAllMore9	Folder anda sendiri
+XgramAllMore9Text	Pilih ke mana fail, foto dan video yang disimpan pergi
 XgramAllPlus	Bintang, Premium dan Business
 XgramAllPlus1	Bintang dan hadiah
 XgramAllPlus1Text	Beli Bintang, dan tunjukkan, naik taraf atau berikan hadiah anda kepada orang lain
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu sembang dalam senarai
 XgramRowMenuInfo	Apa yang ditunjukkan dalam menu sembang dalam senarai sembang, dan susunannya. Anda juga boleh menahan mana-mana pilihan dalam menu itu sendiri dan menyusunnya terus di situ. Pilihan hanya muncul untuk sembang yang berkenaan.
 XgramSantaHat	Topi Santa
 XgramSantaHatSub	Pada foto anda. Topi parti mengambil alih pada 1 Januari
+XgramSaveFolderChange	Pilih folder lain
+XgramSaveFolderDenied	XGram tidak dapat menyimpan ke folder ini. Pilih yang lain.
+XgramSaveFolderDone	Disimpan ke %1$s
+XgramSaveFolderDownloads	Muat turun dan Muzik
+XgramSaveFolderFailed	XGram tidak lagi dapat menyimpan ke %1$s, jadi ia disimpan di tempat biasa
+XgramSaveFolderFiles	Fail dan muzik
+XgramSaveFolderGallery	Galeri
+XgramSaveFolderInfo	Apa yang anda simpan daripada sembang pergi ke tempat ini. Ketik satu untuk memilih folder anda sendiri.
+XgramSaveFolderMedia	Foto dan video
+XgramSaveFolderToDownloads	Simpan ke Muat turun dan Muzik semula
+XgramSaveFolderToGallery	Simpan ke galeri semula
+XgramSaveFolders	Fail yang disimpan
 XgramSaveFrame	Simpan bingkai ini
 XgramSaveLastSeen	Terakhir dilihat oleh peranti ini
 XgramSaveLastSeenSub	Apabila seseorang menyembunyikannya
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|ma
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
 XgramSearchKwReadAloud	bacakan, baca kuat, dengar, suara, teks kepada pertuturan, TTS, sebut, read aloud
 XgramSearchKwRtl	rtl|arah|arab|ibrani|kanan ke kiri
+XgramSearchKwSaveFolder	folder, lokasi muat turun, simpan ke, laluan, direktori
 XgramSearchKwScreenshot	tangkapan skrin|screenshot|rakaman skrin|kandungan dilindungi|simpan yang dihadkan
 XgramSearchKwSecret	sembang rahsia|disulitkan|penyulitan|hujung ke hujung|e2e
 XgramSearchKwSecurity	keselamatan|kunci|pin|kata laluan|cap jari|biometrik|buka kunci wajah

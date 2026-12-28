@@ -414,6 +414,8 @@ XgramAllMore7	Nájdite akékoľvek nastavenie
 XgramAllMore7Text	Hľadanie v Nastaveniach ich pozná všetky, aj tie z Telegramu X
 XgramAllMore8	Odkazy na nastavenia
 XgramAllMore8Text	Podržte riadok a pošlite jeho odkaz. Klepnutím sa otvorí
+XgramAllMore9	Vaše vlastné priečinky
+XgramAllMore9Text	Vyberte, kam sa ukladajú súbory, fotky a videá
 XgramAllPlus	Hviezdy, Premium a Business
 XgramAllPlus1	Hviezdy a darčeky
 XgramAllPlus1Text	Kupujte Hviezdy a svoje darčeky ukazujte, vylepšujte alebo posúvajte ďalej
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu chatu v zozname
 XgramRowMenuInfo	Čo zobrazuje menu chatu v zozname chatov a v akom poradí. Každú možnosť môžete podržať a usporiadať aj priamo v menu. Možnosť sa zobrazí iba pri chatoch, ktorých sa týka.
 XgramSantaHat	Vianočná čiapka
 XgramSantaHatSub	Na vašej fotke. 1. januára ju vystrieda párty čiapka
+XgramSaveFolderChange	Vybrať iný priečinok
+XgramSaveFolderDenied	XGram do tohto priečinka nemôže ukladať. Vyberte iný.
+XgramSaveFolderDone	Uložené do %1$s
+XgramSaveFolderDownloads	Stiahnuté a Hudba
+XgramSaveFolderFailed	XGram už nemôže ukladať do %1$s, takže súbor je na zvyčajnom mieste
+XgramSaveFolderFiles	Súbory a hudba
+XgramSaveFolderGallery	Galéria
+XgramSaveFolderInfo	Čo uložíte z četov, ide na tieto miesta. Ťuknutím vyberiete vlastný priečinok.
+XgramSaveFolderMedia	Fotky a videá
+XgramSaveFolderToDownloads	Znova ukladať do Stiahnutých a Hudby
+XgramSaveFolderToGallery	Znova ukladať do galérie
+XgramSaveFolders	Uložené súbory
 XgramSaveFrame	Uložiť túto snímku
 XgramSaveLastSeen	Naposledy online podľa zariadenia
 XgramSaveLastSeenSub	Keď to niekto skrýva
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulačka|výpočet|matematika|prevod|prevodník|jed
 XgramSearchKwReactions	reakcie|rýchla reakcia|srdce|páči sa mi
 XgramSearchKwReadAloud	čítať nahlas, prečítať, predčítanie, počúvať, hlas, prevod textu na reč, TTS, hovoriť
 XgramSearchKwRtl	rtl|smer|arabčina|hebrejčina
+XgramSearchKwSaveFolder	priečinok, miesto sťahovania, uložiť do, cesta, adresár
 XgramSearchKwScreenshot	snímka obrazovky|screenshot|nahrávanie obrazovky|snímanie obrazovky|chránený obsah|uložiť chránené
 XgramSearchKwSecret	tajné chaty|šifrované|šifrovanie|end-to-end|e2e
 XgramSearchKwSecurity	zabezpečenie|zámok|pin|heslo|odtlačok prsta|biometria|odomknutie tvárou

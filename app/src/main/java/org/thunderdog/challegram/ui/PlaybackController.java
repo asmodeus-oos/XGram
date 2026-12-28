@@ -2900,7 +2900,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
       TdApi.File file = TD.getFile(message);
       if (canBeSaved && TD.isFileLoaded(file)) {
         ids.append(R.id.btn_saveFile);
-        strings.append(R.string.SaveToMusic);
+        strings.append(com.fahadali.xgram.files.XgramSaveFolder.menu(com.fahadali.xgram.files.XgramSaveFolder.FILES, R.string.SaveToMusic)); // XGram: its own folder
       }
 
       if (message.chatId != 0) {

@@ -265,6 +265,10 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
           view.setData(networkStats != null ? networkStats.getDateEntry() : Lang.getString(R.string.LoadingInformation));
         } else if (itemId == R.id.btn_xgramPreferIpv6) { // XGram
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().preferIpv6(), isUpdate);
+        } else if (itemId == R.id.btn_xgramSaveFolderFiles) {
+          view.setData(com.fahadali.xgram.files.XgramSaveFolder.text(com.fahadali.xgram.files.XgramSaveFolder.FILES));
+        } else if (itemId == R.id.btn_xgramSaveFolderMedia) {
+          view.setData(com.fahadali.xgram.files.XgramSaveFolder.text(com.fahadali.xgram.files.XgramSaveFolder.MEDIA));
         } else if (itemId == R.id.btn_xgramDownloadBoost) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().downloadBoost(), isUpdate);
         }
@@ -333,6 +337,15 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_SEPARATOR_FULL),
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_dataUsageTotal, R.drawable.baseline_import_export_24, R.string.NetworkUsage),
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
+
+        // XGram: where Save puts things (files.XgramSaveFolder)
+        new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramSaveFolders),
+        new ListItem(ListItem.TYPE_SHADOW_TOP),
+        new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramSaveFolderFiles, 0, R.string.XgramSaveFolderFiles),
+        new ListItem(ListItem.TYPE_SEPARATOR_FULL),
+        new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramSaveFolderMedia, 0, R.string.XgramSaveFolderMedia),
+        new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
+        new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramSaveFolderInfo),
 
         new ListItem(ListItem.TYPE_SHADOW_TOP),
         new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_dataSaver, 0, R.string.DataSaver),
@@ -653,6 +666,13 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       }
     } else if (id == R.id.btn_xgramPreferIpv6) { // XGram: toggled above (toggleResult)
       com.fahadali.xgram.XgramSettings.instance().setPreferIpv6(toggleResult);
+    } else if (id == R.id.btn_xgramSaveFolderFiles || id == R.id.btn_xgramSaveFolderMedia) {
+      final int kind = id == R.id.btn_xgramSaveFolderMedia ? com.fahadali.xgram.files.XgramSaveFolder.MEDIA : com.fahadali.xgram.files.XgramSaveFolder.FILES;
+      com.fahadali.xgram.files.XgramSaveFolder.open(this, kind, () -> {
+        if (!isDestroyed()) {
+          adapter.updateValuedSettingById(id);
+        }
+      });
     } else if (id == R.id.btn_xgramDownloadBoost) {
       com.fahadali.xgram.XgramSettings.instance().setDownloadBoost(toggleResult);
       xgramUpdateDownloadBoostInfo();

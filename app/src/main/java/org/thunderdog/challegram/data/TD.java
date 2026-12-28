@@ -4352,7 +4352,17 @@ public class TD {
       int savedCount = 0;
       int allSavedType = -1;
       List<String> savedFiles = new ArrayList<>();
+      // XGram: the folders picked in Data and storage
+      final java.util.Set<String> xgramFolders = new java.util.LinkedHashSet<>();
+      int xgramSaved = 0;
       for (DownloadedFile file : files) {
+        final String xgramFolder = xgramSaveToFolder(file);
+        if (xgramFolder != null) {
+          savedCount++;
+          xgramSaved++;
+          xgramFolders.add(xgramFolder);
+          continue;
+        }
         boolean ok = false;
         int savedType = -1;
         switch (file.getFileType().getConstructor()) {
@@ -4386,6 +4396,13 @@ public class TD {
             allSavedType = -1;
           }
         }
+      }
+      if (xgramSaved > 0) {
+        if (xgramSaved == savedCount) {
+          com.fahadali.xgram.files.XgramSaveFolder.sayDone(Strings.join(", ", xgramFolders));
+          return;
+        }
+        allSavedType = -1;
       }
       if (savedCount > 0) {
         if (allSavedType != -1) {
@@ -4594,6 +4611,32 @@ public class TD {
     return null;
   }
 
+  /** XGram: into the folder picked in Data and storage. @return its name, or null: none is picked, or it can't be reached. */
+  private static @Nullable String xgramSaveToFolder (final DownloadedFile file) {
+    final String path = file.getPath();
+    if (StringUtils.isEmpty(path)) {
+      return null;
+    }
+    switch (file.getFileType().getConstructor()) {
+      case TdApi.FileTypeAnimation.CONSTRUCTOR:
+        return com.fahadali.xgram.files.XgramSaveFolder.saveMedia(path, U.TYPE_GIF);
+      case TdApi.FileTypeVideo.CONSTRUCTOR:
+        return com.fahadali.xgram.files.XgramSaveFolder.saveMedia(path, U.TYPE_VIDEO);
+      case TdApi.FileTypePhoto.CONSTRUCTOR:
+        return com.fahadali.xgram.files.XgramSaveFolder.saveMedia(path, U.TYPE_PHOTO);
+    }
+    if (!com.fahadali.xgram.files.XgramSaveFolder.isSet(com.fahadali.xgram.files.XgramSaveFolder.FILES)) {
+      return null;
+    }
+    // The name it was sent with. The place is one where no file is: the folder's own app numbers a name that is taken
+    final TdApi.Text text = file.tdlib.clientExecuteT(new TdApi.GetSuggestedFileName(file.getFileId(), new File(AppContext.get().getCacheDir(), "xgram_save").getPath()), false);
+    String name = text != null ? text.text : null;
+    if (StringUtils.isEmpty(name) || name.contains("/") || name.contains("\\")) {
+      name = new File(path).getName();
+    }
+    return com.fahadali.xgram.files.XgramSaveFolder.save(com.fahadali.xgram.files.XgramSaveFolder.FILES, new File(path), name);
+  }
+
   private static File saveToDownloadsImpl (final DownloadedFile file) {
     final File sourceFile = new File(file.getPath());
     if (!sourceFile.exists()) {
@@ -4735,6 +4778,11 @@ public class TD {
     }
 
     Background.instance().post(() -> {
+      final String xgramFolder = xgramSaveToFolder(file);
+      if (xgramFolder != null) {
+        com.fahadali.xgram.files.XgramSaveFolder.sayDone(xgramFolder);
+        return;
+      }
       File savedFile = saveToDownloadsImpl(file);
       if (savedFile != null) {
         UI.showToast(Lang.getString(R.string.DownloadedToPath, savedFile.getPath()), Toast.LENGTH_LONG);

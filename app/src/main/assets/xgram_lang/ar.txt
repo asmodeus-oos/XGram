@@ -414,6 +414,8 @@ XgramAllMore7	العثور على أي إعداد
 XgramAllMore7Text	البحث في الإعدادات يعرفها كلها، وإعدادات Telegram X أيضًا
 XgramAllMore8	روابط إلى الإعدادات
 XgramAllMore8Text	بالضغط المطوّل على صف وإرسال رابطه. ويُفتح بنقرة
+XgramAllMore9	مجلداتك الخاصة
+XgramAllMore9Text	اختر أين تُحفظ الملفات والصور والفيديوهات
 XgramAllPlus	النجوم وPremium والأعمال
 XgramAllPlus1	النجوم والهدايا
 XgramAllPlus1Text	شراء النجوم، وعرض هداياك أو ترقيتها أو نقلها
@@ -3830,6 +3832,18 @@ XgramRowMenu	خيارات المحادثة في قائمة المحادثات
 XgramRowMenuInfo	ما تعرضه قائمة الخيارات لكل محادثة في قائمة المحادثات، وبأي ترتيب. ويمكن أيضًا الضغط المطوّل على أي خيار في القائمة نفسها لترتيبه هناك مباشرة. لا يظهر الخيار إلا للمحادثات التي ينطبق عليها.
 XgramSantaHat	قبعة سانتا
 XgramSantaHatSub	على صورتك. تحل محلها قبعة الحفلات في 1 يناير
+XgramSaveFolderChange	اختيار مجلد آخر
+XgramSaveFolderDenied	لا يستطيع XGram الحفظ في هذا المجلد. اختر مجلدًا آخر.
+XgramSaveFolderDone	حُفظ في %1$s
+XgramSaveFolderDownloads	التنزيلات والموسيقى
+XgramSaveFolderFailed	لم يعد XGram قادرًا على الحفظ في %1$s، لذلك حُفظ في المكان المعتاد
+XgramSaveFolderFiles	الملفات والموسيقى
+XgramSaveFolderGallery	المعرض
+XgramSaveFolderInfo	ما تحفظه من الدردشات يذهب إلى هذين المكانين. اضغط على أحدهما لاختيار مجلد خاص بك.
+XgramSaveFolderMedia	الصور والفيديوهات
+XgramSaveFolderToDownloads	الحفظ في التنزيلات والموسيقى مجددًا
+XgramSaveFolderToGallery	الحفظ في المعرض مجددًا
+XgramSaveFolders	الملفات المحفوظة
 XgramSaveFrame	حفظ هذه اللقطة
 XgramSaveLastSeen	إظهار آخر ظهور محليًا
 XgramSaveLastSeenSub	عندما يخفيه الآخرون
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	حاسبة|آلة حاسبة|حساب|عملية حس�
 XgramSearchKwReactions	تفاعلات|تفاعل|تفاعل سريع|رد فعل|قلب|إعجاب|لايك
 XgramSearchKwReadAloud	قراءة بصوت عال, قراءة الرسائل, استماع, سماع, صوت, نطق, تحويل النص إلى كلام, تحدث, TTS
 XgramSearchKwRtl	من اليمين إلى اليسار|اتجاه|عربي|عبري
+XgramSearchKwSaveFolder	مجلد، مكان التنزيل، حفظ في، مسار، دليل
 XgramSearchKwScreenshot	لقطة شاشة|سكرين شوت|تسجيل الشاشة|التقاط الشاشة|محتوى محمي|حفظ المقيد
 XgramSearchKwSecret	محادثات سرية|سرية|تشفير|مشفرة|طرف إلى طرف
 XgramSearchKwSecurity	أمان|حماية|قفل|رمز|كلمة المرور|بصمة|بصمة الوجه|مقاييس حيوية

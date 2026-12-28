@@ -379,6 +379,20 @@
   <string name="XgramSaveToDone">Saved %1$s</string>
   <string name="XgramSaveToCanceled">Saving canceled</string>
   <string name="XgramSaveToFailed">Couldn\'t save %1$s there. Check the connection and the free space, then try again.</string>
+  <!-- Data and storage: where Save puts things -->
+  <string name="XgramSaveFolders">Saved files</string>
+  <string name="XgramSaveFolderFiles">Files and music</string>
+  <string name="XgramSaveFolderMedia">Photos and videos</string>
+  <string name="XgramSaveFolderDownloads">Downloads and Music</string>
+  <string name="XgramSaveFolderGallery">Gallery</string>
+  <string name="XgramSaveFolderInfo">What you save from chats goes to these places. Tap one to choose a folder of your own.</string>
+  <string name="XgramSaveFolderChange">Choose another folder</string>
+  <string name="XgramSaveFolderToDownloads">Save to Downloads and Music again</string>
+  <string name="XgramSaveFolderToGallery">Save to the gallery again</string>
+  <string name="XgramSaveFolderDone">Saved to %1$s</string>
+  <string name="XgramSaveFolderFailed">XGram can\'t save to %1$s any more, so it went to the usual place</string>
+  <string name="XgramSaveFolderDenied">XGram can\'t save to this folder. Choose another one.</string>
+  <string name="XgramSearchKwSaveFolder">folder, download location, save to, path, directory</string>
   <string name="XgramSaveToGone">This file isn\'t on the phone any more. Download it again to save it.</string>
   <string name="XgramSavedToSaved">Saved to Saved Messages</string>
   <string name="XgramRepeat">Repeat</string>

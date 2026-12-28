@@ -414,6 +414,8 @@ XgramAllMore7	Tìm mọi cài đặt
 XgramAllMore7Text	Tìm kiếm trong Cài đặt biết hết, kể cả cài đặt của Telegram X
 XgramAllMore8	Liên kết đến cài đặt
 XgramAllMore8Text	Nhấn giữ một hàng rồi gửi liên kết. Chạm vào là mở
+XgramAllMore9	Thư mục của riêng bạn
+XgramAllMore9Text	Chọn nơi lưu tệp, ảnh và video
 XgramAllPlus	Sao, Premium và Business
 XgramAllPlus1	Sao và quà
 XgramAllPlus1Text	Mua Sao, và hiện, nâng cấp hoặc chuyển quà của bạn
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu của chat trong danh sách
 XgramRowMenuInfo	Menu của một chat trong danh sách chat hiện những gì và theo thứ tự nào. Bạn cũng có thể nhấn giữ bất kỳ tùy chọn nào ngay trong menu và sắp xếp tại chỗ. Mỗi tùy chọn chỉ hiện với những chat dùng được nó.
 XgramSantaHat	Mũ ông già Noel
 XgramSantaHatSub	Trên ảnh của bạn. Từ ngày 1 tháng 1 đổi thành mũ tiệc
+XgramSaveFolderChange	Chọn thư mục khác
+XgramSaveFolderDenied	XGram không thể lưu vào thư mục này. Hãy chọn thư mục khác.
+XgramSaveFolderDone	Đã lưu vào %1$s
+XgramSaveFolderDownloads	Tải xuống và Nhạc
+XgramSaveFolderFailed	XGram không thể lưu vào %1$s nữa nên đã lưu ở nơi thường dùng
+XgramSaveFolderFiles	Tệp và nhạc
+XgramSaveFolderGallery	Thư viện
+XgramSaveFolderInfo	Những gì bạn lưu từ các cuộc trò chuyện sẽ vào những nơi này. Chạm vào một nơi để chọn thư mục của bạn.
+XgramSaveFolderMedia	Ảnh và video
+XgramSaveFolderToDownloads	Lại lưu vào Tải xuống và Nhạc
+XgramSaveFolderToGallery	Lại lưu vào thư viện
+XgramSaveFolders	Tệp đã lưu
 XgramSaveFrame	Lưu khung hình này
 XgramSaveLastSeen	Lần cuối trực tuyến theo máy này
 XgramSaveLastSeenSub	Khi ai đó ẩn thông tin này
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân 
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
 XgramSearchKwReadAloud	đọc to, nghe, giọng nói, giọng đọc, chuyển văn bản sang lời nói, TTS, nói
 XgramSearchKwRtl	rtl|hướng|phải sang trái|tiếng ả rập|tiếng do thái
+XgramSearchKwSaveFolder	thư mục, vị trí tải xuống, lưu vào, đường dẫn
 XgramSearchKwScreenshot	chụp màn hình|quay màn hình|nội dung được bảo vệ|lưu nội dung bị hạn chế|screenshot
 XgramSearchKwSecret	chat bí mật|mã hóa|đầu cuối|e2e
 XgramSearchKwSecurity	bảo mật|khóa|pin|mật khẩu|vân tay|sinh trắc học|mở khóa khuôn mặt

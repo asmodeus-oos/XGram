@@ -414,6 +414,8 @@ XgramAllMore7	Löydä mikä tahansa asetus
 XgramAllMore7Text	Asetusten haku tuntee ne kaikki, myös Telegram X:n
 XgramAllMore8	Linkit asetuksiin
 XgramAllMore8Text	Pidä riviä painettuna ja lähetä sen linkki. Napautus avaa sen
+XgramAllMore9	Omat kansiosi
+XgramAllMore9Text	Valitse, minne tallennetut tiedostot, kuvat ja videot menevät
 XgramAllPlus	Tähdet, Premium ja Business
 XgramAllPlus1	Tähdet ja lahjat
 XgramAllPlus1Text	Osta tähtiä ja esittele, päivitä tai siirrä lahjojasi
@@ -3830,6 +3832,18 @@ XgramRowMenu	Keskustelun valikko listalla
 XgramRowMenuInfo	Mitä keskustelun valikko näyttää keskustelulistalla ja missä järjestyksessä. Voit myös pitää valikon kohtaa painettuna itse valikossa ja järjestää sen siinä. Kohta näkyy vain niissä keskusteluissa, joihin se soveltuu.
 XgramSantaHat	Tonttulakki
 XgramSantaHatSub	Kuvassasi. Juhlahattu korvaa sen 1. tammikuuta
+XgramSaveFolderChange	Valitse toinen kansio
+XgramSaveFolderDenied	XGram ei voi tallentaa tähän kansioon. Valitse toinen.
+XgramSaveFolderDone	Tallennettu kansioon %1$s
+XgramSaveFolderDownloads	Lataukset ja Musiikki
+XgramSaveFolderFailed	XGram ei voi enää tallentaa kansioon %1$s, joten tiedosto meni tavalliseen paikkaan
+XgramSaveFolderFiles	Tiedostot ja musiikki
+XgramSaveFolderGallery	Galleria
+XgramSaveFolderInfo	Chateista tallentamasi asiat menevät näihin paikkoihin. Napauta ja valitse oma kansio.
+XgramSaveFolderMedia	Kuvat ja videot
+XgramSaveFolderToDownloads	Tallenna taas Latauksiin ja Musiikkiin
+XgramSaveFolderToGallery	Tallenna taas galleriaan
+XgramSaveFolders	Tallennetut tiedostot
 XgramSaveFrame	Tallenna tämä ruutu
 XgramSaveLastSeen	Paikallinen viimeksi paikalla
 XgramSaveLastSeenSub	Kun joku piilottaa sen
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksikö
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
 XgramSearchKwReadAloud	lue ääneen, kuuntele, ääni, tekstistä puheeksi, puhesynteesi, TTS, puhe
 XgramSearchKwRtl	rtl|suunta|arabia|heprea|oikealta vasemmalle
+XgramSearchKwSaveFolder	kansio, latauspaikka, tallenna kansioon, polku, hakemisto
 XgramSearchKwScreenshot	kuvakaappaus|näytön tallennus|näyttökuva|suojattu sisältö|tallennus estetty
 XgramSearchKwSecret	salaiset keskustelut|salattu|päästä päähän|salaus|e2e
 XgramSearchKwSecurity	turvallisuus|lukitus|pin|salasana|sormenjälki|biometrinen|kasvojentunnistus

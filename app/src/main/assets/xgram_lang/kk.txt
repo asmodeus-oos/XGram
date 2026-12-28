@@ -414,6 +414,8 @@ XgramAllMore7	Кез келген параметрді табу
 XgramAllMore7Text	Параметрлердегі іздеу бәрін біледі, Telegram X-тікін де
 XgramAllMore8	Параметрлерге сілтемелер
 XgramAllMore8Text	Жолды басып тұрып, сілтемесін жіберіңіз. Түрткенде сол параметр ашылады
+XgramAllMore9	Өз қалталарыңыз
+XgramAllMore9Text	Сақталған файлдар, фото мен бейне қайда түсетінін таңдаңыз
 XgramAllPlus	Stars, Premium және Business
 XgramAllPlus1	Жұлдыздар мен сыйлықтар
 XgramAllPlus1Text	Жұлдыз сатып алыңыз, сыйлықтарыңызды көрсетіңіз, жақсартыңыз не басқаға беріңіз
@@ -3830,6 +3832,18 @@ XgramRowMenu	Тізімдегі чаттың мәзірі
 XgramRowMenuInfo	Чаттар тізіміндегі чат мәзірінде не көрінетіні және қандай ретпен тұратыны. Мәзірдің өзінде де кез келген опцияны басып тұрып, сол жерде реттеуге болады. Опция тек өзіне сай чаттарда көрінеді.
 XgramSantaHat	Аяз ата қалпағы
 XgramSantaHatSub	Фотоңызда. 1 қаңтарда орнына мерекелік қалпақ шығады
+XgramSaveFolderChange	Басқа қалтаны таңдау
+XgramSaveFolderDenied	XGram бұл қалтаға сақтай алмайды. Басқасын таңдаңыз.
+XgramSaveFolderDone	%1$s ішіне сақталды
+XgramSaveFolderDownloads	Жүктеулер мен Музыка
+XgramSaveFolderFailed	XGram енді %1$s ішіне сақтай алмайды, сондықтан файл әдеттегі жерге түсті
+XgramSaveFolderFiles	Файлдар мен музыка
+XgramSaveFolderGallery	Галерея
+XgramSaveFolderInfo	Чаттардан сақтағаныңыз осы жерлерге түседі. Өз қалтаңызды таңдау үшін біреуін түртіңіз.
+XgramSaveFolderMedia	Фото мен бейне
+XgramSaveFolderToDownloads	Қайтадан Жүктеулер мен Музыкаға сақтау
+XgramSaveFolderToGallery	Қайтадан галереяға сақтау
+XgramSaveFolders	Сақталған файлдар
 XgramSaveFrame	Осы кадрды сақтау
 XgramSaveLastSeen	Соңғы болған уақытын өзімде сақтау
 XgramSaveLastSeenSub	Адам оны жасырғанда
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	калькулятор|математика|есепт
 XgramSearchKwReactions	реакциялар|жылдам реакция|жүрек|лайк|ұнату
 XgramSearchKwReadAloud	дауыстап оқу, оқып беру, тыңдау, дауыс, мәтінді дыбыстау, сөйлеу, TTS, озвучка, читать вслух
 XgramSearchKwRtl	rtl|бағыт|арабша|иврит
+XgramSearchKwSaveFolder	қалта, жүктеу орны, сақтау орны, жол, каталог
 XgramSearchKwScreenshot	скриншот|экранды жазу|экранды түсіру|қорғалған мазмұн|шектелгенді сақтау
 XgramSearchKwSecret	құпия чаттар|шифрланған|өтпелі шифрлау|e2e
 XgramSearchKwSecurity	қауіпсіздік|құлып|pin|құпия сөз|саусақ ізі|биометрика|бетпен ашу|безопасность

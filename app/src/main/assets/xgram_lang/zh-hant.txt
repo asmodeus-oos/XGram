@@ -414,6 +414,8 @@ XgramAllMore7	找到任何設定
 XgramAllMore7Text	設定中的搜尋涵蓋所有項目，包括 Telegram X 的設定
 XgramAllMore8	設定的連結
 XgramAllMore8Text	長按任一列並傳送它的連結，點一下即可開啟
+XgramAllMore9	你自己的資料夾
+XgramAllMore9Text	選擇儲存的檔案、相片和影片放在哪裡
 XgramAllPlus	星星、Premium 與 Business
 XgramAllPlus1	星星與禮物
 XgramAllPlus1Text	購買星星，展示、升級或轉送您的禮物
@@ -3830,6 +3832,18 @@ XgramRowMenu	列表中的對話選單
 XgramRowMenuInfo	對話列表中的對話選單要顯示哪些選項，以及順序。也可以在選單中長按任一選項，直接在那裡調整。選項只在適用的對話中顯示。
 XgramSantaHat	聖誕帽
 XgramSantaHatSub	戴在您的大頭貼上。1 月 1 日換成派對帽
+XgramSaveFolderChange	選擇其他資料夾
+XgramSaveFolderDenied	XGram 無法儲存到此資料夾。請選擇其他資料夾。
+XgramSaveFolderDone	已儲存到 %1$s
+XgramSaveFolderDownloads	下載和音樂
+XgramSaveFolderFailed	XGram 無法再儲存到 %1$s，因此存到了預設位置
+XgramSaveFolderFiles	檔案和音樂
+XgramSaveFolderGallery	相簿
+XgramSaveFolderInfo	你從聊天中儲存的內容會放到這些位置。點一下其中一個即可選擇自己的資料夾。
+XgramSaveFolderMedia	相片和影片
+XgramSaveFolderToDownloads	重新儲存到下載和音樂
+XgramSaveFolderToGallery	重新儲存到相簿
+XgramSaveFolders	儲存的檔案
 XgramSaveFrame	儲存這個畫面
 XgramSaveLastSeen	顯示本機記錄的上次上線
 XgramSaveLastSeenSub	對方隱藏時
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|�
 XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
 XgramSearchKwReadAloud	朗讀, 唸出來, 聽, 語音, 文字轉語音, TTS, 說話
 XgramSearchKwRtl	rtl|方向|由右至左|阿拉伯文|希伯來文
+XgramSearchKwSaveFolder	資料夾, 下載位置, 儲存到, 路徑, 目錄
 XgramSearchKwScreenshot	螢幕截圖|截圖|螢幕錄影|螢幕擷取|受保護的內容|限制儲存
 XgramSearchKwSecret	私密對話|私密聊天|加密|端對端|e2e
 XgramSearchKwSecurity	安全|安全性|鎖定|pin|密碼|指紋|生物辨識|臉部解鎖

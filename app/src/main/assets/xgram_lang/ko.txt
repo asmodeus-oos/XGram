@@ -414,6 +414,8 @@ XgramAllMore7	모든 설정 찾기
 XgramAllMore7Text	설정의 검색은 Telegram X의 설정까지 모두 찾아 줍니다
 XgramAllMore8	설정 링크
 XgramAllMore8Text	설정을 길게 누르고 링크를 보내세요. 링크를 누르면 바로 열립니다
+XgramAllMore9	나만의 폴더
+XgramAllMore9Text	저장한 파일, 사진, 동영상의 위치를 선택하세요
 XgramAllPlus	스타, Premium 및 Business
 XgramAllPlus1	스타와 선물
 XgramAllPlus1Text	스타를 구매하고, 선물을 표시하거나 업그레이드하거나 양도하세요
@@ -3830,6 +3832,18 @@ XgramRowMenu	목록의 대화방 메뉴
 XgramRowMenuInfo	대화방 목록에서 대화방 메뉴에 표시할 옵션과 순서입니다. 메뉴를 열고 옵션을 길게 누르면 그 자리에서 정리할 수도 있습니다. 옵션은 해당하는 대화방에서만 표시됩니다.
 XgramSantaHat	산타 모자
 XgramSantaHatSub	내 사진에 표시됩니다. 1월 1일부터는 파티 모자로 바뀝니다
+XgramSaveFolderChange	다른 폴더 선택
+XgramSaveFolderDenied	XGram이 이 폴더에 저장할 수 없습니다. 다른 폴더를 선택하세요.
+XgramSaveFolderDone	%1$s에 저장됨
+XgramSaveFolderDownloads	다운로드 및 음악
+XgramSaveFolderFailed	XGram이 더 이상 %1$s에 저장할 수 없어 기본 위치에 저장했습니다
+XgramSaveFolderFiles	파일 및 음악
+XgramSaveFolderGallery	갤러리
+XgramSaveFolderInfo	채팅에서 저장한 항목은 이곳에 저장됩니다. 탭하여 원하는 폴더를 선택하세요.
+XgramSaveFolderMedia	사진 및 동영상
+XgramSaveFolderToDownloads	다시 다운로드 및 음악에 저장
+XgramSaveFolderToGallery	다시 갤러리에 저장
+XgramSaveFolders	저장된 파일
 XgramSaveFrame	이 장면 저장
 XgramSaveLastSeen	이 기기에서 확인한 접속 시간 표시
 XgramSaveLastSeenSub	상대방이 접속 시간을 숨겼을 때
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	계산기|계산|수학|더하기|변환|단위 변환
 XgramSearchKwReactions	반응|공감|빠른 반응|하트|좋아요
 XgramSearchKwReadAloud	소리 내어 읽기, 읽어주기, 낭독, 듣기, 음성, 텍스트 음성 변환, TTS, 말하기
 XgramSearchKwRtl	rtl|방향|오른쪽에서 왼쪽|아랍어|히브리어
+XgramSearchKwSaveFolder	폴더, 다운로드 위치, 저장 위치, 경로, 디렉터리
 XgramSearchKwScreenshot	스크린샷|화면 녹화|화면 캡처|캡처|보호된 콘텐츠|저장 제한
 XgramSearchKwSecret	비밀 대화방|비밀 대화|비밀 채팅|암호화|종단 간 암호화|e2e
 XgramSearchKwSecurity	보안|잠금|pin|비밀번호|지문|생체 인식|얼굴 인식

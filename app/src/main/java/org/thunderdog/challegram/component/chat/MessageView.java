@@ -1146,7 +1146,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
             if (msg.canBeSaved()) {
               ids.append(R.id.btn_saveFile);
               if (allMessages.length == 1) {
-                strings.append(R.string.SaveToGallery);
+                strings.append(com.fahadali.xgram.files.XgramSaveFolder.menu(com.fahadali.xgram.files.XgramSaveFolder.MEDIA, R.string.SaveToGallery)); // XGram: its own folder
               } else {
                 strings.append(Lang.plural(R.string.SaveXToGallery, downloadedFiles.size()));
               }
@@ -1158,7 +1158,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
             if (msg.canBeSaved()) {
               ids.append(R.id.btn_saveFile);
               if (allMessages.length == 1) {
-                strings.append(R.string.SaveToMusic);
+                strings.append(com.fahadali.xgram.files.XgramSaveFolder.menu(com.fahadali.xgram.files.XgramSaveFolder.FILES, R.string.SaveToMusic)); // XGram: its own folder
               } else {
                 strings.append(Lang.plural(R.string.SaveXToMusic, downloadedFiles.size()));
               }
@@ -1185,7 +1185,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
             if (msg.canBeSaved()) {
               ids.append(R.id.btn_saveFile);
               if (allMessages.length == 1) {
-                strings.append(R.string.SaveToDownloads);
+                strings.append(com.fahadali.xgram.files.XgramSaveFolder.menu(com.fahadali.xgram.files.XgramSaveFolder.FILES, R.string.SaveToDownloads)); // XGram: its own folder
               } else {
                 strings.append(Lang.plural(R.string.SaveXToDownloads, downloadedFiles.size()));
               }

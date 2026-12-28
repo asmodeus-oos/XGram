@@ -414,6 +414,8 @@ XgramAllMore7	Troba qualsevol opció
 XgramAllMore7Text	La cerca de Configuració les coneix totes, també les de Telegram X
 XgramAllMore8	Enllaços a les opcions
 XgramAllMore8Text	Mantén premuda una fila i envia'n l'enllaç. Amb un toc s'obre
+XgramAllMore9	Les teves carpetes
+XgramAllMore9Text	Tria on van els fitxers, les fotos i els vídeos desats
 XgramAllPlus	Estrelles, Premium i Business
 XgramAllPlus1	Estrelles i regals
 XgramAllPlus1Text	Compra Estrelles, i mostra, millora o cedeix els teus regals
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menú d'un xat a la llista
 XgramRowMenuInfo	Què mostra el menú d'un xat a la llista de xats, i en quin ordre. També pots mantenir premuda qualsevol opció al mateix menú i ordenar-lo allà mateix. Una opció només es mostra als xats on té sentit.
 XgramSantaHat	Barret de Pare Noel
 XgramSantaHatSub	A la teva foto. L'1 de gener el substitueix un barret de festa
+XgramSaveFolderChange	Tria una altra carpeta
+XgramSaveFolderDenied	XGram no pot desar en aquesta carpeta. Tria'n una altra.
+XgramSaveFolderDone	S'ha desat a %1$s
+XgramSaveFolderDownloads	Baixades i Música
+XgramSaveFolderFailed	XGram ja no pot desar a %1$s, per això ha anat al lloc habitual
+XgramSaveFolderFiles	Fitxers i música
+XgramSaveFolderGallery	Galeria
+XgramSaveFolderInfo	El que deses dels xats va a aquests llocs. Toca'n un per triar una carpeta teva.
+XgramSaveFolderMedia	Fotos i vídeos
+XgramSaveFolderToDownloads	Torna a desar a Baixades i Música
+XgramSaveFolderToGallery	Torna a desar a la galeria
+XgramSaveFolders	Fitxers desats
 XgramSaveFrame	Desa aquest fotograma
 XgramSaveLastSeen	Mostra l'última connexió local
 XgramSaveLastSeenSub	Quan algú l'oculta
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conv
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
 XgramSearchKwReadAloud	llegir en veu alta, escoltar, veu, síntesi de veu, text a veu, TTS, parlar
 XgramSearchKwRtl	rtl|direcció|àrab|hebreu|dreta a esquerra
+XgramSearchKwSaveFolder	carpeta, ubicació de baixada, desar a, camí, directori
 XgramSearchKwScreenshot	captura de pantalla|gravació de pantalla|captura|contingut protegit|desa contingut restringit
 XgramSearchKwSecret	xats secrets|xifrat|d'extrem a extrem|e2e
 XgramSearchKwSecurity	seguretat|bloqueig|pin|contrasenya|empremta|biometria|desbloqueig facial

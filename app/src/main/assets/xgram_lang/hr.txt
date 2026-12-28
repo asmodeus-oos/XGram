@@ -414,6 +414,8 @@ XgramAllMore7	Pronađite bilo koju postavku
 XgramAllMore7Text	Pretraživanje u Postavkama zna ih sve, i one iz Telegrama X
 XgramAllMore8	Poveznice na postavke
 XgramAllMore8Text	Dugo pritisnite redak i pošaljite njegovu poveznicu. Dodir je otvara
+XgramAllMore9	Vaše vlastite mape
+XgramAllMore9Text	Odaberite kamo idu spremljene datoteke, fotografije i videozapisi
 XgramAllPlus	Zvjezdice, Premium i Business
 XgramAllPlus1	Zvjezdice i pokloni
 XgramAllPlus1Text	Kupite Zvjezdice te prikažite, nadogradite ili prenesite svoje poklone
@@ -3830,6 +3832,18 @@ XgramRowMenu	Izbornik razgovora na popisu
 XgramRowMenuInfo	Što prikazuje izbornik razgovora na popisu razgovora i kojim redoslijedom. Možete i u samom izborniku dugo pritisnuti bilo koju opciju i odmah je rasporediti. Opcija se prikazuje samo za razgovore na koje se odnosi.
 XgramSantaHat	Božićna kapa
 XgramSantaHatSub	Na vašoj fotografiji. Od 1. siječnja mijenja je zabavna kapa
+XgramSaveFolderChange	Odaberi drugu mapu
+XgramSaveFolderDenied	XGram ne može spremati u ovu mapu. Odaberite drugu.
+XgramSaveFolderDone	Spremljeno u %1$s
+XgramSaveFolderDownloads	Preuzimanja i Glazba
+XgramSaveFolderFailed	XGram više ne može spremati u %1$s, pa je datoteka na uobičajenom mjestu
+XgramSaveFolderFiles	Datoteke i glazba
+XgramSaveFolderGallery	Galerija
+XgramSaveFolderInfo	Ono što spremite iz razgovora ide na ova mjesta. Dodirnite jedno za odabir vlastite mape.
+XgramSaveFolderMedia	Fotografije i videozapisi
+XgramSaveFolderToDownloads	Ponovno spremaj u Preuzimanja i Glazbu
+XgramSaveFolderToGallery	Ponovno spremaj u galeriju
+XgramSaveFolders	Spremljene datoteke
 XgramSaveFrame	Spremi ovu sličicu
 XgramSaveLastSeen	Prikaži lokalno „zadnji put na mreži”
 XgramSaveLastSeenSub	Kad to netko skriva
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulator|matematika|račun|pretvori|pretvarač|jedin
 XgramSearchKwReactions	reakcije|brza reakcija|srce|sviđa mi se
 XgramSearchKwReadAloud	čitaj naglas, pročitaj, slušaj, glas, tekst u govor, TTS, govor
 XgramSearchKwRtl	rtl|smjer|arapski|hebrejski
+XgramSearchKwSaveFolder	mapa, mjesto preuzimanja, spremi u, putanja, direktorij
 XgramSearchKwScreenshot	snimka zaslona|snimanje zaslona|screenshot|zaštićeni sadržaj|ograničeno spremanje
 XgramSearchKwSecret	tajni razgovori|šifrirano|potpuno šifriranje|e2e
 XgramSearchKwSecurity	sigurnost|zaključavanje|pin|lozinka|otisak prsta|biometrija|otključavanje licem

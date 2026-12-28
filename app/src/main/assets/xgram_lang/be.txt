@@ -414,6 +414,8 @@ XgramAllMore7	Любая налада знойдзецца
 XgramAllMore7Text	Пошук у наладах ведае іх усе, і ад Telegram X таксама
 XgramAllMore8	Спасылкі на налады
 XgramAllMore8Text	Утрымлівайце радок і адпраўце спасылку. Націсканне адкрывае яго
+XgramAllMore9	Вашы ўласныя папкі
+XgramAllMore9Text	Выберыце, куды захоўваюцца файлы, фота і відэа
 XgramAllPlus	Зоркі, Premium і бізнес
 XgramAllPlus1	Зоркі і падарункі
 XgramAllPlus1Text	Купляйце зоркі, паказвайце, паляпшайце і перадавайце падарункі
@@ -3830,6 +3832,18 @@ XgramRowMenu	Меню чата ў спісе
 XgramRowMenuInfo	Што і ў якім парадку паказвае меню чата ў спісе чатаў. Можна таксама ўтрымліваць любы пункт у самім меню і наладзіць усё проста там. Пункт паказваецца толькі для тых чатаў, якім ён падыходзіць.
 XgramSantaHat	Каўпак Санты
 XgramSantaHatSub	На вашым фота. З 1 студзеня яго замяняе святочны каўпак
+XgramSaveFolderChange	Выбраць іншую папку
+XgramSaveFolderDenied	XGram не можа захоўваць у гэтую папку. Выберыце іншую.
+XgramSaveFolderDone	Захавана ў %1$s
+XgramSaveFolderDownloads	Спампоўкі і Музыка
+XgramSaveFolderFailed	XGram больш не можа захоўваць у %1$s, таму файл трапіў у звычайнае месца
+XgramSaveFolderFiles	Файлы і музыка
+XgramSaveFolderGallery	Галерэя
+XgramSaveFolderInfo	Тое, што вы захоўваеце з чатаў, трапляе ў гэтыя месцы. Націсніце на адно з іх, каб выбраць сваю папку.
+XgramSaveFolderMedia	Фота і відэа
+XgramSaveFolderToDownloads	Зноў захоўваць у Спампоўкі і Музыку
+XgramSaveFolderToGallery	Зноў захоўваць у галерэю
+XgramSaveFolders	Захаваныя файлы
 XgramSaveFrame	Захаваць гэты кадр
 XgramSaveLastSeen	Лакальны час наведвання
 XgramSaveLastSeenSub	Калі чалавек яго хавае
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	калькулятар|матэматыка|выліч
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
 XgramSearchKwReadAloud	чытаць услых, прачытаць, агучыць, слухаць, голас, сінтэз маўлення, TTS, гаварыць
 XgramSearchKwRtl	rtl|напрамак|справа налева|арабская|іўрыт
+XgramSearchKwSaveFolder	папка, месца спампоўкі, захаваць у, шлях, каталог
 XgramSearchKwScreenshot	здымак экрана|скрыншот|запіс экрана|абароненае змесціва|забарона захавання
 XgramSearchKwSecret	сакрэтныя чаты|шыфраванне|скразное|e2e
 XgramSearchKwSecurity	бяспека|блакіроўка|пін|пароль|адбітак пальца|біяметрыя|распазнаванне твару

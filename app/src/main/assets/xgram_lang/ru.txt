@@ -414,6 +414,8 @@ XgramAllMore7	Найти любую настройку
 XgramAllMore7Text	Поиск в настройках знает их все, и настройки Telegram X тоже
 XgramAllMore8	Ссылки на настройки
 XgramAllMore8Text	Удерживайте строку и отправьте ссылку на неё. По нажатию она откроется
+XgramAllMore9	Ваши собственные папки
+XgramAllMore9Text	Выберите, куда попадают сохранённые файлы, фото и видео
 XgramAllPlus	Звёзды, Premium и бизнес
 XgramAllPlus1	Звёзды и подарки
 XgramAllPlus1Text	Покупайте звёзды, показывайте, улучшайте и передавайте подарки
@@ -3830,6 +3832,18 @@ XgramRowMenu	Меню чата в списке
 XgramRowMenuInfo	Что показывает меню чата в списке чатов и в каком порядке. Можно также удерживать любой пункт в самом меню и настроить всё там. Пункт виден только у тех чатов, к которым он применим.
 XgramSantaHat	Шапка Санты
 XgramSantaHatSub	На вашем фото. 1 января её сменит праздничный колпак
+XgramSaveFolderChange	Выбрать другую папку
+XgramSaveFolderDenied	XGram не может сохранять в эту папку. Выберите другую.
+XgramSaveFolderDone	Сохранено в %1$s
+XgramSaveFolderDownloads	Загрузки и Музыка
+XgramSaveFolderFailed	XGram больше не может сохранять в %1$s, поэтому файл попал в обычное место
+XgramSaveFolderFiles	Файлы и музыка
+XgramSaveFolderGallery	Галерея
+XgramSaveFolderInfo	То, что вы сохраняете из чатов, попадает сюда. Нажмите на одно из мест, чтобы выбрать свою папку.
+XgramSaveFolderMedia	Фото и видео
+XgramSaveFolderToDownloads	Снова сохранять в Загрузки и Музыку
+XgramSaveFolderToGallery	Снова сохранять в галерею
+XgramSaveFolders	Сохранённые файлы
 XgramSaveFrame	Сохранить этот кадр
 XgramSaveLastSeen	Локальное время захода
 XgramSaveLastSeenSub	Если человек его скрывает
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	калькулятор|математика|сумма
 XgramSearchKwReactions	реакции|быстрая реакция|сердечко|лайк
 XgramSearchKwReadAloud	читать вслух, прочитать, озвучить, слушать, голос, синтез речи, TTS, говорить
 XgramSearchKwRtl	справа налево|направление|арабский|иврит
+XgramSearchKwSaveFolder	папка, место загрузки, сохранить в, путь, каталог
 XgramSearchKwScreenshot	скриншот|снимок экрана|запись экрана|защищённый контент|запрет копирования
 XgramSearchKwSecret	секретные чаты|шифрование|сквозное шифрование
 XgramSearchKwSecurity	безопасность|блокировка|пин|пароль|отпечаток|биометрия|разблокировка по лицу

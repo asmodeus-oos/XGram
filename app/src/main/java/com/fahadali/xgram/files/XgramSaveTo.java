@@ -99,7 +99,7 @@ public final class XgramSaveTo {
   }
 
   /** The type Android has for the name's extension: with any other one, the picker adds a second extension to the name. */
-  private static String typeOf (@NonNull String name) {
+  static String typeOf (@NonNull String name) {
     final int dot = name.lastIndexOf('.');
     final String type = dot != -1 ? MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substring(dot + 1).toLowerCase(Locale.ROOT)) : null;
     return StringUtils.isEmpty(type) ? ANY_TYPE : type;

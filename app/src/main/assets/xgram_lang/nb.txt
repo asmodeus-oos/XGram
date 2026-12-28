@@ -414,6 +414,8 @@ XgramAllMore7	Finn alle innstillinger
 XgramAllMore7Text	Søket i Innstillinger kjenner alle, også dem fra Telegram X
 XgramAllMore8	Lenker til innstillinger
 XgramAllMore8Text	Hold inne en rad og send lenken. Ett trykk åpner den
+XgramAllMore9	Dine egne mapper
+XgramAllMore9Text	Velg hvor lagrede filer, bilder og videoer havner
 XgramAllPlus	Stjerner, Premium og Business
 XgramAllPlus1	Stjerner og gaver
 XgramAllPlus1Text	Kjøp stjerner, og vis, oppgrader eller gi videre gavene dine
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menyen til en chat i listen
 XgramRowMenuInfo	Hva menyen til en chat i chatlisten viser, og i hvilken rekkefølge. Du kan også holde inne et valg i selve menyen og ordne den der. Et valg vises bare for chattene det gjelder.
 XgramSantaHat	Nisselue
 XgramSantaHatSub	På bildet ditt. En festhatt tar over 1. januar
+XgramSaveFolderChange	Velg en annen mappe
+XgramSaveFolderDenied	XGram kan ikke lagre i denne mappen. Velg en annen.
+XgramSaveFolderDone	Lagret i %1$s
+XgramSaveFolderDownloads	Nedlastinger og Musikk
+XgramSaveFolderFailed	XGram kan ikke lenger lagre i %1$s, så det havnet på det vanlige stedet
+XgramSaveFolderFiles	Filer og musikk
+XgramSaveFolderGallery	Galleri
+XgramSaveFolderInfo	Det du lagrer fra chatter, havner her. Trykk på et av stedene for å velge din egen mappe.
+XgramSaveFolderMedia	Bilder og videoer
+XgramSaveFolderToDownloads	Lagre i Nedlastinger og Musikk igjen
+XgramSaveFolderToGallery	Lagre i galleriet igjen
+XgramSaveFolders	Lagrede filer
 XgramSaveFrame	Lagre dette bildet
 XgramSaveLastSeen	Vis lokalt sist sett
 XgramSaveLastSeenSub	Når noen skjuler det
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|
 XgramSearchKwReactions	reaksjoner|hurtigreaksjon|hjerte|lik
 XgramSearchKwReadAloud	les høyt, les opp, opplesing, lytt, stemme, tekst til tale, TTS, snakk
 XgramSearchKwRtl	rtl|retning|høyre til venstre|arabisk|hebraisk
+XgramSearchKwSaveFolder	mappe, nedlastingssted, lagre i, bane, katalog
 XgramSearchKwScreenshot	skjermbilde|skjermopptak|beskyttet innhold|begrenset lagring
 XgramSearchKwSecret	hemmelige chatter|kryptert|ende-til-ende|e2e
 XgramSearchKwSecurity	sikkerhet|lås|pin|passord|fingeravtrykk|biometri|ansiktslås

@@ -135,6 +135,8 @@
   <item type="id" name="btn_xgramHidePhone" />
   <item type="id" name="btn_xgramHistoryRetention" />
   <item type="id" name="btn_xgramPreferIpv6" />
+  <item type="id" name="btn_xgramSaveFolderFiles" />
+  <item type="id" name="btn_xgramSaveFolderMedia" />
   <item type="id" name="btn_xgramDownloadBoost" />
   <item type="id" name="btn_xgramDownloadBoostLevel" />
   <item type="id" name="btn_xgramDownloadBoostInfo" />

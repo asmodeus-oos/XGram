@@ -414,6 +414,8 @@ XgramAllMore7	எந்த அமைப்பையும் தேடுங்�
 XgramAllMore7Text	அமைப்புகளில் உள்ள தேடல் எல்லாவற்றையும் அறியும், Telegram X-இன் அமைப்புகளையும்
 XgramAllMore8	அமைப்புகளுக்கான லிங்க்குகள்
 XgramAllMore8Text	ஒரு வரிசையை அழுத்திப் பிடித்து அதன் லிங்க்கை அனுப்புங்கள். தட்டினால் அது திறக்கும்
+XgramAllMore9	உங்கள் சொந்தக் கோப்புறைகள்
+XgramAllMore9Text	சேமித்த கோப்புகள், படங்கள், வீடியோக்கள் எங்கு செல்ல வேண்டும் எனத் தேர்ந்தெடுக்கவும்
 XgramAllPlus	ஸ்டார்கள், Premium, Business
 XgramAllPlus1	ஸ்டார்களும் பரிசுகளும்
 XgramAllPlus1Text	ஸ்டார்கள் வாங்குங்கள்; உங்கள் பரிசுகளைக் காட்டுங்கள், மேம்படுத்துங்கள் அல்லது மாற்றிக்கொடுங்கள்
@@ -3830,6 +3832,18 @@ XgramRowMenu	பட்டியலில் உள்ள அரட்டைய�
 XgramRowMenuInfo	அரட்டைப் பட்டியலில் ஓர் அரட்டையின் மெனு எதைக் காட்ட வேண்டும், எந்த வரிசையில். மெனுவிலேயே எந்த விருப்பத்தையும் அழுத்திப் பிடித்து அங்கேயே வரிசைப்படுத்தலாம். ஒரு விருப்பம் அது பொருந்தும் அரட்டைகளில் மட்டுமே தெரியும்.
 XgramSantaHat	சான்டா தொப்பி
 XgramSantaHatSub	உங்கள் ஃபோட்டோவின் மேல். ஜனவரி 1 முதல் பார்ட்டி தொப்பி வரும்
+XgramSaveFolderChange	வேறு கோப்புறையைத் தேர்ந்தெடு
+XgramSaveFolderDenied	XGram இந்தக் கோப்புறையில் சேமிக்க முடியாது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.
+XgramSaveFolderDone	%1$s இல் சேமிக்கப்பட்டது
+XgramSaveFolderDownloads	பதிவிறக்கங்களும் இசையும்
+XgramSaveFolderFailed	XGram இனி %1$s இல் சேமிக்க முடியாது, எனவே வழக்கமான இடத்தில் சேமிக்கப்பட்டது
+XgramSaveFolderFiles	கோப்புகளும் இசையும்
+XgramSaveFolderGallery	கேலரி
+XgramSaveFolderInfo	அரட்டைகளிலிருந்து நீங்கள் சேமிப்பவை இந்த இடங்களுக்குச் செல்லும். உங்கள் சொந்தக் கோப்புறையைத் தேர்ந்தெடுக்க ஒன்றைத் தட்டவும்.
+XgramSaveFolderMedia	படங்களும் வீடியோக்களும்
+XgramSaveFolderToDownloads	மீண்டும் பதிவிறக்கங்கள், இசையில் சேமி
+XgramSaveFolderToGallery	மீண்டும் கேலரியில் சேமி
+XgramSaveFolders	சேமித்த கோப்புகள்
 XgramSaveFrame	இந்த ஃப்ரேமைச் சேமி
 XgramSaveLastSeen	XGram பார்த்த கடைசி ஆன்லைன் நேரம்
 XgramSaveLastSeenSub	ஒருவர் அதை மறைத்திருக்கும்போது
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	கால்குலேட்டர்|கணக்�
 XgramSearchKwReactions	ரியாக்ஷன்கள்|விரைவு ரியாக்ஷன்|இதயம்|லைக்|reaction|like
 XgramSearchKwReadAloud	வாசித்துக் காட்டு, சத்தமாகப் படி, கேட்க, குரல், பேச்சு, read aloud, listen, text to speech, TTS
 XgramSearchKwRtl	வலமிருந்து இடம்|திசை|அரபு|ஹீப்ரு|rtl
+XgramSearchKwSaveFolder	கோப்புறை, பதிவிறக்க இடம், சேமிக்கும் இடம், பாதை, அடைவு
 XgramSearchKwScreenshot	ஸ்கிரீன்ஷாட்|ஸ்கிரீன் ரெக்கார்டிங்|பாதுகாக்கப்பட்ட உள்ளடக்கம்|screenshot|screen recording|protected content
 XgramSearchKwSecret	ரகசிய அரட்டைகள்|ரகசியம்|என்கிரிப்ஷன்|secret|encrypted|e2e
 XgramSearchKwSecurity	பாதுகாப்பு|லாக்|பூட்டு|பின்|பாஸ்வேர்டு|கைரேகை|பயோமெட்ரிக்|முகம்|security|lock|password|fingerprint

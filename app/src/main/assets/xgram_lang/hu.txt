@@ -414,6 +414,8 @@ XgramAllMore7	Bármelyik beállítás megtalálható
 XgramAllMore7Text	A Beállítások keresője mindet ismeri, a Telegram X-éit is
 XgramAllMore8	Linkek a beállításokhoz
 XgramAllMore8Text	Tarts nyomva egy sort, és küldd el a linkjét. Egy koppintás megnyitja
+XgramAllMore9	Saját mappáid
+XgramAllMore9Text	Válaszd ki, hová kerüljenek a mentett fájlok, fotók és videók
 XgramAllPlus	Csillagok, Premium és Business
 XgramAllPlus1	Csillagok és ajándékok
 XgramAllPlus1Text	Vegyél csillagokat, és mutasd meg, fejleszd vagy add tovább az ajándékaidat
@@ -3830,6 +3832,18 @@ XgramRowMenu	A lista csevegéseinek menüje
 XgramRowMenuInfo	Mi látszik a csevegéslista egy csevegésének menüjében, és milyen sorrendben. Magában a menüben is nyomva tarthatsz bármelyik lehetőséget, és ott helyben rendezheted. Egy lehetőség csak azoknál a csevegéseknél látszik, amelyekre érvényes.
 XgramSantaHat	Mikulássapka
 XgramSantaHatSub	A profilképeden. Január 1-jén partisapka váltja fel
+XgramSaveFolderChange	Másik mappa választása
+XgramSaveFolderDenied	Az XGram nem tud ebbe a mappába menteni. Válassz másikat.
+XgramSaveFolderDone	Mentve ide: %1$s
+XgramSaveFolderDownloads	Letöltések és Zene
+XgramSaveFolderFailed	Az XGram már nem tud ide menteni: %1$s, ezért a szokásos helyre került
+XgramSaveFolderFiles	Fájlok és zene
+XgramSaveFolderGallery	Galéria
+XgramSaveFolderInfo	Amit a csevegésekből mentesz, ide kerül. Koppints az egyikre, ha saját mappát választanál.
+XgramSaveFolderMedia	Fotók és videók
+XgramSaveFolderToDownloads	Mentés újra a Letöltésekbe és a Zenébe
+XgramSaveFolderToGallery	Mentés újra a galériába
+XgramSaveFolders	Mentett fájlok
 XgramSaveFrame	Képkocka mentése
 XgramSaveLastSeen	Helyi „utoljára online” idő
 XgramSaveLastSeenSub	Ha valaki elrejti
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltá
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
 XgramSearchKwReadAloud	felolvasás, hangosan, meghallgatás, hang, szövegfelolvasó, beszéd, TTS
 XgramSearchKwRtl	rtl|irány|jobbról balra|arab|héber
+XgramSearchKwSaveFolder	mappa, letöltés helye, mentés ide, útvonal, könyvtár
 XgramSearchKwScreenshot	képernyőkép|képernyőfelvétel|képernyőfotó|védett tartalom|korlátozott mentés
 XgramSearchKwSecret	titkos csevegések|titkosított|végpontok közötti|titkosítás|e2e
 XgramSearchKwSecurity	biztonság|zárolás|zár|pin|jelszó|ujjlenyomat|biometrikus|arcfelismerés

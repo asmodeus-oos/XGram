@@ -414,6 +414,8 @@ XgramAllMore7	Trova qualsiasi impostazione
 XgramAllMore7Text	La ricerca nelle Impostazioni le conosce tutte, anche quelle di Telegram X
 XgramAllMore8	Link alle impostazioni
 XgramAllMore8Text	Tieni premuta una riga e invia il suo link. Un tocco la apre
+XgramAllMore9	Le tue cartelle
+XgramAllMore9Text	Scegli dove vanno file, foto e video salvati
 XgramAllPlus	Stelle, Premium e Business
 XgramAllPlus1	Stelle e regali
 XgramAllPlus1Text	Compra Stelle e mostra, migliora o cedi i tuoi regali
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu di una chat nell'elenco
 XgramRowMenuInfo	Cosa mostra il menu di una chat nell'elenco chat, e in che ordine. Puoi anche tenere premuta un'opzione nel menu stesso e sistemarla lì. Un'opzione compare solo per le chat a cui si applica.
 XgramSantaHat	Cappello di Babbo Natale
 XgramSantaHatSub	Sulla tua foto. Dal 1° gennaio lo sostituisce un cappellino da festa
+XgramSaveFolderChange	Scegli un'altra cartella
+XgramSaveFolderDenied	XGram non può salvare in questa cartella. Scegline un'altra.
+XgramSaveFolderDone	Salvato in %1$s
+XgramSaveFolderDownloads	Download e Musica
+XgramSaveFolderFailed	XGram non può più salvare in %1$s, quindi è andato nel solito posto
+XgramSaveFolderFiles	File e musica
+XgramSaveFolderGallery	Galleria
+XgramSaveFolderInfo	Ciò che salvi dalle chat va in questi posti. Toccane uno per scegliere una tua cartella.
+XgramSaveFolderMedia	Foto e video
+XgramSaveFolderToDownloads	Salva di nuovo in Download e Musica
+XgramSaveFolderToGallery	Salva di nuovo nella galleria
+XgramSaveFolders	File salvati
 XgramSaveFrame	Salva questo fotogramma
 XgramSaveLastSeen	Mostra ultimo accesso locale
 XgramSaveLastSeenSub	Quando qualcuno lo nasconde
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	calcolatrice|matematica|calcolo|somma|converti|convert
 XgramSearchKwReactions	reazioni|reazione rapida|cuore|mi piace
 XgramSearchKwReadAloud	leggi ad alta voce, ascolta, voce, sintesi vocale, da testo a voce, TTS, parla
 XgramSearchKwRtl	rtl|direzione|arabo|ebraico
+XgramSearchKwSaveFolder	cartella, posizione dei download, salva in, percorso, directory
 XgramSearchKwScreenshot	screenshot|registrazione schermo|cattura schermo|contenuti protetti|salvataggio limitato
 XgramSearchKwSecret	chat segrete|crittografate|end-to-end|e2e
 XgramSearchKwSecurity	sicurezza|blocco|pin|password|impronta|biometria|sblocco con il volto

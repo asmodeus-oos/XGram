@@ -414,6 +414,8 @@ XgramAllMore7	Trouver n'importe quel paramètre
 XgramAllMore7Text	La recherche des paramètres les connaît tous, ceux de Telegram X aussi
 XgramAllMore8	Des liens vers les paramètres
 XgramAllMore8Text	Maintenez une ligne et envoyez son lien. Un appui l'ouvre
+XgramAllMore9	Vos propres dossiers
+XgramAllMore9Text	Choisissez où vont les fichiers, photos et vidéos enregistrés
 XgramAllPlus	Étoiles, Premium et Business
 XgramAllPlus1	Étoiles et cadeaux
 XgramAllPlus1Text	Achetez des Étoiles, et affichez, améliorez ou cédez vos cadeaux
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu d'un échange dans la liste
 XgramRowMenuInfo	Ce que le menu d'un échange affiche dans la liste des échanges, et dans quel ordre. Vous pouvez aussi maintenir une option dans le menu lui-même et l'organiser sur place. Une option ne s'affiche que pour les échanges concernés.
 XgramSantaHat	Bonnet de Père Noël
 XgramSantaHatSub	Sur votre photo. Un chapeau de fête prend le relais le 1er janvier
+XgramSaveFolderChange	Choisir un autre dossier
+XgramSaveFolderDenied	XGram ne peut pas enregistrer dans ce dossier. Choisissez-en un autre.
+XgramSaveFolderDone	Enregistré dans %1$s
+XgramSaveFolderDownloads	Téléchargements et Musique
+XgramSaveFolderFailed	XGram ne peut plus enregistrer dans %1$s, le fichier est donc à l'endroit habituel
+XgramSaveFolderFiles	Fichiers et musique
+XgramSaveFolderGallery	Galerie
+XgramSaveFolderInfo	Ce que vous enregistrez depuis les discussions va à ces endroits. Touchez-en un pour choisir votre propre dossier.
+XgramSaveFolderMedia	Photos et vidéos
+XgramSaveFolderToDownloads	Enregistrer à nouveau dans Téléchargements et Musique
+XgramSaveFolderToGallery	Enregistrer à nouveau dans la galerie
+XgramSaveFolders	Fichiers enregistrés
 XgramSaveFrame	Enregistrer cette image
 XgramSaveLastSeen	Dernière connexion vue par XGram
 XgramSaveLastSeenSub	Quand quelqu'un la masque
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	calculatrice|calcul|maths|convertir|conversion|convert
 XgramSearchKwReactions	réactions|réaction rapide|cœur|j'aime
 XgramSearchKwReadAloud	lire à voix haute, écouter, voix, synthèse vocale, TTS, parler
 XgramSearchKwRtl	rtl|sens|arabe|hébreu|droite à gauche
+XgramSearchKwSaveFolder	dossier, emplacement de téléchargement, enregistrer dans, chemin, répertoire
 XgramSearchKwScreenshot	capture d'écran|enregistrement d'écran|contenu protégé|enregistrer
 XgramSearchKwSecret	échanges secrets|chiffré|chiffrement|bout en bout|e2e
 XgramSearchKwSecurity	sécurité|verrouillage|code|pin|mot de passe|empreinte|biométrie|reconnaissance faciale

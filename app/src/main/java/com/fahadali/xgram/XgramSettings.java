@@ -768,6 +768,27 @@ public final class XgramSettings {
     }
   }
 
+  // Where Save puts files (0) and photos and videos (1): files.XgramSaveFolder. Not in backups: the access is this phone's
+
+  public static final String KEY_SAVE_FOLDER = "xgram_save_folder_", KEY_SAVE_FOLDER_NAME = "xgram_save_folder_name_";
+
+  /** The picked folder's address; empty: the usual place. */
+  public String saveFolder (int kind) {
+    return prefString(KEY_SAVE_FOLDER + kind);
+  }
+
+  public String saveFolderName (int kind) {
+    return prefString(KEY_SAVE_FOLDER_NAME + kind);
+  }
+
+  public void setSaveFolder (int kind, @androidx.annotation.Nullable String address, @androidx.annotation.Nullable String name) {
+    putPrefString(KEY_SAVE_FOLDER_NAME + kind, name);
+    putPrefString(KEY_SAVE_FOLDER + kind, address);
+    for (Listener listener : listeners) {
+      listener.onXgramSettingChanged(KEY_SAVE_FOLDER);
+    }
+  }
+
   public String translateGeminiModel () {
     String value = prefString(KEY_TR_GEMINI_MODEL);
     return !value.isEmpty() ? value : GEMINI_FLASH_LITE;

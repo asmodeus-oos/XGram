@@ -5085,6 +5085,8 @@ XgramAllMore7	کوئی بھی سیٹنگ ڈھونڈیں
 XgramAllMore7Text	سیٹنگز کی تلاش سب کو جانتی ہے، Telegram X والی بھی
 XgramAllMore8	سیٹنگز کے لنکس
 XgramAllMore8Text	کسی قطار کو دبا کر رکھیں اور اس کا لنک بھیجیں۔ ایک ٹیپ سے وہ کھل جاتی ہے
+XgramAllMore9	آپ کے اپنے فولڈر
+XgramAllMore9Text	چنیں کہ محفوظ فائلیں، تصاویر اور ویڈیوز کہاں جائیں
 XgramAllPlus	اسٹارز، Premium اور Business
 XgramAllPlus1	اسٹارز اور تحفے
 XgramAllPlus1Text	اسٹارز خریدیں، اور اپنے تحفے دکھائیں، اپ گریڈ کریں یا آگے دیں
@@ -8501,6 +8503,18 @@ XgramRowMenu	لسٹ میں چیٹ کا مینیو
 XgramRowMenuInfo	چیٹ لسٹ میں کسی چیٹ کا مینیو کیا دکھائے، اور کس ترتیب سے۔ آپ خود مینیو میں بھی کسی آپشن کو دبا کر رکھ سکتے ہیں اور وہیں ترتیب دے سکتے ہیں۔ آپشن صرف انہی چیٹس پر دکھتا ہے جن پر وہ چلتا ہے۔
 XgramSantaHat	سانتا ہیٹ
 XgramSantaHatSub	آپ کی فوٹو پر۔ 1 جنوری کو اس کی جگہ پارٹی ہیٹ آ جاتی ہے
+XgramSaveFolderChange	دوسرا فولڈر چنیں
+XgramSaveFolderDenied	‏XGram اس فولڈر میں محفوظ نہیں کر سکتا۔ کوئی دوسرا چنیں۔
+XgramSaveFolderDone	‏%1$s میں محفوظ ہو گیا
+XgramSaveFolderDownloads	ڈاؤن لوڈز اور موسیقی
+XgramSaveFolderFailed	‏XGram اب %1$s میں محفوظ نہیں کر سکتا، اس لیے یہ معمول کی جگہ پر گیا
+XgramSaveFolderFiles	فائلیں اور موسیقی
+XgramSaveFolderGallery	گیلری
+XgramSaveFolderInfo	چیٹس سے آپ جو محفوظ کرتے ہیں وہ ان جگہوں پر جاتا ہے۔ اپنا فولڈر چننے کے لیے کسی ایک پر ٹیپ کریں۔
+XgramSaveFolderMedia	تصاویر اور ویڈیوز
+XgramSaveFolderToDownloads	دوبارہ ڈاؤن لوڈز اور موسیقی میں محفوظ کریں
+XgramSaveFolderToGallery	دوبارہ گیلری میں محفوظ کریں
+XgramSaveFolders	محفوظ فائلیں
 XgramSaveFrame	یہ فریم محفوظ کریں
 XgramSaveLastSeen	اس ڈیوائس کا “آخری بار دیکھا گیا” دکھائیں
 XgramSaveLastSeenSub	جب کوئی اسے چھپائے
@@ -8623,6 +8637,7 @@ XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدی
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
 XgramSearchKwReadAloud	پڑھ کر سنائیں, سنیں, سننا, آواز, بول کر, ٹیکسٹ ٹو اسپیچ, TTS, read aloud
 XgramSearchKwRtl	دائیں سے بائیں|سمت|اردو|عربی|rtl
+XgramSearchKwSaveFolder	فولڈر، ڈاؤن لوڈ کی جگہ، محفوظ کرنے کی جگہ، راستہ، ڈائریکٹری
 XgramSearchKwScreenshot	اسکرین شاٹ|اسکرین ریکارڈنگ|پروٹیکٹڈ مواد|محفوظ کرنے پر پابندی|screenshot
 XgramSearchKwSecret	سیکرٹ چیٹ|سیکرٹ چیٹس|خفیہ|انکرپٹڈ|اینڈ ٹو اینڈ|secret|e2e
 XgramSearchKwSecurity	سیکیورٹی|لاک|پن|پاس ورڈ|فنگر پرنٹ|چہرے سے ان لاک|security

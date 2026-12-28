@@ -1936,6 +1936,18 @@ public class U {
   }
 
   public static void copyToGallery (final BaseActivity context, final String fromPath, final int type) {
+    if (com.fahadali.xgram.files.XgramSaveFolder.isSet(com.fahadali.xgram.files.XgramSaveFolder.MEDIA) && !StringUtils.isEmpty(fromPath)) {
+      // XGram: into the folder picked in Data and storage; the gallery when it can't be reached
+      Background.instance().post(() -> {
+        final String folder = com.fahadali.xgram.files.XgramSaveFolder.saveMedia(fromPath, type);
+        if (folder != null) {
+          com.fahadali.xgram.files.XgramSaveFolder.sayDone(folder);
+        } else {
+          UI.post(() -> copyToGallery(context, fromPath, type, true, null));
+        }
+      });
+      return;
+    }
     copyToGallery(context, fromPath, type, true, null);
   }
 

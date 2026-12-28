@@ -414,6 +414,8 @@ XgramAllMore7	Пронађите свако подешавање
 XgramAllMore7Text	Претрага у Подешавањима зна сва, и она из Telegram X-а
 XgramAllMore8	Линкови до подешавања
 XgramAllMore8Text	Дуго притисните ред и пошаљите његов линк. Додир га отвара
+XgramAllMore9	Ваше фасцикле
+XgramAllMore9Text	Изаберите где иду сачуване датотеке, фотографије и видео
 XgramAllPlus	Звездице, Premium и Business
 XgramAllPlus1	Звездице и поклони
 XgramAllPlus1Text	Купите звездице и приказујте, унапређујте или преносите своје поклоне
@@ -3830,6 +3832,18 @@ XgramRowMenu	Мени ћаскања на листи
 XgramRowMenuInfo	Шта приказује мени ћаскања на листи ћаскања и којим редом. Било коју опцију можете дуго да притиснете и у самом менију и тамо је преместите. Опција се приказује само за ћаскања за која важи.
 XgramSantaHat	Капа Деда Мраза
 XgramSantaHatSub	На вашој слици. Парти капа је мења 1. јануара
+XgramSaveFolderChange	Изабери другу фасциклу
+XgramSaveFolderDenied	XGram не може да чува у ову фасциклу. Изаберите другу.
+XgramSaveFolderDone	Сачувано у %1$s
+XgramSaveFolderDownloads	Преузимања и Музика
+XgramSaveFolderFailed	XGram више не може да чува у %1$s, па је датотека на уобичајеном месту
+XgramSaveFolderFiles	Датотеке и музика
+XgramSaveFolderGallery	Галерија
+XgramSaveFolderInfo	Оно што сачувате из ћаскања иде на ова места. Додирните једно да изаберете своју фасциклу.
+XgramSaveFolderMedia	Фотографије и видео
+XgramSaveFolderToDownloads	Поново чувај у Преузимањима и Музици
+XgramSaveFolderToGallery	Поново чувај у галерији
+XgramSaveFolders	Сачуване датотеке
 XgramSaveFrame	Сачувај овај кадар
 XgramSaveLastSeen	Локално „последњи пут на мрежи“
 XgramSaveLastSeenSub	Када неко то крије
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	калкулатор|рачунање|збир|пре�
 XgramSearchKwReactions	реакције|брза реакција|срце|свиђање|лајк|reakcije|brza reakcija|lajk
 XgramSearchKwReadAloud	читај наглас, прочитај, слушај, глас, текст у говор, TTS, говор, citaj naglas, procitaj, slusaj, glas, tekst u govor
 XgramSearchKwRtl	здесна налево|смер|арапски|хебрејски|zdesna nalevo|rtl
+XgramSearchKwSaveFolder	фасцикла, место преузимања, сачувај у, путања, директоријум
 XgramSearchKwScreenshot	снимак екрана|снимање екрана|заштићени садржај|чување заштићеног|snimak ekrana|zasticeni sadrzaj|skrinsot
 XgramSearchKwSecret	тајна ћаскања|тајно ћаскање|шифровано|потпуно шифровање|tajno|sifrovano|e2e
 XgramSearchKwSecurity	безбедност|закључавање|пин|лозинка|отисак прста|биометрија|откључавање лицем|bezbednost|lozinka|otisak prsta|pin

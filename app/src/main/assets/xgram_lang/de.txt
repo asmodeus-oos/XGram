@@ -414,6 +414,8 @@ XgramAllMore7	Jede Einstellung finden
 XgramAllMore7Text	Die Suche in den Einstellungen kennt alle, auch die von Telegram X
 XgramAllMore8	Links zu Einstellungen
 XgramAllMore8Text	Halte eine Zeile gedrückt und sende ihren Link. Ein Tipp öffnet sie
+XgramAllMore9	Deine eigenen Ordner
+XgramAllMore9Text	Wähle, wohin gespeicherte Dateien, Fotos und Videos kommen
 XgramAllPlus	Sterne, Premium und Business
 XgramAllPlus1	Sterne und Geschenke
 XgramAllPlus1Text	Kaufe Sterne und zeige deine Geschenke, werte sie auf oder gib sie weiter
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menü eines Chats in der Liste
 XgramRowMenuInfo	Was das Menü eines Chats in der Chatliste zeigt und in welcher Reihenfolge. Du kannst auch jede Option im Menü selbst gedrückt halten und gleich dort anordnen. Eine Option erscheint nur bei Chats, zu denen sie passt.
 XgramSantaHat	Weihnachtsmütze
 XgramSantaHatSub	Auf deinem Foto. Am 1. Januar übernimmt ein Partyhut
+XgramSaveFolderChange	Anderen Ordner wählen
+XgramSaveFolderDenied	XGram kann in diesem Ordner nicht speichern. Wähle einen anderen.
+XgramSaveFolderDone	Gespeichert in %1$s
+XgramSaveFolderDownloads	Downloads und Musik
+XgramSaveFolderFailed	XGram kann nicht mehr in %1$s speichern, daher liegt es am üblichen Ort
+XgramSaveFolderFiles	Dateien und Musik
+XgramSaveFolderGallery	Galerie
+XgramSaveFolderInfo	Was du aus Chats speicherst, kommt an diese Orte. Tippe auf einen, um einen eigenen Ordner zu wählen.
+XgramSaveFolderMedia	Fotos und Videos
+XgramSaveFolderToDownloads	Wieder in Downloads und Musik speichern
+XgramSaveFolderToGallery	Wieder in der Galerie speichern
+XgramSaveFolders	Gespeicherte Dateien
 XgramSaveFrame	Dieses Bild speichern
 XgramSaveLastSeen	Lokales „Zuletzt gesehen“ anzeigen
 XgramSaveLastSeenSub	Wenn es jemand verbirgt
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	rechner|taschenrechner|mathe|rechnen|umrechnen|umrechn
 XgramSearchKwReactions	reaktionen|schnellreaktion|herz|gefällt mir
 XgramSearchKwReadAloud	vorlesen, anhören, stimme, sprachausgabe, text in sprache, TTS, sprechen
 XgramSearchKwRtl	rtl|richtung|arabisch|hebräisch|rechts nach links
+XgramSearchKwSaveFolder	Ordner, Speicherort, Downloadort, speichern in, Pfad, Verzeichnis
 XgramSearchKwScreenshot	screenshot|bildschirmfoto|bildschirmaufnahme|geschützte inhalte|geschütztes speichern
 XgramSearchKwSecret	geheime chats|verschlüsselt|ende-zu-ende|e2e
 XgramSearchKwSecurity	sicherheit|sperre|pin|passwort|fingerabdruck|biometrie|gesichtserkennung

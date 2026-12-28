@@ -414,6 +414,8 @@ XgramAllMore7	Găsește orice setare
 XgramAllMore7Text	Căutarea din Setări le știe pe toate, și pe cele din Telegram X
 XgramAllMore8	Linkuri către setări
 XgramAllMore8Text	Ține apăsat pe un rând și trimite-i linkul. O atingere îl deschide
+XgramAllMore9	Dosarele tale
+XgramAllMore9Text	Alege unde ajung fișierele, fotografiile și videoclipurile salvate
 XgramAllPlus	Stele, Premium și Business
 XgramAllPlus1	Stele și cadouri
 XgramAllPlus1Text	Cumpără stele și arată, îmbunătățește sau dă mai departe cadourile tale
@@ -3830,6 +3832,18 @@ XgramRowMenu	Meniul unei conversații din listă
 XgramRowMenuInfo	Ce arată meniul unei conversații din lista de conversații și în ce ordine. Poți și să ții apăsat pe orice opțiune chiar în meniu și s-o aranjezi pe loc. O opțiune apare doar la conversațiile la care se aplică.
 XgramSantaHat	Căciula lui Moș Crăciun
 XgramSantaHatSub	Pe fotografia ta. Pe 1 ianuarie îi ia locul un coif de petrecere
+XgramSaveFolderChange	Alege alt dosar
+XgramSaveFolderDenied	XGram nu poate salva în acest dosar. Alege altul.
+XgramSaveFolderDone	Salvat în %1$s
+XgramSaveFolderDownloads	Descărcări și Muzică
+XgramSaveFolderFailed	XGram nu mai poate salva în %1$s, așa că a ajuns în locul obișnuit
+XgramSaveFolderFiles	Fișiere și muzică
+XgramSaveFolderGallery	Galerie
+XgramSaveFolderInfo	Ce salvezi din conversații ajunge în aceste locuri. Atinge unul pentru a alege un dosar al tău.
+XgramSaveFolderMedia	Fotografii și videoclipuri
+XgramSaveFolderToDownloads	Salvează din nou în Descărcări și Muzică
+XgramSaveFolderToGallery	Salvează din nou în galerie
+XgramSaveFolders	Fișiere salvate
 XgramSaveFrame	Salvează acest cadru
 XgramSaveLastSeen	Afișează ultima accesare locală
 XgramSaveLastSeenSub	Când cineva o ascunde
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	calculator|matematică|calcul|sumă|conversie|converto
 XgramSearchKwReactions	reacții|reacție rapidă|inimă|apreciere|like
 XgramSearchKwReadAloud	citește cu voce tare, ascultă, voce, redare vocală, text în vorbire, TTS, vorbește
 XgramSearchKwRtl	rtl|direcție|de la dreapta la stânga|arabă|ebraică
+XgramSearchKwSaveFolder	dosar, locul descărcărilor, salvează în, cale, director
 XgramSearchKwScreenshot	captură de ecran|înregistrarea ecranului|conținut protejat|salvează conținut restricționat
 XgramSearchKwSecret	conversații secrete|criptat|criptare integrală|e2e|chat secret
 XgramSearchKwSecurity	securitate|blocare|pin|parolă|amprentă|biometrie|deblocare facială

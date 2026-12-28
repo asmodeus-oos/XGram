@@ -2092,7 +2092,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         strings.append(R.string.OpenInExternalApp);
       }
       ids.append(R.id.btn_saveToGallery);
-      strings.append(R.string.SaveToGallery);
+      strings.append(com.fahadali.xgram.files.XgramSaveFolder.menu(com.fahadali.xgram.files.XgramSaveFolder.MEDIA, R.string.SaveToGallery)); // XGram: its own folder
       if (xgramCanCopyPhoto(item)) {
         ids.append(R.id.btn_xgramCopyPhoto); // XGram: any opened photo, also one of an album or a link preview
         strings.append(R.string.XgramCopyPhoto);

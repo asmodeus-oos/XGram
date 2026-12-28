@@ -414,6 +414,8 @@ XgramAllMore7	یافتن هر تنظیمی
 XgramAllMore7Text	جستجو در تنظیمات همه را می‌شناسد، حتی تنظیمات Telegram X
 XgramAllMore8	لینک به تنظیمات
 XgramAllMore8Text	ردیفی را نگه دارید و لینکش را بفرستید. با یک ضربه باز می‌شود
+XgramAllMore9	پوشه‌های خودتان
+XgramAllMore9Text	انتخاب کنید فایل‌ها، عکس‌ها و ویدیوهای ذخیره‌شده کجا بروند
 XgramAllPlus	ستاره‌ها، پریمیوم و کسب‌وکار
 XgramAllPlus1	ستاره‌ها و هدیه‌ها
 XgramAllPlus1Text	ستاره بخرید و هدیه‌هایتان را نمایش دهید، ارتقا دهید یا به دیگران بدهید
@@ -3830,6 +3832,18 @@ XgramRowMenu	منوی گفتگو در فهرست
 XgramRowMenuInfo	منوی گفتگو در فهرست گفتگوها چه نشان دهد و به چه ترتیبی. می‌توانید در خود منو هم هر گزینه‌ای را نگه دارید و همان‌جا مرتبش کنید. هر گزینه فقط برای گفتگوهایی دیده می‌شود که به آن‌ها مربوط است.
 XgramSantaHat	کلاه بابانوئل
 XgramSantaHatSub	روی عکس شما. ۱ ژانویه کلاه جشن جایش را می‌گیرد
+XgramSaveFolderChange	انتخاب پوشهٔ دیگر
+XgramSaveFolderDenied	‏XGram نمی‌تواند در این پوشه ذخیره کند. پوشهٔ دیگری انتخاب کنید.
+XgramSaveFolderDone	در %1$s ذخیره شد
+XgramSaveFolderDownloads	دانلودها و موسیقی
+XgramSaveFolderFailed	‏XGram دیگر نمی‌تواند در %1$s ذخیره کند، پس در جای همیشگی ذخیره شد
+XgramSaveFolderFiles	فایل‌ها و موسیقی
+XgramSaveFolderGallery	گالری
+XgramSaveFolderInfo	آنچه از گفتگوها ذخیره می‌کنید به این مکان‌ها می‌رود. برای انتخاب پوشهٔ خودتان روی یکی بزنید.
+XgramSaveFolderMedia	عکس‌ها و ویدیوها
+XgramSaveFolderToDownloads	ذخیره دوباره در دانلودها و موسیقی
+XgramSaveFolderToGallery	ذخیره دوباره در گالری
+XgramSaveFolders	فایل‌های ذخیره‌شده
 XgramSaveFrame	ذخیرهٔ این فریم
 XgramSaveLastSeen	نمایش آخرین بازدید محلی
 XgramSaveLastSeenSub	وقتی کسی آن را پنهان کند
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	ماشین حساب|محاسبه|ریاضی|جمع|ت�
 XgramSearchKwReactions	واکنش|واکنش‌ها|ری‌اکشن|واکنش سریع|قلب|لایک
 XgramSearchKwReadAloud	خواندن با صدای بلند, بلندخوانی, گوش دادن, شنیدن, صدا, متن به گفتار, متن به صدا, گوینده, TTS
 XgramSearchKwRtl	‏rtl|راست‌به‌چپ|جهت|فارسی|عربی|عبری
+XgramSearchKwSaveFolder	پوشه، محل دانلود، ذخیره در، مسیر، دایرکتوری
 XgramSearchKwScreenshot	اسکرین‌شات|نماگرفت|ضبط صفحه|محتوای محافظت‌شده|ذخیره محدود
 XgramSearchKwSecret	گفتگوی محرمانه|سکرت چت|رمزگذاری‌شده|سرتاسری|e2e
 XgramSearchKwSecurity	امنیت|قفل|پین|گذرواژه|رمز|اثر انگشت|زیست‌سنجی|تشخیص چهره

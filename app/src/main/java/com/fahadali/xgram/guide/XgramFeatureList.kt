@@ -286,7 +286,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_cloud_24, R.string.XgramAllMore5, R.string.XgramAllMore5Text, "CloudBackup"),
       Feature(R.drawable.baseline_system_update_24, R.string.XgramAllMore6, R.string.XgramAllMore6Text, "settings/appUpdates"),
       Feature(R.drawable.baseline_search_24, R.string.XgramAllMore7, R.string.XgramAllMore7Text),
-      Feature(R.drawable.baseline_link_24, R.string.XgramAllMore8, R.string.XgramAllMore8Text)
+      Feature(R.drawable.baseline_link_24, R.string.XgramAllMore8, R.string.XgramAllMore8Text),
+      Feature(R.drawable.baseline_folder_24, R.string.XgramAllMore9, R.string.XgramAllMore9Text, "data/saveFiles")
     ))
   )
 }

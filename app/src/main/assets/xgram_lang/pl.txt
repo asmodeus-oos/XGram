@@ -414,6 +414,8 @@ XgramAllMore7	Znajdź każde ustawienie
 XgramAllMore7Text	Wyszukiwarka w Ustawieniach zna wszystkie, także te z Telegrama X
 XgramAllMore8	Linki do ustawień
 XgramAllMore8Text	Przytrzymaj wiersz i wyślij jego link. Dotknięcie go otworzy
+XgramAllMore9	Twoje własne foldery
+XgramAllMore9Text	Wybierz, gdzie trafiają zapisane pliki, zdjęcia i filmy
 XgramAllPlus	Gwiazdki, Premium i Business
 XgramAllPlus1	Gwiazdki i prezenty
 XgramAllPlus1Text	Kupuj Gwiazdki, a prezenty pokazuj, ulepszaj lub przekazuj
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menu czatu na liście
 XgramRowMenuInfo	Co i w jakiej kolejności pokazuje menu czatu na liście czatów. Możesz też przytrzymać dowolną opcję w samym menu i od razu ją przestawić. Opcja pojawia się tylko w czatach, w których ma sens.
 XgramSantaHat	Czapka Mikołaja
 XgramSantaHatSub	Na twoim zdjęciu. 1 stycznia zastąpi ją czapeczka imprezowa
+XgramSaveFolderChange	Wybierz inny folder
+XgramSaveFolderDenied	XGram nie może zapisywać w tym folderze. Wybierz inny.
+XgramSaveFolderDone	Zapisano w %1$s
+XgramSaveFolderDownloads	Pobrane i Muzyka
+XgramSaveFolderFailed	XGram nie może już zapisywać w %1$s, więc plik trafił w zwykłe miejsce
+XgramSaveFolderFiles	Pliki i muzyka
+XgramSaveFolderGallery	Galeria
+XgramSaveFolderInfo	To, co zapisujesz z czatów, trafia w te miejsca. Dotknij jednego, aby wybrać własny folder.
+XgramSaveFolderMedia	Zdjęcia i filmy
+XgramSaveFolderToDownloads	Znów zapisuj w Pobranych i Muzyce
+XgramSaveFolderToGallery	Znów zapisuj w galerii
+XgramSaveFolders	Zapisane pliki
 XgramSaveFrame	Zapisz tę klatkę
 XgramSaveLastSeen	Pokazuj lokalne „ostatnio online”
 XgramSaveLastSeenSub	Gdy ktoś to ukrywa
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulator|matematyka|suma|działania|przelicz|przelic
 XgramSearchKwReactions	reakcje|szybka reakcja|serce|polub
 XgramSearchKwReadAloud	czytaj na głos, przeczytaj, posłuchaj, lektor, głos, tekst na mowę, TTS, mów
 XgramSearchKwRtl	rtl|kierunek|arabski|hebrajski
+XgramSearchKwSaveFolder	folder, miejsce pobierania, zapisz w, ścieżka, katalog
 XgramSearchKwScreenshot	zrzut ekranu|screenshot|nagrywanie ekranu|chroniona treść|zapisywanie chronionych
 XgramSearchKwSecret	tajne czaty|tajny czat|sekretny czat|szyfrowane|end-to-end|e2e
 XgramSearchKwSecurity	bezpieczeństwo|blokada|pin|hasło|odcisk palca|biometria|odblokowanie twarzą

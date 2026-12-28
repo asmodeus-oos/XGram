@@ -414,6 +414,8 @@ XgramAllMore7	Trovi ajnan agordon
 XgramAllMore7Text	La serĉo en Agordoj konas ĉiujn, ankaŭ tiujn de Telegram X
 XgramAllMore8	Ligiloj al agordoj
 XgramAllMore8Text	Longe premu vicon kaj sendu ĝian ligilon. Unu tuŝo malfermas ĝin
+XgramAllMore9	Viaj propraj dosierujoj
+XgramAllMore9Text	Elektu, kien iras konservitaj dosieroj, fotoj kaj videoj
 XgramAllPlus	Steloj, Premium kaj Business
 XgramAllPlus1	Steloj kaj donacoj
 XgramAllPlus1Text	Aĉetu Stelojn, kaj montru, plibonigu aŭ transdonu viajn donacojn
@@ -3830,6 +3832,18 @@ XgramRowMenu	Menuo de babilejo en la listo
 XgramRowMenuInfo	Kion montras la menuo de babilejo en la listo de babilejoj, kaj en kiu ordo. Vi povas ankaŭ longe premi ajnan opcion en la menuo mem kaj aranĝi ĝin tuj tie. Opcio aperas nur por la babilejoj, por kiuj ĝi taŭgas.
 XgramSantaHat	Kristnaska ĉapo
 XgramSantaHatSub	Sur via bildo. Festoĉapelo anstataŭas ĝin la 1-an de januaro
+XgramSaveFolderChange	Elekti alian dosierujon
+XgramSaveFolderDenied	XGram ne povas konservi en ĉi tiu dosierujo. Elektu alian.
+XgramSaveFolderDone	Konservita en %1$s
+XgramSaveFolderDownloads	Elŝutoj kaj Muziko
+XgramSaveFolderFailed	XGram ne plu povas konservi en %1$s, do ĝi iris al la kutima loko
+XgramSaveFolderFiles	Dosieroj kaj muziko
+XgramSaveFolderGallery	Galerio
+XgramSaveFolderInfo	Kion vi konservas el babiloj, tio iras al ĉi tiuj lokoj. Tuŝu unu por elekti propran dosierujon.
+XgramSaveFolderMedia	Fotoj kaj videoj
+XgramSaveFolderToDownloads	Denove konservi en Elŝutoj kaj Muziko
+XgramSaveFolderToGallery	Denove konservi en la galerio
+XgramSaveFolders	Konservitaj dosieroj
 XgramSaveFrame	Konservi ĉi tiun kadron
 XgramSaveLastSeen	Montri lokan “laste vidita”
 XgramSaveLastSeenSub	Kiam iu kaŝas ĝin
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	kalkulilo|kalkulo|matematiko|sumo|konverti|konvertilo|
 XgramSearchKwReactions	reagoj|rapida reago|koro|ŝati
 XgramSearchKwReadAloud	voĉlegi, laŭtlegi, aŭskulti, voĉo, teksto al parolo, TTS, paroli
 XgramSearchKwRtl	rtl|direkto|de dekstre maldekstren|araba|hebrea
+XgramSearchKwSaveFolder	dosierujo, loko de elŝuto, konservi en, vojo, adresaro
 XgramSearchKwScreenshot	ekrankopio|ekranfoto|ekranregistrado|protektita enhavo|konservi protektitan
 XgramSearchKwSecret	sekretaj babilejoj|ĉifrita|tutvoje|e2e
 XgramSearchKwSecurity	sekureco|ŝlosi|pin|pasvorto|fingrospuro|biometrio|vizaĝo

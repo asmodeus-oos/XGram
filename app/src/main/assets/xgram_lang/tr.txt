@@ -414,6 +414,8 @@ XgramAllMore7	Her ayarı bulun
 XgramAllMore7Text	Ayarlar'daki arama hepsini bilir, Telegram X'inkileri de
 XgramAllMore8	Ayarlara bağlantılar
 XgramAllMore8Text	Bir satırı basılı tutup bağlantısını gönderin. Bağlantıya dokunan o ayarı açar
+XgramAllMore9	Kendi klasörleriniz
+XgramAllMore9Text	Kaydedilen dosya, fotoğraf ve videoların nereye gideceğini seçin
 XgramAllPlus	Yıldızlar, Premium ve Business
 XgramAllPlus1	Yıldızlar ve hediyeler
 XgramAllPlus1Text	Yıldız alın; hediyelerinizi gösterin, yükseltin veya aktarın
@@ -3830,6 +3832,18 @@ XgramRowMenu	Listedeki sohbetin menüsü
 XgramRowMenuInfo	Sohbet listesindeki bir sohbetin menüsünde nelerin, hangi sırayla görüneceği. Menünün içinde de bir seçeneği basılı tutup hemen orada düzenleyebilirsiniz. Bir seçenek yalnızca geçerli olduğu sohbetlerde görünür.
 XgramSantaHat	Noel Baba şapkası
 XgramSantaHatSub	Fotoğrafınızda. 1 Ocak'ta yerini parti şapkası alır
+XgramSaveFolderChange	Başka bir klasör seç
+XgramSaveFolderDenied	XGram bu klasöre kaydedemiyor. Başka bir tane seçin.
+XgramSaveFolderDone	%1$s klasörüne kaydedildi
+XgramSaveFolderDownloads	İndirilenler ve Müzik
+XgramSaveFolderFailed	XGram artık %1$s klasörüne kaydedemiyor, bu yüzden her zamanki yere kaydedildi
+XgramSaveFolderFiles	Dosyalar ve müzik
+XgramSaveFolderGallery	Galeri
+XgramSaveFolderInfo	Sohbetlerden kaydettikleriniz bu yerlere gider. Kendi klasörünüzü seçmek için birine dokunun.
+XgramSaveFolderMedia	Fotoğraflar ve videolar
+XgramSaveFolderToDownloads	Yeniden İndirilenler ve Müzik'e kaydet
+XgramSaveFolderToGallery	Yeniden galeriye kaydet
+XgramSaveFolders	Kaydedilen dosyalar
 XgramSaveFrame	Bu kareyi kaydet
 XgramSaveLastSeen	Yerel son görülmeyi göster
 XgramSaveLastSeenSub	Biri onu gizlediğinde
@@ -3952,6 +3966,7 @@ XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönü�
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
 XgramSearchKwReadAloud	sesli oku, dinle, ses, metin okuma, metinden sese, TTS, seslendir, konuş
 XgramSearchKwRtl	rtl|yön|sağdan sola|arapça|ibranice
+XgramSearchKwSaveFolder	klasör, indirme konumu, kaydetme yeri, yol, dizin
 XgramSearchKwScreenshot	ekran görüntüsü|ekran kaydı|ekran yakalama|korumalı içerik|kısıtlı kaydetme
 XgramSearchKwSecret	gizli sohbetler|şifreli|uçtan uca|e2e
 XgramSearchKwSecurity	güvenlik|kilit|pin|şifre|parola|parmak izi|biyometri|yüz tanıma

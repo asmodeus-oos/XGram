@@ -50,12 +50,13 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.files.XgramSaveFolder
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.telegram.PrivacySettings
 import org.thunderdog.challegram.telegram.TdlibFilesManager
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val DATA_PREVIEW = 236.dp
+internal val DATA_PREVIEW = 284.dp
 internal val LANGUAGE_PREVIEW = 198.dp
 
 private val KINDS = listOf(
@@ -63,7 +64,7 @@ private val KINDS = listOf(
   TdlibFilesManager.DOWNLOAD_FLAG_FILE to R.drawable.baseline_insert_drive_file_24, TdlibFilesManager.DOWNLOAD_FLAG_MUSIC to R.drawable.baseline_music_note_24
 )
 
-/** What loads by itself on each kind of connection, and how strongly Download boost pulls. */
+/** What loads by itself on each kind of connection, where saved files go, and how strongly Download boost pulls. */
 @Composable
 internal fun DataPreview() {
   settingsVersion()
@@ -76,6 +77,10 @@ internal fun DataPreview() {
         Network(R.drawable.baseline_wifi_24, s(R.string.XgramPreviewWifi), wanted and files.excludeOverWiFi.inv(), false)
         Network(R.drawable.baseline_signal_cellular_alt_24, s(R.string.XgramPreviewMobile), wanted and files.excludeOverMobile.inv(), files.isDataSaverEnabledOverMobile)
         Network(R.drawable.baseline_public_24, s(R.string.XgramPreviewRoaming), wanted and files.excludeOverRoaming.inv(), files.isDataSaverEnabledOverRoaming)
+      }
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        SavedTo(R.drawable.baseline_insert_drive_file_24, XgramSaveFolder.FILES, R.id.btn_xgramSaveFolderFiles)
+        SavedTo(R.drawable.baseline_image_24, XgramSaveFolder.MEDIA, R.id.btn_xgramSaveFolderMedia)
       }
       val level = if (XgramSettings.instance().downloadBoost()) XgramDownloadBoost.level() else 0
       Row(Modifier.fillMaxWidth().from(R.id.btn_xgramDownloadBoost, CircleShape).background(scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -111,6 +116,22 @@ private fun RowScope.Network(@DrawableRes icon: Int, name: String, flags: Int, i
         }
       }
     }
+  }
+}
+
+/** Where one kind of thing is saved: a folder of one's own is filled in. */
+@Composable
+private fun RowScope.SavedTo(@DrawableRes icon: Int, kind: Int, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  val isOwn = XgramSaveFolder.isSet(kind)
+  val color = if (isOwn) scheme.onPrimaryContainer else scheme.onSurfaceVariant
+  Row(
+    Modifier.weight(1f).from(id, CircleShape).background(if (isOwn) scheme.primaryContainer else scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+    // The end of a path says more than its start
+    Text(XgramSaveFolder.text(kind), style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1, overflow = if (isOwn) TextOverflow.StartEllipsis else TextOverflow.Ellipsis)
   }
 }
 

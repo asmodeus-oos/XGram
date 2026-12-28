@@ -347,4 +347,6 @@
   <string name="XgramAllMore7Text">Search in Settings knows all of them, Telegram&#160;X’s too</string>
   <string name="XgramAllMore8">Links to settings</string>
   <string name="XgramAllMore8Text">Hold a row and send its link. A tap opens it</string>
+  <string name="XgramAllMore9">Your own folders</string>
+  <string name="XgramAllMore9Text">Choose where saved files, photos and videos go</string>
 </resources>
