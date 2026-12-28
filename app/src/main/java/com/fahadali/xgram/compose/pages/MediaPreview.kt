@@ -13,6 +13,14 @@ package com.fahadali.xgram.compose.pages
 
 import com.fahadali.xgram.chats.XgramMusicLinks
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -72,7 +81,7 @@ internal fun MediaPreview() {
         Tile("0:24", if (playsVideo) 0 else R.drawable.baseline_play_arrow_36_white, if (isInline) (if (playsVideo) .35f else .001f) else 0f, R.id.btn_xgramInlineVideo)
         Spoiler(settings.spoilerNoBlur(), settings.pictureText())
       }
-      Voice(tgx.getEarpieceMode(false), settings.skipSilence())
+      Voice(tgx.getEarpieceMode(false), settings.skipSilence(), settings.voiceHq(), settings.voiceNoiseFilter())
       Link(settings.cleanLinks())
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MusicLink(settings.musicLinks())
@@ -124,40 +133,60 @@ private fun RowScope.Spoiler(isClear: Boolean, isRead: Boolean) {
   }
 }
 
-/** A voice message and where it plays: always the earpiece, the earpiece at your ear, or the speaker. */
+/** A voice message you recorded, with or without the noise around you, and where it plays: always the earpiece, the earpiece at your ear, or the speaker. */
 @Composable
-private fun Voice(mode: Int, isTight: Boolean) {
+private fun Voice(mode: Int, isTight: Boolean, isHq: Boolean, isClean: Boolean) {
   val scheme = MaterialTheme.colorScheme
-  Row(
-    Modifier.from(R.id.btn_earpieceMode, bubbleShape()).background(scheme.surface).height(38.dp).padding(start = 5.dp, end = 14.dp),
-    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)
-  ) {
-    Box(Modifier.size(28.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-      Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(19.dp))
+  val motion = MaterialTheme.motionScheme
+  val noise by animateFloatAsState(if (isClean) 0f else 1f, motion.defaultSpatialSpec(), label = "xgramNoise")
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+    Row(
+      Modifier.from(R.id.btn_earpieceMode, bubbleShape()).background(scheme.primary).height(38.dp).padding(start = 5.dp, end = 14.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)
+    ) {
+      Box(Modifier.size(28.dp).background(scheme.onPrimary, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(tgxIcon(R.drawable.baseline_play_arrow_36_white), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(19.dp))
+      }
+      // Its pause in the middle, or without it; noise fills the pause and everything quiet
+      Row(Modifier.from(R.id.btn_xgramSkipSilence, CircleShape), verticalAlignment = Alignment.CenterVertically) {
+        Bars(noise, 3, 9, 13, 4, 15, 11)
+        Appear(!isTight) { Bars(noise, 2, 2, 2, 2, 2, 2, 2) }
+        Bars(noise, 3, 12, 16, 9, 2, 10, 3)
+      }
+      AnimatedVisibility(
+        isHq, enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+        exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+      ) {
+        Text(
+          "HQ", style = MaterialTheme.typography.labelSmall, color = scheme.primary, maxLines = 1,
+          modifier = Modifier.from(R.id.btn_xgramVoiceHq, CircleShape).background(scheme.onPrimary).padding(horizontal = 6.dp, vertical = 1.dp)
+        )
+      }
+      Icon(tgxIcon(if (mode == Settings.EARPIECE_MODE_NEVER) R.drawable.baseline_volume_up_24 else R.drawable.baseline_phone_in_talk_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(17.dp))
+      Text(
+        s(when (mode) {
+          Settings.EARPIECE_MODE_NEVER -> R.string.XgramPreviewSpeaker
+          Settings.EARPIECE_MODE_ALWAYS -> R.string.XgramPreviewEarpiece
+          else -> R.string.XgramPreviewAtEar
+        }), style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f, fill = false)
+      )
     }
-    // Its pause in the middle, or without it
-    Row(Modifier.from(R.id.btn_xgramSkipSilence, CircleShape), verticalAlignment = Alignment.CenterVertically) {
-      Bars(5, 9, 13, 8, 15, 11)
-      Appear(!isTight) { Bars(2, 2, 2, 2, 2, 2, 2) }
-      Bars(6, 12, 16, 9, 5, 10, 7)
-    }
-    Icon(tgxIcon(if (mode == Settings.EARPIECE_MODE_NEVER) R.drawable.baseline_volume_up_24 else R.drawable.baseline_phone_in_talk_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(17.dp))
-    Text(
-      s(when (mode) {
-        Settings.EARPIECE_MODE_NEVER -> R.string.XgramPreviewSpeaker
-        Settings.EARPIECE_MODE_ALWAYS -> R.string.XgramPreviewEarpiece
-        else -> R.string.XgramPreviewAtEar
-      }), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
-    )
   }
 }
 
+/** How loud a voice message is, in dp. [noise]: 1 with the noise around you, which is never quite still; 0 without it. */
 @Composable
-private fun Bars(vararg heights: Int) {
+private fun Bars(noise: Float, vararg heights: Int) {
   Row(verticalAlignment = Alignment.CenterVertically) {
-    for (height in heights) Box(Modifier.padding(end = 2.dp).size(2.dp, height.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+    heights.forEachIndexed { i, height ->
+      val loud = height + (NOISE[i % NOISE.size] - height).coerceAtLeast(0) * noise.coerceAtLeast(0f)
+      Box(Modifier.padding(end = 2.dp).size(2.dp, loud.dp).background(MaterialTheme.colorScheme.onPrimary, CircleShape))
+    }
   }
 }
+
+private val NOISE = intArrayOf(6, 5, 7, 5, 6, 8, 5)
 
 /** A message's Read aloud. */
 @Composable

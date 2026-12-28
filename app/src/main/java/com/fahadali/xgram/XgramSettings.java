@@ -3705,6 +3705,28 @@ public final class XgramSettings {
     put(KEY_SKIP_SILENCE, skip);
   }
 
+  /** Voice messages are recorded with twice the bitrate (Recorder): from the next one, or the next time one goes on. */
+  public static final String KEY_VOICE_HQ = "xgram_voice_hq";
+
+  public boolean voiceHq () {
+    return pmc().getBoolean(KEY_VOICE_HQ, false);
+  }
+
+  public void setVoiceHq (boolean hq) {
+    put(KEY_VOICE_HQ, hq);
+  }
+
+  /** Voice messages are recorded without the noise around you (Recorder, RNNoise). */
+  public static final String KEY_VOICE_NOISE_FILTER = "xgram_voice_noise_filter";
+
+  public boolean voiceNoiseFilter () {
+    return pmc().getBoolean(KEY_VOICE_NOISE_FILTER, false);
+  }
+
+  public void setVoiceNoiseFilter (boolean on) {
+    put(KEY_VOICE_NOISE_FILTER, on);
+  }
+
   /** Read aloud in a message's menu (XgramReadAloud). */
   public static final String KEY_READ_ALOUD = "xgram_read_aloud";
 

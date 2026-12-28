@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <opusfile.h>
+#include <rnnoise.h>
 #include <string.h>
 
 #define NO_AUDIO_LOG
@@ -263,6 +264,19 @@ static int writeOggPage(ogg_page *page, FILE *os) {
 }
 
 const opus_int32 bitrate = 32000;
+
+// XGram: Record HQ voice messages, twice the bitrate and for any sound instead of only speech
+const opus_int32 xgram_hq_bitrate = 64000;
+static int xgram_hq = 0;
+
+static int xgramSetUpEncoder(OpusEncoder *encoder) {
+    int result = opus_encoder_ctl(encoder, OPUS_SET_BITRATE(xgram_hq ? xgram_hq_bitrate : bitrate));
+    if (result == OPUS_OK && xgram_hq) {
+        result = opus_encoder_ctl(encoder, OPUS_SET_COMPLEXITY(10));
+    }
+    return result;
+}
+
 const opus_int32 frame_size = 960;
 const int with_cvbr = 1;
 const int max_ogg_delay = 0;
@@ -376,7 +390,7 @@ int initRecorder(const char *path, opus_int32 sampleRate) {
     header.nb_streams = 1;
 
     int result = OPUS_OK;
-    _encoder = opus_encoder_create(coding_rate, 1, OPUS_APPLICATION_VOIP, &result);
+    _encoder = opus_encoder_create(coding_rate, 1, xgram_hq ? OPUS_APPLICATION_AUDIO : OPUS_APPLICATION_VOIP, &result);
     if (result != OPUS_OK) {
         loge(TAG_VOICE, "Error cannot create encoder: %s", opus_strerror(result));
         return 0;
@@ -385,8 +399,7 @@ int initRecorder(const char *path, opus_int32 sampleRate) {
     min_bytes = max_frame_bytes = (1275 * 3 + 7) * header.nb_streams;
     _packet = malloc(max_frame_bytes);
 
-    result = opus_encoder_ctl(_encoder, OPUS_SET_BITRATE(bitrate));
-    //result = opus_encoder_ctl(_encoder, OPUS_SET_COMPLEXITY(10));
+    result = xgramSetUpEncoder(_encoder);
     if (result != OPUS_OK) {
         loge(TAG_VOICE, "Error OPUS_SET_BITRATE returned: %s", opus_strerror(result));
         return 0;
@@ -567,7 +580,7 @@ int resumeRecorder(const char *path, opus_int32 sampleRate) {
     }
 
     int result = OPUS_OK;
-    _encoder = opus_encoder_create(coding_rate, 1, OPUS_APPLICATION_VOIP, &result);
+    _encoder = opus_encoder_create(coding_rate, 1, xgram_hq ? OPUS_APPLICATION_AUDIO : OPUS_APPLICATION_VOIP, &result);
     if (result != OPUS_OK) {
         loge(TAG_VOICE, "Error cannot create encoder: %s", opus_strerror(result));
         return 0;
@@ -575,8 +588,7 @@ int resumeRecorder(const char *path, opus_int32 sampleRate) {
 
     _packet = malloc(max_frame_bytes);
 
-    result = opus_encoder_ctl(_encoder, OPUS_SET_BITRATE(bitrate));
-    //result = opus_encoder_ctl(_encoder, OPUS_SET_COMPLEXITY(10));
+    result = xgramSetUpEncoder(_encoder);
     if (result != OPUS_OK) {
         loge(TAG_VOICE, "Error OPUS_SET_BITRATE returned: %s", opus_strerror(result));
         return 0;
@@ -680,6 +692,43 @@ int writeFrame(uint8_t *framePcmBytes, unsigned int frameByteCount) {
     }
 
     return 1;
+}
+
+// XGram: less background noise in voice messages. RNNoise takes 10 ms at a time, at 48 kHz, and gives it back 10 ms later
+#define XGRAM_NOISE_FRAME 480
+static DenoiseState *xgram_noise = NULL;
+
+// Before startRecord or resumeRecord, on their thread. The filter starts anew each time and stays until the next recording
+JNIEXPORT void Java_org_thunderdog_challegram_N_xgramPrepareRecord(JNIEnv *env, jclass class, jboolean isHq, jboolean filterNoise) {
+    xgram_hq = isHq ? 1 : 0;
+    if (xgram_noise) {
+        rnnoise_destroy(xgram_noise);
+        xgram_noise = NULL;
+    }
+    if (filterNoise) {
+        xgram_noise = rnnoise_create(NULL);
+    }
+}
+
+// Changes what was recorded in place; [length] in bytes, whole pieces of 960 except for the last one
+JNIEXPORT void Java_org_thunderdog_challegram_N_xgramFilterNoise(JNIEnv *env, jclass class, jobject buffer, jint length) {
+    opus_int16 *samples = (opus_int16 *) (*env)->GetDirectBufferAddress(env, buffer);
+    if (!xgram_noise || !samples) {
+        return;
+    }
+    const int count = length / 2;
+    float frame[XGRAM_NOISE_FRAME];
+    for (int start = 0; start < count; start += XGRAM_NOISE_FRAME) {
+        const int size = count - start < XGRAM_NOISE_FRAME ? count - start : XGRAM_NOISE_FRAME;
+        for (int i = 0; i < XGRAM_NOISE_FRAME; i++) {
+            frame[i] = i < size ? (float) samples[start + i] : 0.0f;
+        }
+        rnnoise_process_frame(xgram_noise, frame, frame);
+        for (int i = 0; i < size; i++) {
+            const float value = frame[i];
+            samples[start + i] = (opus_int16) (value >= 32767.0f ? 32767.0f : value <= -32768.0f ? -32768.0f : value);
+        }
+    }
 }
 
 JNIEXPORT jint Java_org_thunderdog_challegram_N_startRecord(JNIEnv *env, jclass class, jstring path, jint sampleRate) {

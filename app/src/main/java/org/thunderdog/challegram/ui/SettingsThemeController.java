@@ -498,6 +498,11 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramReadAloudSetting, 0, R.string.XgramReadAloudSetting));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        // Recording: the voice messages' two, then the video messages'
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceHq, 0, R.string.XgramVoiceHq));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceNoiseFilter, 0, R.string.XgramVoiceNoiseFilter));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
         if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -1251,6 +1256,12 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramSkipSilence) {
       v.setData(R.string.XgramSkipSilenceSub);
       v.getToggler().setRadioEnabled(settings.skipSilence(), isUpdate);
+    } else if (itemId == R.id.btn_xgramVoiceHq) {
+      v.setData(R.string.XgramVoiceHqSub);
+      v.getToggler().setRadioEnabled(settings.voiceHq(), isUpdate);
+    } else if (itemId == R.id.btn_xgramVoiceNoiseFilter) {
+      v.setData(R.string.XgramVoiceNoiseFilterSub);
+      v.getToggler().setRadioEnabled(settings.voiceNoiseFilter(), isUpdate);
     } else if (itemId == R.id.btn_xgramPlayerLyrics) {
       v.setData(R.string.XgramPlayerLyricsSub);
       v.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
@@ -1302,6 +1313,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setReadAloud(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramSkipSilence) {
       settings.setSkipSilence(adapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramVoiceHq) {
+      settings.setVoiceHq(adapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramVoiceNoiseFilter) {
+      settings.setVoiceNoiseFilter(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPlayerLyrics) {
       settings.setPlayerLyrics(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramMusicLinks) {

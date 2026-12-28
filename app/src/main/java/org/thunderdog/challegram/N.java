@@ -110,6 +110,8 @@ public final class N {
   public static native int resumeRecord (String path, int sampleRate);
   public static native int writeFrame (ByteBuffer frame, int len);
   public static native void stopRecord (boolean allowResuming);
+  public static native void xgramPrepareRecord (boolean isHq, boolean filterNoise); // XGram: before startRecord and resumeRecord
+  public static native void xgramFilterNoise (ByteBuffer buffer, int length); // XGram: in place, for a multiple of 960 bytes
   public static native int openOpusFile (String path);
   public static native int seekOpusFile (float position);
   public static native int isOpusFile (String path);

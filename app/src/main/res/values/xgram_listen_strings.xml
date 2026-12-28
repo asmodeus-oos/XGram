@@ -4,6 +4,12 @@
   <string name="XgramSkipSilence">Skip silence</string>
   <string name="XgramSkipSilenceSub">Voice messages jump over the pauses</string>
   <string name="XgramSearchKwSkipSilence">skip silence, pause, gap, quiet, faster, voice message</string>
+  <string name="XgramVoiceHq">Record HQ voice messages</string>
+  <string name="XgramVoiceHqSub">Clearer sound, about twice the size</string>
+  <string name="XgramSearchKwVoiceHq">voice message, HQ, HD, quality, clear, sound, audio, bitrate, record, microphone</string>
+  <string name="XgramVoiceNoiseFilter">Less background noise</string>
+  <string name="XgramVoiceNoiseFilterSub">Quieter fans and traffic in the voice messages you record</string>
+  <string name="XgramSearchKwVoiceNoiseFilter">noise, background, fan, traffic, wind, filter, suppression, voice message, record, microphone</string>
   <!-- Links to YouTube Music (Media, links and camera, Links), and the sheet that opens for one -->
   <string name="XgramMusicLinks">YouTube Music links</string>
   <string name="XgramMusicLinksInfo">What a tap on a link to YouTube Music does</string>

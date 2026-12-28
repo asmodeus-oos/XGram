@@ -62,6 +62,10 @@ public class Recorder implements Runnable {
   private long samplesCount;
   private short[] recordSamples = new short[1024];
 
+  // XGram: 40 ms at a time instead of 4096 bytes, so that the noise filter always gets whole pieces of its 10 ms
+  private static final int XGRAM_BUFFER_SIZE = 3840;
+  private boolean xgramFiltersNoise; // Less background noise, as it was when this recording started
+
   private AutomaticGainControl agc;
   private NoiseSuppressor ns;
   private AcousticEchoCanceler aec;
@@ -190,7 +194,12 @@ public class Recorder implements Runnable {
 
     currentGeneration = generation;
 
+    // XGram: Record HQ voice messages and Less background noise (Media, links and camera)
+    final com.fahadali.xgram.XgramSettings xgram = com.fahadali.xgram.XgramSettings.instance();
+    xgramFiltersNoise = xgram.voiceNoiseFilter();
+
     try {
+      N.xgramPrepareRecord(xgram.voiceHq(), xgramFiltersNoise);
       if (isResume) {
         if (resumeFile == null || !U.moveFile(resumeFile, new File(generation.destinationPath + ".resume"))) {
           dispatchError();
@@ -219,7 +228,7 @@ public class Recorder implements Runnable {
       if (buffers == null) {
         buffers = new ArrayList<>(5);
         for (int i = 0; i < 5; i++) {
-          ByteBuffer buffer = ByteBuffer.allocateDirect(4096);
+          ByteBuffer buffer = ByteBuffer.allocateDirect(XGRAM_BUFFER_SIZE);
           buffer.order(ByteOrder.nativeOrder());
           buffers.add(buffer);
         }
@@ -308,7 +317,7 @@ public class Recorder implements Runnable {
 
     ByteBuffer buffer;
     if (buffers.isEmpty()) {
-      buffer = ByteBuffer.allocateDirect(bufferSize);
+      buffer = ByteBuffer.allocateDirect(XGRAM_BUFFER_SIZE);
       buffer.order(ByteOrder.nativeOrder());
     } else {
       buffer = buffers.get(0);
@@ -328,6 +337,10 @@ public class Recorder implements Runnable {
     final ByteBuffer finalBuffer = buffer;
     final boolean flush = length != buffer.capacity();
 
+    // XGram: before the waveform is made, so that it shows what will be heard
+    if (xgramFiltersNoise) {
+      N.xgramFilterNoise(buffer, length);
+    }
     calculateMaxAmplitude(buffer, length);
 
     encodeThread.post(() -> processBuffer(finalBuffer, flush), 0);
@@ -523,7 +536,7 @@ public class Recorder implements Runnable {
       if (NoiseSuppressor.isAvailable()) {
         ns = NoiseSuppressor.create(recorder.getAudioSessionId());
         if (ns != null)
-          ns.setEnabled(isGoodAudioEffect(ns));
+          ns.setEnabled(!xgramFiltersNoise && isGoodAudioEffect(ns)); // XGram: one filter at a time
       } else {
         Log.w(Log.TAG_VOICE, "NoiseSuppressor is not available on this device");
       }

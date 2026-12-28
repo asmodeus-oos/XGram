@@ -159,6 +159,9 @@ endif()
 # opusfile
 include("${PROJECT_SOURCE_DIR}/BuildOpusfile.cmake")
 
+# XGram: rnnoise, for voice messages
+include("${PROJECT_SOURCE_DIR}/BuildRNNoise.cmake")
+
 # tlottie
 set(TLOTTIE_LIB_PATH "${TLOTTIE_DIR}/${ANDROID_ABI}/lib/libtlottie.a")
 add_library(tlottie STATIC IMPORTED)
@@ -283,6 +286,7 @@ target_link_libraries(${NATIVE_LIB}
   ogg
   opusfile
   opus
+  xgram_rnnoise
   tlottie
   lz4
   prisma
