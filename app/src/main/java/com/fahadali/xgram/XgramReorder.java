@@ -450,6 +450,7 @@ public final class XgramReorder {
     private final String list;
     private final KeyOf<ListItem> keyOf, groupOf;
     private final Runnable onChanged;
+    private final @Nullable me.vkryl.core.lambda.RunnableData<List<String>> saver;
     private final ItemTouchHelper helper;
     private final HandleModifier handle = new HandleModifier();
 
@@ -459,6 +460,16 @@ public final class XgramReorder {
      * @param onChanged after the user dropped a row in a new place (the order is saved by then)
      */
     public Ui (RecyclerView recyclerView, SettingsAdapter adapter, String list, KeyOf<ListItem> keyOf, @Nullable KeyOf<ListItem> groupOf, @Nullable Runnable onChanged) {
+      this(recyclerView, adapter, list, keyOf, groupOf, onChanged, null);
+    }
+
+    /** For rows whose order isn't one of the lists here: {@code saver} gets the keys in their new order. */
+    public Ui (RecyclerView recyclerView, SettingsAdapter adapter, me.vkryl.core.lambda.RunnableData<List<String>> saver, KeyOf<ListItem> keyOf) {
+      this(recyclerView, adapter, null, keyOf, null, null, saver);
+    }
+
+    private Ui (RecyclerView recyclerView, SettingsAdapter adapter, @Nullable String list, KeyOf<ListItem> keyOf, @Nullable KeyOf<ListItem> groupOf, @Nullable Runnable onChanged, @Nullable me.vkryl.core.lambda.RunnableData<List<String>> saver) {
+      this.saver = saver;
       this.recyclerView = recyclerView;
       this.adapter = adapter;
       this.list = list;
@@ -503,7 +514,11 @@ public final class XgramReorder {
           keys.add(key);
         }
       }
-      save(list, keys);
+      if (saver != null) {
+        saver.runWithData(keys);
+      } else {
+        save(list, keys);
+      }
       if (onChanged != null) {
         onChanged.run();
       }

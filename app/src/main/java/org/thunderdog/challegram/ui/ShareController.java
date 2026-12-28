@@ -1650,11 +1650,13 @@ public class ShareController extends TelegramViewController<ShareController.Args
       protected void setChatData (ListItem item, VerticalChatView chatView) {
         if (item.getId() == R.id.btn_xgramShareToStory) {
           chatView.xgramSetStory(); // XGram
+          chatView.xgramSetFavorite(false);
           return;
         }
         TGFoundChat chat = (TGFoundChat) item.getData();
         chatView.setPreviewActionListProvider(ShareController.this);
         chatView.setChat(chat);
+        chatView.xgramSetFavorite(com.fahadali.xgram.chats.XgramShareFavorites.isFavorite(tdlib, chat.getAnyId())); // XGram
         chatView.setIsChecked(isChecked(chat.getAnyId()), false);
       }
     };
@@ -1766,12 +1768,13 @@ public class ShareController extends TelegramViewController<ShareController.Args
       public boolean modifySlice (TdlibChatListSlice chatListSlice, List<TdlibChatListSlice.Entry> slice, int currentSize) {
         TdApi.ChatList chatList = chatListSlice.chatList();
         int index = 0;
+        final boolean xgramFavorites = chatListSlice.xgramHasFavorites(); // XGram: Saved Messages stays before them, pinned or not
         for (TdlibChatListSlice.Entry entry : slice) {
           if (tdlib.isSelfChat(entry.chat)) {
             if (currentSize > 0) {
               slice.remove(index);
               return true;
-            } else if (index == 0 || ChatPosition.isPinned(entry.chat, chatList)) {
+            } else if (index == 0 || ChatPosition.isPinned(entry.chat, chatList) && !xgramFavorites) {
               return false;
             } else {
               slice.remove(index);
@@ -1784,7 +1787,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
         }
         if (currentSize == 0 && TD.isChatListMain(chatList)) {
           TdApi.Chat selfChat = tdlib.selfChat();
-          if (selfChat != null && !ChatPosition.isPinned(selfChat, chatList)) {
+          if (selfChat != null && (!ChatPosition.isPinned(selfChat, chatList) || xgramFavorites)) {
             TdlibChatListSlice.Entry entry = new TdlibChatListSlice.Entry(selfChat, chatList, ChatPosition.findPosition(selfChat, chatList), true);
             entry.bringToTop();
             slice.add(0, entry);
@@ -1799,6 +1802,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
     /**/
     // FIXME replace Math.max with proper fix.
     int startLoadCount = Math.max(20, Screen.calculateLoadingItems(Screen.dp(95f), 1) * calculateSpanCount());
+    list.xgramShowFavorites(); // XGram: favorite chats first
     list.initializeList(this, entries -> processChats(list.chatList(), entries), startLoadCount, () -> {
       executeScheduledAnimation();
       runOnUiThreadOptional(() -> xgramCheckEmptyList(chatList)); // after the chats, if any, are displayed
@@ -1934,10 +1938,23 @@ public class ShareController extends TelegramViewController<ShareController.Args
     }
 
     items.add(new BaseView.ActionItem(R.id.btn_selectChat, R.drawable.baseline_playlist_add_check_24, Lang.getString(isChecked(chat.getAnyId()) ? R.string.Unselect : R.string.Select)));
+    // XGram: Favorite chats come first here
+    final boolean xgramFavorite = tdChat != null && com.fahadali.xgram.chats.XgramShareFavorites.isFavorite(tdlib, tdChat.id);
+    if (tdChat != null && !tdlib.isSelfChat(tdChat)) {
+      items.add(new BaseView.ActionItem(R.id.btn_xgramFavoriteChat, xgramFavorite ? R.drawable.baseline_star_border_24 : R.drawable.baseline_star_24, Lang.getString(xgramFavorite ? R.string.XgramR5ComposerRemoveFromFavorites : R.string.XgramR5ComposerAddToFavorites)));
+    }
 
     return new ForceTouchView.ActionListener() {
       @Override
       public void onForceTouchAction (ForceTouchView.ForceTouchContext context, int actionId, Object arg) {
+        if (actionId == R.id.btn_xgramFavoriteChat) {
+          com.fahadali.xgram.chats.XgramShareFavorites.setFavorite(tdlib, tdChat.id, !xgramFavorite);
+          ((VerticalChatView) v).xgramSetFavorite(!xgramFavorite);
+          for (TdlibChatListSlice list : listByChatList.values()) {
+            list.xgramSetFavorite(tdChat.id, !xgramFavorite);
+          }
+          return;
+        }
         if (actionId == R.id.btn_openSendersMenu) {
           MessagesController.getChatAvailableMessagesSenders(tdlib, tdChat.id, result -> {
             final SetSenderController c = new SetSenderController(ShareController.this.context, tdlib);

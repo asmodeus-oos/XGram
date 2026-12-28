@@ -173,6 +173,18 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
     invalidate();
   }
 
+  // XGram: a favorite chat of the share sheet: a small star before its name
+
+  private boolean xgramFavorite;
+
+  public void xgramSetFavorite (boolean isFavorite) {
+    if (xgramFavorite != isFavorite) {
+      xgramFavorite = isFavorite;
+      buildTrimmedTitle();
+      invalidate();
+    }
+  }
+
   /** The plus at the photo's bottom end, where a picked chat has its check (XgramM3Sheets.drawAvatarCheck). */
   private void xgramDrawStoryPlus (Canvas c) {
     final boolean m3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
@@ -239,6 +251,9 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
     boolean isSecret = chat != null && chat.isSecret();
     if (isSecret) {
       availWidth -= Screen.dp(SECURE_OFFSET);
+    }
+    if (xgramFavorite) {
+      availWidth -= Screen.dp(XGRAM_STAR_OFFSET); // XGram
     }
     if (availWidth > 0 && !StringUtils.isEmpty(title)) {
       trimmedTitle = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? new Text.Builder(title, availWidth, com.fahadali.xgram.appearance.XgramM3Profile.flexTextProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M)), this).singleLine().build() : new Text.Builder(title, availWidth, Paints.robotoStyleProvider(13), this).singleLine().build(); // XGram M3E: labelMedium in Google Sans Flex
@@ -404,13 +419,24 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
       boolean isSecret = chat != null && chat.isSecret();
       int startX;
       int startY = getMeasuredHeight() / 2 + Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 24f : 22f);
+      final int xgramStarWidth = xgramFavorite ? Screen.dp(XGRAM_STAR_OFFSET) : 0; // XGram
       if (isSecret) {
         Drawable d = Icons.getSecureSmallDrawable();
-        startX = getMeasuredWidth() / 2 - (trimmedTitle.getWidth() + d.getMinimumWidth()) / 2;
+        startX = getMeasuredWidth() / 2 - (trimmedTitle.getWidth() + d.getMinimumWidth() + xgramStarWidth) / 2;
         Drawables.draw(c, d, startX, startY + trimmedTitle.getHeight() / 2 - d.getMinimumHeight() / 2, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Paints.getPorterDuffPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.TERTIARY)) : Paints.getGreenPorterDuffPaint()); // XGram: tertiary lock
         startX += d.getMinimumWidth();
       } else {
-        startX = getMeasuredWidth() / 2 - trimmedTitle.getWidth() / 2;
+        startX = getMeasuredWidth() / 2 - (trimmedTitle.getWidth() + xgramStarWidth) / 2;
+      }
+      if (xgramFavorite) {
+        // XGram: before the name, which is on its right in a right-to-left language
+        final Drawable star = getSparseDrawable(R.drawable.xgram_star_12, ColorId.NONE);
+        final int starX = Lang.rtl() ? startX + trimmedTitle.getWidth() + xgramStarWidth - star.getMinimumWidth() : startX;
+        Drawables.draw(c, star, starX, startY + trimmedTitle.getHeight() / 2f - star.getMinimumHeight() / 2f, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
+          Paints.getPorterDuffPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT)) : PorterDuffPaint.get(ColorId.icon));
+        if (!Lang.rtl()) {
+          startX += xgramStarWidth;
+        }
       }
       trimmedTitle.draw(c, startX, startY);
       paint.setColor(sourceColor);
@@ -445,6 +471,7 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
   }
 
   private static final float SECURE_OFFSET = 12f;
+  private static final float XGRAM_STAR_OFFSET = 14f; // XGram: the 12dp star and its gap
 
   private static TextPaint getTextPaint () {
     return Paints.getSmallTitlePaint();

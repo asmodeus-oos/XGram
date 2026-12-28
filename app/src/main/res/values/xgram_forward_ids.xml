@@ -9,6 +9,11 @@
   <item type="id" name="btn_xgramShareOptions" />
   <item type="id" name="btn_xgramShareOption" />
   <item type="id" name="controller_xgramShareOptions" />
+  <!-- Settings → Message box and sending: Favorite chats (com.fahadali.xgram.chats.XgramShareFavoritesController) -->
+  <item type="id" name="btn_xgramFavoriteChats" />
+  <item type="id" name="btn_xgramFavoriteChatAdd" />
+  <item type="id" name="btn_xgramFavoriteChat" />
+  <item type="id" name="controller_xgramFavoriteChats" />
   <!-- Swipe on a message: Forward without sender -->
   <item type="id" name="btn_xgramSwipeForwardNoSender" />
 </resources>

@@ -84,6 +84,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -110,6 +111,7 @@ import kotlin.math.abs
  * One row of a reorderable group. [checked] null: the row has no switch, it can only move. [enabled] false greys
  * the switch out (it does nothing until another setting is on; [subtitle] can say which); the row still moves.
  * [inMore] not null: a More toggle before the switch (Message menu: the option waits under the menu's More).
+ * [onTap]: what a tap on a row without a switch does.
  */
 class ReorderRow(
   val key: String,
@@ -118,7 +120,8 @@ class ReorderRow(
   val checked: Boolean? = null,
   val enabled: Boolean = true,
   val subtitle: String? = null,
-  val inMore: Boolean? = null
+  val inMore: Boolean? = null,
+  val onTap: (() -> Unit)? = null
 )
 
 /** Content type of a reorderable group in the page's list (PageBlock.TYPE_* leave 10 free for it). */
@@ -618,12 +621,25 @@ private fun ReorderItem(
     )
   } else {
     // A row that can only move: the interactive item too, so its press and dragged states match the rows around it. A
-    // tap does nothing; screen readers read its text as one label, with the move actions.
+    // tap does nothing unless the row has something for it; screen readers read its text as one label, with the move
+    // actions.
+    val onTap = row.onTap
     val description = if (subtitle != null) row.title + ", " + subtitle else row.title
     SegmentedListItem(
-      onClick = { },
+      onClick = {
+        // letting go of a row that was held is no tap
+        if (onTap != null && state.acceptsClick()) {
+          onTap()
+        }
+      },
       shapes = shapes,
-      modifier = modifier.clearAndSetSemantics { contentDescription = description },
+      modifier = modifier.clearAndSetSemantics {
+        contentDescription = description
+        if (onTap != null) {
+          role = Role.Button
+          onClick { onTap(); true }
+        }
+      },
       leadingContent = leading,
       supportingContent = supporting,
       colors = colors,

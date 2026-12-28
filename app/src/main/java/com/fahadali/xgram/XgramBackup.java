@@ -100,12 +100,13 @@ public final class XgramBackup {
     "xgram_sb_", "xgram_ghost_ex_", "xgram_tabs_side_", "xgram_drawer_hide_", "xgram_input_hide_", XgramSettings.KEY_UNDO_SEND_EXCLUDE,
     // per account: removed by reset, but exported by Telegram user in "accounts" (see exportAccounts)
     XgramSettings.KEY_HIDE_FOLDERS, XgramSettings.KEY_HIDE_ALL_CHATS, com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX,
-    XgramSettings.KEY_START_FOLDER_PREFIX // ints, never exported as booleans: isPerAccountKey
+    XgramSettings.KEY_START_FOLDER_PREFIX, // ints, never exported as booleans: isPerAccountKey
+    com.fahadali.xgram.chats.XgramShareFavorites.PREFIX // Favorite chats: ids, the same
   };
 
   /** Kept per account slot, so exported by Telegram user in "accounts" instead of as they are. */
   private static boolean isPerAccountKey (String key) {
-    return key.startsWith(XgramSettings.KEY_HIDE_FOLDERS) || key.startsWith(XgramSettings.KEY_HIDE_ALL_CHATS) || key.startsWith(com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX) || key.startsWith(XgramSettings.KEY_START_FOLDER_PREFIX);
+    return key.startsWith(XgramSettings.KEY_HIDE_FOLDERS) || key.startsWith(XgramSettings.KEY_HIDE_ALL_CHATS) || key.startsWith(com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX) || key.startsWith(XgramSettings.KEY_START_FOLDER_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramShareFavorites.PREFIX);
   }
   /** Telegram X's own per account list of folders hidden on this device ("Hide in XGram" in Chat folders). */
   private static final String HIDDEN_FOLDERS_KEY = "disabled_chat_filter_ids";
@@ -143,6 +144,7 @@ public final class XgramBackup {
     values.put("startFolder", XgramSettings.instance().startFolder(account.id)); // Start folder (Chat list)
     values.put("hideArchive", TdlibSettingsManager.xgramHideArchive(account)); // Archive: pinned at the top or hidden (Chat list)
     values.put("autoTranslate", com.fahadali.xgram.chats.XgramAutoTranslate.exportAccount(account.id)); // chats set in their menu
+    values.put("shareFavorites", com.fahadali.xgram.chats.XgramShareFavorites.exportAccount(account.id)); // Favorite chats
     values.put("later", com.fahadali.xgram.later.XgramLater.exportAccount(account.id)); // Later: pending and due items
     return values;
   }
@@ -185,6 +187,9 @@ public final class XgramBackup {
       }
       if (values.has("autoTranslate")) {
         com.fahadali.xgram.chats.XgramAutoTranslate.importAccount(account.id, values.optJSONObject("autoTranslate"));
+      }
+      if (values.has("shareFavorites")) {
+        com.fahadali.xgram.chats.XgramShareFavorites.importAccount(account.id, values.optJSONArray("shareFavorites"));
       }
       com.fahadali.xgram.later.XgramLater.importAccount(account.id, values.optJSONArray("later")); // Later: merged, local items win
       count++;
@@ -406,6 +411,7 @@ public final class XgramBackup {
     // Ghost mode is off after a reset: counters lowered on this device go back to the server's.
     com.fahadali.xgram.ghost.XgramLocalRead.clearAll();
     com.fahadali.xgram.chats.XgramAutoTranslate.reload();
+    com.fahadali.xgram.chats.XgramShareFavorites.reload();
     com.fahadali.xgram.chats.XgramChatMenu.reload();
     com.fahadali.xgram.chats.XgramListMenu.reload();
     com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();

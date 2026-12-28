@@ -20,6 +20,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramForwardOptions
 import com.fahadali.xgram.chats.XgramInputButtonsController
+import com.fahadali.xgram.chats.XgramShareFavorites
 import com.fahadali.xgram.chats.XgramUndoSend
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -30,6 +31,7 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.layout.XgramKeyboard
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.unsorted.Settings
 
 /**
@@ -190,6 +192,11 @@ fun MessageBoxPage() {
             settings.setForwardSender(picked)
           }
         )
+      }
+      // The first chats of the share sheet
+      val favorites = XgramShareFavorites.shown(host.tdlib).size
+      value(R.id.btn_xgramFavoriteChats, s(R.string.XgramFavoriteChats), if (favorites > 0) Lang.plural(R.string.xChats, favorites.toLong()) else s(R.string.XgramNone)) {
+        host.openPage(XgramPage.FAVORITE_CHATS)
       }
       // What holding Send shows in the share sheet, in the user's order
       value(

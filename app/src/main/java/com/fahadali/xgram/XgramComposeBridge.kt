@@ -100,6 +100,7 @@ object XgramComposeBridge {
         XgramSettingsController.SUB_SELECTION_MENU -> XgramPage.SELECTION_MENU
         XgramSettingsController.SUB_ATTACH_TABS -> XgramPage.ATTACH_TABS
         XgramSettingsController.SUB_SHARE_OPTIONS -> XgramPage.SHARE_OPTIONS
+        XgramSettingsController.SUB_FAVORITE_CHATS -> XgramPage.FAVORITE_CHATS
         else -> XgramPage.fromSection(e.section)
       }
       XgramSearchHit(page, e.section, e.subPage, e.id, e.key, e.isToggle, e.iconRes, e.title, e.titleLower, e.path, e, e.pathParts)

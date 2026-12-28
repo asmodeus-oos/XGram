@@ -70,11 +70,19 @@ public final class TdlibChatListSlice implements Destroyable {
      */
     private long xgramRaised;
 
+    /** XGram: its place among the favorite chats in the share sheet (1 is the first), 0: none. Set like xgramRaised. */
+    private int xgramFavorite;
+
     @Override
     public int compareTo (TdlibChatList.Entry other) {
       long otherTime = other instanceof Entry ? ((Entry) other).broughtToTopTime : 0;
       if (this.broughtToTopTime != otherTime) {
         return Long.compare(otherTime, this.broughtToTopTime);
+      }
+      // XGram: favorite chats of the share sheet, before the pinned ones
+      final int otherFavorite = other instanceof Entry ? ((Entry) other).xgramFavorite : 0;
+      if (this.xgramFavorite != otherFavorite) {
+        return this.xgramFavorite == 0 ? 1 : otherFavorite == 0 ? -1 : Integer.compare(this.xgramFavorite, otherFavorite);
       }
       // XGram Later: pinned and special (sponsored proxy, PSA) chats first, in TDLib's order, then the woken chats (newest
       // first), then the natural order. The tier depends on the entry alone, so the order stays transitive.
@@ -167,6 +175,7 @@ public final class TdlibChatListSlice implements Destroyable {
   @TdlibThread
   protected int findInsertIndex (Entry entry) {
     entry.xgramRaised = xgramMerge && !Entry.xgramTop(entry) ? com.fahadali.xgram.later.XgramLater.raisedAt(tdlib, entry.chat.id) : 0; // XGram Later
+    entry.xgramFavorite = xgramFavoritePlace(entry.chat.id); // XGram
     final int atIndex = Collections.binarySearch(filteredList, entry);
     if (atIndex >= 0)
       throw new IllegalStateException();
@@ -208,6 +217,9 @@ public final class TdlibChatListSlice implements Destroyable {
         }
         if (xgramHiddenArchive != null && indexOfChat(chat.id) != -1) {
           return; // XGram: Hidden chats, already listed from the Archive
+        }
+        if (xgramFavorites != null && indexOfChat(chat.id) != -1) {
+          return; // XGram: a favorite chat, listed first before its list was loaded
         }
         if (xgramMerge) {
           // XGram: a community shows as one row; the member may already be there as its front.
@@ -356,6 +368,7 @@ public final class TdlibChatListSlice implements Destroyable {
             addedEntries.add(new Entry(entry.chat, entry.chatList, entry.effectivePosition, keepPositions));
           }
         }
+        xgramAddFavorites(addedEntries);
         if (addedEntries.isEmpty()) {
           return;
         }
@@ -389,7 +402,8 @@ public final class TdlibChatListSlice implements Destroyable {
     };
 
     loadingInitialChunk = true;
-    sourceList.initializeList(filter, listener, callback, this.maxSize = initialChunkSize, () -> {
+    this.maxSize = initialChunkSize;
+    final Runnable load = () -> sourceList.initializeList(filter, listener, callback, initialChunkSize, () -> {
       loadingInitialChunk = false;
       xgramReady = true;
       xgramLocalSyncAll(); // XGram: Archive on this phone
@@ -399,6 +413,133 @@ public final class TdlibChatListSlice implements Destroyable {
         onLoadInitialChunk.run();
       }
     });
+    if (xgramFavorites != null && com.fahadali.xgram.chats.XgramShareFavorites.ids(tdlib.id()).length > 0) {
+      // XGram: the favorite chats first, so they are in their place when the list shows and nothing jumps
+      com.fahadali.xgram.chats.XgramShareFavorites.load(tdlib, () -> {
+        if (!isDestroyed()) {
+          load.run();
+        }
+      });
+    } else {
+      load.run();
+    }
+  }
+
+  // XGram: favorite chats, first in the share sheet (XgramShareFavorites). Only its lists have them.
+
+  /** Each favorite chat's place, which it keeps while the list is open. Null: a list without favorites. TDLib thread. */
+  private java.util.Map<Long, Integer> xgramFavorites;
+  private int xgramLastFavorite;
+  private boolean xgramFavoritesAdded;
+
+  /** Call before {@link #initializeList}. */
+  public void xgramShowFavorites () {
+    xgramFavorites = new java.util.HashMap<>();
+  }
+
+  @TdlibThread
+  public boolean xgramHasFavorites () {
+    return xgramFavorites != null && !xgramFavorites.isEmpty();
+  }
+
+  private int xgramFavoritePlace (long chatId) {
+    final Integer place = xgramFavorites != null ? xgramFavorites.get(chatId) : null;
+    return place != null ? place : 0;
+  }
+
+  /** All chats shows every favorite, an archived one too; a folder those in it. */
+  private boolean xgramShowsFavorite (TdApi.Chat chat) {
+    if (filter != null && !filter.accept(chat) || xgramHidden(chat)) {
+      return false;
+    }
+    final TdApi.ChatPosition position = ChatPosition.findPosition(chat, sourceList.chatList());
+    return sourceList.chatList().getConstructor() == TdApi.ChatListMain.CONSTRUCTOR || position != null && position.order != 0;
+  }
+
+  /** Puts the favorite chats in front of the first chats of the list. */
+  @TdlibThread
+  private void xgramAddFavorites (List<Entry> entries) {
+    if (xgramFavorites == null || xgramFavoritesAdded) {
+      return;
+    }
+    xgramFavoritesAdded = true;
+    int at = 0;
+    for (long chatId : com.fahadali.xgram.chats.XgramShareFavorites.ids(tdlib.id())) {
+      final TdApi.Chat chat = tdlib.chat(chatId);
+      if (chat == null || !xgramShowsFavorite(chat) || indexOfChat(chatId) != -1) {
+        continue;
+      }
+      Entry entry = null;
+      for (int i = at; i < entries.size() && entry == null; i++) {
+        if (entries.get(i).chat.id == chatId) {
+          entry = entries.remove(i);
+        }
+      }
+      if (entry == null) {
+        entry = new Entry(chat, sourceList.chatList(), ChatPosition.findPosition(chat, sourceList.chatList()), keepPositions);
+      }
+      xgramFavorites.put(chatId, ++xgramLastFavorite);
+      entry.xgramFavorite = xgramLastFavorite;
+      entries.add(at++, entry);
+    }
+  }
+
+  /** While the list is open: a new favorite goes after the others, one that is none any more to its own place. */
+  public void xgramSetFavorite (long chatId, boolean isFavorite) {
+    tdlib.runOnTdlibThread(() -> {
+      if (xgramFavorites == null || subListener == null || isDestroyed() || isFavorite == xgramFavorites.containsKey(chatId)) {
+        return;
+      }
+      final TdApi.Chat chat = tdlib.chat(chatId);
+      if (chat == null || isFavorite && !xgramShowsFavorite(chat)) {
+        return;
+      }
+      if (isFavorite) {
+        xgramFavorites.put(chatId, ++xgramLastFavorite);
+      } else {
+        xgramFavorites.remove(chatId);
+      }
+      synchronized (filteredList) {
+        final int fromIndex = indexOfChat(chatId);
+        if (fromIndex != -1) {
+          final Entry entry = filteredList.remove(fromIndex);
+          final int toIndex = findInsertIndex(entry);
+          filteredList.add(toIndex, entry);
+          xgramDispatchMove(entry, fromIndex, toIndex);
+        } else if (isFavorite) {
+          final Entry entry = new Entry(chat, sourceList.chatList(), ChatPosition.findPosition(chat, sourceList.chatList()), keepPositions);
+          final int atIndex = findInsertIndex(entry);
+          filteredList.add(atIndex, entry);
+          if (atIndex < displayCount) {
+            subListener.onChatAdded(sourceList, chat, atIndex, new Tdlib.ChatChange(entry.effectivePosition, Tdlib.ChatChange.ALL));
+            displayCount++;
+            subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_ADDED);
+          }
+        }
+      }
+      dispatchChats(0);
+    });
+  }
+
+  /** Tells the list on screen that an entry moved, for as much of it as shows. */
+  @TdlibThread
+  private void xgramDispatchMove (Entry entry, int fromIndex, int toIndex) {
+    if (toIndex == fromIndex) {
+      return;
+    }
+    final Tdlib.ChatChange change = new Tdlib.ChatChange(entry.effectivePosition, Tdlib.ChatChange.ALL);
+    if (fromIndex < displayCount && toIndex < displayCount) {
+      subListener.onChatMoved(sourceList, entry.chat, fromIndex, toIndex, change);
+      subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_MOVED);
+    } else if (fromIndex < displayCount) {
+      subListener.onChatRemoved(sourceList, entry.chat, fromIndex, change);
+      displayCount--;
+      subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_REMOVED);
+    } else if (toIndex < displayCount) {
+      subListener.onChatAdded(sourceList, entry.chat, toIndex, change);
+      displayCount++;
+      subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_ADDED);
+    }
   }
 
   private boolean loadingInitialChunk;
@@ -833,19 +974,7 @@ public final class TdlibChatListSlice implements Destroyable {
       if (toIndex == fromIndex) {
         return;
       }
-      Tdlib.ChatChange change = new Tdlib.ChatChange(entry.effectivePosition, Tdlib.ChatChange.ALL);
-      if (fromIndex < displayCount && toIndex < displayCount) {
-        subListener.onChatMoved(sourceList, entry.chat, fromIndex, toIndex, change);
-        subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_MOVED);
-      } else if (fromIndex < displayCount) {
-        subListener.onChatRemoved(sourceList, entry.chat, fromIndex, change);
-        displayCount--;
-        subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_REMOVED);
-      } else if (toIndex < displayCount) {
-        subListener.onChatAdded(sourceList, entry.chat, toIndex, change);
-        displayCount++;
-        subListener.onChatListChanged(sourceList, ChatListListener.ChangeFlags.ITEM_ADDED);
-      }
+      xgramDispatchMove(entry, fromIndex, toIndex);
     }
     dispatchChats(0);
   }
