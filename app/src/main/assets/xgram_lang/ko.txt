@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	멋지네요!
 XgramStyleEmoji	이모지
 XgramStyleLineIn	다른 사람의 메시지
 XgramStyleLineOut	내 메시지
+XgramStyleLineStandard	기본
+XgramStyleOutline	테두리
 XgramStylePlainTimeInfo	말풍선이 없는 메시지는 끝에 조회수와 함께 시간이 표시됩니다
 XgramStyleShape	모양
 XgramStyleSizes	크기

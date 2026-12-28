@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	நல்லா இருக்கு!
 XgramStyleEmoji	எமோஜி
 XgramStyleLineIn	பிறர் செய்திகள்
 XgramStyleLineOut	உங்கள் செய்திகள்
+XgramStyleLineStandard	இயல்பு
+XgramStyleOutline	எல்லை
 XgramStylePlainTimeInfo	பபிள் இல்லாத செய்திகளில் இது கடைசியில், பார்வைகளுடன் தெரியும்
 XgramStyleShape	வடிவம்
 XgramStyleSizes	அளவுகள்

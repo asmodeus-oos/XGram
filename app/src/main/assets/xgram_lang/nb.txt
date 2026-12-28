@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Andres meldinger
 XgramStyleLineOut	Dine meldinger
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Omriss
 XgramStylePlainTimeInfo	Meldinger uten bobler viser det på slutten, sammen med visningene
 XgramStyleShape	Form
 XgramStyleSizes	Størrelser

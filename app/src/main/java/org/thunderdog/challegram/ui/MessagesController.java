@@ -3753,7 +3753,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void xgramMakeStylePanel (Context context) {
     xgramStyleWallpapers = new WallpaperAdapter(this, ThemeManager.instance().currentTheme(false).getId());
-    xgramPreviewPlain = xgramInChatStyle() && xgramStyleTool != com.fahadali.xgram.compose.XgramChatStylePanel.WALLPAPER && !tdlib.settings().useBubbles();
+    xgramPreviewPlain = xgramInChatStyle() && !com.fahadali.xgram.compose.XgramChatStylePanel.needsBubbles(xgramStyleTool) && !tdlib.settings().useBubbles();
     xgramStylePanel = new com.fahadali.xgram.compose.XgramChatStylePanel(context, tdlib, new com.fahadali.xgram.compose.XgramChatStylePanel.Host() {
       @Override
       public void onStyleChanged (boolean reload) {

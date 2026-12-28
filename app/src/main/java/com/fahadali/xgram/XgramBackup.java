@@ -64,7 +64,7 @@ public final class XgramBackup {
     // Reactions in channels (Messages)
     XgramSettings.KEY_CHANNEL_REACTIONS,
     // Bubble outline (Chat style)
-    XgramSettings.KEY_BUBBLE_OUTLINE,
+    XgramSettings.KEY_BUBBLE_OUTLINE, XgramSettings.KEY_BUBBLE_LINE_ACCENT,
     // Bigger text, kept for three lines (Chat list view)
     XgramSettings.KEY_CHAT_LIST_BIG_TEXT,
     // Ask before sending (Message box and sending)

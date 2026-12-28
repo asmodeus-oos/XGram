@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Che bello!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Messaggi degli altri
 XgramStyleLineOut	I tuoi messaggi
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Contorno
 XgramStylePlainTimeInfo	I messaggi senza bolle lo mostrano alla fine, con le visualizzazioni
 XgramStyleShape	Forma
 XgramStyleSizes	Dimensioni

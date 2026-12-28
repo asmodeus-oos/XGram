@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Красота!
 XgramStyleEmoji	Эмодзи
 XgramStyleLineIn	Чужие сообщения
 XgramStyleLineOut	Ваши сообщения
+XgramStyleLineStandard	Обычный
+XgramStyleOutline	Контур
 XgramStylePlainTimeInfo	В сообщениях без блоков оно в конце, вместе с просмотрами
 XgramStyleShape	Форма
 XgramStyleSizes	Размеры

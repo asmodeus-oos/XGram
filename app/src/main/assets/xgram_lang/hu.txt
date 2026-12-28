@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Jól néz ki!
 XgramStyleEmoji	Emodzsik
 XgramStyleLineIn	Mások üzenetei
 XgramStyleLineOut	A te üzeneteid
+XgramStyleLineStandard	Szokásos
+XgramStyleOutline	Körvonal
 XgramStylePlainTimeInfo	A buborék nélküli üzeneteken a végén látszik, a megtekintésekkel
 XgramStyleShape	Alak
 XgramStyleSizes	Méretek

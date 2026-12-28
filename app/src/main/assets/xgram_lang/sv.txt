@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Ser bra ut!
 XgramStyleEmoji	Emojier
 XgramStyleLineIn	Andras meddelanden
 XgramStyleLineOut	Dina meddelanden
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Kontur
 XgramStylePlainTimeInfo	Meddelanden utan bubblor visar den i slutet, med visningarna
 XgramStyleShape	Form
 XgramStyleSizes	Storlekar

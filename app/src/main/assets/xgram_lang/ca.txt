@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Fa goig!
 XgramStyleEmoji	Emojis
 XgramStyleLineIn	Missatges dels altres
 XgramStyleLineOut	Els teus missatges
+XgramStyleLineStandard	Estàndard
+XgramStyleOutline	Contorn
 XgramStylePlainTimeInfo	Els missatges sense bombolla la mostren al final, amb les visualitzacions
 XgramStyleShape	Forma
 XgramStyleSizes	Mides

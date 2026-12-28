@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Выглядае добра!
 XgramStyleEmoji	Эмодзі
 XgramStyleLineIn	Паведамленні іншых
 XgramStyleLineOut	Вашы паведамленні
+XgramStyleLineStandard	Звычайны
+XgramStyleOutline	Контур
 XgramStylePlainTimeInfo	У паведамленнях без бурбалак час стаіць у канцы, разам з праглядамі
 XgramStyleShape	Форма
 XgramStyleSizes	Памеры

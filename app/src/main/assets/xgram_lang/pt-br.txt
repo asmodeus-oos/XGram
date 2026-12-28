@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Ficou ótimo!
 XgramStyleEmoji	Emojis
 XgramStyleLineIn	Mensagens de outros
 XgramStyleLineOut	Suas mensagens
+XgramStyleLineStandard	Padrão
+XgramStyleOutline	Contorno
 XgramStylePlainTimeInfo	Mensagens sem balão mostram o horário no fim, com as visualizações
 XgramStyleShape	Forma
 XgramStyleSizes	Tamanhos

@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Izgleda odlično!
 XgramStyleEmoji	Emojiji
 XgramStyleLineIn	Tuđe poruke
 XgramStyleLineOut	Vaše poruke
+XgramStyleLineStandard	Standardno
+XgramStyleOutline	Obrub
 XgramStylePlainTimeInfo	Poruke bez oblačića prikazuju ga na kraju, uz broj prikaza
 XgramStyleShape	Oblik
 XgramStyleSizes	Veličine

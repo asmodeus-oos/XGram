@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Dobrze wygląda!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Wiadomości innych osób
 XgramStyleLineOut	Twoje wiadomości
+XgramStyleLineStandard	Standardowy
+XgramStyleOutline	Kontur
 XgramStylePlainTimeInfo	Wiadomości bez dymków pokazują ją na końcu, przy wyświetleniach
 XgramStyleShape	Kształt
 XgramStyleSizes	Rozmiary

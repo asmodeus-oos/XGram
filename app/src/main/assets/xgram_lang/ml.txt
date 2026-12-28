@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	കൊള്ളാം!
 XgramStyleEmoji	ഇമോജി
 XgramStyleLineIn	മറ്റുള്ളവരുടെ സന്ദേശങ്ങൾ
 XgramStyleLineOut	നിങ്ങളുടെ സന്ദേശങ്ങൾ
+XgramStyleLineStandard	സാധാരണ
+XgramStyleOutline	ഔട്ട്‌ലൈൻ
 XgramStylePlainTimeInfo	ബബിളില്ലാത്ത മെസേജുകളിൽ അത് അവസാനം കാണിക്കും, കണ്ടവരുടെ എണ്ണത്തിനൊപ്പം
 XgramStyleShape	ആകൃതി
 XgramStyleSizes	വലുപ്പങ്ങൾ

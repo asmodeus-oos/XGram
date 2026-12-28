@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Nampak cantik!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Mesej orang lain
 XgramStyleLineOut	Mesej anda
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Garis luar
 XgramStylePlainTimeInfo	Mesej tanpa gelembung menunjukkannya di hujung, bersama tontonan
 XgramStyleShape	Bentuk
 XgramStyleSizes	Saiz

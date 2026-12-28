@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Bele aspektas!
 XgramStyleEmoji	Emoĝioj
 XgramStyleLineIn	Mesaĝoj de aliaj
 XgramStyleLineOut	Viaj mesaĝoj
+XgramStyleLineStandard	Norma
+XgramStyleOutline	Konturo
 XgramStylePlainTimeInfo	Mesaĝoj sen bobeloj montras ĝin ĉe la fino, kun la vidoj
 XgramStyleShape	Formo
 XgramStyleSizes	Grandoj

@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Vypadá skvěle!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Zprávy ostatních
 XgramStyleLineOut	Vaše zprávy
+XgramStyleLineStandard	Standardní
+XgramStyleOutline	Obrys
 XgramStylePlainTimeInfo	U zpráv bez bublin je na konci, spolu s počtem zobrazení
 XgramStyleShape	Tvar
 XgramStyleSizes	Velikosti

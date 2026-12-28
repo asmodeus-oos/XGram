@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	قشنگ شده!
 XgramStyleEmoji	ایموجی
 XgramStyleLineIn	پیام‌های دیگران
 XgramStyleLineOut	پیام‌های شما
+XgramStyleLineStandard	معمولی
+XgramStyleOutline	خط دور
 XgramStylePlainTimeInfo	پیام‌های بدون حباب آن را در انتها، همراه بازدیدها، نشان می‌دهند
 XgramStyleShape	شکل
 XgramStyleSizes	اندازه‌ها

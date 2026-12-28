@@ -8996,6 +8996,8 @@ XgramStyleDemoSecond	اچھا لگ رہا ہے!
 XgramStyleEmoji	ایموجی
 XgramStyleLineIn	دوسروں کے پیغامات
 XgramStyleLineOut	آپ کے پیغامات
+XgramStyleLineStandard	عام
+XgramStyleOutline	آؤٹ لائن
 XgramStylePlainTimeInfo	ببل کے بغیر پیغامات میں وقت آخر میں، ویوز کے ساتھ دکھتا ہے
 XgramStyleShape	شکل
 XgramStyleSizes	سائز

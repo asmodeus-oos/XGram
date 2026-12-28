@@ -68,8 +68,8 @@ public final class XgramBubbleShape {
 
   /** The outline's widths, in tenths of a dp; 0: none. */
   public static final int[] LINES = {0, 5, 10, 15, 20, 25, 30};
-  /** The width the outline comes on with when its color is picked first. */
-  public static final int LINE_START = 10;
+  /** The width the outline comes on with when its color is picked first; the one it had, when it only just lost its color. */
+  private static int lineStart = 10;
 
   // The outline's color. Saved in the settings: new ones go to the end
   public static final int LINE_PLAIN = 0, LINE_NONE = 1, LINE_ACCENT = 2, LINE_SECOND = 3, LINE_THIRD = 4,
@@ -179,13 +179,18 @@ public final class XgramBubbleShape {
   }
 
   /**
-   * Two messages in a row as bubbles of {@code shape}, in the middle of {@code width} and as tall as {@code height}.
+   * Two messages in a row as bubbles of {@code shape} ({@link #NONE}: as they are now, with corners set by hand), in the
+   * middle of {@code width} and as tall as {@code height}.
    * On the UI thread; the path and the rect are the caller's, for use over and over.
    */
   public static void drawSample (Canvas c, int shape, float width, float height, Path path, RectF rect, Paint paint, Paint text) {
     final float dp = Screen.dpf(1f), first = 36f * dp, gap = (shape == PILL ? 3f : 2f) * dp, last = 52f * dp, wide = 84f * dp;
     final float scale = height / (first + gap + last);
-    final float r = RADIUS[shape] * dp, merged = MERGED[shape] * dp, end = LAST[shape] < 0f ? r : LAST[shape] * dp;
+    final boolean isOwn = shape == NONE;
+    final float radius = isOwn ? Math.max(0f, radius()) : RADIUS[shape];
+    final float r = radius * dp, merged = (isOwn ? Math.max(0f, merged()) : MERGED[shape]) * dp;
+    final float end = (isOwn ? lastOr(radius) : LAST[shape] < 0f ? radius : LAST[shape]) * dp, smooth = isOwn ? smooth() : SMOOTH[shape];
+    final boolean hasTail = isOwn ? XgramSettings.instance().bubbleTail() : shape == TAIL;
     final int save = c.save();
     if (Lang.rtl()) { // your own messages are at the left then
       c.scale(-1f, 1f, width / 2f, 0f);
@@ -194,12 +199,12 @@ public final class XgramBubbleShape {
     c.scale(scale, scale);
     path.reset();
     rect.set(0f, 0f, wide, first);
-    build(path, rect, r, r, merged, r, SMOOTH[shape], NO_TAIL);
+    build(path, rect, r, r, merged, r, smooth, NO_TAIL);
     c.drawPath(path, paint);
     path.reset();
     final float narrow = 14f * dp, line = 5f * dp;
     rect.set(narrow, first + gap, wide, first + gap + last);
-    build(path, rect, r, merged, end, r, SMOOTH[shape], shape == TAIL ? TAIL_RIGHT : NO_TAIL);
+    build(path, rect, r, merged, end, r, smooth, hasTail ? TAIL_RIGHT : NO_TAIL);
     c.drawPath(path, paint);
     // The words
     rect.set(17f * dp, (first - line) / 2f, wide - 24f * dp, (first + line) / 2f);
@@ -343,17 +348,45 @@ public final class XgramBubbleShape {
       case LINE_PINK:
         return R.string.XgramColorPink;
       default:
-        return R.string.XgramNavBarStyleStandard;
+        return R.string.XgramStyleLineStandard;
     }
   }
 
-  /** Picks the color; an outline that is off comes on with it. */
+  // An outline that is off, and one without a color on both sides, are the same thing: the settings show and make it so
+
+  /** The color your bubbles or the others have now. */
+  public static int pickedLineColor (boolean isOutgoing) {
+    final XgramSettings settings = XgramSettings.instance();
+    return settings.bubbleLine() == 0 ? LINE_NONE : settings.bubbleLineColor(isOutgoing);
+  }
+
+  /** Picks the color of one side; an outline that is off comes on there, and only there. */
   public static void pickLineColor (boolean isOutgoing, int color) {
     final XgramSettings settings = XgramSettings.instance();
-    settings.setBubbleLineColor(isOutgoing, color);
-    if (color != LINE_NONE && settings.bubbleLine() == 0) {
-      settings.setBubbleLine(LINE_START);
+    if (settings.bubbleLine() == 0) {
+      if (color == LINE_NONE) {
+        return;
+      }
+      settings.setBubbleLineColor(!isOutgoing, LINE_NONE);
+      settings.setBubbleLineColor(isOutgoing, color);
+      settings.setBubbleLine(lineStart);
+      return;
     }
+    settings.setBubbleLineColor(isOutgoing, color);
+    if (color == LINE_NONE && settings.bubbleLineColor(!isOutgoing) == LINE_NONE) {
+      lineStart = settings.bubbleLine();
+      settings.setBubbleLine(0);
+    }
+  }
+
+  /** Picks the width; with no color on either side, both get the standard one. */
+  public static void pickLine (int tenths) {
+    final XgramSettings settings = XgramSettings.instance();
+    if (tenths > 0 && settings.bubbleLineColor(false) == LINE_NONE && settings.bubbleLineColor(true) == LINE_NONE) {
+      settings.setBubbleLineColor(false, LINE_PLAIN);
+      settings.setBubbleLineColor(true, LINE_PLAIN);
+    }
+    settings.setBubbleLine(tenths);
   }
 
   /** Changes with everything about the shape that the corners alone don't tell. */

@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	¡Se ve bien!
 XgramStyleEmoji	Emojis
 XgramStyleLineIn	Mensajes de otros
 XgramStyleLineOut	Tus mensajes
+XgramStyleLineStandard	Estándar
+XgramStyleOutline	Contorno
 XgramStylePlainTimeInfo	Los mensajes sin burbuja la muestran al final, con las vistas
 XgramStyleShape	Forma
 XgramStyleSizes	Tamaños

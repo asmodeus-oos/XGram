@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Güzel olmuş!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Başkalarının mesajları
 XgramStyleLineOut	Mesajlarınız
+XgramStyleLineStandard	Standart
+XgramStyleOutline	Çerçeve
 XgramStylePlainTimeInfo	Balonsuz mesajlarda en sonda, görüntülenme sayısıyla birlikte görünür
 XgramStyleShape	Şekil
 XgramStyleSizes	Boyutlar

@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Arată bine!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Mesajele altora
 XgramStyleLineOut	Mesajele tale
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Contur
 XgramStylePlainTimeInfo	Mesajele fără baloane o arată la sfârșit, lângă vizualizări
 XgramStyleShape	Formă
 XgramStyleSizes	Dimensiuni

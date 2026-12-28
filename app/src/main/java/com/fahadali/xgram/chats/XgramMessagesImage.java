@@ -256,6 +256,7 @@ public final class XgramMessagesImage {
 
   private static final class Colors {
     int bubbleIn, bubbleOut, textIn, textOut, timeIn, timeOut, linkIn, linkOut, dateBack, dateText, authorIn, fallbackBack;
+    int lineIn, lineOut; // Bubble outline; 0: none
     float radius, mergeRadius, lastRadius;
   }
 
@@ -1218,14 +1219,15 @@ public final class XgramMessagesImage {
       }
       c.restore();
       final float line = Screen.dpf(XgramBubbleShape.line()) / 2f;
-      if (line > 0f) { // Bubble outline, inside the edge as in the chat
+      final int lineColor = item.out ? colors.lineOut : colors.lineIn;
+      if (line > 0f && lineColor != 0) { // Bubble outline, inside the edge as in the chat
         final RectF inside = new RectF(rect);
         inside.inset(line, line);
         path.reset();
         XgramBubbleShape.build(path, inside, Math.max(0f, tl - line), Math.max(0f, tr - line), Math.max(0f, br - line), Math.max(0f, bl - line), XgramBubbleShape.smooth(), tail);
         fill.setStyle(Paint.Style.STROKE);
         fill.setStrokeWidth(line * 2f);
-        fill.setColor(withAlpha(textColor, .22f));
+        fill.setColor(lineColor);
         c.drawPath(path, fill);
         fill.setStyle(Paint.Style.FILL);
       }
@@ -1478,6 +1480,8 @@ public final class XgramMessagesImage {
     colors.bubbleOut = Theme.getColor(ColorId.bubbleOut_background);
     colors.textIn = Theme.getColor(ColorId.bubbleIn_text);
     colors.textOut = Theme.getColor(ColorId.bubbleOut_text);
+    colors.lineIn = XgramBubbleShape.lineColor(false, colors.textIn);
+    colors.lineOut = XgramBubbleShape.lineColor(true, colors.textOut);
     colors.timeIn = Theme.getColor(ColorId.bubbleIn_time);
     colors.timeOut = Theme.getColor(ColorId.bubbleOut_time);
     colors.linkIn = Theme.getColor(ColorId.bubbleIn_textLink);

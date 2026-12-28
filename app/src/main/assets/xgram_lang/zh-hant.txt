@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	很好看！
 XgramStyleEmoji	表情符號
 XgramStyleLineIn	他人的訊息
 XgramStyleLineOut	你的訊息
+XgramStyleLineStandard	標準
+XgramStyleOutline	邊框
 XgramStylePlainTimeInfo	沒有氣泡的訊息會將時間顯示在最後，與觀看次數一起
 XgramStyleShape	形狀
 XgramStyleSizes	大小

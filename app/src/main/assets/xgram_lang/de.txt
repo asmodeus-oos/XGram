@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Sieht gut aus!
 XgramStyleEmoji	Emojis
 XgramStyleLineIn	Nachrichten anderer
 XgramStyleLineOut	Deine Nachrichten
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Umriss
 XgramStylePlainTimeInfo	Nachrichten ohne Sprechblase zeigen sie am Ende, bei den Aufrufen
 XgramStyleShape	Form
 XgramStyleSizes	Größen

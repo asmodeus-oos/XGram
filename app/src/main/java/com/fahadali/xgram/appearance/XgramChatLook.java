@@ -103,6 +103,10 @@ public final class XgramChatLook {
     UI.post(notifyListeners, 300L);
   }
 
+  private interface IntCallback {
+    void run (int value);
+  }
+
   private interface IntSetting {
     int get ();
     void set (int value);
@@ -168,24 +172,37 @@ public final class XgramChatLook {
     bottomWrap.addView(tail);
     shapeRows.add(() -> tail.getToggler().setRadioEnabled(settings.bubbleTail(), true));
 
-    final Runnable outlineRow = addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
+    // The outline: its width, and its color on everyone else's bubbles and on yours. Each of them can turn it on or off
+    final Runnable[] lineRows = new Runnable[3];
+    final IntCallback onLine = changed -> {
+      for (int i = 0; i < lineRows.length; i++) {
+        if (i != changed) { // that one is under the finger
+          lineRows[i].run();
+        }
+      }
+    };
+    lineRows[0] = addSlider(c, bottomWrap, R.string.XgramBubbleOutline, XgramBubbleShape.LINES, new IntSetting() {
       @Override public int get () { return settings.bubbleLine(); }
-      @Override public void set (int value) { settings.setBubbleLine(value); }
+      @Override
+      public void set (int value) {
+        XgramBubbleShape.pickLine(value);
+        onLine.run(0);
+      }
     }, VALUE_LINE, rebuild);
-    // Its color on everyone else's bubbles and on yours; the outline comes on with it
     for (int side = 0; side < 2; side++) {
       final boolean isOutgoing = side == 1;
-      addSlider(c, bottomWrap, isOutgoing ? R.string.XgramBubbleLineOut : R.string.XgramBubbleLineIn, XgramBubbleShape.LINE_COLORS_CLASSIC, new IntSetting() {
+      final int row = 1 + side;
+      lineRows[row] = addSlider(c, bottomWrap, isOutgoing ? R.string.XgramBubbleLineOut : R.string.XgramBubbleLineIn, XgramBubbleShape.LINE_COLORS_CLASSIC, new IntSetting() {
         @Override
         public int get () {
-          final int color = settings.bubbleLineColor(isOutgoing);
+          final int color = XgramBubbleShape.pickedLineColor(isOutgoing);
           return color == XgramBubbleShape.LINE_SECOND || color == XgramBubbleShape.LINE_THIRD ? XgramBubbleShape.LINE_ACCENT : color; // Expressive has more of them
         }
 
         @Override
         public void set (int value) {
           XgramBubbleShape.pickLineColor(isOutgoing, value);
-          outlineRow.run();
+          onLine.run(row);
         }
       }, VALUE_LINE_COLOR, rebuild);
     }

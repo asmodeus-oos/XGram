@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Trông đẹp đấy!
 XgramStyleEmoji	Emoji
 XgramStyleLineIn	Tin nhắn của người khác
 XgramStyleLineOut	Tin nhắn của bạn
+XgramStyleLineStandard	Tiêu chuẩn
+XgramStyleOutline	Viền
 XgramStylePlainTimeInfo	Tin nhắn không có bong bóng hiện giờ ở cuối, cùng số lượt xem
 XgramStyleShape	Hình dạng
 XgramStyleSizes	Kích thước

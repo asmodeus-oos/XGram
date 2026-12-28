@@ -234,6 +234,8 @@
   <!-- Bubbles -->
   <string name="XgramStyleCorners">Corners</string>
   <string name="XgramStyleShape">Shape</string>
+  <string name="XgramStyleOutline">Outline</string>
+  <string name="XgramStyleLineStandard">Standard</string>
   <string name="XgramStyleAccentLine">Accent color</string>
   <string name="XgramStyleLineIn">Other people\'s messages</string>
   <string name="XgramStyleLineOut">Your messages</string>

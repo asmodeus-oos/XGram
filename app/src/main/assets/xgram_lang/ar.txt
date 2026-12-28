@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	تبدو رائعة!
 XgramStyleEmoji	الرموز التعبيرية
 XgramStyleLineIn	رسائل الآخرين
 XgramStyleLineOut	رسائلك
+XgramStyleLineStandard	عادي
+XgramStyleOutline	الحدود
 XgramStylePlainTimeInfo	الرسائل دون فقاعات تعرضه في نهايتها، مع المشاهدات
 XgramStyleShape	الشكل
 XgramStyleSizes	الأحجام

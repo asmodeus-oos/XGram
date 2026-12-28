@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	נראה טוב!
 XgramStyleEmoji	אימוג'י
 XgramStyleLineIn	הודעות של אחרים
 XgramStyleLineOut	ההודעות שלך
+XgramStyleLineStandard	רגיל
+XgramStyleOutline	קו מתאר
 XgramStylePlainTimeInfo	בהודעות בלי בועות היא מוצגת בסוף, עם הצפיות
 XgramStyleShape	צורה
 XgramStyleSizes	גדלים

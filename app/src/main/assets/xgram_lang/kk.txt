@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Әдемі көрінеді!
 XgramStyleEmoji	Эмодзи
 XgramStyleLineIn	Басқалардың хабарлары
 XgramStyleLineOut	Сіздің хабарларыңыз
+XgramStyleLineStandard	Қалыпты
+XgramStyleOutline	Жиек
 XgramStylePlainTimeInfo	Көпіршіксіз хабарламаларда ол соңында, көрілімдермен бірге тұрады
 XgramStyleShape	Пішін
 XgramStyleSizes	Өлшемдер

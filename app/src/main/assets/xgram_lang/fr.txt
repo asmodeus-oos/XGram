@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	C'est joli !
 XgramStyleEmoji	Émojis
 XgramStyleLineIn	Messages des autres
 XgramStyleLineOut	Vos messages
+XgramStyleLineStandard	Standard
+XgramStyleOutline	Contour
 XgramStylePlainTimeInfo	Les messages sans bulle l'affichent à la fin, avec les vues
 XgramStyleShape	Forme
 XgramStyleSizes	Tailles

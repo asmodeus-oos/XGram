@@ -4325,6 +4325,8 @@ XgramStyleDemoSecond	Hyvältä näyttää!
 XgramStyleEmoji	Emojit
 XgramStyleLineIn	Muiden viestit
 XgramStyleLineOut	Omat viestit
+XgramStyleLineStandard	Tavallinen
+XgramStyleOutline	Reunus
 XgramStylePlainTimeInfo	Ilman kuplia se näkyy viestin lopussa näyttökertojen kanssa
 XgramStyleShape	Muoto
 XgramStyleSizes	Koot

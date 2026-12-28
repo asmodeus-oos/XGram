@@ -1608,7 +1608,7 @@ public final class XgramSettings {
   public static final String KEY_BUBBLE_OUTLINE = "xgram_bubble_outline";
   public static final String KEY_BUBBLE_LINE = "xgram_look_bubble_line";
   /** The outline's color was one switch at first (a test build). */
-  private static final String KEY_BUBBLE_LINE_ACCENT = "xgram_bubble_line_accent";
+  public static final String KEY_BUBBLE_LINE_ACCENT = "xgram_bubble_line_accent";
   public static final String KEY_BUBBLE_LINE_IN = "xgram_look_bubble_line_in";
   public static final String KEY_BUBBLE_LINE_OUT = "xgram_look_bubble_line_out";
   public static final String KEY_BUBBLE_SHAPE = "xgram_look_bubble_shape";
