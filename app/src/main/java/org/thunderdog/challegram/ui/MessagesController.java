@@ -16450,6 +16450,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (inSelectMode() && selectedMessageIds != null && selectedMessageIds.size() == 1 && !isDestroyed() && !inPreviewMode && !areScheduled) {
       one = selectedMessageIds.valueAt(0);
     }
+    if (one != null && !one.isSponsoredMessage() && !one.isEventLog() && !one.xgramIsDeleted() && !one.isNotSent() && one.getMessageAvailableReactions() == null) {
+      // Not known until its menu was open once, or it was swiped: the pill comes when they are
+      final TGMessage selected = one;
+      selected.loadAvailableReactions(() -> {
+        if (selected.getMessageAvailableReactions() != null) {
+          xgramUpdateSelectionReactions();
+        }
+      });
+      one = null;
+    }
     if (one == null && xgramSelectionReactions == null) {
       return;
     }
