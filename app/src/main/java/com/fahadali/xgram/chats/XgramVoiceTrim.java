@@ -24,6 +24,8 @@ import androidx.annotation.WorkerThread;
 import org.thunderdog.challegram.Log;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 
 /**
@@ -33,26 +35,55 @@ import java.nio.ByteBuffer;
 public final class XgramVoiceTrim {
   private XgramVoiceTrim () { }
 
-  /** The cut file, or null when it can't be made (the caller sends the whole recording then). */
-  @WorkerThread
+  public static final class Cut {
+    public final File file;
+    /** In seconds, 1 at least. */
+    public final int duration;
+
+    private Cut (File file, int duration) {
+      this.file = file;
+      this.duration = duration;
+    }
+  }
+
+  /** The recording, opened: it can be read even after TDLib gave its file another name. Null when it can't be. */
   @Nullable
-  public static File trim (String sourcePath, long startUs, long endUs) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || sourcePath == null) {
+  public static FileInputStream open (@Nullable String sourcePath) {
+    try {
+      return sourcePath != null ? new FileInputStream(sourcePath) : null;
+    } catch (IOException e) {
+      Log.e("XGram: voice trim can't read the recording", e);
       return null;
     }
-    return trimImpl(sourcePath, startUs, endUs);
+  }
+
+  /**
+   * The part from [start] to [end], 0 to 1 of the whole recording, or null when it can't be made (the caller sends the
+   * whole recording then). [source] is closed. [durationUs] is only used when the file doesn't say how long it is.
+   */
+  @WorkerThread
+  @Nullable
+  public static Cut trim (@Nullable FileInputStream source, String sourcePath, float start, float end, long durationUs) {
+    if (source == null) {
+      return null;
+    }
+    try (FileInputStream in = source) {
+      return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? trimImpl(in, new File(sourcePath), start, end, durationUs) : null;
+    } catch (IOException e) {
+      Log.e("XGram: voice trim failed", e);
+      return null;
+    }
   }
 
   @RequiresApi(Build.VERSION_CODES.Q)
   @Nullable
-  private static File trimImpl (String sourcePath, long startUs, long endUs) {
-    final File source = new File(sourcePath);
+  private static Cut trimImpl (FileInputStream in, File source, float start, float end, long durationUs) {
     final File out = new File(source.getParentFile(), "trim_" + System.currentTimeMillis() + "_" + source.getName());
     MediaExtractor extractor = new MediaExtractor();
     MediaMuxer muxer = null;
     boolean ok = false;
     try {
-      extractor.setDataSource(sourcePath);
+      extractor.setDataSource(in.getFD());
       int track = -1;
       for (int i = 0; i < extractor.getTrackCount(); i++) {
         String mime = extractor.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
@@ -66,6 +97,12 @@ public final class XgramVoiceTrim {
       }
       extractor.selectTrack(track);
       MediaFormat format = extractor.getTrackFormat(track);
+      // The handles are places on the waveform of all of it, while a recording's own duration is in whole seconds
+      if (format.containsKey(MediaFormat.KEY_DURATION) && format.getLong(MediaFormat.KEY_DURATION) > 0) {
+        durationUs = format.getLong(MediaFormat.KEY_DURATION);
+      }
+      final long startUs = (long) (durationUs * (double) start);
+      final long endUs = end > .999f ? Long.MAX_VALUE : (long) (durationUs * (double) end);
       muxer = new MediaMuxer(out.getPath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG);
       final int outTrack = muxer.addTrack(format);
       muxer.start();
@@ -91,7 +128,7 @@ public final class XgramVoiceTrim {
       }
       muxer.stop();
       ok = written > 0;
-      return ok ? out : null;
+      return ok ? new Cut(out, Math.max(1, Math.round((Math.min(endUs, durationUs) - startUs) / 1_000_000f))) : null;
     } catch (Throwable t) {
       Log.e("XGram: voice trim failed", t);
       return null;

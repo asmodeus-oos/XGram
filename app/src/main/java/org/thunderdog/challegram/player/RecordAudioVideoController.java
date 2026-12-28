@@ -249,6 +249,7 @@ public class RecordAudioVideoController implements
   @Override
   public void onActivityPause () {
     videoPreviewView.setActivityPaused(true);
+    audioPreviewView.pausePreview(); // XGram
     if (isOpen() && !inRaiseMode) {
       finishRecording(true);
     }
@@ -333,8 +334,19 @@ public class RecordAudioVideoController implements
         }
 
         @Override
-        public int recordFileId () {
-          return voiceRecord != null ? voiceRecord.getFileId() : 0;
+        public TdApi.File recordFile () {
+          final TGRecord record = voiceRecord;
+          if (record == null || record.getPath() == null) {
+            return null;
+          }
+          // Until it is sent, the recording can go on, so TDLib still waits for its file and would never say that it is
+          // ready: it is read from where the recorder keeps it
+          final TdApi.File file = new TdApi.File();
+          file.id = record.getFileId();
+          file.local = new TdApi.LocalFile();
+          file.local.path = record.getPath();
+          file.local.isDownloadingCompleted = true;
+          return file;
         }
 
         @Override
@@ -794,7 +806,7 @@ public class RecordAudioVideoController implements
     if (xgramTranscript != null) {
       final float transcriptAlpha = recordMode == RECORD_MODE_AUDIO_EDIT && com.fahadali.xgram.chats.XgramVoiceTranscript.isSupported() ? editFactor : 0f;
       xgramTranscript.setAlpha(transcriptAlpha);
-      xgramTranscript.setTranslationY(editDy);
+      xgramTranscript.setTranslationY(overallTranslation + editDy); // with the row: it was over the chat by the message box's margin, or behind the keyboard
       xgramTranscript.setVisibility(transcriptAlpha > 0f ? View.VISIBLE : View.INVISIBLE);
     }
   }
@@ -1869,6 +1881,7 @@ public class RecordAudioVideoController implements
   private void resumeRecordingImpl (int mode) {
     editAnimator.setValue(false, true);
     if (mode == RECORD_MODE_AUDIO) {
+      audioPreviewView.stopPreview(); // XGram: the recording goes on in the same file
       currentRecording = mode;
       if (tdlib != null) {
         Recorder.instance().resume(tdlib, ChatId.isSecret(targetChatId), this);
@@ -2404,21 +2417,20 @@ public class RecordAudioVideoController implements
     }
 
     setRecordModeImpl(RECORD_MODE_NONE);
+    audioPreviewView.stopPreview(); // XGram
 
     final var record = voiceRecord;
     if (initialSendOptions != null && record != null && audioPreviewView.isTrimmed() && record.getPath() != null) {
       // XGram, as Telegram: only the part between the handles goes; the whole recording when it can't be cut
-      final long durationUs = record.getDuration() * 1_000_000L;
-      final long startUs = (long) (durationUs * audioPreviewView.getTrimStart());
-      final long endUs = (long) (durationUs * audioPreviewView.getTrimEnd());
-      final int trimmedDuration = Math.max(1, Math.round((endUs - startUs) / 1_000_000f));
+      final float start = audioPreviewView.getTrimStart(), end = audioPreviewView.getTrimEnd();
+      final java.io.FileInputStream source = com.fahadali.xgram.chats.XgramVoiceTrim.open(record.getPath()); // now: finish() below lets TDLib move the file
       final TdApi.MessageSelfDestructType selfDestructType = obtainSelfDestructType();
       Background.instance().post(() -> {
-        java.io.File cut = com.fahadali.xgram.chats.XgramVoiceTrim.trim(record.getPath(), startUs, endUs);
+        final com.fahadali.xgram.chats.XgramVoiceTrim.Cut cut = com.fahadali.xgram.chats.XgramVoiceTrim.trim(source, record.getPath(), start, end, record.getDuration() * 1_000_000L);
         if (cut != null) {
-          byte[] waveform = N.getWaveform(cut.getPath());
+          byte[] waveform = N.getWaveform(cut.file.getPath());
           tdlib.client().send(new TdApi.DeleteFile(record.getFileId()), tdlib.silentHandler());
-          sendAudioNote(new TdApi.InputMessageVoiceNote(new TdApi.InputVoiceNote(new TdApi.InputFileLocal(cut.getPath()), trimmedDuration, waveform), null, selfDestructType), initialSendOptions);
+          sendAudioNote(new TdApi.InputMessageVoiceNote(new TdApi.InputVoiceNote(new TdApi.InputFileLocal(cut.file.getPath()), cut.duration, waveform), null, selfDestructType), initialSendOptions);
         } else {
           byte[] waveform = record.getWaveform() != null ? record.getWaveform() : N.getWaveform(record.getPath());
           sendAudioNote(new TdApi.InputMessageVoiceNote(new TdApi.InputVoiceNote(record.toInputFile(), record.getDuration(), waveform), null, selfDestructType), initialSendOptions);

@@ -43,7 +43,8 @@ import org.thunderdog.challegram.tool.UI;
 public final class XgramVoiceTranscript extends LinearLayout {
   public interface Host {
     @Nullable Tdlib tdlib ();
-    int recordFileId ();
+    /** The recording as a file that can be read, or null when there is none. */
+    @Nullable TdApi.File recordFile ();
     void useText (String text, boolean send);
   }
 
@@ -87,8 +88,9 @@ public final class XgramVoiceTranscript extends LinearLayout {
     cardView.addView(actions);
     cardView.setVisibility(GONE);
     LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    cardParams.leftMargin = cardParams.rightMargin = Screen.dp(12f);
-    cardParams.bottomMargin = Screen.dp(8f);
+    // The round buttons of the recording stand on the right in every language: they were over the card's own buttons
+    cardParams.leftMargin = Screen.dp(8f);
+    cardParams.rightMargin = Screen.dp(m3 ? 72f : 62f);
     addView(cardView, cardParams);
 
     chip = new TextView(context);
@@ -104,7 +106,10 @@ public final class XgramVoiceTranscript extends LinearLayout {
     chip.setBackground(chipBg);
     chip.setElevation(Screen.dp(2f));
     chip.setOnClickListener(v -> start());
-    addView(chip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(36f)));
+    final LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(36f));
+    chipParams.topMargin = Screen.dp(8f);
+    chipParams.bottomMargin = m3 ? Screen.dp(15f) : 0; // in one line with the round button that records on
+    addView(chip, chipParams);
 
     edit.setOnClickListener(v -> host.useText(result, false));
     sendText.setOnClickListener(v -> host.useText(result, true));
@@ -139,53 +144,44 @@ public final class XgramVoiceTranscript extends LinearLayout {
 
   private void start () {
     final Tdlib tdlib = host.tdlib();
-    final int fileId = host.recordFileId();
-    if (running || tdlib == null || fileId == 0) {
+    final TdApi.File file = host.recordFile();
+    if (running || tdlib == null || file == null) {
       return;
     }
     running = true;
     final int gen = ++generation;
     chip.setText(Lang.getString(R.string.XgramVoiceTranscribing));
-    tdlib.send(new TdApi.GetFile(fileId), (file, error) -> UI.post(() -> {
-      if (gen != generation) {
-        return;
-      }
-      if (file == null) {
-        fail(Lang.getString(R.string.XgramVoiceTextFailed));
-        return;
-      }
-      final XgramLocalSpeech.Listener listener = new XgramLocalSpeech.Listener() {
-        @Override
-        public void onText (String found, boolean done) {
-          if (gen != generation) {
-            return;
-          }
-          result = found != null ? found.trim() : "";
-          getChildAt(0).setVisibility(VISIBLE);
-          text.setText(result.isEmpty() ? Lang.getString(R.string.XgramVoiceTranscribing) : result);
-          actions.setVisibility(done && !result.isEmpty() ? VISIBLE : GONE);
-          if (done) {
-            running = false;
-            chip.setVisibility(GONE);
-            if (result.isEmpty()) {
-              fail(Lang.getString(R.string.XgramVoiceTextNone));
-            }
+    final XgramLocalSpeech.Listener listener = new XgramLocalSpeech.Listener() {
+      @Override
+      public void onText (String found, boolean done) {
+        if (gen != generation) {
+          return;
+        }
+        result = found != null ? found.trim() : "";
+        getChildAt(0).setVisibility(VISIBLE);
+        text.setText(result.isEmpty() ? Lang.getString(R.string.XgramVoiceTranscribing) : result);
+        actions.setVisibility(done && !result.isEmpty() ? VISIBLE : GONE);
+        if (done) {
+          running = false;
+          chip.setVisibility(GONE);
+          if (result.isEmpty()) {
+            fail(Lang.getString(R.string.XgramVoiceTextNone));
           }
         }
+      }
 
-        @Override
-        public void onError (String message) {
-          if (gen == generation) {
-            fail(message);
-          }
+      @Override
+      public void onError (String message) {
+        if (gen == generation) {
+          fail(message);
         }
-      };
-      if (XgramTinySpeech.isChosen()) {
-        XgramTinySpeech.transcribe(tdlib, file, listener);
-      } else {
-        XgramLocalSpeech.transcribe(tdlib, file, listener);
       }
-    }));
+    };
+    if (XgramTinySpeech.isChosen()) {
+      XgramTinySpeech.transcribe(tdlib, file, listener);
+    } else {
+      XgramLocalSpeech.transcribe(tdlib, file, listener);
+    }
   }
 
   private void fail (String message) {
