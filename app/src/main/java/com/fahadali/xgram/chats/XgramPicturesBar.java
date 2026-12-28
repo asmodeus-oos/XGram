@@ -139,7 +139,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
       final android.widget.FrameLayout.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, cardHeight, Gravity.TOP);
       params.leftMargin = params.rightMargin = XgramM3Chat.fieldStart();
       card.setLayoutParams(params);
-      card.setBackground(new XgramM3Chat.CardDrawable());
+      card.setBackground(new GlassCard(card));
       card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
       card.setClipToOutline(true);
       owner.addThemeInvalidateListener(card);
@@ -157,6 +157,50 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     content.setClickable(true); // the messages under it get no taps
     setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, barHeight));
     setVisibility(View.INVISIBLE);
+  }
+
+  /** The card's colour, or with Frosted bars on the messages behind it, blurred, as the message box under it. */
+  private static final class GlassCard extends android.graphics.drawable.Drawable {
+    private final XgramM3Chat.CardDrawable card = new XgramM3Chat.CardDrawable();
+    private final com.fahadali.xgram.appearance.XgramFrost.Panel frost;
+    private final android.graphics.Path shape = new android.graphics.Path();
+    private final android.graphics.RectF bounds = new android.graphics.RectF();
+
+    GlassCard (View view) {
+      this.frost = new com.fahadali.xgram.appearance.XgramFrost.Panel(view).insidePopup();
+    }
+
+    @Override
+    protected void onBoundsChange (@NonNull android.graphics.Rect rect) {
+      card.setBounds(rect);
+      shape.rewind();
+      card.addTo(shape, rect.left, rect.top, rect.width(), rect.height());
+      shape.computeBounds(bounds, true);
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      if (bounds.isEmpty() || !frost.draw(c, shape, bounds, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH))) {
+        card.draw(c);
+      }
+    }
+
+    @Override
+    public void getOutline (@NonNull android.graphics.Outline outline) {
+      card.getOutline(outline);
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
+    }
   }
 
   // The chat
