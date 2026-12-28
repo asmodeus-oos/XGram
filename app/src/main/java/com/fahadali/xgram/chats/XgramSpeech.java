@@ -83,8 +83,19 @@ public final class XgramSpeech {
     return count;
   }
 
-  private static int shownWords (String text, float progress) {
+  /** Where each word starts, as a share of the recording, for texts TinyASR made. */
+  private static final java.util.Map<String, float[]> times = new java.util.concurrent.ConcurrentHashMap<>();
+
+  private static int shownWords (String key, String text, float progress) {
     final int total = wordCount(text);
+    final float[] starts = times.get(key);
+    if (starts != null && starts.length == total) { // else it's Telegram's text
+      int shown = 0;
+      while (shown < total && starts[shown] <= progress) {
+        shown++;
+      }
+      return Math.max(1, shown);
+    }
     return Math.max(1, Math.min(total, (int) Math.ceil(total * Math.max(0f, Math.min(1f, progress)))));
   }
 
@@ -102,8 +113,8 @@ public final class XgramSpeech {
     return !head.isEmpty() && now.text.startsWith(head);
   }
 
-  private static String liveCut (String text, float progress) {
-    final int show = shownWords(text, progress);
+  private static String liveCut (String key, String text, float progress) {
+    final int show = shownWords(key, text, progress);
     int count = 0;
     boolean inWord = false;
     for (int i = 0; i < text.length(); i++) {
@@ -155,7 +166,7 @@ public final class XgramSpeech {
     final TdApi.SpeechRecognitionResult result = resultOf(key, voice);
     if (result instanceof TdApi.SpeechRecognitionResultText && ((TdApi.SpeechRecognitionResultText) result).text != null) {
       final String text = ((TdApi.SpeechRecognitionResultText) result).text;
-      if (shownWords(text, old) != shownWords(text, progress)) {
+      if (shownWords(key, text, old) != shownWords(key, text, progress)) {
         refresh(owner, message.id);
       }
     }
@@ -192,7 +203,7 @@ public final class XgramSpeech {
     if (result instanceof TdApi.SpeechRecognitionResultText) {
       final String found = ((TdApi.SpeechRecognitionResultText) result).text;
       final Float progress = live.get(key);
-      text = found != null && !found.trim().isEmpty() ? (progress != null ? liveCut(found, progress) : found) : Lang.getString(R.string.XgramTranscriptEmpty);
+      text = found != null && !found.trim().isEmpty() ? (progress != null ? liveCut(key, found, progress) : found) : Lang.getString(R.string.XgramTranscriptEmpty);
     } else if (result instanceof TdApi.SpeechRecognitionResultPending) {
       final String partial = ((TdApi.SpeechRecognitionResultPending) result).partialText;
       text = (partial != null && !partial.isEmpty() ? partial + " " : "") + "…";
@@ -234,11 +245,13 @@ public final class XgramSpeech {
       local.remove(key); // an earlier failure: try again
       fallbacks.remove(key);
       // Voice to text's engine: Gemini or the phone alone; Telegram alone; or Auto: Telegram, then Gemini (with a key) or the phone
+      final Runnable onTiny = voice != null && (XgramTinySpeech.isChosen() || XgramTinySpeech.isReady()) ? () -> startTiny(owner, message, voice) : null;
       final Runnable own = engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI ? onGemini :
+        engine == com.fahadali.xgram.XgramSettings.SPEECH_TINY ? onTiny :
         engine == com.fahadali.xgram.XgramSettings.SPEECH_PHONE ? onPhone :
         engine == com.fahadali.xgram.XgramSettings.SPEECH_TELEGRAM ? null :
-        onGemini != null ? onGemini : onPhone;
-      if (engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI || engine == com.fahadali.xgram.XgramSettings.SPEECH_PHONE) {
+        onGemini != null ? onGemini : onTiny != null ? onTiny : onPhone;
+      if (engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI || engine == com.fahadali.xgram.XgramSettings.SPEECH_PHONE || engine == com.fahadali.xgram.XgramSettings.SPEECH_TINY) {
         if (own != null) {
           own.run();
         } else {
@@ -299,6 +312,33 @@ public final class XgramSpeech {
         XgramGeminiSpeech.transcribe(downloaded.local.path, voice.mimeType, apiKey, model, onResult);
       } else {
         onResult.onResult(null, error != null ? error.message : Lang.getString(R.string.XgramTranscriptFailed));
+      }
+    });
+  }
+
+  /** TinyASR: its languages were picked and downloaded in Voice to text. */
+  private static void startTiny (TGMessage owner, TdApi.Message message, TdApi.VoiceNote voice) {
+    final String key = key(message.chatId, message.id);
+    fallbacks.remove(key);
+    times.remove(key);
+    local.put(key, new TdApi.SpeechRecognitionResultPending(""));
+    refresh(owner, message.id);
+    XgramTinySpeech.transcribe(owner.tdlib(), voice.voice, new XgramTinySpeech.Listener() {
+      @Override
+      public void onTimes (float[] starts) {
+        times.put(key, starts);
+      }
+
+      @Override
+      public void onText (String text, boolean done) {
+        local.put(key, done ? new TdApi.SpeechRecognitionResultText(text) : new TdApi.SpeechRecognitionResultPending(text));
+        refresh(owner, message.id);
+      }
+
+      @Override
+      public void onError (String error) {
+        local.put(key, new TdApi.SpeechRecognitionResultError(new TdApi.Error(400, error)));
+        refresh(owner, message.id);
       }
     });
   }

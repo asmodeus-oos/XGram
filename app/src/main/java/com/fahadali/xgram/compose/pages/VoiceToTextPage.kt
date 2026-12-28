@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.chats.XgramSpeechPacks
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.ChoiceSpec
@@ -44,8 +46,12 @@ fun VoiceToTextPage() {
             selected = engine
           ) { picked ->
             settings.setSpeechEngine(picked)
+            if (picked == XgramSettings.SPEECH_TINY && !XgramSpeechPacks.hasAny()) host.openPage(XgramPage.SPEECH_LANGUAGES)
           }
         )
+      }
+      link(R.id.btn_xgramSpeechLanguages, s(R.string.XgramSpeechLanguages), XgramSpeechPacks.summary()) {
+        host.openPage(XgramPage.SPEECH_LANGUAGES)
       }
       switch(R.id.btn_xgramLiveCaptions, s(R.string.XgramLiveCaptions), s(R.string.XgramLiveCaptionsSub), checked = settings.liveCaptions()) {
         settings.setLiveCaptions(it)
@@ -87,12 +93,13 @@ fun VoiceToTextPage() {
   }
 }
 
-private val ENGINES = listOf(XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI)
+private val ENGINES = listOf(XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_TINY, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI)
 private val MODELS = listOf(XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO)
 
 fun speechEngineName(engine: Int): String = s(
   when (engine) {
     XgramSettings.SPEECH_TELEGRAM -> R.string.XgramSpeechTelegram
+    XgramSettings.SPEECH_TINY -> R.string.XgramSpeechTiny
     XgramSettings.SPEECH_PHONE -> R.string.XgramSpeechPhone
     XgramSettings.SPEECH_GEMINI -> R.string.XgramSpeechGemini
     else -> R.string.XgramSpeechAuto
@@ -101,6 +108,7 @@ fun speechEngineName(engine: Int): String = s(
 
 fun speechEngineInfo(engine: Int): Int = when (engine) {
   XgramSettings.SPEECH_TELEGRAM -> R.string.XgramSpeechTelegramInfo
+  XgramSettings.SPEECH_TINY -> R.string.XgramSpeechTinyInfo
   XgramSettings.SPEECH_PHONE -> R.string.XgramSpeechPhoneInfo
   XgramSettings.SPEECH_GEMINI -> R.string.XgramSpeechGeminiEngineInfo
   else -> R.string.XgramSpeechAutoInfo

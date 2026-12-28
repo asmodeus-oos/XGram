@@ -107,7 +107,7 @@ internal fun VoiceToTextPreview() {
       Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.surface).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         val icon = when (engine) {
           XgramSettings.SPEECH_TELEGRAM -> R.drawable.deproko_baseline_send_24
-          XgramSettings.SPEECH_PHONE -> R.drawable.xgram_m3e_r4pre_device_phone_24
+          XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_TINY -> R.drawable.xgram_m3e_r4pre_device_phone_24
           else -> R.drawable.baseline_auto_awesome_24
         }
         Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))

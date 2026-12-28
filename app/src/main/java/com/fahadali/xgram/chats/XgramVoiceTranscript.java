@@ -124,7 +124,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
   }
 
   public static boolean isSupported () {
-    return XgramLocalSpeech.isSupported();
+    return XgramTinySpeech.isChosen() || XgramLocalSpeech.isSupported();
   }
 
   /** Back to the chip (a new recording, or the preview closed). */
@@ -154,7 +154,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
         fail(Lang.getString(R.string.XgramVoiceTextFailed));
         return;
       }
-      XgramLocalSpeech.transcribe(tdlib, file, new XgramLocalSpeech.Listener() {
+      final XgramLocalSpeech.Listener listener = new XgramLocalSpeech.Listener() {
         @Override
         public void onText (String found, boolean done) {
           if (gen != generation) {
@@ -179,7 +179,12 @@ public final class XgramVoiceTranscript extends LinearLayout {
             fail(message);
           }
         }
-      });
+      };
+      if (XgramTinySpeech.isChosen()) {
+        XgramTinySpeech.transcribe(tdlib, file, listener);
+      } else {
+        XgramLocalSpeech.transcribe(tdlib, file, listener);
+      }
     }));
   }
 

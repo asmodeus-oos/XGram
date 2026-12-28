@@ -141,7 +141,9 @@ public final class XgramSettings {
   /** Voice to text: which engine turns voice messages into text (SPEECH_*), and the Gemini model it uses. */
   public static final String KEY_SPEECH_ENGINE = "xgram_speech_engine";
   public static final String KEY_SPEECH_GEMINI_MODEL = "xgram_speech_gemini_model";
-  public static final int SPEECH_AUTO = 0, SPEECH_TELEGRAM = 1, SPEECH_PHONE = 2, SPEECH_GEMINI = 3;
+  public static final int SPEECH_AUTO = 0, SPEECH_TELEGRAM = 1, SPEECH_PHONE = 2, SPEECH_GEMINI = 3, SPEECH_TINY = 4;
+  /** TinyASR: the languages picked ("ur,en"), and how often in a row it didn't come back from a recording (XgramTinySpeech). */
+  public static final String KEY_SPEECH_LANGUAGES = "xgram_speech_languages", KEY_SPEECH_RUNS = "xgram_speech_runs";
   public static final String GEMINI_FLASH_LITE = "gemini-flash-lite-latest", GEMINI_FLASH = "gemini-flash-latest", GEMINI_PRO = "gemini-pro-latest";
 
   public static final String INPUT_BUTTON_COMMANDS = "commands";
@@ -1421,10 +1423,11 @@ public final class XgramSettings {
   /** Voice to text: Auto (Telegram, then Gemini when a key is set, else the phone), Telegram, Phone or Gemini only. */
   public int speechEngine () {
     final int value = pmc().getInt(KEY_SPEECH_ENGINE, SPEECH_AUTO);
-    return value >= SPEECH_AUTO && value <= SPEECH_GEMINI ? value : SPEECH_AUTO;
+    return value >= SPEECH_AUTO && value <= SPEECH_TINY ? value : SPEECH_AUTO;
   }
 
   public void setSpeechEngine (int engine) {
+    pmc().remove(KEY_SPEECH_RUNS); // picked again: TinyASR gets another try
     putInt(KEY_SPEECH_ENGINE, engine);
   }
 

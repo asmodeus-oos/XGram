@@ -568,6 +568,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.liveCaptions(), isUpdate);
         } else if (id == R.id.btn_xgramSpeechEngine || id == R.id.btn_xgramSpeech) { // the row that opens the page shows it too
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
+        } else if (id == R.id.btn_xgramSpeechLanguages) {
+          view.setData(com.fahadali.xgram.chats.XgramSpeechPacks.summary());
         } else if (id == R.id.btn_xgramSpeechGeminiKey) {
           String key = settings.geminiKey();
           view.setData(key.isEmpty() ? Lang.getString(R.string.XgramSpeechGeminiKeyNone) : com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechKeyMasked(key));
@@ -1440,6 +1442,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramSpeechHeaderEngine));
     addRows(items,
       link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
+      link(R.id.btn_xgramSpeechLanguages, R.string.XgramSpeechLanguages),
       toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub)
     );
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramSpeechEngineInfo, 0, speechEngineInfo(), false));
@@ -3057,7 +3060,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramLiveCaptions) {
       settings.setLiveCaptions(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramSpeechEngine) {
-      int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
+      int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_TINY, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
       String[] titles = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
         titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]);
@@ -3067,8 +3070,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         settings.setSpeechEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
         updateSpeechEngineInfo();
+        if (engines[optionId - 1] == XgramSettings.SPEECH_TINY && !com.fahadali.xgram.chats.XgramSpeechPacks.hasAny()) {
+          navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SPEECH_LANGUAGES));
+        }
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramSpeechLanguages) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SPEECH_LANGUAGES));
       return;
     } else if (id == R.id.btn_xgramSpeechGeminiKey) {
       // Saving it empty removes the key (shared with XDrive's Organize)

@@ -20,6 +20,7 @@ obj
 libc++_shared.so
 
 # XGram
+/app/src/main/jniLibs/
 __pycache__/
 *.pyc
 # notes and plans kept locally

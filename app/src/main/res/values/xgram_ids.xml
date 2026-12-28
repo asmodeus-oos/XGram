@@ -467,4 +467,6 @@
   <item type="id" name="btn_xgramUrduToUrdu" />
   <item type="id" name="btn_xgramUrduToRoman" />
   <item type="id" name="btn_xgramUrduOther" />
+  <item type="id" name="btn_xgramSpeechLanguages" />
+  <item type="id" name="btn_xgramSpeechLanguage" />
 </resources>

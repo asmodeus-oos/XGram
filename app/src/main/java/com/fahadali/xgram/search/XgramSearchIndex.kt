@@ -55,6 +55,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramBottomNav -> intArrayOf(R.string.XgramSearchKwNavBar)
     R.id.btn_xgramHistorySaveDeleted, R.id.btn_xgramHistorySaveEdits -> intArrayOf(R.string.XgramSearchKwDeleted)
     R.id.btn_xgramTrProvider -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwTranslateProvider)
+    R.id.btn_xgramSpeechEngine, R.id.btn_xgramSpeechLanguages -> intArrayOf(R.string.XgramSearchKwSpeechTiny)
     R.id.btn_xgramTrList -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramChatList)
     R.id.btn_xgramTrTarget -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwLanguage)
     R.id.btn_xgramTrStyle -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwTranslateStyle)

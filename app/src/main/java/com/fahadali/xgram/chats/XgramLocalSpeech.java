@@ -16,7 +16,6 @@ import android.content.Intent;
 import android.media.AudioFormat;
 import android.media.MediaCodec;
 import android.media.MediaExtractor;
-import android.media.MediaFormat;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
@@ -38,8 +37,6 @@ import org.thunderdog.challegram.unsorted.AppContext;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.util.ArrayList;
 
 /**
@@ -196,94 +193,8 @@ public final class XgramLocalSpeech {
 
     /** The file's audio as 16 kHz mono 16-bit PCM into [writeEnd]; closing it ends the session. */
     private void decode (ParcelFileDescriptor writeEnd, int gen) {
-      MediaExtractor extractor = new MediaExtractor();
-      MediaCodec codec = null;
       try (OutputStream out = new FileOutputStream(writeEnd.getFileDescriptor())) {
-        extractor.setDataSource(path);
-        MediaFormat format = null;
-        for (int i = 0; i < extractor.getTrackCount(); i++) {
-          MediaFormat f = extractor.getTrackFormat(i);
-          String mime = f.getString(MediaFormat.KEY_MIME);
-          if (mime != null && mime.startsWith("audio/")) {
-            extractor.selectTrack(i);
-            format = f;
-            break;
-          }
-        }
-        if (format == null) {
-          throw new IOException("no audio");
-        }
-        codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME));
-        codec.configure(format, null, null, 0);
-        codec.start();
-        int rate = format.containsKey(MediaFormat.KEY_SAMPLE_RATE) ? format.getInteger(MediaFormat.KEY_SAMPLE_RATE) : 48000;
-        int channels = format.containsKey(MediaFormat.KEY_CHANNEL_COUNT) ? format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) : 1;
-        final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
-        boolean inputDone = false, outputDone = false;
-        long sum = 0;
-        int count = 0;
-        double position = 0; // in source frames, where the next 16 kHz sample ends
-        long sourceFrame = 0;
-        byte[] chunk = new byte[8192];
-        int chunkSize = 0;
-        while (!outputDone && !finished && gen == generation) {
-          if (!inputDone) {
-            int in = codec.dequeueInputBuffer(10000);
-            if (in >= 0) {
-              ByteBuffer buffer = codec.getInputBuffer(in);
-              int size = buffer != null ? extractor.readSampleData(buffer, 0) : -1;
-              if (size < 0) {
-                codec.queueInputBuffer(in, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
-                inputDone = true;
-              } else {
-                codec.queueInputBuffer(in, 0, size, extractor.getSampleTime(), 0);
-                extractor.advance();
-              }
-            }
-          }
-          int outIndex = codec.dequeueOutputBuffer(info, 10000);
-          if (outIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-            MediaFormat f = codec.getOutputFormat();
-            rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE);
-            channels = Math.max(1, f.getInteger(MediaFormat.KEY_CHANNEL_COUNT));
-          } else if (outIndex >= 0) {
-            ByteBuffer buffer = codec.getOutputBuffer(outIndex);
-            if (buffer != null && info.size > 0) {
-              buffer.position(info.offset);
-              buffer.limit(info.offset + info.size);
-              java.nio.ShortBuffer samples = buffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
-              final double step = (double) rate / RATE;
-              while (samples.remaining() >= channels) {
-                int mixed = 0;
-                for (int c = 0; c < channels; c++) {
-                  mixed += samples.get();
-                }
-                sum += mixed / channels;
-                count++;
-                sourceFrame++;
-                if (sourceFrame >= position + step) {
-                  position += step;
-                  int value = (int) (sum / count);
-                  sum = 0;
-                  count = 0;
-                  chunk[chunkSize++] = (byte) (value & 0xff);
-                  chunk[chunkSize++] = (byte) ((value >> 8) & 0xff);
-                  if (chunkSize == chunk.length) {
-                    out.write(chunk, 0, chunkSize);
-                    chunkSize = 0;
-                  }
-                }
-              }
-            }
-            codec.releaseOutputBuffer(outIndex, false);
-            if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
-              outputDone = true;
-            }
-          }
-        }
-        if (chunkSize > 0) {
-          out.write(chunk, 0, chunkSize);
-        }
+        XgramSpeechAudio.decode(path, out, () -> finished || gen != generation);
         // a second of silence so the last words are not cut off
         out.write(new byte[RATE * 2]);
       } catch (Throwable t) {
@@ -295,13 +206,6 @@ public final class XgramLocalSpeech {
           });
         }
       } finally {
-        if (codec != null) {
-          try {
-            codec.stop();
-          } catch (Throwable ignored) { }
-          codec.release();
-        }
-        extractor.release();
         try {
           writeEnd.close();
         } catch (IOException ignored) { }

@@ -126,6 +126,24 @@ jobs:
           rustup toolchain install "$ver" --profile minimal --target aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
           echo "XGRAM_RUST_DIR=$(rustup show home)" >> "$GITHUB_ENV"
 
+      - name: Restore the speech library (TinyASR)
+        id: speech
+        uses: actions/cache/restore@v4
+        with:
+          path: app/src/main/jniLibs
+          key: tinyasr-${{ matrix.flavor }}-${{ hashFiles('app/jni/tinyasr/**', 'scripts/ci/tinyasr/library.sh', 'scripts/ci/tinyasr/build.sh', 'version.properties') }}
+
+      - name: Build the speech library
+        if: steps.speech.outputs.cache-hit != 'true'
+        run: bash scripts/ci/tinyasr/library.sh
+
+      - name: Save the speech library
+        if: steps.speech.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: app/src/main/jniLibs
+          key: ${{ steps.speech.outputs.cache-primary-key }}
+
       - name: Set up ccache
         id: ccache
         run: bash scripts/ci/setup-ccache.sh
