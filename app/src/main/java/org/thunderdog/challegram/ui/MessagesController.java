@@ -2438,6 +2438,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramPostQuickResultRefresh(); // XGram
     if (exitOnTransformFinish)
       tdlib.ui().post(this::navigateBack);
+    if (xgramAfterSelectMode != null) {
+      tdlib.ui().post(xgramAfterSelectMode);
+      xgramAfterSelectMode = null;
+    }
   }
 
   // SELF-CHAT END
@@ -16442,6 +16446,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return false;
   }
 
+  /** Waits for the end of the selection, also of its fade. */
+  private @Nullable Runnable xgramAfterSelectMode;
+
   // XGram, as Telegram: the reactions pill above the one selected message
   private @Nullable com.fahadali.xgram.chats.XgramSelectionReactions xgramSelectionReactions;
 
@@ -16469,8 +16476,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       xgramSelectionReactions = new com.fahadali.xgram.chats.XgramSelectionReactions(contentView, msg ->
         com.fahadali.xgram.chats.XgramMessagePopup.newSelectionPill(this, msg, () -> finishSelectMode(-1), () -> {
-          finishSelectMode(-1);
-          if (!msg.isDestroyed()) {
+          // Once the selection's app bar has faded out: until then a new sheet is thrown away (BaseActivity.showPopupWindow)
+          xgramAfterSelectMode = () -> {
+            if (msg.isDestroyed() || isDestroyed() || !isFocused()) {
+              return;
+            }
             // With the message's own options: without them the sheet had no picker, and no page at all when nobody had
             // reacted yet (it crashed). They aren't seen: leaving the picker closes the sheet
             final IntList ids = new IntList(10), icons = new IntList(10);
@@ -16481,7 +16491,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
             if (sheet != null && sheet.getBoundController() instanceof MessageOptionsPagerController) {
               ((MessageOptionsPagerController) sheet.getBoundController()).xgramExpandPickerOnShow();
             }
-          }
+          };
+          finishSelectMode(-1);
         })
       );
     }

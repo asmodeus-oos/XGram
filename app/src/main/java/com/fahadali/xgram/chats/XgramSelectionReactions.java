@@ -147,6 +147,10 @@ public final class XgramSelectionReactions {
       y = viewTop + view.getHeight() + Screen.dp(4f);
     }
     y = Math.max(area.top + edge, Math.min(y, area.bottom - edge - pill.getHeight()));
+    // The last message can be wholly behind the selection toolbar: it is in sight all the same (its pill never came)
+    if (chat != null && chat.xgramVisibleMessagesArea(area, false)) {
+      area.offset(-tmp[0], -tmp[1]);
+    }
     final boolean visible = viewTop + view.getHeight() > area.top && viewTop < area.bottom;
     pill.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
     pill.setPivotX(right ? pill.getWidth() : 0);
