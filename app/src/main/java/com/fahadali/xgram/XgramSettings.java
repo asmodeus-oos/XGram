@@ -859,6 +859,23 @@ public final class XgramSettings {
     com.fahadali.xgram.chats.XgramAutoTranslate.notifyChanged(null, 0);
   }
 
+  /** The chat list shows the last message translated, in chats that are translated (XgramListTranslate). Off by default. */
+  public static final String KEY_TR_LIST = "xgram_tr_list";
+  private int trList = -1;
+
+  public boolean translateList () {
+    int value = trList;
+    if (value < 0) {
+      trList = value = pmc().getBoolean(KEY_TR_LIST, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setTranslateList (boolean value) {
+    trList = value ? 1 : 0;
+    put(KEY_TR_LIST, value);
+  }
+
   public static final String KEY_CLOUD_BACKUP = "xgram_cloud_backup";
   private int cloudBackup = -1;
 

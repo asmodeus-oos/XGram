@@ -2197,6 +2197,30 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     return trimmedText != null || xgramFadeText() != null ? xgramThumb : null; // (one line shows no message)
   }
 
+  /** XGram: the row's text is translated (Translate the chat list), or not any more. */
+  private @Nullable TdApi.FormattedText xgramTranslation;
+
+  public void xgramCheckTranslation () {
+    final ContentPreview preview = actualPreview();
+    if (chat == null || preview == null) {
+      return;
+    }
+    if (xgramTranslation != com.fahadali.xgram.chats.XgramListTranslate.find(tdlib, chat, preview)) {
+      setContentPreview(preview);
+      currentViews.invalidate();
+    } else if (xgramIsOnScreen()) {
+      com.fahadali.xgram.chats.XgramListTranslate.check(this, preview);
+    }
+  }
+
+  public boolean xgramIsOnScreen () {
+    return (flags & FLAG_ATTACHED) != 0 && listMode != Settings.CHAT_MODE_1LINE; // (one line shows no message)
+  }
+
+  public Tdlib xgramTdlib () {
+    return tdlib;
+  }
+
   /** XGram: Photo previews were turned on or off since the row's text was made. */
   public void xgramCheckThumb () {
     final ContentPreview preview = actualPreview();
@@ -2211,6 +2235,16 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       textIconIds.clear();
     xgramThumb = null;
     setTextValue(preview.buildText(true), preview.formattedText != null ? preview.formattedText.entities : null, preview.isTranslatable);
+    xgramTranslation = com.fahadali.xgram.chats.XgramListTranslate.find(tdlib, chat, preview); // XGram
+    if (xgramTranslation != null) {
+      setTextValue(xgramTranslation.text, xgramTranslation.entities, false);
+    } else if (xgramIsOnScreen() && com.fahadali.xgram.XgramSettings.instance().translateList()) {
+      tdlib.ui().post(() -> {
+        if (currentPreview == preview) {
+          com.fahadali.xgram.chats.XgramListTranslate.check(this, preview);
+        }
+      });
+    }
     xgramPrependSender(preview); // XGram: community page, the sender's place is taken by the topics
     this.currentPreview = preview;
     TdApi.Message lastMessage = chat != null ? chat.lastMessage : null;

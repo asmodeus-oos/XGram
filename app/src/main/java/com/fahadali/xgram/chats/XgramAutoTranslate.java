@@ -236,7 +236,7 @@ public final class XgramAutoTranslate {
     return dash > 0 ? code.substring(0, dash) : code;
   }
 
-  private static boolean sameLanguage (String a, String b) {
+  static boolean sameLanguage (String a, String b) {
     return base(normalize(a)).equals(base(normalize(b)));
   }
 
@@ -547,13 +547,13 @@ public final class XgramAutoTranslate {
   }
 
   /** Too many requests, a quota, a server or network error: worth trying again later. */
-  private static boolean isTemporary (TdApi.Error error) {
+  static boolean isTemporary (TdApi.Error error) {
     String message = error.message != null ? error.message.toUpperCase(Locale.ROOT) : "";
     return error.code == 429 || error.code == 420 || error.code >= 500 || error.code <= 0 || message.contains("FLOOD") || message.contains("TOO MANY") || message.contains("QUOTA") || message.contains("RETRY");
   }
 
   /** "Too Many Requests: retry after 17" or FLOOD_WAIT_17, in milliseconds, otherwise 0. */
-  private static long retryAfter (TdApi.Error error) {
+  static long retryAfter (TdApi.Error error) {
     String message = error.message != null ? error.message.toUpperCase(Locale.ROOT) : "";
     int start = -1;
     for (String marker : new String[] {"RETRY AFTER ", "FLOOD_WAIT_"}) {

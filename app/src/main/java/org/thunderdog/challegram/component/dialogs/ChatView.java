@@ -515,15 +515,17 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     }
     if (chat != null) {
       chat.xgramCheckThumb(); // back from the settings
+      chat.xgramCheckTranslation();
     }
   }
 
   private boolean xgramFollowsSettings;
   private final com.fahadali.xgram.XgramSettings.Listener xgramSettingsListener = key -> {
-    if (com.fahadali.xgram.XgramSettings.KEY_CHAT_LIST_THUMBS.equals(key)) {
+    if (com.fahadali.xgram.XgramSettings.KEY_CHAT_LIST_THUMBS.equals(key) || com.fahadali.xgram.XgramSettings.KEY_TR_LIST.equals(key) || com.fahadali.xgram.XgramSettings.KEY_TR_AUTO_ALL.equals(key)) {
       post(() -> { // (two panes: the list is there next to the settings)
         if (this.chat != null) {
           this.chat.xgramCheckThumb();
+          this.chat.xgramCheckTranslation();
         }
       });
     }
@@ -565,6 +567,7 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
       if (chat != null) {
         chat.checkLayout(getMeasuredWidth());
         chat.attachToView(this);
+        chat.xgramCheckTranslation();
         if (chat.isArchive()) {
           this.tdlib.settings().addUserPreferenceChangeListener(this);
         }

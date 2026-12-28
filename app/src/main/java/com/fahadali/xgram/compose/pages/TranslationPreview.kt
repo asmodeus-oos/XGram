@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import com.fahadali.xgram.compose.ui.PersonAvatar
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,9 +51,9 @@ import com.fahadali.xgram.translate.XgramTranslator
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val TRANSLATION_PREVIEW = 248.dp
+internal val TRANSLATION_PREVIEW = 306.dp
 
-/** Two messages in another language: the first as it comes in, the second after Translate in its menu. */
+/** The chat in the list, and two messages in another language: the first as it comes in, the second after Translate in its menu. */
 @Composable
 internal fun TranslationPreview() {
   Picture(TRANSLATION_PREVIEW, s(R.string.XgramTranslationPreview)) {
@@ -67,6 +68,7 @@ internal fun TranslationPreview() {
       // In a language that isn't the one they are translated to
       val original = PHRASES.getValue(if (language == "es") "en" else "es")
       val translated = PHRASES[language]
+      ListRow(settings.translateList(), original.second, translated?.second)
       Appear(settings.translateSuggest() && !isAuto) {
         Row(
           Modifier.fillMaxWidth().from(R.id.btn_xgramTrSuggest, RoundedCornerShape(0.dp)).background(scheme.surfaceContainerHigh).padding(horizontal = 16.dp).height(40.dp),
@@ -92,6 +94,26 @@ internal fun TranslationPreview() {
         }
       }
     }
+  }
+}
+
+/** The chat in the list: its last message as it is, or translated. */
+@Composable
+private fun ListRow(isTranslated: Boolean, text: String, translation: String?) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  Row(
+    Modifier.fillMaxWidth().from(R.id.btn_xgramTrList, RoundedCornerShape(0.dp)).background(scheme.surface).padding(horizontal = 14.dp).height(58.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    PersonAvatar(40.dp)
+    Column(Modifier.weight(1f)) {
+      Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      AnimatedContent(isTranslated, label = "xgramListTranslated", transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }) { it ->
+        Words(if (it) translation else text, MaterialTheme.typography.bodyMedium)
+      }
+    }
+    Icon(tgxIcon(R.drawable.baseline_translate_24), contentDescription = null, tint = if (isTranslated) scheme.primary else scheme.outlineVariant, modifier = Modifier.size(16.dp))
   }
 }
 

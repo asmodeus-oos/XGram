@@ -12,4 +12,7 @@
   <string name="XgramMusicLinksBrowser">Open in the browser</string>
   <string name="XgramMusicLinksAlways">Always do the same…</string>
   <string name="XgramSearchKwMusicLinks">music, song, YouTube Music, OneMusic, player, open with, link</string>
+  <!-- Translation: the chat list -->
+  <string name="XgramTrList">Translate the chat list</string>
+  <string name="XgramTrListSub">The last message of the chats that are translated</string>
 </resources>

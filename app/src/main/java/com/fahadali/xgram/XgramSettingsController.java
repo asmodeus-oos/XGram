@@ -834,6 +834,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.cloudBackup(), isUpdate);
         } else if (id == R.id.btn_xgramCloudBackupNow) {
           view.setData(XgramCloudBackup.lastBackupText(tdlib));
+        } else if (id == R.id.btn_xgramTrList) {
+          view.getToggler().setRadioEnabled(settings.translateList(), isUpdate);
         } else if (id == R.id.btn_xgramTrSuggest) {
           view.getToggler().setRadioEnabled(settings.translateSuggest(), isUpdate);
         } else if (id == R.id.btn_xgramTrStyle) {
@@ -1592,6 +1594,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       link(R.id.btn_xgramTrTarget, R.string.XgramTrTarget),
       toggle(R.id.btn_xgramTrAutoAll, R.string.XgramTrAutoAll),
+      toggle(R.id.btn_xgramTrList, R.string.XgramTrList, R.string.XgramTrListSub),
       toggle(R.id.btn_xgramTrSuggest, R.string.XgramTrSuggest, R.string.XgramTrSuggestSub)
     );
     items.add(description(R.string.XgramTrAutoAllInfo));
@@ -2616,6 +2619,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramTrAutoAll) {
       settings.setTranslateAutoAll(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramTrList) {
+      settings.setTranslateList(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramTrSuggest) {
       settings.setTranslateSuggest(adapter.toggleView(v));
