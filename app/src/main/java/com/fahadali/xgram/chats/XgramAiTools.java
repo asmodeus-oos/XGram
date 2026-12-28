@@ -309,8 +309,9 @@ public final class XgramAiTools {
       openOwnStyle(m, text, null);
       return;
     }
-    showSheet(m, Lang.getString(R.string.XgramAiOwn), null, styleRows(own), new ViewController.OptionItem[] {
-      item(R.id.btn_xgramAiOwnNew, R.string.XgramAiOwnNew, R.drawable.baseline_add_24),
+    final ViewController.OptionItem[] rows = java.util.Arrays.copyOf(styleRows(own), own.size() + 1);
+    rows[own.size()] = item(R.id.btn_xgramAiOwnNew, R.string.XgramAiOwnNew, R.drawable.baseline_add_24);
+    showSheet(m, Lang.getString(R.string.XgramAiOwn), null, rows, new ViewController.OptionItem[] {
       item(R.id.btn_xgramAiOwnEdit, R.string.XgramAiOwnEdit, R.drawable.baseline_edit_24),
       item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24)
     }, (v, id) -> {
@@ -442,12 +443,15 @@ public final class XgramAiTools {
     final String style = xgramLastStyle;
     final java.util.ArrayList<ViewController.OptionItem> rows = new java.util.ArrayList<>();
     rows.add(new ViewController.OptionItem(R.id.btn_xgramAiApply, Lang.getString(R.string.Apply), ViewController.OptionColor.BLUE, R.drawable.baseline_check_24));
-    if (style != null && !m.isEditingMessage()) {
-      rows.add(item(R.id.btn_xgramAiAlwaysOn, R.string.XgramAiAlwaysOn, R.drawable.baseline_auto_awesome_24));
+    // A row under the text in the Expressive design: next to Copy and Apply there was no room for it, Apply was cut off
+    final ViewController.OptionItem always = style != null && !m.isEditingMessage() ? item(R.id.btn_xgramAiAlwaysOn, R.string.XgramAiAlwaysOn, R.drawable.baseline_auto_awesome_24) : null;
+    final boolean asRow = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    if (always != null && !asRow) {
+      rows.add(always);
     }
     rows.add(item(R.id.btn_copyText, R.string.Copy, R.drawable.baseline_content_copy_24));
     rows.add(item(R.id.btn_cancel, R.string.Cancel, R.drawable.baseline_cancel_24));
-    showSheet(m, title, preview, null, rows.toArray(new ViewController.OptionItem[0]), (v, id) -> {
+    showSheet(m, title, preview, always != null && asRow ? new ViewController.OptionItem[] {always} : null, rows.toArray(new ViewController.OptionItem[0]), (v, id) -> {
       if (id == R.id.btn_xgramAiAlwaysOn && style != null) {
         setAlwaysStyle(m, style);
         InputView input = m.xgramInputView();

@@ -915,13 +915,24 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return false;
   }
 
+  /** The emoji panel is one surface with the bar above it, or stands on its own under a floating box, its corners cut out. */
+  private void xgramSyncEmojiPanelCorners () {
+    if (emojiLayout != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      emojiLayout.xgramSetDockedUnder(xgramBoxFloated ? -1 : com.fahadali.xgram.appearance.XgramExpressive.SURFACE);
+    }
+  }
+
   /** Where what is under the field (the emoji panel, a bot's keyboard) starts in the box, or its end without any. */
   private float xgramBelowFieldTop () {
     float top = bottomWrap.getHeight();
     for (int i = bottomWrap.indexOfChild(inputView) + 1; i < bottomWrap.getChildCount(); i++) {
       final View child = bottomWrap.getChildAt(i);
       if (child.getVisibility() == View.VISIBLE && child.getHeight() > 0) {
-        top = Math.min(top, child.getTop() + child.getTranslationY());
+        float childTop = child.getTop() + child.getTranslationY();
+        if (child == emojiKeyboardFrameLayout && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+          childTop += Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL); // the panel's round corners stay clear: the chat is behind them
+        }
+        top = Math.min(top, childTop);
       }
     }
     return top;
@@ -941,6 +952,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (bottomShadowView != null) {
         bottomShadowView.setAlpha(floating ? 0f : 1f); // classic: the line over the bar
       }
+      xgramSyncEmojiPanelCorners();
       xgramSyncReplyBarAlpha();
     }
   }
@@ -13259,9 +13271,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
         emojiLayout = emojiKeyboardFrameLayout.contentView.emojiLayout;
         emojiLayout.initWithMediasEnabled(this, true, this, this, false);
-        if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-          emojiLayout.xgramSetDockedUnder(com.fahadali.xgram.appearance.XgramExpressive.SURFACE); // XGram M3E: one surface with the composer bar (XgramInputFieldBackground)
-        }
+        xgramSyncEmojiPanelCorners(); // XGram M3E: one surface with the composer bar (XgramInputFieldBackground)
         emojiLayout.setAllowPremiumFeatures(isSelfChat());
         emojiLayout.setAllowMedia(!hasAttachedFiles());
         emojiLayout.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
