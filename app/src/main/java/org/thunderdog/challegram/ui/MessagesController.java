@@ -15100,14 +15100,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (!isDestroyed()) {
       manager.setSentMessages(null);
       if (success) {
-        if (allowReply && replyTo != null && replyTo.equals(getCurrentReplyId())) {
-          obtainReplyTo();
-        }
         if (allowLinkPreview) {
           obtainLinkPreviewOptions(true);
         }
         discardAttachedFiles(true);
         inputView.setInput("", false, true);
+        // XGram: only now the reply: closing it saves the draft, and with the text still in the message box what was just
+        // sent became the chat's draft until the chat was left. Files take their reply earlier: their caption goes here.
+        if (allowReply && replyTo != null && replyTo.equals(getCurrentReplyId())) {
+          obtainReplyTo();
+        } else {
+          saveDraft();
+        }
       }
       setIsSendingText(false);
       /*if (success) {
