@@ -175,6 +175,15 @@ XgramAiLimitPremium	Dagens KI-grense er nådd. Prøv igjen senere.
 XgramAiLimitText	Du har brukt opp dagens gratis tekstendringer med KI. Prøv igjen i morgen, eller få **Telegram Premium** for en mye høyere grense.
 XgramAiLimitTitle	Dagens grense er nådd
 XgramAiNothingToFix	Fant ingen feil
+XgramAiOwn	Din egen instruks
+XgramAiOwnEdit	Rediger eller slett
+XgramAiOwnInfo	Telegram lagrer den i kontoen din, sammen med de andre stilene.
+XgramAiOwnName	Navn
+XgramAiOwnNameHint	For eksempel: Jobb
+XgramAiOwnNew	Ny instruks
+XgramAiOwnPrompt	Hva skal KI-en gjøre?
+XgramAiOwnPromptHint	For eksempel: kort og høflig
+XgramAiOwnTooMany	Telegram tillater ikke flere stiler. Slett en først
 XgramAiStyle	Skriv om i en stil
 XgramAiSummarizing	Oppsummerer…
 XgramAiSummaryLimitText	Du har brukt opp dagens gratis KI-sammendrag. Prøv igjen i morgen, eller få **Telegram Premium** for ubegrensede sammendrag.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Øverst i chatlisten og sidemenyen, til 7. januar
 XgramFixLinkPreviews	Rett opp lenkeforhåndsvisninger
 XgramFixLinkPreviewsInfo	Lenker til X, Instagram, TikTok, Reddit, Bluesky og Pixiv som du sender, får forhåndsvisningen fra et speil som er laget for det. Selve lenken endres ikke.
 XgramFixLinkPreviewsSub	For X, Instagram, TikTok
+XgramFloatingBox	Flytende meldingsfelt
+XgramFloatingBoxSub	Uten linje bak, meldingene fortsetter under det
 XgramFoldHingeSplit	Del kolonnene ved bretten
 XgramFoldHingeSplitSub	Når telefonen er halvåpen som en bok
 XgramFoldInfo	Når du holder telefonen halvåpen som en bok, møtes chatlisten og chatten ved bretten. Når den står halvåpen, vises videoer, anrop og kameraet over bretten og knappene under.

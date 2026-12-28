@@ -175,6 +175,15 @@ XgramAiLimitPremium	Limite quotidienne d'IA atteinte. Réessayez plus tard.
 XgramAiLimitText	Vous avez épuisé vos retouches de texte par IA gratuites pour aujourd'hui. Réessayez demain, ou passez à **Telegram Premium** pour une limite bien plus élevée.
 XgramAiLimitTitle	Limite quotidienne atteinte
 XgramAiNothingToFix	Aucune erreur trouvée
+XgramAiOwn	Votre propre consigne
+XgramAiOwnEdit	Modifier ou supprimer
+XgramAiOwnInfo	Telegram la garde dans votre compte, avec les autres styles.
+XgramAiOwnName	Nom
+XgramAiOwnNameHint	Par exemple : Travail
+XgramAiOwnNew	Nouvelle consigne
+XgramAiOwnPrompt	Que doit faire l'IA ?
+XgramAiOwnPromptHint	Par exemple : court et poli
+XgramAiOwnTooMany	Telegram n'autorise pas plus de styles. Supprimez-en un d'abord
 XgramAiStyle	Reformuler dans un style
 XgramAiSummarizing	Résumé en cours…
 XgramAiSummaryLimitText	Vous avez épuisé vos résumés par IA gratuits pour aujourd'hui. Réessayez demain, ou passez à **Telegram Premium** pour des résumés illimités.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	En haut de la liste des échanges et du menu latéral, jusqu'a
 XgramFixLinkPreviews	Réparer les aperçus de liens
 XgramFixLinkPreviewsInfo	Les liens que vous envoyez vers X, Instagram, TikTok, Reddit, Bluesky et Pixiv prennent leur aperçu sur un site miroir qui le permet. Le lien lui-même ne change pas.
 XgramFixLinkPreviewsSub	Pour X, Instagram, TikTok
+XgramFloatingBox	Zone de saisie flottante
+XgramFloatingBoxSub	Sans barre derrière, les messages passent dessous
 XgramFoldHingeSplit	Séparer les volets au pli
 XgramFoldHingeSplitSub	À moitié ouvert, comme un livre
 XgramFoldInfo	Quand le téléphone est à moitié ouvert comme un livre, la liste des échanges et l'échange se rejoignent au pli. Quand il est posé à moitié ouvert, les vidéos, les appels et la caméra s'affichent au-dessus du pli, et leurs boutons en dessous.

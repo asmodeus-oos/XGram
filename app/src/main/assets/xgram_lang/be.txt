@@ -175,6 +175,15 @@ XgramAiLimitPremium	Дзённы ліміт ШІ вычарпаны. Паўта�
 XgramAiLimitText	Бясплатныя змены тэксту з ШІ на сёння скончыліся. Паўтарыце спробу заўтра або аформіце **Telegram Premium**, дзе ліміт значна вышэйшы.
 XgramAiLimitTitle	Дзённы ліміт вычарпаны
 XgramAiNothingToFix	Памылак не знойдзена
+XgramAiOwn	Свая інструкцыя
+XgramAiOwnEdit	Змяніць або выдаліць
+XgramAiOwnInfo	Telegram захоўвае яе ў вашым уліковым запісе разам з іншымі стылямі.
+XgramAiOwnName	Назва
+XgramAiOwnNameHint	Напрыклад: Праца
+XgramAiOwnNew	Новая інструкцыя
+XgramAiOwnPrompt	Што павінен зрабіць ШІ?
+XgramAiOwnPromptHint	Напрыклад: зрабі каротка і ветліва
+XgramAiOwnTooMany	Telegram не дазваляе больш стыляў. Спачатку выдаліце адзін
 XgramAiStyle	Перапісаць у іншым стылі
 XgramAiSummarizing	Складаем кароткі змест…
 XgramAiSummaryLimitText	Бясплатны кароткі змест ад ШІ на сёння больш недаступны. Паўтарыце спробу заўтра або аформіце **Telegram Premium**, дзе ліміту няма.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Уверсе спіса чатаў і бакавога мен�
 XgramFixLinkPreviews	Выпраўляць перадпрагляд спасылак
 XgramFixLinkPreviewsInfo	Для вашых спасылак на X, Instagram, TikTok, Reddit, Bluesky і Pixiv перадпрагляд бярэцца з люстэрка, якое яго падтрымлівае. Сама спасылка не змяняецца.
 XgramFixLinkPreviewsSub	Для X, Instagram, TikTok
+XgramFloatingBox	Плаваючае поле ўводу
+XgramFloatingBoxSub	Без панэлі за ім, паведамленні праходзяць пад ім
 XgramFoldHingeSplit	Дзяліць калонкі па згіне
 XgramFoldHingeSplitSub	Калі тэлефон напаўраскрыты, як кніга
 XgramFoldInfo	Калі тэлефон напаўраскрыты, як кніга, спіс чатаў і чат сыходзяцца на згіне. Калі ён стаіць напаўраскрыты, відэа, званкі і камера паказваюцца над згінам, а кнопкі — пад ім.

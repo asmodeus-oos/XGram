@@ -175,6 +175,15 @@ XgramAiLimitPremium	Tekoälyn päivän raja on täynnä. Yritä myöhemmin uudel
 XgramAiLimitText	Olet käyttänyt tämän päivän ilmaiset tekstinmuokkaukset tekoälyllä. Yritä huomenna uudelleen tai hanki **Telegram Premium**, jolla raja on paljon korkeampi.
 XgramAiLimitTitle	Päivän raja täynnä
 XgramAiNothingToFix	Virheitä ei löytynyt
+XgramAiOwn	Oma ohje
+XgramAiOwnEdit	Muokkaa tai poista
+XgramAiOwnInfo	Telegram säilyttää sen tililläsi muiden tyylien joukossa.
+XgramAiOwnName	Nimi
+XgramAiOwnNameHint	Esimerkiksi: Työ
+XgramAiOwnNew	Uusi ohje
+XgramAiOwnPrompt	Mitä tekoälyn pitäisi tehdä?
+XgramAiOwnPromptHint	Esimerkiksi: lyhyesti ja kohteliaasti
+XgramAiOwnTooMany	Telegram ei salli enempää tyylejä. Poista ensin yksi
 XgramAiStyle	Muotoile uudelleen tyylillä
 XgramAiSummarizing	Tiivistetään…
 XgramAiSummaryLimitText	Olet käyttänyt tämän päivän ilmaiset tekoälytiivistelmät. Yritä huomenna uudelleen tai hanki **Telegram Premium**, jolla tiivistelmiä saa rajattomasti.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Keskustelulistan ja sivuvalikon yläreunassa 7. tammikuuta ast
 XgramFixLinkPreviews	Korjaa linkkien esikatselut
 XgramFixLinkPreviewsInfo	Lähettämäsi X-, Instagram-, TikTok-, Reddit-, Bluesky- ja Pixiv-linkit saavat esikatselunsa upotuksiin sopivalta peilisivustolta. Itse linkki ei muutu.
 XgramFixLinkPreviewsSub	X, Instagram, TikTok
+XgramFloatingBox	Kelluva viestikenttä
+XgramFloatingBoxSub	Ei palkkia sen takana, viestit jatkuvat sen alla
 XgramFoldHingeSplit	Jaa näkymä taitteen kohdalta
 XgramFoldHingeSplitSub	Kun laite on puoliksi auki kuin kirja
 XgramFoldInfo	Kun laite on puoliksi auki kuin kirja, keskustelulista ja keskustelu kohtaavat taitteessa. Kun laite seisoo puoliksi auki, videot, puhelut ja kamera näkyvät taitteen yläpuolella ja niiden painikkeet alapuolella.

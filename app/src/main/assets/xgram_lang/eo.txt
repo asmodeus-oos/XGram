@@ -175,6 +175,15 @@ XgramAiLimitPremium	Taga limo de AI atingita. Reprovu poste.
 XgramAiLimitText	Vi uzis la hodiaŭajn senpagajn AI-ŝanĝojn de teksto. Reprovu morgaŭ, aŭ akiru **Telegram Premium** por multe pli alta limo.
 XgramAiLimitTitle	Taga limo atingita
 XgramAiNothingToFix	Neniuj eraroj trovitaj
+XgramAiOwn	Via propra instrukcio
+XgramAiOwnEdit	Redakti aŭ forigi
+XgramAiOwnInfo	Telegram konservas ĝin en via konto, kun la aliaj stiloj.
+XgramAiOwnName	Nomo
+XgramAiOwnNameHint	Ekzemple: Laboro
+XgramAiOwnNew	Nova instrukcio
+XgramAiOwnPrompt	Kion la AI faru?
+XgramAiOwnPromptHint	Ekzemple: mallonge kaj ĝentile
+XgramAiOwnTooMany	Telegram ne permesas pli da stiloj. Unue forigu unu
 XgramAiStyle	Reverki en stilo
 XgramAiSummarizing	Resumado…
 XgramAiSummaryLimitText	Vi uzis la hodiaŭajn senpagajn AI-resumojn. Reprovu morgaŭ, aŭ akiru **Telegram Premium** por senlimaj resumoj.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Supre en la listo de babilejoj kaj la flanka menuo, ĝis la 7-
 XgramFixLinkPreviews	Ripari antaŭrigardojn de ligiloj
 XgramFixLinkPreviewsInfo	Ligiloj al X, Instagram, TikTok, Reddit, Bluesky kaj Pixiv, kiujn vi sendas, ricevas sian antaŭrigardon de taŭga spegulretejo. La ligilo mem ne ŝanĝiĝas.
 XgramFixLinkPreviewsSub	Por X, Instagram, TikTok
+XgramFloatingBox	Ŝvebanta mesaĝkampo
+XgramFloatingBoxSub	Sen breto malantaŭ ĝi, mesaĝoj pasas sub ĝi
 XgramFoldHingeSplit	Dividi kolumnojn ĉe la faldo
 XgramFoldHingeSplitSub	Kiam duone malfermita kiel libro
 XgramFoldInfo	Kiam vi tenas la telefonon duone malfermita kiel libron, la listo de babilejoj kaj la babilejo renkontiĝas ĉe la faldo. Kiam ĝi staras duone malfermita, videoj, vokoj kaj la fotilo aperas super la faldo kaj iliaj butonoj sub ĝi.

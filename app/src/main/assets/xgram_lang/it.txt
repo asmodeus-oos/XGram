@@ -175,6 +175,15 @@ XgramAiLimitPremium	Limite giornaliero dell'IA raggiunto. Riprova più tardi.
 XgramAiLimitText	Hai finito le modifiche gratuite di oggi con l'IA. Riprova domani o passa a **Telegram Premium** per un limite molto più alto.
 XgramAiLimitTitle	Limite giornaliero raggiunto
 XgramAiNothingToFix	Nessun errore trovato
+XgramAiOwn	La tua istruzione
+XgramAiOwnEdit	Modifica o elimina
+XgramAiOwnInfo	Telegram la conserva nel tuo account, con gli altri stili.
+XgramAiOwnName	Nome
+XgramAiOwnNameHint	Per esempio: Lavoro
+XgramAiOwnNew	Nuova istruzione
+XgramAiOwnPrompt	Cosa deve fare l'IA?
+XgramAiOwnPromptHint	Per esempio: breve e gentile
+XgramAiOwnTooMany	Telegram non consente altri stili. Eliminane prima uno
 XgramAiStyle	Riscrivi in uno stile
 XgramAiSummarizing	Riassunto in corso…
 XgramAiSummaryLimitText	Hai finito i riassunti gratuiti di oggi con l'IA. Riprova domani o passa a **Telegram Premium** per riassunti illimitati.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	In cima all'elenco chat e al menu laterale, fino al 7 gennaio
 XgramFixLinkPreviews	Correggi anteprime link
 XgramFixLinkPreviewsInfo	I link che invii a X, Instagram, TikTok, Reddit, Bluesky e Pixiv prendono l'anteprima da un sito alternativo che le supporta. Il link in sé non cambia.
 XgramFixLinkPreviewsSub	Per X, Instagram, TikTok
+XgramFloatingBox	Campo messaggio fluttuante
+XgramFloatingBoxSub	Senza barra dietro, i messaggi ci passano sotto
 XgramFoldHingeSplit	Dividi i riquadri sulla piega
 XgramFoldHingeSplitSub	Quando è mezzo aperto come un libro
 XgramFoldInfo	Quando tieni il telefono mezzo aperto come un libro, l'elenco chat e la chat si incontrano sulla piega. Quando sta in piedi mezzo aperto, video, chiamate e fotocamera stanno sopra la piega e i loro pulsanti sotto.

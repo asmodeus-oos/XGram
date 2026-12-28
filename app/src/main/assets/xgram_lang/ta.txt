@@ -175,6 +175,15 @@ XgramAiLimitPremium	இன்றைய AI வரம்பு முடிந்�
 XgramAiLimitText	இன்றைய இலவச AI எழுத்து மாற்றங்களைப் பயன்படுத்திவிட்டீர்கள். நாளை மீண்டும் முயற்சி செய்யுங்கள், அல்லது மிக அதிக வரம்புக்கு **Telegram Premium** பெறுங்கள்.
 XgramAiLimitTitle	இன்றைய வரம்பு முடிந்தது
 XgramAiNothingToFix	பிழைகள் எதுவும் இல்லை
+XgramAiOwn	உங்கள் சொந்த அறிவுறுத்தல்
+XgramAiOwnEdit	திருத்து அல்லது நீக்கு
+XgramAiOwnInfo	மற்ற ஸ்டைல்களுடன் Telegram இதை உங்கள் கணக்கில் வைத்திருக்கும்.
+XgramAiOwnName	பெயர்
+XgramAiOwnNameHint	எடுத்துக்காட்டு: வேலை
+XgramAiOwnNew	புதிய அறிவுறுத்தல்
+XgramAiOwnPrompt	AI என்ன செய்ய வேண்டும்?
+XgramAiOwnPromptHint	எடுத்துக்காட்டு: சுருக்கமாகவும் பணிவாகவும்
+XgramAiOwnTooMany	Telegram இதற்கு மேல் ஸ்டைல்களை அனுமதிப்பதில்லை. முதலில் ஒன்றை நீக்குங்கள்
 XgramAiStyle	ஒரு ஸ்டைலில் மாற்றி எழுது
 XgramAiSummarizing	சுருக்குகிறது…
 XgramAiSummaryLimitText	இன்றைய இலவச AI சுருக்கங்களைப் பயன்படுத்திவிட்டீர்கள். நாளை மீண்டும் முயற்சி செய்யுங்கள், அல்லது வரம்பற்ற சுருக்கங்களுக்கு **Telegram Premium** பெறுங்கள்.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	அரட்டைப் பட்டியல், பக்�
 XgramFixLinkPreviews	லிங்க் முன்னோட்டங்களைச் சரிசெய்
 XgramFixLinkPreviewsInfo	நீங்கள் அனுப்பும் X, Instagram, TikTok, Reddit, Bluesky, Pixiv லிங்க்குகளின் முன்னோட்டம், அதற்கு ஏற்ற ஒரு மாற்றுத் தளத்திலிருந்து வரும். லிங்க் மாறாது.
 XgramFixLinkPreviewsSub	X, Instagram, TikTok லிங்க்குகளுக்கு
+XgramFloatingBox	மிதக்கும் செய்திப் பெட்டி
+XgramFloatingBoxSub	பின்னால் பட்டை இல்லை, செய்திகள் அதன் கீழே செல்லும்
 XgramFoldHingeSplit	மடிப்பில் பகுதிகளைப் பிரி
 XgramFoldHingeSplitSub	புத்தகம் போலப் பாதி திறந்திருக்கும்போது
 XgramFoldInfo	புத்தகம் போலப் பாதி திறந்து பிடித்தால், அரட்டைப் பட்டியலும் அரட்டையும் மடிப்பில் சந்திக்கும். பாதி திறந்து நிற்க வைத்தால், வீடியோக்கள், அழைப்புகள், கேமரா மடிப்பின் மேலேயும் அவற்றின் பட்டன்கள் கீழேயும் தெரியும்.

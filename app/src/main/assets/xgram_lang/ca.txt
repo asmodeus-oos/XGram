@@ -175,6 +175,15 @@ XgramAiLimitPremium	Has arribat al límit diari d'IA. Torna-ho a provar més tar
 XgramAiLimitText	Has gastat els canvis de text amb IA gratuïts d'avui. Torna-ho a provar demà, o aconsegueix **Telegram Premium** per tenir un límit molt més alt.
 XgramAiLimitTitle	Has arribat al límit diari
 XgramAiNothingToFix	No s'ha trobat cap error
+XgramAiOwn	La teva pròpia instrucció
+XgramAiOwnEdit	Edita o elimina
+XgramAiOwnInfo	Telegram la desa al teu compte, amb els altres estils.
+XgramAiOwnName	Nom
+XgramAiOwnNameHint	Per exemple: Feina
+XgramAiOwnNew	Instrucció nova
+XgramAiOwnPrompt	Què ha de fer la IA?
+XgramAiOwnPromptHint	Per exemple: fes-ho curt i amable
+XgramAiOwnTooMany	Telegram no permet més estils. Elimina'n un primer
 XgramAiStyle	Reescriu amb un estil
 XgramAiSummarizing	S'està resumint…
 XgramAiSummaryLimitText	Has gastat els resums amb IA gratuïts d'avui. Torna-ho a provar demà, o aconsegueix **Telegram Premium** per tenir resums il·limitats.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	A dalt de la llista de xats i del menú lateral, fins al 7 de 
 XgramFixLinkPreviews	Arregla les previsualitzacions
 XgramFixLinkPreviewsInfo	Els enllaços que envies a X, Instagram, TikTok, Reddit, Bluesky i Pixiv agafen la previsualització d'una rèplica preparada per a això. L'enllaç en si no canvia.
 XgramFixLinkPreviewsSub	Per a X, Instagram, TikTok
+XgramFloatingBox	Quadre de missatge flotant
+XgramFloatingBoxSub	Sense barra al darrere, els missatges hi passen per sota
 XgramFoldHingeSplit	Separa els panells pel plec
 XgramFoldHingeSplitSub	Quan està mig obert com un llibre
 XgramFoldInfo	Mig obert com un llibre, la llista de xats i el xat es troben al plec. Dret i mig obert, els vídeos, les trucades i la càmera es mostren sobre el plec i els seus botons a sota.

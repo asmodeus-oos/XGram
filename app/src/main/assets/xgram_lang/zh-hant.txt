@@ -175,6 +175,15 @@ XgramAiLimitPremium	已達每日 AI 使用上限，請稍後再試。
 XgramAiLimitText	您已用完今天的免費 AI 文字修改次數。請明天再試，或訂閱 **Telegram Premium** 以大幅提高上限。
 XgramAiLimitTitle	已達每日上限
 XgramAiNothingToFix	沒有發現錯誤
+XgramAiOwn	自訂指令
+XgramAiOwnEdit	編輯或刪除
+XgramAiOwnInfo	Telegram 會把它和其他風格一起保存在您的帳號中。
+XgramAiOwnName	名稱
+XgramAiOwnNameHint	例如：工作
+XgramAiOwnNew	新指令
+XgramAiOwnPrompt	要 AI 做什麼？
+XgramAiOwnPromptHint	例如：簡短又有禮貌
+XgramAiOwnTooMany	Telegram 不允許更多風格。請先刪除一個
 XgramAiStyle	以特定風格改寫
 XgramAiSummarizing	正在產生摘要…
 XgramAiSummaryLimitText	您已用完今天的免費 AI 摘要次數。請明天再試，或訂閱 **Telegram Premium** 以無限次使用摘要。
@@ -1630,6 +1639,8 @@ XgramFireworksSub	在對話列表和側邊選單的頂端，到 1 月 7 日為�
 XgramFixLinkPreviews	修正連結預覽
 XgramFixLinkPreviewsInfo	您傳送的 X、Instagram、TikTok、Reddit、Bluesky 和 Pixiv 連結，會從適合內嵌的鏡像網站取得預覽。連結本身不會改變。
 XgramFixLinkPreviewsSub	適用於 X、Instagram、TikTok
+XgramFloatingBox	懸浮輸入框
+XgramFloatingBoxSub	後面沒有底欄，訊息會從下方穿過
 XgramFoldHingeSplit	在摺疊處分欄
 XgramFoldHingeSplitSub	像書本一樣半開時
 XgramFoldInfo	像書本一樣半開時，對話列表和對話會以摺疊處為界。立著半開時，影片、通話和相機顯示在摺疊處上方，按鈕則在下方。

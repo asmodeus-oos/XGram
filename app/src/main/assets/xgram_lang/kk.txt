@@ -175,6 +175,15 @@ XgramAiLimitPremium	ЖИ бойынша күндік шекке жеттіңіз
 XgramAiLimitText	Бүгінгі тегін ЖИ мәтін өзгертулерін пайдаланып қойдыңыз. Ертең қайталап көріңіз немесе шекті әлдеқайда арттыру үшін **Telegram Premium** алыңыз.
 XgramAiLimitTitle	Күндік шекке жеттіңіз
 XgramAiNothingToFix	Қате табылмады
+XgramAiOwn	Өз нұсқауыңыз
+XgramAiOwnEdit	Өзгерту немесе жою
+XgramAiOwnInfo	Telegram оны басқа стильдермен бірге аккаунтыңызда сақтайды.
+XgramAiOwnName	Атауы
+XgramAiOwnNameHint	Мысалы: Жұмыс
+XgramAiOwnNew	Жаңа нұсқау
+XgramAiOwnPrompt	ЖИ не істеуі керек?
+XgramAiOwnPromptHint	Мысалы: қысқа әрі сыпайы жаз
+XgramAiOwnTooMany	Telegram бұдан көп стильге рұқсат бермейді. Алдымен біреуін жойыңыз
 XgramAiStyle	Белгілі бір стильде қайта жазу
 XgramAiSummarizing	Қысқаша мазмұндалуда…
 XgramAiSummaryLimitText	Бүгінгі тегін ЖИ қысқаша мазмұндарын пайдаланып қойдыңыз. Ертең қайталап көріңіз немесе шексіз пайдалану үшін **Telegram Premium** алыңыз.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Чаттар тізімі мен бүйірлік мәзірд
 XgramFixLinkPreviews	Сілтеме көріністерін түзету
 XgramFixLinkPreviewsInfo	Сіз жіберген X, Instagram, TikTok, Reddit, Bluesky және Pixiv сілтемелерінің көрінісі соған бейімделген айна сайттан алынады. Сілтеменің өзі өзгермейді.
 XgramFixLinkPreviewsSub	X, Instagram, TikTok үшін
+XgramFloatingBox	Қалқымалы хабарлама өрісі
+XgramFloatingBoxSub	Артында жолақ жоқ, хабарламалар астынан өтеді
 XgramFoldHingeSplit	Бағандарды бүгілген жерден бөлу
 XgramFoldHingeSplitSub	Кітап сияқты жартылай ашық тұрғанда
 XgramFoldInfo	Кітап сияқты жартылай ашық ұстағанда чаттар тізімі мен чат бүгілген жерде түйіседі. Жартылай ашық тік тұрғанда бейнелер, қоңыраулар мен камера бүгілген жерден жоғары, ал түймелері төмен тұрады.

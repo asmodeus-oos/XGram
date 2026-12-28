@@ -175,6 +175,15 @@ XgramAiLimitPremium	Достигнут суточный лимит ИИ. Поп�
 XgramAiLimitText	Бесплатные правки текста с ИИ на сегодня закончились. Попробуйте завтра или подключите **Telegram Premium** с гораздо большим лимитом.
 XgramAiLimitTitle	Достигнут суточный лимит
 XgramAiNothingToFix	Ошибок не найдено
+XgramAiOwn	Своя инструкция
+XgramAiOwnEdit	Изменить или удалить
+XgramAiOwnInfo	Telegram хранит её в вашем аккаунте вместе с другими стилями.
+XgramAiOwnName	Название
+XgramAiOwnNameHint	Например: Работа
+XgramAiOwnNew	Новая инструкция
+XgramAiOwnPrompt	Что должен сделать ИИ?
+XgramAiOwnPromptHint	Например: сделай коротко и вежливо
+XgramAiOwnTooMany	Telegram не разрешает больше стилей. Сначала удалите один
 XgramAiStyle	Переписать в другом стиле
 XgramAiSummarizing	Пересказ…
 XgramAiSummaryLimitText	Бесплатные пересказы от ИИ на сегодня закончились. Попробуйте завтра или подключите **Telegram Premium**, с ним пересказы не ограничены.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Вверху списка чатов и бокового ме�
 XgramFixLinkPreviews	Исправлять предпросмотр ссылок
 XgramFixLinkPreviewsInfo	Для ваших ссылок на X, Instagram, TikTok, Reddit, Bluesky и Pixiv предпросмотр берётся с зеркала, которое его поддерживает. Сама ссылка не меняется.
 XgramFixLinkPreviewsSub	Для X, Instagram, TikTok
+XgramFloatingBox	Плавающее поле ввода
+XgramFloatingBoxSub	Без панели за ним, сообщения проходят под ним
 XgramFoldHingeSplit	Делить панели по сгибу
 XgramFoldHingeSplitSub	Когда телефон полураскрыт, как книга
 XgramFoldInfo	Если держать телефон полураскрытым, как книгу, список чатов и чат встречаются на сгибе. Если поставить его полураскрытым, видео, звонки и камера видны над сгибом, а их кнопки под ним.

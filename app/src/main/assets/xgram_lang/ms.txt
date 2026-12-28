@@ -175,6 +175,15 @@ XgramAiLimitPremium	Had AI harian dicapai. Cuba lagi nanti.
 XgramAiLimitText	Anda sudah menggunakan perubahan teks AI percuma hari ini. Cuba lagi esok, atau dapatkan **Telegram Premium** untuk had yang jauh lebih tinggi.
 XgramAiLimitTitle	Had harian dicapai
 XgramAiNothingToFix	Tiada kesilapan ditemui
+XgramAiOwn	Arahan anda sendiri
+XgramAiOwnEdit	Edit atau padam
+XgramAiOwnInfo	Telegram menyimpannya dalam akaun anda, bersama gaya lain.
+XgramAiOwnName	Nama
+XgramAiOwnNameHint	Contohnya: Kerja
+XgramAiOwnNew	Arahan baharu
+XgramAiOwnPrompt	Apa yang AI perlu buat?
+XgramAiOwnPromptHint	Contohnya: ringkas dan sopan
+XgramAiOwnTooMany	Telegram tidak membenarkan lebih banyak gaya. Padam satu dahulu
 XgramAiStyle	Tulis semula dalam satu gaya
 XgramAiSummarizing	Meringkaskan…
 XgramAiSummaryLimitText	Anda sudah menggunakan ringkasan AI percuma hari ini. Cuba lagi esok, atau dapatkan **Telegram Premium** untuk ringkasan tanpa had.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Di bahagian atas senarai sembang dan menu sisi, hingga 7 Janua
 XgramFixLinkPreviews	Baiki pratonton pautan
 XgramFixLinkPreviewsInfo	Pautan ke X, Instagram, TikTok, Reddit, Bluesky dan Pixiv yang anda hantar mendapat pratonton daripada laman cermin yang mesra pratonton. Pautan itu sendiri tidak berubah.
 XgramFixLinkPreviewsSub	Untuk X, Instagram, TikTok
+XgramFloatingBox	Kotak mesej terapung
+XgramFloatingBoxSub	Tiada bar di belakangnya, mesej lalu di bawahnya
 XgramFoldHingeSplit	Pisahkan panel di lipatan
 XgramFoldHingeSplitSub	Apabila separuh terbuka seperti buku
 XgramFoldInfo	Apabila dipegang separuh terbuka seperti buku, senarai sembang dan sembang bertemu di lipatan. Apabila berdiri separuh terbuka, video, panggilan dan kamera berada di atas lipatan dan butangnya di bawah.

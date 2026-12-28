@@ -175,6 +175,15 @@ XgramAiLimitPremium	Denní limit AI je vyčerpán. Zkuste to později.
 XgramAiLimitText	Dnešní bezplatné úpravy textu pomocí AI jste už využili. Zkuste to zítra, nebo si pořiďte **Telegram Premium** s mnohem vyšším limitem.
 XgramAiLimitTitle	Denní limit vyčerpán
 XgramAiNothingToFix	Žádné chyby nenalezeny
+XgramAiOwn	Vlastní pokyn
+XgramAiOwnEdit	Upravit nebo smazat
+XgramAiOwnInfo	Telegram ho uchovává ve vašem účtu s ostatními styly.
+XgramAiOwnName	Název
+XgramAiOwnNameHint	Například: Práce
+XgramAiOwnNew	Nový pokyn
+XgramAiOwnPrompt	Co má AI udělat?
+XgramAiOwnPromptHint	Například: napiš to krátce a zdvořile
+XgramAiOwnTooMany	Telegram víc stylů nepovoluje. Nejdřív jeden smažte
 XgramAiStyle	Přeformulovat ve stylu
 XgramAiSummarizing	Vytváří se shrnutí…
 XgramAiSummaryLimitText	Dnešní bezplatná shrnutí od AI jste už využili. Zkuste to zítra, nebo si pořiďte **Telegram Premium** a shrnutí budete mít bez omezení.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Nahoře v seznamu chatů a v boční nabídce, do 7. ledna
 XgramFixLinkPreviews	Opravovat náhledy odkazů
 XgramFixLinkPreviewsInfo	Odkazy na X, Instagram, TikTok, Reddit, Bluesky a Pixiv, které pošlete, získají náhled přes zrcadlový web, který náhledy umí. Samotný odkaz se nemění.
 XgramFixLinkPreviewsSub	Pro X, Instagram, TikTok
+XgramFloatingBox	Plovoucí pole zprávy
+XgramFloatingBoxSub	Bez lišty za ním, zprávy procházejí pod ním
 XgramFoldHingeSplit	Dělit panely v ohybu
 XgramFoldHingeSplitSub	Když je telefon napůl otevřený jako kniha
 XgramFoldInfo	Když telefon držíte napůl otevřený jako knihu, seznam chatů a chat se setkají v ohybu. Když stojí napůl otevřený, videa, hovory a fotoaparát se zobrazí nad ohybem a jejich tlačítka pod ním.

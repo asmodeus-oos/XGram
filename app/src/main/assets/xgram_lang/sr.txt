@@ -175,6 +175,15 @@ XgramAiLimitPremium	Дневно AI ограничење је достигнут
 XgramAiLimitText	Искористили сте данашње бесплатне AI измене текста. Покушајте поново сутра или набавите **Telegram Premium** за много веће ограничење.
 XgramAiLimitTitle	Дневно ограничење је достигнуто
 XgramAiNothingToFix	Нема пронађених грешака
+XgramAiOwn	Сопствено упутство
+XgramAiOwnEdit	Измени или обриши
+XgramAiOwnInfo	Telegram га чува на вашем налогу, са осталим стиловима.
+XgramAiOwnName	Назив
+XgramAiOwnNameHint	На пример: Посао
+XgramAiOwnNew	Ново упутство
+XgramAiOwnPrompt	Шта AI треба да уради?
+XgramAiOwnPromptHint	На пример: кратко и учтиво
+XgramAiOwnTooMany	Telegram не дозвољава више стилова. Прво обришите један
 XgramAiStyle	Преформулиши у стилу
 XgramAiSummarizing	Сажимање…
 XgramAiSummaryLimitText	Искористили сте данашње бесплатне AI сажетке. Покушајте поново сутра или набавите **Telegram Premium** за неограничен број сажетака.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	На врху листе ћаскања и бочног мен
 XgramFixLinkPreviews	Поправи прегледе линкова
 XgramFixLinkPreviewsInfo	Линкови ка X, Instagram, TikTok, Reddit, Bluesky и Pixiv које шаљете добијају преглед са посебног сајта-посредника. Сам линк се не мења.
 XgramFixLinkPreviewsSub	За X, Instagram, TikTok
+XgramFloatingBox	Плутајуће поље за поруку
+XgramFloatingBoxSub	Без траке иза њега, поруке пролазе испод
 XgramFoldHingeSplit	Подели окна на прегибу
 XgramFoldHingeSplitSub	Када је напола отворен као књига
 XgramFoldInfo	Када је напола отворен као књига, листа ћаскања и ћаскање спајају се на прегибу. Када стоји напола отворен, видео, позиви и камера су изнад прегиба, а њихова дугмад испод.

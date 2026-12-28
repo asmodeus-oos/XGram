@@ -175,6 +175,15 @@ XgramAiLimitPremium	Límite diario de IA alcanzado. Inténtalo más tarde.
 XgramAiLimitText	Ya usaste los cambios de texto con IA gratis de hoy. Inténtalo mañana u obtén **Telegram Premium** para tener un límite mucho mayor.
 XgramAiLimitTitle	Límite diario alcanzado
 XgramAiNothingToFix	No se encontraron errores
+XgramAiOwn	Tu propia instrucción
+XgramAiOwnEdit	Editar o eliminar
+XgramAiOwnInfo	Telegram la guarda en tu cuenta, con los demás estilos.
+XgramAiOwnName	Nombre
+XgramAiOwnNameHint	Por ejemplo: Trabajo
+XgramAiOwnNew	Nueva instrucción
+XgramAiOwnPrompt	¿Qué debe hacer la IA?
+XgramAiOwnPromptHint	Por ejemplo: hazlo corto y amable
+XgramAiOwnTooMany	Telegram no permite más estilos. Elimina uno primero
 XgramAiStyle	Reescribir con un estilo
 XgramAiSummarizing	Resumiendo…
 XgramAiSummaryLimitText	Ya usaste los resúmenes con IA gratis de hoy. Inténtalo mañana u obtén **Telegram Premium** para tener resúmenes ilimitados.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Arriba de la lista de chats y del menú lateral, hasta el 7 de
 XgramFixLinkPreviews	Arreglar vistas previas
 XgramFixLinkPreviewsInfo	Los enlaces que envías a X, Instagram, TikTok, Reddit, Bluesky y Pixiv obtienen su vista previa de un sitio espejo que las permite. El enlace en sí no cambia.
 XgramFixLinkPreviewsSub	Para X, Instagram, TikTok
+XgramFloatingBox	Cuadro de mensaje flotante
+XgramFloatingBoxSub	Sin barra detrás, los mensajes pasan por debajo
 XgramFoldHingeSplit	Separar paneles en el pliegue
 XgramFoldHingeSplitSub	Cuando está medio abierto, como un libro
 XgramFoldInfo	Medio abierto como un libro, la lista de chats y el chat se encuentran en el pliegue. Apoyado y medio abierto, los videos, las llamadas y la cámara se ven por encima del pliegue y sus botones por debajo.

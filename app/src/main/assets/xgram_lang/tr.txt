@@ -175,6 +175,15 @@ XgramAiLimitPremium	Günlük yapay zekâ sınırına ulaşıldı. Daha sonra tek
 XgramAiLimitText	Bugünkü ücretsiz yapay zekâ metin düzenlemelerinizi kullandınız. Yarın tekrar deneyin veya çok daha yüksek bir sınır için **Telegram Premium** edinin.
 XgramAiLimitTitle	Günlük sınıra ulaşıldı
 XgramAiNothingToFix	Hata bulunamadı
+XgramAiOwn	Kendi talimatın
+XgramAiOwnEdit	Düzenle veya sil
+XgramAiOwnInfo	Telegram bunu diğer stillerle birlikte hesabında saklar.
+XgramAiOwnName	Ad
+XgramAiOwnNameHint	Örneğin: İş
+XgramAiOwnNew	Yeni talimat
+XgramAiOwnPrompt	Yapay zekâ ne yapsın?
+XgramAiOwnPromptHint	Örneğin: kısa ve kibar yaz
+XgramAiOwnTooMany	Telegram daha fazla stile izin vermiyor. Önce birini sil
 XgramAiStyle	Bir stille yeniden yaz
 XgramAiSummarizing	Özetleniyor…
 XgramAiSummaryLimitText	Bugünkü ücretsiz yapay zekâ özetlerinizi kullandınız. Yarın tekrar deneyin veya sınırsız özet için **Telegram Premium** edinin.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Sohbet listesinin ve yan menünün üstünde, 7 Ocak'a kadar
 XgramFixLinkPreviews	Bağlantı önizlemelerini düzelt
 XgramFixLinkPreviewsInfo	Gönderdiğiniz X, Instagram, TikTok, Reddit, Bluesky ve Pixiv bağlantılarının önizlemesi, gömmeye uygun bir ayna siteden alınır. Bağlantının kendisi değişmez.
 XgramFixLinkPreviewsSub	X, Instagram, TikTok için
+XgramFloatingBox	Yüzen mesaj kutusu
+XgramFloatingBoxSub	Arkasında çubuk yok, mesajlar altından geçer
 XgramFoldHingeSplit	Bölmeleri katlama çizgisinden ayır
 XgramFoldHingeSplitSub	Kitap gibi yarı açıkken
 XgramFoldInfo	Telefonu kitap gibi yarı açık tuttuğunuzda sohbet listesi ve sohbet katlama çizgisinde buluşur. Yarı açık dururken videolar, aramalar ve kamera çizginin üstünde, düğmeleri altında görünür.

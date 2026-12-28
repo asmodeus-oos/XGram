@@ -175,6 +175,15 @@ XgramAiLimitPremium	Dagsgränsen för AI är nådd. Försök igen senare.
 XgramAiLimitText	Du har använt dagens gratis textändringar med AI. Försök igen i morgon, eller skaffa **Telegram Premium** för en mycket högre gräns.
 XgramAiLimitTitle	Dagsgränsen är nådd
 XgramAiNothingToFix	Inga fel hittades
+XgramAiOwn	Din egen instruktion
+XgramAiOwnEdit	Redigera eller radera
+XgramAiOwnInfo	Telegram sparar den i ditt konto, med de andra stilarna.
+XgramAiOwnName	Namn
+XgramAiOwnNameHint	Till exempel: Jobb
+XgramAiOwnNew	Ny instruktion
+XgramAiOwnPrompt	Vad ska AI:n göra?
+XgramAiOwnPromptHint	Till exempel: kort och artigt
+XgramAiOwnTooMany	Telegram tillåter inte fler stilar. Radera en först
 XgramAiStyle	Skriv om i en stil
 XgramAiSummarizing	Sammanfattar…
 XgramAiSummaryLimitText	Du har använt dagens gratis AI-sammanfattningar. Försök igen i morgon, eller skaffa **Telegram Premium** för obegränsade sammanfattningar.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Högst upp i chattlistan och sidomenyn, till den 7 januari
 XgramFixLinkPreviews	Laga länkförhandsvisningar
 XgramFixLinkPreviewsInfo	Länkar du skickar till X, Instagram, TikTok, Reddit, Bluesky och Pixiv får sin förhandsvisning från en spegel som fungerar för inbäddning. Själva länken ändras inte.
 XgramFixLinkPreviewsSub	För X, Instagram, TikTok
+XgramFloatingBox	Flytande meddelandefält
+XgramFloatingBoxSub	Ingen rad bakom, meddelanden fortsätter under det
 XgramFoldHingeSplit	Dela rutorna vid vecket
 XgramFoldHingeSplitSub	När den är halvöppen som en bok
 XgramFoldInfo	När telefonen hålls halvöppen som en bok möts chattlistan och chatten vid vecket. När den står halvöppen visas videor, samtal och kameran ovanför vecket och deras knappar under det.

@@ -175,6 +175,15 @@ XgramAiLimitPremium	تم بلوغ حد الذكاء الاصطناعي اليو�
 XgramAiLimitText	استهلكت تعديلات النص المجانية بالذكاء الاصطناعي لهذا اليوم. يمكن المحاولة غدًا، أو الاشتراك في **Telegram Premium** لحد أعلى بكثير.
 XgramAiLimitTitle	تم بلوغ الحد اليومي
 XgramAiNothingToFix	لم يُعثر على أخطاء
+XgramAiOwn	تعليماتك الخاصة
+XgramAiOwnEdit	تعديل أو حذف
+XgramAiOwnInfo	يحفظها تيليجرام في حسابك مع بقية الأساليب.
+XgramAiOwnName	الاسم
+XgramAiOwnNameHint	مثلاً: العمل
+XgramAiOwnNew	تعليمات جديدة
+XgramAiOwnPrompt	ماذا يفعل الذكاء الاصطناعي؟
+XgramAiOwnPromptHint	مثلاً: اجعله قصيراً ومهذباً
+XgramAiOwnTooMany	لا يسمح تيليجرام بأساليب أكثر. احذف واحداً أولاً
 XgramAiStyle	إعادة الصياغة بأسلوب
 XgramAiSummarizing	جارٍ التلخيص…
 XgramAiSummaryLimitText	استهلكت الملخصات المجانية بالذكاء الاصطناعي لهذا اليوم. يمكن المحاولة غدًا، أو الاشتراك في **Telegram Premium** لملخصات غير محدودة.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	أعلى قائمة المحادثات والقائمة الج
 XgramFixLinkPreviews	إصلاح معاينات الروابط
 XgramFixLinkPreviewsInfo	الروابط المرسلة إلى X وInstagram وTikTok وReddit وBluesky وPixiv تأخذ معاينتها من موقع بديل يدعم التضمين. ولا يتغير الرابط نفسه.
 XgramFixLinkPreviewsSub	لروابط X وInstagram وTikTok
+XgramFloatingBox	مربع كتابة عائم
+XgramFloatingBoxSub	بلا شريط خلفه، وتمر الرسائل من تحته
 XgramFoldHingeSplit	تقسيم العمودين عند الطية
 XgramFoldHingeSplitSub	عند فتحه إلى المنتصف ككتاب
 XgramFoldInfo	عندما يكون الهاتف نصف مفتوح ككتاب، تلتقي قائمة المحادثات والمحادثة عند الطية. وعندما يقف نصف مفتوح، يظهر الفيديو والمكالمات والكاميرا فوق الطية وأزرارها تحتها.

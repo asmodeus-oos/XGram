@@ -175,6 +175,15 @@ XgramAiLimitPremium	Đã đạt giới hạn AI hôm nay. Hãy thử lại sau.
 XgramAiLimitText	Bạn đã dùng hết lượt chỉnh sửa văn bản miễn phí bằng AI của hôm nay. Hãy thử lại vào ngày mai, hoặc đăng ký **Telegram Premium** để có giới hạn cao hơn nhiều.
 XgramAiLimitTitle	Đã đạt giới hạn hôm nay
 XgramAiNothingToFix	Không tìm thấy lỗi nào
+XgramAiOwn	Chỉ dẫn của riêng bạn
+XgramAiOwnEdit	Sửa hoặc xóa
+XgramAiOwnInfo	Telegram giữ nó trong tài khoản của bạn, cùng các phong cách khác.
+XgramAiOwnName	Tên
+XgramAiOwnNameHint	Ví dụ: Công việc
+XgramAiOwnNew	Chỉ dẫn mới
+XgramAiOwnPrompt	AI nên làm gì?
+XgramAiOwnPromptHint	Ví dụ: ngắn gọn và lịch sự
+XgramAiOwnTooMany	Telegram không cho thêm phong cách. Hãy xóa bớt một cái trước
 XgramAiStyle	Viết lại theo phong cách
 XgramAiSummarizing	Đang tóm tắt…
 XgramAiSummaryLimitText	Bạn đã dùng hết lượt tóm tắt miễn phí bằng AI của hôm nay. Hãy thử lại vào ngày mai, hoặc đăng ký **Telegram Premium** để tóm tắt không giới hạn.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Ở đầu danh sách chat và menu bên, đến ngày 7 thán
 XgramFixLinkPreviews	Sửa bản xem trước liên kết
 XgramFixLinkPreviewsInfo	Liên kết bạn gửi đến X, Instagram, TikTok, Reddit, Bluesky và Pixiv lấy bản xem trước từ một trang gương hỗ trợ nhúng. Bản thân liên kết không thay đổi.
 XgramFixLinkPreviewsSub	Cho X, Instagram, TikTok
+XgramFloatingBox	Ô nhập tin nhắn nổi
+XgramFloatingBoxSub	Không có thanh phía sau, tin nhắn đi qua bên dưới
 XgramFoldHingeSplit	Chia khung tại nếp gập
 XgramFoldHingeSplitSub	Khi mở nửa chừng như cuốn sách
 XgramFoldInfo	Khi mở nửa chừng như cuốn sách, danh sách chat và chat gặp nhau tại nếp gập. Khi đặt đứng nửa chừng, video, cuộc gọi và camera hiện phía trên nếp gập, còn các nút nằm bên dưới.

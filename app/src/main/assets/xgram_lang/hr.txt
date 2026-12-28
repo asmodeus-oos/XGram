@@ -175,6 +175,15 @@ XgramAiLimitPremium	Dnevno ograničenje za AI je dosegnuto. Pokušajte ponovno k
 XgramAiLimitText	Iskoristili ste današnje besplatne AI izmjene teksta. Pokušajte ponovno sutra ili nabavite **Telegram Premium** za puno veće ograničenje.
 XgramAiLimitTitle	Dnevno ograničenje je dosegnuto
 XgramAiNothingToFix	Nema pronađenih pogrešaka
+XgramAiOwn	Vlastita uputa
+XgramAiOwnEdit	Uredi ili izbriši
+XgramAiOwnInfo	Telegram je čuva na vašem računu, uz ostale stilove.
+XgramAiOwnName	Naziv
+XgramAiOwnNameHint	Na primjer: Posao
+XgramAiOwnNew	Nova uputa
+XgramAiOwnPrompt	Što AI treba učiniti?
+XgramAiOwnPromptHint	Na primjer: kratko i pristojno
+XgramAiOwnTooMany	Telegram ne dopušta više stilova. Prvo izbrišite jedan
 XgramAiStyle	Prepravi u stilu
 XgramAiSummarizing	Sažimanje…
 XgramAiSummaryLimitText	Iskoristili ste današnje besplatne AI sažetke. Pokušajte ponovno sutra ili nabavite **Telegram Premium** za neograničene sažetke.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Na vrhu popisa razgovora i bočnog izbornika, do 7. siječnja
 XgramFixLinkPreviews	Popravi preglede poveznica
 XgramFixLinkPreviewsInfo	Poveznice koje šaljete na X, Instagram, TikTok, Reddit, Bluesky i Pixiv dobivaju pregled sa zrcalnog mjesta prilagođenog ugrađivanju. Sama se poveznica ne mijenja.
 XgramFixLinkPreviewsSub	Za X, Instagram, TikTok
+XgramFloatingBox	Plutajuće polje za poruku
+XgramFloatingBoxSub	Bez trake iza njega, poruke prolaze ispod
 XgramFoldHingeSplit	Podijeli okna na pregibu
 XgramFoldHingeSplitSub	Kad je poluotvoren kao knjiga
 XgramFoldInfo	Kad je poluotvoren kao knjiga, popis razgovora i razgovor sastaju se na pregibu. Kad stoji poluotvoren, videozapisi, pozivi i kamera prikazuju se iznad pregiba, a njihovi gumbi ispod njega.

@@ -175,6 +175,15 @@ XgramAiLimitPremium	Osiągnięto dzienny limit AI. Spróbuj ponownie później.
 XgramAiLimitText	Dzisiejsze darmowe zmiany tekstu przez AI już wykorzystano. Spróbuj ponownie jutro albo wybierz **Telegram Premium** ze znacznie wyższym limitem.
 XgramAiLimitTitle	Osiągnięto dzienny limit
 XgramAiNothingToFix	Nie znaleziono błędów
+XgramAiOwn	Własne polecenie
+XgramAiOwnEdit	Edytuj lub usuń
+XgramAiOwnInfo	Telegram trzyma je na Twoim koncie, razem z innymi stylami.
+XgramAiOwnName	Nazwa
+XgramAiOwnNameHint	Na przykład: Praca
+XgramAiOwnNew	Nowe polecenie
+XgramAiOwnPrompt	Co ma zrobić AI?
+XgramAiOwnPromptHint	Na przykład: krótko i uprzejmie
+XgramAiOwnTooMany	Telegram nie pozwala na więcej stylów. Najpierw usuń jeden
 XgramAiStyle	Przepisz w stylu
 XgramAiSummarizing	Podsumowywanie…
 XgramAiSummaryLimitText	Dzisiejsze darmowe podsumowania AI już wykorzystano. Spróbuj ponownie jutro albo wybierz **Telegram Premium** z podsumowaniami bez limitu.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	U góry listy czatów i menu bocznego, do 7 stycznia
 XgramFixLinkPreviews	Napraw podglądy linków
 XgramFixLinkPreviewsInfo	Podgląd wysyłanych przez ciebie linków do X, Instagrama, TikToka, Reddita, Bluesky i Pixiv pochodzi z serwera lustrzanego, który obsługuje podglądy. Sam link się nie zmienia.
 XgramFixLinkPreviewsSub	Dla X, Instagrama, TikToka
+XgramFloatingBox	Pływające pole wiadomości
+XgramFloatingBoxSub	Bez paska za nim, wiadomości przechodzą pod spodem
 XgramFoldHingeSplit	Dziel kolumny na zgięciu
 XgramFoldHingeSplitSub	Gdy jest otwarty do połowy jak książka
 XgramFoldInfo	Gdy trzymasz telefon otwarty do połowy jak książkę, lista czatów i czat stykają się na zgięciu. Gdy stoi otwarty do połowy, filmy, połączenia i aparat są nad zgięciem, a ich przyciski pod nim.

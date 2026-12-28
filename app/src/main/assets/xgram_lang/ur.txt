@@ -4846,6 +4846,15 @@ XgramAiLimitPremium	اے آئی کی آج کی حد پوری ہو گئی۔ بع�
 XgramAiLimitText	آج کی اے آئی والی مفت تبدیلیاں آپ استعمال کر چکے ہیں۔ کل پھر آزمائیں، یا کہیں زیادہ حد کے لیے **Telegram Premium** لیں۔
 XgramAiLimitTitle	آج کی حد پوری ہو گئی
 XgramAiNothingToFix	کوئی غلطی نہیں ملی
+XgramAiOwn	اپنی ہدایت
+XgramAiOwnEdit	ترمیم کریں یا حذف کریں
+XgramAiOwnInfo	ٹیلیگرام اسے باقی اندازوں کے ساتھ آپ کے اکاؤنٹ میں رکھتا ہے۔
+XgramAiOwnName	نام
+XgramAiOwnNameHint	مثلاً: دفتر
+XgramAiOwnNew	نئی ہدایت
+XgramAiOwnPrompt	‏AI کیا کرے؟
+XgramAiOwnPromptHint	مثلاً: مختصر اور مہذب لکھو
+XgramAiOwnTooMany	ٹیلیگرام اس سے زیادہ انداز نہیں رکھنے دیتا۔ پہلے ایک حذف کریں
 XgramAiStyle	کسی انداز میں دوبارہ لکھیں
 XgramAiSummarizing	خلاصہ بن رہا ہے…
 XgramAiSummaryLimitText	آج کے اے آئی والے مفت خلاصے آپ استعمال کر چکے ہیں۔ کل پھر آزمائیں، یا بغیر حد کے خلاصوں کے لیے **Telegram Premium** لیں۔
@@ -6301,6 +6310,8 @@ XgramFireworksSub	چیٹ لسٹ اور سائیڈ مینیو کے اوپر، 7 �
 XgramFixLinkPreviews	لنک پریویو ٹھیک کریں
 XgramFixLinkPreviewsInfo	آپ X، Instagram، TikTok، Reddit، Bluesky اور Pixiv کے جو لنکس بھیجتے ہیں، ان کا پریویو ایسی مرر سائٹ سے آتا ہے جس کا پریویو صحیح بنتا ہے۔ لنک خود نہیں بدلتا۔
 XgramFixLinkPreviewsSub	برائے X، Instagram، TikTok
+XgramFloatingBox	تیرتا ہوا پیغام کا خانہ
+XgramFloatingBoxSub	پیچھے کوئی پٹی نہیں، پیغامات اس کے نیچے سے گزرتے ہیں
 XgramFoldHingeSplit	فولڈ کی جگہ سے دو حصے
 XgramFoldHingeSplitSub	جب کتاب کی طرح آدھا کھلا ہو
 XgramFoldInfo	کتاب کی طرح آدھا کھلا ہو تو چیٹ لسٹ اور چیٹ فولڈ کی جگہ پر ملتے ہیں۔ آدھا کھلا کھڑا ہو تو ویڈیوز، کالز اور کیمرا فولڈ کے اوپر اور ان کے بٹن اس کے نیچے دکھتے ہیں۔

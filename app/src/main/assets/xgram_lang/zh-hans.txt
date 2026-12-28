@@ -175,6 +175,15 @@ XgramAiLimitPremium	已达到每日 AI 上限。请稍后重试。
 XgramAiLimitText	您今天的免费 AI 改写次数已用完。请明天再试，或开通 **Telegram Premium** 以大幅提高上限。
 XgramAiLimitTitle	已达到每日上限
 XgramAiNothingToFix	未发现错误
+XgramAiOwn	自定义指令
+XgramAiOwnEdit	编辑或删除
+XgramAiOwnInfo	Telegram 会把它和其他风格一起保存在您的账号中。
+XgramAiOwnName	名称
+XgramAiOwnNameHint	例如：工作
+XgramAiOwnNew	新指令
+XgramAiOwnPrompt	让 AI 做什么？
+XgramAiOwnPromptHint	例如：简短又礼貌
+XgramAiOwnTooMany	Telegram 不允许更多风格。请先删除一个
 XgramAiStyle	按风格改写
 XgramAiSummarizing	正在生成摘要…
 XgramAiSummaryLimitText	您今天的免费 AI 摘要次数已用完。请明天再试，或开通 **Telegram Premium** 以无限使用摘要。
@@ -1630,6 +1639,8 @@ XgramFireworksSub	显示在聊天列表和侧边菜单顶部，直到 1 月 7 �
 XgramFixLinkPreviews	修复链接预览
 XgramFixLinkPreviewsInfo	您发送的 X、Instagram、TikTok、Reddit、Bluesky 和 Pixiv 链接，会通过便于嵌入的镜像站获取预览。链接本身不变。
 XgramFixLinkPreviewsSub	适用于 X、Instagram、TikTok
+XgramFloatingBox	悬浮输入框
+XgramFloatingBoxSub	后面没有底栏，消息会从下方穿过
 XgramFoldHingeSplit	在折痕处分栏
 XgramFoldHingeSplitSub	像书本一样半开时
 XgramFoldInfo	像书本一样半开时，聊天列表和聊天以折痕为界。半开立放时，视频、通话和相机显示在折痕上方，按钮显示在下方。

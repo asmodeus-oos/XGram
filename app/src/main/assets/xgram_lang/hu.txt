@@ -175,6 +175,15 @@ XgramAiLimitPremium	Elérted a napi AI-korlátot. Próbáld újra később.
 XgramAiLimitText	Felhasználtad a mai ingyenes AI-szövegjavításaidat. Próbáld újra holnap, vagy válts **Telegram Premiumra** a jóval magasabb korlátért.
 XgramAiLimitTitle	Elérted a napi korlátot
 XgramAiNothingToFix	Nincs benne hiba
+XgramAiOwn	Saját utasítás
+XgramAiOwnEdit	Szerkesztés vagy törlés
+XgramAiOwnInfo	A Telegram a fiókodban őrzi, a többi stílus között.
+XgramAiOwnName	Név
+XgramAiOwnNameHint	Például: Munka
+XgramAiOwnNew	Új utasítás
+XgramAiOwnPrompt	Mit tegyen az MI?
+XgramAiOwnPromptHint	Például: legyen rövid és udvarias
+XgramAiOwnTooMany	A Telegram nem enged több stílust. Előbb törölj egyet
 XgramAiStyle	Átfogalmazás más stílusban
 XgramAiSummarizing	Összefoglalás…
 XgramAiSummaryLimitText	Felhasználtad a mai ingyenes AI-összefoglalóidat. Próbáld újra holnap, vagy válts **Telegram Premiumra** a korlátlan összefoglalókért.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	A csevegéslista és az oldalsó menü tetején, január 7-ig
 XgramFixLinkPreviews	Linkelőnézetek javítása
 XgramFixLinkPreviewsInfo	Az X-re, Instagramra, TikTokra, Redditre, Blueskyra és Pixivre mutató linkjeid egy beágyazásbarát tükörről kapják az előnézetüket. Maga a link nem változik.
 XgramFixLinkPreviewsSub	X, Instagram, TikTok
+XgramFloatingBox	Lebegő üzenetmező
+XgramFloatingBoxSub	Nincs mögötte sáv, az üzenetek alatta folytatódnak
 XgramFoldHingeSplit	Oszlopok osztása a hajtásnál
 XgramFoldHingeSplitSub	Ha könyvként félig nyitva van
 XgramFoldInfo	Könyvként félig nyitva tartva a csevegéslista és a csevegés a hajtásnál találkozik. Félig nyitva letéve a videók, a hívások és a kamera a hajtás fölött, a gombjaik alatta látszanak.

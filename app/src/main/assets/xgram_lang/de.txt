@@ -175,6 +175,15 @@ XgramAiLimitPremium	Tageslimit der KI erreicht. Versuche es später noch einmal.
 XgramAiLimitText	Du hast die kostenlosen KI-Textänderungen für heute verbraucht. Versuche es morgen wieder oder hol dir **Telegram Premium** für ein viel höheres Limit.
 XgramAiLimitTitle	Tageslimit erreicht
 XgramAiNothingToFix	Keine Fehler gefunden
+XgramAiOwn	Eigene Anweisung
+XgramAiOwnEdit	Bearbeiten oder löschen
+XgramAiOwnInfo	Telegram speichert sie in deinem Konto, bei den anderen Stilen.
+XgramAiOwnName	Name
+XgramAiOwnNameHint	Zum Beispiel: Arbeit
+XgramAiOwnNew	Neue Anweisung
+XgramAiOwnPrompt	Was soll die KI tun?
+XgramAiOwnPromptHint	Zum Beispiel: kurz und höflich schreiben
+XgramAiOwnTooMany	Telegram erlaubt nicht mehr Stile. Lösche zuerst einen
 XgramAiStyle	In einem Stil umschreiben
 XgramAiSummarizing	Wird zusammengefasst…
 XgramAiSummaryLimitText	Du hast die kostenlosen KI-Zusammenfassungen für heute verbraucht. Versuche es morgen wieder oder hol dir **Telegram Premium** für unbegrenzte Zusammenfassungen.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Oben in der Chatliste und im Seitenmenü, bis zum 7. Januar
 XgramFixLinkPreviews	Linkvorschau reparieren
 XgramFixLinkPreviewsInfo	Gesendete Links von X, Instagram, TikTok, Reddit, Bluesky und Pixiv holen ihre Vorschau von einem dafür geeigneten Spiegelserver. Der Link selbst ändert sich nicht.
 XgramFixLinkPreviewsSub	Für X, Instagram, TikTok
+XgramFloatingBox	Schwebendes Nachrichtenfeld
+XgramFloatingBoxSub	Ohne Leiste dahinter, Nachrichten laufen darunter weiter
 XgramFoldHingeSplit	Spalten am Falz teilen
 XgramFoldHingeSplitSub	Halb geöffnet wie ein Buch
 XgramFoldInfo	Halb geöffnet wie ein Buch treffen sich Chatliste und Chat am Falz. Steht das Handy halb geöffnet, erscheinen Videos, Anrufe und die Kamera über dem Falz und ihre Buttons darunter.

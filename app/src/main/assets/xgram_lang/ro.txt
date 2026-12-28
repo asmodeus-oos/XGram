@@ -175,6 +175,15 @@ XgramAiLimitPremium	Limita AI zilnică a fost atinsă. Încearcă din nou mai t�
 XgramAiLimitText	Ai folosit modificările de text AI gratuite de azi. Încearcă din nou mâine sau ia **Telegram Premium** pentru o limită mult mai mare.
 XgramAiLimitTitle	Limita zilnică a fost atinsă
 XgramAiNothingToFix	Nicio greșeală găsită
+XgramAiOwn	Instrucțiunea ta
+XgramAiOwnEdit	Editează sau șterge
+XgramAiOwnInfo	Telegram o păstrează în contul tău, cu celelalte stiluri.
+XgramAiOwnName	Nume
+XgramAiOwnNameHint	De exemplu: Serviciu
+XgramAiOwnNew	Instrucțiune nouă
+XgramAiOwnPrompt	Ce să facă AI-ul?
+XgramAiOwnPromptHint	De exemplu: scurt și politicos
+XgramAiOwnTooMany	Telegram nu permite mai multe stiluri. Șterge întâi unul
 XgramAiStyle	Rescrie într-un stil
 XgramAiSummarizing	Se rezumă…
 XgramAiSummaryLimitText	Ai folosit rezumatele AI gratuite de azi. Încearcă din nou mâine sau ia **Telegram Premium** pentru rezumate nelimitate.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	În partea de sus a listei de conversații și a meniului late
 XgramFixLinkPreviews	Repară previzualizările linkurilor
 XgramFixLinkPreviewsInfo	Linkurile trimise către X, Instagram, TikTok, Reddit, Bluesky și Pixiv își iau previzualizarea de la un site-oglindă făcut pentru asta. Linkul în sine nu se schimbă.
 XgramFixLinkPreviewsSub	Pentru X, Instagram, TikTok
+XgramFloatingBox	Casetă de mesaj plutitoare
+XgramFloatingBoxSub	Fără bară în spate, mesajele trec pe sub ea
 XgramFoldHingeSplit	Împarte coloanele la pliu
 XgramFoldHingeSplitSub	Când e deschis pe jumătate, ca o carte
 XgramFoldInfo	Cu telefonul ținut pe jumătate deschis, ca o carte, lista de conversații și conversația se întâlnesc la pliu. Cu telefonul așezat pe jumătate deschis, videoclipurile, apelurile și camera apar deasupra pliului, iar butoanele lor, sub el.

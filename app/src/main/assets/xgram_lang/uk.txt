@@ -175,6 +175,15 @@ XgramAiLimitPremium	Денний ліміт ШІ вичерпано. Спроб�
 XgramAiLimitText	Безкоштовні зміни тексту за допомогою ШІ на сьогодні закінчилися. Спробуйте завтра або оформіть **Telegram Premium**, де ліміт набагато більший.
 XgramAiLimitTitle	Денний ліміт вичерпано
 XgramAiNothingToFix	Помилок не знайдено
+XgramAiOwn	Власна інструкція
+XgramAiOwnEdit	Змінити або видалити
+XgramAiOwnInfo	Telegram зберігає її у вашому акаунті разом з іншими стилями.
+XgramAiOwnName	Назва
+XgramAiOwnNameHint	Наприклад: Робота
+XgramAiOwnNew	Нова інструкція
+XgramAiOwnPrompt	Що має зробити ШІ?
+XgramAiOwnPromptHint	Наприклад: зроби коротко й ввічливо
+XgramAiOwnTooMany	Telegram не дозволяє більше стилів. Спочатку видаліть один
 XgramAiStyle	Переписати в іншому стилі
 XgramAiSummarizing	Готуємо стислий зміст…
 XgramAiSummaryLimitText	Безкоштовні спроби стислого змісту від ШІ на сьогодні закінчилися. Спробуйте завтра або оформіть **Telegram Premium**, де обмежень немає.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	Угорі списку чатів і бічного меню,
 XgramFixLinkPreviews	Виправляти перегляд посилань
 XgramFixLinkPreviewsInfo	Для посилань на X, Instagram, TikTok, Reddit, Bluesky та Pixiv, які ви надсилаєте, перегляд береться з дзеркала, що його підтримує. Саме посилання не змінюється.
 XgramFixLinkPreviewsSub	Для X, Instagram, TikTok
+XgramFloatingBox	Плаваюче поле введення
+XgramFloatingBoxSub	Без панелі за ним, повідомлення проходять під ним
 XgramFoldHingeSplit	Ділити колонки по згину
 XgramFoldHingeSplitSub	Коли телефон напіввідкритий, як книжка
 XgramFoldInfo	Коли телефон напіввідкритий, як книжка, список чатів і чат сходяться на згині. Коли він стоїть напіввідкритим, відео, дзвінки й камера розташовані над згином, а їхні кнопки під ним.

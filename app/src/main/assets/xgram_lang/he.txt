@@ -175,6 +175,15 @@ XgramAiLimitPremium	הגעת למגבלת ה-AI היומית. אפשר לנסו�
 XgramAiLimitText	שינויי הטקסט עם AI שזמינים היום בחינם נוצלו. אפשר לנסות שוב מחר, או להירשם ל-**Telegram Premium** ולקבל מגבלה גבוהה בהרבה.
 XgramAiLimitTitle	הגעת למגבלה היומית
 XgramAiNothingToFix	לא נמצאו שגיאות
+XgramAiOwn	הוראה משלך
+XgramAiOwnEdit	עריכה או מחיקה
+XgramAiOwnInfo	טלגרם שומרת אותה בחשבון שלך, עם שאר הסגנונות.
+XgramAiOwnName	שם
+XgramAiOwnNameHint	למשל: עבודה
+XgramAiOwnNew	הוראה חדשה
+XgramAiOwnPrompt	מה ה-AI צריך לעשות?
+XgramAiOwnPromptHint	למשל: קצר ומנומס
+XgramAiOwnTooMany	טלגרם לא מאפשרת עוד סגנונות. קודם צריך למחוק אחד
 XgramAiStyle	שכתוב בסגנון
 XgramAiSummarizing	הסיכום בהכנה…
 XgramAiSummaryLimitText	סיכומי ה-AI שזמינים היום בחינם נוצלו. אפשר לנסות שוב מחר, או להירשם ל-**Telegram Premium** ולקבל סיכומים ללא הגבלה.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	בראש רשימת הצ'אטים ותפריט הצד, עד 7 
 XgramFixLinkPreviews	תיקון תצוגות מקדימות של קישורים
 XgramFixLinkPreviewsInfo	קישורים שנשלחים ל-X, Instagram, TikTok, Reddit, Bluesky ו-Pixiv מקבלים תצוגה מקדימה מאתר מראה שתומך בהטמעה. הקישור עצמו לא משתנה.
 XgramFixLinkPreviewsSub	עבור X, Instagram, TikTok
+XgramFloatingBox	תיבת הודעה צפה
+XgramFloatingBoxSub	בלי סרגל מאחוריה, ההודעות ממשיכות מתחתיה
 XgramFoldHingeSplit	חלוקת החלוניות בקו הקיפול
 XgramFoldHingeSplitSub	כשהמכשיר פתוח למחצה, כמו ספר
 XgramFoldInfo	כשהמכשיר פתוח למחצה כמו ספר, רשימת הצ'אטים והצ'אט נפגשים בקו הקיפול. כשהוא עומד פתוח למחצה, סרטונים, שיחות והמצלמה מוצגים מעל קו הקיפול והכפתורים שלהם מתחתיו.

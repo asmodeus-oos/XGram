@@ -175,6 +175,15 @@ XgramAiLimitPremium	به حد روزانهٔ هوش مصنوعی رسیدید. �
 XgramAiLimitText	تغییرات رایگان متن با هوش مصنوعی برای امروز تمام شد. فردا دوباره امتحان کنید، یا برای حدی بسیار بالاتر **Telegram Premium** بگیرید.
 XgramAiLimitTitle	به حد روزانه رسیدید
 XgramAiNothingToFix	اشتباهی پیدا نشد
+XgramAiOwn	دستور خودتان
+XgramAiOwnEdit	ویرایش یا حذف
+XgramAiOwnInfo	تلگرام آن را کنار سبک‌های دیگر در حساب شما نگه می‌دارد.
+XgramAiOwnName	نام
+XgramAiOwnNameHint	مثلاً: کار
+XgramAiOwnNew	دستور جدید
+XgramAiOwnPrompt	هوش مصنوعی چه کار کند؟
+XgramAiOwnPromptHint	مثلاً: کوتاه و مؤدبانه بنویس
+XgramAiOwnTooMany	تلگرام سبک بیشتری اجازه نمی‌دهد. اول یکی را حذف کنید
 XgramAiStyle	بازنویسی با یک سبک
 XgramAiSummarizing	در حال خلاصه کردن…
 XgramAiSummaryLimitText	خلاصه‌های رایگان هوش مصنوعی برای امروز تمام شد. فردا دوباره امتحان کنید، یا برای خلاصه‌های نامحدود **Telegram Premium** بگیرید.
@@ -1630,6 +1639,8 @@ XgramFireworksSub	بالای فهرست گفتگوها و منوی کناری، 
 XgramFixLinkPreviews	اصلاح پیش‌نمایش لینک‌ها
 XgramFixLinkPreviewsInfo	لینک‌هایی که از X، Instagram، TikTok، Reddit، Bluesky و Pixiv می‌فرستید پیش‌نمایششان را از یک سایت آینه می‌گیرند که پیش‌نمایش را درست نشان می‌دهد. خود لینک تغییر نمی‌کند.
 XgramFixLinkPreviewsSub	برای X، Instagram، TikTok
+XgramFloatingBox	کادر پیام شناور
+XgramFloatingBoxSub	بدون نوار پشت آن، پیام‌ها از زیرش رد می‌شوند
 XgramFoldHingeSplit	تقسیم دو بخش روی خط تاشدگی
 XgramFoldHingeSplitSub	وقتی مثل کتاب نیمه‌باز است
 XgramFoldInfo	وقتی گوشی مثل کتاب نیمه‌باز باشد، فهرست گفتگوها و گفتگو در خط تاشدگی به هم می‌رسند. وقتی نیمه‌باز ایستاده باشد، ویدیو، تماس و دوربین بالای خط تاشدگی دیده می‌شوند و دکمه‌هایشان پایین آن.
