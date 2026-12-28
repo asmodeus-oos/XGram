@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Не може да се одреди: земља о
 XgramLockButton	Дугме за закључавање на листи ћаскања
 XgramLockButtonInfo	Катанац у заглављу листе ћаскања одмах закључава XGram. Без њега се XGram закључава само преко Аутоматског закључавања.
 XgramLockButtonMoved	Дугме за закључавање је у Подешавања › Листа ћаскања › Дугмад у заглављу.
+XgramLockShortcut	Закључај XGram
+XgramLockedNow	XGram је закључан
 XgramLoginAppCodeOnly	Немате Telegram апликацију са овим бројем? Telegram не шаље кодове SMS-ом незваничним апликацијама, а нови налози прво морају да се направе у званичној Telegram апликацији. После тога се пријавите овде, а кôд стиже у ту апликацију.
 XgramLogsDetailed	Бележи детаљне записе
 XgramLogsDetailedOff	На 24 сата. Бележи и текст порука и имена људи. Може да успори XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Језик и превод
 XgramMainNotifications	Обавештења и звукови
 XgramMainOff	Искључено
 XgramMainPremium	Premium, звездице и Business
+XgramMakePrivate	Учини приватним
+XgramMakePrivateAlert	Учинити %1$s приватним? Веза %2$s престаће да ради и неко други може да је узме.
 XgramMarkAllTopicsRead	Означи све теме као прочитане
 XgramMarkTopicAsRead	Означи као прочитано
 XgramMatchIconPack	Усклади са пакетом иконица

@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	No es pot saber: el seu país té més d'un fus hor
 XgramLockButton	Botó de bloqueig a la llista de xats
 XgramLockButtonInfo	Un cadenat a la capçalera de la llista de xats bloqueja XGram de seguida. Sense aquest botó, XGram només es bloqueja amb Bloqueig automàtic.
 XgramLockButtonMoved	El botó de bloqueig és a Configuració › Llista de xats › Botons de la capçalera.
+XgramLockShortcut	Bloqueja XGram
+XgramLockedNow	XGram està bloquejat
 XgramLoginAppCodeOnly	No tens cap app de Telegram amb aquest número? Telegram no envia codis per SMS a les apps no oficials, i els comptes nous s'han de crear abans a l'app oficial de Telegram. Després, inicia la sessió aquí i el codi arribarà a aquella app.
 XgramLogsDetailed	Fes registres detallats
 XgramLogsDetailedOff	Durant 24 hores. També hi queden el text dels missatges i els noms de les persones. Pot alentir XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Idioma i traducció
 XgramMainNotifications	Notificacions i sons
 XgramMainOff	Desactivat
 XgramMainPremium	Premium, Estrelles i Business
+XgramMakePrivate	Fes-ho privat
+XgramMakePrivateAlert	Vols fer privat %1$s? L'enllaç %2$s deixarà de funcionar i algú altre el podrà agafar.
 XgramMarkAllTopicsRead	Marca tots els temes com a llegits
 XgramMarkTopicAsRead	Marca com a llegit
 XgramMatchIconPack	A joc amb el paquet d'icones

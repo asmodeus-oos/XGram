@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Невядома: у гэтай краіне нек
 XgramLockButton	Кнопка блакіроўкі ў спісе чатаў
 XgramLockButtonInfo	Замок у шапцы спіса чатаў адразу блакіруе XGram. Без яго XGram блакіруецца толькі праз «Аўтаблакіроўку».
 XgramLockButtonMoved	Кнопка блакіроўкі цяпер у «Налады › Спіс чатаў › Кнопкі ў шапцы».
+XgramLockShortcut	Заблакаваць XGram
+XgramLockedNow	XGram заблакаваны
 XgramLoginAppCodeOnly	Няма праграмы Telegram з гэтым нумарам? Telegram не адпраўляе SMS з кодам для неафіцыйных праграм, а новы ўліковы запіс спачатку трэба стварыць у афіцыйнай праграме Telegram. Пасля гэтага ўвайдзіце тут, і код прыйдзе ў тую праграму.
 XgramLogsDetailed	Запісваць падрабязныя журналы
 XgramLogsDetailedOff	На 24 гадзіны. Запісвае таксама тэкст паведамленняў і імёны людзей. Можа запавольваць XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Мова і пераклад
 XgramMainNotifications	Апавяшчэнні і гукі
 XgramMainOff	Выключана
 XgramMainPremium	Premium, зоркі і бізнес
+XgramMakePrivate	Зрабіць прыватным
+XgramMakePrivateAlert	Зрабіць %1$s прыватным? Спасылка %2$s перастане працаваць, і яе зможа заняць хтосьці іншы.
 XgramMarkAllTopicsRead	Адзначыць усе тэмы прачытанымі
 XgramMarkTopicAsRead	Адзначыць прачытанай
 XgramMatchIconPack	У тон набору значкоў

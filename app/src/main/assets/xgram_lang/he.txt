@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	לא ידוע: במדינה הזאת יש כמה א
 XgramLockButton	כפתור נעילה ברשימת הצ'אטים
 XgramLockButtonInfo	מנעול בכותרת של רשימת הצ'אטים נועל את XGram מיד. בלעדיו, XGram ננעלת רק לפי "נעילה אוטומטית".
 XgramLockButtonMoved	כפתור הנעילה נמצא תחת הגדרות › רשימת הצ'אטים › כפתורים בכותרת.
+XgramLockShortcut	נעילת XGram
+XgramLockedNow	‏XGram נעול
 XgramLoginAppCodeOnly	אין אפליקציית Telegram עם המספר הזה? לאפליקציות לא רשמיות לא נשלחים מ-Telegram קודים ב-SMS, וחשבונות חדשים צריך ליצור קודם באפליקציה הרשמית של Telegram. אחר כך אפשר להתחבר כאן, והקוד יגיע לאפליקציה ההיא.
 XgramLogsDetailed	תיעוד יומנים מפורטים
 XgramLogsDetailedOff	למשך 24 שעות. מתעד גם את הטקסט של הודעות ושמות של אנשים. עלול להאט את XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	שפה ותרגום
 XgramMainNotifications	התראות וצלילים
 XgramMainOff	כבוי
 XgramMainPremium	כוכבים, Premium ו-Business
+XgramMakePrivate	הפיכה לפרטי
+XgramMakePrivateAlert	להפוך את %1$s לפרטי? הקישור %2$s יפסיק לעבוד, ומישהו אחר יוכל לקחת אותו.
 XgramMarkAllTopicsRead	סימון כל הנושאים כנקראו
 XgramMarkTopicAsRead	סימון כנקרא
 XgramMatchIconPack	התאמה לחבילת הסמלים

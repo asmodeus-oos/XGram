@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Không xác định được: quốc gia của ngư
 XgramLockButton	Nút khóa trong danh sách chat
 XgramLockButtonInfo	Ổ khóa ở đầu danh sách chat khóa XGram ngay lập tức. Nếu không có nút này, XGram chỉ khóa bằng Tự động khóa.
 XgramLockButtonMoved	Nút khóa nằm trong Cài đặt › Danh sách chat › Nút ở đầu trang.
+XgramLockShortcut	Khóa XGram
+XgramLockedNow	XGram đã khóa
 XgramLoginAppCodeOnly	Không có ứng dụng Telegram với số này? Telegram không gửi mã qua SMS cho ứng dụng không chính thức, và tài khoản mới phải được tạo trong ứng dụng Telegram chính thức trước. Sau đó, hãy đăng nhập ở đây và mã sẽ đến trong ứng dụng đó.
 XgramLogsDetailed	Ghi nhật ký chi tiết
 XgramLogsDetailedOff	Trong 24 giờ. Ghi cả nội dung tin nhắn và tên của mọi người. Có thể làm XGram chậm đi
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Ngôn ngữ và dịch thuật
 XgramMainNotifications	Thông báo và âm thanh
 XgramMainOff	Tắt
 XgramMainPremium	Premium, Sao và Business
+XgramMakePrivate	Đặt thành riêng tư
+XgramMakePrivateAlert	Đặt %1$s thành riêng tư? Liên kết %2$s sẽ ngừng hoạt động và người khác có thể lấy nó.
 XgramMarkAllTopicsRead	Đánh dấu mọi chủ đề đã đọc
 XgramMarkTopicAsRead	Đánh dấu đã đọc
 XgramMatchIconPack	Theo bộ biểu tượng

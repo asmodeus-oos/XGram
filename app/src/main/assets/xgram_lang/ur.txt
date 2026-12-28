@@ -7017,6 +7017,8 @@ XgramLocalTimeUnknownCountry	پتہ نہیں چل سکتا: ان کے ملک م�
 XgramLockButton	چیٹ لسٹ میں لاک کا بٹن
 XgramLockButtonInfo	چیٹ لسٹ کے ہیڈر میں ایک لاک جو XGram کو فوراً لاک کر دیتا ہے۔ اس کے بغیر XGram صرف آٹو لاک سے لاک ہوتا ہے۔
 XgramLockButtonMoved	لاک کا بٹن سیٹنگز › چیٹ لسٹ › ہیڈر کے بٹن میں ہے۔
+XgramLockShortcut	‏XGram لاک کریں
+XgramLockedNow	‏XGram لاک ہے
 XgramLoginAppCodeOnly	اس نمبر والی کوئی Telegram ایپ نہیں؟ نان آفیشل ایپس کو Telegram ایس ایم ایس سے کوڈ نہیں بھیجتا، اور نیا اکاؤنٹ پہلے آفیشل Telegram ایپ میں بنانا پڑتا ہے۔ اس کے بعد یہاں لاگ ان کریں، کوڈ اسی ایپ میں آ جائے گا۔
 XgramLogsDetailed	تفصیلی لاگز ریکارڈ کریں
 XgramLogsDetailedOff	24 گھنٹے کے لیے۔ پیغامات کا ٹیکسٹ اور لوگوں کے نام بھی ریکارڈ ہوتے ہیں۔ اس سے XGram سست ہو سکتا ہے
@@ -7098,6 +7100,8 @@ XgramMainLanguage	زبان اور ترجمہ
 XgramMainNotifications	نوٹیفکیشنز اور آوازیں
 XgramMainOff	آف
 XgramMainPremium	اسٹارز، Premium اور Business
+XgramMakePrivate	نجی بنائیں
+XgramMakePrivateAlert	‏%1$s کو نجی بنائیں؟ لنک %2$s کام کرنا بند کر دے گا اور کوئی اور اسے لے سکتا ہے۔
 XgramMarkAllTopicsRead	تمام ٹاپکس کو پڑھا ہوا مارک کریں
 XgramMarkTopicAsRead	پڑھا ہوا مارک کریں
 XgramMatchIconPack	آئیکن پیک سے میل کھائے

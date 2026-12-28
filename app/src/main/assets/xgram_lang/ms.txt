@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Tidak dapat dipastikan: negaranya mempunyai beberap
 XgramLockButton	Butang kunci dalam senarai sembang
 XgramLockButtonInfo	Ikon kunci dalam pengepala senarai sembang mengunci XGram serta-merta. Tanpanya, XGram dikunci hanya dengan Kunci automatik.
 XgramLockButtonMoved	Butang kunci terletak di Tetapan › Senarai sembang › Butang pengepala.
+XgramLockShortcut	Kunci XGram
+XgramLockedNow	XGram dikunci
 XgramLoginAppCodeOnly	Tiada aplikasi Telegram dengan nombor ini? Telegram tidak menghantar kod melalui SMS kepada aplikasi tidak rasmi, dan akaun baharu perlu dicipta dalam aplikasi rasmi Telegram dahulu. Selepas itu, log masuk di sini dan kod tiba dalam aplikasi tersebut.
 XgramLogsDetailed	Rakam log terperinci
 XgramLogsDetailedOff	Selama 24 jam. Turut merakam teks mesej dan nama orang. Mungkin melambatkan XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Bahasa dan terjemahan
 XgramMainNotifications	Pemberitahuan dan bunyi
 XgramMainOff	Mati
 XgramMainPremium	Premium, Bintang dan Business
+XgramMakePrivate	Jadikan peribadi
+XgramMakePrivateAlert	Jadikan %1$s peribadi? Pautan %2$s akan berhenti berfungsi dan orang lain boleh mengambilnya.
 XgramMarkAllTopicsRead	Tandai semua topik sebagai dibaca
 XgramMarkTopicAsRead	Tandai sebagai dibaca
 XgramMatchIconPack	Padankan dengan pek ikon

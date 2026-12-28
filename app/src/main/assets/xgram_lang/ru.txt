@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Определить нельзя: в этой ст
 XgramLockButton	Кнопка замка в списке чатов
 XgramLockButtonInfo	Замок в шапке списка чатов сразу блокирует XGram. Без него XGram блокируется только автоматически.
 XgramLockButtonMoved	Кнопка замка теперь в разделе Настройки › Список чатов › Кнопки в шапке.
+XgramLockShortcut	Заблокировать XGram
+XgramLockedNow	XGram заблокирован
 XgramLoginAppCodeOnly	Нет приложения Telegram с этим номером? Telegram не присылает коды по SMS в неофициальные приложения, а новый аккаунт нужно сначала создать в официальном приложении Telegram. После этого войдите здесь, и код придёт в то приложение.
 XgramLogsDetailed	Записывать подробные логи
 XgramLogsDetailedOff	На 24 часа. Записывает также текст сообщений и имена людей. Может замедлить XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Язык и перевод
 XgramMainNotifications	Уведомления и звуки
 XgramMainOff	Выключено
 XgramMainPremium	Premium, звёзды и бизнес
+XgramMakePrivate	Сделать частным
+XgramMakePrivateAlert	Сделать «%1$s» частным? Ссылка %2$s перестанет работать, и её сможет занять кто-то другой.
 XgramMarkAllTopicsRead	Прочитать все темы
 XgramMarkTopicAsRead	Прочитать
 XgramMatchIconPack	Подстроиться под иконки

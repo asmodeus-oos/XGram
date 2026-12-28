@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Анықтау мүмкін емес: оның ел
 XgramLockButton	Чаттар тізіміндегі құлып түймесі
 XgramLockButtonInfo	Чаттар тізімінің жоғарғы жағындағы құлып XGram-ды бірден құлыптайды. Ол болмаса, XGram тек «Автоматты құлыптау» арқылы құлыпталады.
 XgramLockButtonMoved	Құлып түймесі «Параметрлер › Чаттар тізімі › Жоғарғы түймелер» бөлімінде.
+XgramLockShortcut	XGram құлыптау
+XgramLockedNow	XGram құлыпталды
 XgramLoginAppCodeOnly	Бұл нөмірмен Telegram қолданбасы жоқ па? Telegram бейресми қолданбаларға кодты SMS арқылы жібермейді, ал жаңа аккаунтты алдымен ресми Telegram қолданбасында ашу керек. Содан кейін осы жерде кіріңіз, код сол қолданбаға келеді.
 XgramLogsDetailed	Толық журнал жазу
 XgramLogsDetailedOff	24 сағат бойы. Хабарламалардың мәтіні мен адамдардың аттарын да жазады. XGram баяулауы мүмкін
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Тіл және аударма
 XgramMainNotifications	Хабарландырулар мен дыбыстар
 XgramMainOff	Өшірулі
 XgramMainPremium	Premium, Stars және Business
+XgramMakePrivate	Жеке ету
+XgramMakePrivateAlert	%1$s жеке болсын ба? %2$s сілтемесі жұмысын тоқтатады, оны басқа біреу алуы мүмкін.
 XgramMarkAllTopicsRead	Барлық тақырыпты оқылды деп белгілеу
 XgramMarkTopicAsRead	Оқылды деп белгілеу
 XgramMatchIconPack	Белгішелер жинағына сәйкестендіру

@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nu se poate afla: țara persoanei are mai multe fus
 XgramLockButton	Buton de blocare în lista de conversații
 XgramLockButtonInfo	Un lacăt în antetul listei de conversații blochează XGram imediat. Fără el, XGram se blochează doar prin Blocare automată.
 XgramLockButtonMoved	Butonul de blocare este în Setări › Lista de conversații › Butoanele din antet.
+XgramLockShortcut	Blochează XGram
+XgramLockedNow	XGram este blocat
 XgramLoginAppCodeOnly	Nu există o aplicație Telegram cu acest număr? Telegram nu trimite coduri prin SMS aplicațiilor neoficiale, iar conturile noi trebuie create mai întâi în aplicația Telegram oficială. După aceea, conectează-te aici și codul ajunge în acea aplicație.
 XgramLogsDetailed	Înregistrează jurnale detaliate
 XgramLogsDetailedOff	Timp de 24 de ore. Înregistrează și textul mesajelor și numele persoanelor. Poate încetini XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Limbă și traducere
 XgramMainNotifications	Notificări și sunete
 XgramMainOff	Dezactivat
 XgramMainPremium	Premium, stele și Business
+XgramMakePrivate	Fă privat
+XgramMakePrivateAlert	Faci %1$s privat? Linkul %2$s nu va mai funcționa și altcineva îl poate lua.
 XgramMarkAllTopicsRead	Marchează toate subiectele ca citite
 XgramMarkTopicAsRead	Marchează ca citit
 XgramMatchIconPack	Ca pachetul de pictograme

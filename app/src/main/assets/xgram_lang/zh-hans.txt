@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	无法得知：对方所在国家或地区有多个
 XgramLockButton	聊天列表中的锁定按钮
 XgramLockButtonInfo	聊天列表顶栏中的锁形按钮可立即锁定 XGram。没有此按钮时，XGram 只会通过“自动锁定”上锁。
 XgramLockButtonMoved	锁定按钮在“设置 › 聊天列表 › 顶栏按钮”中。
+XgramLockShortcut	锁定 XGram
+XgramLockedNow	XGram 已锁定
 XgramLoginAppCodeOnly	此号码没有登录任何 Telegram 应用？Telegram 不会通过短信向非官方应用发送验证码，新账号必须先在 Telegram 官方应用中创建。之后在这里登录，验证码会发送到该应用中。
 XgramLogsDetailed	记录详细日志
 XgramLogsDetailedOff	持续 24 小时。还会记录消息内容和他人的姓名。可能会使 XGram 变慢
@@ -2427,6 +2429,8 @@ XgramMainLanguage	语言和翻译
 XgramMainNotifications	通知和声音
 XgramMainOff	关闭
 XgramMainPremium	Premium、星星和 Business
+XgramMakePrivate	设为私密
+XgramMakePrivateAlert	将 %1$s 设为私密？链接 %2$s 将失效，并可能被别人占用。
 XgramMarkAllTopicsRead	将所有话题标为已读
 XgramMarkTopicAsRead	标为已读
 XgramMatchIconPack	与图标包保持一致

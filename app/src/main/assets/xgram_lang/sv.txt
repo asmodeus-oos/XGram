@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Går inte att avgöra: landet har flera tidszoner. 
 XgramLockButton	Låsknapp i chattlistan
 XgramLockButtonInfo	Ett lås i chattlistans rubrikfält låser XGram direkt. Utan det låses XGram bara med Autolås.
 XgramLockButtonMoved	Låsknappen finns i Inställningar › Chattlista › Knappar i rubrikfältet.
+XgramLockShortcut	Lås XGram
+XgramLockedNow	XGram är låst
 XgramLoginAppCodeOnly	Ingen Telegram-app med det här numret? Telegram skickar inte koder via sms till inofficiella appar, och nya konton måste först skapas i Telegrams officiella app. Logga sedan in här, så kommer koden i den appen.
 XgramLogsDetailed	Spela in detaljerade loggar
 XgramLogsDetailedOff	I 24 timmar. Sparar även meddelandens text och personers namn. Kan göra XGram långsammare
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Språk och översättning
 XgramMainNotifications	Aviseringar och ljud
 XgramMainOff	Av
 XgramMainPremium	Premium, stjärnor och Business
+XgramMakePrivate	Gör privat
+XgramMakePrivateAlert	Göra %1$s privat? Länken %2$s slutar fungera och någon annan kan ta den.
 XgramMarkAllTopicsRead	Markera alla ämnen som lästa
 XgramMarkTopicAsRead	Markera som läst
 XgramMatchIconPack	Matcha ikonpaketet

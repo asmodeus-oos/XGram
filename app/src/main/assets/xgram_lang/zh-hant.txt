@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	無法得知：對方的國家有多個時區。請
 XgramLockButton	對話列表的鎖定按鈕
 XgramLockButtonInfo	點對話列表頂端的鎖頭即可立即鎖定 XGram。沒有它時，XGram 只會依「自動鎖定」上鎖。
 XgramLockButtonMoved	鎖定按鈕在「設定 › 對話列表 › 頂端按鈕」中。
+XgramLockShortcut	鎖定 XGram
+XgramLockedNow	XGram 已鎖定
 XgramLoginAppCodeOnly	這個號碼沒有登入任何 Telegram 應用程式嗎？Telegram 不會以簡訊傳送驗證碼給非官方應用程式，新帳號也必須先在官方 Telegram 應用程式中建立。完成後再從這裡登入，驗證碼就會傳到該應用程式。
 XgramLogsDetailed	詳細記錄
 XgramLogsDetailedOff	持續 24 小時。也會記錄訊息的文字和他人的名稱。可能會讓 XGram 變慢
@@ -2427,6 +2429,8 @@ XgramMainLanguage	語言與翻譯
 XgramMainNotifications	通知與音效
 XgramMainOff	關閉
 XgramMainPremium	Premium、星星與 Business
+XgramMakePrivate	設為私人
+XgramMakePrivateAlert	將 %1$s 設為私人？連結 %2$s 將失效，並可能被別人占用。
 XgramMarkAllTopicsRead	將所有話題標示為已讀
 XgramMarkTopicAsRead	標示為已讀
 XgramMatchIconPack	配合圖示包

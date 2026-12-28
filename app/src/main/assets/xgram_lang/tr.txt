@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Bilinmiyor: ülkesinde birden fazla saat dilimi var
 XgramLockButton	Sohbet listesinde kilit düğmesi
 XgramLockButtonInfo	Sohbet listesinin başlığındaki kilit XGram'ı hemen kilitler. O olmadan XGram yalnızca Otomatik kilit ile kilitlenir.
 XgramLockButtonMoved	Kilit düğmesi artık Ayarlar › Sohbet listesi › Başlık düğmeleri bölümünde.
+XgramLockShortcut	XGram'ı kilitle
+XgramLockedNow	XGram kilitli
 XgramLoginAppCodeOnly	Bu numarayla bir Telegram uygulamanız yok mu? Telegram, resmî olmayan uygulamalara SMS ile kod göndermez ve yeni hesaplar önce resmî Telegram uygulamasında açılmalıdır. Sonra buradan giriş yapın, kod o uygulamaya gelir.
 XgramLogsDetailed	Ayrıntılı günlük tut
 XgramLogsDetailedOff	24 saat boyunca. Mesajların metnini ve kişilerin adlarını da kaydeder. XGram'ı yavaşlatabilir
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Dil ve çeviri
 XgramMainNotifications	Bildirimler ve sesler
 XgramMainOff	Kapalı
 XgramMainPremium	Premium, Yıldızlar ve Business
+XgramMakePrivate	Gizli yap
+XgramMakePrivateAlert	%1$s gizli yapılsın mı? %2$s bağlantısı çalışmaz olur ve başka biri onu alabilir.
 XgramMarkAllTopicsRead	Tüm konuları okundu işaretle
 XgramMarkTopicAsRead	Okundu olarak işaretle
 XgramMatchIconPack	Simge paketine uyum

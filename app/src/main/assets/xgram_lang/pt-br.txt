@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Não dá para saber: o país dessa pessoa tem vári
 XgramLockButton	Botão de bloqueio na lista de chats
 XgramLockButtonInfo	Um cadeado no cabeçalho da lista de chats bloqueia o XGram na hora. Sem ele, o XGram só bloqueia com o Bloqueio automático.
 XgramLockButtonMoved	O botão de bloqueio fica em Configurações › Lista de chats › Botões do cabeçalho.
+XgramLockShortcut	Bloquear XGram
+XgramLockedNow	O XGram está bloqueado
 XgramLoginAppCodeOnly	Nenhum app do Telegram com este número? O Telegram não envia códigos por SMS para apps não oficiais, e contas novas precisam ser criadas primeiro no app oficial do Telegram. Depois disso, entre por aqui e o código chega naquele app.
 XgramLogsDetailed	Gravar logs detalhados
 XgramLogsDetailedOff	Por 24 horas. Também grava o texto das mensagens e os nomes das pessoas. Pode deixar o XGram mais lento
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Idioma e tradução
 XgramMainNotifications	Notificações e sons
 XgramMainOff	Desativado
 XgramMainPremium	Premium, Estrelas e Business
+XgramMakePrivate	Tornar privado
+XgramMakePrivateAlert	Tornar %1$s privado? O link %2$s deixará de funcionar e outra pessoa poderá ficar com ele.
 XgramMarkAllTopicsRead	Marcar todos os tópicos como lidos
 XgramMarkTopicAsRead	Marcar como lido
 XgramMatchIconPack	Combinar com o pacote de ícones

@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	சொல்ல முடியவில்லை: 
 XgramLockButton	அரட்டைப் பட்டியலில் லாக் பட்டன்
 XgramLockButtonInfo	அரட்டைப் பட்டியலின் மேலே உள்ள லாக் XGram-ஐ உடனே லாக் செய்யும். இது இல்லாவிட்டால், XGram ஆட்டோ-லாக் மூலம் மட்டுமே லாக் ஆகும்.
 XgramLockButtonMoved	லாக் பட்டன் இங்கே உள்ளது: அமைப்புகள் › அரட்டைப் பட்டியல் › மேல் பட்டன்கள்.
+XgramLockShortcut	XGram ஐப் பூட்டு
+XgramLockedNow	XGram பூட்டப்பட்டது
 XgramLoginAppCodeOnly	இந்த எண்ணில் Telegram ஆப்ஸ் இல்லையா? அதிகாரப்பூர்வமற்ற ஆப்ஸிற்கு Telegram குறியீட்டை SMS மூலம் அனுப்பாது; புதிய கணக்குகளை முதலில் அதிகாரப்பூர்வ Telegram ஆப்ஸில் உருவாக்க வேண்டும். அதன் பிறகு இங்கே உள்நுழையுங்கள், குறியீடு அந்த ஆப்ஸில் வரும்.
 XgramLogsDetailed	விரிவான லாக்களைப் பதிவு செய்
 XgramLogsDetailedOff	24 மணி நேரத்திற்கு. செய்திகளின் எழுத்தும் நபர்களின் பெயர்களும் பதிவாகும். XGram சற்று மெதுவாகலாம்
@@ -2427,6 +2429,8 @@ XgramMainLanguage	மொழி மற்றும் மொழிபெயர்
 XgramMainNotifications	அறிவிப்புகள் மற்றும் ஒலிகள்
 XgramMainOff	ஆஃப்
 XgramMainPremium	Premium, ஸ்டார்கள், Business
+XgramMakePrivate	தனிப்பட்டதாக்கு
+XgramMakePrivateAlert	%1$s ஐத் தனிப்பட்டதாக்கவா? %2$s இணைப்பு வேலை செய்யாது, வேறொருவர் அதை எடுத்துக்கொள்ளலாம்.
 XgramMarkAllTopicsRead	எல்லா டாபிக்குகளும் படித்ததாகக் குறி
 XgramMarkTopicAsRead	படித்ததாகக் குறி
 XgramMatchIconPack	ஐகான் பேக்குடன் பொருத்து

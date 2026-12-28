@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	പറയാനാകില്ല: അവരുട�
 XgramLockButton	ചാറ്റ് ലിസ്റ്റിൽ ലോക്ക് ബട്ടൺ
 XgramLockButtonInfo	ചാറ്റ് ലിസ്റ്റിന്റെ ഹെഡറിലെ ലോക്ക് XGram ഉടനടി ലോക്ക് ചെയ്യും. ഇതില്ലെങ്കിൽ ഓട്ടോ-ലോക്ക് വഴി മാത്രമേ XGram ലോക്ക് ആകൂ.
 XgramLockButtonMoved	ലോക്ക് ബട്ടൺ സെറ്റിംഗ്സ് › ചാറ്റ് ലിസ്റ്റ് › ഹെഡർ ബട്ടണുകൾ എന്നതിലാണ്.
+XgramLockShortcut	XGram ലോക്ക് ചെയ്യുക
+XgramLockedNow	XGram ലോക്ക് ചെയ്തു
 XgramLoginAppCodeOnly	ഈ നമ്പറുള്ള Telegram ആപ്പ് ഇല്ലേ? ഔദ്യോഗികമല്ലാത്ത ആപ്പുകളിലേക്ക് Telegram കോഡ് SMS ആയി അയയ്ക്കില്ല, പുതിയ അക്കൗണ്ടുകൾ ആദ്യം ഔദ്യോഗിക Telegram ആപ്പിൽ ഉണ്ടാക്കുകയും വേണം. അതിനുശേഷം ഇവിടെ ലോഗിൻ ചെയ്യുക, കോഡ് ആ ആപ്പിൽ വരും.
 XgramLogsDetailed	വിശദമായ ലോഗുകൾ റെക്കോർഡ് ചെയ്യുക
 XgramLogsDetailedOff	24 മണിക്കൂറത്തേക്ക്. മെസേജുകളുടെ ടെക്സ്റ്റും ആളുകളുടെ പേരുകളും റെക്കോർഡ് ചെയ്യും. XGram-ന്റെ വേഗം കുറഞ്ഞേക്കാം
@@ -2427,6 +2429,8 @@ XgramMainLanguage	ഭാഷയും ട്രാൻസ്ലേഷനും
 XgramMainNotifications	നോട്ടിഫിക്കേഷനും സൗണ്ടും
 XgramMainOff	ഓഫ്
 XgramMainPremium	Premium, സ്റ്റാറുകൾ, Business
+XgramMakePrivate	സ്വകാര്യമാക്കുക
+XgramMakePrivateAlert	%1$s സ്വകാര്യമാക്കണോ? %2$s എന്ന ലിങ്ക് പ്രവർത്തിക്കാതാകും, മറ്റൊരാൾക്ക് അത് എടുക്കാം.
 XgramMarkAllTopicsRead	എല്ലാ ടോപ്പിക്കുകളും വായിച്ചതായി മാർക്ക് ചെയ്യുക
 XgramMarkTopicAsRead	വായിച്ചതായി മാർക്ക് ചെയ്യുക
 XgramMatchIconPack	ഐക്കൺ പാക്കിന് ചേർന്നത്

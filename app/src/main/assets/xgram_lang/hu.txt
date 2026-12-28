@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nem tudni: az országában több időzóna is van. 
 XgramLockButton	Zárolás gomb a csevegéslistában
 XgramLockButtonInfo	A csevegéslista fejlécében lévő lakat azonnal zárolja az XGramot. Nélküle csak az automatikus zárolás zárja le.
 XgramLockButtonMoved	A zárolás gomb itt van: Beállítások › Csevegéslista › Fejlécgombok.
+XgramLockShortcut	XGram zárolása
+XgramLockedNow	Az XGram zárolva van
 XgramLoginAppCodeOnly	Nincs Telegram-alkalmazásod ezzel a számmal? A Telegram nem küld SMS-ben kódot a nem hivatalos alkalmazásoknak, az új fiókokat pedig előbb a hivatalos Telegram-alkalmazásban kell létrehozni. Utána jelentkezz be itt, és a kód abban az alkalmazásban érkezik meg.
 XgramLogsDetailed	Részletes naplózás
 XgramLogsDetailedOff	24 órára. Az üzenetek szövegét és az emberek nevét is rögzíti. Lassíthatja az XGramot
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Nyelv és fordítás
 XgramMainNotifications	Értesítések és hangok
 XgramMainOff	Ki
 XgramMainPremium	Premium, csillagok és Business
+XgramMakePrivate	Legyen privát
+XgramMakePrivateAlert	Legyen privát: %1$s? A(z) %2$s link nem működik tovább, és más is megszerezheti.
 XgramMarkAllTopicsRead	Összes téma megjelölése olvasottként
 XgramMarkTopicAsRead	Megjelölés olvasottként
 XgramMatchIconPack	Igazodás az ikoncsomaghoz

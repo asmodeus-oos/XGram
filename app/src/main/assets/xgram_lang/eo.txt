@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Ne scieblas: tiu lando havas plurajn horzonojn. Ele
 XgramLockButton	Ŝlosobutono en la listo de babilejoj
 XgramLockButtonInfo	Seruro en la supra breto de la listo de babilejoj tuj ŝlosas XGram. Sen ĝi XGram ŝlosiĝas nur per Aŭtomata ŝlosado.
 XgramLockButtonMoved	La ŝlosobutono estas en Agordoj › Listo de babilejoj › Butonoj de la supra breto.
+XgramLockShortcut	Ŝlosi XGram
+XgramLockedNow	XGram estas ŝlosita
 XgramLoginAppCodeOnly	Ĉu neniu Telegram-aplikaĵo kun ĉi tiu numero? Telegram ne sendas kodojn per SMS al neoficialaj aplikaĵoj, kaj novaj kontoj devas unue esti kreitaj en la oficiala Telegram-aplikaĵo. Poste ensalutu ĉi tie, kaj la kodo alvenos en tiu aplikaĵo.
 XgramLogsDetailed	Registri detalajn protokolojn
 XgramLogsDetailedOff	Dum 24 horoj. Registras ankaŭ la tekston de mesaĝoj kaj nomojn de homoj. Povas malrapidigi XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Lingvo kaj tradukado
 XgramMainNotifications	Sciigoj kaj sonoj
 XgramMainOff	Malŝaltita
 XgramMainPremium	Premium, Steloj kaj Business
+XgramMakePrivate	Privatigi
+XgramMakePrivateAlert	Ĉu privatigi %1$s? La ligilo %2$s ĉesos funkcii, kaj iu alia povos preni ĝin.
 XgramMarkAllTopicsRead	Marki ĉiujn temojn kiel legitajn
 XgramMarkTopicAsRead	Marki kiel legitan
 XgramMatchIconPack	Kongruigi kun la ikonaro

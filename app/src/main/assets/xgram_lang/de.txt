@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nicht erkennbar: Das Land hat mehrere Zeitzonen. W�
 XgramLockButton	Sperren-Button in der Chatliste
 XgramLockButtonInfo	Ein Schloss in der Kopfzeile der Chatliste sperrt XGram sofort. Ohne diesen Button sperrt XGram nur über die automatische Sperre.
 XgramLockButtonMoved	Der Sperren-Button ist unter Einstellungen › Chatliste › Buttons in der Kopfzeile.
+XgramLockShortcut	XGram sperren
+XgramLockedNow	XGram ist gesperrt
 XgramLoginAppCodeOnly	Keine Telegram-App mit dieser Nummer? Telegram sendet inoffiziellen Apps keine Codes per SMS, und neue Konten müssen zuerst in der offiziellen Telegram-App erstellt werden. Melde dich danach hier an, und der Code kommt in dieser App an.
 XgramLogsDetailed	Ausführliche Protokolle aufzeichnen
 XgramLogsDetailedOff	Für 24 Stunden. Zeichnet auch den Text von Nachrichten und Namen von Personen auf. Kann XGram verlangsamen
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Sprache und Übersetzung
 XgramMainNotifications	Benachrichtigungen und Töne
 XgramMainOff	Aus
 XgramMainPremium	Premium, Sterne und Business
+XgramMakePrivate	Privat machen
+XgramMakePrivateAlert	%1$s privat machen? Der Link %2$s funktioniert dann nicht mehr, und jemand anderes kann ihn nehmen.
 XgramMarkAllTopicsRead	Alle Themen als gelesen markieren
 XgramMarkTopicAsRead	Als gelesen markieren
 XgramMatchIconPack	Ans Symbolpaket anpassen

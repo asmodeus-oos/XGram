@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nije moguće odrediti: ta država ima više vremens
 XgramLockButton	Gumb za zaključavanje na popisu razgovora
 XgramLockButtonInfo	Lokot u zaglavlju popisa razgovora odmah zaključava XGram. Bez njega se XGram zaključava samo putem Automatskog zaključavanja.
 XgramLockButtonMoved	Gumb za zaključavanje nalazi se u odjeljku Postavke › Popis razgovora › Gumbi u zaglavlju.
+XgramLockShortcut	Zaključaj XGram
+XgramLockedNow	XGram je zaključan
 XgramLoginAppCodeOnly	Nemate Telegram aplikaciju s ovim brojem? Telegram ne šalje kodove SMS-om neslužbenim aplikacijama, a novi se računi najprije moraju otvoriti u službenoj Telegram aplikaciji. Nakon toga se prijavite ovdje i kod stiže u tu aplikaciju.
 XgramLogsDetailed	Bilježi detaljne zapisnike
 XgramLogsDetailedOff	Tijekom 24 sata. Bilježi i tekst poruka i imena osoba. Može usporiti XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Jezik i prijevod
 XgramMainNotifications	Obavijesti i zvukovi
 XgramMainOff	Isključeno
 XgramMainPremium	Premium, Zvjezdice i Business
+XgramMakePrivate	Učini privatnim
+XgramMakePrivateAlert	Učiniti %1$s privatnim? Poveznica %2$s prestat će raditi i netko je drugi može uzeti.
 XgramMarkAllTopicsRead	Označi sve teme kao pročitane
 XgramMarkTopicAsRead	Označi kao pročitano
 XgramMatchIconPack	Uskladi s paketom ikona

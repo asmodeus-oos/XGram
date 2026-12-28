@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Ei tiedossa: maassa on useita aikavyöhykkeitä. Va
 XgramLockButton	Lukituspainike keskustelulistalla
 XgramLockButtonInfo	Keskustelulistan yläpalkin lukko lukitsee XGramin heti. Ilman sitä XGram lukittuu vain automaattisella lukituksella.
 XgramLockButtonMoved	Lukituspainike on kohdassa Asetukset › Keskustelulista › Yläpalkin painikkeet.
+XgramLockShortcut	Lukitse XGram
+XgramLockedNow	XGram on lukittu
 XgramLoginAppCodeOnly	Eikö tällä numerolla ole Telegram-sovellusta? Telegram ei lähetä epävirallisille sovelluksille koodeja tekstiviestillä, ja uudet tilit on luotava ensin virallisessa Telegram-sovelluksessa. Kirjaudu sen jälkeen täällä, niin koodi saapuu siihen sovellukseen.
 XgramLogsDetailed	Tallenna yksityiskohtaiset lokit
 XgramLogsDetailedOff	24 tunnin ajan. Tallentaa myös viestien tekstin ja ihmisten nimet. Voi hidastaa XGramia
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Kieli ja kääntäminen
 XgramMainNotifications	Ilmoitukset ja äänet
 XgramMainOff	Pois
 XgramMainPremium	Premium, tähdet ja Business
+XgramMakePrivate	Tee yksityiseksi
+XgramMakePrivateAlert	Tehdäänkö kohteesta %1$s yksityinen? Linkki %2$s lakkaa toimimasta, ja joku muu voi ottaa sen.
 XgramMarkAllTopicsRead	Merkitse kaikki aiheet luetuiksi
 XgramMarkTopicAsRead	Merkitse luetuksi
 XgramMatchIconPack	Sovita kuvakepakettiin

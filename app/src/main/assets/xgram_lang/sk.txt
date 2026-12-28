@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nedá sa zistiť: krajina má viac časových pási
 XgramLockButton	Tlačidlo zámku v zozname chatov
 XgramLockButtonInfo	Zámok v záhlaví zoznamu chatov ihneď uzamkne XGram. Bez neho sa XGram zamyká iba cez Automatické uzamknutie.
 XgramLockButtonMoved	Tlačidlo zámku je v časti Nastavenia › Zoznam chatov › Tlačidlá v záhlaví.
+XgramLockShortcut	Zamknúť XGram
+XgramLockedNow	XGram je zamknutý
 XgramLoginAppCodeOnly	Nemáte s týmto číslom žiadnu aplikáciu Telegram? Neoficiálnym aplikáciám Telegram neposiela kódy cez SMS a nové účty treba najprv vytvoriť v oficiálnej aplikácii Telegram. Potom sa prihláste tu a kód príde do nej.
 XgramLogsDetailed	Zaznamenávať podrobné denníky
 XgramLogsDetailedOff	Na 24 hodín. Zaznamenáva aj text správ a mená ľudí. Môže XGram spomaliť
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Jazyk a preklad
 XgramMainNotifications	Oznámenia a zvuky
 XgramMainOff	Vypnuté
 XgramMainPremium	Premium, Hviezdy a Business
+XgramMakePrivate	Nastaviť ako súkromné
+XgramMakePrivateAlert	Nastaviť %1$s ako súkromné? Odkaz %2$s prestane fungovať a môže si ho vziať niekto iný.
 XgramMarkAllTopicsRead	Označiť všetky témy ako prečítané
 XgramMarkTopicAsRead	Označiť ako prečítané
 XgramMatchIconPack	Prispôsobiť balíku ikon

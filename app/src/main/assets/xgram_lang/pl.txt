@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Nie wiadomo: kraj tej osoby ma kilka stref czasowyc
 XgramLockButton	Przycisk blokady na liście czatów
 XgramLockButtonInfo	Kłódka w nagłówku listy czatów od razu blokuje XGram. Bez niej XGram blokuje się tylko przez „Automatyczną blokadę”.
 XgramLockButtonMoved	Przycisk blokady jest w: Ustawienia › Lista czatów › Przyciski nagłówka.
+XgramLockShortcut	Zablokuj XGram
+XgramLockedNow	XGram jest zablokowany
 XgramLoginAppCodeOnly	Nie masz aplikacji Telegram z tym numerem? Telegram nie wysyła kodów SMS-em do nieoficjalnych aplikacji, a nowe konto trzeba najpierw utworzyć w oficjalnej aplikacji Telegram. Potem zaloguj się tutaj, a kod przyjdzie w tamtej aplikacji.
 XgramLogsDetailed	Zapisuj szczegółowe logi
 XgramLogsDetailedOff	Przez 24 godziny. Zapisuje też tekst wiadomości i imiona innych osób. Może spowolnić XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Język i tłumaczenie
 XgramMainNotifications	Powiadomienia i dźwięki
 XgramMainOff	Wyłączone
 XgramMainPremium	Premium, Gwiazdki i Business
+XgramMakePrivate	Ustaw jako prywatne
+XgramMakePrivateAlert	Ustawić %1$s jako prywatne? Link %2$s przestanie działać i ktoś inny może go zająć.
 XgramMarkAllTopicsRead	Oznacz tematy jako przeczytane
 XgramMarkTopicAsRead	Oznacz jako przeczytane
 XgramMatchIconPack	Dopasuj do pakietu ikon

@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	غير معروف: في هذا البلد عدة م
 XgramLockButton	زر القفل في قائمة المحادثات
 XgramLockButtonInfo	قفل في الشريط العلوي لقائمة المحادثات يقفل XGram فورًا. ومن دونه لا يُقفل XGram إلا بالقفل التلقائي.
 XgramLockButtonMoved	زر القفل موجود في الإعدادات › قائمة المحادثات › أزرار الشريط العلوي.
+XgramLockShortcut	قفل XGram
+XgramLockedNow	‏XGram مقفل
 XgramLoginAppCodeOnly	لا يوجد تطبيق Telegram بهذا الرقم؟ لا يرسل Telegram الرموز عبر SMS إلى التطبيقات غير الرسمية، ويجب إنشاء الحسابات الجديدة في تطبيق Telegram الرسمي أولًا. وبعد ذلك يتم تسجيل الدخول هنا ويصل الرمز في ذلك التطبيق.
 XgramLogsDetailed	تسجيل سجلات مفصّلة
 XgramLogsDetailedOff	لمدة 24 ساعة. تسجّل أيضًا نصوص الرسائل وأسماء الأشخاص. وقد تبطئ XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	اللغة والترجمة
 XgramMainNotifications	الإشعارات والأصوات
 XgramMainOff	معطّل
 XgramMainPremium	‏Premium والنجوم والأعمال
+XgramMakePrivate	جعلها خاصة
+XgramMakePrivateAlert	هل تريد جعل %1$s خاصة؟ سيتوقف الرابط %2$s عن العمل، ويمكن لشخص آخر أن يأخذه.
 XgramMarkAllTopicsRead	تعليم كل المواضيع كمقروءة
 XgramMarkTopicAsRead	تعليم كمقروء
 XgramMatchIconPack	مطابقة حزمة الأيقونات

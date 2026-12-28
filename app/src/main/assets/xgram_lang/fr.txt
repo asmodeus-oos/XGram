@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	Heure inconnue : son pays a plusieurs fuseaux hora
 XgramLockButton	Bouton de verrouillage dans la liste
 XgramLockButtonInfo	Un cadenas dans l'en-tête de la liste des échanges verrouille XGram immédiatement. Sans lui, XGram ne se verrouille qu'avec le verrouillage auto.
 XgramLockButtonMoved	Le bouton de verrouillage est dans Paramètres › Liste des échanges › Boutons de l'en-tête.
+XgramLockShortcut	Verrouiller XGram
+XgramLockedNow	XGram est verrouillé
 XgramLoginAppCodeOnly	Aucune application Telegram avec ce numéro ? Telegram n'envoie pas de codes par SMS aux applications non officielles, et les nouveaux comptes doivent d'abord être créés dans l'application Telegram officielle. Ensuite, connectez-vous ici : le code arrivera dans cette application.
 XgramLogsDetailed	Enregistrer des journaux détaillés
 XgramLogsDetailedOff	Pendant 24 heures. Enregistre aussi le texte des messages et les noms. Peut ralentir XGram
@@ -2427,6 +2429,8 @@ XgramMainLanguage	Langue et traduction
 XgramMainNotifications	Notifications et sons
 XgramMainOff	Désactivé
 XgramMainPremium	Premium, Étoiles et Business
+XgramMakePrivate	Rendre privé
+XgramMakePrivateAlert	Rendre %1$s privé ? Le lien %2$s ne fonctionnera plus et quelqu'un d'autre pourra le prendre.
 XgramMarkAllTopicsRead	Marquer tous les sujets comme lus
 XgramMarkTopicAsRead	Marquer comme lu
 XgramMatchIconPack	Assortir au pack d'icônes

@@ -2346,6 +2346,8 @@ XgramLocalTimeUnknownCountry	معلوم نیست: کشورش چند منطقهٔ
 XgramLockButton	دکمهٔ قفل در فهرست گفتگوها
 XgramLockButtonInfo	قفلی در نوار بالای فهرست گفتگوها که XGram را فوراً قفل می‌کند. بدون آن، XGram فقط با قفل خودکار قفل می‌شود.
 XgramLockButtonMoved	دکمهٔ قفل در «تنظیمات › فهرست گفتگوها › دکمه‌های نوار بالا» است.
+XgramLockShortcut	قفل کردن XGram
+XgramLockedNow	‏XGram قفل است
 XgramLoginAppCodeOnly	با این شماره برنامهٔ Telegram ندارید؟ Telegram برای برنامه‌های غیررسمی کد را با پیامک نمی‌فرستد و حساب جدید را باید اول در برنامهٔ رسمی Telegram ساخت. بعد از آن اینجا وارد شوید؛ کد در همان برنامه می‌رسد.
 XgramLogsDetailed	ثبت گزارش‌های مفصل
 XgramLogsDetailedOff	به مدت ۲۴ ساعت. متن پیام‌ها و نام افراد را هم ثبت می‌کند. ممکن است XGram کندتر شود
@@ -2427,6 +2429,8 @@ XgramMainLanguage	زبان و ترجمه
 XgramMainNotifications	اعلان‌ها و صداها
 XgramMainOff	خاموش
 XgramMainPremium	پریمیوم، ستاره‌ها و کسب‌وکار
+XgramMakePrivate	خصوصی کردن
+XgramMakePrivateAlert	‏%1$s خصوصی شود؟ پیوند %2$s از کار می‌افتد و شخص دیگری می‌تواند آن را بگیرد.
 XgramMarkAllTopicsRead	علامت خوانده‌شده برای همهٔ موضوع‌ها
 XgramMarkTopicAsRead	علامت خوانده‌شده
 XgramMatchIconPack	هماهنگی با بستهٔ آیکون
