@@ -162,6 +162,16 @@ public final class XgramColorSource {
     return Hct.from(hue, 60.0, 62.0).toInt() | 0xff000000;
   }
 
+  /**
+   * A colour as an accent: its hue, all of them equally deep, and dark enough for a light page or light enough for a dark
+   * one. A little stronger than a theme's own accents: at their tones, red, orange and yellow look alike as a thin line.
+   */
+  public static int accentLike (int argb, boolean dark) {
+    return Hct.from(Hct.fromInt(argb | 0xff000000).getHue(), ACCENT_CHROMA, dark ? 72.0 : 50.0).toInt() | 0xff000000;
+  }
+
+  private static final double ACCENT_CHROMA = 72.0;
+
   /** The name TalkBack reads for a colour: the swatch's, or "Your colour" for one from More colours. */
   @StringRes
   public static int nameOf (int seed) {

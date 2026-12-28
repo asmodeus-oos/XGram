@@ -31,6 +31,8 @@ import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.DrawAlgorithms;
 import org.thunderdog.challegram.tool.Screen;
 
+import java.util.concurrent.atomic.AtomicLongArray;
+
 import me.vkryl.core.ColorUtils;
 
 /**
@@ -301,25 +303,46 @@ public final class XgramBubbleShape {
         // the line beside a reply, which is made to be seen on each bubble
         return Theme.getColor(isOutgoing ? ColorId.bubbleOut_chatVerticalLine : ColorId.messageVerticalLine);
       case LINE_RED:
-        return Theme.getColor(ColorId.nameRed);
+        return accent(color, ColorId.nameRed);
       case LINE_ORANGE:
-        return Theme.getColor(ColorId.nameOrange);
+        return accent(color, ColorId.nameOrange);
       case LINE_YELLOW:
-        return Theme.getColor(ColorId.nameYellow);
+        return accent(color, ColorId.nameYellow);
       case LINE_GREEN:
-        return Theme.getColor(ColorId.nameGreen);
+        return accent(color, ColorId.nameGreen);
       case LINE_CYAN:
-        return Theme.getColor(ColorId.nameCyan);
+        return accent(color, ColorId.nameCyan);
       case LINE_BLUE:
-        return Theme.getColor(ColorId.nameBlue);
+        return accent(color, ColorId.nameBlue);
       case LINE_VIOLET:
-        return Theme.getColor(ColorId.nameViolet);
+        return accent(color, ColorId.nameViolet);
       case LINE_PINK:
-        return Theme.getColor(ColorId.namePink);
+        return accent(color, ColorId.namePink);
       default:
         return ColorUtils.alphaColor(.22f, textColor);
     }
   }
+
+  /** The colors of names, which already lean towards the theme's; in Expressive as accents of the theme. */
+  private static int accent (int color, int colorId) {
+    final int from = Theme.getColor(colorId);
+    if (!XgramExpressive.isEnabled()) {
+      return from;
+    }
+    final boolean isDark = Theme.isDark();
+    final int place = color - LINE_RED + (isDark ? ACCENTS : 0);
+    final long made = accents.get(place); // asked for by each bubble, each time it is drawn
+    if (made != 0 && (int) (made >>> 32) == from) {
+      return (int) made;
+    }
+    final int accent = XgramColorSource.accentLike(from, isDark);
+    accents.set(place, ((long) from << 32) | (accent & 0xffffffffL));
+    return accent;
+  }
+
+  private static final int ACCENTS = 8;
+  /** What a name's color (the upper half) was made into, light and dark. */
+  private static final AtomicLongArray accents = new AtomicLongArray(ACCENTS * 2);
 
   public static @StringRes int nameOfLine (int color) {
     switch (color) {
