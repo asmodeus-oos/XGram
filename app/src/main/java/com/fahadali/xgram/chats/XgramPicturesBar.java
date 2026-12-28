@@ -211,7 +211,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     final Waiting found = WAITING.get(key);
     waiting = found != null ? found : new Waiting();
     for (int i = waiting.files.size() - 1; i >= 0; i--) {
-      final String path = waiting.files.get(i).getFilePath();
+      final String path = waiting.files.get(i).xgramSvg != null ? waiting.files.get(i).xgramSvg : waiting.files.get(i).getFilePath();
       if (path != null && path.startsWith("/") && !new File(path).exists()) {
         waiting.files.remove(i); // deleted from the phone meanwhile
       }

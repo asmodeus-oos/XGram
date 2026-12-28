@@ -344,7 +344,7 @@ public class Media {
         final BitmapFactory.Options size = new BitmapFactory.Options();
         size.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(file.getPath(), size);
-        if (size.outWidth <= 0 || size.outHeight <= 0) {
+        if ((size.outWidth <= 0 || size.outHeight <= 0) && !com.fahadali.xgram.media.XgramSvg.isSvgName(file.getName())) {
           continue;
         }
         id++;
@@ -497,6 +497,7 @@ public class Media {
         }
 
         ImageGalleryFile image;
+        String svg = null; // XGram
         int width, height;
         if (widthColumn != -1 && heightColumn != -1) {
           width = c.getInt(widthColumn);
@@ -523,6 +524,29 @@ public class Media {
               }
             }
           }
+        } else if (com.fahadali.xgram.media.XgramSvg.isSvgName(path)) {
+          // XGram: a picture drawn from the SVG takes its place, no reader of photos can read one
+          final File file = new File(path);
+          final long length = file.length();
+          if (length == 0) {
+            continue;
+          }
+          final File picture = com.fahadali.xgram.media.XgramSvg.galleryPicture(file);
+          try {
+            final long knownSize = Settings.instance().getKnownSize(picture.getPath(), length, 0);
+            width = BitwiseUtils.splitLongToFirstInt(knownSize);
+            height = BitwiseUtils.splitLongToSecondInt(knownSize);
+          } catch (FileNotFoundException e) {
+            final int[] svgSize = com.fahadali.xgram.media.XgramSvg.gallerySize(file);
+            width = svgSize != null ? svgSize[0] : 0;
+            height = svgSize != null ? svgSize[1] : 0;
+            Settings.instance().putKnownSize(picture.getPath(), length, 0, width, height);
+          }
+          if (width <= 0 || height <= 0) { // it can't be read: it goes as a file (MessagesController.sendPhotosAndVideosCompressed)
+            width = height = 512;
+          }
+          svg = path;
+          path = picture.getPath();
         } else if (width <= 0 || height <= 0) {
           File file = new File(path);
           if (!file.exists()) {
@@ -564,7 +588,8 @@ public class Media {
           }
         }
 
-        image = new ImageGalleryFile(imageId, path, dateTaken, width, height, bucketId, needThumb);
+        image = new ImageGalleryFile(imageId, path, dateTaken, width, height, bucketId, needThumb && svg == null); // XGram: Android has no thumbnail of an SVG
+        image.xgramSvg = svg;
         image.setFavorite(isFavorite);
         image.setRotation(orientation);
         image.setScaleType(scaleType);

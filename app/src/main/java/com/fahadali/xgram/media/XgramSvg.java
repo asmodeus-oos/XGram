@@ -103,17 +103,84 @@ public final class XgramSvg {
     if (doc == null || doc.document == null) {
       return false;
     }
-    if (doc.mimeType != null) {
-      String mime = doc.mimeType.toLowerCase(Locale.ROOT);
-      if (mime.equals("image/svg+xml") || mime.equals("image/svg")) {
-        return true;
+    return isSvgMimeType(doc.mimeType) || isSvgName(doc.fileName);
+  }
+
+  public static boolean isSvgMimeType (@Nullable String mimeType) {
+    if (mimeType == null) {
+      return false;
+    }
+    String mime = mimeType.toLowerCase(Locale.ROOT);
+    return mime.equals("image/svg+xml") || mime.equals("image/svg");
+  }
+
+  /** By a file's name or path. */
+  public static boolean isSvgName (@Nullable String fileName) {
+    if (fileName == null) {
+      return false;
+    }
+    String name = fileName.toLowerCase(Locale.ROOT);
+    return name.endsWith(".svg") || name.endsWith(".svgz");
+  }
+
+  // The gallery: Android lists SVGs with the photos, but nothing that reads photos can read them (they were empty there and
+  // "Original image has failed to read" when they were sent). The gallery's file is a picture drawn from the SVG when it is
+  // first needed; sent as a file it is the SVG itself (ImageGalleryFile.xgramSvg).
+
+  /** Where the picture of {@code svg} is, or will be. */
+  public static File galleryPicture (@NonNull File svg) {
+    return new File(cacheDir(), "g" + Integer.toHexString(svg.getPath().hashCode()) + "_" + svg.length() + "_" + Long.toHexString(svg.lastModified()) + ".png");
+  }
+
+  /** The size {@link #galleryPicture} has or will have; null when the SVG can't be read. Reads the file. */
+  public static @Nullable int[] gallerySize (@NonNull File svg) {
+    if (svg.length() <= 0 || svg.length() > MAX_FILE_BYTES) {
+      return null;
+    }
+    try {
+      final SVG parsed = parse(svg);
+      final Size size = parsed != null ? measure(parsed, VIEW_MAX_SIDE) : null;
+      return size != null ? new int[] {size.width, size.height} : null;
+    } catch (Throwable t) {
+      Log.w(TAG, "Couldn't read an SVG", t);
+      return null;
+    }
+  }
+
+  /** Draws the picture of a gallery's SVG if it isn't there yet, and waits for it: not on the main thread. */
+  public static boolean drawForGallery (@NonNull org.thunderdog.challegram.loader.ImageGalleryFile file) {
+    if (file.xgramSvg == null) {
+      return true;
+    }
+    final File out = new File(file.getFilePath());
+    if (out.isFile() && out.length() > 0) {
+      return true;
+    }
+    final String name = out.getName();
+    synchronized (pending) {
+      if (failed.contains(name)) {
+        return false;
       }
     }
-    if (doc.fileName != null) {
-      String name = doc.fileName.toLowerCase(Locale.ROOT);
-      return name.endsWith(".svg") || name.endsWith(".svgz");
+    try {
+      return executor().submit(() -> {
+        if (out.isFile() && out.length() > 0) {
+          return true; // drawn meanwhile
+        }
+        final boolean ok = renderToPng(file.xgramSvg, out, VIEW_MAX_SIDE);
+        if (!ok) {
+          synchronized (pending) {
+            failed.add(name);
+          }
+        }
+        return ok;
+      }).get();
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      return false;
+    } catch (java.util.concurrent.ExecutionException e) {
+      return false;
     }
-    return false;
   }
 
   /** The file is downloaded, so its picture can be drawn (or already is). */
@@ -233,6 +300,64 @@ public final class XgramSvg {
 
   private static boolean securityApplied;
 
+  private static @Nullable SVG parse (File in) throws Exception {
+    synchronized (XgramSvg.class) {
+      if (!securityApplied) {
+        // nobody else in the app uses AndroidSVG: never resolve external files, no internal entities
+        SVG.deregisterExternalFileResolver();
+        SVG.setInternalEntitiesEnabled(false);
+        securityApplied = true;
+      }
+    }
+    try (InputStream raw = new BufferedInputStream(new FileInputStream(in))) {
+      raw.mark(2);
+      int b1 = raw.read(), b2 = raw.read();
+      raw.reset();
+      InputStream stream = (b1 == 0x1f && b2 == 0x8b) ? new GZIPInputStream(raw) : raw; // .svgz
+      return SVG.getFromInputStream(new LimitedInputStream(stream, MAX_XML_BYTES));
+    }
+  }
+
+  private static final class Size {
+    final int width, height;
+    final boolean scalable;
+
+    Size (int width, int height, boolean scalable) {
+      this.width = width;
+      this.height = height;
+      this.scalable = scalable;
+    }
+  }
+
+  /** The picture's size with its longer side {@code maxSide}. */
+  private static @Nullable Size measure (SVG svg, int maxSide) {
+    float docWidth = svg.getDocumentWidth(), docHeight = svg.getDocumentHeight();
+    RectF viewBox = svg.getDocumentViewBox();
+    if ((viewBox == null || viewBox.width() <= 0 || viewBox.height() <= 0) && docWidth > 0 && docHeight > 0) {
+      svg.setDocumentViewBox(0, 0, docWidth, docHeight);
+      viewBox = new RectF(0, 0, docWidth, docHeight);
+    }
+    float aspectWidth, aspectHeight;
+    if (docWidth > 0 && docHeight > 0) {
+      aspectWidth = docWidth;
+      aspectHeight = docHeight;
+    } else if (viewBox != null && viewBox.width() > 0 && viewBox.height() > 0) {
+      aspectWidth = viewBox.width();
+      aspectHeight = viewBox.height();
+    } else {
+      aspectWidth = aspectHeight = FALLBACK_SIDE;
+    }
+    if (!(aspectWidth > 0 && aspectHeight > 0) || Float.isInfinite(aspectWidth) || Float.isInfinite(aspectHeight)) {
+      return null;
+    }
+    boolean scalable = viewBox != null && viewBox.width() > 0 && viewBox.height() > 0;
+    // vectors scale cleanly, so small icons are drawn up to the full size too
+    float scale = scalable ? maxSide / Math.max(aspectWidth, aspectHeight) : Math.min(1f, maxSide / Math.max(aspectWidth, aspectHeight));
+    int width = Math.max(1, Math.min(maxSide, Math.round(aspectWidth * scale)));
+    int height = Math.max(1, Math.min(maxSide, Math.round(aspectHeight * scale)));
+    return new Size(width, height, scalable);
+  }
+
   private static boolean renderToPng (String path, File out, int maxSide) {
     File in = new File(path);
     long length = in.length();
@@ -242,49 +367,13 @@ public final class XgramSvg {
     Bitmap bitmap = null;
     File tmp = new File(out.getPath() + ".tmp");
     try {
-      if (!securityApplied) {
-        // nobody else in the app uses AndroidSVG: never resolve external files, no internal entities
-        SVG.deregisterExternalFileResolver();
-        SVG.setInternalEntitiesEnabled(false);
-        securityApplied = true;
-      }
-      SVG svg;
-      try (InputStream raw = new BufferedInputStream(new FileInputStream(in))) {
-        raw.mark(2);
-        int b1 = raw.read(), b2 = raw.read();
-        raw.reset();
-        InputStream stream = (b1 == 0x1f && b2 == 0x8b) ? new GZIPInputStream(raw) : raw; // .svgz
-        svg = SVG.getFromInputStream(new LimitedInputStream(stream, MAX_XML_BYTES));
-      }
-      if (svg == null) {
+      final SVG svg = parse(in);
+      final Size size = svg != null ? measure(svg, maxSide) : null;
+      if (size == null) {
         return false;
       }
-
-      float docWidth = svg.getDocumentWidth(), docHeight = svg.getDocumentHeight();
-      RectF viewBox = svg.getDocumentViewBox();
-      if ((viewBox == null || viewBox.width() <= 0 || viewBox.height() <= 0) && docWidth > 0 && docHeight > 0) {
-        svg.setDocumentViewBox(0, 0, docWidth, docHeight);
-        viewBox = new RectF(0, 0, docWidth, docHeight);
-      }
-      float aspectWidth, aspectHeight;
-      if (docWidth > 0 && docHeight > 0) {
-        aspectWidth = docWidth;
-        aspectHeight = docHeight;
-      } else if (viewBox != null && viewBox.width() > 0 && viewBox.height() > 0) {
-        aspectWidth = viewBox.width();
-        aspectHeight = viewBox.height();
-      } else {
-        aspectWidth = aspectHeight = FALLBACK_SIDE;
-      }
-      if (!(aspectWidth > 0 && aspectHeight > 0) || Float.isInfinite(aspectWidth) || Float.isInfinite(aspectHeight)) {
-        return false;
-      }
-      boolean scalable = viewBox != null && viewBox.width() > 0 && viewBox.height() > 0;
-      // vectors scale cleanly, so small icons are drawn up to the full size too
-      float scale = scalable ? maxSide / Math.max(aspectWidth, aspectHeight) : Math.min(1f, maxSide / Math.max(aspectWidth, aspectHeight));
-      int width = Math.max(1, Math.min(maxSide, Math.round(aspectWidth * scale)));
-      int height = Math.max(1, Math.min(maxSide, Math.round(aspectHeight * scale)));
-      if (scalable) {
+      final int width = size.width, height = size.height;
+      if (size.scalable) {
         svg.setDocumentWidth("100%");
         svg.setDocumentHeight("100%");
       }

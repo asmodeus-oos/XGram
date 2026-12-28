@@ -15743,6 +15743,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         } else if (!asFiles && com.fahadali.xgram.editor.XgramCutoutExport.isStickerFile(file)) {
           // XGram: a photo editor's cut-out the viewer baked to be sent as a sticker
           content = com.fahadali.xgram.editor.XgramCutoutExport.newStickerContent(tdlib, file, isSecretChat);
+        } else if (file.xgramSvg != null && ((asFiles && PhotoGenerationInfo.isEmpty(file)) || (!com.fahadali.xgram.media.XgramSvg.drawForGallery(file) && file.getSelfDestructType() == null))) {
+          // XGram: as a file an SVG is itself, not the picture the gallery shows of it; one that can't be drawn goes like that too
+          content = tdlib.filegen().createThumbnail(new TdApi.InputMessageDocument(new TdApi.InputDocument(TD.createInputFile(file.xgramSvg), null, false), file.getCaption(true, !disableMarkdown)), isSecretChat);
         } else {
           int[] size = new int[2];
           file.getOutputSize(size);

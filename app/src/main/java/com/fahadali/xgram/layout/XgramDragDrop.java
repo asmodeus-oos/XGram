@@ -624,7 +624,7 @@ public final class XgramDragDrop {
     }
 
     boolean isMedia () {
-      return mimeType.startsWith("image/") || mimeType.startsWith("video/");
+      return (mimeType.startsWith("image/") && !com.fahadali.xgram.media.XgramSvg.isSvgMimeType(mimeType)) || mimeType.startsWith("video/");
     }
   }
 

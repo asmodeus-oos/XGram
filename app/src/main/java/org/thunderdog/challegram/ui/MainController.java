@@ -4641,7 +4641,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         return messageCaption != null;
       }
 
-      if (mimeType.startsWith("image/")) {
+      if (mimeType.startsWith("image/") && !com.fahadali.xgram.media.XgramSvg.isSvgMimeType(mimeType)) { // XGram: an SVG goes as the file it is, as a photo it failed
         BitmapFactory.Options opts = ImageReader.getImageSize(filePath);
 
         int rotation = U.getRotation(filePath);

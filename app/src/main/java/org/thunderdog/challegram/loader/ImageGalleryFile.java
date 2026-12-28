@@ -37,6 +37,9 @@ public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalle
   /** XGram: this send in HD (true) or standard quality (false), null = Settings › Chats and messages › Send photos in HD. */
   public Boolean xgramHd;
 
+  /** XGram: the path of the SVG that this picture is drawn from (XgramSvg.drawForGallery), or null: a photo as any other. */
+  public String xgramSvg;
+
   private static final int FLAG_NEED_THUMB = 0x01;
   private static final int FLAG_IS_VIDEO = 0x02;
   private static final int FLAG_MUTE_VIDEO = 0x04;
@@ -94,6 +97,7 @@ public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalle
     this.mimeType = source.mimeType;
     // this.caption = source.caption;
     this.isFavorite = source.isFavorite;
+    this.xgramSvg = source.xgramSvg;
     setSize(source.getSize());
   }
 

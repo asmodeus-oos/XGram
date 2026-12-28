@@ -123,6 +123,10 @@ public class ImageReader {
         readThumbImage(actor, (ImageGalleryFile) file, listener);
         return;
       }
+      if (!com.fahadali.xgram.media.XgramSvg.drawForGallery(galleryFile)) { // XGram: an SVG's picture is drawn first
+        listener.onImageLoaded(false, null);
+        return;
+      }
     }
 
     if (file.isVector()) {
