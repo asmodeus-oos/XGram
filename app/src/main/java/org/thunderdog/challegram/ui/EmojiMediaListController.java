@@ -224,6 +224,9 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
     if (trendingAdapter != null) {
       trendingAdapter.xgramSetTopClearance(clearance);
     }
+    if (changed && gifsAdapter != null) {
+      gifsAdapter.xgramSetHeaderHeight(xgramGifsHeaderHeight());
+    }
     if (changed && gifsView != null) {
       gifsView.invalidateItemDecorations();
     }
@@ -241,6 +244,17 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
           gifsView.invalidate();
         }
       }
+    }
+  }
+
+  /** XGram: the room above the GIFs with the search field at its bottom, as the sticker page's (MediaStickersAdapter). */
+  private int xgramGifsHeaderHeight () {
+    return EmojiLayout.getHeaderSize() + EmojiLayout.getHeaderPadding() + xgramTopClearance + Screen.dp(com.fahadali.xgram.chats.XgramEmojiSearchSpacer.ROW_DP);
+  }
+
+  private void xgramSearchMedia (boolean stickers) {
+    if (getArguments() != null) {
+      getArguments().xgramRequestMediaSearch(stickers);
     }
   }
 
@@ -274,6 +288,10 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
       }
     };
     stickersAdapter.xgramSetTopClearance(xgramTopClearance); // XGram
+    final boolean canSearch = getArguments() != null && getArguments().xgramCanSearchEmoji();
+    if (canSearch) {
+      stickersAdapter.xgramSetSearch(R.string.XgramSearchStickers, () -> xgramSearchMedia(true)); // XGram: a search field, as the emoji page's
+    }
     stickersController.setArguments(getArguments());
     if (getArguments() != null) {
       stickersController.xgramSetMediaSwipe(getArguments().xgramMediaSwipeDelegate(false)); // XGram: swipe to GIFs
@@ -290,6 +308,9 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
 
     gifsAdapter = new MediaGifsAdapter(context, this);
     gifsAdapter.setCallback(this);
+    if (canSearch) {
+      gifsAdapter.xgramSetSearch(() -> xgramSearchMedia(false), xgramGifsHeaderHeight()); // XGram
+    }
 
     contentView = new EmojiLayoutSectionPager(context) {
 
@@ -509,6 +530,7 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
           return size;
         }
       };
+      manager.setHeaderItemCount(gifsAdapter.xgramIsHeader(0) ? 1 : 0); // XGram: the search field
       manager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
         @Override
         public int getSpanSize(int position) {
@@ -551,7 +573,11 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
         @Override
         public void getItemOffsets (@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
           int position = parent.getChildAdapterPosition(view);
-          outRect.top = manager.isFirstRow(position) ? Screen.dp(4f) + EmojiLayout.getHeaderSize() + xgramTopClearance + (xgramTopClearance > 0 ? Screen.dp(2f) : 0) : 0; // XGram: clear of the switch's row, level with the sticker grid
+          if (gifsAdapter.xgramIsHeader(position)) {
+            outRect.setEmpty();
+            return;
+          }
+          outRect.top = !gifsAdapter.xgramIsHeader(0) && manager.isFirstRow(position) ? Screen.dp(4f) + EmojiLayout.getHeaderSize() + xgramTopClearance + (xgramTopClearance > 0 ? Screen.dp(2f) : 0) : 0; // XGram: clear of the switch's row, level with the sticker grid
           outRect.right = manager.isLastInRow(position) ? 0 : Screen.dp(3f);
           outRect.bottom = Screen.dp(3f);
         }

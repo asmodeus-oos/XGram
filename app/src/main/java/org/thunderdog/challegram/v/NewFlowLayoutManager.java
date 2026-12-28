@@ -242,6 +242,6 @@ public class NewFlowLayoutManager extends GridLayoutManager {
   }
 
   protected int getFlowItemCount() {
-    return getItemCount() - headerItemCount; //  - ignoreItemCount;
+    return Math.max(0, getItemCount() - headerItemCount); // XGram: no items at all once the last one is gone, header included
   }
 }

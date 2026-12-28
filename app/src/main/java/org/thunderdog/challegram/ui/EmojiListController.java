@@ -137,7 +137,7 @@ public class EmojiListController extends ViewController<EmojiLayout> implements 
     adapter.setRepaintingColorId(ColorId.text);
     adapter.xgramSetTopClearance(xgramTopClearance); // XGram
     if (getArguments() != null && getArguments().xgramCanSearchEmoji()) {
-      adapter.xgramSetEmojiSearch(() -> { // XGram: Telegram's emoji search
+      adapter.xgramSetSearch(R.string.XgramEmojiSearch, () -> { // XGram: Telegram's emoji search
         if (getArguments() != null) {
           getArguments().xgramRequestEmojiSearch();
         }

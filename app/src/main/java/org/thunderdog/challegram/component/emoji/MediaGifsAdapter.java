@@ -22,6 +22,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.drinkless.tdlib.TdApi;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.data.TGGif;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.widget.EmojiLayout;
@@ -48,8 +49,28 @@ public class MediaGifsAdapter extends RecyclerView.Adapter<MediaGifsAdapter.GifH
 
   private boolean needHeader;
 
-  public void setNeedHeader () {
-    this.needHeader = true;
+  // XGram: the header is the room under the panel's tabs, with Telegram's "Search GIFs" field at its bottom
+  private @Nullable Runnable xgramSearch;
+  private int xgramHeaderHeight;
+
+  /** Set before the GIFs; the layout manager needs setHeaderItemCount(1) with it. */
+  public void xgramSetSearch (@Nullable Runnable onSearch, int headerHeight) {
+    this.needHeader = onSearch != null;
+    this.xgramSearch = onSearch;
+    this.xgramHeaderHeight = headerHeight;
+  }
+
+  public void xgramSetHeaderHeight (int height) {
+    if (this.xgramHeaderHeight != height) {
+      this.xgramHeaderHeight = height;
+      if (needHeader && getItemCount() > 0) {
+        notifyItemChanged(0);
+      }
+    }
+  }
+
+  public boolean xgramIsHeader (int position) {
+    return needHeader && position == 0;
   }
 
   public void setCallback (Callback callback) {
@@ -139,11 +160,24 @@ public class MediaGifsAdapter extends RecyclerView.Adapter<MediaGifsAdapter.GifH
 
   @Override
   public GifHolder onCreateViewHolder (ViewGroup parent, int viewType) {
+    if (viewType == 1 && xgramSearch != null) {
+      View view = new com.fahadali.xgram.chats.XgramEmojiSearchSpacer(context, R.string.XgramSearchGifs, xgramSearch);
+      view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, xgramHeaderHeight));
+      return new GifHolder(view);
+    }
     return GifHolder.create(context, viewType, this, this, clickHelperDelegate);
   }
 
   @Override
   public void onBindViewHolder (GifHolder holder, int position) {
+    if (xgramIsHeader(position)) {
+      ViewGroup.LayoutParams params = holder.itemView.getLayoutParams();
+      if (params != null && xgramSearch != null && params.height != xgramHeaderHeight) {
+        params.height = xgramHeaderHeight;
+        holder.itemView.setLayoutParams(params);
+      }
+      return;
+    }
     ((GifView) holder.itemView).setGif(gifs.get(needHeader ? position - 1 : position));
   }
 
@@ -154,17 +188,21 @@ public class MediaGifsAdapter extends RecyclerView.Adapter<MediaGifsAdapter.GifH
 
   @Override
   public void onViewAttachedToWindow (GifHolder holder) {
-    ((GifView) holder.itemView).attach();
+    if (holder.itemView instanceof GifView) {
+      ((GifView) holder.itemView).attach();
+    }
   }
 
   @Override
   public void onViewDetachedFromWindow (GifHolder holder) {
-    ((GifView) holder.itemView).detach();
+    if (holder.itemView instanceof GifView) {
+      ((GifView) holder.itemView).detach();
+    }
   }
 
   @Override
   public int getItemCount () {
-    return gifs == null ? 0 : gifs.size();
+    return gifs == null || gifs.isEmpty() ? 0 : gifs.size() + (needHeader ? 1 : 0);
   }
 
   public static class GifHolder extends RecyclerView.ViewHolder {

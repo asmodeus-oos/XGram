@@ -391,11 +391,13 @@ public class MediaStickersAdapter extends RecyclerView.Adapter<MediaStickersAdap
     return LayoutParams.getKeyboardTopViewHeight(layoutParams) + xgramTopClearance + (xgramEmojiSearch != null ? Screen.dp(com.fahadali.xgram.chats.XgramEmojiSearchSpacer.ROW_DP) : 0);
   }
 
-  // XGram: the emoji page's "Search emoji" field, drawn at the bottom of the top spacer (taller by its row), so the
+  // XGram: the emoji and sticker pages' search field, drawn at the bottom of the top spacer (taller by its row), so the
   // scroll positions measureScrollTop works out include it. Set before the items.
   private @Nullable Runnable xgramEmojiSearch;
+  private int xgramSearchHint;
 
-  public void xgramSetEmojiSearch (@Nullable Runnable onSearch) {
+  public void xgramSetSearch (@androidx.annotation.StringRes int hintRes, @Nullable Runnable onSearch) {
+    this.xgramSearchHint = hintRes;
     this.xgramEmojiSearch = onSearch;
   }
 
@@ -789,7 +791,7 @@ public class MediaStickersAdapter extends RecyclerView.Adapter<MediaStickersAdap
           return new StickerHolder(contentView);
         }
         case TYPE_KEYBOARD_TOP: {
-          View view = adapter.xgramEmojiSearch != null ? new com.fahadali.xgram.chats.XgramEmojiSearchSpacer(context, adapter.xgramEmojiSearch) : new View(context);
+          View view = adapter.xgramEmojiSearch != null ? new com.fahadali.xgram.chats.XgramEmojiSearchSpacer(context, adapter.xgramSearchHint, adapter.xgramEmojiSearch) : new View(context);
           view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, adapter.xgramKeyboardTopHeight()));
           return new StickerHolder(view);
         }

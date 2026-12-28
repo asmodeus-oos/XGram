@@ -29,9 +29,9 @@ import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
 
 /**
- * The emoji page's top spacer (MediaStickersAdapter TYPE_KEYBOARD_TOP) with Telegram's "Search emoji" field at its
- * bottom, under the panel's tabs: it scrolls away with the emoji. A tap starts the search in the message box
- * (EmojiLayout.Listener.xgramOnEmojiSearch).
+ * The top spacer of the emoji, sticker and GIF pages (MediaStickersAdapter TYPE_KEYBOARD_TOP, MediaGifsAdapter's header)
+ * with Telegram's search field at its bottom, under the panel's tabs: it scrolls away with the page. A tap starts the
+ * search in the message box (EmojiLayout.Listener.xgramOnEmojiSearch, onSearchRequested).
  */
 public final class XgramEmojiSearchSpacer extends View {
   /** The room it adds to the spacer. */
@@ -41,10 +41,11 @@ public final class XgramEmojiSearchSpacer extends View {
   private final RectF pill = new RectF();
   private final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
   private final Drawable icon = Drawables.get(R.drawable.baseline_search_24);
-  private final String hint = Lang.getString(R.string.XgramEmojiSearch);
+  private final String hint;
 
-  public XgramEmojiSearchSpacer (Context context, Runnable onSearch) {
+  public XgramEmojiSearchSpacer (Context context, @androidx.annotation.StringRes int hintRes, Runnable onSearch) {
     super(context);
+    hint = Lang.getString(hintRes);
     textPaint.setTypeface(Fonts.getRobotoRegular());
     textPaint.setTextSize(Screen.sp(16f));
     setOnClickListener(v -> onSearch.run());

@@ -193,7 +193,7 @@ public final class XgramMediaSearch extends LinearLayout {
     });
     resultsWrap.addView(results, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     empty = new TextView(context);
-    empty.setText(R.string.XgramEmojiSearchNone);
+    empty.setText(R.string.NothingFound); // it said "No emoji found" for stickers and GIFs
     empty.setTextColor(onSurfaceVariant);
     empty.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
     empty.setGravity(Gravity.CENTER);

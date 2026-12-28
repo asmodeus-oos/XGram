@@ -119,6 +119,13 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     }
   }
 
+  /** XGram: the same field on the sticker and GIF pages, as the round search button. */
+  public void xgramRequestMediaSearch (boolean stickers) {
+    if (listener != null) {
+      listener.onSearchRequested(this, stickers);
+    }
+  }
+
   private RtlViewPager pager;
   private Adapter adapter;
 
