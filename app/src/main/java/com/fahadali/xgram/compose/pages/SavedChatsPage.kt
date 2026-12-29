@@ -15,21 +15,17 @@ package com.fahadali.xgram.compose.pages
 
 import android.graphics.RectF
 import android.view.View
-import android.view.ViewConfiguration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -49,6 +45,7 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -56,10 +53,11 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -76,10 +74,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -92,14 +87,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.viewinterop.AndroidView
 import com.fahadali.xgram.XgramSettings
-import com.fahadali.xgram.appearance.XgramM3Preview
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramFilters
@@ -117,9 +110,6 @@ import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.export.XgramExport
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveKind
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -319,8 +309,8 @@ private class SavedChatsState(val host: XgramComposeHost) : XgramSavedTopics.Lis
   }
 
   /** What was saved from it, as a card that grows out of [row] (XgramSavedPeek). False: previews are off, a menu opens instead. */
-  fun peek(topic: TdApi.SavedMessagesTopic, page: View, row: ForceTouchView.ForceTouchContext.XgramRow, onOpened: () -> Unit): Boolean =
-    XgramSavedPeek.open(host.controller, page, row, topic, countOf(topic) ?: dateOf(topic), isWhole, { onOpened() }) { id ->
+  fun peek(topic: TdApi.SavedMessagesTopic, page: View, row: ForceTouchView.ForceTouchContext.XgramRow): Boolean =
+    XgramSavedPeek.open(host.controller, page, row, topic, countOf(topic) ?: dateOf(topic), isWhole) { id ->
       when (id) {
         R.id.btn_xgramSavedPin -> togglePin(topic)
         R.id.btn_xgramSavedUp -> XgramSavedTopics.movePinned(tdlib, topic.id, true)
@@ -505,9 +495,12 @@ private fun SavedAvatar(state: SavedChatsState, topic: TdApi.SavedMessagesTopic,
 /** What a chat's menu offers, as it was when the menu opened: it doesn't change while it closes. */
 private class SavedOptions(val isPinned: Boolean, val canMoveUp: Boolean, val canMoveDown: Boolean)
 
-/** A press opens it, a long press shows what is in it with its options, and the same finger can go on to one of them. */
+/**
+ * A press opens it, a long press shows what is in it with its options, and the same finger can go on to one of them. It is
+ * Material's own list item, for the way that takes a press: its corners go to [pressed] and the ripple stays inside them.
+ */
 @Composable
-private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, shape: RoundedCornerShape, modifier: Modifier, content: @Composable () -> Unit) {
+private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, shape: RoundedCornerShape, pressed: CornerBasedShape, modifier: Modifier, content: @Composable () -> Unit) {
   var menu by remember { mutableStateOf(false) }
   var options by remember { mutableStateOf<SavedOptions?>(null) }
   val slide = remember { SlideMenuRows() }
@@ -515,103 +508,50 @@ private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTop
   val page = LocalView.current
   val density = LocalDensity.current
   val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
-  // Under a finger that stays it gives way, as the rows of the chat list do, and turns into a small card in the preview's color
-  // by itself; then the preview takes its place
-  var held by remember { mutableStateOf(false) }
+  // The preview grows out of the row and takes its place
   var hidden by remember { mutableStateOf(false) }
-  val isReading = remember { booleanArrayOf(false) }
-  val motion = MaterialTheme.motionScheme
-  val given = animateFloatAsState(if (held) 1f else 0f, if (held) motion.slowSpatialSpec() else motion.fastSpatialSpec(), label = "held")
   val presses = remember { MutableInteractionSource() }
-  val ripples = remember { MutableInteractionSource() }
-  LaunchedEffect(presses) {
-    var waits: Job? = null
-    presses.interactions.collect { interaction ->
-      ripples.emit(interaction)
-      if (interaction is PressInteraction) {
-        waits?.cancel()
-        if (interaction !is PressInteraction.Press) {
-          if (!isReading[0]) held = false
-        } else if (XgramSavedPeek.isOn() && !XgramMotion.reduce()) {
-          waits = launch {
-            delay(XgramM3Preview.HOLD_AFTER_MS - ViewConfiguration.getTapTimeout()) // a press in a list is told that much later
-            held = true
-            ripples.emit(PressInteraction.Cancel(interaction)) // its own color says it now
-          }
-        }
-      }
-    }
-  }
-  val currentShape by rememberUpdatedState(shape)
-  val row = remember(given) {
+  val isPressed by presses.collectIsPressedAsState()
+  val shapeNow by rememberUpdatedState(if (isPressed) pressed else shape)
+  val row = remember(density) {
     object : ForceTouchView.ForceTouchContext.XgramRow {
       override fun read(out: RectF): Boolean {
         val at = place[0]?.takeIf { it.isAttached } ?: return false
         val corner = at.positionOnScreen()
         out.set(corner.x, corner.y, corner.x + at.size.width, corner.y + at.size.height)
-        val by = (1f - heldScale(given.value)) / 2f
-        out.inset(out.width() * by, out.height() * by)
         return true
       }
 
-      override fun corner(): Float {
-        val size = place[0]?.takeIf { it.isAttached }?.size?.toSize() ?: return 0f
-        return with(density) { heldCorner(currentShape.topStart.toPx(size, density), given.value) }
-      }
+      override fun corner(): Float = place[0]?.takeIf { it.isAttached }?.let { shapeNow.topStart.toPx(it.size.toSize(), density) } ?: 0f
 
       override fun hide(hide: Boolean) {
         hidden = hide
       }
     }
   }
-  val rest = MaterialTheme.colorScheme.surfaceBright
-  val card = Color(XgramM3Preview.cardColor())
-  Box(modifier.onGloballyPositioned { place[0] = it }.graphicsLayer {
-    scaleX = heldScale(given.value)
-    scaleY = scaleX
-    alpha = if (hidden) 0f else 1f
-  }) {
-    Box(
-      Modifier.fillMaxWidth()
-        .graphicsLayer {
-          val by = given.value
-          clip = true
-          this.shape = if (by == 0f) shape else RoundedCornerShape(
-            heldCorner(shape.topStart.toPx(size, this), by), heldCorner(shape.topEnd.toPx(size, this), by),
-            heldCorner(shape.bottomEnd.toPx(size, this), by), heldCorner(shape.bottomStart.toPx(size, this), by)
-          )
-        }
-        .drawBehind { drawRect(lerp(rest, card, given.value.coerceIn(0f, 1f))) }
-        .indication(ripples, ripple())
-        .combinedClickable(
-          interactionSource = presses, indication = null,
-          onLongClickLabel = str(R.string.XgramXDriveFolderMenu, XgramSavedTopics.title(state.tdlib, topic)),
-          onLongClick = hold@{
-            val at = place[0]?.takeIf { it.isAttached }
-            if (at != null) {
-              isReading[0] = true
-              held = !XgramMotion.reduce()
-              val done = {
-                isReading[0] = false
-                held = false
-              }
-              if (state.peek(topic, page, row, done)) return@hold
-              done()
-            }
-            // Moving is among all pinned ones, so not while a chip or the search hides some
-            val all = if (topic.isPinned && state.isWhole) state.topics.filter { it.isPinned } else emptyList()
-            val index = all.indexOfFirst { it.id == topic.id }
-            options = SavedOptions(topic.isPinned, index > 0, index >= 0 && index < all.size - 1)
-            menu = true
-            slide.onOpened()
-          },
-          onClick = {
-            keyboard?.hide()
-            state.open(topic)
-          }
-        )
-        .semantics(mergeDescendants = true) { role = Role.Button }
-    ) { content() }
+  Box(modifier.onGloballyPositioned { place[0] = it }.graphicsLayer { alpha = if (hidden) 0f else 1f }) {
+    SegmentedListItem(
+      onClick = {
+        keyboard?.hide()
+        state.open(topic)
+      },
+      onLongClick = hold@{
+        if (state.peek(topic, page, row)) return@hold
+        // Moving is among all pinned ones, so not while a chip or the search hides some
+        val all = if (topic.isPinned && state.isWhole) state.topics.filter { it.isPinned } else emptyList()
+        val index = all.indexOfFirst { it.id == topic.id }
+        options = SavedOptions(topic.isPinned, index > 0, index >= 0 && index < all.size - 1)
+        menu = true
+        slide.onOpened()
+      },
+      onLongClickLabel = str(R.string.XgramXDriveFolderMenu, XgramSavedTopics.title(state.tdlib, topic)),
+      shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1).copy(shape = shape, pressedShape = pressed),
+      modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
+      colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+      contentPadding = PaddingValues(0.dp),
+      interactionSource = presses,
+      content = content
+    )
     options?.let {
       SavedMenu(state, topic, it, menu, slide) {
         menu = false
@@ -620,11 +560,6 @@ private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTop
     }
   }
 }
-
-/** What [SavedPressable] has given way: its scale, and one of its corners in pixels. */
-private fun heldScale(by: Float): Float = 1f - (1f - XgramM3Preview.HELD_SCALE) * by
-
-private fun Density.heldCorner(rest: Float, by: Float): Float = rest + (maxOf(rest, XgramM3Preview.HELD_CORNER.dp.toPx()) - rest) * by.coerceIn(0f, 1f)
 
 /** One line for each thing: the chat, the newest message, how many there are and from when; the newest picture at the end. */
 @Composable
@@ -637,7 +572,7 @@ private fun SavedRow(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, fi
   val picture = messages.firstOrNull { hasPicture(it) } ?: messages.firstOrNull { XDriveItems.kindOf(it) in FILES || XDriveItems.kindOf(it) == XDriveKind.LINK && !XDriveItems.isHidden(it) }
   val top = if (first) 20.dp else 4.dp
   val bottom = if (last) 20.dp else 4.dp
-  SavedPressable(state, topic, RoundedCornerShape(top, top, bottom, bottom), modifier) {
+  SavedPressable(state, topic, RoundedCornerShape(top, top, bottom, bottom), MaterialTheme.shapes.large, modifier) {
     Row(Modifier.fillMaxWidth().heightIn(min = 84.dp).padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
       SavedAvatar(state, topic, 48.dp)
       Column(Modifier.weight(1f).padding(start = 14.dp, end = 10.dp)) {
@@ -667,7 +602,7 @@ private fun SavedCover(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, 
   val motion = MaterialTheme.motionScheme
   val messages = state.messagesOf(topic)
   val tiles = messages.filter { hasPicture(it) }.ifEmpty { messages.filter { XDriveItems.kindOf(it) in FILES } }.take(3)
-  SavedPressable(state, topic, RoundedCornerShape(20.dp), modifier) {
+  SavedPressable(state, topic, RoundedCornerShape(20.dp), MaterialTheme.shapes.extraLarge, modifier) {
     Column(Modifier.fillMaxWidth()) {
       AnimatedContent(
         targetState = tiles, modifier = Modifier.fillMaxWidth().height(COVER_HEIGHT),

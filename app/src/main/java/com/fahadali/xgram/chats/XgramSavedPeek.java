@@ -16,8 +16,6 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import com.fahadali.xgram.appearance.XgramM3Preview;
-
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.BaseActivity;
 import org.thunderdog.challegram.R;
@@ -25,7 +23,6 @@ import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
-import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.unsorted.Settings;
@@ -72,15 +69,14 @@ public final class XgramSavedPeek {
 
   /**
    * Opens it over {@code page}, out of {@code source}, or out of {@code row} where that is no view
-   * of its own. {@code subtitle}: under the chat's name. {@code onOpened}: it is there, or won't come after all.
+   * of its own. {@code subtitle}: under the chat's name.
    * {@code onAction} gets the id of the button that was picked. False: it can't open, the page shows its menu.
    */
-  public static boolean open (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, Runnable onOpened, RunnableInt onAction) {
+  public static boolean open (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
     if (!isOn()) {
       return false;
     }
     if (pending != null) {
-      onOpened.run();
       return true; // one at a time
     }
     final Tdlib tdlib = page.tdlib();
@@ -99,9 +95,6 @@ public final class XgramSavedPeek {
       pending = null;
       if (page.isDestroyed() || !source.isAttachedToWindow() || !show(page, source, row, (MessagesController) c, topic, subtitle, canMove, onAction)) {
         c.destroy();
-        onOpened.run();
-      } else {
-        UI.post(onOpened, XgramM3Preview.HOLD_RELEASE_MS); // the card is over the row by then
       }
     }, 600L);
     c.getValue();

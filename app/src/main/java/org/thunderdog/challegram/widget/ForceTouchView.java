@@ -983,6 +983,8 @@ public class ForceTouchView extends FrameLayoutFix implements
    * counts the difference of the two twice: a preview as tall as its room (a chat's) went that much higher, under the status
    * bar. Where this view ends up shorter than the height the preview was guessed for (MessagesController.getForcePreviewHeight,
    * some One UI builds) the card takes from the margins, first from the top one, down to 8dp under the status bar.
+   * XGram M3E: a card that grows out of a row opens where the row is, as a menu does: its header row stays on the line of the
+   * held chat and the card unfolds downwards. Without enough room below it moves up as far as it has to.
    */
   private void xgramPlaceCard () {
     final int height = contentWrap.getHeight();
@@ -992,7 +994,17 @@ public class ForceTouchView extends FrameLayoutFix implements
     final ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) contentWrap.getLayoutParams();
     final int free = getMeasuredHeight() - margins.topMargin - margins.bottomMargin - height;
     final int minTop = Math.min(margins.topMargin, Math.max(0, Screen.getStatusBarHeight() + Screen.dp(8f) - Views.getLocationInWindow(this)[1]));
-    final int top = free >= 0 ? margins.topMargin + free / 2 : Math.max(minTop, margins.topMargin + free);
+    int top = free >= 0 ? margins.topMargin + free / 2 : Math.max(minTop, margins.topMargin + free);
+    if (pendingCustomPopup == null && revealFactor <= 0f) {
+      xgramAnchorY = xgramReadRow() ? xgramRow.centerY() : Float.NaN;
+    }
+    if (!Float.isNaN(xgramAnchorY)) {
+      final int edge = Screen.dp(12f);
+      final int highest = Math.min(top, HeaderView.getTopOffset() + edge);
+      final int bar = buttonsList != null && buttonsList.getParent() == this ? com.fahadali.xgram.appearance.XgramM3Preview.barSpace() : 0;
+      final int lowest = Math.max(top, getMeasuredHeight() - xgramNavigationInset() - edge - bar - height);
+      top = Math.max(highest, Math.min(lowest, Math.round(xgramAnchorY - targetHeaderView.getTop() - targetHeaderView.getHeight() / 2f)));
+    }
     contentWrap.offsetTopAndBottom(top - contentWrap.getTop());
   }
 
@@ -1058,6 +1070,8 @@ public class ForceTouchView extends FrameLayoutFix implements
   /** Where the row is, in this view. */
   private final RectF xgramRow = new RectF();
   private long xgramRowChatId;
+  /** The middle of the row the card opened from, NaN for none. */
+  private float xgramAnchorY = Float.NaN;
   private boolean xgramGrows;
   /** The finger pulls the open card towards the full page. */
   private boolean xgramPulled;
@@ -1099,8 +1113,6 @@ public class ForceTouchView extends FrameLayoutFix implements
         xgramRow.inset(Screen.dp(4f), Screen.dp(2f)); // as its press and selection tiles
         xgramRowShift = Screen.dp(10f);
       }
-      final float given = (1f - source.xgramHeldScale()) / 2f;
-      xgramRow.inset(xgramRow.width() * given, xgramRow.height() * given);
     }
     final int[] own = Views.getLocationOnScreen(this);
     xgramRow.offset(-own[0], -own[1]);
@@ -1175,12 +1187,16 @@ public class ForceTouchView extends FrameLayoutFix implements
     // Past its size: the last bit of the spring, or the pull towards the full page
     final float over = Math.max(0f, factor - 1f) * (isMaximizing || xgramPulled ? 1f - xgramRevealFrom : (height - xgramRow.height()) / height);
 
+    // The spring goes past the end where the card grows to, the edge at the row stays
+    final float room = height - xgramRow.height();
+    final float pivotY = isMaximizing || xgramPulled || room <= 0f ? .5f : MathUtils.clamp((xgramRow.top - contentWrap.getTop()) / room);
+
     xgramShown = shown / scale;
     xgramCorner = MathUtils.fromTo(forceTouchContext.xgramRow != null ? xgramRowCorner : Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), cardRadius(), in) / scale;
     contentWrap.setScaleX(scale * (1f + over));
     contentWrap.setScaleY(scale * (1f + over));
     contentWrap.setTranslationX(left - contentWrap.getLeft() - width * over / 2f);
-    contentWrap.setTranslationY(top - contentWrap.getTop() - height * over / 2f);
+    contentWrap.setTranslationY(top - contentWrap.getTop() - height * over * pivotY);
     contentWrap.invalidateOutline();
     final View content = forceTouchContext.contentView;
     content.setTranslationY(in < 1f ? xgramShown - height : 0f);
@@ -1219,7 +1235,7 @@ public class ForceTouchView extends FrameLayoutFix implements
       final float bar = MathUtils.clamp((factor - .3f) / .5f);
       final float barAlpha = MathUtils.clamp((from - .3f) / .5f) * stays;
       final float barScale = (.7f + .3f * bar) * (1f + over);
-      final float barY = top + shown + height * over / 2f - contentWrap.getBottom();
+      final float barY = top + shown + height * over * (1f - pivotY) - contentWrap.getBottom();
       buttonsList.setScaleX(barScale);
       buttonsList.setScaleY(barScale);
       buttonsList.setTranslationY(barY);
@@ -1242,7 +1258,7 @@ public class ForceTouchView extends FrameLayoutFix implements
       button.setScaleX(0f);
       button.setScaleY(0f);
       button.animate().scaleX(1f).scaleY(1f)
-        .setStartDelay((xgramGrows ? 240L : 160L) + step * i)
+        .setStartDelay(160L + step * i)
         .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(token))
         .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token)).start();
     }
@@ -1610,11 +1626,6 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && forceTouchContext.isMatchParent) {
       revealAnimator.setStartDelay(68l);
     }
-    if (xgramGrows) {
-      // XGram M3E: the held row becomes the card, slow enough to be seen
-      revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramM3Preview.growSpring(Device.NEED_REDUCE_BOUNCE));
-      revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramM3Preview.growDuration(Device.NEED_REDUCE_BOUNCE));
-    }
     xgramPopButtons();
     revealAnimator.animateTo(1f);
   }
@@ -1660,13 +1671,13 @@ public class ForceTouchView extends FrameLayoutFix implements
     } else {
       revealAnimator.setStartDelay(0);
       if (xgram) {
-        // XGram M3E: closes without an overshoot: back into the row, where that still is, on the slow standard spatial spring;
+        // XGram M3E: closes without an overshoot: back into the row, where that still is, on the standard spatial spring;
         // otherwise on the fast-settling effects spring (scale back towards the row and fade)
         if (revealFactor >= 1f && xgramGrows && (lastActionId != 0 || !xgramReadRow())) { // an action can move the row
           xgramSetGrows(false);
         }
         if (xgramGrows) {
-          com.fahadali.xgram.appearance.XgramAppMotion.use(revealAnimator, com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_SLOW, true);
+          com.fahadali.xgram.appearance.XgramAppMotion.use(revealAnimator, com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT, true);
         } else {
           final int token = com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT;
           revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.springClamped(token));
