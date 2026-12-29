@@ -774,6 +774,55 @@ public final class XgramForums {
     return info.isClosed && !info.isOutgoing && !canManageTopics(tdlib, chat.id);
   }
 
+  private static final long POPULAR_ICONS_FOR_MS = 5 * 60 * 1000L;
+
+  private static final class PopularIcons {
+    final TdApi.Sticker[] stickers;
+    final long at = android.os.SystemClock.uptimeMillis();
+
+    PopularIcons (TdApi.Sticker[] stickers) {
+      this.stickers = stickers;
+    }
+  }
+
+  private static final java.util.Map<String, PopularIcons> popularIcons = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /**
+   * The custom emoji a group's topics use most as icons, the most used first (at most {@code limit}). None for a chat
+   * with a bot, a group whose topics have none, and while the server asks to wait with topic requests. Called back on
+   * the UI thread; asked again only after a few minutes, as it is a topic request like any other.
+   */
+  public static void popularIcons (Tdlib tdlib, long chatId, int limit, RunnableData<TdApi.Sticker[]> after) {
+    final String key = tdlib.id() + "_" + tdlib.myUserId() + "_" + chatId;
+    final PopularIcons known = popularIcons.get(key);
+    if (known != null && android.os.SystemClock.uptimeMillis() - known.at < POPULAR_ICONS_FOR_MS) {
+      after.runWithData(firstIcons(known.stickers, limit));
+      return;
+    }
+    if (tdlib.xgramIsBotForum(chatId) || XgramTopicFlood.waitMs(tdlib) > 0) {
+      after.runWithData(new TdApi.Sticker[0]);
+      return;
+    }
+    tdlib.send(new TdApi.GetForumTopicPopularIcons(chatId), (stickers, error) -> {
+      if (stickers != null) {
+        popularIcons.put(key, new PopularIcons(stickers.stickers));
+      } else {
+        XgramTopicFlood.onError(tdlib, error, 0);
+      }
+      tdlib.ui().post(() -> after.runWithData(stickers != null ? firstIcons(stickers.stickers, limit) : new TdApi.Sticker[0]));
+    });
+  }
+
+  private static TdApi.Sticker[] firstIcons (TdApi.Sticker[] stickers, int limit) {
+    final java.util.ArrayList<TdApi.Sticker> result = new java.util.ArrayList<>(Math.min(limit, stickers.length));
+    for (TdApi.Sticker sticker : stickers) {
+      if (result.size() < limit && sticker.fullType instanceof TdApi.StickerFullTypeCustomEmoji) {
+        result.add(sticker);
+      }
+    }
+    return result.toArray(new TdApi.Sticker[0]);
+  }
+
   /** Admins always can; other members need the group's "Create topics" permission. */
   public static boolean canCreateTopics (Tdlib tdlib, TdApi.Chat chat) {
     if (tdlib.xgramIsBotForum(chat.id)) {

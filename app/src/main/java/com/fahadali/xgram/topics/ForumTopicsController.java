@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramListStateView;
 import com.fahadali.xgram.appearance.XgramM3Bars;
+import com.fahadali.xgram.appearance.XgramTopicFilterChips;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
@@ -378,7 +379,8 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     }
     searchQuery = trimmed;
     cancelPendingSearch();
-    if (trimmed.isEmpty()) {
+    if (trimmed.isEmpty() && !hasTopicFilter()) {
+      searchingTopics = false;
       setSearchResults(null);
       if (messageSearch != null) {
         messageSearch.setQuery(""); // with a "From" filter on: everything that person wrote
@@ -396,8 +398,8 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     cancelPendingSearch();
     Runnable search = () -> {
       pendingSearch = null;
-      searchTopics(query);
-      if (query.equals(searchQuery) && inSearchMode()) {
+      searchTopics(query, null);
+      if (query.equals(searchQuery) && inSearchMode() && !hasTopicFilter()) {
         ensureMessageSearch().setQuery(query);
       }
     };
@@ -412,17 +414,31 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     }
   }
 
-  private void searchTopics (String query) {
-    if (isDestroyed() || !query.equals(searchQuery) || !inSearchMode()) {
+  /** @param after the page before this one: with a filter on, its end asks for more (null: the first page). */
+  private void searchTopics (String query, @androidx.annotation.Nullable TdApi.ForumTopics after) {
+    if (isDestroyed() || !query.equals(searchQuery) || !inSearchMode() || (query.isEmpty() && !hasTopicFilter())) {
       return;
     }
     long floodWait = XgramTopicFlood.waitMs(tdlib);
     if (floodWait > 0) {
-      scheduleSearch(query, floodWait);
+      if (after == null) {
+        scheduleSearch(query, floodWait);
+      }
       return;
     }
-    tdlib.send(new TdApi.GetForumTopics(chat.id, query, 0, false, false, 0, 0, 0, 100), (topics, error) -> runOnUiThreadOptional(() -> {
-      if (!query.equals(searchQuery) || !inSearchMode()) {
+    final int state = filterState;
+    final long iconId = filterIconId;
+    if (after != null) {
+      moreFiltered = null;
+      setSearchingTopics(true);
+    }
+    tdlib.send(new TdApi.GetForumTopics(chat.id, query, iconId, state == XgramTopicFilterChips.STATE_CLOSED, state == XgramTopicFilterChips.STATE_OPEN,
+      after != null ? after.nextOffsetDate : 0, after != null ? after.nextOffsetMessageId : 0, after != null ? after.nextOffsetForumTopicId : 0, 100), (topics, error) -> runOnUiThreadOptional(() -> {
+      if (!query.equals(searchQuery) || state != filterState || iconId != filterIconId || !inSearchMode()) {
+        return;
+      }
+      if (after != null) {
+        addFilteredTopics(topics, error);
         return;
       }
       if (topics == null) {
@@ -439,19 +455,172 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
           results.add(XgramForums.normalizeUnread(tdlib, topic));
         }
       }
+      searchingTopics = false;
+      moreFiltered = hasTopicFilter() && hasMore(topics) ? topics : null;
       setSearchResults(results);
     }));
+  }
+
+  // Filters of the topic search, as Telegram's: only open or only closed topics, and only those with one of the icons
+  // this group uses most. A row of chips under the search field; they work with or without a text. They look at topics
+  // alone, so messages and members step aside while one is on.
+
+  private @androidx.annotation.Nullable XgramTopicFilterChips filterChips;
+  /** The chips are there: from the start of the search until it has closed. */
+  private boolean filtersShown;
+  private int filterState = XgramTopicFilterChips.STATE_ALL;
+  private long filterIconId;
+  /** A filter was chosen (or the end of its list reached) and its topics are on their way. */
+  private boolean searchingTopics;
+  /** The last page of a filter's topics, when there are more. */
+  private @androidx.annotation.Nullable TdApi.ForumTopics moreFiltered;
+  private static final int FILTER_ICONS = 12;
+  private static final long FILTER_DELAY_MS = 150;
+
+  private boolean hasTopicFilter () {
+    return filterState != XgramTopicFilterChips.STATE_ALL || filterIconId != 0;
+  }
+
+  private static boolean hasMore (@androidx.annotation.Nullable TdApi.ForumTopics topics) {
+    return topics != null && topics.topics.length > 0 && (topics.nextOffsetDate != 0 || topics.nextOffsetMessageId != 0 || topics.nextOffsetForumTopicId != 0);
+  }
+
+  private void showFilterChips () {
+    final CustomRecyclerView recyclerView = getRecyclerView();
+    if (recyclerView == null || !(recyclerView.getParent() instanceof ViewGroup) || tdlib.xgramIsBotForum(chat.id)) {
+      return; // Telegram filters the topics of groups only
+    }
+    if (filterChips == null) {
+      filterChips = new XgramTopicFilterChips(recyclerView.getContext(), tdlib, this::onTopicFilterChanged);
+      filterChips.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, XgramTopicFilterChips.height(), Gravity.TOP));
+      org.thunderdog.challegram.support.ViewSupport.setThemedBackground(filterChips, XgramExpressive.isEnabled() ? ColorId.headerBackground : ColorId.filling, this);
+      addThemeInvalidateListener(filterChips);
+      ((ViewGroup) recyclerView.getParent()).addView(filterChips);
+      XgramForums.popularIcons(tdlib, chat.id, FILTER_ICONS, stickers -> {
+        if (!isDestroyed() && filterChips != null) {
+          filterChips.setIcons(stickers);
+        }
+      });
+    }
+    filterChips.setVisibility(View.VISIBLE);
+    filtersShown = true;
+    updateTopBars();
+    applyFiltersFactor(getSearchTransformFactor());
+  }
+
+  private void hideFilterChips () {
+    if (filtersShown) {
+      filtersShown = false;
+      filterChips.setVisibility(View.GONE);
+      getRecyclerView().setTranslationY(0f);
+      updateTopBars();
+    }
+  }
+
+  /** The list makes room for the chips with the search's own fade: at 0 it is where it was without them. */
+  private void applyFiltersFactor (float factor) {
+    if (filtersShown) {
+      final float clamped = Math.max(0f, Math.min(1f, factor));
+      filterChips.setAlpha(clamped);
+      final CustomRecyclerView recyclerView = getRecyclerView();
+      recyclerView.setTranslationY(-XgramTopicFilterChips.height() * (1f - clamped));
+      if (recyclerView.getParent() instanceof View) {
+        ((View) recyclerView.getParent()).invalidate(); // it draws the list's rounded corners where the list is
+      }
+    }
+  }
+
+  @Override
+  protected void applySearchTransformFactor (float factor, boolean isOpening) {
+    super.applySearchTransformFactor(factor, isOpening);
+    applyFiltersFactor(factor);
+  }
+
+  /** The list starts under the join requests and the filters, whichever show. */
+  private void updateTopBars () {
+    final int requests = requestsWrap != null && requestsWrap.getVisibility() == View.VISIBLE ? requestsBarHeight() : 0;
+    org.thunderdog.challegram.tool.Views.setTopMargin(getRecyclerView(), requests + (filtersShown ? XgramTopicFilterChips.height() : 0));
+    org.thunderdog.challegram.tool.Views.setTopMargin(filterChips, requests);
+  }
+
+  private void onTopicFilterChanged (int state, long iconCustomEmojiId) {
+    if (!inSearchMode()) {
+      return;
+    }
+    filterState = state;
+    filterIconId = iconCustomEmojiId;
+    moreFiltered = null;
+    cancelPendingSearch();
+    searchingTopics = hasTopicFilter() || !searchQuery.isEmpty();
+    if (messageSearch != null) {
+      messageSearch.clear();
+    }
+    if (!searchingTopics) {
+      setSearchResults(null);
+    } else {
+      rebuildSearchItems();
+      scheduleSearch(searchQuery, FILTER_DELAY_MS);
+    }
+    CustomRecyclerView recyclerView = getRecyclerView();
+    if (recyclerView != null) {
+      recyclerView.scrollToPosition(0);
+    }
+  }
+
+  private void clearTopicFilter () {
+    filterState = XgramTopicFilterChips.STATE_ALL;
+    filterIconId = 0;
+    moreFiltered = null;
+    searchingTopics = false;
+    if (filterChips != null) {
+      filterChips.clear();
+    }
+  }
+
+  private void setSearchingTopics (boolean searching) {
+    if (searchingTopics != searching) {
+      searchingTopics = searching;
+      rebuildSearchItems();
+    }
+  }
+
+  private void addFilteredTopics (@androidx.annotation.Nullable TdApi.ForumTopics topics, @androidx.annotation.Nullable TdApi.Error error) {
+    if (topics == null) {
+      XgramTopicFlood.onError(tdlib, error, 0); // what is there stays
+      setSearchingTopics(false);
+      return;
+    }
+    final List<TdApi.ForumTopic> results = new ArrayList<>();
+    final java.util.Set<Integer> known = new java.util.HashSet<>();
+    if (searchResults != null) {
+      for (TdApi.ForumTopic topic : searchResults) {
+        results.add(topic);
+        known.add(topic.info.forumTopicId);
+      }
+    }
+    boolean added = false;
+    for (TdApi.ForumTopic topic : topics.topics) {
+      if (known.add(topic.info.forumTopicId)) {
+        results.add(XgramForums.normalizeUnread(tdlib, topic));
+        added = true;
+      }
+    }
+    searchingTopics = false;
+    moreFiltered = added && hasMore(topics) ? topics : null;
+    setSearchResults(results);
   }
 
   @Override
   protected void onEnterSearchMode () {
     super.onEnterSearchMode();
     updateNewTopicButton(true);
+    showFilterChips();
   }
 
   @Override
   protected void onAfterLeaveSearchMode () {
     super.onAfterLeaveSearchMode();
+    hideFilterChips();
     newTopicScrolledAway = false; // it was the results that scrolled
     updateNewTopicButton(true);
   }
@@ -461,6 +630,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     super.onLeaveSearchMode();
     searchQuery = "";
     cancelPendingSearch();
+    clearTopicFilter();
     if (messageSearch != null) {
       messageSearch.clear();
     }
@@ -476,6 +646,13 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     }
     searchResults = results;
     rebuildSearchItems();
+    if (results != null && moreFiltered != null && getRecyclerView() != null) {
+      getRecyclerView().post(() -> {
+        if (!isDestroyed()) {
+          checkLoadMore(); // a page that doesn't fill the screen never scrolls
+        }
+      });
+    }
   }
 
   // XGram: search across the whole group: besides topics, its messages (from every topic, each opening in its topic)
@@ -829,7 +1006,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     }
     if ((requestsWrap.getVisibility() == View.VISIBLE) != show) {
       requestsWrap.setVisibility(show ? View.VISIBLE : View.GONE);
-      org.thunderdog.challegram.tool.Views.setTopMargin(getRecyclerView(), show ? requestsBarHeight() : 0);
+      updateTopBars();
     }
   }
 
@@ -1019,6 +1196,12 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     if (searchResults != null) {
       if (messageSearch != null && !messageSearch.isEndReached() && findLastVisiblePosition() >= adapter.getItemCount() - 5) {
         messageSearch.loadMore();
+      } else if (moreFiltered != null && !searchingTopics && findLastVisiblePosition() >= adapter.getItemCount() - 5) {
+        getRecyclerView().post(() -> {
+          if (moreFiltered != null && !searchingTopics) {
+            searchTopics(searchQuery, moreFiltered);
+          }
+        });
       }
       return;
     }
@@ -1486,6 +1669,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     if (headerCell != null) {
       headerCell.performDestroy();
     }
+    if (filterChips != null) {
+      filterChips.performDestroy();
+    }
   }
 
   // Adapter
@@ -1504,7 +1690,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   private class TopicsAdapter extends RecyclerView.Adapter<Holder> {
     private boolean showLoading () {
       if (searchResults != null) {
-        return messageSearch != null && messageSearch.isLoading();
+        return searchingTopics || (messageSearch != null && messageSearch.isLoading());
       }
       return list == null || !list.isLoaded() || !list.isEndReached();
     }

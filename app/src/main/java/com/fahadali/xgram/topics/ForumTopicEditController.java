@@ -106,7 +106,8 @@ import me.vkryl.core.lambda.Destroyable;
  * (title and grid) each in the same list. A pack's emoji are asked for (GetStickerSet, at most two at a time, the newest
  * on screen first) only when its section scrolls into view; until then its first stickers (the set's covers) show. A
  * strip of tabs (the default icons, recent, each pack's cover) sits under the name and stays pinned at the top once it
- * scrolls there; a tap jumps to that section. Telegram lets only Premium accounts use a custom emoji that is not a
+ * scrolls there; a tap jumps to that section. The icons the group's other topics use most come first, so topics that
+ * belong together get the same one easily. Telegram lets only Premium accounts use a custom emoji that is not a
  * default icon: without Premium the packs show with a lock and a tap explains why. A topic's own custom emoji shows
  * (selected) for every account, so it can be kept.
  *
@@ -162,7 +163,10 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
   /** Results: at most this many custom emoji (from each request and in all), and packs found by their title. */
   private static final int SEARCH_LIMIT = 100, MAX_FOUND = 200, MAX_FOUND_PACKS = 30;
 
-  private static final int SECTION_DEFAULT = 0, SECTION_RECENT = 1, SECTION_PACK = 2, SECTION_FOUND = 3;
+  private static final int SECTION_DEFAULT = 0, SECTION_RECENT = 1, SECTION_PACK = 2, SECTION_FOUND = 3, SECTION_POPULAR = 4;
+  /** The icons used most in the group: about two rows, waited for a moment so that they go in first. */
+  private static final int MAX_POPULAR = 14;
+  private static final long POPULAR_WAIT = 700L;
   private static final int LOAD_NONE = 0, LOAD_QUEUED = 1, LOAD_LOADING = 2, LOAD_DONE = 3;
   private static final int TAB_GLYPH = 0, TAB_COVER = 1;
   /** Tab payload: only its selection changed (animated). */
@@ -226,7 +230,7 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
   // (the list grows once, nothing drawn moves); the recent custom emoji may need the server, so they follow on their
   // own, below the default icons.
 
-  /** Answers the first insert still waits for (the default icons, the installed packs). */
+  /** Answers the first insert still waits for (the default icons, the installed packs, the group's most used icons). */
   private int pendingFirst;
   private boolean firstLoaded;
   /** GetCustomEmojiStickers (the topic's own emoji, the recent ones) has not answered yet. */
@@ -236,6 +240,10 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
   @Nullable private TdApi.StickerSetInfo[] loadedPacks;
   /** The recent emoji when they answer before the first insert (they go in with it). */
   @Nullable private TdApi.Sticker[] loadedRecents;
+  /** The first insert waits for the icons used most in the group (not longer than POPULAR_WAIT). */
+  private boolean waitsForPopular;
+  /** Those icons when they answer before the first insert. */
+  @Nullable private Section loadedPopular;
   /** The strip's slot is in the list (once the icons are known: it holds the search). */
   private boolean withStrip;
   /** The strip shows its tabs (outside a search): more than the default icons, or the recent ones on their way. */
@@ -616,11 +624,20 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
 
   // Loading
 
-  /** Asks for the default icons, the installed packs and the recent custom emoji at once (see onFirstLoaded). */
+  /** Asks for the group's most used icons, the default ones, the installed packs and the recent custom emoji at once (see onFirstLoaded). */
   private void loadIcons () {
     final long[] extraIds = extraCustomEmojiIds();
     recentsPending = extraIds.length > 0;
-    pendingFirst = 2;
+    pendingFirst = 3;
+    waitsForPopular = true;
+    XgramForums.popularIcons(tdlib, getArgumentsStrict().chat.id, MAX_POPULAR, stickers -> {
+      if (!isDestroyed()) {
+        onPopularLoaded(stickers);
+      }
+    });
+    if (waitsForPopular) {
+      runOnUiThreadOptional(this::stopWaitingForPopular, null, POPULAR_WAIT);
+    }
     tdlib.send(new TdApi.GetForumTopicDefaultIcons(), (stickers, error) -> runOnUiThreadOptional(() -> {
       if (stickers != null) {
         ArrayList<TGStickerObj> items = new ArrayList<>(stickers.stickers.length);
@@ -742,6 +759,10 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
     section.owner = sections;
     section.cellCount = 1 + defaultItems.length; // "no icon", then the default icons
     section.loadState = LOAD_DONE;
+    if (loadedPopular != null) {
+      sections.add(loadedPopular); // the first thing to see
+      loadedPopular = null;
+    }
     sections.add(section);
     if (recents != null) {
       Section recent = newRecentSection(recents); // they answered first
@@ -775,6 +796,33 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
     postSyncStrip();
   }
 
+  private void stopWaitingForPopular () {
+    if (waitsForPopular) {
+      waitsForPopular = false;
+      onFirstLoaded();
+    }
+  }
+
+  private void onPopularLoaded (TdApi.Sticker[] stickers) {
+    Section popular = null;
+    if (stickers.length > 0) {
+      popular = new Section(SECTION_POPULAR, null, null);
+      popular.owner = sections;
+      popular.items = new TGStickerObj[stickers.length];
+      for (int i = 0; i < stickers.length; i++) {
+        popular.items[i] = newGridSticker(stickers[i]);
+      }
+      popular.cellCount = stickers.length;
+      popular.loadState = LOAD_DONE;
+    }
+    if (!firstLoaded) {
+      loadedPopular = popular;
+      stopWaitingForPopular();
+    } else if (popular != null && withTabs) {
+      insertAfterDefault(popular); // a slow answer: below the rows on screen, with a tab of its own
+    }
+  }
+
   /** The topic's own emoji and the recent ones (in that order, unknown ones left out). */
   private void onRecentsLoaded (TdApi.Sticker[] stickers) {
     recentsPending = false;
@@ -796,25 +844,33 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
       }
       return;
     }
-    // Right after the default icons: below the rows on screen, which stay where they are. While a search shows, the
-    // sections change quietly and are laid out again when it is cleared.
-    sections.add(1, recent);
+    insertAfterDefault(recent);
+  }
+
+  /**
+   * Right after the default icons: below the rows on screen, which stay where they are. While a search shows, the
+   * sections change quietly and are laid out again when it is cleared.
+   */
+  private void insertAfterDefault (Section section) {
+    final boolean hadTabs = withTabs;
+    final int index = sections.indexOf(defaultSection) + 1;
+    sections.add(index, section);
     withTabs = true;
-    if (isShown(recent)) {
+    if (isShown(section)) {
       layoutSections();
-      adapter.notifyItemRangeInserted(recent.titlePosition, 1 + recent.cellCount);
+      adapter.notifyItemRangeInserted(section.titlePosition, 1 + section.cellCount);
     }
     applyStripHeight();
     // The packs' tabs move one along, the selected one with them
-    if (selectedTab >= 1) {
+    if (selectedTab >= index) {
       selectedTab++;
     }
-    if (pinnedTab >= 1) {
+    if (pinnedTab >= index) {
       pinnedTab++;
     }
     if (tabsAdapter != null) {
       if (hadTabs) {
-        tabsAdapter.notifyItemInserted(1);
+        tabsAdapter.notifyItemInserted(index);
       } else {
         tabsAdapter.notifyDataSetChanged();
       }
@@ -2599,7 +2655,10 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
         GlyphTab view = (GlyphTab) holder.itemView;
         @DrawableRes final int icon;
         @StringRes final int label;
-        if (section.kind != SECTION_RECENT) {
+        if (section.kind == SECTION_POPULAR) {
+          icon = R.drawable.baseline_whatshot_24;
+          label = R.string.XgramTopicIconsPopular;
+        } else if (section.kind != SECTION_RECENT) {
           icon = R.drawable.baseline_forum_24;
           label = R.string.XgramTopicIcon;
         } else if (section.currentOnly) {
@@ -3110,6 +3169,10 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
           title.setText(Lang.getString(section.currentOnly ? R.string.XgramTopicIconCurrent : R.string.XgramTopicIconsRecent));
           title.setLocked(false);
           break;
+        case SECTION_POPULAR:
+          title.setText(Lang.getString(R.string.XgramTopicIconsPopular));
+          title.setLocked(false);
+          break;
         case SECTION_FOUND:
           title.setText(Lang.getString(section.titleRes));
           title.setLocked(!premium && section.lockTitle);
@@ -3154,7 +3217,7 @@ public final class ForumTopicEditController extends RecyclerViewController<Forum
       view.setSelectedIcon(emojiId != 0 && emojiId == customEmojiId);
       // Without Premium a pack's or a found custom emoji can't be picked (a tap explains why), unless it is the topic's
       // own or a default icon
-      view.setLocked(!premium && (section.kind == SECTION_PACK || section.kind == SECTION_FOUND) && emojiId != 0 && emojiId != initialCustomEmojiId && findIcon(emojiId) == null);
+      view.setLocked(!premium && (section.kind == SECTION_PACK || section.kind == SECTION_FOUND || section.kind == SECTION_POPULAR) && emojiId != 0 && emojiId != initialCustomEmojiId && findIcon(emojiId) == null);
     }
   }
 }

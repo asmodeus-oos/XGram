@@ -5,6 +5,14 @@
 
   <!-- Section title and tab label of the recently used custom emoji -->
   <string name="XgramTopicIconsRecent">Recently used</string>
+  <!-- Section title and tab label of the icons a group's topics use most, first in the picker -->
+  <string name="XgramTopicIconsPopular">Popular in this group</string>
+  <!-- Chips in a group's topic search: only topics that are open, only topics that are closed -->
+  <string name="XgramTopicFilterOpen">Open</string>
+  <string name="XgramTopicFilterClosed">Closed</string>
+  <!-- Know XGram -->
+  <string name="XgramTopicFind">Find topics by icon</string>
+  <string name="XgramTopicFindText">In a group\'s topic search, tap Open, Closed or an icon its topics use. New topics offer those icons first</string>
   <!-- Section title and tab label of a topic's own custom emoji, for an account without Telegram Premium -->
   <string name="XgramTopicIconCurrent">Current icon</string>
   <!-- Tooltip when an account without Telegram Premium taps a custom emoji from a pack -->
