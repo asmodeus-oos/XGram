@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Lời bài hát lấy từ tệp nhạc nếu có, nếu k
 XgramPlayerLyricsSub	Nút Lời bài hát trong trình phát hiện lời chạy khớp với bài hát
 XgramPollAddOption	Thêm lựa chọn
 XgramPollOptionHint	Lựa chọn
+XgramPollVotes	Lượt bình chọn mới trong thăm dò của bạn
+XgramPollVotesText	Biểu tượng thăm dò trên một chat hoặc chủ đề cho biết có người đã bình chọn trong thăm dò của bạn. Trong chat, một nút sẽ đưa bạn đến đó. Giữ nút để đánh dấu tất cả là đã xem
 XgramPopupNoViewers	Chưa có ai
 XgramPopupReadPending	Đã đọc
 XgramPopupViewers	Người đã xem
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Lưu vào Tin nhắn đã lưu
 XgramSaveToXDrive	Lưu vào XDrive
 XgramSavedByChat	Đã lưu theo chat
 XgramSavedByChatEmpty	Chưa lưu gì cả.
+XgramSavedDeleteConfirm	Xóa mọi thứ trong “%1$s”? Nội dung sẽ biến mất khỏi Tin nhắn đã lưu trên mọi thiết bị của bạn.
+XgramSavedDeleteDrive	Các tệp ở đó cũng biến mất khỏi XDrive.
+XgramSavedOther	Chat khác
+XgramSavedPin	Ghim chat đã lưu
+XgramSavedPinLimit	Bạn có thể ghim tối đa %1$s chat ở đây. Hãy bỏ ghim một chat trước.
+XgramSavedPinText	Trong Đã lưu theo chat, giữ một chat để ghim, chuyển lên hoặc xuống, hoặc xóa những gì bạn đã lưu từ đó
+XgramSavedPinned	Đã ghim
 XgramSavedTagName	Tên thẻ
 XgramSavedTagNameHint	Đặt tên cho thẻ này
 XgramSavedToSaved	Đã lưu vào Tin nhắn đã lưu
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Từ chối đề nghị sẽ trả lại %1$s TON cho ngườ
 XgramTonOfferTitle	Đề nghị mua %1$s
 XgramTonOfferUntil	Có hiệu lực đến %1$s
 XgramTopicClosed	Chủ đề đã đóng
+XgramTopicFilterClosed	Đã đóng
+XgramTopicFilterOpen	Đang mở
+XgramTopicFind	Tìm chủ đề theo biểu tượng
+XgramTopicFindText	Khi tìm chủ đề trong nhóm, chạm vào Đang mở, Đã đóng hoặc một biểu tượng mà các chủ đề dùng. Chủ đề mới sẽ gợi ý những biểu tượng đó trước
 XgramTopicGroup	Nhóm
 XgramTopicIcon	Biểu tượng chủ đề
 XgramTopicIconCreateHint	Chọn biểu tượng chủ đề. Chạm vào biểu tượng ở trên để đổi màu.
 XgramTopicIconCurrent	Biểu tượng hiện tại
+XgramTopicIconsPopular	Phổ biến trong nhóm này
 XgramTopicIconsPremium	Cần Telegram Premium để dùng emoji tùy chỉnh làm biểu tượng chủ đề
 XgramTopicIconsRecent	Đã dùng gần đây
 XgramTopicInChat	trong %1$s

@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	متن آهنگ اگر در خود فایل باشد از 
 XgramPlayerLyricsSub	دکمهٔ «متن آهنگ» در پخش‌کننده، واژه‌ها را هم‌زمان با آهنگ نشان می‌دهد
 XgramPollAddOption	افزودن گزینه
 XgramPollOptionHint	گزینه
+XgramPollVotes	رأی‌های جدید در نظرسنجی‌های شما
+XgramPollVotesText	نماد نظرسنجی روی گفتگو یا موضوع نشان می‌دهد کسی در نظرسنجی شما رأی داده است. در گفتگو، دکمه‌ای شما را به آن می‌برد. برای دیده‌شده کردن همه، آن را نگه دارید
 XgramPopupNoViewers	هنوز هیچ‌کس
 XgramPopupReadPending	خوانده‌شده
 XgramPopupViewers	دیده‌شده توسط
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	ذخیره در پیام‌های ذخیره‌شده
 XgramSaveToXDrive	ذخیره در XDrive
 XgramSavedByChat	ذخیره‌شده به تفکیک گفتگو
 XgramSavedByChatEmpty	هنوز چیزی ذخیره نشده است.
+XgramSavedDeleteConfirm	همه چیز در «%1$s» حذف شود؟ از پیام‌های ذخیره‌شده در همه دستگاه‌های شما پاک می‌شود.
+XgramSavedDeleteDrive	فایل‌های آن از XDrive هم پاک می‌شوند.
+XgramSavedOther	گفتگوهای دیگر
+XgramSavedPin	سنجاق کردن گفتگوهای ذخیره‌شده
+XgramSavedPinLimit	اینجا حداکثر %1$s گفتگو را می‌توانید سنجاق کنید. اول سنجاق یکی را بردارید.
+XgramSavedPinText	در «ذخیره‌شده به تفکیک گفتگو»، گفتگو را نگه دارید تا آن را سنجاق کنید، بالا یا پایین ببرید یا آنچه از آن ذخیره کرده‌اید را حذف کنید
+XgramSavedPinned	سنجاق‌شده
 XgramSavedTagName	نام برچسب
 XgramSavedTagNameHint	نامی برای این برچسب بگذارید
 XgramSavedToSaved	در پیام‌های ذخیره‌شده ذخیره شد
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	با رد کردن پیشنهاد، %1$s TON به خریدار
 XgramTonOfferTitle	پیشنهاد برای %1$s
 XgramTonOfferUntil	تا %1$s باز است
 XgramTopicClosed	موضوع بسته است
+XgramTopicFilterClosed	بسته
+XgramTopicFilterOpen	باز
+XgramTopicFind	یافتن موضوع با نماد
+XgramTopicFindText	در جستجوی موضوع‌های گروه، روی «باز»، «بسته» یا نمادی که موضوع‌ها دارند بزنید. هنگام ساخت موضوع جدید هم این نمادها اول می‌آیند
 XgramTopicGroup	گروه
 XgramTopicIcon	آیکون موضوع
 XgramTopicIconCreateHint	آیکون موضوع را انتخاب کنید. برای تغییر رنگش روی آیکون بالا ضربه بزنید.
 XgramTopicIconCurrent	آیکون فعلی
+XgramTopicIconsPopular	پرکاربرد در این گروه
 XgramTopicIconsPremium	آیکون موضوع با ایموجی سفارشی به Telegram Premium نیاز دارد
 XgramTopicIconsRecent	اخیراً استفاده‌شده
 XgramTopicInChat	در %1$s

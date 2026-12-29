@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Текст се узима из фајла песме ак
 XgramPlayerLyricsSub	Дугме Текст песме у плејеру приказује речи у ритму песме
 XgramPollAddOption	Додај опцију
 XgramPollOptionHint	Опција
+XgramPollVotes	Нови гласови у твојим анкетама
+XgramPollVotesText	Икона анкете на ћаскању или теми показује да је неко гласао у твојој анкети. У ћаскању те дугме води до ње. Задржи га да све означиш као виђено
 XgramPopupNoViewers	Још нико
 XgramPopupReadPending	Прочитано
 XgramPopupViewers	Погледали
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Сачувај у Сачуване поруке
 XgramSaveToXDrive	Сачувај у XDrive
 XgramSavedByChat	Сачувано по ћаскању
 XgramSavedByChatEmpty	Још ништа није сачувано.
+XgramSavedDeleteConfirm	Избрисати све у „%1$s“? Нестаће из сачуваних порука на свим твојим уређајима.
+XgramSavedDeleteDrive	Датотеке одатле нестају и из XDrive-а.
+XgramSavedOther	Остала ћаскања
+XgramSavedPin	Закачи сачувана ћаскања
+XgramSavedPinLimit	Овде можеш да закачиш највише %1$s ћаскања. Прво откачи једно.
+XgramSavedPinText	У „Сачувано по ћаскању“ задржи ћаскање да га закачиш, помериш нагоре или надоле или избришеш оно што је из њега сачувано
+XgramSavedPinned	Закачено
 XgramSavedTagName	Назив ознаке
 XgramSavedTagNameHint	Дајте назив овој ознаци
 XgramSavedToSaved	Сачувано у Сачуване поруке
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Ако одбијете понуду, %1$s TON се враћа
 XgramTonOfferTitle	Понуда за %1$s
 XgramTonOfferUntil	Важи до %1$s
 XgramTopicClosed	Тема је затворена
+XgramTopicFilterClosed	Затворене
+XgramTopicFilterOpen	Отворене
+XgramTopicFind	Пронађи теме по икони
+XgramTopicFindText	У претрази тема групе додирни Отворене, Затворене или икону коју њене теме користе. Нове теме прво нуде те иконе
 XgramTopicGroup	Група
 XgramTopicIcon	Иконица теме
 XgramTopicIconCreateHint	Изаберите иконицу теме. Додирните иконицу изнад да јој промените боју.
 XgramTopicIconCurrent	Тренутна иконица
+XgramTopicIconsPopular	Популарно у овој групи
 XgramTopicIconsPremium	За посебне емоџије као иконице тема потребан је Telegram Premium
 XgramTopicIconsRecent	Недавно коришћене
 XgramTopicInChat	у ћаскању %1$s

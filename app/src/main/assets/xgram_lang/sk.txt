@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Text piesne sa berie zo súboru skladby, ak ho obsahuje, i
 XgramPlayerLyricsSub	Tlačidlo Text piesne v prehrávači zobrazí slová v rytme skladby
 XgramPollAddOption	Pridať možnosť
 XgramPollOptionHint	Možnosť
+XgramPollVotes	Nové hlasy vo vašich anketách
+XgramPollVotesText	Ikona ankety pri chate alebo téme ukazuje, že niekto hlasoval vo vašej ankete. V chate vás k nej dovedie tlačidlo. Podržaním označíte všetky ako zobrazené
 XgramPopupNoViewers	Zatiaľ nikto
 XgramPopupReadPending	Prečítané
 XgramPopupViewers	Videli
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Uložiť do Uložených správ
 XgramSaveToXDrive	Uložiť do XDrive
 XgramSavedByChat	Uložené podľa chatu
 XgramSavedByChatEmpty	Zatiaľ nič uložené.
+XgramSavedDeleteConfirm	Odstrániť všetko v „%1$s“? Zmizne to z uložených správ na všetkých vašich zariadeniach.
+XgramSavedDeleteDrive	Súbory odtiaľ zmiznú aj z XDrive.
+XgramSavedOther	Ostatné chaty
+XgramSavedPin	Pripínanie uložených chatov
+XgramSavedPinLimit	Tu môžete pripnúť najviac %1$s chatov. Najprv jeden odopnite.
+XgramSavedPinText	V časti Uložené podľa chatu podržte chat, aby ste ho pripli, posunuli vyššie či nižšie alebo odstránili, čo ste z neho uložili
+XgramSavedPinned	Pripnuté
 XgramSavedTagName	Názov štítka
 XgramSavedTagNameHint	Pomenujte tento štítok
 XgramSavedToSaved	Uložené do Uložených správ
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Ak ponuku zamietnete, %1$s TON sa vráti kupujúcemu. Ak ju ch
 XgramTonOfferTitle	Ponuka na %1$s
 XgramTonOfferUntil	Platí do %1$s
 XgramTopicClosed	Téma je zatvorená
+XgramTopicFilterClosed	Zatvorené
+XgramTopicFilterOpen	Otvorené
+XgramTopicFind	Hľadanie tém podľa ikony
+XgramTopicFindText	Vo vyhľadávaní tém skupiny ťuknite na Otvorené, Zatvorené alebo na ikonu, ktorú jej témy používajú. Nové témy ponúkajú tieto ikony ako prvé
 XgramTopicGroup	Skupina
 XgramTopicIcon	Ikona témy
 XgramTopicIconCreateHint	Vyberte ikonu témy. Klepnutím na ikonu vyššie zmeníte jej farbu.
 XgramTopicIconCurrent	Aktuálna ikona
+XgramTopicIconsPopular	Obľúbené v tejto skupine
 XgramTopicIconsPremium	Ikony tém z vlastných emoji vyžadujú Telegram Premium
 XgramTopicIconsRecent	Nedávno použité
 XgramTopicInChat	v chate %1$s

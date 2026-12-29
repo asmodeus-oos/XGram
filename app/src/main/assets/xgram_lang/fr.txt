@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Les paroles viennent du fichier de la chanson s'il en cont
 XgramPlayerLyricsSub	Un bouton Paroles dans le lecteur affiche les mots au rythme de la chanson
 XgramPollAddOption	Ajouter une option
 XgramPollOptionHint	Option
+XgramPollVotes	Nouveaux votes dans vos sondages
+XgramPollVotesText	Une icône de sondage sur un échange ou un sujet indique que quelqu'un a voté dans votre sondage. Dans l'échange, un bouton vous y mène. Maintenez-le pour tout marquer comme vu
 XgramPopupNoViewers	Personne pour l'instant
 XgramPopupReadPending	Lu
 XgramPopupViewers	Vu par
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Ajouter aux Messages enregistrés
 XgramSaveToXDrive	Enregistrer dans XDrive
 XgramSavedByChat	Enregistrés par échange
 XgramSavedByChatEmpty	Rien d'enregistré.
+XgramSavedDeleteConfirm	Supprimer tout le contenu de « %1$s » ? Il disparaîtra des messages enregistrés sur tous vos appareils.
+XgramSavedDeleteDrive	Les fichiers qui s'y trouvent disparaîtront aussi de XDrive.
+XgramSavedOther	Autres échanges
+XgramSavedPin	Épingler des échanges enregistrés
+XgramSavedPinLimit	Vous pouvez épingler jusqu'à %1$s échanges ici. Détachez-en un d'abord.
+XgramSavedPinText	Dans Enregistrés par échange, maintenez un échange pour l'épingler, le monter ou le descendre, ou supprimer ce que vous en avez enregistré
+XgramSavedPinned	Épinglés
 XgramSavedTagName	Nom de l'étiquette
 XgramSavedTagNameHint	Nommez cette étiquette
 XgramSavedToSaved	Ajouté aux Messages enregistrés
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Refuser l'offre rend les %1$s TON à l'acheteur. Pour l'accept
 XgramTonOfferTitle	Offre pour %1$s
 XgramTonOfferUntil	Valable jusqu'au %1$s
 XgramTopicClosed	Le sujet est fermé
+XgramTopicFilterClosed	Fermés
+XgramTopicFilterOpen	Ouverts
+XgramTopicFind	Trouver des sujets par icône
+XgramTopicFindText	Dans la recherche de sujets d'un groupe, touchez Ouverts, Fermés ou une icône utilisée par ses sujets. Les nouveaux sujets proposent d'abord ces icônes
 XgramTopicGroup	Groupe
 XgramTopicIcon	Icône du sujet
 XgramTopicIconCreateHint	Choisissez une icône pour le sujet. Appuyez sur l'icône ci-dessus pour changer sa couleur.
 XgramTopicIconCurrent	Icône actuelle
+XgramTopicIconsPopular	Populaires dans ce groupe
 XgramTopicIconsPremium	Les émojis personnalisés comme icônes de sujet nécessitent Telegram Premium
 XgramTopicIconsRecent	Utilisées récemment
 XgramTopicInChat	dans %1$s

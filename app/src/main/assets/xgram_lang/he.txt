@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	המילים מגיעות מקובץ השיר אם הן ק
 XgramPlayerLyricsSub	הכפתור "מילות השיר" בנגן מציג את המילים בקצב השיר
 XgramPollAddOption	הוספת אפשרות
 XgramPollOptionHint	אפשרות
+XgramPollVotes	הצבעות חדשות בסקרים שלך
+XgramPollVotesText	סמל סקר על צ'אט או נושא מראה שמישהו הצביע בסקר שלך. בצ'אט יש כפתור שמוביל אליו. לחיצה ארוכה מסמנת את כולם כנצפו
 XgramPopupNoViewers	אף אחד עדיין
 XgramPopupReadPending	נקראה
 XgramPopupViewers	מי ראה
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	שמירה בהודעות השמורות
 XgramSaveToXDrive	שמירה ב-XDrive
 XgramSavedByChat	שמורות לפי צ'אט
 XgramSavedByChatEmpty	עדיין לא נשמר כלום.
+XgramSavedDeleteConfirm	למחוק את כל מה שב„%1$s”? זה ייעלם מההודעות השמורות בכל המכשירים שלך.
+XgramSavedDeleteDrive	הקבצים משם ייעלמו גם מ־XDrive.
+XgramSavedOther	צ'אטים אחרים
+XgramSavedPin	הצמדת צ'אטים שמורים
+XgramSavedPinLimit	אפשר להצמיד כאן עד %1$s צ'אטים. צריך קודם לבטל הצמדה של אחד.
+XgramSavedPinText	ב„שמורות לפי צ'אט”, לחיצה ארוכה על צ'אט מאפשרת להצמיד אותו, להעביר אותו למעלה או למטה או למחוק את מה ששמרת ממנו
+XgramSavedPinned	מוצמדים
 XgramSavedTagName	שם התגית
 XgramSavedTagNameHint	שם לתגית הזאת
 XgramSavedToSaved	נשמר בהודעות השמורות
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	בדחיית ההצעה, %1$s TON חוזרים לקונה. כ�
 XgramTonOfferTitle	הצעה עבור %1$s
 XgramTonOfferUntil	פתוחה עד %1$s
 XgramTopicClosed	הנושא סגור
+XgramTopicFilterClosed	סגורים
+XgramTopicFilterOpen	פתוחים
+XgramTopicFind	חיפוש נושאים לפי סמל
+XgramTopicFindText	בחיפוש הנושאים של קבוצה, הקישו על „פתוחים”, „סגורים” או סמל שהנושאים משתמשים בו. בנושא חדש הסמלים האלה מוצעים ראשונים
 XgramTopicGroup	קבוצה
 XgramTopicIcon	סמל הנושא
 XgramTopicIconCreateHint	כאן בוחרים סמל לנושא. הקשה על הסמל שלמעלה משנה את הצבע שלו.
 XgramTopicIconCurrent	הסמל הנוכחי
+XgramTopicIconsPopular	פופולריים בקבוצה הזו
 XgramTopicIconsPremium	סמלי נושאים מאימוג'י מותאם אישית דורשים Telegram Premium
 XgramTopicIconsRecent	בשימוש לאחרונה
 XgramTopicInChat	בצ'אט %1$s

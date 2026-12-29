@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Songtexte kommen aus der Songdatei, wenn sie welche enthä
 XgramPlayerLyricsSub	Ein Songtext-Button im Player zeigt die Worte im Takt mit dem Song
 XgramPollAddOption	Option hinzufügen
 XgramPollOptionHint	Option
+XgramPollVotes	Neue Stimmen in deinen Umfragen
+XgramPollVotesText	Ein Umfragesymbol an einem Chat oder Thema zeigt, dass jemand in deiner Umfrage abgestimmt hat. Im Chat bringt dich eine Taste dorthin. Halte sie gedrückt, um alle als gesehen zu markieren
 XgramPopupNoViewers	Noch niemand
 XgramPopupReadPending	Gelesen
 XgramPopupViewers	Gesehen von
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	In „Gespeichertes“ speichern
 XgramSaveToXDrive	In XDrive speichern
 XgramSavedByChat	Gespeichertes nach Chat
 XgramSavedByChatEmpty	Noch nichts gespeichert.
+XgramSavedDeleteConfirm	Alles in „%1$s“ löschen? Es verschwindet auf all deinen Geräten aus „Gespeichertes“.
+XgramSavedDeleteDrive	Dateien daraus verschwinden auch aus XDrive.
+XgramSavedOther	Andere Chats
+XgramSavedPin	Gespeicherte Chats anheften
+XgramSavedPinLimit	Du kannst hier bis zu %1$s Chats anheften. Löse zuerst einen.
+XgramSavedPinText	Halte in „Gespeichertes nach Chat“ einen Chat gedrückt, um ihn anzuheften, nach oben oder unten zu verschieben oder das daraus Gespeicherte zu löschen
+XgramSavedPinned	Angeheftet
 XgramSavedTagName	Name des Tags
 XgramSavedTagNameHint	Gib diesem Tag einen Namen
 XgramSavedToSaved	In „Gespeichertes“ gespeichert
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Wenn du das Angebot ablehnst, gehen die %1$s TON an die bieten
 XgramTonOfferTitle	Angebot für %1$s
 XgramTonOfferUntil	Offen bis %1$s
 XgramTopicClosed	Das Thema ist geschlossen
+XgramTopicFilterClosed	Geschlossen
+XgramTopicFilterOpen	Offen
+XgramTopicFind	Themen nach Symbol finden
+XgramTopicFindText	Tippe in der Themensuche einer Gruppe auf Offen, Geschlossen oder ein Symbol, das ihre Themen nutzen. Neue Themen bieten diese Symbole zuerst an
 XgramTopicGroup	Gruppe
 XgramTopicIcon	Themensymbol
 XgramTopicIconCreateHint	Wähle ein Themensymbol. Tippe auf das Symbol oben, um seine Farbe zu ändern.
 XgramTopicIconCurrent	Aktuelles Symbol
+XgramTopicIconsPopular	Beliebt in dieser Gruppe
 XgramTopicIconsPremium	Individuelle Emojis als Themensymbole brauchen Telegram Premium
 XgramTopicIconsRecent	Zuletzt verwendet
 XgramTopicInChat	in %1$s

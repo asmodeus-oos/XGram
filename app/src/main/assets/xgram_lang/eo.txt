@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	La kantoteksto venas el la dosiero de la kanto, kiam ĝi h
 XgramPlayerLyricsSub	Butono “Kantoteksto” en la ludilo montras la vortojn samtempe kun la kanto
 XgramPollAddOption	Aldoni opcion
 XgramPollOptionHint	Opcio
+XgramPollVotes	Novaj voĉoj en viaj enketoj
+XgramPollVotesText	Enketa bildsimbolo ĉe babilejo aŭ temo montras, ke iu voĉdonis en via enketo. En la babilejo butono kondukas vin tien. Tenu ĝin por marki ĉiujn kiel viditajn
 XgramPopupNoViewers	Ankoraŭ neniu
 XgramPopupReadPending	Legita
 XgramPopupViewers	Vidis
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Konservi en Konservitaj mesaĝoj
 XgramSaveToXDrive	Konservi en XDrive
 XgramSavedByChat	Konservitaj laŭ babilejo
 XgramSavedByChatEmpty	Ankoraŭ nenio konservita.
+XgramSavedDeleteConfirm	Ĉu forigi ĉion en “%1$s”? Ĝi malaperos el la konservitaj mesaĝoj en ĉiuj viaj aparatoj.
+XgramSavedDeleteDrive	Dosieroj de tie malaperos ankaŭ el XDrive.
+XgramSavedOther	Aliaj babilejoj
+XgramSavedPin	Alpingli konservitajn babilejojn
+XgramSavedPinLimit	Vi povas alpingli ĝis %1$s babilejojn ĉi tie. Unue malalpinglu unu.
+XgramSavedPinText	En Konservitaj laŭ babilejo, tenu babilejon por alpingli ĝin, movi ĝin supren aŭ malsupren, aŭ forigi tion, kion vi konservis el ĝi
+XgramSavedPinned	Alpinglitaj
 XgramSavedTagName	Nomo de etikedo
 XgramSavedTagNameHint	Nomu ĉi tiun etikedon
 XgramSavedToSaved	Konservita en Konservitaj mesaĝoj
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Rifuzo de la oferto redonas la %1$s TON al la aĉetanto. Por a
 XgramTonOfferTitle	Oferto por %1$s
 XgramTonOfferUntil	Validas ĝis %1$s
 XgramTopicClosed	La temo estas fermita
+XgramTopicFilterClosed	Fermitaj
+XgramTopicFilterOpen	Malfermitaj
+XgramTopicFind	Trovi temojn laŭ bildsimbolo
+XgramTopicFindText	En la temserĉo de grupo, tuŝu Malfermitaj, Fermitaj aŭ bildsimbolon, kiun ĝiaj temoj uzas. Novaj temoj proponas tiujn bildsimbolojn unue
 XgramTopicGroup	Grupo
 XgramTopicIcon	Ikono de temo
 XgramTopicIconCreateHint	Elektu ikonon de temo. Tuŝu la ikonon supre por ŝanĝi ĝian koloron.
 XgramTopicIconCurrent	Nuna ikono
+XgramTopicIconsPopular	Popularaj en ĉi tiu grupo
 XgramTopicIconsPremium	Propraj emoĝioj kiel ikonoj de temoj bezonas Telegram Premium
 XgramTopicIconsRecent	Laste uzitaj
 XgramTopicInChat	en %1$s

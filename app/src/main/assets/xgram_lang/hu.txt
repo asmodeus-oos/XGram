@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	A dalszöveg a dal fájljából jön, ha van benne, külö
 XgramPlayerLyricsSub	A lejátszó Dalszöveg gombja a dallal együtt mutatja a szavakat
 XgramPollAddOption	Válasz hozzáadása
 XgramPollOptionHint	Válasz
+XgramPollVotes	Új szavazatok a szavazásaidban
+XgramPollVotesText	A szavazás ikonja egy csevegésen vagy témán azt mutatja, hogy valaki szavazott nálad. A csevegésben egy gomb odavisz. Tartsd nyomva, hogy mindet megtekintettnek jelöld
 XgramPopupNoViewers	Még senki
 XgramPopupReadPending	Elolvasva
 XgramPopupViewers	Látta
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Mentés a Mentett üzenetekbe
 XgramSaveToXDrive	Mentés az XDrive-ba
 XgramSavedByChat	Mentve, csevegésenként
 XgramSavedByChatEmpty	Még nincs mentett üzenet.
+XgramSavedDeleteConfirm	Törlöd a(z) „%1$s” teljes tartalmát? Minden eszközödön eltűnik a mentett üzenetek közül.
+XgramSavedDeleteDrive	Az ott lévő fájlok az XDrive-ból is eltűnnek.
+XgramSavedOther	Többi csevegés
+XgramSavedPin	Mentett csevegések kitűzése
+XgramSavedPinLimit	Itt legfeljebb %1$s csevegést tűzhetsz ki. Előbb szüntesd meg egy kitűzését.
+XgramSavedPinText	A Mentve, csevegésenként oldalon tarts nyomva egy csevegést, hogy kitűzd, feljebb vagy lejjebb vidd, vagy töröld, amit onnan mentettél
+XgramSavedPinned	Kitűzött
 XgramSavedTagName	Címke neve
 XgramSavedTagNameHint	Adj nevet a címkének
 XgramSavedToSaved	Mentve a Mentett üzenetekbe
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Ha elutasítod az ajánlatot, a vevő visszakapja a %1$s TON-t
 XgramTonOfferTitle	Ajánlat erre: %1$s
 XgramTonOfferUntil	Érvényes eddig: %1$s
 XgramTopicClosed	A téma le van zárva
+XgramTopicFilterClosed	Lezárt
+XgramTopicFilterOpen	Nyitott
+XgramTopicFind	Témák keresése ikon szerint
+XgramTopicFindText	Egy csoport témakeresőjében koppints a Nyitott, a Lezárt vagy egy ott használt ikonra. Új témánál ezek az ikonok jelennek meg elöl
 XgramTopicGroup	Csoport
 XgramTopicIcon	Téma ikonja
 XgramTopicIconCreateHint	Válassz ikont a témának. A színe módosításához koppints a fenti ikonra.
 XgramTopicIconCurrent	Jelenlegi ikon
+XgramTopicIconsPopular	Népszerű ebben a csoportban
 XgramTopicIconsPremium	Az egyéni emodzsis témaikonokhoz Telegram Premium kell
 XgramTopicIconsRecent	Legutóbb használt
 XgramTopicInChat	itt: %1$s

@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	La lletra surt del fitxer de la cançó quan la porta; si 
 XgramPlayerLyricsSub	Un botó Lletra al reproductor mostra les paraules al ritme de la cançó
 XgramPollAddOption	Afegeix una opció
 XgramPollOptionHint	Opció
+XgramPollVotes	Vots nous a les teves enquestes
+XgramPollVotesText	Una icona d'enquesta en un xat o tema mostra que algú ha votat a la teva enquesta. Al xat, un botó t'hi porta. Mantén-lo premut per marcar-les totes com a vistes
 XgramPopupNoViewers	Ningú encara
 XgramPopupReadPending	Llegit
 XgramPopupViewers	Vist per
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Desa a Missatges desats
 XgramSaveToXDrive	Desa a XDrive
 XgramSavedByChat	Desats per xat
 XgramSavedByChatEmpty	Encara no hi ha res desat.
+XgramSavedDeleteConfirm	Vols suprimir tot el que hi ha a «%1$s»? Desapareixerà dels missatges desats a tots els teus dispositius.
+XgramSavedDeleteDrive	Els fitxers d'allà també desapareixeran de l'XDrive.
+XgramSavedOther	Altres xats
+XgramSavedPin	Fixa els xats desats
+XgramSavedPinLimit	Aquí pots fixar fins a %1$s xats. Primer deixa de fixar-ne un.
+XgramSavedPinText	A Desats per xat, mantén premut un xat per fixar-lo, moure'l amunt o avall, o suprimir el que n'has desat
+XgramSavedPinned	Fixats
 XgramSavedTagName	Nom de l'etiqueta
 XgramSavedTagNameHint	Posa nom a aquesta etiqueta
 XgramSavedToSaved	S'ha desat a Missatges desats
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Si rebutges l'oferta, els %1$s TON es tornen al comprador. Per
 XgramTonOfferTitle	Oferta per %1$s
 XgramTonOfferUntil	Oberta fins a: %1$s
 XgramTopicClosed	El tema està tancat
+XgramTopicFilterClosed	Tancats
+XgramTopicFilterOpen	Oberts
+XgramTopicFind	Troba temes per icona
+XgramTopicFindText	A la cerca de temes d'un grup, toca Oberts, Tancats o una icona que facin servir els seus temes. Els temes nous ofereixen primer aquestes icones
 XgramTopicGroup	Grup
 XgramTopicIcon	Icona del tema
 XgramTopicIconCreateHint	Tria una icona per al tema. Toca la icona de dalt per canviar-ne el color.
 XgramTopicIconCurrent	Icona actual
+XgramTopicIconsPopular	Populars en aquest grup
 XgramTopicIconsPremium	Les icones de tema amb emojis personalitzats necessiten Telegram Premium
 XgramTopicIconsRecent	Fetes servir fa poc
 XgramTopicInChat	a %1$s

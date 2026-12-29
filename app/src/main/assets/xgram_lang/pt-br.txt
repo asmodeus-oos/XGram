@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	A letra vem do arquivo da música, quando ele a tem; senã
 XgramPlayerLyricsSub	Um botão Letra no player mostra as palavras no ritmo da música
 XgramPollAddOption	Adicionar uma opção
 XgramPollOptionHint	Opção
+XgramPollVotes	Novos votos nas suas enquetes
+XgramPollVotesText	Um ícone de enquete em um chat ou tópico mostra que alguém votou na sua enquete. No chat, um botão leva você até ela. Segure-o para marcar todas como vistas
 XgramPopupNoViewers	Ninguém ainda
 XgramPopupReadPending	Lida
 XgramPopupViewers	Visto por
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Salvar nas Mensagens salvas
 XgramSaveToXDrive	Salvar no XDrive
 XgramSavedByChat	Salvas por chat
 XgramSavedByChatEmpty	Nada salvo ainda.
+XgramSavedDeleteConfirm	Apagar tudo em “%1$s”? Isso sumirá das Mensagens salvas em todos os seus dispositivos.
+XgramSavedDeleteDrive	Os arquivos de lá também somem do XDrive.
+XgramSavedOther	Outros chats
+XgramSavedPin	Fixar chats salvos
+XgramSavedPinLimit	Você pode fixar até %1$s chats aqui. Desafixe um primeiro.
+XgramSavedPinText	Em Salvas por chat, segure um chat para fixá-lo, movê-lo para cima ou para baixo ou apagar o que você salvou dele
+XgramSavedPinned	Fixados
 XgramSavedTagName	Nome da tag
 XgramSavedTagNameHint	Dê um nome a esta tag
 XgramSavedToSaved	Salvo nas Mensagens salvas
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Recusar a oferta devolve os %1$s TON a quem quer comprar. Para
 XgramTonOfferTitle	Oferta por %1$s
 XgramTonOfferUntil	Aberta até %1$s
 XgramTopicClosed	O tópico está fechado
+XgramTopicFilterClosed	Fechados
+XgramTopicFilterOpen	Abertos
+XgramTopicFind	Encontrar tópicos pelo ícone
+XgramTopicFindText	Na busca de tópicos de um grupo, toque em Abertos, Fechados ou em um ícone usado pelos tópicos. Novos tópicos oferecem esses ícones primeiro
 XgramTopicGroup	Grupo
 XgramTopicIcon	Ícone do tópico
 XgramTopicIconCreateHint	Escolha um ícone para o tópico. Toque no ícone acima para mudar a cor dele.
 XgramTopicIconCurrent	Ícone atual
+XgramTopicIconsPopular	Populares neste grupo
 XgramTopicIconsPremium	Emojis personalizados como ícones de tópicos precisam do Telegram Premium
 XgramTopicIconsRecent	Usados recentemente
 XgramTopicInChat	em %1$s

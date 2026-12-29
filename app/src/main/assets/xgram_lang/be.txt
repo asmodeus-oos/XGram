@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Тэкст бярэцца з файла песні, кал
 XgramPlayerLyricsSub	Кнопка «Тэкст песні» ў плэеры паказвае словы ў такт песні
 XgramPollAddOption	Дадаць варыянт
 XgramPollOptionHint	Варыянт
+XgramPollVotes	Новыя галасы ў вашых апытаннях
+XgramPollVotesText	Значок апытання на чаце або тэме паказвае, што нехта прагаласаваў у вашым апытанні. У чаце кнопка пераносіць да яго. Утрымлівайце яе, каб пазначыць усе як прагледжаныя
 XgramPopupNoViewers	Пакуль ніхто
 XgramPopupReadPending	Прачытана
 XgramPopupViewers	Хто бачыў
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Захаваць у «Захаваныя паведамленн
 XgramSaveToXDrive	Захаваць у XDrive
 XgramSavedByChat	Захаванае па чатах
 XgramSavedByChatEmpty	Пакуль нічога не захавана.
+XgramSavedDeleteConfirm	Выдаліць усё ў «%1$s»? Гэта знікне з захаваных паведамленняў на ўсіх вашых прыладах.
+XgramSavedDeleteDrive	Файлы адтуль знікнуць і з XDrive.
+XgramSavedOther	Іншыя чаты
+XgramSavedPin	Замацаванне захаваных чатаў
+XgramSavedPinLimit	Тут можна замацаваць не больш за %1$s чатаў. Спачатку адмацуйце адзін.
+XgramSavedPinText	У «Захаванае па чатах» утрымлівайце чат, каб замацаваць яго, перамясціць вышэй ці ніжэй або выдаліць захаванае з яго
+XgramSavedPinned	Замацаваныя
 XgramSavedTagName	Назва тэга
 XgramSavedTagNameHint	Назавіце гэты тэг
 XgramSavedToSaved	Захавана ў «Захаваныя паведамленні»
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Калі адхіліць прапанову, %1$s TON вер�
 XgramTonOfferTitle	Прапанова на %1$s
 XgramTonOfferUntil	Дзейнічае да %1$s
 XgramTopicClosed	Тэма закрыта
+XgramTopicFilterClosed	Закрытыя
+XgramTopicFilterOpen	Адкрытыя
+XgramTopicFind	Пошук тэм па значку
+XgramTopicFindText	У пошуку па тэмах групы націсніце «Адкрытыя», «Закрытыя» або значок, які выкарыстоўваюць яе тэмы. Для новых тэм гэтыя значкі прапануюцца першымі
 XgramTopicGroup	Група
 XgramTopicIcon	Значок тэмы
 XgramTopicIconCreateHint	Выберыце значок тэмы. Націсніце на яго вышэй, каб змяніць колер.
 XgramTopicIconCurrent	Цяперашні значок
+XgramTopicIconsPopular	Папулярныя ў гэтай групе
 XgramTopicIconsPremium	Для значкоў тэм з уласных эмодзі патрэбны Telegram Premium
 XgramTopicIconsRecent	Нядаўнія
 XgramTopicInChat	у чаце «%1$s»

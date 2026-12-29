@@ -7492,6 +7492,8 @@ XgramPlayerLyricsInfo	بول گانے کی فائل سے آتے ہیں اگر ا
 XgramPlayerLyricsSub	پلیئر میں “بول” کا بٹن گانے کے ساتھ ساتھ الفاظ دکھاتا ہے
 XgramPollAddOption	آپشن شامل کریں
 XgramPollOptionHint	آپشن
+XgramPollVotes	آپ کے پولز میں نئے ووٹ
+XgramPollVotesText	چیٹ یا ٹاپک پر پول کا آئیکن بتاتا ہے کہ کسی نے آپ کے پول میں ووٹ دیا ہے۔ چیٹ میں ایک بٹن آپ کو وہاں لے جاتا ہے۔ سب کو دیکھا ہوا کرنے کے لیے اسے دبائے رکھیں
 XgramPopupNoViewers	ابھی کوئی نہیں
 XgramPopupReadPending	پڑھا گیا
 XgramPopupViewers	دیکھنے والے
@@ -8552,6 +8554,13 @@ XgramSaveToSaved	محفوظ پیغامات میں رکھیں
 XgramSaveToXDrive	‏XDrive میں محفوظ کریں
 XgramSavedByChat	چیٹ کے حساب سے محفوظ
 XgramSavedByChatEmpty	ابھی کچھ محفوظ نہیں۔
+XgramSavedDeleteConfirm	‏«%1$s» میں موجود سب کچھ حذف کریں؟ یہ آپ کے تمام آلات پر محفوظ پیغامات سے ہٹ جائے گا۔
+XgramSavedDeleteDrive	وہاں کی فائلیں XDrive سے بھی ہٹ جائیں گی۔
+XgramSavedOther	دوسری چیٹس
+XgramSavedPin	محفوظ چیٹس پن کریں
+XgramSavedPinLimit	آپ یہاں %1$s چیٹس تک پن کر سکتے ہیں۔ پہلے کسی ایک کو ان پن کریں۔
+XgramSavedPinText	«چیٹ کے حساب سے محفوظ» میں کسی چیٹ کو دبائے رکھیں اور اسے پن کریں، اوپر یا نیچے کریں، یا اس سے محفوظ کی ہوئی چیزیں حذف کریں
+XgramSavedPinned	پن کی ہوئی
 XgramSavedTagName	ٹیگ کا نام
 XgramSavedTagNameHint	اس ٹیگ کو نام دیں
 XgramSavedToSaved	محفوظ پیغامات میں رکھ دیا گیا
@@ -9173,10 +9182,15 @@ XgramTonOfferInfo	آفر مسترد کرنے پر %1$s TON خریدار کو و�
 XgramTonOfferTitle	آفر: %1$s
 XgramTonOfferUntil	‏%1$s تک کھلی ہے
 XgramTopicClosed	ٹاپک بند ہے
+XgramTopicFilterClosed	بند
+XgramTopicFilterOpen	کھلے
+XgramTopicFind	آئیکن سے ٹاپک تلاش کریں
+XgramTopicFindText	گروپ کے ٹاپکس کی تلاش میں «کھلے»، «بند» یا کسی ایسے آئیکن پر ٹیپ کریں جو اس کے ٹاپکس میں ہے۔ نئے ٹاپک میں یہی آئیکن پہلے آتے ہیں
 XgramTopicGroup	گروپ
 XgramTopicIcon	ٹاپک کا آئیکن
 XgramTopicIconCreateHint	ٹاپک کا آئیکن چنیں۔ رنگ بدلنے کے لیے اوپر والے آئیکن پر ٹیپ کریں۔
 XgramTopicIconCurrent	موجودہ آئیکن
+XgramTopicIconsPopular	اس گروپ میں مقبول
 XgramTopicIconsPremium	ٹاپک کے آئیکن پر کسٹم ایموجی کے لیے Telegram Premium چاہیے
 XgramTopicIconsRecent	حال ہی میں استعمال کیے گئے
 XgramTopicInChat	‏%1$s میں

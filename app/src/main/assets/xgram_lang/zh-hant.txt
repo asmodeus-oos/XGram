@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	如果歌曲檔案內含歌詞就會直接使用，否則�
 XgramPlayerLyricsSub	播放器中的「歌詞」按鈕會隨歌曲同步顯示歌詞
 XgramPollAddOption	新增選項
 XgramPollOptionHint	選項
+XgramPollVotes	你的投票有新選票
+XgramPollVotesText	對話或話題上的投票圖示表示有人參與了你的投票。對話中的按鈕可帶你前往該投票，長按可全部標示為已看
 XgramPopupNoViewers	還沒有人
 XgramPopupReadPending	已讀
 XgramPopupViewers	看過的人
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	儲存到「儲存的訊息」
 XgramSaveToXDrive	儲存到 XDrive
 XgramSavedByChat	依對話分類
 XgramSavedByChatEmpty	還沒有儲存任何內容。
+XgramSavedDeleteConfirm	刪除「%1$s」中的所有內容？它們會從你所有裝置的儲存訊息中消失。
+XgramSavedDeleteDrive	其中的檔案也會從 XDrive 中消失。
+XgramSavedOther	其他對話
+XgramSavedPin	置頂已儲存的對話
+XgramSavedPinLimit	這裡最多可置頂 %1$s 個對話。請先取消置頂一個。
+XgramSavedPinText	在「依對話分類」中，長按對話即可置頂、上移或下移，或刪除從中儲存的內容
+XgramSavedPinned	已置頂
 XgramSavedTagName	標籤名稱
 XgramSavedTagNameHint	為這個標籤命名
 XgramSavedToSaved	已儲存到「儲存的訊息」
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	拒絕出價後，%1$s TON 會退還給買家。若要接受�
 XgramTonOfferTitle	對 %1$s 的出價
 XgramTonOfferUntil	有效至 %1$s
 XgramTopicClosed	話題已關閉
+XgramTopicFilterClosed	已關閉
+XgramTopicFilterOpen	開放
+XgramTopicFind	依圖示尋找話題
+XgramTopicFindText	在群組的話題搜尋中，點按「開放」、「已關閉」或話題使用的圖示。建立新話題時也會優先顯示這些圖示
 XgramTopicGroup	群組
 XgramTopicIcon	話題圖示
 XgramTopicIconCreateHint	選擇話題圖示。點上方的圖示可變更顏色。
 XgramTopicIconCurrent	目前的圖示
+XgramTopicIconsPopular	此群組常用
 XgramTopicIconsPremium	使用自訂表情符號作為話題圖示需要 Telegram Premium
 XgramTopicIconsRecent	最近使用
 XgramTopicInChat	在 %1$s

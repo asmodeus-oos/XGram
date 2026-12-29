@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	പാട്ടിന്റെ ഫയലിൽ ലിറ�
 XgramPlayerLyricsSub	പ്ലേയറിലെ ലിറിക്സ് ബട്ടൺ പാട്ടിനൊപ്പം വരികൾ കാണിക്കും
 XgramPollAddOption	ഓപ്ഷൻ ചേർക്കുക
 XgramPollOptionHint	ഓപ്ഷൻ
+XgramPollVotes	നിങ്ങളുടെ പോളുകളിൽ പുതിയ വോട്ടുകൾ
+XgramPollVotesText	ചാറ്റിലോ ടോപ്പിക്കിലോ ഉള്ള പോൾ ഐക്കൺ ആരോ നിങ്ങളുടെ പോളിൽ വോട്ട് ചെയ്തെന്ന് കാണിക്കുന്നു. ചാറ്റിലെ ഒരു ബട്ടൺ നിങ്ങളെ അവിടെ എത്തിക്കും. എല്ലാം കണ്ടതായി അടയാളപ്പെടുത്താൻ അത് അമർത്തിപ്പിടിക്കുക
 XgramPopupNoViewers	ഇതുവരെ ആരുമില്ല
 XgramPopupReadPending	വായിച്ചത്
 XgramPopupViewers	കണ്ടവർ
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	സേവ്ഡ് മെസേജുകളിൽ സേവ് 
 XgramSaveToXDrive	XDrive-ൽ സേവ് ചെയ്യുക
 XgramSavedByChat	ചാറ്റ് തിരിച്ച് സേവ് ചെയ്തവ
 XgramSavedByChatEmpty	ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.
+XgramSavedDeleteConfirm	“%1$s” എന്നതിലെ എല്ലാം ഡിലീറ്റ് ചെയ്യണോ? നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലെയും സേവ്ഡ് മെസേജുകളിൽ നിന്ന് അത് പോകും.
+XgramSavedDeleteDrive	അവിടെയുള്ള ഫയലുകൾ XDrive-ൽ നിന്നും പോകും.
+XgramSavedOther	മറ്റ് ചാറ്റുകൾ
+XgramSavedPin	സേവ് ചെയ്ത ചാറ്റുകൾ പിൻ ചെയ്യുക
+XgramSavedPinLimit	ഇവിടെ %1$s ചാറ്റുകൾ വരെ പിൻ ചെയ്യാം. ആദ്യം ഒരെണ്ണം അൺപിൻ ചെയ്യുക.
+XgramSavedPinText	ചാറ്റ് തിരിച്ച് സേവ് ചെയ്തവയിൽ ഒരു ചാറ്റ് അമർത്തിപ്പിടിച്ച് പിൻ ചെയ്യുക, മുകളിലേക്കോ താഴേക്കോ നീക്കുക, അല്ലെങ്കിൽ അതിൽ നിന്ന് സേവ് ചെയ്തത് ഡിലീറ്റ് ചെയ്യുക
+XgramSavedPinned	പിൻ ചെയ്തവ
 XgramSavedTagName	ടാഗിന്റെ പേര്
 XgramSavedTagNameHint	ഈ ടാഗിന് പേര് നൽകുക
 XgramSavedToSaved	സേവ്ഡ് മെസേജുകളിൽ സേവ് ചെയ്തു
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	ഓഫർ നിരസിച്ചാൽ %1$s TON വാങ്
 XgramTonOfferTitle	ഓഫർ: %1$s
 XgramTonOfferUntil	%1$s വരെ സാധുവാണ്
 XgramTopicClosed	ഈ ടോപ്പിക് ക്ലോസ് ചെയ്തതാണ്
+XgramTopicFilterClosed	അടച്ചവ
+XgramTopicFilterOpen	തുറന്നവ
+XgramTopicFind	ഐക്കൺ വഴി ടോപ്പിക്കുകൾ കണ്ടെത്തുക
+XgramTopicFindText	ഗ്രൂപ്പിന്റെ ടോപ്പിക് തിരയലിൽ തുറന്നവ, അടച്ചവ അല്ലെങ്കിൽ ടോപ്പിക്കുകൾ ഉപയോഗിക്കുന്ന ഒരു ഐക്കൺ ടാപ്പ് ചെയ്യുക. പുതിയ ടോപ്പിക്കുകളിൽ ആ ഐക്കണുകൾ ആദ്യം കാണിക്കും
 XgramTopicGroup	ഗ്രൂപ്പ്
 XgramTopicIcon	ടോപ്പിക് ഐക്കൺ
 XgramTopicIconCreateHint	ടോപ്പിക് ഐക്കൺ തിരഞ്ഞെടുക്കുക. നിറം മാറ്റാൻ മുകളിലെ ഐക്കണിൽ ടാപ്പ് ചെയ്യുക.
 XgramTopicIconCurrent	ഇപ്പോഴത്തെ ഐക്കൺ
+XgramTopicIconsPopular	ഈ ഗ്രൂപ്പിൽ ജനപ്രിയം
 XgramTopicIconsPremium	കസ്റ്റം ഇമോജി ടോപ്പിക് ഐക്കണുകൾക്ക് Telegram Premium വേണം
 XgramTopicIconsRecent	സമീപകാലത്ത് ഉപയോഗിച്ചവ
 XgramTopicInChat	%1$s എന്നതിൽ

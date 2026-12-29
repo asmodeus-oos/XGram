@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Sanoitukset tulevat kappaletiedostosta, jos niitä on siin
 XgramPlayerLyricsSub	Soittimen Sanoitukset-painike näyttää sanat kappaleen tahdissa
 XgramPollAddOption	Lisää vaihtoehto
 XgramPollOptionHint	Vaihtoehto
+XgramPollVotes	Uusia ääniä kyselyissäsi
+XgramPollVotesText	Kyselykuvake keskustelussa tai aiheessa kertoo, että joku äänesti kyselyssäsi. Keskustelussa painike vie sinne. Merkitse kaikki nähdyiksi pitämällä painiketta pohjassa
 XgramPopupNoViewers	Ei vielä kukaan
 XgramPopupReadPending	Luettu
 XgramPopupViewers	Nähneet
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Tallenna Tallennettuihin viesteihin
 XgramSaveToXDrive	Tallenna XDriveen
 XgramSavedByChat	Tallennetut keskusteluittain
 XgramSavedByChatEmpty	Mitään ei ole vielä tallennettu.
+XgramSavedDeleteConfirm	Poistetaanko kaikki kohteesta ”%1$s”? Se katoaa tallennetuista viesteistä kaikilla laitteillasi.
+XgramSavedDeleteDrive	Sen tiedostot katoavat myös XDrivesta.
+XgramSavedOther	Muut keskustelut
+XgramSavedPin	Kiinnitä tallennettuja keskusteluja
+XgramSavedPinLimit	Voit kiinnittää tänne enintään %1$s keskustelua. Irrota ensin yksi.
+XgramSavedPinText	Pidä keskustelua pohjassa kohdassa Tallennetut keskusteluittain, niin voit kiinnittää sen, siirtää sitä ylös tai alas tai poistaa siitä tallentamasi
+XgramSavedPinned	Kiinnitetyt
 XgramSavedTagName	Tunnisteen nimi
 XgramSavedTagNameHint	Nimeä tämä tunniste
 XgramSavedToSaved	Tallennettu Tallennettuihin viesteihin
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Jos hylkäät tarjouksen, %1$s TON palautetaan ostajalle. Jos 
 XgramTonOfferTitle	Tarjous lahjasta %1$s
 XgramTonOfferUntil	Voimassa %1$s asti
 XgramTopicClosed	Aihe on suljettu
+XgramTopicFilterClosed	Suljetut
+XgramTopicFilterOpen	Avoimet
+XgramTopicFind	Etsi aiheita kuvakkeella
+XgramTopicFindText	Napauta ryhmän aihehaussa Avoimet, Suljetut tai kuvaketta, jota sen aiheet käyttävät. Uudet aiheet tarjoavat nämä kuvakkeet ensin
 XgramTopicGroup	Ryhmä
 XgramTopicIcon	Aiheen kuvake
 XgramTopicIconCreateHint	Valitse aiheelle kuvake. Vaihda sen väriä napauttamalla yllä olevaa kuvaketta.
 XgramTopicIconCurrent	Nykyinen kuvake
+XgramTopicIconsPopular	Suosittuja tässä ryhmässä
 XgramTopicIconsPremium	Mukautetut emojit aiheiden kuvakkeina vaativat Telegram Premiumin
 XgramTopicIconsRecent	Viimeksi käytetyt
 XgramTopicInChat	keskustelussa %1$s

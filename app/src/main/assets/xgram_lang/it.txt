@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	I testi vengono dal file della canzone, se li contiene, al
 XgramPlayerLyricsSub	Un pulsante Testo nel lettore mostra le parole a tempo con la canzone
 XgramPollAddOption	Aggiungi un'opzione
 XgramPollOptionHint	Opzione
+XgramPollVotes	Nuovi voti nei tuoi sondaggi
+XgramPollVotesText	Un'icona di sondaggio su una chat o un argomento indica che qualcuno ha votato nel tuo sondaggio. Nella chat un pulsante ti porta lì. Tienilo premuto per segnarli tutti come visti
 XgramPopupNoViewers	Ancora nessuno
 XgramPopupReadPending	Letto
 XgramPopupViewers	Visto da
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Salva nei Messaggi salvati
 XgramSaveToXDrive	Salva in XDrive
 XgramSavedByChat	Salvati per chat
 XgramSavedByChatEmpty	Ancora niente di salvato.
+XgramSavedDeleteConfirm	Eliminare tutto in "%1$s"? Sparirà dai messaggi salvati su tutti i tuoi dispositivi.
+XgramSavedDeleteDrive	Anche i file che contiene spariranno da XDrive.
+XgramSavedOther	Altre chat
+XgramSavedPin	Fissa le chat salvate
+XgramSavedPinLimit	Qui puoi fissare fino a %1$s chat. Prima togline una.
+XgramSavedPinText	In Salvati per chat, tieni premuta una chat per fissarla, spostarla su o giù o eliminare ciò che ne hai salvato
+XgramSavedPinned	Fissati
 XgramSavedTagName	Nome del tag
 XgramSavedTagNameHint	Dai un nome a questo tag
 XgramSavedToSaved	Salvato nei Messaggi salvati
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Se rifiuti l'offerta, i %1$s TON tornano a chi compra. Per acc
 XgramTonOfferTitle	Offerta per %1$s
 XgramTonOfferUntil	Aperta fino al %1$s
 XgramTopicClosed	L'argomento è chiuso
+XgramTopicFilterClosed	Chiusi
+XgramTopicFilterOpen	Aperti
+XgramTopicFind	Trova argomenti per icona
+XgramTopicFindText	Nella ricerca degli argomenti di un gruppo, tocca Aperti, Chiusi o un'icona usata dai suoi argomenti. I nuovi argomenti propongono prima quelle icone
 XgramTopicGroup	Gruppo
 XgramTopicIcon	Icona dell'argomento
 XgramTopicIconCreateHint	Scegli un'icona per l'argomento. Tocca l'icona qui sopra per cambiarne il colore.
 XgramTopicIconCurrent	Icona attuale
+XgramTopicIconsPopular	Popolari in questo gruppo
 XgramTopicIconsPremium	Le emoji personalizzate come icone degli argomenti richiedono Telegram Premium
 XgramTopicIconsRecent	Usate di recente
 XgramTopicInChat	in %1$s

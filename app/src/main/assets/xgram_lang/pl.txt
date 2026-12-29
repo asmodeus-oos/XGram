@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Tekst pochodzi z pliku utworu, jeśli w nim jest, a jeśli
 XgramPlayerLyricsSub	Przycisk „Tekst utworu” w odtwarzaczu pokazuje słowa w rytm utworu
 XgramPollAddOption	Dodaj opcję
 XgramPollOptionHint	Opcja
+XgramPollVotes	Nowe głosy w Twoich ankietach
+XgramPollVotesText	Ikona ankiety przy czacie lub temacie oznacza, że ktoś zagłosował w Twojej ankiecie. Na czacie przeniesie Cię do niej przycisk. Przytrzymaj go, aby oznaczyć wszystkie jako obejrzane
 XgramPopupNoViewers	Jeszcze nikt
 XgramPopupReadPending	Przeczytano
 XgramPopupViewers	Kto widział
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Zapisz w Zapisanych wiadomościach
 XgramSaveToXDrive	Zapisz w XDrive
 XgramSavedByChat	Zapisane według czatów
 XgramSavedByChatEmpty	Nic jeszcze nie zapisano.
+XgramSavedDeleteConfirm	Usunąć wszystko z „%1$s”? Zniknie z zapisanych wiadomości na wszystkich Twoich urządzeniach.
+XgramSavedDeleteDrive	Pliki stamtąd znikną też z XDrive.
+XgramSavedOther	Inne czaty
+XgramSavedPin	Przypinanie zapisanych czatów
+XgramSavedPinLimit	Możesz tu przypiąć maksymalnie %1$s czatów. Najpierw odepnij jeden.
+XgramSavedPinText	W Zapisane według czatów przytrzymaj czat, aby go przypiąć, przesunąć w górę lub w dół albo usunąć to, co z niego zapisano
+XgramSavedPinned	Przypięte
 XgramSavedTagName	Nazwa tagu
 XgramSavedTagNameHint	Nazwij ten tag
 XgramSavedToSaved	Zapisano w Zapisanych wiadomościach
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Odrzucenie oferty zwraca kupującemu %1$s TON. Aby ją przyją
 XgramTonOfferTitle	Oferta za %1$s
 XgramTonOfferUntil	Ważna do %1$s
 XgramTopicClosed	Temat jest zamknięty
+XgramTopicFilterClosed	Zamknięte
+XgramTopicFilterOpen	Otwarte
+XgramTopicFind	Szukaj tematów po ikonie
+XgramTopicFindText	W wyszukiwaniu tematów grupy dotknij Otwarte, Zamknięte lub ikony, której używają jej tematy. Nowe tematy podpowiadają te ikony jako pierwsze
 XgramTopicGroup	Grupa
 XgramTopicIcon	Ikona tematu
 XgramTopicIconCreateHint	Wybierz ikonę tematu. Dotknij ikony powyżej, aby zmienić jej kolor.
 XgramTopicIconCurrent	Obecna ikona
+XgramTopicIconsPopular	Popularne w tej grupie
 XgramTopicIconsPremium	Niestandardowe emoji jako ikony tematów wymagają Telegram Premium
 XgramTopicIconsRecent	Ostatnio używane
 XgramTopicInChat	w: %1$s

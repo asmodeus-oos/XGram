@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Låttexten kommer från låtfilen när den finns där, ann
 XgramPlayerLyricsSub	Knappen Låttext i spelaren visar orden i takt med låten
 XgramPollAddOption	Lägg till ett alternativ
 XgramPollOptionHint	Alternativ
+XgramPollVotes	Nya röster i dina omröstningar
+XgramPollVotesText	En omröstningsikon på en chatt eller ett ämne visar att någon röstat i din omröstning. I chatten tar en knapp dig dit. Håll in den för att markera alla som sedda
 XgramPopupNoViewers	Ingen än
 XgramPopupReadPending	Läst
 XgramPopupViewers	Sett av
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Spara i Sparade meddelanden
 XgramSaveToXDrive	Spara i XDrive
 XgramSavedByChat	Sparat per chatt
 XgramSavedByChatEmpty	Inget sparat än.
+XgramSavedDeleteConfirm	Radera allt i ”%1$s”? Det försvinner från Sparade meddelanden på alla dina enheter.
+XgramSavedDeleteDrive	Filer därifrån försvinner även från XDrive.
+XgramSavedOther	Andra chattar
+XgramSavedPin	Fäst sparade chattar
+XgramSavedPinLimit	Du kan fästa upp till %1$s chattar här. Lossa en först.
+XgramSavedPinText	I Sparat per chatt håller du in en chatt för att fästa den, flytta den upp eller ned eller radera det du sparat från den
+XgramSavedPinned	Fästa
 XgramSavedTagName	Taggens namn
 XgramSavedTagNameHint	Ge taggen ett namn
 XgramSavedToSaved	Sparat i Sparade meddelanden
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Om du avböjer budet går %1$s TON tillbaka till köparen. Fö
 XgramTonOfferTitle	Bud på %1$s
 XgramTonOfferUntil	Gäller till %1$s
 XgramTopicClosed	Ämnet är stängt
+XgramTopicFilterClosed	Stängda
+XgramTopicFilterOpen	Öppna
+XgramTopicFind	Hitta ämnen efter ikon
+XgramTopicFindText	I en grupps ämnessökning trycker du på Öppna, Stängda eller en ikon som ämnena använder. Nya ämnen föreslår de ikonerna först
 XgramTopicGroup	Grupp
 XgramTopicIcon	Ämnesikon
 XgramTopicIconCreateHint	Välj en ämnesikon. Tryck på ikonen ovan för att ändra dess färg.
 XgramTopicIconCurrent	Nuvarande ikon
+XgramTopicIconsPopular	Populära i den här gruppen
 XgramTopicIconsPremium	Anpassade emojier som ämnesikoner kräver Telegram Premium
 XgramTopicIconsRecent	Senast använda
 XgramTopicInChat	i %1$s

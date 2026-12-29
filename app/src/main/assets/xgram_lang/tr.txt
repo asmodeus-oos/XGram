@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Sözler varsa şarkı dosyasından, yoksa ücretsiz bir ş
 XgramPlayerLyricsSub	Oynatıcıdaki Şarkı sözleri düğmesi, sözleri şarkıyla aynı anda gösterir
 XgramPollAddOption	Seçenek ekle
 XgramPollOptionHint	Seçenek
+XgramPollVotes	Anketlerinizde yeni oylar
+XgramPollVotesText	Bir sohbet veya konudaki anket simgesi, birinin anketinizde oy verdiğini gösterir. Sohbette bir düğme sizi oraya götürür. Tümünü görüldü olarak işaretlemek için basılı tutun
 XgramPopupNoViewers	Henüz kimse
 XgramPopupReadPending	Okundu
 XgramPopupViewers	Görenler
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Kayıtlı Mesajlar'a kaydet
 XgramSaveToXDrive	XDrive'a kaydet
 XgramSavedByChat	Sohbete göre kaydedilenler
 XgramSavedByChatEmpty	Henüz kaydedilen bir şey yok.
+XgramSavedDeleteConfirm	“%1$s” içindeki her şey silinsin mi? Tüm cihazlarınızda Kayıtlı Mesajlar'dan silinir.
+XgramSavedDeleteDrive	Oradaki dosyalar XDrive'dan da silinir.
+XgramSavedOther	Diğer sohbetler
+XgramSavedPin	Kaydedilen sohbetleri sabitle
+XgramSavedPinLimit	Burada en fazla %1$s sohbet sabitleyebilirsiniz. Önce birinin sabitlemesini kaldırın.
+XgramSavedPinText	Sohbete göre kaydedilenler sayfasında bir sohbeti basılı tutarak sabitleyin, yukarı veya aşağı taşıyın ya da ondan kaydettiklerinizi silin
+XgramSavedPinned	Sabitlenenler
 XgramSavedTagName	Etiket adı
 XgramSavedTagNameHint	Bu etikete ad verin
 XgramSavedToSaved	Kayıtlı Mesajlar'a kaydedildi
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Teklifi reddederseniz %1$s TON alıcıya geri döner. Kabul et
 XgramTonOfferTitle	%1$s için teklif
 XgramTonOfferUntil	Geçerlilik: %1$s
 XgramTopicClosed	Konu kapalı
+XgramTopicFilterClosed	Kapalı
+XgramTopicFilterOpen	Açık
+XgramTopicFind	Konuları simgeye göre bul
+XgramTopicFindText	Bir grubun konu aramasında Açık, Kapalı veya konularının kullandığı bir simgeye dokunun. Yeni konular önce bu simgeleri önerir
 XgramTopicGroup	Grup
 XgramTopicIcon	Konu simgesi
 XgramTopicIconCreateHint	Bir konu simgesi seçin. Rengini değiştirmek için yukarıdaki simgeye dokunun.
 XgramTopicIconCurrent	Şu anki simge
+XgramTopicIconsPopular	Bu grupta popüler
 XgramTopicIconsPremium	Özel emojili konu simgeleri için Telegram Premium gerekir
 XgramTopicIconsRecent	Son kullanılanlar
 XgramTopicInChat	%1$s içinde

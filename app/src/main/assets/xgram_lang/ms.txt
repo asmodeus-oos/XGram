@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Lirik diambil daripada fail lagu jika ada, jika tidak dari
 XgramPlayerLyricsSub	Butang Lirik dalam pemain menunjukkan liriknya seiring dengan lagu
 XgramPollAddOption	Tambah pilihan
 XgramPollOptionHint	Pilihan
+XgramPollVotes	Undian baharu pada tinjauan anda
+XgramPollVotesText	Ikon tinjauan pada sembang atau topik menunjukkan seseorang telah mengundi dalam tinjauan anda. Dalam sembang, satu butang membawa anda ke situ. Tekan lama untuk menandakan semua sebagai dilihat
 XgramPopupNoViewers	Belum ada sesiapa
 XgramPopupReadPending	Dibaca
 XgramPopupViewers	Dilihat oleh
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Simpan ke Mesej Tersimpan
 XgramSaveToXDrive	Simpan ke XDrive
 XgramSavedByChat	Tersimpan ikut sembang
 XgramSavedByChatEmpty	Belum ada yang disimpan.
+XgramSavedDeleteConfirm	Padam semua dalam “%1$s”? Ia akan hilang daripada Mesej Tersimpan pada semua peranti anda.
+XgramSavedDeleteDrive	Fail di situ turut hilang daripada XDrive.
+XgramSavedOther	Sembang lain
+XgramSavedPin	Semat sembang tersimpan
+XgramSavedPinLimit	Anda boleh menyemat hingga %1$s sembang di sini. Nyahsemat satu dahulu.
+XgramSavedPinText	Dalam Tersimpan ikut sembang, tekan lama sembang untuk menyematnya, mengalihnya ke atas atau ke bawah, atau memadam apa yang anda simpan daripadanya
+XgramSavedPinned	Disemat
 XgramSavedTagName	Nama tag
 XgramSavedTagNameHint	Namakan tag ini
 XgramSavedToSaved	Disimpan ke Mesej Tersimpan
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Menolak tawaran memulangkan %1$s TON kepada pembeli. Untuk men
 XgramTonOfferTitle	Tawaran untuk %1$s
 XgramTonOfferUntil	Dibuka hingga %1$s
 XgramTopicClosed	Topik ini ditutup
+XgramTopicFilterClosed	Ditutup
+XgramTopicFilterOpen	Terbuka
+XgramTopicFind	Cari topik ikut ikon
+XgramTopicFindText	Dalam carian topik kumpulan, ketik Terbuka, Ditutup atau ikon yang digunakan topiknya. Topik baharu menawarkan ikon itu dahulu
 XgramTopicGroup	Kumpulan
 XgramTopicIcon	Ikon topik
 XgramTopicIconCreateHint	Pilih ikon topik. Ketik ikon di atas untuk menukar warnanya.
 XgramTopicIconCurrent	Ikon semasa
+XgramTopicIconsPopular	Popular dalam kumpulan ini
 XgramTopicIconsPremium	Ikon topik emoji tersuai memerlukan Telegram Premium
 XgramTopicIconsRecent	Digunakan baru-baru ini
 XgramTopicInChat	dalam %1$s

@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	如果歌曲文件带有歌词，则直接使用，否则�
 XgramPlayerLyricsSub	播放器中的“歌词”按钮会随歌曲同步显示歌词
 XgramPollAddOption	添加选项
 XgramPollOptionHint	选项
+XgramPollVotes	你的投票有新选票
+XgramPollVotesText	聊天或话题上的投票图标表示有人参与了你的投票。聊天中的按钮可带你前往该投票，长按可全部标为已看
 XgramPopupNoViewers	还没有人看过
 XgramPopupReadPending	已读
 XgramPopupViewers	看过的人
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	保存到收藏夹
 XgramSaveToXDrive	保存到 XDrive
 XgramSavedByChat	按聊天查看收藏夹
 XgramSavedByChatEmpty	还没有收藏任何内容。
+XgramSavedDeleteConfirm	删除“%1$s”中的所有内容？它们将从你所有设备的收藏夹中消失。
+XgramSavedDeleteDrive	其中的文件也会从 XDrive 中消失。
+XgramSavedOther	其他聊天
+XgramSavedPin	置顶已保存的聊天
+XgramSavedPinLimit	此处最多可置顶 %1$s 个聊天。请先取消置顶一个。
+XgramSavedPinText	在“按聊天查看收藏夹”中，长按聊天即可置顶、上移或下移，或删除从中保存的内容
+XgramSavedPinned	已置顶
 XgramSavedTagName	标签名称
 XgramSavedTagNameHint	为此标签命名
 XgramSavedToSaved	已保存到收藏夹
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	拒绝报价会将 %1$s TON 退还给买家。要接受报价�
 XgramTonOfferTitle	%1$s 的报价
 XgramTonOfferUntil	有效期至 %1$s
 XgramTopicClosed	此话题已关闭
+XgramTopicFilterClosed	已关闭
+XgramTopicFilterOpen	开放
+XgramTopicFind	按图标查找话题
+XgramTopicFindText	在群组的话题搜索中，点按“开放”“已关闭”或话题使用的图标。新建话题时也会优先显示这些图标
 XgramTopicGroup	群组
 XgramTopicIcon	话题图标
 XgramTopicIconCreateHint	选择话题图标。点按上方的图标可更改颜色。
 XgramTopicIconCurrent	当前图标
+XgramTopicIconsPopular	此群组常用
 XgramTopicIconsPremium	将自定义表情用作话题图标需要 Telegram Premium
 XgramTopicIconsRecent	最近使用
 XgramTopicInChat	在 %1$s 中

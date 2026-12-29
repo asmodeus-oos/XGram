@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Текст берётся из файла песни, ес
 XgramPlayerLyricsSub	Кнопка текста в плеере показывает слова в такт песне
 XgramPollAddOption	Добавить вариант
 XgramPollOptionHint	Вариант
+XgramPollVotes	Новые голоса в ваших опросах
+XgramPollVotesText	Значок опроса на чате или теме показывает, что кто-то проголосовал в вашем опросе. В чате кнопка перенесёт вас к нему. Удерживайте её, чтобы отметить все как просмотренные
 XgramPopupNoViewers	Пока никто
 XgramPopupReadPending	Прочитано
 XgramPopupViewers	Кто просмотрел
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Сохранить в Избранное
 XgramSaveToXDrive	Сохранить в XDrive
 XgramSavedByChat	Избранное по чатам
 XgramSavedByChatEmpty	Здесь пока ничего нет.
+XgramSavedDeleteConfirm	Удалить всё в «%1$s»? Это исчезнет из Избранного на всех ваших устройствах.
+XgramSavedDeleteDrive	Файлы оттуда исчезнут и из XDrive.
+XgramSavedOther	Другие чаты
+XgramSavedPin	Закрепление чатов в Избранном
+XgramSavedPinLimit	Здесь можно закрепить не больше %1$s чатов. Сначала открепите один.
+XgramSavedPinText	В «Избранное по чатам» удерживайте чат, чтобы закрепить его, переместить выше или ниже или удалить сохранённое из него
+XgramSavedPinned	Закреплённые
 XgramSavedTagName	Название тега
 XgramSavedTagNameHint	Назовите этот тег
 XgramSavedToSaved	Сохранено в Избранное
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Если отклонить предложение, %1$s TON �
 XgramTonOfferTitle	Предложение за %1$s
 XgramTonOfferUntil	Действует до %1$s
 XgramTopicClosed	Тема закрыта
+XgramTopicFilterClosed	Закрытые
+XgramTopicFilterOpen	Открытые
+XgramTopicFind	Поиск тем по значку
+XgramTopicFindText	В поиске по темам группы нажмите «Открытые», «Закрытые» или значок, который используют её темы. Для новых тем эти значки предлагаются первыми
 XgramTopicGroup	Группа
 XgramTopicIcon	Иконка темы
 XgramTopicIconCreateHint	Выберите иконку темы. Нажмите на иконку выше, чтобы изменить её цвет.
 XgramTopicIconCurrent	Текущая иконка
+XgramTopicIconsPopular	Популярные в этой группе
 XgramTopicIconsPremium	Для иконок тем из авторских эмодзи нужен Telegram Premium
 XgramTopicIconsRecent	Недавние
 XgramTopicInChat	в %1$s

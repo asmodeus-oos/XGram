@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	பாடல் ஃபைலில் வரிகள் �
 XgramPlayerLyricsSub	பிளேயரில் உள்ள ‘பாடல் வரிகள்’ பட்டன் பாடலுடன் சேர்ந்தே வரிகளைக் காட்டும்
 XgramPollAddOption	விருப்பத்தைச் சேர்
 XgramPollOptionHint	விருப்பம்
+XgramPollVotes	உங்கள் வாக்கெடுப்புகளில் புதிய வாக்குகள்
+XgramPollVotesText	அரட்டை அல்லது டாபிக்கில் உள்ள வாக்கெடுப்பு ஐகான், உங்கள் வாக்கெடுப்பில் ஒருவர் வாக்களித்ததைக் காட்டும். அரட்டையில் உள்ள பட்டன் உங்களை அங்கே கொண்டு செல்லும். அனைத்தையும் பார்த்ததாகக் குறிக்க அதை அழுத்திப் பிடிக்கவும்
 XgramPopupNoViewers	இன்னும் யாரும் இல்லை
 XgramPopupReadPending	படித்தது
 XgramPopupViewers	பார்த்தவர்கள்
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	சேமித்த செய்திகளில் சே�
 XgramSaveToXDrive	XDrive-இல் சேமி
 XgramSavedByChat	அரட்டை வாரியாகச் சேமித்தவை
 XgramSavedByChatEmpty	இன்னும் எதுவும் சேமிக்கவில்லை.
+XgramSavedDeleteConfirm	“%1$s” இல் உள்ள அனைத்தையும் நீக்கவா? உங்கள் எல்லா சாதனங்களிலும் சேமித்த செய்திகளிலிருந்து அது மறைந்துவிடும்.
+XgramSavedDeleteDrive	அங்குள்ள கோப்புகள் XDrive இலிருந்தும் மறைந்துவிடும்.
+XgramSavedOther	பிற அரட்டைகள்
+XgramSavedPin	சேமித்த அரட்டைகளைப் பின் செய்
+XgramSavedPinLimit	இங்கே %1$s அரட்டைகள் வரை பின் செய்யலாம். முதலில் ஒன்றின் பின்னை நீக்கவும்.
+XgramSavedPinText	அரட்டை வாரியாகச் சேமித்தவை பக்கத்தில், ஒரு அரட்டையை அழுத்திப் பிடித்து பின் செய்யலாம், மேலே அல்லது கீழே நகர்த்தலாம், அல்லது அதிலிருந்து சேமித்ததை நீக்கலாம்
+XgramSavedPinned	பின் செய்தவை
 XgramSavedTagName	டேக்கின் பெயர்
 XgramSavedTagNameHint	இந்த டேக்கிற்குப் பெயரிடுங்கள்
 XgramSavedToSaved	சேமித்த செய்திகளில் சேமிக்கப்பட்டது
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	நிராகரித்தால் %1$s TON வாங்�
 XgramTonOfferTitle	%1$s பரிசுக்கான விலை
 XgramTonOfferUntil	%1$s வரை செல்லும்
 XgramTopicClosed	இந்த டாபிக் மூடப்பட்டுள்ளது
+XgramTopicFilterClosed	மூடியவை
+XgramTopicFilterOpen	திறந்தவை
+XgramTopicFind	ஐகான் மூலம் டாபிக்குகளைக் கண்டறி
+XgramTopicFindText	குழுவின் டாபிக் தேடலில் திறந்தவை, மூடியவை அல்லது அதன் டாபிக்குகள் பயன்படுத்தும் ஐகானைத் தட்டவும். புதிய டாபிக்குகளுக்கு அந்த ஐகான்கள் முதலில் காட்டப்படும்
 XgramTopicGroup	குழு
 XgramTopicIcon	டாபிக் ஐகான்
 XgramTopicIconCreateHint	ஒரு டாபிக் ஐகானைத் தேர்ந்தெடுங்கள். நிறத்தை மாற்ற மேலே உள்ள ஐகானைத் தட்டுங்கள்.
 XgramTopicIconCurrent	தற்போதைய ஐகான்
+XgramTopicIconsPopular	இந்தக் குழுவில் பிரபலமானவை
 XgramTopicIconsPremium	தனிப்பயன் எமோஜி டாபிக் ஐகான்களுக்கு Telegram Premium தேவை
 XgramTopicIconsRecent	சமீபத்தில் பயன்படுத்தியவை
 XgramTopicInChat	%1$s குழுவில்

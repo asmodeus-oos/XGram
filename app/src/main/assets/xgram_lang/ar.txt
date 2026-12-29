@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	تأتي الكلمات من ملف الأغنية إن و
 XgramPlayerLyricsSub	يعرض زر «كلمات الأغنية» في المشغّل الكلمات متزامنة مع الأغنية
 XgramPollAddOption	إضافة خيار
 XgramPollOptionHint	خيار
+XgramPollVotes	أصوات جديدة في استطلاعاتك
+XgramPollVotesText	أيقونة استطلاع على المحادثة أو الموضوع تعني أن أحدهم صوّت في استطلاعك. وفي المحادثة زر ينقلك إليه. اضغط عليه مطولًا لتحديد الكل كمشاهد
 XgramPopupNoViewers	لا أحد بعد
 XgramPopupReadPending	مقروءة
 XgramPopupViewers	المشاهدون
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	حفظ في الرسائل المحفوظة
 XgramSaveToXDrive	حفظ في XDrive
 XgramSavedByChat	المحفوظة حسب المحادثة
 XgramSavedByChatEmpty	لا شيء محفوظ بعد.
+XgramSavedDeleteConfirm	حذف كل ما في «%1$s»؟ سيختفي من الرسائل المحفوظة على جميع أجهزتك.
+XgramSavedDeleteDrive	ستختفي الملفات الموجودة هناك من XDrive أيضًا.
+XgramSavedOther	محادثات أخرى
+XgramSavedPin	تثبيت المحادثات المحفوظة
+XgramSavedPinLimit	يمكنك تثبيت %1$s محادثات هنا كحد أقصى. ألغِ تثبيت واحدة أولًا.
+XgramSavedPinText	في «المحفوظة حسب المحادثة»، اضغط مطولًا على محادثة لتثبيتها أو نقلها للأعلى أو للأسفل أو حذف ما حفظته منها
+XgramSavedPinned	مثبتة
 XgramSavedTagName	اسم الوسم
 XgramSavedTagNameHint	تسمية هذا الوسم
 XgramSavedToSaved	تم الحفظ في الرسائل المحفوظة
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	رفض العرض يعيد %1$s TON إلى المشتري. ل�
 XgramTonOfferTitle	عرض مقابل %1$s
 XgramTonOfferUntil	سارٍ حتى %1$s
 XgramTopicClosed	الموضوع مغلق
+XgramTopicFilterClosed	مغلقة
+XgramTopicFilterOpen	مفتوحة
+XgramTopicFind	البحث عن المواضيع بالأيقونة
+XgramTopicFindText	في بحث مواضيع المجموعة، اضغط على «مفتوحة» أو «مغلقة» أو أيقونة تستخدمها مواضيعها. وتظهر هذه الأيقونات أولًا عند إنشاء موضوع جديد
 XgramTopicGroup	المجموعة
 XgramTopicIcon	أيقونة الموضوع
 XgramTopicIconCreateHint	يمكن اختيار أيقونة للموضوع. والنقر على الأيقونة أعلاه يغيّر لونها.
 XgramTopicIconCurrent	الأيقونة الحالية
+XgramTopicIconsPopular	شائعة في هذه المجموعة
 XgramTopicIconsPremium	تتطلب أيقونات المواضيع من الرموز التعبيرية المخصصة Telegram Premium
 XgramTopicIconsRecent	المستخدمة حديثًا
 XgramTopicInChat	في %1$s

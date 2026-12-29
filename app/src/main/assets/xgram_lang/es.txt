@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	La letra sale del archivo de la canción si la tiene; si n
 XgramPlayerLyricsSub	Un botón Letra en el reproductor muestra las palabras al ritmo de la canción
 XgramPollAddOption	Añadir una opción
 XgramPollOptionHint	Opción
+XgramPollVotes	Votos nuevos en tus encuestas
+XgramPollVotesText	Un icono de encuesta en un chat o tema indica que alguien votó en tu encuesta. En el chat, un botón te lleva a ella. Mantenlo pulsado para marcarlas todas como vistas
 XgramPopupNoViewers	Nadie todavía
 XgramPopupReadPending	Leído
 XgramPopupViewers	Visto por
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Guardar en Mensajes guardados
 XgramSaveToXDrive	Guardar en XDrive
 XgramSavedByChat	Guardados por chat
 XgramSavedByChatEmpty	Aún no hay nada guardado.
+XgramSavedDeleteConfirm	¿Eliminar todo lo que hay en «%1$s»? Desaparecerá de tus mensajes guardados en todos tus dispositivos.
+XgramSavedDeleteDrive	Los archivos de ahí también desaparecerán de XDrive.
+XgramSavedOther	Otros chats
+XgramSavedPin	Anclar chats guardados
+XgramSavedPinLimit	Puedes anclar hasta %1$s chats aquí. Desancla uno primero.
+XgramSavedPinText	En Guardados por chat, mantén pulsado un chat para anclarlo, subirlo o bajarlo, o eliminar lo que guardaste de él
+XgramSavedPinned	Anclados
 XgramSavedTagName	Nombre de la etiqueta
 XgramSavedTagNameHint	Ponle nombre a esta etiqueta
 XgramSavedToSaved	Guardado en Mensajes guardados
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Si rechazas la oferta, se devuelven los %1$s TON a quien quer�
 XgramTonOfferTitle	Oferta por %1$s
 XgramTonOfferUntil	Abierta hasta %1$s
 XgramTopicClosed	El tema está cerrado
+XgramTopicFilterClosed	Cerrados
+XgramTopicFilterOpen	Abiertos
+XgramTopicFind	Buscar temas por icono
+XgramTopicFindText	En la búsqueda de temas de un grupo, toca Abiertos, Cerrados o un icono que usen sus temas. Los temas nuevos ofrecen primero esos iconos
 XgramTopicGroup	Grupo
 XgramTopicIcon	Icono del tema
 XgramTopicIconCreateHint	Elige un icono para el tema. Toca el icono de arriba para cambiar su color.
 XgramTopicIconCurrent	Icono actual
+XgramTopicIconsPopular	Populares en este grupo
 XgramTopicIconsPremium	Los emojis personalizados como iconos de temas requieren Telegram Premium
 XgramTopicIconsRecent	Usados recientemente
 XgramTopicInChat	en %1$s

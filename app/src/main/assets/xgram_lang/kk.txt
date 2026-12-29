@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Ән мәтіні ән файлында болса – с�
 XgramPlayerLyricsSub	Ойнатқыштағы «Ән мәтіні» түймесі сөздерді әнге ілестіріп көрсетеді
 XgramPollAddOption	Нұсқа қосу
 XgramPollOptionHint	Нұсқа
+XgramPollVotes	Сауалнамаларыңыздағы жаңа дауыстар
+XgramPollVotesText	Чаттағы немесе тақырыптағы сауалнама белгішесі біреудің сауалнамаңызда дауыс бергенін көрсетеді. Чаттағы түйме сізді соған апарады. Бәрін көрілген деп белгілеу үшін оны басып тұрыңыз
 XgramPopupNoViewers	Әзірге ешкім
 XgramPopupReadPending	Оқылды
 XgramPopupViewers	Көргендер
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Сақталған хабарламаларға сақтау
 XgramSaveToXDrive	XDrive-қа сақтау
 XgramSavedByChat	Чат бойынша сақталғандар
 XgramSavedByChatEmpty	Әзірге ештеңе сақталмаған.
+XgramSavedDeleteConfirm	«%1$s» ішіндегінің бәрін жою керек пе? Ол барлық құрылғыларыңыздағы сақталған хабарламалардан жойылады.
+XgramSavedDeleteDrive	Ондағы файлдар XDrive-тан да жойылады.
+XgramSavedOther	Басқа чаттар
+XgramSavedPin	Сақталған чаттарды бекіту
+XgramSavedPinLimit	Мұнда %1$s чатқа дейін бекітуге болады. Алдымен біреуін босатыңыз.
+XgramSavedPinText	«Чат бойынша сақталғандар» бетінде чатты басып тұрып, оны бекітіңіз, жоғары не төмен жылжытыңыз немесе одан сақтағаныңызды жойыңыз
+XgramSavedPinned	Бекітілген
 XgramSavedTagName	Тег атауы
 XgramSavedTagNameHint	Бұл тегке атау беріңіз
 XgramSavedToSaved	Сақталған хабарламаларға сақталды
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Ұсынысты қабылдамасаңыз, %1$s TON сат
 XgramTonOfferTitle	Ұсыныс: %1$s
 XgramTonOfferUntil	%1$s дейін жарамды
 XgramTopicClosed	Тақырып жабық
+XgramTopicFilterClosed	Жабық
+XgramTopicFilterOpen	Ашық
+XgramTopicFind	Тақырыптарды белгіше бойынша табу
+XgramTopicFindText	Топтың тақырып іздеуінде «Ашық», «Жабық» немесе тақырыптары қолданатын белгішені түртіңіз. Жаңа тақырыптарға алдымен осы белгішелер ұсынылады
 XgramTopicGroup	Топ
 XgramTopicIcon	Тақырып белгішесі
 XgramTopicIconCreateHint	Тақырып белгішесін таңдаңыз. Түсін өзгерту үшін жоғарыдағы белгішені түртіңіз.
 XgramTopicIconCurrent	Қазіргі белгіше
+XgramTopicIconsPopular	Осы топта танымал
 XgramTopicIconsPremium	Арнайы эмодзиден жасалған тақырып белгішелеріне Telegram Premium қажет
 XgramTopicIconsRecent	Жуырда қолданылған
 XgramTopicInChat	чат: %1$s

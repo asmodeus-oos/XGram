@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Tekst dolazi iz datoteke pjesme ako ga ima, a inače iz LR
 XgramPlayerLyricsSub	Gumb Tekst pjesme u playeru prikazuje riječi u ritmu s pjesmom
 XgramPollAddOption	Dodaj opciju
 XgramPollOptionHint	Opcija
+XgramPollVotes	Novi glasovi u tvojim anketama
+XgramPollVotesText	Ikona ankete na razgovoru ili temi pokazuje da je netko glasao u tvojoj anketi. U razgovoru te gumb vodi do nje. Zadrži ga da sve označiš kao viđeno
 XgramPopupNoViewers	Još nitko
 XgramPopupReadPending	Pročitano
 XgramPopupViewers	Vidjeli
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Spremi u Spremljene poruke
 XgramSaveToXDrive	Spremi u XDrive
 XgramSavedByChat	Spremljeno po razgovorima
 XgramSavedByChatEmpty	Još ništa nije spremljeno.
+XgramSavedDeleteConfirm	Izbrisati sve u „%1$s”? Nestat će iz spremljenih poruka na svim tvojim uređajima.
+XgramSavedDeleteDrive	Datoteke odande nestat će i iz XDrivea.
+XgramSavedOther	Ostali razgovori
+XgramSavedPin	Prikvači spremljene razgovore
+XgramSavedPinLimit	Ovdje možeš prikvačiti najviše %1$s razgovora. Prvo otkvači jedan.
+XgramSavedPinText	U Spremljeno po razgovorima zadrži razgovor da ga prikvačiš, pomakneš gore ili dolje ili izbrišeš ono što si iz njega spremio
+XgramSavedPinned	Prikvačeno
 XgramSavedTagName	Naziv oznake
 XgramSavedTagNameHint	Imenujte ovu oznaku
 XgramSavedToSaved	Spremljeno u Spremljene poruke
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Odbijanjem ponude %1$s TON vraća se kupcu. Da je prihvatite, 
 XgramTonOfferTitle	Ponuda za %1$s
 XgramTonOfferUntil	Otvorena do %1$s
 XgramTopicClosed	Tema je zatvorena
+XgramTopicFilterClosed	Zatvorene
+XgramTopicFilterOpen	Otvorene
+XgramTopicFind	Pronađi teme po ikoni
+XgramTopicFindText	U pretrazi tema grupe dodirni Otvorene, Zatvorene ili ikonu koju njezine teme koriste. Nove teme prvo nude te ikone
 XgramTopicGroup	Grupa
 XgramTopicIcon	Ikona teme
 XgramTopicIconCreateHint	Odaberite ikonu teme. Dodirnite ikonu iznad da joj promijenite boju.
 XgramTopicIconCurrent	Trenutačna ikona
+XgramTopicIconsPopular	Popularno u ovoj grupi
 XgramTopicIconsPremium	Za prilagođene emojije kao ikone tema potreban je Telegram Premium
 XgramTopicIconsRecent	Nedavno korišteno
 XgramTopicInChat	u razgovoru %1$s

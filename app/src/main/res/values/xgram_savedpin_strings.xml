@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: Saved Messages › ⋮ › Saved by chat: pin chats, move pinned ones, delete what was saved from a chat.
+       Sentence case. -->
+
+  <!-- Headers of the two groups, shown when something is pinned -->
+  <string name="XgramSavedPinned">Pinned</string>
+  <string name="XgramSavedOther">Other chats</string>
+  <!-- %1$s: a number -->
+  <string name="XgramSavedPinLimit">You can pin up to %1$s chats here. Unpin one first.</string>
+  <!-- %1$s: the chat's name -->
+  <string name="XgramSavedDeleteConfirm">Delete everything in “%1$s”? It will be gone from Saved Messages on all your devices.</string>
+  <!-- Added below the question while XDrive is on -->
+  <string name="XgramSavedDeleteDrive">Files from there disappear from XDrive too.</string>
+  <!-- Know XGram -->
+  <string name="XgramSavedPin">Pin saved chats</string>
+  <string name="XgramSavedPinText">In Saved by chat, hold a chat to pin it, move it up or down, or delete what you saved from it</string>
+</resources>

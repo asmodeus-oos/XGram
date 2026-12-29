@@ -2821,6 +2821,8 @@ XgramPlayerLyricsInfo	Versurile vin din fișierul melodiei, dacă le are, altfel
 XgramPlayerLyricsSub	Un buton Versuri din player arată cuvintele în ritmul melodiei
 XgramPollAddOption	Adaugă o opțiune
 XgramPollOptionHint	Opțiune
+XgramPollVotes	Voturi noi în sondajele tale
+XgramPollVotesText	O pictogramă de sondaj pe o conversație sau pe un subiect arată că cineva a votat în sondajul tău. În conversație, un buton te duce acolo. Ține-l apăsat ca să le marchezi pe toate ca văzute
 XgramPopupNoViewers	Încă nimeni
 XgramPopupReadPending	Citit
 XgramPopupViewers	Văzut de
@@ -3881,6 +3883,13 @@ XgramSaveToSaved	Salvează în Mesaje salvate
 XgramSaveToXDrive	Salvează în XDrive
 XgramSavedByChat	Salvate după conversație
 XgramSavedByChatEmpty	Încă nu ai salvat nimic.
+XgramSavedDeleteConfirm	Ștergi tot ce este în „%1$s”? Va dispărea din mesajele salvate de pe toate dispozitivele tale.
+XgramSavedDeleteDrive	Fișierele de acolo dispar și din XDrive.
+XgramSavedOther	Alte conversații
+XgramSavedPin	Fixează conversații salvate
+XgramSavedPinLimit	Poți fixa cel mult %1$s conversații aici. Anulează mai întâi fixarea uneia.
+XgramSavedPinText	În Salvate după conversație, ține apăsată o conversație ca să o fixezi, să o muți în sus sau în jos ori să ștergi ce ai salvat din ea
+XgramSavedPinned	Fixate
 XgramSavedTagName	Numele etichetei
 XgramSavedTagNameHint	Dă un nume acestei etichete
 XgramSavedToSaved	Salvat în Mesaje salvate
@@ -4502,10 +4511,15 @@ XgramTonOfferInfo	Dacă refuzi oferta, cei %1$s TON se întorc la cumpărător. 
 XgramTonOfferTitle	Ofertă pentru %1$s
 XgramTonOfferUntil	Valabilă până la %1$s
 XgramTopicClosed	Subiectul este închis
+XgramTopicFilterClosed	Închise
+XgramTopicFilterOpen	Deschise
+XgramTopicFind	Găsește subiecte după pictogramă
+XgramTopicFindText	În căutarea de subiecte a unui grup, atinge Deschise, Închise sau o pictogramă folosită de subiectele lui. Subiectele noi oferă mai întâi aceste pictograme
 XgramTopicGroup	Grup
 XgramTopicIcon	Pictograma subiectului
 XgramTopicIconCreateHint	Alege o pictogramă pentru subiect. Atinge pictograma de mai sus ca să-i schimbi culoarea.
 XgramTopicIconCurrent	Pictograma actuală
+XgramTopicIconsPopular	Populare în acest grup
 XgramTopicIconsPremium	Pictogramele pentru subiecte cu emoji personalizate necesită Telegram Premium
 XgramTopicIconsRecent	Folosite recent
 XgramTopicInChat	în %1$s

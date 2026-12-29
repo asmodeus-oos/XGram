@@ -83,6 +83,49 @@ public final class XgramSavedTopics {
     return result;
   }
 
+  /** The pinned topics, in the user's order. */
+  public static List<TdApi.SavedMessagesTopic> pinned (Tdlib tdlib) {
+    List<TdApi.SavedMessagesTopic> result = list(tdlib);
+    result.removeIf(topic -> !topic.isPinned);
+    return result;
+  }
+
+  /** Pins or unpins a topic. Telegram has a limit (higher with Premium), which {@code onLimit} gets on the UI thread. */
+  public static void setPinned (Tdlib tdlib, long savedMessagesTopicId, boolean isPinned, me.vkryl.core.lambda.RunnableInt onLimit) {
+    if (!isPinned) {
+      tdlib.send(new TdApi.ToggleSavedMessagesTopicIsPinned(savedMessagesTopicId, false), tdlib.typedOkHandler());
+      return;
+    }
+    tdlib.send(new TdApi.GetOption("pinned_saved_messages_topic_count_max"), (value, error) -> {
+      final long max = value instanceof TdApi.OptionValueInteger ? ((TdApi.OptionValueInteger) value).value : 0;
+      if (max > 0 && pinned(tdlib).size() >= max) {
+        tdlib.ui().post(() -> onLimit.runWithInt((int) max));
+      } else {
+        tdlib.send(new TdApi.ToggleSavedMessagesTopicIsPinned(savedMessagesTopicId, true), tdlib.typedOkHandler());
+      }
+    });
+  }
+
+  /** Moves a pinned topic one place up or down. */
+  public static void movePinned (Tdlib tdlib, long savedMessagesTopicId, boolean up) {
+    List<TdApi.SavedMessagesTopic> pinned = pinned(tdlib);
+    long[] ids = new long[pinned.size()];
+    int index = -1;
+    for (int i = 0; i < ids.length; i++) {
+      ids[i] = pinned.get(i).id;
+      if (ids[i] == savedMessagesTopicId) {
+        index = i;
+      }
+    }
+    int target = up ? index - 1 : index + 1;
+    if (index == -1 || target < 0 || target >= ids.length) {
+      return;
+    }
+    ids[index] = ids[target];
+    ids[target] = savedMessagesTopicId;
+    tdlib.send(new TdApi.SetPinnedSavedMessagesTopics(ids), tdlib.typedOkHandler());
+  }
+
   @Nullable
   public static TdApi.SavedMessagesTopic find (Tdlib tdlib, long savedMessagesTopicId) {
     Map<Long, TdApi.SavedMessagesTopic> map = topics.get(tdlib.myUserId());
