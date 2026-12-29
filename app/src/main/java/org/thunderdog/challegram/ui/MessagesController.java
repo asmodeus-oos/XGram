@@ -1649,6 +1649,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     reactionsButton.setOnLongClickListener(v -> {
       long chatId = getChatId();
       if (chatId != 0 && !isDestroyed()) {
+        if (xgramButtonShowsPollVotes) { // XGram: every poll here
+          tdlib.send(xgramInForumTopic() ? new TdApi.ReadAllForumTopicPollVotes(chatId, ((TdApi.MessageTopicForum) messageTopicId).forumTopicId) : new TdApi.ReadAllChatPollVotes(chatId), tdlib.typedOkHandler());
+          return true;
+        }
         if (xgramInChannelTopic()) {
           tdlib.send(new TdApi.ReadAllDirectMessagesChatTopicReactions(chatId, ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId), tdlib.typedOkHandler()); // XGram: this person's
           return true;
@@ -2966,7 +2970,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (viewId == R.id.btn_mention) {
       manager.scrollToNextMention();
     } else if (viewId == R.id.btn_reaction) {
-      manager.scrollToNextUnreadReaction();
+      if (xgramButtonShowsPollVotes) {
+        manager.xgramScrollToNextPollVotes();
+      } else {
+        manager.scrollToNextUnreadReaction();
+      }
     } else if (viewId == R.id.msg_command) {
       // FIXME: rely on some state, not on icon id
       if (lastCmdResource == R.drawable.deproko_baseline_bots_command_26) {
@@ -4284,7 +4292,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
         setUnreadCountBadge(unreadCount, animated);
         setMentionCountBadge(0);
-        setReactionCountBadge(0);
+        setReactionCountBadge(0, 0);
       } else if (xgramInForumTopic()) {
         // XGram: inside a forum topic show the topic's own counters, not the whole forum's.
         xgramApplyTopicCounters(animated);
@@ -4293,11 +4301,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
         final TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId); // XGram: this person's
         setUnreadCountBadge(topic != null && !areScheduledOnly() ? (int) topic.unreadCount : 0, animated);
         setMentionCountBadge(0);
-        setReactionCountBadge(topic != null ? (int) topic.unreadReactionCount : 0);
+        setReactionCountBadge(topic != null ? (int) topic.unreadReactionCount : 0, 0);
       } else {
         setUnreadCountBadge(chat.unreadCount, true);
         setMentionCountBadge(chat.unreadMentionCount);
-        setReactionCountBadge(chat.unreadReactionCount);
+        setReactionCountBadge(chat.unreadReactionCount, chat.unreadPollVoteCount);
       }
       if (bottomButtonAction == BOTTOM_ACTION_TOGGLE_MUTE) {
         showBottomButton(bottomButtonAction, 0, animated);
@@ -8635,6 +8643,25 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  /**
+   * XGram: the button goes to new votes on your polls while there is no unread reaction: the same button with a poll
+   * icon, as the badge in the chat list.
+   */
+  private boolean xgramButtonShowsPollVotes;
+
+  private void setReactionCountBadge (int reactionCount, int pollVoteCount) {
+    final boolean pollVotes = reactionCount <= 0 && pollVoteCount > 0;
+    if (xgramButtonShowsPollVotes != pollVotes && (pollVotes || reactionCount > 0)) {
+      xgramButtonShowsPollVotes = pollVotes;
+      if (pollVotes) {
+        reactionsButton.setUnreadReaction(null);
+      }
+      final boolean isExpressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+      reactionsButton.setIcon(pollVotes ? R.drawable.baseline_poll_24 : isExpressive ? R.drawable.baseline_favorite_24 : R.drawable.baseline_favorite_20);
+    }
+    setReactionCountBadge(pollVotes ? pollVoteCount : reactionCount);
+  }
+
   private void setReactionCountBadge (int reactionCount) {
     if (reactionCount > 0 && (inPreviewMode || isInForceTouchMode() || areScheduledOnly())) {
       return;
@@ -8647,7 +8674,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       reactionsButton.xgramSetBadge(reactionCount, true, animate && reactionButtonFactor > 0f); // XGram
       setReactionButtonVisible(visible, animate);
     }
-    if (reactionCount > 0) {
+    if (reactionCount > 0 && !xgramButtonShowsPollVotes) {
       reactionsButton.setUnreadReaction(tdlib.getSingleUnreadReaction(getChatId()));
     }
   }
@@ -17708,7 +17735,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     boolean known = topic != null && !areScheduledOnly();
     setUnreadCountBadge(known ? topic.unreadCount : 0, animated);
     setMentionCountBadge(known ? topic.unreadMentionCount : 0);
-    setReactionCountBadge(known ? topic.unreadReactionCount : 0);
+    setReactionCountBadge(known ? topic.unreadReactionCount : 0, known ? topic.unreadPollVoteCount : 0);
   }
 
   private void xgramScheduleTopicRefresh () {
@@ -17778,12 +17805,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
         // (fetching the topic can emit this update again, and fetching after every read caused request storms).
         int mentions = com.fahadali.xgram.ghost.XgramLocalRead.lowerMentions(tdlib, chat.id, update.forumTopicId, update.unreadMentionCount);
         boolean readChanged = topic.lastReadInboxMessageId != update.lastReadInboxMessageId;
-        boolean countersChanged = topic.unreadMentionCount != mentions || topic.unreadReactionCount != update.unreadReactionCount;
+        boolean countersChanged = topic.unreadMentionCount != mentions || topic.unreadReactionCount != update.unreadReactionCount || topic.unreadPollVoteCount != update.unreadPollVoteCount;
         topic.isPinned = update.isPinned;
         topic.lastReadInboxMessageId = update.lastReadInboxMessageId;
         topic.lastReadOutboxMessageId = update.lastReadOutboxMessageId;
         topic.unreadMentionCount = mentions;
         topic.unreadReactionCount = update.unreadReactionCount;
+        topic.unreadPollVoteCount = update.unreadPollVoteCount;
         topic.notificationSettings = update.notificationSettings;
         // XGram: the topic's draft changed elsewhere (another device, the topic list): show it while the input is untouched.
         boolean draftChanged = !xgramSameDraft(topic.draftMessage, update.draftMessage);
@@ -17899,6 +17927,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void onChatUnreadMentionCount(final long chatId, final int unreadMentionCount, boolean availabilityChanged) {
+    tdlib.ui().post(() -> {
+      if (getChatId() == chatId) {
+        updateCounters(true);
+      }
+    });
+  }
+
+  @Override
+  public void onChatUnreadPollVoteCount (long chatId, int unreadPollVoteCount, boolean availabilityChanged) {
     tdlib.ui().post(() -> {
       if (getChatId() == chatId) {
         updateCounters(true);

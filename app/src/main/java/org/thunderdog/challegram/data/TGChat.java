@@ -914,6 +914,15 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     return false;
   }
 
+  /** XGram: new votes on your polls came or were seen (the chat has the new count already). */
+  public boolean xgramUpdateUnreadPollVotes (long chatId) {
+    if (chat != null && chat.id == chatId) {
+      setCounter(needAnimateChanges());
+      return true;
+    }
+    return false;
+  }
+
   public boolean updateChatUnreadMentionCount (long chatId, int unreadMentionCount) {
     if (chat.id == chatId) {
       boolean hadBadge = chat.unreadMentionCount > 0;
@@ -1089,15 +1098,19 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
 
   private void setCounter (boolean allowAnimation) {
     boolean hasReactions = hasUnreadReactions();
+    // XGram: new votes on your polls share the badge of the reactions, which come first
+    final boolean xgramPollVotes = !hasReactions && xgramHasUnreadPollVotes();
     boolean hasMentions = hasUnreadMentions();
     int unreadCount = getUnreadCount();
 
-    reactionsCounter.setCount(hasReactions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, !notificationsEnabled(), allowAnimation && needAnimateChanges());
+    reactionsCounter.setCount(hasReactions || xgramPollVotes ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, !notificationsEnabled(), allowAnimation && needAnimateChanges());
     // XGram: which reaction (one chat's; the archive and communities keep the heart)
     // Asked at 0 too, so a read reaction is forgotten and the next one is looked up (not the old one shown)
     final String xgramReaction = chat != null && !isArchive() && xgramCommunityId == 0 ?
       com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chat.id, 0, chat.unreadReactionCount, xgramReactionBadgeLoaded) : null;
-    xgramReactionBadge.setEmoji(hasReactions ? xgramReaction : null);
+    if (xgramReactionBadge.setEmoji(hasReactions ? xgramReaction : null) | (hasReactions || xgramPollVotes) && xgramReactionBadge.setPoll(xgramPollVotes)) {
+      currentViews.invalidate();
+    }
     mentionCounter.setCount(hasMentions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, false, allowAnimation && needAnimateChanges());
     // XGram: a single unread message that mentions you shows only the @ (one topic may have more than that message)
     counter.setCount(hasMentions && unreadCount == 1 && (chat == null || chat.unreadCount <= 1) ? 0 : unreadCount, !notificationsEnabled(), allowAnimation && needAnimateChanges());
@@ -1157,6 +1170,22 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       return false;
     } else {
       return chat != null && chat.unreadReactionCount > 0;
+    }
+  }
+
+  /** XGram: somebody voted in a poll of yours since you last looked at it. */
+  private boolean xgramHasUnreadPollVotes () {
+    if (isArchive()) {
+      return archive != null && archive.xgramHasUnreadPollVotes();
+    } else if (xgramCommunityId != 0) {
+      for (TdApi.Chat member : xgramMembers()) {
+        if (member.unreadPollVoteCount > 0) {
+          return true;
+        }
+      }
+      return false;
+    } else {
+      return chat != null && chat.unreadPollVoteCount > 0;
     }
   }
 

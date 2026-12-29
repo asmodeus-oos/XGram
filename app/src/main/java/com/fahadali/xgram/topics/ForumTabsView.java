@@ -727,7 +727,7 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
       setSelected(selected); // the pill state layer turns onSecondaryContainer (XgramM3TopicTabs.tabBackground)
       int count = topic != null ? Math.max(0, topic.unreadCount) : 0;
       // XGram: the topic's unread mention (@) and unread reactions to the user's messages (♥) before the count, as the
-      // chat list and the topic list show them ("♥ 3", "@", "@♥ 12")
+      // chat list and the topic list show them ("♥ 3", "@", "@♥ 12"); without a reaction, new votes on the user's polls
       final boolean mention = topic != null && topic.unreadMentionCount > 0;
       final boolean reaction = topic != null && topic.unreadReactionCount > 0;
       xgramBadgeType = type;
@@ -736,7 +736,7 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
       // The newest unread reaction itself when known (XgramUnreadReaction), the heart until then
       // (asked at 0 too, so a read reaction is forgotten and the next one is looked up)
       final String reactionMark = topic != null ? com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramBadgeReload) : null;
-      String marks = (mention ? "@" : "") + (reaction ? (reactionMark != null ? reactionMark : "\u2665") : "");
+      String marks = (mention ? "@" : "") + (reaction ? (reactionMark != null ? reactionMark : "\u2665") : topic != null && topic.unreadPollVoteCount > 0 ? "\uD83D\uDCCA" : "");
       String text = count > 0 ? (marks.isEmpty() ? Strings.buildCounter(count) : marks + " " + Strings.buildCounter(count)) : marks;
       if (count != xgramBadgeCount || !text.equals(xgramBadgeText)) {
         xgramBadgeCount = count;

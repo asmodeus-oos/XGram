@@ -25,12 +25,15 @@ import org.thunderdog.challegram.tool.Screen;
 
 /**
  * The unread reactions badge's icon (chat and topic rows): the newest reaction itself in its own colours once known
- * (XgramUnreadReaction), else Telegram X's heart, which alone takes the badge's tint.
+ * (XgramUnreadReaction), else Telegram X's heart. New votes on your polls use the same badge with a poll icon when
+ * there is no unread reaction. The heart and the poll icon take the badge's tint.
  */
 public final class XgramReactionBadgeDrawable extends Drawable {
   private static final float SIZE_DP = 16f, EMOJI_DP = 14f;
 
   private final Drawable heart = Drawables.get(R.drawable.baseline_favorite_14);
+  private @Nullable Drawable poll;
+  private boolean showsPoll;
   private @Nullable Drawable emoji;
   private @Nullable String emojiCode;
   private @Nullable ColorFilter colorFilter;
@@ -43,6 +46,18 @@ public final class XgramReactionBadgeDrawable extends Drawable {
     }
     emojiCode = code;
     emoji = code != null ? Drawables.emojiDrawable(code) : null;
+    return true;
+  }
+
+  /** New poll votes instead of a reaction. True when the icon changed (the row redraws). */
+  public boolean setPoll (boolean showsPoll) {
+    if (this.showsPoll == showsPoll) {
+      return false;
+    }
+    this.showsPoll = showsPoll;
+    if (showsPoll && poll == null) {
+      poll = Drawables.get(R.drawable.baseline_poll_16);
+    }
     return true;
   }
 
@@ -59,18 +74,19 @@ public final class XgramReactionBadgeDrawable extends Drawable {
   @Override
   public void draw (@NonNull Canvas c) {
     final int box = Screen.dp(SIZE_DP);
-    if (emoji != null) {
+    final Drawable glyph = showsPoll ? poll : heart;
+    if (emoji != null && !showsPoll) {
       final int size = Screen.dp(EMOJI_DP), inset = (box - size) / 2;
       emoji.setBounds(inset, inset, inset + size, inset + size);
       emoji.setAlpha(alpha);
       emoji.draw(c);
-    } else if (heart != null) {
-      final int w = heart.getMinimumWidth(), h = heart.getMinimumHeight();
+    } else if (glyph != null) {
+      final int w = showsPoll ? Screen.dp(EMOJI_DP) : glyph.getMinimumWidth(), h = showsPoll ? w : glyph.getMinimumHeight();
       final int left = (box - w) / 2, top = (box - h) / 2;
-      heart.setBounds(left, top, left + w, top + h);
-      heart.setColorFilter(colorFilter);
-      heart.setAlpha(alpha);
-      heart.draw(c);
+      glyph.setBounds(left, top, left + w, top + h);
+      glyph.setColorFilter(colorFilter);
+      glyph.setAlpha(alpha);
+      glyph.draw(c);
     }
   }
 
@@ -86,7 +102,7 @@ public final class XgramReactionBadgeDrawable extends Drawable {
 
   @Override
   public void setColorFilter (@Nullable ColorFilter colorFilter) {
-    this.colorFilter = colorFilter; // the badge's tint: the heart only, an emoji keeps its colours
+    this.colorFilter = colorFilter; // the badge's tint: the heart and the poll icon, an emoji keeps its colours
   }
 
   @Nullable

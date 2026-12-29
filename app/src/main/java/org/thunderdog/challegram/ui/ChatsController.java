@@ -4007,6 +4007,16 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
   }
 
   @Override
+  public void onChatUnreadPollVoteCount (long chatId, int unreadPollVoteCount, boolean availabilityChanged) {
+    runOnUiThreadOptional(() -> {
+      if (chatsView != null) {
+        chatsView.xgramUpdateUnreadPollVotes(chatId); // XGram: new votes on your polls
+        xgramRefreshCommunityRowFor(chatId);
+      }
+    });
+  }
+
+  @Override
   public void onChatUnreadReactionCount (long chatId, int unreadReactionCount, boolean availabilityChanged) {
     runOnUiThreadOptional(() -> {
       if (chatsView != null) {

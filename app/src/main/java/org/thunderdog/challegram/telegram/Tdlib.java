@@ -2119,6 +2119,10 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         client().send(new TdApi.ReadAllChatMentions(chat.id), okHandler());
         read = true;
       }
+      if (chat.unreadPollVoteCount > 0) { // XGram
+        client().send(new TdApi.ReadAllChatPollVotes(chat.id), okHandler());
+        read = true;
+      }
       if (read) {
         readChatsCount.incrementAndGet();
       }
@@ -8483,7 +8487,24 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateMessageContainsUnreadPollVotes (TdApi.UpdateMessageContainsUnreadPollVotes update) {
+    // XGram: it carries the chat's new count too, as the one for reactions; no other update comes for it
+    final boolean counterChanged, availabilityChanged;
+    final TdApi.Chat chat;
+    final TdlibChatList[] chatLists;
+    synchronized (dataLock) {
+      chat = chats.get(update.chatId);
+      if (TdlibUtils.assertChat(update.chatId, chat, update)) {
+        return;
+      }
+      availabilityChanged = (chat.unreadPollVoteCount > 0) != (update.unreadPollVoteCount > 0);
+      counterChanged = chat.unreadPollVoteCount != update.unreadPollVoteCount;
+      chat.unreadPollVoteCount = update.unreadPollVoteCount;
+      chatLists = counterChanged ? chatListsImpl(chat.positions) : null;
+    }
     listeners.updateMessageContainsUnreadPollVotes(update);
+    if (counterChanged) {
+      listeners.updateChatUnreadPollVoteCount(new TdApi.UpdateChatUnreadPollVoteCount(update.chatId, update.unreadPollVoteCount), availabilityChanged, chat, chatLists);
+    }
   }
 
   @TdlibThread
@@ -8698,15 +8719,18 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   @TdlibThread
   private void updateChatUnreadPollVoteCount (TdApi.UpdateChatUnreadPollVoteCount update) {
     final boolean availabilityChanged;
+    final TdApi.Chat chat;
+    final TdlibChatList[] chatLists;
     synchronized (dataLock) {
-      final TdApi.Chat chat = chats.get(update.chatId);
+      chat = chats.get(update.chatId);
       if (TdlibUtils.assertChat(update.chatId, chat, update)) {
         return;
       }
       availabilityChanged = (chat.unreadPollVoteCount > 0) != (update.unreadPollVoteCount > 0);
       chat.unreadPollVoteCount = update.unreadPollVoteCount;
+      chatLists = chatListsImpl(chat.positions);
     }
-    listeners.updateChatUnreadPollVoteCount(update, availabilityChanged);
+    listeners.updateChatUnreadPollVoteCount(update, availabilityChanged, chat, chatLists); // XGram: the lists too, as for reactions
   }
 
   @TdlibThread

@@ -312,7 +312,12 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
   private void setCounter (boolean animated) {
     boolean muted = isMuted();
     boolean hasMentions = topic.unreadMentionCount > 0;
-    reactionsCounter.setCount(topic.unreadReactionCount > 0 ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, muted, animated);
+    // XGram: new votes on your polls share the badge of the reactions, which come first
+    final boolean pollVotes = topic.unreadReactionCount <= 0 && topic.unreadPollVoteCount > 0;
+    if ((topic.unreadReactionCount > 0 || pollVotes) && xgramReactionBadge.setPoll(pollVotes)) {
+      currentViews.invalidate();
+    }
+    reactionsCounter.setCount(topic.unreadReactionCount > 0 || pollVotes ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, muted, animated);
     // XGram: asked at 0 too, so a read reaction is forgotten and the next one is looked up (not the old one shown)
     xgramReactionBadge.setEmoji(com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramReactionBadgeLoaded));
     mentionCounter.setCount(hasMentions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, false, animated);

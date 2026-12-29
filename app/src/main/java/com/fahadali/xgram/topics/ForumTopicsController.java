@@ -200,7 +200,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     }
     boolean anyUnread = false, allMuted = true, canClose = true, allClosed = true, canDelete = true;
     for (TdApi.ForumTopic topic : selection()) {
-      anyUnread |= topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0;
+      anyUnread |= topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0 || topic.unreadPollVoteCount > 0;
       allMuted &= XgramForums.isTopicMuted(tdlib, chat.id, topic);
       canClose &= canClose(topic);
       allClosed &= topic.info.isClosed;
@@ -1464,7 +1464,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       titles.append(reorderMode ? R.string.XgramReorderTopicsDone : R.string.XgramReorderTopics);
     }
     TdApi.Chat current = tdlib.chat(chat.id);
-    if (current != null && (current.unreadCount > 0 || current.unreadMentionCount > 0 || current.unreadReactionCount > 0)) {
+    if (current != null && (current.unreadCount > 0 || current.unreadMentionCount > 0 || current.unreadReactionCount > 0 || current.unreadPollVoteCount > 0)) {
       ids.append(R.id.btn_xgramMarkAllTopicsRead);
       titles.append(R.string.XgramMarkAllTopicsRead);
     }

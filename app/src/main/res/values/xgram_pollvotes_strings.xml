@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: new votes on your own polls, shown like unread reactions. Sentence case. -->
+
+  <!-- Know XGram -->
+  <string name="XgramPollVotes">New votes on your polls</string>
+  <string name="XgramPollVotesText">A poll icon on a chat or topic shows that someone voted in your poll. In the chat, a button takes you there. Hold it to mark all as seen</string>
+</resources>

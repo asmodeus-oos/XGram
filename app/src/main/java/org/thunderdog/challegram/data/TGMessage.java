@@ -5918,6 +5918,19 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return msg.unreadReactions != null && msg.unreadReactions.length > 0;
   }
 
+  /** XGram: a poll of yours with votes you haven't seen (a poll is never part of an album). */
+  public final boolean xgramContainsUnreadPollVotes () {
+    return msg.containsUnreadPollVotes;
+  }
+
+  public final boolean xgramSetContainsUnreadPollVotes (long messageId, boolean containsUnreadPollVotes) {
+    if (msg.id != messageId || msg.containsUnreadPollVotes == containsUnreadPollVotes) {
+      return false;
+    }
+    msg.containsUnreadPollVotes = containsUnreadPollVotes;
+    return true;
+  }
+
   public final boolean containsUnreadMention () {
     synchronized (this) {
       if (combinedMessages != null) {

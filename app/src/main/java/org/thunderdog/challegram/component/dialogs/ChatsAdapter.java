@@ -574,6 +574,15 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
     return -1;
   }
 
+  /** XGram: new votes on your polls, or none any more. */
+  public int xgramUpdateUnreadPollVotes (long chatId) {
+    int index = indexOfChat(chatId);
+    if (index != -1 && chats.get(index).xgramUpdateUnreadPollVotes(chatId)) {
+      return getItemPositionByChatIndex(index);
+    }
+    return -1;
+  }
+
   public int updateChatUnreadMentionCount (long chatId, int unreadMentionCount) {
     int index = indexOfChat(chatId);
     if (index != -1 && chats.get(index).updateChatUnreadMentionCount(chatId, unreadMentionCount)) {

@@ -218,6 +218,17 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
     }
   }
 
+  /** XGram: new votes on your polls in any of the chats. */
+  public boolean xgramHasUnreadPollVotes () {
+    synchronized (list) {
+      for (Entry entry : list) {
+        if (entry.chat.unreadPollVoteCount > 0)
+          return true;
+      }
+      return false;
+    }
+  }
+
   public boolean hasScheduledMessages () {
     synchronized (list) {
       for (Entry entry : list) {

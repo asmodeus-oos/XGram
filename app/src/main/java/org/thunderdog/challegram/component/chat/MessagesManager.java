@@ -645,6 +645,8 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     reactionsHandler = null;
     closestMentions = null;
     closestUnreadReactions = null;
+    xgramPollVotesHandler = null;
+    xgramClosestPollVotes = null;
     final long chatId = loader.getChatId();
     if (chatId != 0) {
       if (Log.isEnabled(Log.TAG_MESSAGES_LOADER)) {
@@ -942,7 +944,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         }
         MessageProvider provider = (MessageProvider) view;
         TGMessage msg = provider.getMessage();
-        if (msg.markAsViewed() || msg.containsUnreadReactions()) {
+        if (msg.markAsViewed() || msg.containsUnreadReactions() || msg.xgramContainsUnreadPollVotes()) {
           long messageId = msg.getBiggestId();
           if (msg.containsUnreadMention() && messageId > lastViewedMentionMessageId) {
             lastViewedMentionMessageId = messageId;
@@ -2963,6 +2965,20 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     }
   }
 
+  /** XGram: a vote on a poll of yours, or its votes were seen. A poll on screen is seen right away. */
+  private void xgramUpdateMessageUnreadPollVotes (long messageId, boolean hasUnreadPollVotes) {
+    if (xgramDeferWhileSliding(() -> xgramUpdateMessageUnreadPollVotes(messageId, hasUnreadPollVotes))) {
+      return;
+    }
+    if (!hasUnreadPollVotes && xgramClosestPollVotes != null) {
+      xgramClosestPollVotes.removeIf(message -> message.id == messageId); // seen while scrolling: the button skips it
+    }
+    int index = adapter.indexOfMessageContainer(messageId);
+    if (index != -1 && adapter.getItem(index).xgramSetContainsUnreadPollVotes(messageId, hasUnreadPollVotes) && hasUnreadPollVotes) {
+      viewMessages(false);
+    }
+  }
+
   public void updateMessageInteractionInfo (long messageId, @Nullable TdApi.MessageInteractionInfo interactionInfo) {
     if (xgramDeferWhileSliding(() -> updateMessageInteractionInfo(messageId, interactionInfo))) {
       return; // XGram, frame drops: reactions and view counts
@@ -3867,6 +3883,41 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
 
 
 
+  // XGram: new votes on your polls. The button goes from poll to poll, the oldest first; seen, a poll leaves the list.
+
+  private ArrayList<TdApi.Message> xgramClosestPollVotes;
+  private CancellableResultHandler xgramPollVotesHandler;
+
+  public void xgramScrollToNextPollVotes () {
+    if (xgramClosestPollVotes != null && !xgramClosestPollVotes.isEmpty()) {
+      TdApi.Message message = xgramClosestPollVotes.remove(xgramClosestPollVotes.size() - 1);
+      highlightMessage(new MessageId(message.chatId, message.id), HIGHLIGHT_MODE_NORMAL, null, true);
+      return;
+    }
+    if (xgramPollVotesHandler != null) {
+      return;
+    }
+    xgramPollVotesHandler = new CancellableResultHandler() {
+      @Override
+      public void processResult (final TdApi.Object object) {
+        tdlib.ui().post(() -> {
+          if (xgramPollVotesHandler != this) {
+            return;
+          }
+          xgramPollVotesHandler = null;
+          if (object.getConstructor() == TdApi.FoundChatMessages.CONSTRUCTOR && ((TdApi.FoundChatMessages) object).messages.length > 0) {
+            xgramClosestPollVotes = new ArrayList<>();
+            Collections.addAll(xgramClosestPollVotes, ((TdApi.FoundChatMessages) object).messages); // the newest first
+            xgramScrollToNextPollVotes();
+          }
+        });
+      }
+    };
+    tdlib.client().send(new TdApi.SearchChatMessages(loader.getChatId(), loader.getTopicId(), null, null, 0, 0, 50, new TdApi.SearchMessagesFilterUnreadPollVote()), xgramPollVotesHandler);
+  }
+
+
+
   // Search
 
   public boolean isReadyToSearch () {
@@ -4642,6 +4693,20 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     tdlib.ui().post(() -> {
       if (loader.getChatId() == chatId) {
         updateMessageUnreadReactions(messageId, unreadReactions);
+      }
+    });
+  }
+
+  @Override
+  public void onMessageUnreadPollVotesChanged (long chatId, long messageId, boolean hasUnreadPollVote, int unreadPollVoteCount) {
+    int sentMessageIndex = indexOfSentMessage(chatId, messageId);
+    if (sentMessageIndex != -1) {
+      sentMessages.get(sentMessageIndex).containsUnreadPollVotes = hasUnreadPollVote;
+      return;
+    }
+    tdlib.ui().post(() -> {
+      if (loader.getChatId() == chatId) {
+        xgramUpdateMessageUnreadPollVotes(messageId, hasUnreadPollVote);
       }
     });
   }

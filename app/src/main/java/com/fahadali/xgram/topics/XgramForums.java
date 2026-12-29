@@ -1245,7 +1245,7 @@ public final class XgramForums {
       colors.append(ViewController.OptionColor.NORMAL);
       icons.append(R.drawable.baseline_playlist_add_check_24);
     }
-    if (topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0) {
+    if (topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0 || topic.unreadPollVoteCount > 0) {
       ids.append(R.id.btn_xgramTopicRead);
       titles.append(R.string.XgramMarkTopicAsRead);
       colors.append(ViewController.OptionColor.NORMAL);
@@ -1368,15 +1368,22 @@ public final class XgramForums {
     if (topic.unreadReactionCount > 0) {
       tdlib.send(new TdApi.ReadAllForumTopicReactions(chatId, topic.info.forumTopicId), tdlib.typedOkHandler());
     }
+    if (topic.unreadPollVoteCount > 0) {
+      tdlib.send(new TdApi.ReadAllForumTopicPollVotes(chatId, topic.info.forumTopicId), tdlib.typedOkHandler());
+    }
     if (topic.lastMessage != null && topic.unreadCount > 0) {
       tdlib.send(new TdApi.ViewMessages(chatId, new long[] {topic.lastMessage.id}, new TdApi.MessageSourceForumTopicHistory(), true), tdlib.typedOkHandler());
     }
   }
 
-  /** Marks every topic of a forum as read on the server: mentions and reactions at once, then each unread topic. */
+  /** Marks every topic of a forum as read on the server: mentions, reactions and poll votes at once, then each unread topic. */
   public static void markAllTopicsAsRead (Tdlib tdlib, long chatId) {
     tdlib.send(new TdApi.ReadAllChatMentions(chatId), tdlib.typedOkHandler());
     tdlib.send(new TdApi.ReadAllChatReactions(chatId), tdlib.typedOkHandler());
+    final TdApi.Chat chat = tdlib.chat(chatId);
+    if (chat != null && chat.unreadPollVoteCount > 0) {
+      tdlib.send(new TdApi.ReadAllChatPollVotes(chatId), tdlib.typedOkHandler());
+    }
     // Topics are sorted by their last message, so unread ones come first.
     readTopicsPage(tdlib, chatId, 0, 0, 0, 0);
   }

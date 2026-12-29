@@ -619,6 +619,7 @@ public final class ForumTopicList implements ChatListener, MessageListener, Dest
       a.unreadCount == b.unreadCount &&
       a.unreadMentionCount == b.unreadMentionCount &&
       a.unreadReactionCount == b.unreadReactionCount &&
+      a.unreadPollVoteCount == b.unreadPollVoteCount &&
       a.lastReadOutboxMessageId == b.lastReadOutboxMessageId &&
       sameMessage(a.lastMessage, b.lastMessage) &&
       sameDraft(a.draftMessage, b.draftMessage) &&
@@ -998,7 +999,7 @@ public final class ForumTopicList implements ChatListener, MessageListener, Dest
     }
     for (int i = Math.max(0, fromIndex); i < topics.size(); i++) {
       TdApi.ForumTopic topic = topics.get(i);
-      if (topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0) {
+      if (topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0 || topic.unreadPollVoteCount > 0) {
         scheduleRefresh(topic.info.forumTopicId);
       }
     }

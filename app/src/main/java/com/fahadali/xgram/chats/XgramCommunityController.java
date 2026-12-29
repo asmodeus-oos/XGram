@@ -710,6 +710,11 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     }
 
     @Override
+    public void onChatUnreadPollVoteCount (long chatId, int unreadPollVoteCount, boolean availabilityChanged) {
+      markDirty(chatId);
+    }
+
+    @Override
     public void onChatDefaultDisableNotifications (long chatId, boolean defaultDisableNotifications) {
       markDirty(chatId);
     }

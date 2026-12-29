@@ -259,6 +259,14 @@ public class ChatsRecyclerView extends CustomRecyclerView implements ClickHelper
     }
   }
 
+  /** XGram: new votes on your polls, or none any more. */
+  public void xgramUpdateUnreadPollVotes (long chatId) {
+    int updated = adapter.xgramUpdateUnreadPollVotes(chatId);
+    if (updated != -1) {
+      invalidateViewAt(updated);
+    }
+  }
+
   public void updateChatUnreadMentionCount (long chatId, int unreadMentionCount) {
     int updated = adapter.updateChatUnreadMentionCount(chatId, unreadMentionCount);
     if (updated != -1) {

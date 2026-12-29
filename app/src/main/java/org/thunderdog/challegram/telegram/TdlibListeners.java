@@ -945,10 +945,17 @@ public class TdlibListeners {
 
   // updateChatUnreadPollVoteCount
 
-  void updateChatUnreadPollVoteCount (TdApi.UpdateChatUnreadPollVoteCount update, boolean availabilityChanged) {
+  void updateChatUnreadPollVoteCount (TdApi.UpdateChatUnreadPollVoteCount update, boolean availabilityChanged, TdApi.Chat chat, @Nullable TdlibChatList[] chatLists) {
     runChatUpdate(update.chatId, listener ->
       listener.onChatUnreadPollVoteCount(update.chatId, update.unreadPollVoteCount, availabilityChanged)
     );
+    if (chatLists != null) {
+      for (TdlibChatList chatList : chatLists) {
+        runChatListUpdate(chatList, listener ->
+          listener.onChatListItemChanged(chatList, chat, availabilityChanged ? ChatListListener.ItemChangeType.UNREAD_AVAILABILITY_CHANGED : ChatListListener.ItemChangeType.READ_INBOX)
+        );
+      }
+    }
   }
 
   // updateChatUnreadReactionCount
