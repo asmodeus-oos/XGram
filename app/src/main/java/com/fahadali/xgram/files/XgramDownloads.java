@@ -202,6 +202,11 @@ public final class XgramDownloads {
     tell(tdlib);
   }
 
+  /** For Kotlin, which can't name ChatId (a file of Kotlin functions with a name for Java). */
+  static boolean isSecret (long chatId) {
+    return ChatId.isSecret(chatId);
+  }
+
   private static void tell (Tdlib tdlib) {
     for (Listener listener : listeners) {
       listener.onDownloadsProgress(tdlib);

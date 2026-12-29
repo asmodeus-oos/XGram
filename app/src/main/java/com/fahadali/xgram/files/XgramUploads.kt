@@ -27,7 +27,6 @@ import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.data.TD
 import org.thunderdog.challegram.telegram.FileUpdateListener
 import org.thunderdog.challegram.telegram.Tdlib
-import tgx.td.ChatId
 
 /**
  * What you are sending, from all chats: how far each file is, and those that couldn't be sent, until they are sent again or
@@ -182,7 +181,7 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
 
     /** Not from secret, hidden and locked chats, as with the downloads: the files' names and pictures stay in them. */
     private fun fileOf(message: TdApi.Message): TdApi.File? =
-      if (ChatId.isSecret(message.chatId) || XDriveIndex.isIndexDocument(message)) null else XDriveItems.fileOf(message)
+      if (XgramDownloads.isSecret(message.chatId) || XDriveIndex.isIndexDocument(message)) null else XDriveItems.fileOf(message)
 
     /** A message begins its way. One whose file Telegram has already (forwarded, sent before) has nothing to upload. */
     @JvmStatic
