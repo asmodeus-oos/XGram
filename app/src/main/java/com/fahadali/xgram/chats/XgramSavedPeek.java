@@ -71,11 +71,11 @@ public final class XgramSavedPeek {
   }
 
   /**
-   * Opens it over {@code page}, out of {@code source}, or out of {@code row} with corners of {@code corner} where that is no
-   * view of its own. {@code subtitle}: under the chat's name. {@code onOpened}: it is there, or won't come after all.
+   * Opens it over {@code page}, out of {@code source}, or out of {@code row} where that is no view
+   * of its own. {@code subtitle}: under the chat's name. {@code onOpened}: it is there, or won't come after all.
    * {@code onAction} gets the id of the button that was picked. False: it can't open, the page shows its menu.
    */
-  public static boolean open (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, float corner, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, Runnable onOpened, RunnableInt onAction) {
+  public static boolean open (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, Runnable onOpened, RunnableInt onAction) {
     if (!isOn()) {
       return false;
     }
@@ -97,7 +97,7 @@ public final class XgramSavedPeek {
         return;
       }
       pending = null;
-      if (page.isDestroyed() || !source.isAttachedToWindow() || !show(page, source, row, corner, (MessagesController) c, topic, subtitle, canMove, onAction)) {
+      if (page.isDestroyed() || !source.isAttachedToWindow() || !show(page, source, row, (MessagesController) c, topic, subtitle, canMove, onAction)) {
         c.destroy();
         onOpened.run();
       } else {
@@ -108,7 +108,7 @@ public final class XgramSavedPeek {
     return true;
   }
 
-  private static boolean show (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, float corner, MessagesController c, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
+  private static boolean show (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, MessagesController c, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
     final Tdlib tdlib = page.tdlib();
     final BaseActivity activity = page.context();
     final ForceTouchView.ForceTouchContext context = new ForceTouchView.ForceTouchContext(tdlib, source, c.getValue(), c);
@@ -121,7 +121,7 @@ public final class XgramSavedPeek {
     }
     context.setAnimationSourcePoint(Math.round(at.centerX()), Math.round(at.centerY()));
     if (row != null) {
-      context.xgramSetRow(row, corner);
+      context.xgramSetRow(row);
     }
     // Whose messages they are, not Saved Messages
     final String title = XgramSavedTopics.title(tdlib, topic);

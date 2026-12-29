@@ -136,16 +136,59 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
     return xgramHeld;
   }
 
+  private float xgramDownX, xgramDownY;
+  private final Runnable xgramHoldSoon = () -> {
+    if (needForceTouch(xgramDownX, xgramDownY) != FORCE_TOUCH_NONE && com.fahadali.xgram.chats.XgramChatLongPress.mode() != com.fahadali.xgram.chats.XgramChatLongPress.MODE_QUICK) {
+      xgramHold(true, 0L);
+    }
+  };
+
+  /** Rows of a list do, not a header, a bar or a message. */
+  private boolean xgramGivesWay () {
+    return this instanceof org.thunderdog.challegram.component.dialogs.ChatView || this instanceof BetterChatView || this instanceof SmallChatView ||
+      this instanceof VerticalChatView || this instanceof org.thunderdog.challegram.component.user.UserView;
+  }
+
+  /** A finger that stays feels the row give way while the long press is still counting. */
+  private void xgramHoldOnTouch (MotionEvent e) {
+    switch (e.getActionMasked()) {
+      case MotionEvent.ACTION_DOWN: {
+        xgramDownX = e.getX();
+        xgramDownY = e.getY();
+        removeCallbacks(xgramHoldSoon);
+        if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && xgramGivesWay()) {
+          postDelayed(xgramHoldSoon, com.fahadali.xgram.appearance.XgramM3Preview.HOLD_AFTER_MS);
+        }
+        break;
+      }
+      case MotionEvent.ACTION_MOVE: {
+        if (forceTouchHelper.inLongPress() || Math.max(Math.abs(e.getX() - xgramDownX), Math.abs(e.getY() - xgramDownY)) <= org.thunderdog.challegram.tool.Screen.getTouchSlop()) {
+          break;
+        }
+        // It slides away: no long press any more
+      }
+      case MotionEvent.ACTION_CANCEL:
+      case MotionEvent.ACTION_UP: {
+        removeCallbacks(xgramHoldSoon);
+        if (pendingController == null) {
+          xgramHold(false, 0L); // nothing is being read for it, or the card is there and has let go of it already
+        }
+        break;
+      }
+    }
+  }
+
   private void xgramHold (boolean held, long delay) {
-    if (held ? !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() || com.fahadali.xgram.appearance.XgramMotion.reduce() : xgramHold == null) {
+    if (held ? xgramHold != null || !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() || com.fahadali.xgram.appearance.XgramMotion.reduce() : xgramHold == null) {
       return;
     }
     if (xgramHold != null) {
       xgramHold.cancel();
     }
     final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(xgramHeld, held ? com.fahadali.xgram.appearance.XgramM3Preview.HELD_SCALE : 1f);
-    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST));
-    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST));
+    final int token = held ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_SLOW : com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST;
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(token));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token));
     animator.setStartDelay(delay);
     animator.addUpdateListener(a -> {
       xgramHeld = (float) a.getAnimatedValue();
@@ -303,7 +346,9 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
       }
     }
     if (isEnabled()) {
-      return forceTouchHelper.onTouchEvent(this, e) || res;
+      res = forceTouchHelper.onTouchEvent(this, e) || res;
+      xgramHoldOnTouch(e);
+      return res;
     }
     return false;
   }

@@ -110,8 +110,25 @@ public final class XgramM3Preview {
   }
 
   /** A held row gives way by this much until its preview is there, and is let go {@link #HOLD_RELEASE_MS} later, under the card. */
-  public static final float HELD_SCALE = .96f;
-  public static final long HOLD_RELEASE_MS = 140L;
+  public static final float HELD_SCALE = .95f;
+  public static final long HOLD_RELEASE_MS = 160L;
+  /** Its corners by then, in dp, where the row draws its own shape (Compose). */
+  public static final float HELD_CORNER = 24f;
+  /** A finger that stays this long makes the row give way: a tap is over by then, and the long press still has a while to go. */
+  public static final long HOLD_AFTER_MS = 160L;
+
+  // A row that becomes the card has a long way to go: slower than SPATIAL_SLOW, with the same slight overshoot
+  private static final float GROW_K = 160f, GROW_Z = .8f, GROW_CALM_Z = 1f;
+
+  /** Milliseconds {@link #growSpring} takes to settle. */
+  public static long growDuration (boolean calm) {
+    return (long) Math.ceil(XgramMotion.settleSeconds(GROW_K, calm ? GROW_CALM_Z : GROW_Z, 0f, XgramMotion.SETTLE_EPS) * 1000f);
+  }
+
+  /** The held row becomes the card. {@code calm}: without the overshoot. */
+  public static android.view.animation.Interpolator growSpring (boolean calm) {
+    return XgramMotion.interpolator(GROW_K, calm ? GROW_CALM_Z : GROW_Z, 0f, growDuration(calm));
+  }
 
   /** The scrim behind the card; the color is read on every draw, so theme switches need no listener. */
   public static final class ScrimDrawable extends Drawable {

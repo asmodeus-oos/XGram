@@ -1063,6 +1063,7 @@ public class ForceTouchView extends FrameLayoutFix implements
   private boolean xgramPulled;
   /** The photo in a row of the chat list is this much closer to the edge than the one in the header row. */
   private float xgramRowShift;
+  private float xgramRowCorner;
   private boolean xgramRowHidden;
   /** How much of the card's height is there, and its corners, both before its scale. */
   private float xgramShown, xgramCorner;
@@ -1077,6 +1078,7 @@ public class ForceTouchView extends FrameLayoutFix implements
       if (!forceTouchContext.xgramRow.read(xgramRow)) {
         return false;
       }
+      xgramRowCorner = forceTouchContext.xgramRow.corner();
     } else {
       if (!(forceTouchContext.sourceView instanceof BaseView)) {
         return false; // a whole message with comments is no row
@@ -1174,7 +1176,7 @@ public class ForceTouchView extends FrameLayoutFix implements
     final float over = Math.max(0f, factor - 1f) * (isMaximizing || xgramPulled ? 1f - xgramRevealFrom : (height - xgramRow.height()) / height);
 
     xgramShown = shown / scale;
-    xgramCorner = MathUtils.fromTo(forceTouchContext.xgramRow != null ? forceTouchContext.xgramRowCorner : Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), cardRadius(), in) / scale;
+    xgramCorner = MathUtils.fromTo(forceTouchContext.xgramRow != null ? xgramRowCorner : Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), cardRadius(), in) / scale;
     contentWrap.setScaleX(scale * (1f + over));
     contentWrap.setScaleY(scale * (1f + over));
     contentWrap.setTranslationX(left - contentWrap.getLeft() - width * over / 2f);
@@ -1240,7 +1242,7 @@ public class ForceTouchView extends FrameLayoutFix implements
       button.setScaleX(0f);
       button.setScaleY(0f);
       button.animate().scaleX(1f).scaleY(1f)
-        .setStartDelay(160L + step * i)
+        .setStartDelay((xgramGrows ? 240L : 160L) + step * i)
         .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(token))
         .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token)).start();
     }
@@ -1608,6 +1610,11 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && forceTouchContext.isMatchParent) {
       revealAnimator.setStartDelay(68l);
     }
+    if (xgramGrows) {
+      // XGram M3E: the held row becomes the card, slow enough to be seen
+      revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramM3Preview.growSpring(Device.NEED_REDUCE_BOUNCE));
+      revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramM3Preview.growDuration(Device.NEED_REDUCE_BOUNCE));
+    }
     xgramPopButtons();
     revealAnimator.animateTo(1f);
   }
@@ -1653,14 +1660,18 @@ public class ForceTouchView extends FrameLayoutFix implements
     } else {
       revealAnimator.setStartDelay(0);
       if (xgram) {
-        // XGram M3E: closes without an overshoot: back into the row, where that still is, on the standard spatial spring;
+        // XGram M3E: closes without an overshoot: back into the row, where that still is, on the slow standard spatial spring;
         // otherwise on the fast-settling effects spring (scale back towards the row and fade)
         if (revealFactor >= 1f && xgramGrows && (lastActionId != 0 || !xgramReadRow())) { // an action can move the row
           xgramSetGrows(false);
         }
-        final int token = xgramGrows ? com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT;
-        revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.springClamped(token));
-        revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token));
+        if (xgramGrows) {
+          com.fahadali.xgram.appearance.XgramAppMotion.use(revealAnimator, com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_SLOW, true);
+        } else {
+          final int token = com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT;
+          revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.springClamped(token));
+          revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token));
+        }
       }
       revealAnimator.animateTo(0f);
       performAction(false);
@@ -1867,17 +1878,17 @@ public class ForceTouchView extends FrameLayoutFix implements
     /** XGram: a row that is no view of its own (Compose): where it is on the screen now; false when it is gone. */
     public interface XgramRow {
       boolean read (RectF out);
+      /** The radius of its corners now. */
+      float corner ();
       /** The card has taken its place, or gives it back. */
       void hide (boolean hide);
     }
 
     private @Nullable XgramRow xgramRow;
-    private float xgramRowCorner;
 
-    /** XGram: the held row, where the source view is a whole page. {@code corner}: its corners' radius. */
-    public void xgramSetRow (XgramRow row, @Px float corner) {
+    /** XGram: the held row, where the source view is a whole page. */
+    public void xgramSetRow (XgramRow row) {
       this.xgramRow = row;
-      this.xgramRowCorner = corner;
     }
 
     /** XGram: instead of the name and photo of the chat that the messages are in. */
