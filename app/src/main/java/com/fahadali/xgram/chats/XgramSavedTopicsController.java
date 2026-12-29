@@ -140,7 +140,8 @@ public final class XgramSavedTopicsController extends RecyclerViewController<Voi
     if (topic == null) {
       return false;
     }
-    if (XgramSavedPeek.open(this, v, null, topic, com.fahadali.xgram.appearance.XgramR6B5Pages.shortDate(topic.lastMessage != null ? topic.lastMessage.date : 0), true, id -> act(topic, id))) {
+    final int[] location = org.thunderdog.challegram.tool.Views.getLocationOnScreen(v);
+    if (XgramSavedPeek.open(this, v, location[1] + v.getHeight() / 2, topic, com.fahadali.xgram.appearance.XgramR6B5Pages.shortDate(topic.lastMessage != null ? topic.lastMessage.date : 0), true, id -> act(topic, id))) {
       return true;
     }
     final IntList ids = new IntList(5);

@@ -209,14 +209,6 @@ public class ForceTouchView extends FrameLayoutFix implements
           c.restoreToCount(saveCount);
           return more;
         }
-        if (xgram && targetHeaderView != null && child == forceTouchContext.contentView) {
-          // XGram M3E: while the card grows, the content slides in from under the header row (xgramGrow)
-          final int saveCount = c.save();
-          c.clipRect(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
-          final boolean more = super.drawChild(c, child, drawingTime);
-          c.restoreToCount(saveCount);
-          return more;
-        }
         return super.drawChild(c, child, drawingTime);
       }
 
@@ -260,17 +252,7 @@ public class ForceTouchView extends FrameLayoutFix implements
       // XGram M3E: the card's own color, see-through with Frosted bars on
       final com.fahadali.xgram.appearance.XgramExpressive.MorphDrawable card = com.fahadali.xgram.appearance.XgramM3Preview.newCard(contentWrap);
       ViewUtils.setBackground(contentWrap, card);
-      contentWrap.setOutlineProvider(new android.view.ViewOutlineProvider() {
-        @Override
-        public void getOutline (View view, android.graphics.Outline outline) {
-          BACKGROUND.getOutline(view, outline); // the shadow comes in with it
-          if (xgramGrows && revealFactor < 1f && !outline.isEmpty()) {
-            final float alpha = outline.getAlpha();
-            outline.setRoundRect(0, 0, view.getWidth(), Math.round(xgramShown), xgramCorner);
-            outline.setAlpha(alpha);
-          }
-        }
-      });
+      contentWrap.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND); // the shadow comes in with it
     } else
     ViewUtils.setBackground(contentWrap, new Drawable() {
       @Override
@@ -349,7 +331,6 @@ public class ForceTouchView extends FrameLayoutFix implements
     } else if (xgram) {
       // XGram M3E: the M3 scrim (32% black) behind the card instead of an opaque backdrop
       backgroundView.setBackground(new com.fahadali.xgram.appearance.XgramM3Preview.ScrimDrawable());
-      backgroundView.forceHasOverlappingRendering(false); // one color: it fades without a layer of its own
       themeListenerList.addThemeInvalidateListener(backgroundView);
     } else {
       ViewSupport.setThemedBackground(backgroundView, ColorId.previewBackground);
@@ -983,8 +964,6 @@ public class ForceTouchView extends FrameLayoutFix implements
    * counts the difference of the two twice: a preview as tall as its room (a chat's) went that much higher, under the status
    * bar. Where this view ends up shorter than the height the preview was guessed for (MessagesController.getForcePreviewHeight,
    * some One UI builds) the card takes from the margins, first from the top one, down to 8dp under the status bar.
-   * XGram M3E: a card that grows out of a row opens where the row is, as a menu does: its header row stays on the line of the
-   * held chat and the card unfolds downwards. Without enough room below it moves up as far as it has to.
    */
   private void xgramPlaceCard () {
     final int height = contentWrap.getHeight();
@@ -994,17 +973,7 @@ public class ForceTouchView extends FrameLayoutFix implements
     final ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) contentWrap.getLayoutParams();
     final int free = getMeasuredHeight() - margins.topMargin - margins.bottomMargin - height;
     final int minTop = Math.min(margins.topMargin, Math.max(0, Screen.getStatusBarHeight() + Screen.dp(8f) - Views.getLocationInWindow(this)[1]));
-    int top = free >= 0 ? margins.topMargin + free / 2 : Math.max(minTop, margins.topMargin + free);
-    if (pendingCustomPopup == null && revealFactor <= 0f) {
-      xgramAnchorY = xgramReadRow() ? xgramRow.centerY() : Float.NaN;
-    }
-    if (!Float.isNaN(xgramAnchorY)) {
-      final int edge = Screen.dp(12f);
-      final int highest = Math.min(top, HeaderView.getTopOffset() + edge);
-      final int bar = buttonsList != null && buttonsList.getParent() == this ? com.fahadali.xgram.appearance.XgramM3Preview.barSpace() : 0;
-      final int lowest = Math.max(top, getMeasuredHeight() - xgramNavigationInset() - edge - bar - height);
-      top = Math.max(highest, Math.min(lowest, Math.round(xgramAnchorY - targetHeaderView.getTop() - targetHeaderView.getHeight() / 2f)));
-    }
+    final int top = free >= 0 ? margins.topMargin + free / 2 : Math.max(minTop, margins.topMargin + free);
     contentWrap.offsetTopAndBottom(top - contentWrap.getTop());
   }
 
@@ -1031,25 +1000,11 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (cardWidth == 0 || cardHeight == 0) {
       return;
     }
-    if (pendingCustomPopup == null && (revealFactor <= 0f || revealFactor >= 1f)) {
-      xgramSetGrows(xgramReadRow());
-    } else if (xgramGrows) {
-      xgramGrow(revealFactor); // on its way: from where it started, wherever the row is by now
-    }
-    if (!xgramGrows) {
-      xgramSetPivots();
-    }
-  }
-
-  /** The card that scales up does so about the held row, and its toolbar about the same point. */
-  private void xgramSetPivots () {
-    final boolean hasBar = buttonsList != null && buttonsList.getParent() == this;
-    final int cardWidth = contentWrap.getWidth(), cardHeight = contentWrap.getHeight();
     final float pivotX = contentWrap.getLeft() + cardWidth / 2f;
     float pivotY = contentWrap.getTop() + cardHeight / 2f;
     final View source = forceTouchContext.sourceView;
-    if (forceTouchContext.xgramRow != null && forceTouchContext.sourcePoint != null) {
-      pivotY = Math.max(contentWrap.getTop(), Math.min(contentWrap.getBottom(), forceTouchContext.sourcePoint.y - Views.getLocationOnScreen(this)[1]));
+    if (forceTouchContext.xgramHasSourceY) {
+      pivotY = Math.max(contentWrap.getTop(), Math.min(contentWrap.getBottom(), forceTouchContext.xgramSourceY - Views.getLocationOnScreen(this)[1]));
     } else if (source != null && source.getHeight() > 0 && source.isAttachedToWindow()) {
       final int sourceY = Views.getLocationOnScreen(source)[1]; // a shared array: read before the next call
       final int selfY = Views.getLocationOnScreen(this)[1];
@@ -1063,207 +1018,6 @@ public class ForceTouchView extends FrameLayoutFix implements
     }
   }
 
-  // XGram M3E: the held row itself becomes the card of a chat's preview, and the card goes back into it. The row's photo and
-  // name are where the card's header row starts, the header goes up, the newest messages go down with the lower edge, and the
-  // chat unrolls between them; the toolbar follows under the card. Anything without a row to start from scales up as before.
-
-  /** Where the row is, in this view. */
-  private final RectF xgramRow = new RectF();
-  private long xgramRowChatId;
-  /** The middle of the row the card opened from, NaN for none. */
-  private float xgramAnchorY = Float.NaN;
-  private boolean xgramGrows;
-  /** The finger pulls the open card towards the full page. */
-  private boolean xgramPulled;
-  /** The photo in a row of the chat list is this much closer to the edge than the one in the header row. */
-  private float xgramRowShift;
-  private float xgramRowCorner;
-  private boolean xgramRowHidden;
-  /** How much of the card's height is there, and its corners, both before its scale. */
-  private float xgramShown, xgramCorner;
-
-  /** Reads where the row is now. False: there is none any more, or a card can't start from it. */
-  private boolean xgramReadRow () {
-    final int width = contentWrap.getWidth(), height = contentWrap.getHeight();
-    if (!forceTouchContext.isMatchParent || targetHeaderView == null || width == 0 || height == 0 || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
-      return false;
-    }
-    if (forceTouchContext.xgramRow != null) {
-      if (!forceTouchContext.xgramRow.read(xgramRow)) {
-        return false;
-      }
-      xgramRowCorner = forceTouchContext.xgramRow.corner();
-    } else {
-      if (!(forceTouchContext.sourceView instanceof BaseView)) {
-        return false; // a whole message with comments is no row
-      }
-      final BaseView source = (BaseView) forceTouchContext.sourceView;
-      if (source.getHeight() == 0 || !source.isAttachedToWindow()) {
-        return false;
-      }
-      final long chatId = source.getPreviewChatId();
-      if (xgramRowChatId == 0) {
-        xgramRowChatId = chatId;
-      } else if (xgramRowChatId != chatId) {
-        return false; // the list has moved meanwhile, another chat is there now
-      }
-      final int[] at = Views.getLocationOnScreen(source); // a shared array: read before the next call
-      xgramRow.set(at[0], at[1], at[0] + source.getWidth(), at[1] + source.getHeight());
-      if (source instanceof org.thunderdog.challegram.component.dialogs.ChatView) {
-        xgramRow.inset(Screen.dp(4f), Screen.dp(2f)); // as its press and selection tiles
-        xgramRowShift = Screen.dp(10f);
-      }
-    }
-    final int[] own = Views.getLocationOnScreen(this);
-    xgramRow.offset(-own[0], -own[1]);
-    // As wide as the card, it must not be taller than it (a long message with comments)
-    return xgramRow.width() > 0f && xgramRow.height() > 0f && xgramRow.height() * width <= xgramRow.width() * height;
-  }
-
-  private void xgramSetGrows (boolean grows) {
-    final boolean hasBar = buttonsList != null && buttonsList.getParent() == this;
-    if (grows) {
-      xgramGrows = true;
-      contentWrap.setPivotX(0f);
-      contentWrap.setPivotY(0f);
-      if (hasBar) {
-        buttonsList.setPivotX(buttonsList.getWidth() / 2f);
-        buttonsList.setPivotY(0f);
-      }
-      xgramGrow(revealFactor);
-    } else if (xgramGrows) {
-      xgramGrows = false;
-      xgramHideRow(false);
-      contentWrap.setTranslationX(0f);
-      contentWrap.setTranslationY(0f);
-      forceTouchContext.contentView.setTranslationY(0f);
-      forceTouchContext.contentView.setClipBounds(null);
-      if (targetHeaderView != null) {
-        targetHeaderView.setScaleX(1f);
-        targetHeaderView.setScaleY(1f);
-        targetHeaderView.setTranslationX(0f);
-        targetHeaderView.setTranslationY(0f);
-      }
-      if (hasBar) {
-        buttonsList.setTranslationY(0f);
-        popupWrapView.setTranslationY(0f);
-      }
-      contentWrap.invalidateOutline();
-      xgramSetPivots();
-      final float factor = revealFactor;
-      revealFactor = -1f; // drawn anew, as one that scales
-      setRevealFactor(factor);
-    }
-  }
-
-  /** The row is the card now: there aren't two of them. It is back as soon as the card fades over it. */
-  private void xgramHideRow (boolean hide) {
-    if (xgramRowHidden == hide || forceTouchContext == null) {
-      return;
-    }
-    xgramRowHidden = hide;
-    if (forceTouchContext.xgramRow != null) {
-      forceTouchContext.xgramRow.hide(hide);
-    } else if (forceTouchContext.sourceView != null) {
-      forceTouchContext.sourceView.setTransitionAlpha(hide ? 0f : 1f);
-    }
-  }
-
-  @Override
-  protected void onDetachedFromWindow () {
-    super.onDetachedFromWindow();
-    xgramHideRow(false);
-  }
-
-  private static final Rect xgramClip = new Rect();
-
-  private void xgramGrow (float factor) {
-    final float in = MathUtils.clamp(factor);
-    final float width = contentWrap.getWidth(), height = contentWrap.getHeight();
-    final float scale = MathUtils.fromTo(xgramRow.width(), width, in) / width;
-    final float shown = MathUtils.fromTo(xgramRow.height(), height, in);
-    final float left = MathUtils.fromTo(xgramRow.left, contentWrap.getLeft(), in);
-    final float top = MathUtils.fromTo(xgramRow.top, contentWrap.getTop(), in);
-    // Past its size: the last bit of the spring, or the pull towards the full page
-    final float over = Math.max(0f, factor - 1f) * (isMaximizing || xgramPulled ? 1f - xgramRevealFrom : (height - xgramRow.height()) / height);
-
-    // The spring goes past the end where the card grows to, the edge at the row stays
-    final float room = height - xgramRow.height();
-    final float pivotY = isMaximizing || xgramPulled || room <= 0f ? .5f : MathUtils.clamp((xgramRow.top - contentWrap.getTop()) / room);
-
-    xgramShown = shown / scale;
-    xgramCorner = MathUtils.fromTo(forceTouchContext.xgramRow != null ? xgramRowCorner : Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), cardRadius(), in) / scale;
-    contentWrap.setScaleX(scale * (1f + over));
-    contentWrap.setScaleY(scale * (1f + over));
-    contentWrap.setTranslationX(left - contentWrap.getLeft() - width * over / 2f);
-    contentWrap.setTranslationY(top - contentWrap.getTop() - height * over * pivotY);
-    contentWrap.invalidateOutline();
-    final View content = forceTouchContext.contentView;
-    content.setTranslationY(in < 1f ? xgramShown - height : 0f);
-    if (in < 1f) {
-      // The header row keeps its size while a narrow row (half a page, a pane) widens, on the line of the row's photo
-      final boolean rtl = Lang.rtl();
-      final float size = Math.max(1f, 1f / scale), headerHeight = targetHeaderView.getHeight();
-      final float spare = (xgramRow.height() - headerHeight * Math.max(1f, scale)) / 2f;
-      final float headerY = Math.abs(spare) < headerHeight / 2f ? spare * (1f - in) / scale : 0f;
-      targetHeaderView.setPivotX(rtl ? targetHeaderView.getWidth() : 0f);
-      targetHeaderView.setPivotY(0f);
-      targetHeaderView.setScaleX(size);
-      targetHeaderView.setScaleY(size);
-      targetHeaderView.setTranslationX((rtl ? xgramRowShift : -xgramRowShift) * (1f - in) / scale);
-      targetHeaderView.setTranslationY(headerY);
-      xgramClip.set(0, Math.max(0, Math.round(targetHeaderView.getTop() + headerHeight * size + headerY - content.getTop() - content.getTranslationY())), content.getWidth(), content.getHeight());
-      content.setClipBounds(xgramClip);
-    } else {
-      targetHeaderView.setScaleX(1f);
-      targetHeaderView.setScaleY(1f);
-      targetHeaderView.setTranslationX(0f);
-      targetHeaderView.setTranslationY(0f);
-      content.setClipBounds(null);
-    }
-
-    // The card is there at once, over the row it looks like; the toolbar comes once there is a card to hang under
-    final float from = isMaximizing ? maximizingFromFactor : factor;
-    final float stays = isMaximizing ? 1f - MathUtils.clamp((factor - maximizingFromFactor) / (MAXIMIZE_FACTOR - maximizingFromFactor)) : 1f;
-    final float scrim = MathUtils.clamp(from) * stays;
-    final float card = MathUtils.clamp(from / .16f) * stays;
-    final float dim = com.fahadali.xgram.appearance.XgramM3Preview.SCRIM_ALPHA * scrim;
-    backgroundView.setAlpha(scrim);
-    com.fahadali.xgram.appearance.XgramFrost.fade(contentWrap, card, card < 1f ? dim : 0f);
-    xgramHideRow(isMaximizing || card >= 1f);
-    if (buttonsList != null && buttonsList.getParent() == this) {
-      final float bar = MathUtils.clamp((factor - .3f) / .5f);
-      final float barAlpha = MathUtils.clamp((from - .3f) / .5f) * stays;
-      final float barScale = (.7f + .3f * bar) * (1f + over);
-      final float barY = top + shown + height * over * (1f - pivotY) - contentWrap.getBottom();
-      buttonsList.setScaleX(barScale);
-      buttonsList.setScaleY(barScale);
-      buttonsList.setTranslationY(barY);
-      popupWrapView.setTranslationY(barY);
-      com.fahadali.xgram.appearance.XgramFrost.fade(buttonsList, barAlpha, barAlpha < 1f ? dim : 0f);
-      popupWrapView.setAlpha(barAlpha);
-    }
-  }
-
-  /** The toolbar's icons pop in one after the other. */
-  private void xgramPopButtons () {
-    if (!xgram || !forceTouchContext.isMatchParent || buttonsList == null || buttonsList.getParent() != this || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
-      return;
-    }
-    final int count = buttonsList.getChildCount();
-    final long step = Math.min(28L, 112L / Math.max(1, count - 1));
-    final int token = com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST;
-    for (int i = 0; i < count; i++) {
-      final View button = buttonsList.getChildAt(Lang.rtl() ? count - 1 - i : i);
-      button.setScaleX(0f);
-      button.setScaleY(0f);
-      button.animate().scaleX(1f).scaleY(1f)
-        .setStartDelay(160L + step * i)
-        .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(token))
-        .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token)).start();
-    }
-  }
-
   // Reveal animation
 
   private static final float REVEAL_FACTOR = .7f;
@@ -1273,7 +1027,6 @@ public class ForceTouchView extends FrameLayoutFix implements
 
   public void setBeforeMaximizeFactor (float factor) {
     if (revealFactor >= 1f) {
-      xgramPulled = true;
       setRevealFactor(1f + .1f * factor);
       if (revealAnimator != null) {
         revealAnimator.forceFactor(revealFactor);
@@ -1293,11 +1046,6 @@ public class ForceTouchView extends FrameLayoutFix implements
   private void setRevealFactor (float factor) {
     if (this.revealFactor != factor) {
       this.revealFactor = factor;
-
-      if (xgramGrows) {
-        xgramGrow(factor);
-        return;
-      }
 
       if (factor < 1f && path != null && forceTouchContext.animationType == ForceTouchContext.ANIMATION_TYPE_EXPAND_VERTICALLY) {
         drawingRect.left = MathUtils.fromTo(sourceRect.left, targetRect.left, factor);
@@ -1390,7 +1138,6 @@ public class ForceTouchView extends FrameLayoutFix implements
 
   private void destroy () {
     isDestroyed = true;
-    xgramHideRow(false);
     if (forceTouchContext.contentView instanceof Destroyable) {
       ((Destroyable) forceTouchContext.contentView).performDestroy();
     }
@@ -1626,7 +1373,6 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && forceTouchContext.isMatchParent) {
       revealAnimator.setStartDelay(68l);
     }
-    xgramPopButtons();
     revealAnimator.animateTo(1f);
   }
 
@@ -1671,18 +1417,9 @@ public class ForceTouchView extends FrameLayoutFix implements
     } else {
       revealAnimator.setStartDelay(0);
       if (xgram) {
-        // XGram M3E: closes without an overshoot: back into the row, where that still is, on the standard spatial spring;
-        // otherwise on the fast-settling effects spring (scale back towards the row and fade)
-        if (revealFactor >= 1f && xgramGrows && (lastActionId != 0 || !xgramReadRow())) { // an action can move the row
-          xgramSetGrows(false);
-        }
-        if (xgramGrows) {
-          com.fahadali.xgram.appearance.XgramAppMotion.use(revealAnimator, com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT, true);
-        } else {
-          final int token = com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT;
-          revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.springClamped(token));
-          revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token));
-        }
+        // XGram M3E: closes on the fast-settling effects spring, no overshoot (scale back towards the row and fade)
+        revealAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.springClamped(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT));
+        revealAnimator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT));
       }
       revealAnimator.animateTo(0f);
       performAction(false);
@@ -1886,20 +1623,13 @@ public class ForceTouchView extends FrameLayoutFix implements
       this.subtitle = subtitle;
     }
 
-    /** XGram: a row that is no view of its own (Compose): where it is on the screen now; false when it is gone. */
-    public interface XgramRow {
-      boolean read (RectF out);
-      /** The radius of its corners now. */
-      float corner ();
-      /** The card has taken its place, or gives it back. */
-      void hide (boolean hide);
-    }
+    private boolean xgramHasSourceY;
+    private int xgramSourceY;
 
-    private @Nullable XgramRow xgramRow;
-
-    /** XGram: the held row, where the source view is a whole page. */
-    public void xgramSetRow (XgramRow row) {
-      this.xgramRow = row;
+    /** XGram: the middle of the held row on the screen, where the source view is a whole page (Compose). */
+    public void xgramSetSourceY (@Px int screenY) {
+      this.xgramHasSourceY = true;
+      this.xgramSourceY = screenY;
     }
 
     /** XGram: instead of the name and photo of the chat that the messages are in. */
