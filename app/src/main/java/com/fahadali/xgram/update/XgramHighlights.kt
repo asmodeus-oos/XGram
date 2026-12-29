@@ -46,7 +46,10 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
   FLOATING_BOX(R.drawable.baseline_chat_bubble_24, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub),
   FAVORITE_CHATS(R.drawable.baseline_star_24, R.string.XgramFavoriteChats, R.string.XgramWnFavoritesText),
   VOICE_HQ(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub),
-  READ_ALOUD(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub);
+  READ_ALOUD(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub),
+  VOICE_TEXT(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText),
+  BUBBLES(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText),
+  PDF(R.drawable.baseline_description_24, R.string.XgramAllMedia14, R.string.XgramAllMedia14Text);
 
   /**
    * Try it, from [from]: Activity (its tab when the navigation bar has one; its switch in Activity and reminders while
@@ -82,6 +85,9 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       FAVORITE_CHATS -> XgramFeatureList.open(from, "FavoriteChats")
       VOICE_HQ -> XgramFeatureList.open(from, "ui/voiceHq")
       READ_ALOUD -> XgramFeatureList.open(from, "ui/readAloud")
+      VOICE_TEXT -> XgramFeatureList.open(from, "SpeechLanguages,Speech")
+      BUBBLES -> XgramFeatureList.open(from, "x:look/bubbleShape")
+      PDF -> XgramFeatureList.open(from, "ui/pdf")
     }
   }
 
@@ -118,11 +124,11 @@ internal object XgramWelcome {
   private const val KEY_HIGHLIGHTS = "xgram_welcome_highlights"
 
   /** Raise when [BUILT_IN] changes, so the next update shows the new set once. */
-  private const val HIGHLIGHTS_VERSION = 4
+  private const val HIGHLIGHTS_VERSION = 5
 
   /** 0.32.0's highlights, the welcome's carousel: the same in both designs. */
   val BUILT_IN: List<XgramFeature>
-    get() = listOf(XgramFeature.FLOATING_BOX, XgramFeature.FAVORITE_CHATS, XgramFeature.VOICE_HQ, XgramFeature.READ_ALOUD)
+    get() = listOf(XgramFeature.VOICE_TEXT, XgramFeature.BUBBLES, XgramFeature.PDF, XgramFeature.VOICE_HQ, XgramFeature.FAVORITE_CHATS)
 
   private val pmc
     get() = Settings.instance().pmc()

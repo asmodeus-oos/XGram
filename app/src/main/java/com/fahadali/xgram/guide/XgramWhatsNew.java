@@ -47,13 +47,18 @@ public final class XgramWhatsNew {
   }
 
   private static final Entry[] NOW = {
+    new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText, "x:look/bubbleShape", false),
+    new Entry(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech", false),
+    new Entry(R.drawable.baseline_description_24, R.string.XgramAllMedia14, R.string.XgramAllMedia14Text, "ui/pdf", false),
+    new Entry(R.drawable.baseline_zoom_out_map_24, R.string.XgramAllMedia15, R.string.XgramAllMedia15Text, "ui/roundWide", false),
     new Entry(R.drawable.baseline_chat_bubble_24, R.string.XgramFloatingBox, R.string.XgramFloatingBoxSub, "FloatingBox", false),
     new Entry(R.drawable.baseline_star_24, R.string.XgramFavoriteChats, R.string.XgramWnFavoritesText, "FavoriteChats", false),
     new Entry(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq", false),
     new Entry(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter", false),
+    new Entry(R.drawable.deproko_baseline_stickers_24, R.string.XgramAskSend, R.string.XgramAskSendText, "AskSendStickers", false),
+    new Entry(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText, null, false),
     new Entry(R.drawable.baseline_schedule_24, R.string.XgramWnMoment, R.string.XgramWnMomentText, null, false),
     new Entry(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub, "ui/readAloud", false),
-    new Entry(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech", false),
     new Entry(R.drawable.baseline_music_note_24, R.string.XgramSkipSilence, R.string.XgramSkipSilenceSub, "ui/skipSilence", false),
     new Entry(R.drawable.baseline_search_24, R.string.XgramPictureText, R.string.XgramPictureTextSub, "ui/pictureText", false),
     new Entry(R.drawable.baseline_format_text_24, R.string.XgramSelMenu, R.string.XgramWnSelMenuText, "SelectionMenu", false),
@@ -62,8 +67,12 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_keyboard_24, R.string.XgramWnUrdu, R.string.XgramWnUrduText, "UrduToUrdu,InputButtons", false),
     new Entry(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets", false),
     new Entry(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks", false),
+    new Entry(R.drawable.baseline_folder_24, R.string.XgramAllMore9, R.string.XgramAllMore9Text, "data/saveFiles", false),
     new Entry(R.drawable.baseline_lock_24, R.string.XgramLockShortcut, R.string.XgramWnLockText, "privacy/passcode", false),
-    new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText, "x:look/bubbleShape", false)
+    new Entry(R.drawable.baseline_forum_24, R.string.XgramForumTopicCount, R.string.XgramForumTopicCountSub, "ForumTopicCount", false),
+    new Entry(R.drawable.baseline_search_24, R.string.XgramTopicFind, R.string.XgramTopicFindText, null, false),
+    new Entry(R.drawable.baseline_poll_24, R.string.XgramPollVotes, R.string.XgramPollVotesText, null, false),
+    new Entry(R.drawable.deproko_baseline_pin_24, R.string.XgramSavedPin, R.string.XgramSavedPinText, "@SAVED", false)
   };
 
   private static final Entry[] BEFORE = {
