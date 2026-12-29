@@ -158,6 +158,10 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
       xgramVideoIcon = Drawables.get(parent.getResources(), com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_videocam_24));
       xgramMusicIcon = Drawables.get(parent.getResources(), com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_music_note_24));
       xgramClose = new com.fahadali.xgram.appearance.XgramM3Chat.DrawnIconButton(parent, R.drawable.baseline_close_24);
+      if (navigationController != null) { // the only one with a player bar
+        xgramNext = new com.fahadali.xgram.appearance.XgramM3Chat.DrawnIconButton(parent, R.drawable.baseline_skip_next_24_white).withRole(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
+        xgramCover = new org.thunderdog.challegram.loader.DoubleImageReceiver(parent, Screen.dp(XGRAM_BUTTON) / 2);
+      }
     }
 
     if (navigationController != null) {
@@ -213,6 +217,10 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   public void performDestroy () {
     TGLegacyManager.instance().removeEmojiListener(this);
     UI.removePendingRunnable(xgramPulseNext); // XGram
+    if (xgramCover != null) {
+      xgramCover.destroy(); // XGram
+      xgramCover = null; // a track that changes later asks for nothing any more
+    }
     TdlibManager.instance().dateManager().removeListener(timeFormatListener);
     com.fahadali.xgram.chats.XgramWebMusic.removeListener(this); // XGram
   }
@@ -606,10 +614,13 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
 
   @Override
   public void onTrackPlayProgress (Tdlib tdlib, long chatId, long messageId, int fileId, float progress, long playPosition, long playDuration, boolean isBuffering) {
-    if (currentTrack != null && !Td.isVideoNote(currentTrack.content)) {
+    if (currentTrack != null && (xgram || !Td.isVideoNote(currentTrack.content))) { // XGram: the ring around pause fills for a video message too
       xgramTrackProgress = progress;
       if (!com.fahadali.xgram.chats.XgramWebMusic.isInFront()) // XGram
       setSeekFactor(progress);
+      if (xgramCover != null && !xgramHasCover && !xgramIsWeb && playingMessage != null && Td.isAudio(playingMessage.content) && TD.isFileLoaded(TD.getFile(playingMessage))) {
+        xgramSetCover(playingMessageTdlib, playingMessage); // XGram: a song without a thumbnail that was played while it came: its file has the picture
+      }
     }
   }
 
@@ -751,6 +762,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
       this.seekFactor = com.fahadali.xgram.chats.XgramWebMusic.progress();
       final String song = com.fahadali.xgram.chats.XgramWebMusic.title(), artist = com.fahadali.xgram.chats.XgramWebMusic.artist();
       xgramAudioVoice = false;
+      xgramSetCover(null, null);
       xgramSetAudioText(song, StringUtils.isEmpty(artist) ? null : artist);
       setText(song, StringUtils.isEmpty(artist) ? null : " — " + artist, Screen.dp(67 + SIZE + GAP + OFFSET));
       return;
@@ -780,6 +792,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
 
     if (xgram) { // XGram M3E: title over the supporting line, not one "title — subtitle" line
       xgramAudioVoice = playingMessage.content.getConstructor() != TdApi.MessageAudio.CONSTRUCTOR;
+      xgramSetCover(playingMessageTdlib, playingMessage);
       String xgramTitle = title != null ? title.trim() : null;
       String xgramSubtitle = subtitle != null ? subtitle.trim() : null;
       if (StringUtils.isEmpty(xgramTitle) && fileName != null) {
@@ -1412,9 +1425,9 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   }
 
   public boolean onTouchEvent (MotionEvent e) {
-    // XGram M3E: the mini player's close button takes the gestures that start on it
+    // XGram M3E: the mini player's close and next buttons take the gestures that start on them
     if (xgram && xgramClose != null && xgramCloseVisible && hasVisibleOngoingBar() && !isCurrentSection(SECTION_CALL) && isCurrentSection(SECTION_AUDIO) &&
-      xgramClose.onTouchEvent(e, xgramStopPlayback)) {
+      (xgramClose.onTouchEvent(e, xgramStopPlayback) || (xgramNext != null && xgramNextVisible && xgramNext.onTouchEvent(e, xgramPlayNext)))) {
       return true;
     }
     return helper != null && helper.onTouchEvent(headerView, e);
@@ -1585,12 +1598,18 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   // both in a 64dp band under the app bar (its color). Springs drive every state; colors are roles read at draw time.
 
   private final boolean xgram;
-  private static final float XGRAM_BAR = 64f, XGRAM_CHIP = 48f, XGRAM_CARD = 56f, XGRAM_MAX_WIDTH = 640f, XGRAM_BUTTON = 40f;
+  private static final float XGRAM_BAR = 64f, XGRAM_CHIP = 48f, XGRAM_CARD = 56f, XGRAM_MAX_WIDTH = 640f, XGRAM_BUTTON = 40f, XGRAM_RING = 18f;
   private final com.fahadali.xgram.appearance.XgramExpressive.Spring[] xgramSprings = new com.fahadali.xgram.appearance.XgramExpressive.Spring[7];
-  private float xgramPlayShape, xgramMuteShape;
+  private float xgramMuteShape;
   private @Nullable Drawable xgramPhoneIcon, xgramMusicIcon, xgramVideoIcon;
   private @Nullable com.fahadali.xgram.appearance.XgramM3Chat.DrawnIconButton xgramClose;
   private boolean xgramCloseVisible;
+  private @Nullable com.fahadali.xgram.appearance.XgramM3Chat.DrawnIconButton xgramNext;
+  private boolean xgramNextVisible;
+  private final Runnable xgramPlayNext = () -> TdlibManager.instance().player().skip(true); // as in the player: with Shuffle and Repeat one too
+  private @Nullable org.thunderdog.challegram.loader.DoubleImageReceiver xgramCover;
+  private @Nullable String xgramCoverKey;
+  private boolean xgramHasCover;
   private final Runnable xgramStopPlayback = () -> {
     if (com.fahadali.xgram.chats.XgramWebMusic.isInFront()) {
       com.fahadali.xgram.chats.XgramWebMusic.stop();
@@ -1661,7 +1680,6 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     final float clamped = MathUtils.clamp(value);
     switch (id) {
       case ANIMATOR_PLAY_ID:
-        xgramPlayShape = value; // the button's shape may overshoot, the icon may not
         setPlayPauseFactor(clamped);
         invalidateOngoingBar();
         break;
@@ -1716,6 +1734,46 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     xgramAudioLayoutWidth = -1;
   }
 
+  /** The picture of the song that plays: its thumbnail, or the one in the file once it is on the phone. */
+  private void xgramSetCover (@Nullable Tdlib tdlib, @Nullable TdApi.Message message) {
+    if (xgramCover == null) {
+      return;
+    }
+    final TdApi.Audio audio = message != null && Td.isAudio(message.content) ? ((TdApi.MessageAudio) message.content).audio : null;
+    final TdApi.Thumbnail thumbnail = audio != null && (org.thunderdog.challegram.config.Config.ALLOW_BOT_COVERS || message.viaBotUserId == 0) ? audio.albumCoverThumbnail : null; // as in the chat
+    final boolean fromFile = audio != null && TD.isFileLoaded(audio.audio) && (audio.albumCoverThumbnail == null ||
+      (thumbnail != null && Math.max(thumbnail.width, thumbnail.height) < 90)); // a tiny one is blurry, as in the chat
+    final String key = audio == null ? null : tdlib.id() + "_" + audio.audio.id + "_" + (thumbnail != null ? thumbnail.file.id : 0) + "_" + fromFile;
+    if (StringUtils.equalsOrBothEmpty(xgramCoverKey, key)) {
+      return;
+    }
+    xgramCoverKey = key;
+    org.thunderdog.challegram.loader.ImageFile mini = null, full = null;
+    if (thumbnail != null) {
+      if (audio.albumCoverMinithumbnail != null) {
+        mini = new org.thunderdog.challegram.loader.ImageFileLocal(audio.albumCoverMinithumbnail);
+        mini.setScaleType(org.thunderdog.challegram.loader.ImageFile.CENTER_CROP);
+        mini.setDecodeSquare(true);
+      }
+      full = TD.toImageFile(tdlib, thumbnail);
+      if (full != null) {
+        full.setDecodeSquare(true);
+        full.setScaleType(org.thunderdog.challegram.loader.ImageFile.CENTER_CROP);
+        full.setNoBlur();
+      }
+    }
+    if (fromFile) {
+      if (full != null) {
+        mini = full;
+      }
+      full = new org.thunderdog.challegram.loader.ImageMp3File(audio.audio.local.path);
+      full.setSize(Screen.dp(80f, 2f));
+      full.setScaleType(org.thunderdog.challegram.loader.ImageFile.CENTER_CROP);
+    }
+    xgramHasCover = mini != null || full != null;
+    xgramCover.requestFile(mini, full);
+  }
+
   /** Mirrors {@code x} in the current box (xgramRect) for RTL languages. */
   private float xgramMx (float x) {
     return Lang.rtl() ? xgramRect.left + xgramRect.right - x : x;
@@ -1736,18 +1794,29 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     xgramRect.set(left, cy - height / 2f, right, cy + height / 2f);
   }
 
-  // Audio card geometry (LTR, from the card's end): close 4dp in, play 4dp before it, the speed chip 8dp before play
+  // Audio card geometry (LTR, from the card's end): close 8dp in, 4dp before it Next (a song) or the speed (a voice or
+  // video message; a song's is in the player), play 6dp to 8dp before that
 
   private float xgramCloseCenter () {
-    return xgramRect.right - Screen.dp(4f + XGRAM_BUTTON / 2f);
+    return xgramRect.right - Screen.dp(8f + XGRAM_BUTTON / 2f);
+  }
+
+  /** The end of what stands between play and close. */
+  private float xgramSlotRight () {
+    return xgramRect.right - Screen.dp(8f + XGRAM_BUTTON + 4f);
   }
 
   private float xgramPlayCenter () {
-    return xgramRect.right - Screen.dp(4f + XGRAM_BUTTON + 4f + XGRAM_BUTTON / 2f);
+    final float slot = xgramHasNext() ? Screen.dp(XGRAM_BUTTON + 6f) : xgramHasSpeed() ? xgramSpeedChipWidth() + Screen.dp(8f) : 0f;
+    return xgramSlotRight() - slot - Screen.dp(XGRAM_BUTTON / 2f);
   }
 
-  private float xgramSpeedChipRight () {
-    return xgramPlayCenter() - Screen.dp(XGRAM_BUTTON / 2f + 8f);
+  private boolean xgramHasNext () {
+    return !xgramIsWeb && !xgramAudioVoice;
+  }
+
+  private boolean xgramHasSpeed () {
+    return !xgramIsWeb && xgramAudioVoice;
   }
 
   private float xgramSpeedChipWidth () {
@@ -1755,11 +1824,11 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   }
 
   private boolean xgramInSpeedChip (float x) {
-    if (xgramIsWeb) {
+    if (!xgramHasSpeed()) {
       return false;
     }
     xgramBox(true, playerTop, playerBottom, width);
-    final float right = xgramSpeedChipRight() + Screen.dp(4f), left = xgramSpeedChipRight() - xgramSpeedChipWidth() - Screen.dp(4f);
+    final float right = xgramSlotRight() + Screen.dp(2f), left = xgramSlotRight() - xgramSpeedChipWidth() - Screen.dp(3f);
     final float a = xgramMx(left), b = xgramMx(right);
     return x >= Math.min(a, b) && x <= Math.max(a, b);
   }
@@ -1808,7 +1877,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   }
 
   private void xgramDrawCall (Canvas c, int playerTop, float rectWidth, int playerBottom) {
-    xgramCloseVisible = false;
+    xgramCloseVisible = xgramNextVisible = false;
     xgramDrawBand(c, playerTop, playerBottom);
     xgramBox(false, playerTop, playerBottom, rectWidth);
     final float left = xgramRect.left, top = xgramRect.top, right = xgramRect.right, bottom = xgramRect.bottom;
@@ -1889,67 +1958,85 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     final float alpha = dropShadowAlpha;
     final boolean rtl = Lang.rtl();
 
-    // The card: surfaceContainerHigh, the chip step with Pure black (it floats over the black page)
+    // The card, full corners: surfaceContainerHigh, the chip step with Pure black (it floats over the black page)
     final int cardRole = com.fahadali.xgram.appearance.XgramAmoled.floatingRole(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH);
-    com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, left, top, right, bottom, Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L),
+    com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, left, top, right, bottom, (bottom - top) / 2f,
       com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(cardRole), alpha));
 
-    // 40dp CORNER_M tile: a mic (voice and video notes) or a music note on secondaryContainer; 2dp above centre for the wave
+    // Start: the song's cover, or a mic (voice and video notes) or a music note in a secondaryContainer circle
     final float tile = Screen.dp(XGRAM_BUTTON);
-    final float contentCy = top + Screen.dp(XGRAM_CARD / 2f - 2f);
+    final float contentCy = (top + bottom) / 2f;
     final float tileLeft = left + Screen.dp(8f);
     final float tileL = rtl ? xgramMx(tileLeft + tile) : tileLeft;
-    com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, tileL, contentCy - tile / 2f, tileL + tile, contentCy + tile / 2f, Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M),
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha));
-    com.fahadali.xgram.appearance.XgramR5Calls.drawIcon(c, xgramAudioVoice ? micIcon : xgramMusicIcon, tileL + tile / 2f, contentCy,
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER), alpha));
+    final boolean cover = xgramCover != null && xgramHasCover;
+    if (!cover || xgramCover.needPlaceholder()) {
+      com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, tileL, contentCy - tile / 2f, tileL + tile, contentCy + tile / 2f, tile / 2f,
+        com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha));
+      com.fahadali.xgram.appearance.XgramR5Calls.drawIcon(c, xgramAudioVoice ? micIcon : xgramMusicIcon, tileL + tile / 2f, contentCy,
+        com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER), alpha));
+    }
+    if (cover) {
+      final int coverLeft = Math.round(tileL), coverTop = Math.round(contentCy - tile / 2f), coverSize = Screen.dp(XGRAM_BUTTON);
+      xgramCover.setBounds(coverLeft, coverTop, coverLeft + coverSize, coverTop + coverSize);
+      if (alpha < 1f) {
+        xgramCover.setPaintAlpha(alpha);
+      }
+      xgramCover.draw(c);
+      if (alpha < 1f) {
+        xgramCover.restorePaintAlpha();
+      }
+    }
 
-    // Play / pause: a 40dp primaryContainer circle that morphs to a 12dp rounded square while playing
+    // Play / pause inside the progress: a ring, wavy while playing and flat when paused
     final float playCx = xgramMx(xgramPlayCenter());
-    final float half = tile / 2f;
-    final float corner = half + (Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M) - half) * Math.max(0f, Math.min(1.2f, xgramPlayShape));
-    com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, playCx - half, contentCy - half, playCx + half, contentCy + half, MathUtils.clamp(corner, 0f, half),
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER), alpha));
+    final int primary = com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY), alpha);
+    final float amplitude = Screen.dpf(1.2f) * playPauseFactor;
+    com.fahadali.xgram.appearance.XgramWavyProgress.drawCircular(c, playCx, contentCy, Screen.dpf(XGRAM_RING), Screen.dpf(3f), seekFactor, primary,
+      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha), amplitude);
     final TdApi.File file = playingMessage != null && !xgramIsWeb ? TD.getFile(playingMessage) : null;
     if (playPausePath == null) {
       playPausePath = new Path();
     }
-    DrawAlgorithms.drawPlayPause(c, (int) playCx, (int) contentCy, Screen.dp(9f), playPausePath, playPauseDrawFactor, playPauseDrawFactor = playPauseFactor, file != null ? TD.getFileProgress(file) : 1f,
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER), alpha));
+    DrawAlgorithms.drawPlayPause(c, Math.round(playCx), Math.round(contentCy), Screen.dp(9f), playPausePath, playPauseDrawFactor, playPauseDrawFactor = playPauseFactor, file != null ? TD.getFileProgress(file) : 1f, primary);
 
-    // Close: a standard icon button with a 48dp target
+    // Close and Next: standard icon buttons with a 48dp and a 44dp target
     if (xgramClose != null) {
       final float closeCx = xgramMx(xgramCloseCenter());
       xgramClose.setBounds((int) (closeCx - Screen.dp(24f)), (int) (contentCy - Screen.dp(24f)), (int) (closeCx + Screen.dp(24f)), (int) (contentCy + Screen.dp(24f)));
       xgramClose.draw(c, alpha);
       xgramCloseVisible = alpha > 0f && hideFactor < 1f;
     }
-
-    // Speed: an outlined labelMedium chip, secondaryContainer when the speed is not 1x
-    final float chipRight = xgramSpeedChipRight();
-    final float chipLeft = chipRight - xgramSpeedChipWidth();
-    final float chipHalf = Screen.dp(16f);
-    final float cl = rtl ? xgramMx(chipRight) : chipLeft, cr = rtl ? xgramMx(chipLeft) : chipRight;
-    final boolean fast = xgramSpeed != TGPlayerController.PLAY_SPEED_NORMAL;
-    final float chipCorner = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_S);
-    if (xgramIsWeb) {
-      // a song of YouTube Music: its page has the speed
-    } else if (fast) {
-      com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
-        com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha));
-    } else {
-      com.fahadali.xgram.appearance.XgramR5Calls.drawOutline(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
-        com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT), alpha));
+    xgramNextVisible = xgramNext != null && xgramHasNext() && alpha > 0f && hideFactor < 1f;
+    if (xgramNextVisible) {
+      final float nextCx = xgramMx(xgramSlotRight() - Screen.dp(XGRAM_BUTTON / 2f));
+      xgramNext.setBounds((int) (nextCx - Screen.dp(22f)), (int) (contentCy - Screen.dp(24f)), (int) (nextCx + Screen.dp(22f)), (int) (contentCy + Screen.dp(24f)));
+      xgramNext.draw(c, alpha);
     }
-    if (xgramSpeedText != null && !xgramIsWeb) {
-      final android.text.TextPaint paint = com.fahadali.xgram.appearance.XgramR5Calls.labelMediumPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(
-        com.fahadali.xgram.appearance.XgramExpressive.color(fast ? com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT), alpha));
-      c.drawText(xgramSpeedText, (cl + cr) / 2f - xgramSpeedTextWidth / 2f, com.fahadali.xgram.appearance.XgramR5Calls.baseline(paint, contentCy), paint);
+
+    // Speed, for voice and video messages: an outlined labelMedium chip, secondaryContainer when the speed is not 1x
+    if (xgramHasSpeed()) {
+      final float chipRight = xgramSlotRight(), chipLeft = chipRight - xgramSpeedChipWidth();
+      final float chipHalf = Screen.dp(16f);
+      final float cl = rtl ? xgramMx(chipRight) : chipLeft, cr = rtl ? xgramMx(chipLeft) : chipRight;
+      final boolean fast = xgramSpeed != TGPlayerController.PLAY_SPEED_NORMAL;
+      final float chipCorner = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_S);
+      if (fast) {
+        com.fahadali.xgram.appearance.XgramR5Calls.drawRoundRect(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
+          com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha));
+      } else {
+        com.fahadali.xgram.appearance.XgramR5Calls.drawOutline(c, cl, contentCy - chipHalf, cr, contentCy + chipHalf, chipCorner,
+          com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT), alpha));
+      }
+      if (xgramSpeedText != null) {
+        final android.text.TextPaint paint = com.fahadali.xgram.appearance.XgramR5Calls.labelMediumPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(
+          com.fahadali.xgram.appearance.XgramExpressive.color(fast ? com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT), alpha));
+        c.drawText(xgramSpeedText, (cl + cr) / 2f - xgramSpeedTextWidth / 2f, com.fahadali.xgram.appearance.XgramR5Calls.baseline(paint, contentCy), paint);
+      }
     }
 
     // Title (titleSmall) over the supporting line (bodySmall, onSurfaceVariant)
     final float textStart = tileLeft + tile + Screen.dp(12f);
-    final float textEnd = xgramIsWeb ? xgramPlayCenter() - Screen.dp(XGRAM_BUTTON / 2f + 8f) : chipLeft - Screen.dp(8f);
+    final float textEnd = xgramPlayCenter() - Screen.dp(XGRAM_BUTTON / 2f + 8f);
     final int available = (int) Math.max(0f, textEnd - textStart);
     if (xgramAudioLayoutWidth != available) {
       xgramAudioLayoutWidth = available;
@@ -1972,23 +2059,8 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
       c.drawText(xgramAudioSubtitleDrawn, rtl ? xgramMx(textStart) - xgramAudioSubtitleWidth : textStart, com.fahadali.xgram.appearance.XgramR5Calls.baseline(paint, lineCy), paint);
     }
 
-    // Progress in the card's bottom inset: wavy while playing, flat when paused (mirrored for RTL)
-    final float amplitude = Screen.dpf(1.5f) * playPauseFactor;
-    final float waveLeft = left + Screen.dp(16f), waveRight = right - Screen.dp(16f), waveCy = bottom - Screen.dp(4f);
-    int saveCount = -1;
-    if (rtl) {
-      saveCount = c.save();
-      c.scale(-1f, 1f, (waveLeft + waveRight) / 2f, waveCy);
-    }
-    com.fahadali.xgram.appearance.XgramWavyLinear.draw(c, waveLeft, waveRight, waveCy, seekFactor,
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY), alpha),
-      com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), alpha),
-      Screen.dpf(3f), amplitude, Screen.dpf(24f), Screen.dpf(3f), true);
-    if (saveCount != -1) {
-      c.restoreToCount(saveCount);
-    }
-    if (isAudioPlaying && alpha > 0f && com.fahadali.xgram.appearance.XgramWavyLinear.isWaveMoving(seekFactor, amplitude)) {
-      headerView.postInvalidateOnAnimation(0, playerTop, width, playerBottom);
+    if (isAudioPlaying && alpha > 0f && amplitude * com.fahadali.xgram.appearance.XgramWavyProgress.amplitudeFactor(seekFactor) > 0f && !com.fahadali.xgram.appearance.XgramMotion.reduce()) {
+      headerView.postInvalidateOnAnimation(0, playerTop, width, playerBottom); // the wave travels
     }
   }
 
@@ -2069,7 +2141,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         final int width = targetView.getMeasuredWidth();
         if (xgram) { // XGram M3E: under the speed chip
           xgramBox(true, playerTop, playerBottom, width);
-          final float chipRight = xgramSpeedChipRight();
+          final float chipRight = xgramSlotRight();
           final float chipLeft = chipRight - xgramSpeedChipWidth();
           outRect.set((int) xgramMx(Lang.rtl() ? chipRight : chipLeft), 0, (int) xgramMx(Lang.rtl() ? chipLeft : chipRight), playerBottom - Screen.dp(12f));
           return;
@@ -2105,7 +2177,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
       xgramBox(true, playerTop, playerBottom, width);
       // LTR: the menu's right edge 32dp past the chip centre; RTL (the chip mirrored): its left edge 32dp before the
       // mirrored centre
-      final float center = xgramSpeedChipRight() - xgramSpeedChipWidth() / 2f;
+      final float center = xgramSlotRight() - xgramSpeedChipWidth() / 2f;
       alignRight = !Lang.rtl();
       edgeX = Lang.rtl() ? xgramMx(center) - Screen.dp(24 + 8) : center + Screen.dp(24 + 8);
     } else {

@@ -205,6 +205,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
   private ImageView shuffleButton, repeatButton, nextButton, prevButton;
   private PlayPauseButton playPauseButton;
+  private @Nullable com.fahadali.xgram.music.XgramSpeedButton xgramSpeedButton; // Expressive: a song's speed is here, the bar over the chats has it for voice messages
 
   @Override
   public boolean supportsBottomInset () {
@@ -402,6 +403,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     frameLayout.addView(prevButton);
     frameLayout.addView(nextButton);
     frameLayout.addView(playPauseButton);
+    if (xgram()) {
+      xgramSpeedButton = new com.fahadali.xgram.music.XgramSpeedButton(context, this);
+      frameLayout.addView(xgramSpeedButton);
+      addThemeInvalidateListener(xgramSpeedButton);
+    }
 
     tdlib.context().player().addTrackListChangeListener(this, false);
     setItem((InlineResultCommon) tracks.get(preparedTrackIndex + 1).getData(), true);
@@ -1420,11 +1426,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   }
 
   // XGram M3E: the player's layout. Expanded: under the app bar row (56dp + 8dp) the cover is a 28dp-corner card 24dp
-  // from the sides (at most 432dp), then 240dp for the title block, the seek bar, the times and the button group, all
-  // anchored to the overlay's bottom. Collapsed: a 56dp small app bar (back, a 48dp 12dp-corner thumbnail, the title
-  // and artist, more) over the same controls.
+  // from the sides (at most 432dp), then 256dp for the title block, the seek bar, the times with the speed between them
+  // and the button group, all anchored to the overlay's bottom. Collapsed: a 56dp small app bar (back, a 48dp
+  // 12dp-corner thumbnail, the title and artist, more) over the same controls.
 
-  private static final float XGRAM_MIN_OVERLAY = 56f + 168f, XGRAM_COVER_TOP = 64f, XGRAM_BELOW_COVER = 240f, XGRAM_LIST_PEEK = 72f;
+  private static final float XGRAM_MIN_OVERLAY = 56f + 184f, XGRAM_COVER_TOP = 64f, XGRAM_BELOW_COVER = 256f, XGRAM_LIST_PEEK = 72f;
   private static final float XGRAM_EDGE = 24f, XGRAM_CONTENT_MAX = 480f;
 
   private static boolean xgram () {
@@ -2052,7 +2058,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     }
 
     private static float xgramSeekY (int overlayHeight) {
-      return overlayHeight - Screen.dp(138f);
+      return overlayHeight - Screen.dp(154f);
     }
 
     private int lastWidth;
@@ -2460,7 +2466,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
       final int titleHeight = trimmedTitle != null ? trimmedTitle.getHeight() : 0;
       final int artistHeight = trimmedSubtitle != null ? trimmedSubtitle.getHeight() : 0;
       final float lineGap = Screen.dp(2f);
-      final float expandedArtistTop = overlayHeight - Screen.dp(158f) - artistHeight;
+      final float expandedArtistTop = overlayHeight - Screen.dp(174f) - artistHeight;
       final float expandedTitleTop = expandedArtistTop - lineGap - titleHeight;
       final float collapsedBlock = titleHeight * XGRAM_TITLE_COLLAPSED_SCALE + lineGap + artistHeight * XGRAM_ARTIST_COLLAPSED_SCALE;
       final float collapsedTitleTop = barCenterY - collapsedBlock / 2f;
@@ -2509,7 +2515,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         }
       }
       xgramTimePaint.setColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT));
-      final float timesBaseline = seekY + Screen.dp(30f);
+      final float timesBaseline = seekY + Screen.dp(40f);
       if (positionStr != null) {
         c.drawText(positionStr, contentLeft, timesBaseline, xgramTimePaint);
       }
@@ -2519,6 +2525,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
           xgramDurationWidth = xgramTimePaint.measureText(durationStr);
         }
         c.drawText(durationStr, contentRight - xgramDurationWidth, timesBaseline, xgramTimePaint);
+      }
+      final View speed = controller.xgramSpeedButton; // between them
+      if (speed != null) {
+        speed.setTranslationX(Math.round((viewWidth - speed.getMeasuredWidth()) / 2f));
+        speed.setTranslationY(Math.round(seekY + Screen.dp(20f))); // clear of the handle: what is above it seeks
       }
 
       // Buttons: the group in the 72dp row 20dp above the bottom; the transparent buttons sit at its resting slots

@@ -465,6 +465,7 @@ public final class XgramM3Chat {
     private final XgramExpressive.Spring press, layer;
     private float centerX, centerY;
     private boolean consuming, inside;
+    private int role = XgramExpressive.ON_SURFACE_VARIANT;
 
     public DrawnIconButton (@NonNull View host, @androidx.annotation.DrawableRes int iconRes) {
       this.host = host;
@@ -472,6 +473,12 @@ public final class XgramM3Chat {
       XgramExpressive.Spring.Listener invalidate = (s, value) -> this.host.invalidate();
       this.press = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, invalidate).setThreshold(.005f);
       this.layer = new XgramExpressive.Spring(XgramExpressive.EFFECTS_FAST, 0f, invalidate).setThreshold(.005f);
+    }
+
+    /** The color role of the icon and its state layer (onSurfaceVariant, a standard icon button's, without it). */
+    public DrawnIconButton withRole (int role) {
+      this.role = role;
+      return this;
     }
 
     /** The touch target (px, host coordinates); the icon and its state layer are centred in it. */
@@ -496,9 +503,7 @@ public final class XgramM3Chat {
       switch (e.getActionMasked()) {
         case android.view.MotionEvent.ACTION_DOWN: {
           consuming = inside = contains(x, y);
-          if (consuming) {
-            setPressed(true);
-          }
+          setPressed(consuming); // off too: a touch that was taken away before its end left it on
           return consuming;
         }
         case android.view.MotionEvent.ACTION_MOVE: {
@@ -546,10 +551,10 @@ public final class XgramM3Chat {
         final float size = Math.min(Screen.dpf(XgramExpressiveC.ICON_BUTTON_BOX), Math.min(touchRect.width(), touchRect.height()));
         layerRect.set(centerX - size / 2f, centerY - size / 2f, centerX + size / 2f, centerY + size / 2f);
         final float radius = XgramExpressiveC.morphCorner(XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_S, size, size, press.getValue());
-        layerPaint.setColor(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT), XgramExpressive.STATE_PRESSED * layerAlpha));
+        layerPaint.setColor(XgramExpressive.withAlpha(XgramExpressive.color(role), XgramExpressive.STATE_PRESSED * layerAlpha));
         c.drawRoundRect(layerRect, radius, radius, layerPaint);
       }
-      final int color = XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT);
+      final int color = XgramExpressive.color(role);
       if (iconPaint == null || iconPaintColor != color) {
         iconPaintColor = color;
         iconPaint = org.thunderdog.challegram.tool.Paints.createPorterDuffPaint(iconPaint, color);
