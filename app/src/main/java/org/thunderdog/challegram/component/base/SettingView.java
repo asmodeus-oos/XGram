@@ -856,12 +856,24 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
     return isEnabled.getFloatValue();
   }
 
+  /**
+   * XGram: where the text in {@code layout} ends at the right. Its box is as wide as the row, and text from right to left stands
+   * at the right of it already: moved by the text's width, as before, it ran over the icon and out of the card.
+   */
+  private static float xgramRightOf (Layout layout) {
+    float right = 0f;
+    for (int i = 0; i < layout.getLineCount(); i++) {
+      right = Math.max(right, layout.getLineRight(i));
+    }
+    return right;
+  }
+
   private static void drawText (Canvas c, CharSequence text, Layout layout, float x, float y, int textY, Paint paint, boolean rtl, int viewWidth, float textWidth, Text wrap, TextColorSet textColorSet, EmojiStatusHelper emojiStatusHelper) {
     if (wrap != null) {
       wrap.draw(c, (int) x, (int) (viewWidth - x), 0, textY, textColorSet != null ? textColorSet : TextColorSets.Regular.NEGATIVE);
     } else if (layout != null) {
       c.save();
-      c.translate(rtl ? viewWidth - U.maxWidth(layout) - x : x, y - paint.getTextSize() + Screen.dp(.8f));
+      c.translate(rtl ? viewWidth - xgramRightOf(layout) - x : x, y - paint.getTextSize() + Screen.dp(.8f));
       layout.draw(c);
       c.restore();
     } else {
