@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Mentés a Mentett üzenetekbe
 XgramSaveToXDrive	Mentés az XDrive-ba
 XgramSavedByChat	Mentve, csevegésenként
 XgramSavedByChatEmpty	Még nincs mentett üzenet.
+XgramSavedChatsText	Új megjelenés: borítók a legújabb képeiddel, keresés és szűrők típus szerint. Tarts nyomva egy csevegést a rögzítéséhez, áthelyezéséhez, exportálásához vagy törléséhez
 XgramSavedDeleteConfirm	Törlöd a(z) „%1$s” teljes tartalmát? Minden eszközödön eltűnik a mentett üzenetek közül.
 XgramSavedDeleteDrive	Az ott lévő fájlok az XDrive-ból is eltűnnek.
 XgramSavedOther	Többi csevegés
 XgramSavedPin	Mentett csevegések kitűzése
 XgramSavedPinLimit	Itt legfeljebb %1$s csevegést tűzhetsz ki. Előbb szüntesd meg egy kitűzését.
-XgramSavedPinText	A Mentve, csevegésenként oldalon tarts nyomva egy csevegést, hogy kitűzd, feljebb vagy lejjebb vidd, vagy töröld, amit onnan mentettél
+XgramSavedPinText	Tarts nyomva egy csevegést, hogy kitűzd, feljebb vagy lejjebb vidd, vagy töröld, amit onnan mentettél
 XgramSavedPinned	Kitűzött
 XgramSavedTagName	Címke neve
 XgramSavedTagNameHint	Adj nevet a címkének

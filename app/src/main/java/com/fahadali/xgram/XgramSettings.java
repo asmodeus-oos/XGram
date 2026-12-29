@@ -1393,6 +1393,17 @@ public final class XgramSettings {
     pmc().putBoolean(KEY_XDRIVE_GRID, value);
   }
 
+  public static final String KEY_SAVED_CHATS_GRID = "xgram_saved_chats_grid";
+
+  /** From chats: every chat as a cover, as the pinned ones are, instead of rows. */
+  public boolean savedChatsGrid () {
+    return pmc().getBoolean(KEY_SAVED_CHATS_GRID, false);
+  }
+
+  public void setSavedChatsGrid (boolean value) {
+    pmc().putBoolean(KEY_SAVED_CHATS_GRID, value);
+  }
+
   /** The hint about Organize with AI over an XDrive without folders was closed: it doesn't come back. */
   public boolean xdriveHintClosed () {
     return pmc().getBoolean(KEY_XDRIVE_HINT_CLOSED, false);

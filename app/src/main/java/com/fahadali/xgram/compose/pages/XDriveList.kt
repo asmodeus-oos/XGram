@@ -499,7 +499,7 @@ private fun Empty(state: XDriveState, feed: XDriveFeed) {
 
 /** A wait long enough to notice (a quick read never flashes it): Expressive's loading indicator, and how far it is. */
 @Composable
-private fun Waiting(text: String?, top: Dp = 96.dp) {
+internal fun Waiting(text: String?, top: Dp = 96.dp) {
   var late by remember { mutableStateOf(false) }
   LaunchedEffect(Unit) {
     delay(LATE_MS)

@@ -1374,7 +1374,7 @@ public class DrawerController extends ViewController<Void> implements
     } else if (viewId == R.id.btn_xgramFeed) {
       openController(new com.fahadali.xgram.chats.XgramFeedController(context, context.currentTdlib())); // XGram Feed
     } else if (viewId == R.id.btn_xgramSavedByChat) {
-      openController(new com.fahadali.xgram.chats.XgramSavedTopicsController(context, context.currentTdlib())); // XGram
+      openController(com.fahadali.xgram.chats.XgramSavedTopics.page(context, context.currentTdlib())); // XGram
     } else if (viewId == R.id.btn_addAccount) {
       SettingsWrap options = addAccountOptions;
       addAccountOptions = null;

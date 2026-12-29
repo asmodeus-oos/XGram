@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Захаваць у «Захаваныя паведамленн
 XgramSaveToXDrive	Захаваць у XDrive
 XgramSavedByChat	Захаванае па чатах
 XgramSavedByChatEmpty	Пакуль нічога не захавана.
+XgramSavedChatsText	Новы выгляд: вокладкі з апошнімі фота, пошук і фільтры па тыпе. Утрымлівайце чат, каб замацаваць, перамясціць, экспартаваць або выдаліць яго
 XgramSavedDeleteConfirm	Выдаліць усё ў «%1$s»? Гэта знікне з захаваных паведамленняў на ўсіх вашых прыладах.
 XgramSavedDeleteDrive	Файлы адтуль знікнуць і з XDrive.
 XgramSavedOther	Іншыя чаты
 XgramSavedPin	Замацаванне захаваных чатаў
 XgramSavedPinLimit	Тут можна замацаваць не больш за %1$s чатаў. Спачатку адмацуйце адзін.
-XgramSavedPinText	У «Захаванае па чатах» утрымлівайце чат, каб замацаваць яго, перамясціць вышэй ці ніжэй або выдаліць захаванае з яго
+XgramSavedPinText	Утрымлівайце чат, каб замацаваць яго, перамясціць вышэй ці ніжэй або выдаліць захаванае з яго
 XgramSavedPinned	Замацаваныя
 XgramSavedTagName	Назва тэга
 XgramSavedTagNameHint	Назавіце гэты тэг

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Сачувај у Сачуване поруке
 XgramSaveToXDrive	Сачувај у XDrive
 XgramSavedByChat	Сачувано по ћаскању
 XgramSavedByChatEmpty	Још ништа није сачувано.
+XgramSavedChatsText	Нови изглед: насловнице са најновијим сликама, претрага и филтери по врсти. Задржите ћаскање да га закачите, померите, извезете или избришете
 XgramSavedDeleteConfirm	Избрисати све у „%1$s“? Нестаће из сачуваних порука на свим твојим уређајима.
 XgramSavedDeleteDrive	Датотеке одатле нестају и из XDrive-а.
 XgramSavedOther	Остала ћаскања
 XgramSavedPin	Закачи сачувана ћаскања
 XgramSavedPinLimit	Овде можеш да закачиш највише %1$s ћаскања. Прво откачи једно.
-XgramSavedPinText	У „Сачувано по ћаскању“ задржи ћаскање да га закачиш, помериш нагоре или надоле или избришеш оно што је из њега сачувано
+XgramSavedPinText	Задржи ћаскање да га закачиш, помериш нагоре или надоле или избришеш оно што је из њега сачувано
 XgramSavedPinned	Закачено
 XgramSavedTagName	Назив ознаке
 XgramSavedTagNameHint	Дајте назив овој ознаци

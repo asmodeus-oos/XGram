@@ -11,12 +11,23 @@
  */
 package com.fahadali.xgram.chats;
 
+import android.content.Context;
+
 import androidx.annotation.Nullable;
+
+import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.compose.XgramComposeController;
+import com.fahadali.xgram.compose.XgramPage;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.data.AvatarPlaceholder;
+import org.thunderdog.challegram.data.DoubleTextWrapper;
+import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.telegram.TdlibAccentColor;
+import org.thunderdog.challegram.ui.MessagesController;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -47,6 +58,23 @@ public final class XgramSavedTopics {
 
   public static void removeListener (Listener listener) {
     listeners.remove(listener);
+  }
+
+  /** The page with all of them: From chats (Saved by chat without XDrive), in the design that is on. */
+  public static ViewController<?> page (Context context, Tdlib tdlib) {
+    return XgramExpressive.isEnabled() ? XgramComposeController.create(context, tdlib, XgramPage.SAVED_CHATS) : new XgramSavedTopicsController(context, tdlib);
+  }
+
+  /** What was saved from one chat, as a chat. Null: Saved Messages isn't loaded yet. */
+  @Nullable
+  public static ViewController<?> topicPage (Context context, Tdlib tdlib, long savedMessagesTopicId) {
+    TdApi.Chat selfChat = tdlib.chat(tdlib.selfChatId());
+    if (selfChat == null) {
+      return null;
+    }
+    MessagesController c = new MessagesController(context, tdlib);
+    c.setArguments(new MessagesController.Arguments(null, selfChat, new TdApi.MessageTopicSavedMessages(savedMessagesTopicId)));
+    return c;
   }
 
   /** TDLib thread, {@code updateSavedMessagesTopic}. Topics with order 0 are not in the list. */
@@ -134,14 +162,46 @@ public final class XgramSavedTopics {
 
   /** Loads every topic; they arrive as updates. {@code after} runs on the UI thread once TDLib has sent them all. */
   public static void loadAll (Tdlib tdlib, @Nullable Runnable after) {
+    loadAll(tdlib, after, 5);
+  }
+
+  private static void loadAll (Tdlib tdlib, @Nullable Runnable after, int triesLeft) {
     tdlib.send(new TdApi.LoadSavedMessagesTopics(100), (ok, error) -> {
       if (error == null) {
-        loadAll(tdlib, after);
+        loadAll(tdlib, after, triesLeft);
+      } else if (error.code != 404 && triesLeft > 0) {
+        // Not the end of them, just no answer: "Nothing saved yet" would be wrong
+        tdlib.ui().postDelayed(() -> loadAll(tdlib, after, triesLeft - 1), 3000);
       } else if (after != null) {
         // 404: everything is loaded.
         tdlib.ui().post(after);
       }
     });
+  }
+
+  /** What deleting everything saved from a chat asks: it is for good and on every device, and XDrive's files are named. */
+  public static String deleteQuestion (Tdlib tdlib, TdApi.SavedMessagesTopic topic) {
+    String text = Lang.getString(R.string.XgramSavedDeleteConfirm, title(tdlib, topic));
+    return com.fahadali.xgram.XgramSettings.instance().xdrive() ? text + "\n\n" + Lang.getString(R.string.XgramSavedDeleteDrive) : text;
+  }
+
+  public static void delete (Tdlib tdlib, long savedMessagesTopicId) {
+    tdlib.send(new TdApi.DeleteSavedMessagesTopicHistory(savedMessagesTopicId), tdlib.typedOkHandler());
+  }
+
+  /** A row's name, second line and picture: the chat's own, or a sign for your notes and for people who hide who they are. */
+  public static DoubleTextWrapper wrapper (Tdlib tdlib, TdApi.SavedMessagesTopic topic, String subtitle) {
+    if (topic.type.getConstructor() == TdApi.SavedMessagesTopicTypeSavedFromChat.CONSTRUCTOR) {
+      TdApi.Chat chat = tdlib.chat(((TdApi.SavedMessagesTopicTypeSavedFromChat) topic.type).chatId);
+      if (chat != null) {
+        DoubleTextWrapper wrapper = new DoubleTextWrapper(tdlib, chat, false, false);
+        wrapper.setForcedSubtitle(subtitle);
+        return wrapper;
+      }
+    }
+    boolean isMine = topic.type.getConstructor() == TdApi.SavedMessagesTopicTypeMyNotes.CONSTRUCTOR;
+    return new DoubleTextWrapper(tdlib, title(tdlib, topic), subtitle,
+      new AvatarPlaceholder.Metadata(tdlib.accentColor(isMine ? TdlibAccentColor.InternalId.SAVED_MESSAGES : TdlibAccentColor.InternalId.INACTIVE), isMine ? R.drawable.baseline_edit_24 : R.drawable.baseline_person_24));
   }
 
   public static String title (Tdlib tdlib, @Nullable TdApi.SavedMessagesTopic topic) {
@@ -156,7 +216,8 @@ public final class XgramSavedTopics {
       case TdApi.SavedMessagesTopicTypeSavedFromChat.CONSTRUCTOR:
       default: {
         long chatId = ((TdApi.SavedMessagesTopicTypeSavedFromChat) topic.type).chatId;
-        return tdlib.chatTitle(chatId);
+        String title = tdlib.chatTitle(chatId);
+        return title != null ? title : "";
       }
     }
   }

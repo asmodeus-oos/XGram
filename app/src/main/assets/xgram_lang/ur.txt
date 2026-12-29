@@ -8554,12 +8554,13 @@ XgramSaveToSaved	محفوظ پیغامات میں رکھیں
 XgramSaveToXDrive	‏XDrive میں محفوظ کریں
 XgramSavedByChat	چیٹ کے حساب سے محفوظ
 XgramSavedByChatEmpty	ابھی کچھ محفوظ نہیں۔
+XgramSavedChatsText	نیا انداز: آپ کی تازہ ترین تصویروں والے کور، تلاش، اور قسم کے حساب سے فلٹر۔ کسی چیٹ کو دبائے رکھیں اور اسے پن کریں، آگے پیچھے کریں، ایکسپورٹ کریں یا حذف کریں
 XgramSavedDeleteConfirm	‏«%1$s» میں موجود سب کچھ حذف کریں؟ یہ آپ کے تمام آلات پر محفوظ پیغامات سے ہٹ جائے گا۔
 XgramSavedDeleteDrive	وہاں کی فائلیں XDrive سے بھی ہٹ جائیں گی۔
 XgramSavedOther	دوسری چیٹس
 XgramSavedPin	محفوظ چیٹس پن کریں
 XgramSavedPinLimit	آپ یہاں %1$s چیٹس تک پن کر سکتے ہیں۔ پہلے کسی ایک کو ان پن کریں۔
-XgramSavedPinText	«چیٹ کے حساب سے محفوظ» میں کسی چیٹ کو دبائے رکھیں اور اسے پن کریں، اوپر یا نیچے کریں، یا اس سے محفوظ کی ہوئی چیزیں حذف کریں
+XgramSavedPinText	کسی چیٹ کو دبائے رکھیں اور اسے پن کریں، اوپر یا نیچے کریں، یا اس سے محفوظ کی ہوئی چیزیں حذف کریں
 XgramSavedPinned	پن کی ہوئی
 XgramSavedTagName	ٹیگ کا نام
 XgramSavedTagNameHint	اس ٹیگ کو نام دیں

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Salva nei Messaggi salvati
 XgramSaveToXDrive	Salva in XDrive
 XgramSavedByChat	Salvati per chat
 XgramSavedByChatEmpty	Ancora niente di salvato.
+XgramSavedChatsText	Nuovo aspetto: copertine con le immagini più recenti, ricerca e filtri per tipo. Tieni premuta una chat per fissarla, spostarla, esportarla o eliminarla
 XgramSavedDeleteConfirm	Eliminare tutto in "%1$s"? Sparirà dai messaggi salvati su tutti i tuoi dispositivi.
 XgramSavedDeleteDrive	Anche i file che contiene spariranno da XDrive.
 XgramSavedOther	Altre chat
 XgramSavedPin	Fissa le chat salvate
 XgramSavedPinLimit	Qui puoi fissare fino a %1$s chat. Prima togline una.
-XgramSavedPinText	In Salvati per chat, tieni premuta una chat per fissarla, spostarla su o giù o eliminare ciò che ne hai salvato
+XgramSavedPinText	Tieni premuta una chat per fissarla, spostarla su o giù o eliminare ciò che ne hai salvato
 XgramSavedPinned	Fissati
 XgramSavedTagName	Nome del tag
 XgramSavedTagNameHint	Dai un nome a questo tag

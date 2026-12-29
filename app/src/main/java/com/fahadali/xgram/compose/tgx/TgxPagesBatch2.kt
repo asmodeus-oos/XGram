@@ -39,7 +39,6 @@ import com.fahadali.xgram.appearance.XgramR5SheetsInfo
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramBookmarks
 import com.fahadali.xgram.chats.XgramBookmarksController
-import com.fahadali.xgram.chats.XgramSavedTopicsController
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.history.XgramHistory
 import com.fahadali.xgram.history.XgramHistoryController
@@ -76,7 +75,6 @@ internal object TgxPagesBatch2 {
     XgramMessageDetailsController::class.java to MessageDetails,
     XgramBookmarksController::class.java to Bookmarks,
     XgramHistoryController::class.java to History,
-    XgramSavedTopicsController::class.java to TgxChatRowsHints.INSTANCE,
     SettingsBugController::class.java to Bug,
   )
 

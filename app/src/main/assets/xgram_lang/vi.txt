@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Lưu vào Tin nhắn đã lưu
 XgramSaveToXDrive	Lưu vào XDrive
 XgramSavedByChat	Đã lưu theo chat
 XgramSavedByChatEmpty	Chưa lưu gì cả.
+XgramSavedChatsText	Giao diện mới: ảnh bìa từ những hình mới nhất, tìm kiếm và bộ lọc theo loại. Nhấn giữ một đoạn chat để ghim, di chuyển, xuất hoặc xóa
 XgramSavedDeleteConfirm	Xóa mọi thứ trong “%1$s”? Nội dung sẽ biến mất khỏi Tin nhắn đã lưu trên mọi thiết bị của bạn.
 XgramSavedDeleteDrive	Các tệp ở đó cũng biến mất khỏi XDrive.
 XgramSavedOther	Chat khác
 XgramSavedPin	Ghim chat đã lưu
 XgramSavedPinLimit	Bạn có thể ghim tối đa %1$s chat ở đây. Hãy bỏ ghim một chat trước.
-XgramSavedPinText	Trong Đã lưu theo chat, giữ một chat để ghim, chuyển lên hoặc xuống, hoặc xóa những gì bạn đã lưu từ đó
+XgramSavedPinText	Giữ một chat để ghim, chuyển lên hoặc xuống, hoặc xóa những gì bạn đã lưu từ đó
 XgramSavedPinned	Đã ghim
 XgramSavedTagName	Tên thẻ
 XgramSavedTagNameHint	Đặt tên cho thẻ này

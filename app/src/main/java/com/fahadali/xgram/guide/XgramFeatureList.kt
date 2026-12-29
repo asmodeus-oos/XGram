@@ -20,7 +20,7 @@ import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.chats.XgramBookmarksController
 import com.fahadali.xgram.chats.XgramDraftsController
 import com.fahadali.xgram.chats.XgramFeedController
-import com.fahadali.xgram.chats.XgramSavedTopicsController
+import com.fahadali.xgram.chats.XgramSavedTopics
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.later.XgramLaterController
@@ -64,7 +64,7 @@ object XgramFeatureList {
       "@BOOKMARKS" -> from.navigateTo(XgramBookmarksController(context, tdlib))
       "@LATER" -> from.navigateTo(XgramLaterController(context, tdlib))
       "@DRAFTS" -> from.navigateTo(XgramDraftsController(context, tdlib))
-      "@SAVED" -> from.navigateTo(XgramSavedTopicsController(context, tdlib))
+      "@SAVED" -> from.navigateTo(XgramSavedTopics.page(context, tdlib))
       "@FEED" -> from.navigateTo(XgramFeedController(context, tdlib))
       "@XDRIVE" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.XDRIVE))
       "@NAME_COLORS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.NAME_COLORS))

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	In „Gespeichertes“ speichern
 XgramSaveToXDrive	In XDrive speichern
 XgramSavedByChat	Gespeichertes nach Chat
 XgramSavedByChatEmpty	Noch nichts gespeichert.
+XgramSavedChatsText	Neuer Look: Kacheln mit deinen neuesten Bildern, Suche und Filter nach Art. Halte einen Chat gedrückt, um ihn anzuheften, zu verschieben, zu exportieren oder zu löschen
 XgramSavedDeleteConfirm	Alles in „%1$s“ löschen? Es verschwindet auf all deinen Geräten aus „Gespeichertes“.
 XgramSavedDeleteDrive	Dateien daraus verschwinden auch aus XDrive.
 XgramSavedOther	Andere Chats
 XgramSavedPin	Gespeicherte Chats anheften
 XgramSavedPinLimit	Du kannst hier bis zu %1$s Chats anheften. Löse zuerst einen.
-XgramSavedPinText	Halte in „Gespeichertes nach Chat“ einen Chat gedrückt, um ihn anzuheften, nach oben oder unten zu verschieben oder das daraus Gespeicherte zu löschen
+XgramSavedPinText	Halte einen Chat gedrückt, um ihn anzuheften, nach oben oder unten zu verschieben oder das daraus Gespeicherte zu löschen
 XgramSavedPinned	Angeheftet
 XgramSavedTagName	Name des Tags
 XgramSavedTagNameHint	Gib diesem Tag einen Namen

@@ -113,6 +113,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import com.fahadali.xgram.XgramSettingsController
+import com.fahadali.xgram.chats.XgramSavedTopics
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
@@ -384,7 +385,7 @@ private fun SearchBar(state: XDriveState) {
   }
 }
 
-/** XDrive's menu: sort it into folders, see it as the chat it is, its settings. */
+/** XDrive's menu: sort it into folders, what was saved from each chat, see it as the chat it is, its settings. */
 @Composable
 private fun MainMenu(state: XDriveState) {
   val host = state.host
@@ -399,8 +400,17 @@ private fun MainMenu(state: XDriveState) {
             host.openPage(XgramPage.XDRIVE_ORGANIZE)
           },
           text = { Text(str(R.string.XgramXDriveOrganize)) },
-          shape = MenuDefaults.itemShape(0, 2).shape,
+          shape = MenuDefaults.itemShape(0, 3).shape,
           leadingIcon = { Icon(tgxIcon(R.drawable.baseline_auto_awesome_24), null) }
+        )
+        DropdownMenuItem(
+          onClick = {
+            menu = false
+            host.open(XgramSavedTopics.page(host.activity, host.tdlib))
+          },
+          text = { Text(str(R.string.XgramXDriveFromChats)) },
+          shape = MenuDefaults.itemShape(1, 3).shape,
+          leadingIcon = { Icon(tgxIcon(R.drawable.baseline_forum_24), null) }
         )
         DropdownMenuItem(
           onClick = {
@@ -408,7 +418,7 @@ private fun MainMenu(state: XDriveState) {
             XDriveActions.showInChat(host.controller, 0)
           },
           text = { Text(str(R.string.XgramXDriveOpenChat)) },
-          shape = MenuDefaults.itemShape(1, 2).shape,
+          shape = MenuDefaults.itemShape(2, 3).shape,
           leadingIcon = { Icon(tgxIcon(R.drawable.baseline_chat_bubble_24), null) }
         )
       }

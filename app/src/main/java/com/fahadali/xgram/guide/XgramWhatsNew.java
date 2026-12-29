@@ -72,7 +72,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_forum_24, R.string.XgramForumTopicCount, R.string.XgramForumTopicCountSub, "ForumTopicCount", false),
     new Entry(R.drawable.baseline_search_24, R.string.XgramTopicFind, R.string.XgramTopicFindText, null, false),
     new Entry(R.drawable.baseline_poll_24, R.string.XgramPollVotes, R.string.XgramPollVotesText, null, false),
-    new Entry(R.drawable.deproko_baseline_pin_24, R.string.XgramSavedPin, R.string.XgramSavedPinText, "@SAVED", false)
+    new Entry(R.drawable.baseline_forum_24, R.string.XgramSavedByChat, R.string.XgramSavedChatsText, "@SAVED", false)
   };
 
   private static final Entry[] BEFORE = {

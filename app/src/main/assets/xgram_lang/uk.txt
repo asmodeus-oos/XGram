@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Зберегти у «Збережене»
 XgramSaveToXDrive	Зберегти в XDrive
 XgramSavedByChat	«Збережене» за чатами
 XgramSavedByChatEmpty	Ще нічого не збережено.
+XgramSavedChatsText	Новий вигляд: обкладинки з останніми фото, пошук і фільтри за типом. Утримуйте чат, щоб закріпити, перемістити, експортувати або видалити його
 XgramSavedDeleteConfirm	Видалити все в «%1$s»? Це зникне зі «Збереженого» на всіх ваших пристроях.
 XgramSavedDeleteDrive	Файли звідти зникнуть і з XDrive.
 XgramSavedOther	Інші чати
 XgramSavedPin	Закріплення збережених чатів
 XgramSavedPinLimit	Тут можна закріпити не більше ніж %1$s чатів. Спочатку відкріпіть один.
-XgramSavedPinText	У «Збережене» за чатами утримуйте чат, щоб закріпити його, перемістити вгору чи вниз або видалити збережене з нього
+XgramSavedPinText	Утримуйте чат, щоб закріпити його, перемістити вгору чи вниз або видалити збережене з нього
 XgramSavedPinned	Закріплені
 XgramSavedTagName	Назва тегу
 XgramSavedTagNameHint	Назвіть цей тег

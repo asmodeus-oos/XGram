@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Spremi u Spremljene poruke
 XgramSaveToXDrive	Spremi u XDrive
 XgramSavedByChat	Spremljeno po razgovorima
 XgramSavedByChatEmpty	Još ništa nije spremljeno.
+XgramSavedChatsText	Novi izgled: naslovnice s najnovijim slikama, pretraživanje i filtri po vrsti. Zadrži razgovor da ga prikvačiš, premjestiš, izvezeš ili izbrišeš
 XgramSavedDeleteConfirm	Izbrisati sve u „%1$s”? Nestat će iz spremljenih poruka na svim tvojim uređajima.
 XgramSavedDeleteDrive	Datoteke odande nestat će i iz XDrivea.
 XgramSavedOther	Ostali razgovori
 XgramSavedPin	Prikvači spremljene razgovore
 XgramSavedPinLimit	Ovdje možeš prikvačiti najviše %1$s razgovora. Prvo otkvači jedan.
-XgramSavedPinText	U Spremljeno po razgovorima zadrži razgovor da ga prikvačiš, pomakneš gore ili dolje ili izbrišeš ono što si iz njega spremio
+XgramSavedPinText	Zadrži razgovor da ga prikvačiš, pomakneš gore ili dolje ili izbrišeš ono što si iz njega spremio
 XgramSavedPinned	Prikvačeno
 XgramSavedTagName	Naziv oznake
 XgramSavedTagNameHint	Imenujte ovu oznaku

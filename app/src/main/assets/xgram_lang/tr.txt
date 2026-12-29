@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Kayıtlı Mesajlar'a kaydet
 XgramSaveToXDrive	XDrive'a kaydet
 XgramSavedByChat	Sohbete göre kaydedilenler
 XgramSavedByChatEmpty	Henüz kaydedilen bir şey yok.
+XgramSavedChatsText	Yeni görünüm: en yeni resimlerinle kapaklar, arama ve türe göre filtreler. Sabitlemek, taşımak, dışa aktarmak veya silmek için bir sohbeti basılı tut
 XgramSavedDeleteConfirm	“%1$s” içindeki her şey silinsin mi? Tüm cihazlarınızda Kayıtlı Mesajlar'dan silinir.
 XgramSavedDeleteDrive	Oradaki dosyalar XDrive'dan da silinir.
 XgramSavedOther	Diğer sohbetler
 XgramSavedPin	Kaydedilen sohbetleri sabitle
 XgramSavedPinLimit	Burada en fazla %1$s sohbet sabitleyebilirsiniz. Önce birinin sabitlemesini kaldırın.
-XgramSavedPinText	Sohbete göre kaydedilenler sayfasında bir sohbeti basılı tutarak sabitleyin, yukarı veya aşağı taşıyın ya da ondan kaydettiklerinizi silin
+XgramSavedPinText	Bir sohbeti basılı tutarak sabitleyin, yukarı veya aşağı taşıyın ya da ondan kaydettiklerinizi silin
 XgramSavedPinned	Sabitlenenler
 XgramSavedTagName	Etiket adı
 XgramSavedTagNameHint	Bu etikete ad verin

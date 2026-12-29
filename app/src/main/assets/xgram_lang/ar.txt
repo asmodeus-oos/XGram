@@ -3883,12 +3883,13 @@ XgramSaveToSaved	حفظ في الرسائل المحفوظة
 XgramSaveToXDrive	حفظ في XDrive
 XgramSavedByChat	المحفوظة حسب المحادثة
 XgramSavedByChatEmpty	لا شيء محفوظ بعد.
+XgramSavedChatsText	مظهر جديد: أغلفة بأحدث صورك، وبحث، وتصفية حسب النوع. اضغط مطولاً على محادثة لتثبيتها أو نقلها أو تصديرها أو حذفها
 XgramSavedDeleteConfirm	حذف كل ما في «%1$s»؟ سيختفي من الرسائل المحفوظة على جميع أجهزتك.
 XgramSavedDeleteDrive	ستختفي الملفات الموجودة هناك من XDrive أيضًا.
 XgramSavedOther	محادثات أخرى
 XgramSavedPin	تثبيت المحادثات المحفوظة
 XgramSavedPinLimit	يمكنك تثبيت %1$s محادثات هنا كحد أقصى. ألغِ تثبيت واحدة أولًا.
-XgramSavedPinText	في «المحفوظة حسب المحادثة»، اضغط مطولًا على محادثة لتثبيتها أو نقلها للأعلى أو للأسفل أو حذف ما حفظته منها
+XgramSavedPinText	اضغط مطولًا على محادثة لتثبيتها أو نقلها للأعلى أو للأسفل أو حذف ما حفظته منها
 XgramSavedPinned	مثبتة
 XgramSavedTagName	اسم الوسم
 XgramSavedTagNameHint	تسمية هذا الوسم

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	儲存到「儲存的訊息」
 XgramSaveToXDrive	儲存到 XDrive
 XgramSavedByChat	依對話分類
 XgramSavedByChatEmpty	還沒有儲存任何內容。
+XgramSavedChatsText	全新外觀：以最新圖片作封面，支援搜尋和依類型篩選。長按聊天即可置頂、移動、匯出或刪除
 XgramSavedDeleteConfirm	刪除「%1$s」中的所有內容？它們會從你所有裝置的儲存訊息中消失。
 XgramSavedDeleteDrive	其中的檔案也會從 XDrive 中消失。
 XgramSavedOther	其他對話
 XgramSavedPin	置頂已儲存的對話
 XgramSavedPinLimit	這裡最多可置頂 %1$s 個對話。請先取消置頂一個。
-XgramSavedPinText	在「依對話分類」中，長按對話即可置頂、上移或下移，或刪除從中儲存的內容
+XgramSavedPinText	長按對話即可置頂、上移或下移，或刪除從中儲存的內容
 XgramSavedPinned	已置頂
 XgramSavedTagName	標籤名稱
 XgramSavedTagNameHint	為這個標籤命名

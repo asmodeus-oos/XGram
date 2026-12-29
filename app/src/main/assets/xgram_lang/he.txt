@@ -3883,12 +3883,13 @@ XgramSaveToSaved	שמירה בהודעות השמורות
 XgramSaveToXDrive	שמירה ב-XDrive
 XgramSavedByChat	שמורות לפי צ'אט
 XgramSavedByChatEmpty	עדיין לא נשמר כלום.
+XgramSavedChatsText	מראה חדש: כריכות עם התמונות האחרונות שלך, חיפוש וסינון לפי סוג. לחיצה ארוכה על צ׳אט מאפשרת להצמיד, להזיז, לייצא או למחוק אותו
 XgramSavedDeleteConfirm	למחוק את כל מה שב„%1$s”? זה ייעלם מההודעות השמורות בכל המכשירים שלך.
 XgramSavedDeleteDrive	הקבצים משם ייעלמו גם מ־XDrive.
 XgramSavedOther	צ'אטים אחרים
 XgramSavedPin	הצמדת צ'אטים שמורים
 XgramSavedPinLimit	אפשר להצמיד כאן עד %1$s צ'אטים. צריך קודם לבטל הצמדה של אחד.
-XgramSavedPinText	ב„שמורות לפי צ'אט”, לחיצה ארוכה על צ'אט מאפשרת להצמיד אותו, להעביר אותו למעלה או למטה או למחוק את מה ששמרת ממנו
+XgramSavedPinText	לחיצה ארוכה על צ'אט מאפשרת להצמיד אותו, להעביר אותו למעלה או למטה או למחוק את מה ששמרת ממנו
 XgramSavedPinned	מוצמדים
 XgramSavedTagName	שם התגית
 XgramSavedTagNameHint	שם לתגית הזאת

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Spara i Sparade meddelanden
 XgramSaveToXDrive	Spara i XDrive
 XgramSavedByChat	Sparat per chatt
 XgramSavedByChatEmpty	Inget sparat än.
+XgramSavedChatsText	Nytt utseende: omslag med dina senaste bilder, sökning och filter efter typ. Håll in en chatt för att fästa, flytta, exportera eller radera den
 XgramSavedDeleteConfirm	Radera allt i ”%1$s”? Det försvinner från Sparade meddelanden på alla dina enheter.
 XgramSavedDeleteDrive	Filer därifrån försvinner även från XDrive.
 XgramSavedOther	Andra chattar
 XgramSavedPin	Fäst sparade chattar
 XgramSavedPinLimit	Du kan fästa upp till %1$s chattar här. Lossa en först.
-XgramSavedPinText	I Sparat per chatt håller du in en chatt för att fästa den, flytta den upp eller ned eller radera det du sparat från den
+XgramSavedPinText	Håll in en chatt för att fästa den, flytta den upp eller ned eller radera det du sparat från den
 XgramSavedPinned	Fästa
 XgramSavedTagName	Taggens namn
 XgramSavedTagNameHint	Ge taggen ett namn

@@ -203,7 +203,11 @@ object XDriveItems {
       is TdApi.MessageDocument -> Pair(usable(c.document.thumbnail), c.document.minithumbnail)
       is TdApi.MessageAudio -> Pair(usable(c.audio.albumCoverThumbnail), c.audio.albumCoverMinithumbnail)
       is TdApi.MessageText -> {
-        val photo = (c.linkPreview?.type as? TdApi.LinkPreviewTypePhoto)?.photo
+        val photo = when (val type = c.linkPreview?.type) {
+          is TdApi.LinkPreviewTypePhoto -> type.photo
+          is TdApi.LinkPreviewTypeArticle -> type.photo
+          else -> null
+        }
         if (photo != null) {
           val pick = photo.sizes.filter { it.width >= 100 }.minByOrNull { it.width } ?: photo.sizes.maxByOrNull { it.width }
           Pair(pick?.photo, photo.minithumbnail)

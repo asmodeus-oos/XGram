@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Ajouter aux Messages enregistrés
 XgramSaveToXDrive	Enregistrer dans XDrive
 XgramSavedByChat	Enregistrés par échange
 XgramSavedByChatEmpty	Rien d'enregistré.
+XgramSavedChatsText	Nouveau look : des couvertures avec vos images les plus récentes, une recherche et des filtres par type. Maintenez un chat pour l’épingler, le déplacer, l’exporter ou le supprimer
 XgramSavedDeleteConfirm	Supprimer tout le contenu de « %1$s » ? Il disparaîtra des messages enregistrés sur tous vos appareils.
 XgramSavedDeleteDrive	Les fichiers qui s'y trouvent disparaîtront aussi de XDrive.
 XgramSavedOther	Autres échanges
 XgramSavedPin	Épingler des échanges enregistrés
 XgramSavedPinLimit	Vous pouvez épingler jusqu'à %1$s échanges ici. Détachez-en un d'abord.
-XgramSavedPinText	Dans Enregistrés par échange, maintenez un échange pour l'épingler, le monter ou le descendre, ou supprimer ce que vous en avez enregistré
+XgramSavedPinText	Maintenez un échange pour l'épingler, le monter ou le descendre, ou supprimer ce que vous en avez enregistré
 XgramSavedPinned	Épinglés
 XgramSavedTagName	Nom de l'étiquette
 XgramSavedTagNameHint	Nommez cette étiquette

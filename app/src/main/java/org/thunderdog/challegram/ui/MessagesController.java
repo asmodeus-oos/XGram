@@ -3163,7 +3163,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (id == R.id.btn_xgramOpenXDrive) {
       xgramOpenXDrive();
     } else if (id == R.id.btn_xgramSavedByChat) {
-      navigateTo(new com.fahadali.xgram.chats.XgramSavedTopicsController(context, tdlib)); // XGram
+      navigateTo(com.fahadali.xgram.chats.XgramSavedTopics.page(context, tdlib)); // XGram
     } else if (id == R.id.btn_xgramNotSpam) {
       if (chat != null) {
         final long chatId = chat.id;

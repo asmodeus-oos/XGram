@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- XGram: Saved Messages › ⋮ › Saved by chat: pin chats, move pinned ones, delete what was saved from a chat.
+  <!-- XGram: ☰ or XDrive › ⋮ › From chats (Saved by chat without XDrive): pin chats, move pinned ones, delete what was saved from a chat.
        Sentence case. -->
 
   <!-- Headers of the two groups, shown when something is pinned -->
@@ -12,7 +12,9 @@
   <string name="XgramSavedDeleteConfirm">Delete everything in “%1$s”? It will be gone from Saved Messages on all your devices.</string>
   <!-- Added below the question while XDrive is on -->
   <string name="XgramSavedDeleteDrive">Files from there disappear from XDrive too.</string>
-  <!-- Know XGram -->
+  <!-- Know XGram. No page name in it: XDrive changes that name -->
   <string name="XgramSavedPin">Pin saved chats</string>
-  <string name="XgramSavedPinText">In Saved by chat, hold a chat to pin it, move it up or down, or delete what you saved from it</string>
+  <string name="XgramSavedPinText">Hold a chat to pin it, move it up or down, or delete what you saved from it</string>
+  <!-- What's new, below the page's name -->
+  <string name="XgramSavedChatsText">New look: covers with your newest pictures, search, and chips by kind. Hold a chat to pin, move, export or delete it</string>
 </resources>

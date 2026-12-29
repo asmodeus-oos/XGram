@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Guardar en Mensajes guardados
 XgramSaveToXDrive	Guardar en XDrive
 XgramSavedByChat	Guardados por chat
 XgramSavedByChatEmpty	Aún no hay nada guardado.
+XgramSavedChatsText	Nuevo aspecto: portadas con tus imágenes más recientes, búsqueda y filtros por tipo. Mantén pulsado un chat para fijarlo, moverlo, exportarlo o eliminarlo
 XgramSavedDeleteConfirm	¿Eliminar todo lo que hay en «%1$s»? Desaparecerá de tus mensajes guardados en todos tus dispositivos.
 XgramSavedDeleteDrive	Los archivos de ahí también desaparecerán de XDrive.
 XgramSavedOther	Otros chats
 XgramSavedPin	Anclar chats guardados
 XgramSavedPinLimit	Puedes anclar hasta %1$s chats aquí. Desancla uno primero.
-XgramSavedPinText	En Guardados por chat, mantén pulsado un chat para anclarlo, subirlo o bajarlo, o eliminar lo que guardaste de él
+XgramSavedPinText	Mantén pulsado un chat para anclarlo, subirlo o bajarlo, o eliminar lo que guardaste de él
 XgramSavedPinned	Anclados
 XgramSavedTagName	Nombre de la etiqueta
 XgramSavedTagNameHint	Ponle nombre a esta etiqueta

@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Lagre i Lagrede meldinger
 XgramSaveToXDrive	Lagre i XDrive
 XgramSavedByChat	Lagret etter chat
 XgramSavedByChatEmpty	Ingenting er lagret ennå.
+XgramSavedChatsText	Nytt utseende: omslag med de nyeste bildene dine, søk og filtre etter type. Hold på en chat for å feste, flytte, eksportere eller slette den
 XgramSavedDeleteConfirm	Slette alt i «%1$s»? Det forsvinner fra Lagrede meldinger på alle enhetene dine.
 XgramSavedDeleteDrive	Filer derfra forsvinner også fra XDrive.
 XgramSavedOther	Andre chatter
 XgramSavedPin	Fest lagrede chatter
 XgramSavedPinLimit	Du kan feste opptil %1$s chatter her. Løsne en først.
-XgramSavedPinText	I Lagret etter chat holder du inne en chat for å feste den, flytte den opp eller ned eller slette det du har lagret fra den
+XgramSavedPinText	Hold inne en chat for å feste den, flytte den opp eller ned eller slette det du har lagret fra den
 XgramSavedPinned	Festet
 XgramSavedTagName	Navn på etiketten
 XgramSavedTagNameHint	Gi denne etiketten et navn

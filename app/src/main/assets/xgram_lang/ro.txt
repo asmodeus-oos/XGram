@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Salvează în Mesaje salvate
 XgramSaveToXDrive	Salvează în XDrive
 XgramSavedByChat	Salvate după conversație
 XgramSavedByChatEmpty	Încă nu ai salvat nimic.
+XgramSavedChatsText	Aspect nou: coperți cu cele mai noi imagini, căutare și filtre după tip. Ține apăsat pe un chat ca să-l fixezi, să-l muți, să-l exporți sau să-l ștergi
 XgramSavedDeleteConfirm	Ștergi tot ce este în „%1$s”? Va dispărea din mesajele salvate de pe toate dispozitivele tale.
 XgramSavedDeleteDrive	Fișierele de acolo dispar și din XDrive.
 XgramSavedOther	Alte conversații
 XgramSavedPin	Fixează conversații salvate
 XgramSavedPinLimit	Poți fixa cel mult %1$s conversații aici. Anulează mai întâi fixarea uneia.
-XgramSavedPinText	În Salvate după conversație, ține apăsată o conversație ca să o fixezi, să o muți în sus sau în jos ori să ștergi ce ai salvat din ea
+XgramSavedPinText	Ține apăsată o conversație ca să o fixezi, să o muți în sus sau în jos ori să ștergi ce ai salvat din ea
 XgramSavedPinned	Fixate
 XgramSavedTagName	Numele etichetei
 XgramSavedTagNameHint	Dă un nume acestei etichete

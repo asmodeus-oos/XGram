@@ -3883,12 +3883,13 @@ XgramSaveToSaved	ذخیره در پیام‌های ذخیره‌شده
 XgramSaveToXDrive	ذخیره در XDrive
 XgramSavedByChat	ذخیره‌شده به تفکیک گفتگو
 XgramSavedByChatEmpty	هنوز چیزی ذخیره نشده است.
+XgramSavedChatsText	ظاهر تازه: کاورهایی با جدیدترین تصاویر شما، جستجو و فیلتر بر اساس نوع. گفتگو را نگه دارید تا آن را سنجاق، جابه‌جا، برون‌بری یا حذف کنید
 XgramSavedDeleteConfirm	همه چیز در «%1$s» حذف شود؟ از پیام‌های ذخیره‌شده در همه دستگاه‌های شما پاک می‌شود.
 XgramSavedDeleteDrive	فایل‌های آن از XDrive هم پاک می‌شوند.
 XgramSavedOther	گفتگوهای دیگر
 XgramSavedPin	سنجاق کردن گفتگوهای ذخیره‌شده
 XgramSavedPinLimit	اینجا حداکثر %1$s گفتگو را می‌توانید سنجاق کنید. اول سنجاق یکی را بردارید.
-XgramSavedPinText	در «ذخیره‌شده به تفکیک گفتگو»، گفتگو را نگه دارید تا آن را سنجاق کنید، بالا یا پایین ببرید یا آنچه از آن ذخیره کرده‌اید را حذف کنید
+XgramSavedPinText	گفتگو را نگه دارید تا آن را سنجاق کنید، بالا یا پایین ببرید یا آنچه از آن ذخیره کرده‌اید را حذف کنید
 XgramSavedPinned	سنجاق‌شده
 XgramSavedTagName	نام برچسب
 XgramSavedTagNameHint	نامی برای این برچسب بگذارید

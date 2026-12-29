@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Simpan ke Mesej Tersimpan
 XgramSaveToXDrive	Simpan ke XDrive
 XgramSavedByChat	Tersimpan ikut sembang
 XgramSavedByChatEmpty	Belum ada yang disimpan.
+XgramSavedChatsText	Rupa baharu: kulit dengan gambar terbaharu anda, carian dan penapis mengikut jenis. Tahan sembang untuk menyemat, mengalih, mengeksport atau memadamkannya
 XgramSavedDeleteConfirm	Padam semua dalam “%1$s”? Ia akan hilang daripada Mesej Tersimpan pada semua peranti anda.
 XgramSavedDeleteDrive	Fail di situ turut hilang daripada XDrive.
 XgramSavedOther	Sembang lain
 XgramSavedPin	Semat sembang tersimpan
 XgramSavedPinLimit	Anda boleh menyemat hingga %1$s sembang di sini. Nyahsemat satu dahulu.
-XgramSavedPinText	Dalam Tersimpan ikut sembang, tekan lama sembang untuk menyematnya, mengalihnya ke atas atau ke bawah, atau memadam apa yang anda simpan daripadanya
+XgramSavedPinText	Tekan lama sembang untuk menyematnya, mengalihnya ke atas atau ke bawah, atau memadam apa yang anda simpan daripadanya
 XgramSavedPinned	Disemat
 XgramSavedTagName	Nama tag
 XgramSavedTagNameHint	Namakan tag ini

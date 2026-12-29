@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Tallenna Tallennettuihin viesteihin
 XgramSaveToXDrive	Tallenna XDriveen
 XgramSavedByChat	Tallennetut keskusteluittain
 XgramSavedByChatEmpty	Mitään ei ole vielä tallennettu.
+XgramSavedChatsText	Uusi ulkoasu: kansikuvat uusimmista kuvistasi, haku ja suodattimet lajin mukaan. Paina keskustelua pitkään kiinnittääksesi, siirtääksesi, viedäksesi tai poistaaksesi sen
 XgramSavedDeleteConfirm	Poistetaanko kaikki kohteesta ”%1$s”? Se katoaa tallennetuista viesteistä kaikilla laitteillasi.
 XgramSavedDeleteDrive	Sen tiedostot katoavat myös XDrivesta.
 XgramSavedOther	Muut keskustelut
 XgramSavedPin	Kiinnitä tallennettuja keskusteluja
 XgramSavedPinLimit	Voit kiinnittää tänne enintään %1$s keskustelua. Irrota ensin yksi.
-XgramSavedPinText	Pidä keskustelua pohjassa kohdassa Tallennetut keskusteluittain, niin voit kiinnittää sen, siirtää sitä ylös tai alas tai poistaa siitä tallentamasi
+XgramSavedPinText	Pidä keskustelua pohjassa, niin voit kiinnittää sen, siirtää sitä ylös tai alas tai poistaa siitä tallentamasi
 XgramSavedPinned	Kiinnitetyt
 XgramSavedTagName	Tunnisteen nimi
 XgramSavedTagNameHint	Nimeä tämä tunniste

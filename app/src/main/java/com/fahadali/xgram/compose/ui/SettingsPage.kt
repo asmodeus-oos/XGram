@@ -80,6 +80,7 @@ import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.thunderdog.challegram.R
 
@@ -200,6 +201,19 @@ fun SettingsPage(
   }
 }
 
+private const val PAGE_SETTLED_MS = 600L
+
+/** False while the page opens: what comes in until then shows at once instead of fading in under the page's own motion. */
+@Composable
+internal fun rememberPageSettled(): Boolean {
+  var isSettled by remember { mutableStateOf(false) }
+  LaunchedEffect(Unit) {
+    delay(PAGE_SETTLED_MS)
+    isSettled = true
+  }
+  return isSettled
+}
+
 /**
  * The list of a settings page: one lazy item per block, at most [MaxPageWidth] wide (center it in a Box). Shared by
  * [SettingsPage] and the Compose renderer of Telegram X pages (compose.tgx), which keeps Telegram X's header and has no
@@ -213,11 +227,12 @@ fun SettingsList(
   modifier: Modifier = Modifier,
   animateItems: Boolean = false
 ) {
-  // As the view lists' animator (XgramMotion.ItemSprings): out quickly, in and into place on the default springs
-  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-  val still = XgramMotion.reduce()
+  // As the view lists' animator (XgramMotion.ItemSprings): out quickly, in and into place on the default springs. Not while the
+  // page opens: rows replaced in its first moments show at once, a fade that starts then could stay unseen for good
+  val isSettled = animateItems && rememberPageSettled()
+  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeIf { isSettled }
+  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>().takeIf { isSettled }
+  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeIf { isSettled && !XgramMotion.reduce() }
   LazyColumn(
     modifier = modifier.fillMaxHeight().widthIn(max = MaxPageWidth).fillMaxWidth(),
     state = listState,
@@ -225,7 +240,7 @@ fun SettingsList(
   ) {
     if (animateItems) {
       items(blocks, key = { it.key }, contentType = { it.type }) { block ->
-        Box(Modifier.fillMaxWidth().animateItem(fadeInSpec = fadeIn, placementSpec = if (still) null else move, fadeOutSpec = fadeOut)) {
+        Box(Modifier.fillMaxWidth().animateItem(fadeInSpec = fadeIn, placementSpec = move, fadeOutSpec = fadeOut)) {
           block.content()
         }
       }

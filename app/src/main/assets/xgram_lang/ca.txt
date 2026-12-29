@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Desa a Missatges desats
 XgramSaveToXDrive	Desa a XDrive
 XgramSavedByChat	Desats per xat
 XgramSavedByChatEmpty	Encara no hi ha res desat.
+XgramSavedChatsText	Nou aspecte: portades amb les imatges més recents, cerca i filtres per tipus. Mantén premut un xat per fixar-lo, moure’l, exportar-lo o eliminar-lo
 XgramSavedDeleteConfirm	Vols suprimir tot el que hi ha a «%1$s»? Desapareixerà dels missatges desats a tots els teus dispositius.
 XgramSavedDeleteDrive	Els fitxers d'allà també desapareixeran de l'XDrive.
 XgramSavedOther	Altres xats
 XgramSavedPin	Fixa els xats desats
 XgramSavedPinLimit	Aquí pots fixar fins a %1$s xats. Primer deixa de fixar-ne un.
-XgramSavedPinText	A Desats per xat, mantén premut un xat per fixar-lo, moure'l amunt o avall, o suprimir el que n'has desat
+XgramSavedPinText	Mantén premut un xat per fixar-lo, moure'l amunt o avall, o suprimir el que n'has desat
 XgramSavedPinned	Fixats
 XgramSavedTagName	Nom de l'etiqueta
 XgramSavedTagNameHint	Posa nom a aquesta etiqueta

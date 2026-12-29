@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Zapisz w Zapisanych wiadomościach
 XgramSaveToXDrive	Zapisz w XDrive
 XgramSavedByChat	Zapisane według czatów
 XgramSavedByChatEmpty	Nic jeszcze nie zapisano.
+XgramSavedChatsText	Nowy wygląd: okładki z najnowszymi zdjęciami, wyszukiwanie i filtry według rodzaju. Przytrzymaj czat, aby go przypiąć, przenieść, wyeksportować lub usunąć
 XgramSavedDeleteConfirm	Usunąć wszystko z „%1$s”? Zniknie z zapisanych wiadomości na wszystkich Twoich urządzeniach.
 XgramSavedDeleteDrive	Pliki stamtąd znikną też z XDrive.
 XgramSavedOther	Inne czaty
 XgramSavedPin	Przypinanie zapisanych czatów
 XgramSavedPinLimit	Możesz tu przypiąć maksymalnie %1$s czatów. Najpierw odepnij jeden.
-XgramSavedPinText	W Zapisane według czatów przytrzymaj czat, aby go przypiąć, przesunąć w górę lub w dół albo usunąć to, co z niego zapisano
+XgramSavedPinText	Przytrzymaj czat, aby go przypiąć, przesunąć w górę lub w dół albo usunąć to, co z niego zapisano
 XgramSavedPinned	Przypięte
 XgramSavedTagName	Nazwa tagu
 XgramSavedTagNameHint	Nazwij ten tag

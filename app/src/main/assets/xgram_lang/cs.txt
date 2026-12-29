@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Uložit do Uložených zpráv
 XgramSaveToXDrive	Uložit do XDrive
 XgramSavedByChat	Uložené podle chatu
 XgramSavedByChatEmpty	Zatím nic uloženého.
+XgramSavedChatsText	Nový vzhled: obálky s nejnovějšími obrázky, hledání a filtry podle druhu. Podržením chat připnete, přesunete, exportujete nebo smažete
 XgramSavedDeleteConfirm	Smazat vše v „%1$s“? Zmizí to z uložených zpráv na všech vašich zařízeních.
 XgramSavedDeleteDrive	Soubory odtud zmizí i z XDrive.
 XgramSavedOther	Ostatní chaty
 XgramSavedPin	Připínání uložených chatů
 XgramSavedPinLimit	Zde můžete připnout nejvýše %1$s chatů. Nejprve jeden odepněte.
-XgramSavedPinText	V části Uložené podle chatu podržte chat, abyste ho připnuli, posunuli nahoru či dolů nebo smazali, co jste z něj uložili
+XgramSavedPinText	Podržte chat, abyste ho připnuli, posunuli nahoru či dolů nebo smazali, co jste z něj uložili
 XgramSavedPinned	Připnuté
 XgramSavedTagName	Název štítku
 XgramSavedTagNameHint	Pojmenujte tento štítek

@@ -936,7 +936,7 @@ public final class XgramNavRail {
       }
     } else if (id == R.id.btn_xgramSavedByChat) {
       if (canNavigate()) {
-        open(new com.fahadali.xgram.chats.XgramSavedTopicsController(context, tdlib));
+        open(com.fahadali.xgram.chats.XgramSavedTopics.page(context, tdlib));
       }
     } else if (id == R.id.btn_invite) {
       tdlib.cache().getInviteText(text -> {

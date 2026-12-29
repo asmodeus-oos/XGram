@@ -4135,7 +4135,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     } else if (id == R.id.btn_xgramFeed) {
       navigateTo(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
     } else if (id == R.id.btn_xgramSavedByChat) {
-      navigateTo(new com.fahadali.xgram.chats.XgramSavedTopicsController(context, tdlib));
+      navigateTo(com.fahadali.xgram.chats.XgramSavedTopics.page(context, tdlib));
     } else if (id == R.id.btn_settings) {
       // A tab (the menu's last resort): the tab's screen, as the side menu opens it, not a second Settings on top
       com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();

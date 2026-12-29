@@ -61,6 +61,7 @@ public final class XgramBackup {
     // Material icons on bot buttons (Appearance, with Expressive design): on by default, so turning it off is kept too
     XgramSettings.KEY_BOT_BUTTON_ICONS,
     XgramSettings.KEY_DRAG_DROP, XgramSettings.KEY_OPEN_BESIDE,
+    XgramSettings.KEY_SAVED_CHATS_GRID, // From chats: covers instead of rows
     // Reactions in channels (Messages)
     XgramSettings.KEY_CHANNEL_REACTIONS,
     // Bubble outline (Chat style)

@@ -717,10 +717,10 @@ internal fun DropDock(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
 }
 
 @Composable
-internal fun EmptyNote(text: String, modifier: Modifier = Modifier, title: String? = null, actions: @Composable () -> Unit = {}) {
+internal fun EmptyNote(text: String, modifier: Modifier = Modifier, title: String? = null, icon: Int = R.drawable.baseline_cloud_24, actions: @Composable () -> Unit = {}) {
   Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
     Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie12Sided.toShape()).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
-      Icon(tgxIcon(R.drawable.baseline_cloud_24), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(40.dp))
+      Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(40.dp))
     }
     Spacer(Modifier.height(16.dp))
     if (title != null) {

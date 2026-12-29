@@ -3883,12 +3883,13 @@ XgramSaveToSaved	Konservi en Konservitaj mesaĝoj
 XgramSaveToXDrive	Konservi en XDrive
 XgramSavedByChat	Konservitaj laŭ babilejo
 XgramSavedByChatEmpty	Ankoraŭ nenio konservita.
+XgramSavedChatsText	Nova aspekto: kovriloj kun viaj plej novaj bildoj, serĉo kaj filtriloj laŭ speco. Premu longe babilejon por alpingli, movi, eksporti aŭ forigi ĝin
 XgramSavedDeleteConfirm	Ĉu forigi ĉion en “%1$s”? Ĝi malaperos el la konservitaj mesaĝoj en ĉiuj viaj aparatoj.
 XgramSavedDeleteDrive	Dosieroj de tie malaperos ankaŭ el XDrive.
 XgramSavedOther	Aliaj babilejoj
 XgramSavedPin	Alpingli konservitajn babilejojn
 XgramSavedPinLimit	Vi povas alpingli ĝis %1$s babilejojn ĉi tie. Unue malalpinglu unu.
-XgramSavedPinText	En Konservitaj laŭ babilejo, tenu babilejon por alpingli ĝin, movi ĝin supren aŭ malsupren, aŭ forigi tion, kion vi konservis el ĝi
+XgramSavedPinText	Tenu babilejon por alpingli ĝin, movi ĝin supren aŭ malsupren, aŭ forigi tion, kion vi konservis el ĝi
 XgramSavedPinned	Alpinglitaj
 XgramSavedTagName	Nomo de etikedo
 XgramSavedTagNameHint	Nomu ĉi tiun etikedon
