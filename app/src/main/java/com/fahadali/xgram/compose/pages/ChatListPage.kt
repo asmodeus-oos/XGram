@@ -93,6 +93,10 @@ fun ChatListPage() {
         settings.setMergeCommunities(it)
         XgramCommunities.notifyAllAccounts() // the setting is shared by every account
       }
+      // The badge of a group with topics: topics with something new, like official Telegram, or messages
+      switch(R.id.btn_xgramForumTopicCount, s(R.string.XgramForumTopicCount), s(R.string.XgramForumTopicCountSub), checked = settings.forumTopicCount()) {
+        settings.setForumTopicCount(it)
+      }
     }
     // Chat folders is a row of the main Settings page: every folder setting is there
 

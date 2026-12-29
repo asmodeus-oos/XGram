@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	சிஸ்டம்
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	செய்திகளை அல்ல, டாபிக்குகளை எண்ணு
+XgramForumTopicCountSub	டாபிக்குகள் உள்ள குழுக்கள் எத்தனை டாபிக்குகளில் புதியது உள்ளது என்பதைக் காட்டும்
 XgramForwardWithoutAuthor	எழுதியவர் இல்லாமல் ஃபார்வர்டு செய்
 XgramFrameCopied	ஃப்ரேம் ஃபோட்டோவாக நகலெடுக்கப்பட்டது
 XgramFrameFailed	இந்த ஃப்ரேமைப் பயன்படுத்த முடியவில்லை. வேறொன்றை முயற்சி செய்யுங்கள்

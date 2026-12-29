@@ -809,6 +809,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(tdlib.settings().needHideArchive() ? R.string.XgramArchiveHiddenValue : R.string.XgramArchivePinned);
         } else if (id == R.id.btn_xgramMergeCommunities) {
           view.getToggler().setRadioEnabled(settings.mergeCommunities(), isUpdate);
+        } else if (id == R.id.btn_xgramForumTopicCount) {
+          view.getToggler().setRadioEnabled(settings.forumTopicCount(), isUpdate);
         } else if (id == R.id.btn_xgramShowStories) {
           view.getToggler().setRadioEnabled(settings.showStories(), isUpdate);
         } else if (id == R.id.btn_xgramChatListThumbs) {
@@ -1294,7 +1296,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramShowStories, R.string.XgramShowStories, R.string.XgramShowStoriesSub),
       toggle(R.id.btn_xgramChatListThumbs, R.string.XgramChatListThumbs, R.string.XgramChatListThumbsSub),
       toggle(R.id.btn_xgramHideListEmojiStatus, R.string.XgramHideListEmojiStatus, R.string.XgramHideListEmojiStatusSub),
-      toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub)
+      toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub),
+      toggle(R.id.btn_xgramForumTopicCount, R.string.XgramForumTopicCount, R.string.XgramForumTopicCountSub)
     );
     // Chat folders is a row of the main Settings page: every folder setting is there
 
@@ -2803,6 +2806,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramMergeCommunities) {
       settings.setMergeCommunities(adapter.toggleView(v));
       com.fahadali.xgram.chats.XgramCommunities.notifyAllAccounts(); // the setting is shared by every account
+      return;
+    } else if (id == R.id.btn_xgramForumTopicCount) {
+      settings.setForumTopicCount(adapter.toggleView(v)); // the chat list follows by itself
       return;
     } else if (id == R.id.btn_xgramShowStories) {
       settings.setShowStories(adapter.toggleView(v)); // the same as the Compose page's switch

@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	系統
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	計算話題數，而不是訊息數
+XgramForumTopicCountSub	有話題的群組會顯示有多少個話題有新內容
 XgramForwardWithoutAuthor	不附傳送者轉傳
 XgramFrameCopied	畫面已複製為相片
 XgramFrameFailed	無法使用這個畫面，請試試其他畫面

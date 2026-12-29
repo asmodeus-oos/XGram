@@ -8339,6 +8339,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     listeners.updateNewMessage(update);
     com.fahadali.xgram.history.XgramHistory.onNewMessage(this, update.message); // XGram
     com.fahadali.xgram.chats.XgramCommunities.onMessage(this, update.message); // XGram
+    com.fahadali.xgram.topics.XgramForumUnread.onNewMessage(this, update.message); // XGram: the badge of groups with topics counts them
     if (!update.message.isOutgoing) {
       com.fahadali.xgram.ghost.XgramLastSeen.onActivity(this, update.message.senderId, update.message.date); // XGram
     }

@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Järjestelmä
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Laske aiheet, ei viestejä
+XgramForumTopicCountSub	Ryhmät, joissa on aiheita, näyttävät, kuinka monessa aiheessa on uutta
 XgramForwardWithoutAuthor	Välitä ilman kirjoittajaa
 XgramFrameCopied	Ruutu kopioitu kuvana
 XgramFrameFailed	Tätä ruutua ei voi käyttää. Kokeile toista

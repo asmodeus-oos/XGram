@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	സിസ്റ്റം
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	സന്ദേശങ്ങളല്ല, ടോപ്പിക്കുകൾ എണ്ണുക
+XgramForumTopicCountSub	ടോപ്പിക്കുകളുള്ള ഗ്രൂപ്പുകൾ എത്ര ടോപ്പിക്കുകളിൽ പുതിയത് ഉണ്ടെന്ന് കാണിക്കുന്നു
 XgramForwardWithoutAuthor	പേരില്ലാതെ ഫോർവേഡ് ചെയ്യുക
 XgramFrameCopied	ഫ്രെയിം ഫോട്ടോയായി കോപ്പി ചെയ്തു
 XgramFrameFailed	ഈ ഫ്രെയിം ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് പരീക്ഷിക്കുക

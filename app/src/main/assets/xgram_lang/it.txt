@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Sistema
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Conta gli argomenti, non i messaggi
+XgramForumTopicCountSub	I gruppi con argomenti mostrano in quanti argomenti c'è qualcosa di nuovo
 XgramForwardWithoutAuthor	Inoltra senza autore
 XgramFrameCopied	Fotogramma copiato come foto
 XgramFrameFailed	Questo fotogramma non si può usare. Prova con un altro

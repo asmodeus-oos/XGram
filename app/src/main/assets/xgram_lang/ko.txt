@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	시스템
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	메시지 대신 토픽 수 표시
+XgramForumTopicCountSub	토픽이 있는 그룹에 새 소식이 있는 토픽 수를 표시합니다
 XgramForwardWithoutAuthor	보낸 사람 없이 전달
 XgramFrameCopied	장면을 사진으로 복사했습니다
 XgramFrameFailed	이 장면은 사용할 수 없습니다. 다른 장면을 고르세요

@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Hệ thống
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Đếm chủ đề, không đếm tin nhắn
+XgramForumTopicCountSub	Nhóm có chủ đề cho biết bao nhiêu chủ đề có nội dung mới
 XgramForwardWithoutAuthor	Chuyển tiếp không kèm tác giả
 XgramFrameCopied	Đã sao chép khung hình thành ảnh
 XgramFrameFailed	Không dùng được khung hình này. Hãy thử khung hình khác

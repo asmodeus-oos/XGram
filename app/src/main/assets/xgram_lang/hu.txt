@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Rendszer
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Témák számolása üzenetek helyett
+XgramForumTopicCountSub	A témákra osztott csoportok azt mutatják, hány témában van újdonság
 XgramForwardWithoutAuthor	Továbbítás feladó nélkül
 XgramFrameCopied	Képkocka fotóként másolva
 XgramFrameFailed	Ez a képkocka nem használható. Próbálj egy másikat

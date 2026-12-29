@@ -6384,6 +6384,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	سسٹم
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	پیغامات نہیں، ٹاپکس گنیں
+XgramForumTopicCountSub	ٹاپکس والے گروپ دکھاتے ہیں کہ کتنے ٹاپکس میں کچھ نیا ہے
 XgramForwardWithoutAuthor	بھیجنے والے کے بغیر فارورڈ کریں
 XgramFrameCopied	فریم تصویر بن کر کاپی ہو گیا
 XgramFrameFailed	یہ فریم استعمال نہیں ہو سکتا۔ کوئی اور آزمائیں

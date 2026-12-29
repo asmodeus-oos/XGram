@@ -299,7 +299,7 @@ public final class XgramWidgets {
       row.setTextViewText(R.id.xgram_widget_name, tdlib.chatTitle(chat));
       row.setTextViewText(R.id.xgram_widget_text, textOf(tdlib, chat));
       row.setTextViewText(R.id.xgram_widget_time, chat.lastMessage != null ? Lang.timeOrDateShort(chat.lastMessage.date, TimeUnit.SECONDS) : "");
-      row.setTextViewText(R.id.xgram_widget_badge, badge(chat));
+      row.setTextViewText(R.id.xgram_widget_badge, badge(tdlib, chat));
       row.setImageViewBitmap(R.id.xgram_widget_avatar, avatar(tdlib, chat, avatars));
       row.setOnClickPendingIntent(R.id.xgram_widget_row, open(context, tdlib, chat.id));
       views.addView(R.id.xgram_widget_rows, row);
@@ -324,7 +324,7 @@ public final class XgramWidgets {
           cell.setImageViewBitmap(R.id.xgram_widget_avatar, avatar(tdlib, chat, avatars));
           final boolean isUnread = chat.unreadCount > 0 || chat.isMarkedAsUnread;
           cell.setViewVisibility(R.id.xgram_widget_badge, isUnread ? View.VISIBLE : View.GONE);
-          cell.setTextViewText(R.id.xgram_widget_badge, isUnread ? badge(chat) : "");
+          cell.setTextViewText(R.id.xgram_widget_badge, isUnread ? badge(tdlib, chat) : "");
           cell.setOnClickPendingIntent(R.id.xgram_widget_cell, open(context, tdlib, chat.id));
         }
         cells.addView(R.id.xgram_widget_line, cell); // (an empty one keeps the width of the others)
@@ -334,8 +334,9 @@ public final class XgramWidgets {
     return views;
   }
 
-  private static String badge (TdApi.Chat chat) {
-    return chat.unreadCount > 0 ? Strings.buildCounter(chat.unreadCount) : "\u2022";
+  private static String badge (Tdlib tdlib, TdApi.Chat chat) {
+    final int count = com.fahadali.xgram.topics.XgramForumUnread.badge(tdlib, chat); // as in the chat list
+    return count > 0 ? Strings.buildCounter(count) : "\u2022";
   }
 
   /** The last message as in the chat list; of a secret chat, and where notifications show no text, only that there is one. */

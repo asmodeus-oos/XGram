@@ -1099,7 +1099,8 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chat.id, 0, chat.unreadReactionCount, xgramReactionBadgeLoaded) : null;
     xgramReactionBadge.setEmoji(hasReactions ? xgramReaction : null);
     mentionCounter.setCount(hasMentions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, false, allowAnimation && needAnimateChanges());
-    counter.setCount(hasMentions && unreadCount == 1 ? 0 : unreadCount, !notificationsEnabled(), allowAnimation && needAnimateChanges());
+    // XGram: a single unread message that mentions you shows only the @ (one topic may have more than that message)
+    counter.setCount(hasMentions && unreadCount == 1 && (chat == null || chat.unreadCount <= 1) ? 0 : unreadCount, !notificationsEnabled(), allowAnimation && needAnimateChanges());
     xgramLaterCounter.setCount(xgramHasBell() ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, !notificationsEnabled(), allowAnimation && needAnimateChanges()); // XGram Later
     xgramCheckUnreadStyle();
     xgramCheckOneLineReserve();
@@ -1124,11 +1125,12 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       int unreadCount = 0, unmutedUnreadCount = 0;
       boolean markedAsUnread = false, unmutedMarkedAsUnread = false;
       for (TdApi.Chat member : xgramMembers()) {
-        unreadCount += member.unreadCount;
-        markedAsUnread |= member.isMarkedAsUnread;
+        final int badge = com.fahadali.xgram.topics.XgramForumUnread.badge(tdlib, member); // as on the member's own row
+        unreadCount += Math.max(0, badge);
+        markedAsUnread |= badge == Tdlib.CHAT_MARKED_AS_UNREAD;
         if (tdlib.chatNotificationsEnabled(member)) {
-          unmutedUnreadCount += member.unreadCount;
-          unmutedMarkedAsUnread |= member.isMarkedAsUnread;
+          unmutedUnreadCount += Math.max(0, badge);
+          unmutedMarkedAsUnread |= badge == Tdlib.CHAT_MARKED_AS_UNREAD;
         }
       }
       if (unmutedUnreadCount > 0) {
@@ -1139,7 +1141,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       }
       return unreadCount > 0 ? unreadCount : markedAsUnread ? Tdlib.CHAT_MARKED_AS_UNREAD : 0;
     } else {
-      return chat.unreadCount > 0 ? chat.unreadCount : chat.isMarkedAsUnread ? Tdlib.CHAT_MARKED_AS_UNREAD : 0;
+      return com.fahadali.xgram.topics.XgramForumUnread.badge(tdlib, chat); // XGram: groups with topics count topics
     }
   }
 

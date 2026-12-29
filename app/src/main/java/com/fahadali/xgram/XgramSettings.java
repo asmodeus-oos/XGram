@@ -1771,6 +1771,25 @@ public final class XgramSettings {
     put(KEY_CHAT_LIST_THUMBS, value);
   }
 
+  // XGram: the badge of a group with topics counts its topics with something unread, as in official Telegram, or its
+  // unread messages (XgramForumUnread.badge)
+  public static final String KEY_FORUM_TOPIC_COUNT = "xgram_forum_topic_count";
+  private volatile int forumTopicCount = -1;
+
+  public boolean forumTopicCount () {
+    int value = forumTopicCount;
+    if (value < 0) {
+      forumTopicCount = value = pmc().getBoolean(KEY_FORUM_TOPIC_COUNT, true) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setForumTopicCount (boolean value) {
+    forumTopicCount = value ? 1 : 0;
+    put(KEY_FORUM_TOPIC_COUNT, value);
+    com.fahadali.xgram.topics.XgramForumUnread.onBadgeModeChanged();
+  }
+
   // XGram: no Premium emoji statuses next to names in the chat list (AyuGram)
   public static final String KEY_HIDE_LIST_EMOJI_STATUS = "xgram_hide_list_emoji_status";
   private int hideListEmojiStatus = -1;

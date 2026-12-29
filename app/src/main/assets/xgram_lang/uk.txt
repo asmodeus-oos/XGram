@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Системний
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Рахувати теми, а не повідомлення
+XgramForumTopicCountSub	Групи з темами показують, у скількох темах є щось нове
 XgramForwardWithoutAuthor	Переслати без автора
 XgramFrameCopied	Кадр скопійовано як фото
 XgramFrameFailed	Цей кадр не можна використати. Спробуйте інший

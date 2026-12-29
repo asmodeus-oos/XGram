@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	System
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Räkna ämnen, inte meddelanden
+XgramForumTopicCountSub	Grupper med ämnen visar hur många ämnen som har något nytt
 XgramForwardWithoutAuthor	Vidarebefordra utan avsändare
 XgramFrameCopied	Bildrutan har kopierats som foto
 XgramFrameFailed	Bildrutan går inte att använda. Prova en annan

@@ -518,8 +518,15 @@ public final class ForumTopicList implements ChatListener, MessageListener, Dest
       return;
     }
     int sum = 0;
+    java.util.Set<Integer> unread = new java.util.HashSet<>(), seen = endReached ? null : new java.util.HashSet<>();
     for (TdApi.ForumTopic topic : topics) {
       sum += Math.max(0, topic.unreadCount);
+      if (topic.unreadCount > 0) {
+        unread.add(topic.info.forumTopicId);
+      }
+      if (seen != null) {
+        seen.add(topic.info.forumTopicId);
+      }
     }
     if (!endReached) {
       // Only some pages are loaded: their sum leaves out the topics further down. It may raise the badge, never lower
@@ -536,11 +543,12 @@ public final class ForumTopicList implements ChatListener, MessageListener, Dest
           XgramForumUnread.refresh(tdlib, chatId);
         }
         lastPartialSum = sum;
+        XgramForumUnread.onTopicsSeen(tdlib, chatId, unread, seen);
         return;
       }
     }
     lastPartialSum = sum;
-    XgramForumUnread.update(tdlib, chatId, sum);
+    XgramForumUnread.update(tdlib, chatId, sum, unread, seen);
   }
 
   /** The last sum {@link #publishUnread()} saw, to tell a read among the loaded topics from new messages. */

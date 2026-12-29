@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	System
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Tell emner, ikke meldinger
+XgramForumTopicCountSub	Grupper med emner viser hvor mange emner som har noe nytt
 XgramForwardWithoutAuthor	Videresend uten forfatter
 XgramFrameCopied	Bildet fra videoen er kopiert
 XgramFrameFailed	Dette bildet kan ikke brukes. Prøv et annet

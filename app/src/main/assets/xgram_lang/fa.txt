@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	سیستم
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	شمردن موضوع‌ها به‌جای پیام‌ها
+XgramForumTopicCountSub	گروه‌های دارای موضوع نشان می‌دهند چند موضوع چیز تازه‌ای دارد
 XgramForwardWithoutAuthor	هدایت بدون نام نویسنده
 XgramFrameCopied	فریم به‌صورت عکس کپی شد
 XgramFrameFailed	این فریم قابل استفاده نیست. یکی دیگر را امتحان کنید

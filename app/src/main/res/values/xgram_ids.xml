@@ -189,6 +189,7 @@
   <item type="id" name="btn_xgramStoryNormal" />
   <item type="id" name="btn_xgramHideListEmojiStatus" />
   <item type="id" name="btn_xgramChatListThumbs" />
+  <item type="id" name="btn_xgramForumTopicCount" />
   <item type="id" name="btn_xgramEmojiPackCreate" />
   <item type="id" name="btn_xgramStickerZip" />
   <item type="id" name="btn_xgramGhostThisAccount" />

@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Systemowa
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Licz tematy, nie wiadomości
+XgramForumTopicCountSub	Grupy z tematami pokazują, w ilu tematach jest coś nowego
 XgramForwardWithoutAuthor	Przekaż bez autora
 XgramFrameCopied	Klatka skopiowana jako zdjęcie
 XgramFrameFailed	Nie można użyć tej klatki. Spróbuj z inną

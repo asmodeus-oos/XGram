@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	خط النظام
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	عدّ المواضيع بدلًا من الرسائل
+XgramForumTopicCountSub	تُظهر المجموعات ذات المواضيع عدد المواضيع التي فيها جديد
 XgramForwardWithoutAuthor	إعادة توجيه دون المرسل
 XgramFrameCopied	تم نسخ اللقطة كصورة
 XgramFrameFailed	لا يمكن استخدام هذه اللقطة. يمكن تجربة لقطة أخرى

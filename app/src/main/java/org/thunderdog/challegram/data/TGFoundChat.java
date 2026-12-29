@@ -369,7 +369,7 @@ public class TGFoundChat {
   }
 
   public int getUnreadCount () {
-    return (flags & FLAG_NO_UNREAD) != 0 ? 0 : chat != null ? (chat.unreadCount > 0 ? chat.unreadCount : chat.isMarkedAsUnread ? Tdlib.CHAT_MARKED_AS_UNREAD : 0) : 0;
+    return (flags & FLAG_NO_UNREAD) != 0 ? 0 : chat != null ? com.fahadali.xgram.topics.XgramForumUnread.badge(tdlib, chat) : 0; // XGram: as in the chat list
   }
 
   private void setTitleImpl (String title, @Nullable TdApi.Chat chat) {

@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	גופן המערכת
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	לספור נושאים, לא הודעות
+XgramForumTopicCountSub	קבוצות עם נושאים מראות בכמה נושאים יש משהו חדש
 XgramForwardWithoutAuthor	העברה בלי השולח
 XgramFrameCopied	הפריים הועתק כתמונה
 XgramFrameFailed	לא ניתן להשתמש בפריים הזה. אפשר לנסות פריים אחר

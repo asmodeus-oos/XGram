@@ -117,6 +117,8 @@
   <string name="XgramChatCallButtonsSub">Voice and video calls, next to ⋮ in private chats (reopen a chat to see the change)</string>
   <string name="XgramChatListThumbs">Photo previews</string>
   <string name="XgramChatListThumbsSub">A small picture of the last photo or video instead of an icon</string>
+  <string name="XgramForumTopicCount">Count topics, not messages</string>
+  <string name="XgramForumTopicCountSub">Groups with topics show how many topics have something new</string>
   <string name="XgramHideListEmojiStatus">Hide Premium statuses</string>
   <string name="XgramHideListEmojiStatusSub">No emoji statuses next to names in the chat list</string>
   <string name="XgramFullScreenCallsNever">Don\'t ask again</string>

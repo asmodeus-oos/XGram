@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Sistem
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Mesajları değil, konuları say
+XgramForumTopicCountSub	Konuları olan gruplar kaç konuda yeni bir şey olduğunu gösterir
 XgramForwardWithoutAuthor	Gönderen olmadan ilet
 XgramFrameCopied	Kare fotoğraf olarak kopyalandı
 XgramFrameFailed	Bu kare kullanılamıyor. Başka birini deneyin

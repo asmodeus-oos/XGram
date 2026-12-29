@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -109,7 +110,8 @@ internal fun ChatListPreview() {
       val isMerged = settings.mergeCommunities()
       Chat(
         3, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
-        s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "8:05", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities
+        s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "8:05", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities,
+        unread = if (settings.forumTopicCount()) 3 else 48, badgeId = R.id.btn_xgramForumTopicCount // a group with topics: 48 messages in 3 of them
       )
       // Merged, the community's second chat is in the row above, and the next chat takes its place
       Chat(
@@ -161,7 +163,7 @@ private fun HeaderIcon(@DrawableRes icon: Int, id: Int, key: String? = null) {
 @Composable
 private fun Chat(
   number: Int, tile: Int, isBig: Boolean, height: Dp, name: String, text: String, time: String,
-  hasStory: Boolean = false, hasPhoto: Boolean = false, hasStatus: Boolean = false, isCommunity: Boolean = false, unread: Int = 0, id: Int = R.id.btn_xgramChatListView
+  hasStory: Boolean = false, hasPhoto: Boolean = false, hasStatus: Boolean = false, isCommunity: Boolean = false, unread: Int = 0, id: Int = R.id.btn_xgramChatListView, badgeId: Int = 0
 ) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
@@ -203,18 +205,22 @@ private fun Chat(
     }
     Column(Modifier.padding(start = 8.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (unread > 0 && isOneLine) Badge(unread)
+        if (unread > 0 && isOneLine) Badge(unread, badgeId)
         Text(time, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
       }
-      if (unread > 0 && !isOneLine) Badge(unread)
+      if (unread > 0 && !isOneLine) Badge(unread, badgeId)
     }
   }
 }
 
 @Composable
-private fun Badge(count: Int) {
+private fun Badge(count: Int, id: Int) {
   val scheme = MaterialTheme.colorScheme
-  Box(Modifier.size(18.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+  Box(
+    (if (id != 0) Modifier.from(id, CircleShape) else Modifier)
+      .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()).height(18.dp).widthIn(min = 18.dp).background(scheme.primary, CircleShape).padding(horizontal = 5.dp),
+    contentAlignment = Alignment.Center
+  ) {
     Text("$count", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = scheme.onPrimary, maxLines = 1)
   }
 }

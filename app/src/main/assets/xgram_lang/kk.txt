@@ -1713,6 +1713,8 @@ XgramFontRounded	Google Sans Rounded
 XgramFontSystem	Жүйелік
 XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
+XgramForumTopicCount	Хабарларды емес, тақырыптарды санау
+XgramForumTopicCountSub	Тақырыптары бар топтар қанша тақырыпта жаңалық барын көрсетеді
 XgramForwardWithoutAuthor	Авторсыз қайта жіберу
 XgramFrameCopied	Кадр фото ретінде көшірілді
 XgramFrameFailed	Бұл кадр жарамайды. Басқасын таңдап көріңіз
