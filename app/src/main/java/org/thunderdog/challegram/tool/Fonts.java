@@ -66,6 +66,20 @@ public class Fonts {
     return needSystemFonts;
   }
 
+  /**
+   * XGram: Telegram X's Roboto (regular, medium or bold, or regular in italics), whichever font is in use: for Compose,
+   * which draws with it too while Font is System and Use system fonts is off, and for the pickers' previews.
+   */
+  @NonNull
+  public static Typeface getBuiltinRoboto (int weight, boolean italic) {
+    try {
+      return loadBuiltinFont(italic ? "fonts/Roboto-Italic.ttf" : weight >= 700 ? "fonts/Roboto-Bold.ttf" : weight >= 500 ? "fonts/Roboto-Medium.ttf" : "fonts/Roboto-Regular.ttf");
+    } catch (Throwable t) {
+      Log.e("Unable to load built-in font", t);
+      return Typeface.DEFAULT;
+    }
+  }
+
   private static synchronized Typeface loadFont (String path, @NonNull Future<Typeface> fallback) {
     boolean firstFont = false;
     if (needSystemFonts == null) {

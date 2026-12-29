@@ -174,11 +174,17 @@ public final class XgramFonts {
     return typeface;
   }
 
-  /** The regular typeface of {@code font}: Google Sans, or Telegram X's own with System (the pickers' previews). */
+  /** The regular typeface of {@code font}: Google Sans, or with System the one in use, else the phone's, which it picks. */
   @NonNull
   public static Typeface previewTypeface (int font) {
     Typeface typeface = isOurs(font) ? typeface(font, 400, false, 0f) : null;
-    return typeface != null ? typeface : Fonts.getSystemRegular();
+    return typeface != null ? typeface : isOurs(current()) ? Typeface.DEFAULT : Fonts.getSystemRegular();
+  }
+
+  /** With System: the phone's own font, or Telegram X's Roboto (Use system fonts is off, or was when the app started). */
+  public static boolean isPhoneFont () {
+    Fonts.getSystemRegular(); // decides it, once per process
+    return !Boolean.FALSE.equals(Fonts.areUsingSystemFonts());
   }
 
   @RequiresApi(Build.VERSION_CODES.O)
@@ -356,6 +362,9 @@ public final class XgramFonts {
   /** Saves {@code font} and restarts the app: Telegram X keeps its paints and measured text for the whole process. */
   public static void apply (@NonNull Context context, int font) {
     XgramSettings.instance().setAppFont(font);
+    if (font == SYSTEM) {
+      Settings.instance().setUseSystemFonts(true); // the phone's font is what System says; the switch still has Roboto
+    }
     UI.post(() -> XgramApp.restart(context), 300); // as Use system fonts below
   }
 

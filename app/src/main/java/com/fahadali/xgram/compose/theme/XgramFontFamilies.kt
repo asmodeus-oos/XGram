@@ -25,11 +25,13 @@ import androidx.compose.ui.text.style.TextDirection
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramOwnFonts
 import kotlin.math.roundToInt
+import org.thunderdog.challegram.tool.Fonts
 
 /**
  * Compose's side of the app font ([XgramFonts]): families whose fonts are the views' own cached typefaces (nothing is
  * loaded twice, and both look alike), one per optical size so each style of the type scale gets the opsz of its size,
- * as XgramExpressive.typeface does for the views. System keeps the platform's default family, as before.
+ * as XgramExpressive.typeface does for the views. System is the phone's font, or Telegram X's Roboto while Use system fonts
+ * is off: whichever the views draw with, never one here and the other there.
  */
 object XgramFontFamilies {
   private val families = HashMap<Int, FontFamily>()
@@ -55,9 +57,15 @@ object XgramFontFamilies {
     }
   }
 
-  /** The family a Font picker's row previews [font] in: Google Sans, or Telegram X's own regular font for System. */
+  /** The family a Font picker previews [font] in: Google Sans, or for System the phone's font or Roboto ([phone] or not). */
   @JvmStatic
-  fun preview(font: Int): FontFamily = family(font, 0f) ?: FontFamily(XgramFonts.previewTypeface(font))
+  fun preview(font: Int, phone: Boolean): FontFamily = family(font, 0f) ?: if (phone) FontFamily.Default else roboto
+
+  /** Telegram X's Roboto, as the views have it: no bold italics of its own, so Compose makes them from the italics. */
+  private val roboto = FontFamily(
+    RobotoFont(FontWeight.Normal, FontStyle.Normal), RobotoFont(FontWeight.Medium, FontStyle.Normal),
+    RobotoFont(FontWeight.Bold, FontStyle.Normal), RobotoFont(FontWeight.Normal, FontStyle.Italic)
+  )
 
   /** A font of your own before it is in use (Appearance > Text and icons). */
   fun own(family: XgramOwnFonts.Family): FontFamily = FontFamily(intArrayOf(400, 500, 700).map { OwnFont(family, FontWeight(it)) })
@@ -71,11 +79,12 @@ object XgramFontFamilies {
   fun typography(mixed: Boolean = false): Typography {
     val font = XgramFonts.current()
     val ours = XgramFonts.isOurs(font)
-    if (!ours && !mixed) {
+    val phone = !ours && XgramFonts.isPhoneFont()
+    if (phone && !mixed) {
       return Typography()
     }
     return Typography().each {
-      val inFont = if (ours) copy(fontFamily = family(font, if (fontSize.isSp) fontSize.value else 0f)) else this
+      val inFont = if (phone) this else copy(fontFamily = if (ours) family(font, if (fontSize.isSp) fontSize.value else 0f) else roboto)
       if (mixed) inFont.copy(textDirection = TextDirection.Content, textAlign = TextAlign.Left) else inFont
     }
   }
@@ -139,6 +148,20 @@ private class OwnFont(val family: XgramOwnFonts.Family, override val weight: Fon
   override fun equals(other: Any?): Boolean = other is OwnFont && other.family === family && other.weight == weight
 
   override fun hashCode(): Int = family.id.hashCode() * 31 + weight.hashCode()
+}
+
+private class RobotoFont(override val weight: FontWeight, override val style: FontStyle) :
+  AndroidFont(FontLoadingStrategy.Blocking, RobotoFontLoader, FontVariation.Settings()) {
+  override fun equals(other: Any?): Boolean = other is RobotoFont && other.weight == weight && other.style == style
+
+  override fun hashCode(): Int = weight.hashCode() * 31 + style.hashCode()
+}
+
+private object RobotoFontLoader : AndroidFont.TypefaceLoader {
+  override fun loadBlocking(context: Context, font: AndroidFont): android.graphics.Typeface =
+    Fonts.getBuiltinRoboto(font.weight.weight, font.style == FontStyle.Italic)
+
+  override suspend fun awaitLoad(context: Context, font: AndroidFont): android.graphics.Typeface = loadBlocking(context, font)
 }
 
 private object OwnFontLoader : AndroidFont.TypefaceLoader {

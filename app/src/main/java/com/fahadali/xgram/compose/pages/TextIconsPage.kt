@@ -134,6 +134,10 @@ private class Picks {
   val isNew: Boolean
     get() = hasNewFont || size != settings.appSize() || icons != XgramIconPack.current()
 
+  fun pickSystem() {
+    systemFonts = settings.appFont() != XgramFonts.SYSTEM || Settings.instance().useSystemFonts()
+  }
+
   fun apply(host: XgramComposeHost) {
     if (hasNewFont) {
       settings.setAppFontOwn(if (font == XgramFonts.OWN) ownFont else null)
@@ -279,11 +283,11 @@ private fun Apply(picks: Picks, host: XgramComposeHost) {
 /** Room for the largest App size: two chats and the bar under them. */
 private const val PREVIEW_HEIGHT = 276f
 
-/** The family a picked font is previewed in. */
+/** The family a picked font is previewed in; [phone]: with System the phone's font, not Roboto. */
 @Composable
-private fun familyOf(font: Int, own: String?): FontFamily {
+private fun familyOf(font: Int, own: String?, phone: Boolean = true): FontFamily {
   val family = if (font == XgramFonts.OWN) XgramOwnFonts.find(own) else null // another one once files were added to it
-  return remember(font, family) { family?.let { XgramFontFamilies.own(it) } ?: XgramFontFamilies.preview(if (font == XgramFonts.OWN) XgramFonts.FLEX else font) }
+  return remember(font, family, phone) { family?.let { XgramFontFamilies.own(it) } ?: XgramFontFamilies.preview(if (font == XgramFonts.OWN) XgramFonts.FLEX else font, phone) }
 }
 
 @Composable
@@ -293,7 +297,7 @@ private fun Preview(picks: Picks, host: XgramComposeHost) {
   val density = LocalDensity.current
   // This page is drawn at the size in use: the piece is as much larger or smaller as the app will be
   val scale by animateFloatAsState(picks.size / 100f / XgramAppSize.scale(), motion.defaultSpatialSpec(), label = "xgramPreviewSize")
-  val family = familyOf(picks.font, picks.ownFont)
+  val family = familyOf(picks.font, picks.ownFont, picks.systemFonts)
   val pack = picks.icons
   host.version // the switch changes at once
   val matches = XgramSettings.instance().matchIconPack()
@@ -397,9 +401,11 @@ private fun FontRow(shapes: ListItemShapes, picks: Picks, host: XgramComposeHost
       items(fonts.size, key = { fonts[it] }) { i ->
         val name = if (fonts[i] == XgramFonts.FLEX) s(R.string.XgramFontTileFlex) else if (fonts[i] == XgramFonts.ROUNDED) s(R.string.XgramFontTileRounded) else XgramFonts.name(fonts[i])
         Tile(picks.font == fonts[i], name, onPick = {
+          // System is the phone's font: the switch below it, for Roboto, starts on (or as it was saved)
+          if (fonts[i] == XgramFonts.SYSTEM && picks.font != XgramFonts.SYSTEM) picks.pickSystem()
           picks.font = fonts[i]
           host.changed()
-        }) { Sample(familyOf(fonts[i], null), it) }
+        }) { Sample(familyOf(fonts[i], null, fonts[i] != picks.font || picks.systemFonts), it) }
       }
       items(own.size, key = { own[it].id }) { i ->
         Tile(picks.font == XgramFonts.OWN && picks.ownFont == own[i].id, own[i].name, onPick = {
