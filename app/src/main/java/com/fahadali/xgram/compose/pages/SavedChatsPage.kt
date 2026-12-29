@@ -13,6 +13,7 @@
 
 package com.fahadali.xgram.compose.pages
 
+import android.view.View
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -68,8 +69,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -83,6 +88,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramFilters
+import com.fahadali.xgram.chats.XgramSavedPeek
 import com.fahadali.xgram.chats.XgramSavedTopics
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -96,6 +102,7 @@ import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.export.XgramExport
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveKind
+import kotlin.math.roundToInt
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -247,8 +254,16 @@ private class SavedChatsState(val host: XgramComposeHost) : XgramSavedTopics.Lis
     val only = from.takeIf { it in kinds }
     topics.filter { topic ->
       (only == null || SavedFrom.of(tdlib, topic) == only) &&
-        (words.isEmpty() || XgramSavedTopics.title(tdlib, topic).contains(words, ignoreCase = true) || messagesOf(topic).firstOrNull()?.let { lineOf(it).contains(words, ignoreCase = true) } == true)
+        (words.isEmpty() || isNamed(topic, words) || messagesOf(topic).firstOrNull()?.let { lineOf(it).contains(words, ignoreCase = true) } == true)
     }
+  }
+
+  /** By its chat's name, or one of the chat's usernames, typed with the @ or without. */
+  private fun isNamed(topic: TdApi.SavedMessagesTopic, words: String): Boolean {
+    if (XgramSavedTopics.title(tdlib, topic).contains(words, ignoreCase = true)) return true
+    val chatId = (topic.type as? TdApi.SavedMessagesTopicTypeSavedFromChat)?.chatId ?: return false
+    val username = words.removePrefix("@")
+    return tdlib.chatUsernames(chatId)?.activeUsernames?.any { it.contains(username, ignoreCase = true) } == true
   }
 
   override fun onSavedTopicsChanged(tdlib: Tdlib) {
@@ -285,6 +300,23 @@ private class SavedChatsState(val host: XgramComposeHost) : XgramSavedTopics.Lis
     XgramSavedTopics.topicPage(host.activity, tdlib, topic.id)?.let { host.open(it) }
   }
 
+  /** What was saved from it, as a card over the page (XgramSavedPeek). False: previews are off, a menu opens instead. */
+  fun peek(topic: TdApi.SavedMessagesTopic, page: View, middle: Int): Boolean =
+    XgramSavedPeek.open(host.controller, page, middle, topic, countOf(topic) ?: dateOf(topic), isWhole) { id ->
+      when (id) {
+        R.id.btn_xgramSavedPin -> togglePin(topic)
+        R.id.btn_xgramSavedUp -> XgramSavedTopics.movePinned(tdlib, topic.id, true)
+        R.id.btn_xgramSavedDown -> XgramSavedTopics.movePinned(tdlib, topic.id, false)
+        R.id.btn_xgramExportChat -> export(topic)
+        R.id.btn_xgramSavedDelete -> delete(topic)
+      }
+    }
+
+  fun togglePin(topic: TdApi.SavedMessagesTopic) =
+    XgramSavedTopics.setPinned(tdlib, topic.id, !topic.isPinned) { max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, max.toString()), android.widget.Toast.LENGTH_LONG) }
+
+  fun export(topic: TdApi.SavedMessagesTopic) = XgramExport.prompt(host.controller, tdlib.selfChatId(), TdApi.MessageTopicSavedMessages(topic.id))
+
   fun delete(topic: TdApi.SavedMessagesTopic) {
     host.confirm(ConfirmSpec(text = XgramSavedTopics.deleteQuestion(tdlib, topic), confirm = Lang.getString(R.string.XgramInboxDelete), destructive = true) { XgramSavedTopics.delete(tdlib, topic.id) })
   }
@@ -297,8 +329,8 @@ private class SavedChatsState(val host: XgramComposeHost) : XgramSavedTopics.Lis
 
 /**
  * From chats (Saved by chat without XDrive): what you saved, by the chat it came from. Pinned ones are covers with their newest
- * pictures, the others rows, or covers too (the button on top). A long press pins, moves, exports and deletes. The classic
- * design has XgramSavedTopicsController.
+ * pictures, the others rows, or covers too (the button on top). A long press shows what is in it, with pin, move, export and
+ * delete. The classic design has XgramSavedTopicsController.
  */
 @Composable
 fun SavedChatsPage() {
@@ -455,23 +487,27 @@ private fun SavedAvatar(state: SavedChatsState, topic: TdApi.SavedMessagesTopic,
 /** What a chat's menu offers, as it was when the menu opened: it doesn't change while it closes. */
 private class SavedOptions(val isPinned: Boolean, val canMoveUp: Boolean, val canMoveDown: Boolean)
 
-/** A press opens it, a long press its options, and the same finger can go on to one of them. */
+/** A press opens it, a long press shows what is in it with its options, and the same finger can go on to one of them. */
 @Composable
 private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, shape: RoundedCornerShape, modifier: Modifier, content: @Composable () -> Unit) {
   var menu by remember { mutableStateOf(false) }
   var options by remember { mutableStateOf<SavedOptions?>(null) }
   val slide = remember { SlideMenuRows() }
   val keyboard = LocalSoftwareKeyboardController.current
-  Box(modifier) {
+  val page = LocalView.current
+  val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
+  Box(modifier.onGloballyPositioned { place[0] = it }) {
     Box(
       Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceBright)
         .combinedClickable(
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, XgramSavedTopics.title(state.tdlib, topic)),
-          onLongClick = {
+          onLongClick = hold@{
+            val at = place[0]?.takeIf { it.isAttached }
+            if (at != null && state.peek(topic, page, (at.positionOnScreen().y + at.size.height / 2f).roundToInt())) return@hold
             // Moving is among all pinned ones, so not while a chip or the search hides some
             val all = if (topic.isPinned && state.isWhole) state.topics.filter { it.isPinned } else emptyList()
-            val place = all.indexOfFirst { it.id == topic.id }
-            options = SavedOptions(topic.isPinned, place > 0, place >= 0 && place < all.size - 1)
+            val index = all.indexOfFirst { it.id == topic.id }
+            options = SavedOptions(topic.isPinned, index > 0, index >= 0 && index < all.size - 1)
             menu = true
             slide.onOpened()
           },
@@ -577,14 +613,12 @@ private fun SavedMenu(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, c
   val tdlib = state.tdlib
   val options = ArrayList<RowOption>()
   options.add(
-    RowOption(if (can.isPinned) R.string.Unpin else R.string.Pin, if (can.isPinned) R.drawable.deproko_baseline_pin_undo_24 else R.drawable.deproko_baseline_pin_24) {
-      XgramSavedTopics.setPinned(tdlib, topic.id, !can.isPinned) { max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, max.toString()), android.widget.Toast.LENGTH_LONG) }
-    }
+    RowOption(if (can.isPinned) R.string.Unpin else R.string.Pin, if (can.isPinned) R.drawable.deproko_baseline_pin_undo_24 else R.drawable.deproko_baseline_pin_24) { state.togglePin(topic) }
   )
   if (can.canMoveUp) options.add(RowOption(R.string.XgramComposeMoveUp, R.drawable.baseline_arrow_upward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, true) })
   if (can.canMoveDown) options.add(RowOption(R.string.XgramComposeMoveDown, R.drawable.baseline_arrow_downward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, false) })
   options.add(
-    RowOption(R.string.XgramExportChat, R.drawable.baseline_file_download_24) { XgramExport.prompt(state.host.controller, tdlib.selfChatId(), TdApi.MessageTopicSavedMessages(topic.id)) }
+    RowOption(R.string.XgramExportChat, R.drawable.baseline_file_download_24) { state.export(topic) }
   )
   val delete = RowOption(R.string.XgramInboxDelete, R.drawable.baseline_delete_24, destructive = true) { state.delete(topic) }
   RowMenu(listOf(options, listOf(delete)), expanded, slide, onDismiss)

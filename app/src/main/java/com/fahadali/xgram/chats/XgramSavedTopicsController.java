@@ -37,8 +37,9 @@ import me.vkryl.core.collection.IntList;
 /**
  * Saved by chat (From chats with XDrive) in the classic design: Saved Messages grouped by the chat they were saved from, as in
  * official Telegram. Expressive has its own page (compose/pages/SavedChatsPage.kt), {@link XgramSavedTopics#page} opens the right one.
- * Pinned ones come first, in a group of their own. A long press pins, moves a pinned one up or down, exports that topic
- * (chat export, Only this topic) and deletes what was saved from that chat.
+ * Pinned ones come first, in a group of their own. A long press shows what was saved from that chat ({@link XgramSavedPeek}),
+ * or a menu without previews; both pin, move a pinned one up or down, export that topic (chat export, Only this topic) and
+ * delete what was saved from that chat.
  */
 public final class XgramSavedTopicsController extends RecyclerViewController<Void> implements View.OnClickListener, View.OnLongClickListener, XgramSavedTopics.Listener {
   private SettingsAdapter adapter;
@@ -135,48 +136,41 @@ public final class XgramSavedTopicsController extends RecyclerViewController<Voi
       return false;
     }
     final long savedMessagesTopicId = ((ListItem) tag).getLongId();
-    final long selfChatId = tdlib.selfChatId();
     final TdApi.SavedMessagesTopic topic = XgramSavedTopics.find(tdlib, savedMessagesTopicId);
     if (topic == null) {
       return false;
     }
-    final boolean isPinned = topic.isPinned;
+    final int[] location = org.thunderdog.challegram.tool.Views.getLocationOnScreen(v);
+    if (XgramSavedPeek.open(this, v, location[1] + v.getHeight() / 2, topic, com.fahadali.xgram.appearance.XgramR6B5Pages.shortDate(topic.lastMessage != null ? topic.lastMessage.date : 0), true, id -> act(topic, id))) {
+      return true;
+    }
     final IntList ids = new IntList(5);
     final StringList titles = new StringList(5);
     final IntList colors = new IntList(5);
     final IntList icons = new IntList(5);
-    add(ids, titles, colors, icons, R.id.btn_xgramSavedPin, isPinned ? R.string.Unpin : R.string.Pin, isPinned ? R.drawable.deproko_baseline_pin_undo_24 : R.drawable.deproko_baseline_pin_24, false);
-    if (isPinned) {
-      final List<TdApi.SavedMessagesTopic> pinned = XgramSavedTopics.pinned(tdlib);
-      if (pinned.size() > 1 && pinned.get(0).id != savedMessagesTopicId) {
-        add(ids, titles, colors, icons, R.id.btn_xgramSavedUp, R.string.XgramComposeMoveUp, R.drawable.baseline_arrow_upward_24, false);
-      }
-      if (pinned.size() > 1 && pinned.get(pinned.size() - 1).id != savedMessagesTopicId) {
-        add(ids, titles, colors, icons, R.id.btn_xgramSavedDown, R.string.XgramComposeMoveDown, R.drawable.baseline_arrow_downward_24, false);
-      }
+    for (org.thunderdog.challegram.widget.BaseView.ActionItem item : XgramSavedPeek.actions(tdlib, topic, true)) {
+      ids.append(item.id);
+      titles.append(item.title);
+      colors.append(item.id == R.id.btn_xgramSavedDelete ? OptionColor.RED : OptionColor.NORMAL);
+      icons.append(item.iconRes);
     }
-    add(ids, titles, colors, icons, R.id.btn_xgramExportChat, R.string.XgramExportChat, R.drawable.baseline_file_download_24, false);
-    add(ids, titles, colors, icons, R.id.btn_xgramSavedDelete, R.string.XgramInboxDelete, R.drawable.baseline_delete_24, true);
     showOptions(XgramSavedTopics.title(tdlib, topic), ids.get(), titles.get(), colors.get(), icons.get(), (itemView, id) -> {
-      if (id == R.id.btn_xgramSavedPin) {
-        XgramSavedTopics.setPinned(tdlib, savedMessagesTopicId, !isPinned, max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, Integer.toString(max)), Toast.LENGTH_LONG));
-      } else if (id == R.id.btn_xgramSavedUp || id == R.id.btn_xgramSavedDown) {
-        XgramSavedTopics.movePinned(tdlib, savedMessagesTopicId, id == R.id.btn_xgramSavedUp);
-      } else if (id == R.id.btn_xgramExportChat) {
-        com.fahadali.xgram.export.XgramExport.prompt(this, selfChatId, new TdApi.MessageTopicSavedMessages(savedMessagesTopicId));
-      } else if (id == R.id.btn_xgramSavedDelete) {
-        confirmDelete(topic);
-      }
+      act(topic, id);
       return true;
     });
     return true;
   }
 
-  private static void add (IntList ids, StringList titles, IntList colors, IntList icons, int id, int titleRes, int icon, boolean isDestructive) {
-    ids.append(id);
-    titles.append(titleRes);
-    colors.append(isDestructive ? OptionColor.RED : OptionColor.NORMAL);
-    icons.append(icon);
+  private void act (TdApi.SavedMessagesTopic topic, int id) {
+    if (id == R.id.btn_xgramSavedPin) {
+      XgramSavedTopics.setPinned(tdlib, topic.id, !topic.isPinned, max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, Integer.toString(max)), Toast.LENGTH_LONG));
+    } else if (id == R.id.btn_xgramSavedUp || id == R.id.btn_xgramSavedDown) {
+      XgramSavedTopics.movePinned(tdlib, topic.id, id == R.id.btn_xgramSavedUp);
+    } else if (id == R.id.btn_xgramExportChat) {
+      com.fahadali.xgram.export.XgramExport.prompt(this, tdlib.selfChatId(), new TdApi.MessageTopicSavedMessages(topic.id));
+    } else if (id == R.id.btn_xgramSavedDelete) {
+      confirmDelete(topic);
+    }
   }
 
   /** Everything saved from one chat, for good and on every device: asked first, and XDrive's files are named. */

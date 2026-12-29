@@ -199,9 +199,13 @@ public final class XgramSavedTopics {
         return wrapper;
       }
     }
+    return new DoubleTextWrapper(tdlib, title(tdlib, topic), subtitle, placeholder(tdlib, topic));
+  }
+
+  /** The sign of your notes, and of people who hide who they are. */
+  public static AvatarPlaceholder.Metadata placeholder (Tdlib tdlib, TdApi.SavedMessagesTopic topic) {
     boolean isMine = topic.type.getConstructor() == TdApi.SavedMessagesTopicTypeMyNotes.CONSTRUCTOR;
-    return new DoubleTextWrapper(tdlib, title(tdlib, topic), subtitle,
-      new AvatarPlaceholder.Metadata(tdlib.accentColor(isMine ? TdlibAccentColor.InternalId.SAVED_MESSAGES : TdlibAccentColor.InternalId.INACTIVE), isMine ? R.drawable.baseline_edit_24 : R.drawable.baseline_person_24));
+    return new AvatarPlaceholder.Metadata(tdlib.accentColor(isMine ? TdlibAccentColor.InternalId.SAVED_MESSAGES : TdlibAccentColor.InternalId.INACTIVE), isMine ? R.drawable.baseline_edit_24 : R.drawable.baseline_person_24);
   }
 
   public static String title (Tdlib tdlib, @Nullable TdApi.SavedMessagesTopic topic) {

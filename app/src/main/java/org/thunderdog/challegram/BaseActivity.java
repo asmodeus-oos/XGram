@@ -2906,6 +2906,13 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     return forceTouchWindow != null && forceTouchView != null && forceTouchView.xgramPin();
   }
 
+  /** XGram: a preview that wasn't opened by a BaseView (see ForceTouchView#xgramHold). */
+  public void xgramHoldForceTouch () {
+    if (forceTouchWindow != null && forceTouchView != null) {
+      forceTouchView.xgramHold();
+    }
+  }
+
   public void processForceTouchMoveEvent (float x, float y, float startX, float startY) {
     if (forceTouchWindow != null) {
       forceTouchView.processMoveEvent(x, y, startX, startY);

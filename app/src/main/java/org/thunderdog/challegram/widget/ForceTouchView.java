@@ -690,6 +690,42 @@ public class ForceTouchView extends FrameLayoutFix implements
     return true;
   }
 
+  /**
+   * XGram: opened by a view that doesn't pass its finger on (a page in Compose): the preview stays open from the start, and the
+   * finger that is still down can slide onto a button and lift there, as in every menu.
+   */
+  public void xgramHold () {
+    if (!xgramPin()) {
+      return;
+    }
+    com.fahadali.xgram.layout.XgramSlideMenu.onMenuOpened(new com.fahadali.xgram.layout.XgramSlideMenu.Rows() {
+      @Override
+      public boolean isOpen () {
+        return !isDestroyed && pendingCustomPopup == null;
+      }
+
+      @Override
+      public @Nullable Object rowAt (float rawX, float rawY) {
+        if (forceTouchContext == null || !forceTouchContext.hasFooter()) {
+          return null;
+        }
+        final int[] location = Views.getLocationOnScreen(ForceTouchView.this);
+        return findActionViewByPosition(Math.round(rawX - location[0]), Math.round(rawY - location[1]));
+      }
+
+      @Override
+      public void mark (@Nullable Object row, float rawX, float rawY) {
+        setActionView((ImageView) row);
+      }
+
+      @Override
+      public void pick (@NonNull Object row) {
+        setActionView((ImageView) row);
+        UI.getContext(getContext()).closeForceTouch(); // the button's action runs as the preview closes
+      }
+    });
+  }
+
   private boolean xgramInCard (float x, float y) {
     return x >= contentWrap.getLeft() && x < contentWrap.getRight() && y >= contentWrap.getTop() && y < contentWrap.getBottom();
   }
@@ -967,7 +1003,9 @@ public class ForceTouchView extends FrameLayoutFix implements
     final float pivotX = contentWrap.getLeft() + cardWidth / 2f;
     float pivotY = contentWrap.getTop() + cardHeight / 2f;
     final View source = forceTouchContext.sourceView;
-    if (source != null && source.getHeight() > 0 && source.isAttachedToWindow()) {
+    if (forceTouchContext.xgramHasSourceY) {
+      pivotY = Math.max(contentWrap.getTop(), Math.min(contentWrap.getBottom(), forceTouchContext.xgramSourceY - Views.getLocationOnScreen(this)[1]));
+    } else if (source != null && source.getHeight() > 0 && source.isAttachedToWindow()) {
       final int sourceY = Views.getLocationOnScreen(source)[1]; // a shared array: read before the next call
       final int selfY = Views.getLocationOnScreen(this)[1];
       pivotY = Math.max(contentWrap.getTop(), Math.min(contentWrap.getBottom(), sourceY - selfY + source.getHeight() / 2f));
@@ -1583,6 +1621,24 @@ public class ForceTouchView extends FrameLayoutFix implements
       this.needHeader = true;
       this.title = title;
       this.subtitle = subtitle;
+    }
+
+    private boolean xgramHasSourceY;
+    private int xgramSourceY;
+
+    /** XGram: the middle of the held row on the screen, where the source view is a whole page (Compose). */
+    public void xgramSetSourceY (@Px int screenY) {
+      this.xgramHasSourceY = true;
+      this.xgramSourceY = screenY;
+    }
+
+    /** XGram: instead of the name and photo of the chat that the messages are in. */
+    public void xgramSetHeader (String title, @Nullable String subtitle, @Nullable TdApi.MessageSender avatarSender, @Nullable AvatarPlaceholder.Metadata avatarPlaceholder) {
+      this.boundDataType = 0;
+      this.boundDataId = 0;
+      this.boundArg1 = null;
+      setHeader(title, subtitle);
+      setHeaderAvatar(avatarSender, avatarPlaceholder);
     }
 
     public void setBoundChatId (long chatId, @Nullable ThreadInfo messageThread) {
