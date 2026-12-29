@@ -1378,16 +1378,16 @@ XgramDownloads	Downloads
 XgramDownloadsClearAsk	Fertige Downloads aus der Liste entfernen? Die Dateien bleiben auf diesem Handy.
 XgramDownloadsDelete	Von diesem Handy löschen
 XgramDownloadsDeleteAsk	%1$s von diesem Handy löschen? Du kannst die Datei im Chat erneut herunterladen.
-XgramDownloadsEmpty	Noch keine Downloads
-XgramDownloadsEmptyText	Hier erscheinen Dateien, Videos und Musik, die du zum Herunterladen antippst. Pausiere sie, mach später weiter und finde sie wieder.
+XgramDownloadsEmpty	Hier ist noch nichts
+XgramDownloadsEmptyText	Was du sendest, erscheint hier, während es hochgeladen wird. Dateien, Videos und Musik, die du zum Herunterladen antippst, bleiben hier, damit du sie wiederfindest.
 XgramDownloadsFinished	Fertig
-XgramDownloadsHeaderInfo	Erscheint, während Dateien geladen werden, mit ihrem Fortschritt
+XgramDownloadsHeaderInfo	Erscheint, während Dateien gesendet oder geladen werden, mit ihrem Fortschritt
 XgramDownloadsPauseAll	Alle pausieren
 XgramDownloadsPaused	Pausiert
 XgramDownloadsRemove	Aus der Liste entfernen
 XgramDownloadsResumeAll	Alle fortsetzen
 XgramDownloadsStop	Stoppen und entfernen
-XgramDownloadsText	Dateien, Videos und Musik, die du herunterlädst, aus allen Chats und mit ihrem Fortschritt. Pausiere sie, mach später weiter, auch nach dem Schließen der App, und finde sie wieder
+XgramDownloadsText	Was du sendest und was du herunterlädst, aus allen Chats, mit Fortschritt. Pausiere einen Download und setze ihn später fort, auch nach dem Schließen der App, und finde deine Dateien wieder
 XgramDrafts	Entwürfe und Geplantes
 XgramDraftsAlbum	Album mit %1$d
 XgramDraftsChangeTime	Zeit ändern
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transkribieren
 XgramTranscribing	Wird transkribiert…
 XgramTranscriptEmpty	Keine Sprache in dieser Sprachnachricht
 XgramTranscriptFailed	Diese Sprachnachricht konnte nicht in Text umgewandelt werden
+XgramTransfers	Uploads und Downloads
 XgramTranslateChat	Chat übersetzen
 XgramTranslateChatOff	Nachrichten in diesem Chat werden nicht mehr übersetzt.
 XgramTranslateChatOn	Nachrichten in diesem Chat werden übersetzt: %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Senden von Dateien
 XgramUploadFiles	%1$d {1|Datei|Dateien} · %2$s
 XgramUploadSizes	%1$s von %2$s
 XgramUploadTitle	Dateien werden gesendet…
+XgramUploads	Uploads
+XgramUploadsRemoveAsk	%1$s entfernen? Es wurde nicht gesendet, und die Nachricht dazu verschwindet aus dem Chat.
+XgramUploadsStopAsk	%1$s nicht mehr senden? Die Nachricht dazu wird aus dem Chat entfernt.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Das passiert auf deinem Handy, es wird nichts verschickt. Auch Nachrichten, die du liest, lassen sich umwandeln: Halte eine gedrückt und tippe auf „Alphabet wechseln“.
 XgramUrduNothing	Dieser Text lässt sich nicht in ein anderes Alphabet umwandeln

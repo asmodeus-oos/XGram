@@ -41,7 +41,7 @@ public final class XgramHeaderButtonsController extends RecyclerViewController<V
   // XGram: public for the Compose Header buttons page (xgram-m3e)
   public static final String LOCK = "lock", GHOST = XgramSettings.HEADER_BUTTON_GHOST, ACTIVITY = "activity", SEARCH = XgramSettings.HEADER_BUTTON_SEARCH, DOWNLOADS = XgramSettings.HEADER_BUTTON_DOWNLOADS;
   public static final String[] KEYS = {LOCK, GHOST, DOWNLOADS, ACTIVITY, SEARCH};
-  public static final int[] NAMES = {R.string.XgramHeaderLock, R.string.XgramHeaderGhost, R.string.XgramDownloads, R.string.XgramHeaderActivity, R.string.XgramHeaderSearch};
+  public static final int[] NAMES = {R.string.XgramHeaderLock, R.string.XgramHeaderGhost, R.string.XgramTransfers, R.string.XgramHeaderActivity, R.string.XgramHeaderSearch};
   public static final int[] INFOS = {R.string.XgramHeaderLockInfo, R.string.XgramHeaderGhostInfo, R.string.XgramDownloadsHeaderInfo, R.string.XgramHeaderActivityInfo, R.string.XgramHeaderSearchInfo};
   public static final int[] ICONS = {R.drawable.baseline_lock_24, R.drawable.baseline_ghost_24, R.drawable.baseline_file_download_24, R.drawable.baseline_notifications_24, R.drawable.baseline_search_24};
 

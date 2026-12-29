@@ -34,7 +34,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   // XGram: public for the Compose Side menu page (xgram-m3e)
   // XGram: Activity first (com.fahadali.xgram.activity); an order saved before it existed keeps it there (no rank)
   public static final String[] KEYS = {"activity", "story", "contacts", "hub", "calls", "saved", "bookmarks", "later", "drafts", "feed", "saved_by_chat", "downloads", "settings", "invite", "proxy", "help"};
-  public static final int[] NAMES = {R.string.XgramActivity, R.string.XgramStoryPostItem, R.string.Contacts, R.string.XgramHub, R.string.Calls, R.string.SavedMessages, R.string.XgramBookmarks, R.string.XgramLater, R.string.XgramDrafts, R.string.XgramFeed, R.string.XgramSavedByChat, R.string.XgramDownloads, R.string.Settings, R.string.InviteFriends, R.string.Proxy, R.string.Help};
+  public static final int[] NAMES = {R.string.XgramActivity, R.string.XgramStoryPostItem, R.string.Contacts, R.string.XgramHub, R.string.Calls, R.string.SavedMessages, R.string.XgramBookmarks, R.string.XgramLater, R.string.XgramDrafts, R.string.XgramFeed, R.string.XgramSavedByChat, R.string.XgramTransfers, R.string.Settings, R.string.InviteFriends, R.string.Proxy, R.string.Help};
   public static final String[] TOGGLE_KEYS = {"night", "expressive", "frosted", "ghost", "holiday"};
   public static final int[] TOGGLE_NAMES = {R.string.NightMode, R.string.XgramExpressive, R.string.XgramFrostedBars, R.string.XgramGhostMode, R.string.XgramHoliday};
   public static final String KEY_SETTINGS = "settings";

@@ -1378,16 +1378,16 @@ XgramDownloads	Завантаження
 XgramDownloadsClearAsk	Прибрати завершені завантаження зі списку? Файли залишаться на цьому телефоні.
 XgramDownloadsDelete	Видалити з цього телефону
 XgramDownloadsDeleteAsk	Видалити %1$s з цього телефону? Файл можна знову завантажити з чату.
-XgramDownloadsEmpty	Завантажень ще немає
-XgramDownloadsEmptyText	Тут з’являються файли, відео й музика, які ви завантажуєте. Призупиняйте їх, продовжуйте пізніше й знаходьте знову.
+XgramDownloadsEmpty	Тут поки нічого немає
+XgramDownloadsEmptyText	Те, що ви надсилаєте, видно тут під час надсилання. Файли, відео й музика, які ви завантажуєте, залишаються тут, щоб їх було легко знайти.
 XgramDownloadsFinished	Завершені
-XgramDownloadsHeaderInfo	З’являється, поки файли завантажуються, і показує їхній перебіг
+XgramDownloadsHeaderInfo	З’являється, поки файли надсилаються або завантажуються, і показує їхній перебіг
 XgramDownloadsPauseAll	Призупинити всі
 XgramDownloadsPaused	Призупинено
 XgramDownloadsRemove	Прибрати зі списку
 XgramDownloadsResumeAll	Продовжити всі
 XgramDownloadsStop	Зупинити й прибрати
-XgramDownloadsText	Файли, відео й музика, які ви завантажуєте, з усіх чатів і з їхнім перебігом. Призупиняйте, продовжуйте пізніше, навіть після закриття застосунку, і знаходьте їх знову
+XgramDownloadsText	Що ви надсилаєте і що завантажуєте, з усіх чатів, з перебігом. Призупиняйте завантаження, продовжуйте пізніше, навіть після закриття застосунку, і знаходьте свої файли знову
 XgramDrafts	Чернетки та заплановані
 XgramDraftsAlbum	Альбом: %1$d
 XgramDraftsChangeTime	Змінити час
@@ -4612,6 +4612,7 @@ XgramTranscribe	Розшифрувати
 XgramTranscribing	Розшифровуємо…
 XgramTranscriptEmpty	У цьому голосовому повідомленні немає мовлення
 XgramTranscriptFailed	Не вдалося перетворити це голосове повідомлення на текст
+XgramTransfers	Надсилання і завантаження
 XgramTranslateChat	Перекласти чат
 XgramTranslateChatOff	Повідомлення в цьому чаті більше не перекладаються.
 XgramTranslateChatOn	Повідомлення в цьому чаті перекладаються. Мова перекладу: %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Надсилання файлів
 XgramUploadFiles	%1$d {1|файл|файли|файлів} · %2$s
 XgramUploadSizes	%1$s з %2$s
 XgramUploadTitle	Надсилаємо файли…
+XgramUploads	Надсилання
+XgramUploadsRemoveAsk	Прибрати %1$s? Не вдалося надіслати, повідомлення зникне з чату.
+XgramUploadsStopAsk	Зупинити надсилання %1$s? Його повідомлення буде видалено з чату.
 XgramUrduHeader	Урду
 XgramUrduInfo	Усе робиться на телефоні, нічого нікуди не надсилається. Повідомлення, які ви читаєте, теж можна так змінити: утримуйте повідомлення й натисніть «Іншими літерами».
 XgramUrduNothing	Цей текст не можна записати іншими літерами

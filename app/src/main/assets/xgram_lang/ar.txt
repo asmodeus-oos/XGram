@@ -1378,16 +1378,16 @@ XgramDownloads	التنزيلات
 XgramDownloadsClearAsk	هل تريد إزالة التنزيلات المكتملة من القائمة؟ ستبقى الملفات على هذا الهاتف.
 XgramDownloadsDelete	حذف من هذا الهاتف
 XgramDownloadsDeleteAsk	هل تريد حذف %1$s من هذا الهاتف؟ يمكنك تنزيله مجددًا من محادثته.
-XgramDownloadsEmpty	لا توجد تنزيلات بعد
-XgramDownloadsEmptyText	تظهر هنا الملفات ومقاطع الفيديو والموسيقى التي تضغط لتنزيلها. أوقفها مؤقتًا، وأكملها لاحقًا، واعثر عليها من جديد.
+XgramDownloadsEmpty	لا شيء هنا بعد
+XgramDownloadsEmptyText	ما ترسله يظهر هنا أثناء رفعه. والملفات ومقاطع الفيديو والموسيقى التي تضغط لتنزيلها تبقى هنا لتجدها من جديد.
 XgramDownloadsFinished	المكتملة
-XgramDownloadsHeaderInfo	يظهر أثناء تنزيل الملفات مع مقدار تقدمها
+XgramDownloadsHeaderInfo	يظهر أثناء رفع الملفات أو تنزيلها مع مقدار تقدمها
 XgramDownloadsPauseAll	إيقاف الكل مؤقتًا
 XgramDownloadsPaused	متوقف مؤقتًا
 XgramDownloadsRemove	إزالة من القائمة
 XgramDownloadsResumeAll	استئناف الكل
 XgramDownloadsStop	إيقاف وإزالة
-XgramDownloadsText	الملفات ومقاطع الفيديو والموسيقى التي تنزّلها من جميع المحادثات مع مقدار تقدمها. أوقفها مؤقتًا، وأكملها لاحقًا حتى بعد إغلاق التطبيق، واعثر عليها من جديد
+XgramDownloadsText	ما ترسله وما تنزّله من كل المحادثات، مع مقدار التقدم. أوقف التنزيل مؤقتًا وأكمله لاحقًا، حتى بعد إغلاق التطبيق، واعثر على ملفاتك من جديد
 XgramDrafts	المسودات والمجدولة
 XgramDraftsAlbum	ألبوم (%1$d)
 XgramDraftsChangeTime	تغيير الوقت
@@ -4612,6 +4612,7 @@ XgramTranscribe	تحويل إلى نص
 XgramTranscribing	جارٍ التحويل إلى نص…
 XgramTranscriptEmpty	لا كلام في هذه الرسالة الصوتية
 XgramTranscriptFailed	تعذّر تحويل هذه الرسالة الصوتية إلى نص
+XgramTransfers	الرفع والتنزيل
 XgramTranslateChat	ترجمة المحادثة
 XgramTranslateChatOff	لم تعد رسائل هذه المحادثة تُترجم.
 XgramTranslateChatOn	تُترجم رسائل هذه المحادثة إلى %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	إرسال الملفات
 XgramUploadFiles	%1$d {1|ملف|ملف|ملف|ملفات|ملفًا|ملف} · %2$s
 XgramUploadSizes	‏%1$s من %2$s
 XgramUploadTitle	جارٍ إرسال الملفات…
+XgramUploads	الملفات المرفوعة
+XgramUploadsRemoveAsk	إزالة %1$s؟ لم يُرسل، وستُحذف رسالته من المحادثة.
+XgramUploadsStopAsk	إيقاف إرسال %1$s؟ ستُحذف رسالته من المحادثة.
 XgramUrduHeader	الأردية
 XgramUrduInfo	يتم التحويل على هاتفك، ولا يُرسل شيء إلى أي مكان. ويمكن أيضًا تحويل الرسائل في المحادثات: بالضغط المطوّل على رسالة ثم النقر على «بحروف أخرى».
 XgramUrduNothing	لا يمكن تحويل هذا النص إلى حروف أخرى

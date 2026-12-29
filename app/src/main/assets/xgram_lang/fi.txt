@@ -1378,16 +1378,16 @@ XgramDownloads	Lataukset
 XgramDownloadsClearAsk	Poistetaanko valmiit lataukset luettelosta? Tiedostot jäävät tähän puhelimeen.
 XgramDownloadsDelete	Poista tästä puhelimesta
 XgramDownloadsDeleteAsk	Poistetaanko %1$s tästä puhelimesta? Voit ladata sen uudelleen keskustelusta.
-XgramDownloadsEmpty	Ei vielä latauksia
-XgramDownloadsEmptyText	Tänne tulevat tiedostot, videot ja musiikki, jotka napautat ladattaviksi. Keskeytä ne, jatka myöhemmin ja löydä ne uudelleen.
+XgramDownloadsEmpty	Täällä ei ole vielä mitään
+XgramDownloadsEmptyText	Lähettämäsi näkyy täällä lähetyksen ajan. Tiedostot, videot ja musiikki, jotka napautat ladattaviksi, pysyvät täällä, jotta löydät ne uudelleen.
 XgramDownloadsFinished	Valmiit
-XgramDownloadsHeaderInfo	Näkyy, kun tiedostoja ladataan, ja kertoo edistymisen
+XgramDownloadsHeaderInfo	Näkyy, kun tiedostoja lähetetään tai ladataan, ja kertoo edistymisen
 XgramDownloadsPauseAll	Keskeytä kaikki
 XgramDownloadsPaused	Keskeytetty
 XgramDownloadsRemove	Poista luettelosta
 XgramDownloadsResumeAll	Jatka kaikkia
 XgramDownloadsStop	Lopeta ja poista
-XgramDownloadsText	Lataamasi tiedostot, videot ja musiikki kaikista keskusteluista ja niiden edistyminen. Keskeytä, jatka myöhemmin, vaikka sulkisit sovelluksen, ja löydä ne uudelleen
+XgramDownloadsText	Mitä lähetät ja mitä lataat, kaikista keskusteluista, edistymisineen. Keskeytä lataus ja jatka myöhemmin, vaikka sulkisit sovelluksen, ja löydä tiedostosi uudelleen
 XgramDrafts	Luonnokset ja ajastetut
 XgramDraftsAlbum	Albumi (%1$d)
 XgramDraftsChangeTime	Muuta aikaa
@@ -4612,6 +4612,7 @@ XgramTranscribe	Litteroi
 XgramTranscribing	Litteroidaan…
 XgramTranscriptEmpty	Tässä ääniviestissä ei ole puhetta
 XgramTranscriptFailed	Tätä ääniviestiä ei voitu muuttaa tekstiksi
+XgramTransfers	Lähetykset ja lataukset
 XgramTranslateChat	Käännä keskustelu
 XgramTranslateChatOff	Tämän keskustelun viestejä ei enää käännetä.
 XgramTranslateChatOn	Tämän keskustelun viestit käännetään kielelle %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Tiedostojen lähetys
 XgramUploadFiles	%1$d {1|tiedosto|tiedostoa} · %2$s
 XgramUploadSizes	%1$s/%2$s
 XgramUploadTitle	Lähetetään tiedostoja…
+XgramUploads	Lähetykset
+XgramUploadsRemoveAsk	Poistetaanko %1$s? Sitä ei lähetetty, ja sen viesti poistuu keskustelusta.
+XgramUploadsStopAsk	Lopetetaanko kohteen %1$s lähetys? Sen viesti poistetaan keskustelusta.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Kaikki tapahtuu puhelimessasi, mitään ei lähetetä minnekään. Myös lukemasi viestit voi muuntaa: pidä viestiä painettuna ja napauta Toisilla kirjaimilla.
 XgramUrduNothing	Tätä tekstiä ei voi muuntaa toisille kirjaimille

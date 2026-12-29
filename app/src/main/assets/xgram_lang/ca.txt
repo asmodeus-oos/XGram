@@ -1378,16 +1378,16 @@ XgramDownloads	Baixades
 XgramDownloadsClearAsk	Vols treure de la llista les baixades acabades? Els fitxers es queden en aquest telèfon.
 XgramDownloadsDelete	Elimina d’aquest telèfon
 XgramDownloadsDeleteAsk	Vols eliminar %1$s d’aquest telèfon? El pots tornar a baixar des del seu xat.
-XgramDownloadsEmpty	Encara no hi ha baixades
-XgramDownloadsEmptyText	Aquí apareixen els fitxers, vídeos i música que toques per baixar. Posa’ls en pausa, continua més tard i torna’ls a trobar.
+XgramDownloadsEmpty	Encara no hi ha res
+XgramDownloadsEmptyText	El que envies apareix aquí mentre es puja. Els fitxers, vídeos i música que toques per baixar es queden aquí perquè els tornis a trobar.
 XgramDownloadsFinished	Acabades
-XgramDownloadsHeaderInfo	Apareix mentre es baixen fitxers, amb el seu progrés
+XgramDownloadsHeaderInfo	Apareix mentre es pugen o es baixen fitxers, amb el seu progrés
 XgramDownloadsPauseAll	Posa-ho tot en pausa
 XgramDownloadsPaused	En pausa
 XgramDownloadsRemove	Elimina de la llista
 XgramDownloadsResumeAll	Reprèn-ho tot
 XgramDownloadsStop	Atura i elimina
-XgramDownloadsText	Els fitxers, vídeos i música que baixes, de tots els xats, amb el seu progrés. Posa’ls en pausa, continua més tard, fins i tot després de tancar l’aplicació, i torna’ls a trobar
+XgramDownloadsText	El que envies i el que baixes, de tots els xats, amb el progrés. Posa una baixada en pausa i continua-la més tard, fins i tot després de tancar l’aplicació, i torna a trobar els teus fitxers
 XgramDrafts	Esborranys i programats
 XgramDraftsAlbum	Àlbum de %1$d
 XgramDraftsChangeTime	Canvia l'hora
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transcriu
 XgramTranscribing	S'està transcrivint…
 XgramTranscriptEmpty	En aquest missatge de veu no hi parla ningú
 XgramTranscriptFailed	No s'ha pogut convertir aquest missatge de veu en text
+XgramTransfers	Pujades i baixades
 XgramTranslateChat	Tradueix el xat
 XgramTranslateChatOff	Els missatges d'aquest xat ja no es tradueixen.
 XgramTranslateChatOn	Els missatges d'aquest xat es tradueixen a: %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Enviament de fitxers
 XgramUploadFiles	%1$d {1|fitxer|fitxers} · %2$s
 XgramUploadSizes	%1$s de %2$s
 XgramUploadTitle	S'estan enviant fitxers…
+XgramUploads	Pujades
+XgramUploadsRemoveAsk	Vols eliminar %1$s? No s’ha enviat, i el seu missatge desapareix del xat.
+XgramUploadsStopAsk	Vols deixar d’enviar %1$s? El seu missatge s’elimina del xat.
 XgramUrduHeader	Urdú
 XgramUrduInfo	Es fa al teu telèfon i no s'envia res enlloc. També pots convertir els missatges que llegeixes: mantén-ne premut un i toca Canvia d'alfabet.
 XgramUrduNothing	Aquest text no es pot passar a un altre alfabet

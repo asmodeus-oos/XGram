@@ -1378,16 +1378,16 @@ XgramDownloads	Преузимања
 XgramDownloadsClearAsk	Уклонити завршена преузимања са листе? Фајлови остају на овом телефону.
 XgramDownloadsDelete	Избриши са овог телефона
 XgramDownloadsDeleteAsk	Избрисати %1$s са овог телефона? Можете га поново преузети из ћаскања.
-XgramDownloadsEmpty	Још нема преузимања
-XgramDownloadsEmptyText	Овде се појављују фајлови, видео-снимци и музика које додирнете да бисте их преузели. Паузирајте их, наставите касније и поново их пронађите.
+XgramDownloadsEmpty	Овде још нема ничега
+XgramDownloadsEmptyText	Оно што шаљете приказује се овде док се отпрема. Фајлови, видео-снимци и музика које додирнете да бисте их преузели остају овде да их поново нађете.
 XgramDownloadsFinished	Завршено
-XgramDownloadsHeaderInfo	Појављује се док се фајлови преузимају, са њиховим напретком
+XgramDownloadsHeaderInfo	Појављује се док се фајлови шаљу или преузимају, са њиховим напретком
 XgramDownloadsPauseAll	Паузирај све
 XgramDownloadsPaused	Паузирано
 XgramDownloadsRemove	Уклони са листе
 XgramDownloadsResumeAll	Настави све
 XgramDownloadsStop	Заустави и уклони
-XgramDownloadsText	Фајлови, видео-снимци и музика које преузимате, из свих ћаскања, са њиховим напретком. Паузирајте их, наставите касније, чак и после затварања апликације, и поново их пронађите
+XgramDownloadsText	Шта шаљете и шта преузимате, из свих ћаскања, са напретком. Паузирајте преузимање и наставите га касније, чак и после затварања апликације, и поново нађите своје фајлове
 XgramDrafts	Нацрти и заказано
 XgramDraftsAlbum	Албум (%1$d)
 XgramDraftsChangeTime	Промени време
@@ -4612,6 +4612,7 @@ XgramTranscribe	Претвори у текст
 XgramTranscribing	Претварање у текст…
 XgramTranscriptEmpty	У овој гласовној поруци нема говора
 XgramTranscriptFailed	Претварање ове гласовне поруке у текст није успело
+XgramTransfers	Слања и преузимања
 XgramTranslateChat	Преведи ћаскање
 XgramTranslateChatOff	Поруке у овом ћаскању се више не преводе.
 XgramTranslateChatOn	Поруке у овом ћаскању преводе се на %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Слање фајлова
 XgramUploadFiles	%1$d {1|фајл|фајла|фајлова} · %2$s
 XgramUploadSizes	%1$s од %2$s
 XgramUploadTitle	Слање фајлова…
+XgramUploads	Слања
+XgramUploadsRemoveAsk	Уклонити %1$s? Није послато, а порука нестаје из ћаскања.
+XgramUploadsStopAsk	Прекинути слање %1$s? Порука се уклања из ћаскања.
 XgramUrduHeader	Урду
 XgramUrduInfo	Све се ради на телефону, ништа се никуда не шаље. Можете да промените и поруке које читате: дуго притисните поруку и додирните Другим писмом.
 XgramUrduNothing	Овај текст не може да се напише другим писмом

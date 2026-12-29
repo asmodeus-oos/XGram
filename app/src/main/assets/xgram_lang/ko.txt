@@ -1378,16 +1378,16 @@ XgramDownloads	다운로드
 XgramDownloadsClearAsk	완료된 다운로드를 목록에서 제거할까요? 파일은 이 휴대전화에 남아 있습니다.
 XgramDownloadsDelete	이 휴대전화에서 삭제
 XgramDownloadsDeleteAsk	이 휴대전화에서 %1$s을(를) 삭제할까요? 대화방에서 다시 받을 수 있습니다.
-XgramDownloadsEmpty	아직 다운로드가 없습니다
-XgramDownloadsEmptyText	탭하여 받은 파일, 동영상, 음악이 여기에 표시됩니다. 일시중지했다가 나중에 이어서 받고, 다시 찾아보세요.
+XgramDownloadsEmpty	아직 아무것도 없습니다
+XgramDownloadsEmptyText	보내는 파일은 업로드되는 동안 여기에 표시됩니다. 탭하여 받은 파일, 동영상, 음악은 다시 찾을 수 있도록 여기에 남습니다.
 XgramDownloadsFinished	완료됨
-XgramDownloadsHeaderInfo	파일을 받는 동안 진행 상황과 함께 표시됩니다
+XgramDownloadsHeaderInfo	파일을 올리거나 받는 동안 진행 상황과 함께 표시됩니다
 XgramDownloadsPauseAll	모두 일시중지
 XgramDownloadsPaused	일시중지됨
 XgramDownloadsRemove	목록에서 제거
 XgramDownloadsResumeAll	모두 계속
 XgramDownloadsStop	중지하고 제거
-XgramDownloadsText	모든 대화방에서 받는 파일, 동영상, 음악을 진행 상황과 함께 볼 수 있습니다. 일시중지하고, 앱을 닫은 뒤에도 나중에 이어서 받고, 다시 찾아보세요
+XgramDownloadsText	모든 채팅에서 보내고 받는 파일을 진행 상황과 함께 보여줍니다. 다운로드를 일시중지했다가 앱을 닫은 뒤에도 이어서 받고, 파일을 다시 찾아보세요
 XgramDrafts	초안 및 예약
 XgramDraftsAlbum	앨범(%1$d개)
 XgramDraftsChangeTime	시간 변경
@@ -4612,6 +4612,7 @@ XgramTranscribe	텍스트로 변환
 XgramTranscribing	텍스트로 변환 중…
 XgramTranscriptEmpty	이 음성 메시지에는 말소리가 없습니다
 XgramTranscriptFailed	이 음성 메시지를 텍스트로 바꾸지 못했습니다
+XgramTransfers	업로드 및 다운로드
 XgramTranslateChat	대화방 번역
 XgramTranslateChatOff	이 대화방의 메시지를 더 이상 번역하지 않습니다.
 XgramTranslateChatOn	이 대화방의 메시지를 %1$s로 번역합니다.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	파일 보내기
 XgramUploadFiles	파일 %1$d개 · %2$s
 XgramUploadSizes	%2$s 중 %1$s
 XgramUploadTitle	파일을 보내는 중…
+XgramUploads	업로드
+XgramUploadsRemoveAsk	%1$s을(를) 제거할까요? 전송되지 않았으며 해당 메시지가 채팅에서 사라집니다.
+XgramUploadsStopAsk	%1$s 전송을 중지할까요? 해당 메시지가 채팅에서 삭제됩니다.
 XgramUrduHeader	우르두어
 XgramUrduInfo	변환은 휴대전화에서 이루어지며 어디로도 전송되지 않습니다. 받은 메시지도 바꿀 수 있습니다. 메시지를 길게 누른 다음 ‘다른 문자로 보기’를 누르세요.
 XgramUrduNothing	이 텍스트는 다른 문자로 바꿀 수 없습니다

@@ -1378,16 +1378,16 @@ XgramDownloads	Downloads
 XgramDownloadsClearAsk	Remover da lista os downloads concluídos? Os arquivos continuam neste celular.
 XgramDownloadsDelete	Apagar deste celular
 XgramDownloadsDeleteAsk	Apagar %1$s deste celular? Você pode baixar de novo no chat.
-XgramDownloadsEmpty	Nenhum download ainda
-XgramDownloadsEmptyText	Os arquivos, vídeos e músicas que você toca para baixar aparecem aqui. Pause, continue depois e encontre-os de novo.
+XgramDownloadsEmpty	Nada aqui ainda
+XgramDownloadsEmptyText	O que você envia aparece aqui durante o envio. Os arquivos, vídeos e músicas que você toca para baixar ficam aqui para você encontrar de novo.
 XgramDownloadsFinished	Concluídos
-XgramDownloadsHeaderInfo	Aparece enquanto arquivos são baixados, com o progresso
+XgramDownloadsHeaderInfo	Aparece enquanto arquivos são enviados ou baixados, com o progresso
 XgramDownloadsPauseAll	Pausar tudo
 XgramDownloadsPaused	Pausado
 XgramDownloadsRemove	Remover da lista
 XgramDownloadsResumeAll	Retomar tudo
 XgramDownloadsStop	Parar e remover
-XgramDownloadsText	Os arquivos, vídeos e músicas que você baixa, de todos os chats, com o progresso. Pause, continue depois, mesmo após fechar o app, e encontre-os de novo
+XgramDownloadsText	O que você envia e o que você baixa, de todos os chats, com o progresso. Pause um download e retome depois, mesmo após fechar o app, e encontre seus arquivos de novo
 XgramDrafts	Rascunhos e agendadas
 XgramDraftsAlbum	Álbum de %1$d
 XgramDraftsChangeTime	Mudar horário
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transcrever
 XgramTranscribing	Transcrevendo…
 XgramTranscriptEmpty	Nenhuma fala nesta mensagem de voz
 XgramTranscriptFailed	Não foi possível transformar esta mensagem de voz em texto
+XgramTransfers	Envios e downloads
 XgramTranslateChat	Traduzir chat
 XgramTranslateChatOff	As mensagens deste chat não são mais traduzidas.
 XgramTranslateChatOn	As mensagens deste chat são traduzidas para %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Envio de arquivos
 XgramUploadFiles	%1$d {1|arquivo|arquivos} · %2$s
 XgramUploadSizes	%1$s de %2$s
 XgramUploadTitle	Enviando arquivos…
+XgramUploads	Envios
+XgramUploadsRemoveAsk	Remover %1$s? Não foi enviado, e a mensagem some do chat.
+XgramUploadsStopAsk	Parar de enviar %1$s? A mensagem é removida do chat.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Tudo é feito no seu telefone, nada é enviado para lugar nenhum. As mensagens que você lê também podem ser convertidas: segure uma e toque em “Em outro alfabeto”.
 XgramUrduNothing	Este texto não pode ser convertido para outro alfabeto

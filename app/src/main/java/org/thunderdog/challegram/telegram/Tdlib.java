@@ -1451,6 +1451,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
           }
           // Outside of clientLock, which the manager of files takes under its own lock
           files().onInstanceClosed();
+          com.fahadali.xgram.files.XgramUploads.onClosed(Tdlib.this); // XGram
           if (Config.REUSE_NOTIFICATION_ICONS) {
             context().notificationIcons().releaseInstance(accountId);
           }
@@ -8336,8 +8337,10 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   private void updateNewMessage (TdApi.UpdateNewMessage update, boolean isUpdate) {
     if (update.message.sendingState instanceof TdApi.MessageSendingStatePending && update.message.content.getConstructor() != TdApi.MessageChatSetMessageAutoDeleteTime.CONSTRUCTOR) {
       addRemoveSendingMessage(update.message.chatId, update.message.id, true);
-      if (isUpdate)
+      if (isUpdate) {
+        com.fahadali.xgram.files.XgramUploads.onSending(this, update.message); // XGram: Uploads and downloads
         return;
+      }
     }
 
     listeners.updateNewMessage(update);
@@ -8372,6 +8375,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
     notifyMessageSendCallbacks(update.message.chatId, update.oldMessageId);
 
+    com.fahadali.xgram.files.XgramUploads.onSent(this, update); // XGram
     listeners.updateMessageSendSucceeded(update);
 
     notificationManager.onUpdateMessageSendSucceeded(update);
@@ -8392,6 +8396,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       Settings.instance().updateScrollMessageId(accountId, update.message.chatId, update.oldMessageId, update.message.id);
     }
 
+    com.fahadali.xgram.files.XgramUploads.onFailed(this, update); // XGram
     listeners.updateMessageSendFailed(update);
     quickAckManager.onMessageSendFailed(update.message.chatId, update.oldMessageId);
 
@@ -8547,6 +8552,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
     Arrays.sort(update.messageIds);
 
+    com.fahadali.xgram.files.XgramUploads.onDeleted(this, update.chatId, update.messageIds); // XGram
     listeners.updateMessagesDeleted(update);
 
     context.global().notifyUpdateMessagesDeleted(this, update);

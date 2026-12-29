@@ -1378,16 +1378,16 @@ XgramDownloads	Sťahovanie
 XgramDownloadsClearAsk	Odstrániť dokončené sťahovania zo zoznamu? Súbory v tomto telefóne zostanú.
 XgramDownloadsDelete	Vymazať z tohto telefónu
 XgramDownloadsDeleteAsk	Vymazať %1$s z tohto telefónu? Z chatu si ho môžete stiahnuť znova.
-XgramDownloadsEmpty	Zatiaľ nič nesťahujete
-XgramDownloadsEmptyText	Tu sa objavia súbory, videá a hudba, ktoré ťuknutím stiahnete. Môžete ich pozastaviť, pokračovať neskôr a znova ich nájsť.
+XgramDownloadsEmpty	Zatiaľ tu nič nie je
+XgramDownloadsEmptyText	Čo posielate, sa tu zobrazí počas odosielania. Súbory, videá a hudba, ktoré ťuknutím stiahnete, tu zostanú, aby ste ich znova našli.
 XgramDownloadsFinished	Dokončené
-XgramDownloadsHeaderInfo	Zobrazí sa počas sťahovania súborov aj s jeho priebehom
+XgramDownloadsHeaderInfo	Zobrazí sa počas odosielania alebo sťahovania súborov aj s priebehom
 XgramDownloadsPauseAll	Pozastaviť všetko
 XgramDownloadsPaused	Pozastavené
 XgramDownloadsRemove	Odstrániť zo zoznamu
 XgramDownloadsResumeAll	Pokračovať vo všetkom
 XgramDownloadsStop	Zastaviť a odstrániť
-XgramDownloadsText	Súbory, videá a hudba, ktoré sťahujete, zo všetkých chatov a s ich priebehom. Pozastavte ich, pokračujte neskôr aj po zatvorení aplikácie a znova ich nájdite
+XgramDownloadsText	Čo posielate a čo sťahujete, zo všetkých chatov, s priebehom. Sťahovanie pozastavte a pokračujte neskôr, aj po zatvorení aplikácie, a svoje súbory znova nájdete
 XgramDrafts	Koncepty a naplánované
 XgramDraftsAlbum	Album (%1$d)
 XgramDraftsChangeTime	Zmeniť čas
@@ -4612,6 +4612,7 @@ XgramTranscribe	Prepísať
 XgramTranscribing	Prepisuje sa…
 XgramTranscriptEmpty	V tejto hlasovej správe nie je žiadna reč
 XgramTranscriptFailed	Túto hlasovú správu sa nepodarilo previesť na text
+XgramTransfers	Odosielanie a sťahovanie
 XgramTranslateChat	Preložiť chat
 XgramTranslateChatOff	Správy v tomto chate sa už neprekladajú.
 XgramTranslateChatOn	Správy v tomto chate sa prekladajú do jazyka %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Odosielanie súborov
 XgramUploadFiles	%1$d {1|súbor|súbory|súborov} · %2$s
 XgramUploadSizes	%1$s z %2$s
 XgramUploadTitle	Odosielajú sa súbory…
+XgramUploads	Odosielanie
+XgramUploadsRemoveAsk	Odstrániť %1$s? Neodoslalo sa a jeho správa z chatu zmizne.
+XgramUploadsStopAsk	Prestať odosielať %1$s? Jeho správa sa odstráni z chatu.
 XgramUrduHeader	Urdčina
 XgramUrduInfo	Prevod prebieha vo vašom telefóne, nič sa nikam neposiela. Previesť sa dajú aj správy, ktoré čítate: podržte správu a klepnite na „V inej abecede“.
 XgramUrduNothing	Tento text sa nedá previesť do inej abecedy

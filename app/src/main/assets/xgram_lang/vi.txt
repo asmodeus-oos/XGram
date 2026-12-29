@@ -1378,16 +1378,16 @@ XgramDownloads	Tải xuống
 XgramDownloadsClearAsk	Gỡ các tệp đã tải xong khỏi danh sách? Các tệp vẫn ở trên điện thoại này.
 XgramDownloadsDelete	Xóa khỏi điện thoại này
 XgramDownloadsDeleteAsk	Xóa %1$s khỏi điện thoại này? Bạn có thể tải lại từ cuộc trò chuyện.
-XgramDownloadsEmpty	Chưa có tệp tải xuống
-XgramDownloadsEmptyText	Tệp, video và nhạc bạn chạm để tải sẽ hiện ở đây. Tạm dừng, tải tiếp sau và tìm lại chúng.
+XgramDownloadsEmpty	Chưa có gì ở đây
+XgramDownloadsEmptyText	Những gì bạn gửi hiện ở đây trong lúc tải lên. Tệp, video và nhạc bạn chạm để tải xuống sẽ ở lại đây để bạn tìm lại.
 XgramDownloadsFinished	Đã xong
-XgramDownloadsHeaderInfo	Hiện khi đang tải tệp, kèm tiến trình
+XgramDownloadsHeaderInfo	Hiện khi đang tải tệp lên hoặc xuống, kèm tiến trình
 XgramDownloadsPauseAll	Tạm dừng tất cả
 XgramDownloadsPaused	Đã tạm dừng
 XgramDownloadsRemove	Gỡ khỏi danh sách
 XgramDownloadsResumeAll	Tiếp tục tất cả
 XgramDownloadsStop	Dừng và gỡ bỏ
-XgramDownloadsText	Tệp, video và nhạc bạn tải, từ tất cả cuộc trò chuyện, kèm tiến trình. Tạm dừng, tải tiếp sau, kể cả khi đã đóng ứng dụng, và tìm lại chúng
+XgramDownloadsText	Những gì bạn gửi và tải xuống, từ mọi cuộc trò chuyện, kèm tiến trình. Tạm dừng tải xuống và tiếp tục sau, kể cả khi đã đóng ứng dụng, và tìm lại tệp của bạn
 XgramDrafts	Bản nháp và tin đã lên lịch
 XgramDraftsAlbum	Album %1$d mục
 XgramDraftsChangeTime	Đổi thời gian
@@ -4612,6 +4612,7 @@ XgramTranscribe	Chuyển thành văn bản
 XgramTranscribing	Đang chuyển thành văn bản…
 XgramTranscriptEmpty	Không có lời nói trong tin nhắn thoại này
 XgramTranscriptFailed	Không chuyển được tin nhắn thoại này thành văn bản
+XgramTransfers	Tải lên và tải xuống
 XgramTranslateChat	Dịch chat
 XgramTranslateChatOff	Tin nhắn trong chat này không còn được dịch.
 XgramTranslateChatOn	Tin nhắn trong chat này được dịch sang %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Gửi tệp
 XgramUploadFiles	%1$d tệp · %2$s
 XgramUploadSizes	%1$s trên %2$s
 XgramUploadTitle	Đang gửi tệp…
+XgramUploads	Tải lên
+XgramUploadsRemoveAsk	Gỡ %1$s? Tệp chưa được gửi, và tin nhắn của nó sẽ biến mất khỏi cuộc trò chuyện.
+XgramUploadsStopAsk	Dừng gửi %1$s? Tin nhắn của nó sẽ bị xóa khỏi cuộc trò chuyện.
 XgramUrduHeader	Tiếng Urdu
 XgramUrduInfo	Chuyển đổi ngay trên điện thoại của bạn, không có gì được gửi đi đâu cả. Tin nhắn bạn đọc cũng chuyển được: nhấn giữ một tin nhắn rồi chạm Xem bằng chữ khác.
 XgramUrduNothing	Không thể chuyển văn bản này sang chữ khác

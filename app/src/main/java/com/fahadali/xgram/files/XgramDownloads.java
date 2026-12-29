@@ -31,12 +31,14 @@ import tgx.td.ChatId;
  * <p>Telegram X downloads a file with DownloadFile, which TDLib runs apart from the list. So both are asked: a tap also puts
  * the file on the list ({@link #started}), and when you stop it, wherever, it is paused there ({@link #stopped}), else the list would
  * go on loading it. Automatic downloads are not listed.
+ *
+ * <p>What you are sending is on the same page and in the same ring: {@link XgramUploads}.
  */
 public final class XgramDownloads {
   private XgramDownloads () { }
 
   public interface Listener {
-    /** UI thread: how far the list's files are, or whether there are any. */
+    /** UI thread: how far the files on their way are, or whether there are any. */
     void onDownloadsProgress (Tdlib tdlib);
   }
 
@@ -47,11 +49,16 @@ public final class XgramDownloads {
     boolean isShown;
     /** Nothing is on its way any more; the button stays a moment, in case more comes. */
     boolean isDone;
+    /** Done, and all of it arrived, while the other way is still going: it stays in the ring until that is done too. */
+    boolean isKept;
   }
 
   private static final long SETTLE_MS = 1000L;
 
-  // By account slot, main thread. TDLib tells its counts whenever it starts, so an account that takes a slot over clears it.
+  private static final int DOWNLOADS = 0, UPLOADS = 1;
+
+  // By account slot and DOWNLOADS or UPLOADS, main thread. TDLib tells its counts whenever it starts, so an account that takes a
+  // slot over clears it.
   private static final Map<Integer, Progress> progress = new HashMap<>();
   private static final ReferenceList<Listener> listeners = new ReferenceList<>(true);
 
@@ -128,9 +135,20 @@ public final class XgramDownloads {
   }
 
   private static void update (Tdlib tdlib, TdApi.UpdateFileDownloads update) {
-    final int account = tdlib.id();
+    follow(tdlib, DOWNLOADS, update.totalCount > 0 && (update.totalSize == 0 || update.downloadedSize < update.totalSize),
+      update.totalSize, update.downloadedSize, update.totalCount > 0);
+  }
+
+  /** Main thread, {@link XgramUploads}: how far what you are sending is. */
+  static void onUploads (Tdlib tdlib, boolean isRunning, long total, long sent, boolean isSent) {
+    follow(tdlib, UPLOADS, isRunning, total, sent, isSent);
+  }
+
+  /** {@code isComplete}, when nothing is on its way any more: all of it arrived, it wasn't paused or stopped. */
+  private static void follow (Tdlib tdlib, int kind, boolean isRunning, long total, long loaded, boolean isComplete) {
+    final int account = keyOf(tdlib, kind);
     Progress now = progress.get(account);
-    if (update.totalCount > 0 && (update.totalSize == 0 || update.downloadedSize < update.totalSize)) {
+    if (isRunning) {
       if (now == null || now.isDone) {
         final Progress next = new Progress();
         next.isShown = now != null && now.isShown;
@@ -145,8 +163,8 @@ public final class XgramDownloads {
         }
         now = next;
       }
-      now.total = update.totalSize;
-      now.loaded = update.downloadedSize;
+      now.total = total;
+      now.loaded = loaded;
     } else if (now == null || now.isDone) {
       return;
     } else {
@@ -155,20 +173,33 @@ public final class XgramDownloads {
         progress.remove(account);
         return;
       }
-      if (update.totalCount > 0) {
+      if (isComplete) {
+        now.isKept = true;
         now.loaded = now.total; // the last byte, not a pause: the ring closes
       }
       final Progress last = now;
-      tdlib.ui().postDelayed(() -> {
-        if (progress.get(account) == last) {
-          progress.remove(account);
-          tell(tdlib);
-        }
-      }, SETTLE_MS);
+      tdlib.ui().postDelayed(() -> leave(tdlib, kind, last), SETTLE_MS);
     }
     if (now.isShown) {
       tell(tdlib);
     }
+  }
+
+  /** One way is done. Its part stays while the other way is still going, else the ring would jump back. */
+  private static void leave (Tdlib tdlib, int kind, Progress last) {
+    final int key = keyOf(tdlib, kind), otherKey = keyOf(tdlib, 1 - kind);
+    if (progress.get(key) != last) {
+      return;
+    }
+    final Progress other = progress.get(otherKey);
+    if (last.isKept && other != null && other.isShown && !other.isDone) {
+      return;
+    }
+    progress.remove(key);
+    if (other != null && other.isDone && other.isKept) {
+      progress.remove(otherKey);
+    }
+    tell(tdlib);
   }
 
   private static void tell (Tdlib tdlib) {
@@ -177,9 +208,35 @@ public final class XgramDownloads {
     }
   }
 
-  /** Main thread. How far the files on their way are, 0 to 1, or below 0: the button isn't needed. */
+  private static int keyOf (Tdlib tdlib, int kind) {
+    return tdlib.id() * 2 + kind;
+  }
+
+  private static boolean isShown (Tdlib tdlib, int kind) {
+    final Progress now = progress.get(keyOf(tdlib, kind));
+    return now != null && now.isShown;
+  }
+
+  /** Main thread. How far the files on their way are, both ways together, 0 to 1, or below 0: the button isn't needed. */
   public static float progress (Tdlib tdlib) {
-    Progress now = progress.get(tdlib.id());
-    return now == null || !now.isShown ? -1f : now.total > 0 ? Math.max(0f, Math.min(1f, (float) ((double) now.loaded / now.total))) : 0f;
+    long total = 0, loaded = 0;
+    boolean isShown = false;
+    for (int kind = DOWNLOADS; kind <= UPLOADS; kind++) {
+      if (isShown(tdlib, kind)) {
+        final Progress now = progress.get(keyOf(tdlib, kind));
+        isShown = true;
+        total += now.total;
+        loaded += now.loaded;
+      }
+    }
+    return !isShown ? -1f : total > 0 ? Math.max(0f, Math.min(1f, (float) ((double) loaded / total))) : 0f;
+  }
+
+  /** Main thread. The button is there only for what you are sending: its arrow points up. */
+  public static boolean isOnlyUploads (Tdlib tdlib) {
+    if (!isShown(tdlib, UPLOADS)) {
+      return false;
+    }
+    return !isShown(tdlib, DOWNLOADS) || (progress.get(keyOf(tdlib, DOWNLOADS)).isDone && !progress.get(keyOf(tdlib, UPLOADS)).isDone);
   }
 }

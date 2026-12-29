@@ -383,6 +383,10 @@ object XDriveActions {
   /** The message in the chat it is in: the list may be Downloads, with messages from anywhere. */
   fun showInChat(c: ViewController<*>, message: TdApi.Message) {
     val tdlib = c.tdlib()
+    if (org.thunderdog.challegram.data.TD.isScheduled(message)) {
+      tdlib.ui().openScheduledMessage(c, message)
+      return
+    }
     val topic = message.topicId
     if (message.chatId == tdlib.selfChatId()) {
       showInChat(c, message.id)

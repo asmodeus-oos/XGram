@@ -1378,16 +1378,16 @@ XgramDownloads	Muat turun
 XgramDownloadsClearAsk	Alih keluar muat turun yang selesai daripada senarai? Fail kekal pada telefon ini.
 XgramDownloadsDelete	Padam daripada telefon ini
 XgramDownloadsDeleteAsk	Padam %1$s daripada telefon ini? Anda boleh memuat turunnya semula daripada sembangnya.
-XgramDownloadsEmpty	Belum ada muat turun
-XgramDownloadsEmptyText	Fail, video dan muzik yang anda ketik untuk dimuat turun muncul di sini. Jeda, sambung kemudian dan cari semula.
+XgramDownloadsEmpty	Belum ada apa-apa di sini
+XgramDownloadsEmptyText	Apa yang anda hantar muncul di sini semasa dimuat naik. Fail, video dan muzik yang anda ketik untuk dimuat turun kekal di sini supaya mudah dicari semula.
 XgramDownloadsFinished	Selesai
-XgramDownloadsHeaderInfo	Muncul semasa fail dimuat turun, dengan kemajuannya
+XgramDownloadsHeaderInfo	Muncul semasa fail dimuat naik atau dimuat turun, dengan kemajuannya
 XgramDownloadsPauseAll	Jeda semua
 XgramDownloadsPaused	Dijeda
 XgramDownloadsRemove	Alih keluar daripada senarai
 XgramDownloadsResumeAll	Sambung semua
 XgramDownloadsStop	Hentikan dan alih keluar
-XgramDownloadsText	Fail, video dan muzik yang anda muat turun, dari semua sembang, dengan kemajuannya. Jeda, sambung kemudian, walaupun selepas menutup aplikasi, dan cari semula
+XgramDownloadsText	Apa yang anda hantar dan muat turun, daripada semua sembang, dengan kemajuannya. Jeda muat turun dan sambung kemudian, walaupun selepas menutup aplikasi, dan cari semula fail anda
 XgramDrafts	Draf dan berjadual
 XgramDraftsAlbum	Album dengan %1$d
 XgramDraftsChangeTime	Tukar masa
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transkripsikan
 XgramTranscribing	Mentranskripsikan…
 XgramTranscriptEmpty	Tiada pertuturan dalam mesej suara ini
 XgramTranscriptFailed	Tidak dapat menukar mesej suara ini kepada teks
+XgramTransfers	Muat naik dan muat turun
 XgramTranslateChat	Terjemah sembang
 XgramTranslateChatOff	Mesej dalam sembang ini tidak lagi diterjemah.
 XgramTranslateChatOn	Mesej dalam sembang ini diterjemah ke %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Penghantaran fail
 XgramUploadFiles	%1$d fail · %2$s
 XgramUploadSizes	%1$s daripada %2$s
 XgramUploadTitle	Menghantar fail…
+XgramUploads	Muat naik
+XgramUploadsRemoveAsk	Alih keluar %1$s? Ia tidak dihantar, dan mesejnya hilang daripada sembang.
+XgramUploadsStopAsk	Berhenti menghantar %1$s? Mesejnya dialih keluar daripada sembang.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Ditukar pada telefon anda, tiada apa-apa dihantar ke mana-mana. Mesej yang anda baca juga boleh ditukar: tahan mesej dan ketik “Dalam tulisan lain”.
 XgramUrduNothing	Teks ini tidak dapat ditukar kepada tulisan lain

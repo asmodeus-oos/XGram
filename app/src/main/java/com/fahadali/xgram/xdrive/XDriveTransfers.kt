@@ -126,17 +126,22 @@ class XDriveTransfers private constructor(private val tdlib: Tdlib) : MessageLis
   }
 
   /** Sends one that failed again, into the folder it was meant for. */
-  fun retry(upload: Upload) {
+  fun retry(upload: Upload) = retry(longArrayOf(upload.id), upload.message)
+
+  /** [messageIds]: as they are now, in their order; [message], one of them, only names it when it fails. */
+  fun retry(messageIds: LongArray, message: TdApi.Message) {
     val index = XDriveIndex.of(tdlib)
-    val folder = index.folderWhenSent(upload.id)
-    tdlib.send(TdApi.ResendMessages(chatId, longArrayOf(upload.id), null, 0), Tdlib.ResultHandler<TdApi.Messages> { result, error ->
-      result?.messages?.forEach { if (it != null) onNewMessage(it) }
+    val folders = messageIds.map { index.folderWhenSent(it) }
+    tdlib.send(TdApi.ResendMessages(chatId, messageIds, null, 0), Tdlib.ResultHandler<TdApi.Messages> { result, error ->
+      val sent = result?.messages?.map { it?.id }.orEmpty()
+      if (result != null) tdlib.messageHandler().onResult(result) // an open chat shows it again, and onNewMessage gets it from there
       UI.post {
-        val sent = result?.messages?.firstOrNull()
-        if (sent != null) {
-          if (folder != null) index.setFolderWhenSent(longArrayOf(sent.id), folder)
-        } else {
-          UI.showToast(if (error != null) TD.toErrorString(error) else Lang.getString(R.string.XgramXDriveUploadFailed, XDriveItems.shownTitle(upload.message)), android.widget.Toast.LENGTH_SHORT)
+        sent.forEachIndexed { i, id ->
+          val folder = folders.getOrNull(i)
+          if (id != null && folder != null) index.setFolderWhenSent(longArrayOf(id), folder)
+        }
+        if (sent.none { it != null }) {
+          UI.showToast(if (error != null) TD.toErrorString(error) else Lang.getString(R.string.XgramXDriveUploadFailed, XDriveItems.shownTitle(message)), android.widget.Toast.LENGTH_SHORT)
         }
       }
     })

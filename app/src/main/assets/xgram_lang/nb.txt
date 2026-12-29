@@ -1378,16 +1378,16 @@ XgramDownloads	Nedlastinger
 XgramDownloadsClearAsk	Fjerne ferdige nedlastinger fra listen? Filene blir værende på denne telefonen.
 XgramDownloadsDelete	Slett fra denne telefonen
 XgramDownloadsDeleteAsk	Slette %1$s fra denne telefonen? Du kan laste den ned igjen fra chatten.
-XgramDownloadsEmpty	Ingen nedlastinger ennå
-XgramDownloadsEmptyText	Filer, videoer og musikk du trykker på for å laste ned, dukker opp her. Sett dem på pause, fortsett senere og finn dem igjen.
+XgramDownloadsEmpty	Ingenting her ennå
+XgramDownloadsEmptyText	Det du sender, vises her mens det lastes opp. Filer, videoer og musikk du trykker på for å laste ned, blir her så du finner dem igjen.
 XgramDownloadsFinished	Ferdige
-XgramDownloadsHeaderInfo	Vises mens filer lastes ned, med fremdriften
+XgramDownloadsHeaderInfo	Vises mens filer lastes opp eller ned, med fremdriften
 XgramDownloadsPauseAll	Sett alle på pause
 XgramDownloadsPaused	Satt på pause
 XgramDownloadsRemove	Fjern fra listen
 XgramDownloadsResumeAll	Fortsett alle
 XgramDownloadsStop	Stopp og fjern
-XgramDownloadsText	Filer, videoer og musikk du laster ned, fra alle chatter, med fremdriften. Sett dem på pause, fortsett senere, også etter at appen er lukket, og finn dem igjen
+XgramDownloadsText	Det du sender og det du laster ned, fra alle chatter, med fremdrift. Sett en nedlasting på pause og fortsett senere, også etter at appen er lukket, og finn filene dine igjen
 XgramDrafts	Utkast og planlagte
 XgramDraftsAlbum	Album med %1$d
 XgramDraftsChangeTime	Endre tidspunkt
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transkriber
 XgramTranscribing	Transkriberer…
 XgramTranscriptEmpty	Ingen tale i denne talemeldingen
 XgramTranscriptFailed	Kunne ikke gjøre denne talemeldingen om til tekst
+XgramTransfers	Opplastinger og nedlastinger
 XgramTranslateChat	Oversett chatten
 XgramTranslateChatOff	Meldinger i denne chatten oversettes ikke lenger.
 XgramTranslateChatOn	Meldinger i denne chatten oversettes til %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Sender filer
 XgramUploadFiles	%1$d {1|fil|filer} · %2$s
 XgramUploadSizes	%1$s av %2$s
 XgramUploadTitle	Sender filer…
+XgramUploads	Opplastinger
+XgramUploadsRemoveAsk	Fjerne %1$s? Den ble ikke sendt, og meldingen forsvinner fra chatten.
+XgramUploadsStopAsk	Slutte å sende %1$s? Meldingen fjernes fra chatten.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Alt skjer på telefonen din, ingenting sendes noe sted. Meldinger du leser, kan også skrives om: Hold inne en melding og trykk på Med andre bokstaver.
 XgramUrduNothing	Denne teksten kan ikke skrives med andre bokstaver

@@ -1378,16 +1378,16 @@ XgramDownloads	下載
 XgramDownloadsClearAsk	要從清單中清除已完成的下載嗎？檔案會保留在此手機上。
 XgramDownloadsDelete	從此手機刪除
 XgramDownloadsDeleteAsk	要從此手機刪除 %1$s 嗎？您可以在聊天中重新下載。
-XgramDownloadsEmpty	還沒有下載
-XgramDownloadsEmptyText	您點按下載的檔案、影片和音樂會顯示在這裡。可以暫停、稍後繼續，並隨時找回。
+XgramDownloadsEmpty	這裡還沒有內容
+XgramDownloadsEmptyText	您傳送的內容在上傳時會顯示在這裡。您點按下載的檔案、影片和音樂會留在這裡，方便再次找到。
 XgramDownloadsFinished	已完成
-XgramDownloadsHeaderInfo	下載檔案時顯示，並附帶進度
+XgramDownloadsHeaderInfo	上傳或下載檔案時顯示，並附帶進度
 XgramDownloadsPauseAll	全部暫停
 XgramDownloadsPaused	已暫停
 XgramDownloadsRemove	從清單中移除
 XgramDownloadsResumeAll	全部繼續
 XgramDownloadsStop	停止並移除
-XgramDownloadsText	您從所有聊天下載的檔案、影片和音樂及其進度。可以暫停，關閉應用程式後也能稍後繼續，並隨時找回
+XgramDownloadsText	所有聊天中您正在傳送和下載的內容，附帶進度。可以暫停下載、稍後繼續，關閉應用程式後也行，並隨時找回檔案
 XgramDrafts	草稿與排程
 XgramDraftsAlbum	相簿（%1$d 個項目）
 XgramDraftsChangeTime	變更時間
@@ -4612,6 +4612,7 @@ XgramTranscribe	轉為文字
 XgramTranscribing	正在轉為文字…
 XgramTranscriptEmpty	這則語音訊息中沒有語音
 XgramTranscriptFailed	無法將這則語音訊息轉為文字
+XgramTransfers	上傳和下載
 XgramTranslateChat	翻譯對話
 XgramTranslateChatOff	這個對話中的訊息不再翻譯。
 XgramTranslateChatOn	這個對話中的訊息會翻譯成%1$s。
@@ -4783,6 +4784,9 @@ XgramUploadChannel	傳送檔案
 XgramUploadFiles	%1$d 個檔案 · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	正在傳送檔案…
+XgramUploads	上傳
+XgramUploadsRemoveAsk	移除 %1$s？它沒有傳送成功，對應的訊息會從聊天中消失。
+XgramUploadsStopAsk	停止傳送 %1$s？對應的訊息會從聊天中移除。
 XgramUrduHeader	烏爾都語
 XgramUrduInfo	轉換在您的手機上完成，不會將任何內容傳送到別處。您收到的訊息也可以轉換：長按訊息，再點「轉換字母」。
 XgramUrduNothing	這段文字無法轉換成其他字母

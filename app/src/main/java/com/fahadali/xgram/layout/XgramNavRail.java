@@ -1745,7 +1745,7 @@ public final class XgramNavRail {
         entries.add(new Entry("saved_by_chat", R.id.btn_xgramSavedByChat, R.drawable.baseline_forum_24, R.drawable.xgl_forum, R.string.XgramSavedByChat));
       }
       if (!xgram.drawerItemHidden("downloads")) {
-        entries.add(new Entry("downloads", R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.drawable.xgl_download, R.string.XgramDownloads));
+        entries.add(new Entry("downloads", R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.drawable.xgl_download, R.string.XgramTransfers));
       }
       if (!xgram.drawerItemHidden("invite")) {
         entries.add(new Entry("invite", R.id.btn_invite, R.drawable.baseline_person_add_24, R.drawable.xgl_person_add, R.string.XgramNavRailInviteFriends));

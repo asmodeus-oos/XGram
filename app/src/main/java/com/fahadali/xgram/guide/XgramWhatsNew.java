@@ -73,7 +73,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_search_24, R.string.XgramTopicFind, R.string.XgramTopicFindText, null, false),
     new Entry(R.drawable.baseline_poll_24, R.string.XgramPollVotes, R.string.XgramPollVotesText, null, false),
     new Entry(R.drawable.baseline_forum_24, R.string.XgramSavedByChat, R.string.XgramSavedChatsText, "@SAVED", false),
-    new Entry(R.drawable.baseline_file_download_24, R.string.XgramDownloads, R.string.XgramDownloadsText, "@DOWNLOADS", false)
+    new Entry(R.drawable.baseline_file_download_24, R.string.XgramTransfers, R.string.XgramDownloadsText, "@DOWNLOADS", false)
   };
 
   private static final Entry[] BEFORE = {

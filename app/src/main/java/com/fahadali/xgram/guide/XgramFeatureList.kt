@@ -109,7 +109,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_edit_24, R.string.XgramAllLost8, R.string.XgramAllLost8Text, "@DRAFTS"),
       Feature(R.drawable.baseline_bookmark_24, R.string.XgramAllLost9, R.string.XgramAllLost9Text, "@SAVED"),
       Feature(R.drawable.deproko_baseline_pin_24, R.string.XgramSavedPin, R.string.XgramSavedPinText, "@SAVED"),
-      Feature(R.drawable.baseline_file_download_24, R.string.XgramDownloads, R.string.XgramDownloadsText, "@DOWNLOADS"),
+      Feature(R.drawable.baseline_file_download_24, R.string.XgramTransfers, R.string.XgramDownloadsText, "@DOWNLOADS"),
       Feature(R.drawable.baseline_file_download_24, R.string.XgramAllLost10, R.string.XgramAllLost10Text)
     )),
     Group("write", R.drawable.baseline_edit_24, R.string.XgramAllWrite, XgramShapes.COOKIE_4, listOf(

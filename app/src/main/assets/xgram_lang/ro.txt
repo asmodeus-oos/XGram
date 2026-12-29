@@ -1378,16 +1378,16 @@ XgramDownloads	Descărcări
 XgramDownloadsClearAsk	Elimini din listă descărcările finalizate? Fișierele rămân pe acest telefon.
 XgramDownloadsDelete	Șterge de pe acest telefon
 XgramDownloadsDeleteAsk	Ștergi %1$s de pe acest telefon? Poți descărca din nou din conversație.
-XgramDownloadsEmpty	Nicio descărcare încă
-XgramDownloadsEmptyText	Fișierele, videoclipurile și muzica pe care le atingi pentru descărcare apar aici. Pune-le în pauză, continuă mai târziu și găsește-le din nou.
+XgramDownloadsEmpty	Încă nu e nimic aici
+XgramDownloadsEmptyText	Ce trimiți apare aici cât timp se încarcă. Fișierele, videoclipurile și muzica pe care le atingi pentru descărcare rămân aici, ca să le găsești din nou.
 XgramDownloadsFinished	Finalizate
-XgramDownloadsHeaderInfo	Apare cât timp se descarcă fișiere, cu progresul lor
+XgramDownloadsHeaderInfo	Apare cât timp se încarcă sau se descarcă fișiere, cu progresul lor
 XgramDownloadsPauseAll	Pune tot în pauză
 XgramDownloadsPaused	În pauză
 XgramDownloadsRemove	Elimină din listă
 XgramDownloadsResumeAll	Reia tot
 XgramDownloadsStop	Oprește și elimină
-XgramDownloadsText	Fișierele, videoclipurile și muzica pe care le descarci, din toate conversațiile, cu progresul lor. Pune-le în pauză, continuă mai târziu, chiar și după închiderea aplicației, și găsește-le din nou
+XgramDownloadsText	Ce trimiți și ce descarci, din toate chaturile, cu progresul lor. Pune o descărcare în pauză și continu-o mai târziu, chiar și după închiderea aplicației, și găsește-ți din nou fișierele
 XgramDrafts	Ciorne și programate
 XgramDraftsAlbum	Album cu %1$d {1|element|elemente|de elemente}
 XgramDraftsChangeTime	Schimbă ora
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transcrie
 XgramTranscribing	Se transcrie…
 XgramTranscriptEmpty	Nu s-a detectat vorbire în acest mesaj vocal
 XgramTranscriptFailed	Acest mesaj vocal nu a putut fi transformat în text
+XgramTransfers	Încărcări și descărcări
 XgramTranslateChat	Tradu conversația
 XgramTranslateChatOff	Mesajele din această conversație nu se mai traduc.
 XgramTranslateChatOn	Mesajele din această conversație se traduc în %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Trimiterea fișierelor
 XgramUploadFiles	%1$d {1|fișier|fișiere|de fișiere} · %2$s
 XgramUploadSizes	%1$s din %2$s
 XgramUploadTitle	Se trimit fișiere…
+XgramUploads	Încărcări
+XgramUploadsRemoveAsk	Elimini %1$s? Nu a fost trimis, iar mesajul său dispare din chat.
+XgramUploadsStopAsk	Oprești trimiterea %1$s? Mesajul său este eliminat din chat.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Totul se face pe telefonul tău, nu se trimite nimic nicăieri. Merge și la mesajele pe care le citești: ține apăsat pe unul și atinge „Cu alte litere”.
 XgramUrduNothing	Acest text nu poate fi scris cu alte litere

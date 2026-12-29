@@ -938,7 +938,7 @@ public class DrawerController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramSavedByChat, R.drawable.baseline_forum_24, R.string.XgramSavedByChat)); // XGram
     }
     if (!xgram.drawerItemHidden("downloads")) {
-      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.string.XgramDownloads)); // XGram
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.string.XgramTransfers)); // XGram
     }
     this.settingsClickBait = getSettingsClickBait();
     items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_settings, R.drawable.baseline_settings_24, R.string.Settings));

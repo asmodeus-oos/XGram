@@ -1378,16 +1378,16 @@ XgramDownloads	Letöltések
 XgramDownloadsClearAsk	Eltávolítod a befejezett letöltéseket a listáról? A fájlok ezen a telefonon maradnak.
 XgramDownloadsDelete	Törlés erről a telefonról
 XgramDownloadsDeleteAsk	Törlöd erről a telefonról: %1$s? A csevegésből újra letöltheted.
-XgramDownloadsEmpty	Még nincsenek letöltések
-XgramDownloadsEmptyText	Itt jelennek meg a letöltött fájlok, videók és zenék. Szüneteltesd, folytasd később, és találd meg őket újra.
+XgramDownloadsEmpty	Itt még nincs semmi
+XgramDownloadsEmptyText	Amit küldesz, itt látszik, amíg feltöltődik. A letöltésre megérintett fájlok, videók és zenék itt maradnak, hogy újra megtaláld őket.
 XgramDownloadsFinished	Befejezett
-XgramDownloadsHeaderInfo	Fájlok letöltésekor jelenik meg, a haladásukkal együtt
+XgramDownloadsHeaderInfo	Fájlok fel- vagy letöltésekor jelenik meg, a haladásukkal együtt
 XgramDownloadsPauseAll	Összes szüneteltetése
 XgramDownloadsPaused	Szüneteltetve
 XgramDownloadsRemove	Eltávolítás a listáról
 XgramDownloadsResumeAll	Összes folytatása
 XgramDownloadsStop	Leállítás és eltávolítás
-XgramDownloadsText	A letöltött fájlok, videók és zenék az összes csevegésből, a haladásukkal együtt. Szüneteltesd, folytasd később, akár az alkalmazás bezárása után is, és találd meg őket újra
+XgramDownloadsText	Amit küldesz és amit letöltesz, minden csevegésből, a haladással együtt. Szüneteltess egy letöltést, folytasd később, akár az alkalmazás bezárása után is, és találd meg újra a fájljaidat
 XgramDrafts	Piszkozatok és időzítettek
 XgramDraftsAlbum	%1$d elemes album
 XgramDraftsChangeTime	Időpont módosítása
@@ -4612,6 +4612,7 @@ XgramTranscribe	Szöveggé alakítás
 XgramTranscribing	Szöveggé alakítás…
 XgramTranscriptEmpty	Ebben a hangüzenetben nincs beszéd
 XgramTranscriptFailed	Ezt a hangüzenetet nem sikerült szöveggé alakítani
+XgramTransfers	Feltöltések és letöltések
 XgramTranslateChat	Csevegés fordítása
 XgramTranslateChatOff	Ennek a csevegésnek az üzenetei már nem fordítódnak le.
 XgramTranslateChatOn	Ennek a csevegésnek az üzenetei lefordítódnak erre: %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Fájlok küldése
 XgramUploadFiles	%1$d fájl · %2$s
 XgramUploadSizes	%1$s / %2$s
 XgramUploadTitle	Fájlok küldése…
+XgramUploads	Feltöltések
+XgramUploadsRemoveAsk	Eltávolítod: %1$s? Nem lett elküldve, és az üzenete eltűnik a csevegésből.
+XgramUploadsStopAsk	Leállítod a(z) %1$s küldését? Az üzenete törlődik a csevegésből.
 XgramUrduHeader	Urdu
 XgramUrduInfo	Az átírás a telefonodon történik, semmi sem megy el sehova. Az olvasott üzenetek is átírhatók: tarts nyomva egyet, és koppints a „Más betűkkel” lehetőségre.
 XgramUrduNothing	Ez a szöveg nem írható át más betűkre

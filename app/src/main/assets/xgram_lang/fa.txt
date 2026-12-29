@@ -1378,16 +1378,16 @@ XgramDownloads	دانلودها
 XgramDownloadsClearAsk	دانلودهای تمام‌شده از فهرست برداشته شوند؟ پرونده‌ها روی این گوشی می‌مانند.
 XgramDownloadsDelete	حذف از این گوشی
 XgramDownloadsDeleteAsk	‏%1$s از این گوشی حذف شود؟ می‌توانید دوباره از گفتگویش دانلود کنید.
-XgramDownloadsEmpty	هنوز دانلودی نیست
-XgramDownloadsEmptyText	پرونده‌ها، ویدیوها و آهنگ‌هایی که برای دانلود لمس می‌کنید اینجا می‌آیند. متوقفشان کنید، بعداً ادامه دهید و دوباره پیدایشان کنید.
+XgramDownloadsEmpty	هنوز چیزی اینجا نیست
+XgramDownloadsEmptyText	آنچه می‌فرستید هنگام آپلود اینجا دیده می‌شود. پرونده‌ها، ویدیوها و آهنگ‌هایی که برای دانلود لمس می‌کنید اینجا می‌مانند تا دوباره پیدایشان کنید.
 XgramDownloadsFinished	تمام‌شده
-XgramDownloadsHeaderInfo	هنگام دانلود پرونده‌ها همراه با میزان پیشرفت نمایش داده می‌شود
+XgramDownloadsHeaderInfo	هنگام آپلود یا دانلود پرونده‌ها همراه با میزان پیشرفت نمایش داده می‌شود
 XgramDownloadsPauseAll	توقف همه
 XgramDownloadsPaused	متوقف شده
 XgramDownloadsRemove	برداشتن از فهرست
 XgramDownloadsResumeAll	ادامهٔ همه
 XgramDownloadsStop	توقف و برداشتن
-XgramDownloadsText	پرونده‌ها، ویدیوها و آهنگ‌هایی که از همهٔ گفتگوها دانلود می‌کنید، همراه با میزان پیشرفت. متوقفشان کنید، بعداً حتی پس از بستن برنامه ادامه دهید و دوباره پیدایشان کنید
+XgramDownloadsText	آنچه می‌فرستید و آنچه دانلود می‌کنید، از همه گفتگوها، با میزان پیشرفت. دانلود را متوقف کنید و بعداً ادامه دهید، حتی پس از بستن برنامه، و پرونده‌هایتان را دوباره پیدا کنید
 XgramDrafts	پیش‌نویس‌ها و زمان‌بندی‌شده‌ها
 XgramDraftsAlbum	آلبوم %1$d تایی
 XgramDraftsChangeTime	تغییر زمان
@@ -4612,6 +4612,7 @@ XgramTranscribe	تبدیل به متن
 XgramTranscribing	در حال تبدیل به متن…
 XgramTranscriptEmpty	گفتاری در این پیام صوتی نیست
 XgramTranscriptFailed	این پیام صوتی به متن تبدیل نشد
+XgramTransfers	آپلودها و دانلودها
 XgramTranslateChat	ترجمهٔ گفتگو
 XgramTranslateChatOff	پیام‌های این گفتگو دیگر ترجمه نمی‌شوند.
 XgramTranslateChatOn	پیام‌های این گفتگو به %1$s ترجمه می‌شوند.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	ارسال فایل‌ها
 XgramUploadFiles	%1$d فایل · %2$s
 XgramUploadSizes	‏%1$s از %2$s
 XgramUploadTitle	در حال ارسال فایل‌ها…
+XgramUploads	آپلودها
+XgramUploadsRemoveAsk	‏%1$s حذف شود؟ ارسال نشد و پیام آن از گفتگو حذف می‌شود.
+XgramUploadsStopAsk	ارسال %1$s متوقف شود؟ پیام آن از گفتگو حذف می‌شود.
 XgramUrduHeader	اردو
 XgramUrduInfo	روی گوشی خودتان انجام می‌شود و چیزی به جایی فرستاده نمی‌شود. پیام‌هایی را که می‌خوانید هم می‌توانید تبدیل کنید: پیام را نگه دارید و روی «با حروف دیگر» ضربه بزنید.
 XgramUrduNothing	این متن را نمی‌شود با حروف دیگر نوشت

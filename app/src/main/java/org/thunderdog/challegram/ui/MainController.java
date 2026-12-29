@@ -3445,9 +3445,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       // XGram: ghost mode indicator, tap for its settings.
       xgramGhostButton = header.addButton(menu, R.id.menu_btn_xgramGhost, R.drawable.baseline_ghost_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramUpdateGhostButton();
-      // XGram: Downloads, while something is on its way, with how far it is around the arrow
+      // XGram: Uploads and downloads, while something is on its way, with how far it is around the arrow
       xgramDownloadsButton = header.addButton(menu, R.id.menu_btn_xgramDownloads, R.drawable.baseline_file_download_24, getHeaderIconColorId(), this, Screen.dp(49f));
-      xgramDownloadsButton.setContentDescription(Lang.getString(R.string.XgramDownloads));
+      xgramDownloadsButton.setContentDescription(Lang.getString(R.string.XgramTransfers));
       xgramUpdateDownloadsButton(false);
       // XGram: Activity (every mention, reply and reaction), with a dot while it has new items
       xgramActivityButton = header.addButton(menu, R.id.menu_btn_xgramActivity, R.drawable.baseline_notifications_24, getHeaderIconColorId(), this, Screen.dp(49f));
@@ -3475,7 +3475,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   private HeaderButton xgramGhostButton;
-  /** XGram: Downloads (the one made last; a menu the header kept has its own). */
+  /** XGram: Uploads and downloads (the one made last; a menu the header kept has its own). */
   @Nullable private HeaderButton xgramDownloadsButton;
   private boolean xgramDownloadsShown;
 
@@ -3485,7 +3485,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
   };
 
-  /** XGram: comes when a file you tapped is on its way, with its progress, and goes when all are here. */
+  /** XGram: comes when a file you tapped or sent is on its way, with its progress, and goes when all have arrived. */
   private void xgramUpdateDownloadsButton (boolean moveTabs) {
     if (isDestroyed()) {
       return;
@@ -3510,7 +3510,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramDownloadsShown = shown;
   }
 
-  private static void xgramApplyDownloadsButton (@Nullable HeaderButton button, boolean shown, float progress) {
+  private void xgramApplyDownloadsButton (@Nullable HeaderButton button, boolean shown, float progress) {
     if (button == null) {
       return;
     }
@@ -3518,6 +3518,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     // Out of sight the ring goes back to nothing, so the next download doesn't begin where the last one ended
     button.setShowProgress(shown, shown ? progress : 0f);
     if (shown) {
+      button.setImageResource(com.fahadali.xgram.files.XgramDownloads.isOnlyUploads(tdlib) ? R.drawable.baseline_arrow_upward_24 : R.drawable.baseline_file_download_24);
       button.setCurrentProgress(progress);
     }
   }
@@ -3967,7 +3968,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           break;
         case "downloads":
           id = R.id.btn_xgramDownloads;
-          title = R.string.XgramDownloads;
+          title = R.string.XgramTransfers;
           break;
         case "saved_by_chat":
           id = R.id.btn_xgramSavedByChat;

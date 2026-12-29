@@ -64,6 +64,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -94,6 +95,7 @@ import com.fahadali.xgram.compose.ui.swipeAway
 import com.fahadali.xgram.compose.ui.swipedRow
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.files.XgramDownloads
+import com.fahadali.xgram.files.XgramUploads
 import com.fahadali.xgram.xdrive.XDriveActions
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveTransfers
@@ -159,6 +161,32 @@ private class DownloadItem(entry: TdApi.FileDownload) {
   }
 }
 
+/** Bytes a second, evened out; 0 while nothing moves. */
+@Stable
+private class Speed {
+  var value by mutableLongStateOf(0L)
+    private set
+
+  /** Runs while something is on its way; [moved]: all bytes so far. */
+  suspend fun measure(moved: () -> Long) {
+    try {
+      var before = moved()
+      var at = SystemClock.elapsedRealtime()
+      while (true) {
+        delay(1000)
+        val now = SystemClock.elapsedRealtime()
+        val total = moved()
+        val last = (total - before) * 1000L / (now - at).coerceAtLeast(1L)
+        value = if (value == 0L) last else (value * 6 + last * 4) / 10
+        before = total
+        at = now
+      }
+    } finally {
+      value = 0L
+    }
+  }
+}
+
 @Stable
 private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateListener, FileUpdateListener, XgramHiddenChats.Listener {
   val tdlib: Tdlib = host.tdlib
@@ -172,29 +200,52 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
   /** Goes up when chats are hidden or shown again. */
   private var hiddenChanges by mutableIntStateOf(0)
 
-  /** Bytes a second, all files together; 0 while nothing comes. */
-  var speed by mutableLongStateOf(0L)
+  val downSpeed = Speed()
+  val upSpeed = Speed()
+  /** Bytes that came since the page opened. */
+  var received = 0L
     private set
-  private var received = 0L
+
+  private fun isShown(chatId: Long): Boolean = !XgramHiddenChats.isHidden(tdlib, chatId) && !tdlib.hasPasscode(chatId)
+
+  /** What you are sending. */
+  val sending: XgramUploads = XgramUploads.of(tdlib)
+  private val allUploads: List<XgramUploads.Upload> by derivedStateOf {
+    hiddenChanges
+    host.version // a chat may have got a passcode meanwhile
+    sending.items.filter { isShown(it.chatId) }
+  }
+  val runningUploads: List<XgramUploads.Upload> by derivedStateOf { allUploads.filter { it.error == null } }
+  val isAnySending: Boolean by derivedStateOf { runningUploads.isNotEmpty() }
 
   /** Newest first, without the files of hidden and locked chats: their names say what is in them. */
   private val all: List<DownloadItem> by derivedStateOf {
     hiddenChanges
-    items.values.filter { !XgramHiddenChats.isHidden(tdlib, it.message.chatId) && !tdlib.hasPasscode(it.message.chatId) }
+    host.version
+    items.values.filter { isShown(it.message.chatId) }
       .sortedWith(compareByDescending<DownloadItem> { if (it.isFinished && it.completeDate != 0) it.completeDate else it.addDate }.thenByDescending { it.fileId })
   }
-  val isEmpty: Boolean by derivedStateOf { all.isEmpty() }
+  val isEmpty: Boolean by derivedStateOf { all.isEmpty() && allUploads.isEmpty() }
   val allActive: List<DownloadItem> by derivedStateOf { all.filter { !it.isFinished } }
   val isAnyRunning: Boolean by derivedStateOf { allActive.any { it.isRunning } }
 
+  private val words: String get() = if (searching) query.trim() else ""
+
+  private fun isFound(message: TdApi.Message, words: String): Boolean =
+    words.isEmpty() || XDriveItems.shownTitle(message).contains(words, ignoreCase = true) || chatOf(message).contains(words, ignoreCase = true)
+
   private val shown: List<DownloadItem> by derivedStateOf {
-    val words = if (searching) query.trim() else ""
-    if (words.isEmpty()) all else all.filter { XDriveItems.shownTitle(it.message).contains(words, ignoreCase = true) || chatOf(it).contains(words, ignoreCase = true) }
+    val words = words
+    all.filter { isFound(it.message, words) }
+  }
+  val uploads: List<XgramUploads.Upload> by derivedStateOf {
+    val words = words
+    allUploads.filter { isFound(it.message, words) }
   }
   val active: List<DownloadItem> by derivedStateOf { shown.filter { !it.isFinished } }
   val finished: List<DownloadItem> by derivedStateOf { shown.filter { it.isFinished } }
 
-  fun chatOf(item: DownloadItem): String = tdlib.chatTitle(item.message.chatId) ?: ""
+  fun chatOf(message: TdApi.Message): String = tdlib.chatTitle(message.chatId) ?: ""
 
   fun open() {
     tdlib.listeners().subscribeToDownloadsListUpdates(this)
@@ -272,24 +323,6 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
 
   override fun onHiddenChatsChanged(accountId: Int, chatIds: LongArray) = post { hiddenChanges++ }
 
-  /** Runs while something comes: what came in the last seconds, evened out. */
-  suspend fun measure() {
-    try {
-      var before = received
-      var at = SystemClock.elapsedRealtime()
-      while (true) {
-        delay(1000)
-        val now = SystemClock.elapsedRealtime()
-        val last = (received - before) * 1000L / (now - at).coerceAtLeast(1L)
-        speed = if (speed == 0L) last else (speed * 6 + last * 4) / 10
-        before = received
-        at = now
-      }
-    } finally {
-      speed = 0L
-    }
-  }
-
   // What the rows do
 
   fun pause(item: DownloadItem) {
@@ -325,6 +358,19 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
   }
 
   fun showInChat(item: DownloadItem) = XDriveActions.showInChat(host.controller, item.message)
+
+  fun showInChat(upload: XgramUploads.Upload) = XDriveActions.showInChat(host.controller, upload.message)
+
+  /** Its message goes with it, and what you wrote under the file: asked first. */
+  fun cancel(upload: XgramUploads.Upload) {
+    val isFailed = upload.error != null
+    host.confirm(
+      ConfirmSpec(
+        text = Lang.getString(if (isFailed) R.string.XgramUploadsRemoveAsk else R.string.XgramUploadsStopAsk, XDriveItems.shownTitle(upload.message)),
+        confirm = Lang.getString(if (isFailed) R.string.XgramXDriveUploadRemove else R.string.XgramXDriveUploadStop), destructive = true
+      ) { if (upload in sending.items) sending.cancel(upload) }
+    )
+  }
 
   /** Off the list; the file stays on the phone. */
   fun remove(item: DownloadItem) {
@@ -364,9 +410,10 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
 }
 
 /**
- * Downloads: the files, videos and music you tapped to download, from all chats. Those on their way on top with how far they are, the finished
- * ones below. A tap pauses, goes on or opens; a swipe takes a finished one off the list. TDLib keeps the list (XgramDownloads) and goes on
- * after a restart. One page for both designs.
+ * Uploads and downloads. On top what you are sending, with how far it is and what couldn't be sent (XgramUploads). Below it the files,
+ * videos and music you tapped to download, from all chats: those on their way first, then the finished ones. A tap pauses, goes on or
+ * opens; a swipe takes a finished one off the list. TDLib keeps the downloads (XgramDownloads) and goes on after a restart. One page
+ * for both designs.
  */
 @Composable
 fun DownloadsPage() {
@@ -376,14 +423,15 @@ fun DownloadsPage() {
     state.open()
     onDispose { state.close() }
   }
-  LaunchedEffect(state, state.isAnyRunning) { if (state.isAnyRunning) state.measure() }
+  LaunchedEffect(state, state.isAnyRunning) { if (state.isAnyRunning) state.downSpeed.measure { state.received } }
+  LaunchedEffect(state, state.isAnySending) { if (state.isAnySending) state.upSpeed.measure { state.sending.bytes } }
   SearchBack(host, state, state.searching) { state.closeSearch() }
   val hidesKeyboard = rememberHidesKeyboard(state.searching)
   val cs = MaterialTheme.colorScheme
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
       SearchTopBar(
-        host, str(R.string.XgramDownloads), null, str(R.string.Search),
+        host, str(R.string.XgramTransfers), null, str(R.string.Search),
         state.searching, state.query, { state.query = it }, { state.closeSearch() }
       ) {
         if (!state.isEmpty) IconButton(onClick = { state.searching = true }) { Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = str(R.string.Search)) }
@@ -402,6 +450,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
   val move: FiniteAnimationSpec<IntOffset>? = motion.defaultSpatialSpec<IntOffset>().takeIf { isSettled && !XgramMotion.reduce() }
   val list = rememberLazyListState()
   val swipe = rememberSwipeState(state.host) { state.removeByKey(it) }
+  val uploads = state.uploads
   val active = state.active
   val finished = state.finished
   val words = if (state.searching) state.query.trim() else ""
@@ -410,9 +459,9 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
     lastWords[0] = words
     list.requestScrollToItem(0)
   }
-  // The first download brings the card in over the first row: seen when the list is at its top
-  val top = (active.firstOrNull() ?: finished.firstOrNull())?.key
-  remember(top, active.isEmpty()) { if (Snapshot.withoutReadObservation { list.firstVisibleItemIndex } == 0) list.requestScrollToItem(0) }
+  // The first upload or download brings the card in over the first row: seen when the list is at its top
+  val top = uploads.firstOrNull()?.key ?: (active.firstOrNull() ?: finished.firstOrNull())?.key
+  remember(top, uploads.isEmpty(), active.isEmpty()) { if (Snapshot.withoutReadObservation { list.firstVisibleItemIndex } == 0) list.requestScrollToItem(0) }
   BoxWithConstraints(modifier) {
     if (state.isEmpty) {
       if (state.isLoaded) {
@@ -422,7 +471,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
       }
       return@BoxWithConstraints
     }
-    if (active.isEmpty() && finished.isEmpty()) {
+    if (uploads.isEmpty() && active.isEmpty() && finished.isEmpty()) {
       EmptyNote(str(R.string.NothingFound), icon = R.drawable.baseline_search_24)
       return@BoxWithConstraints
     }
@@ -443,7 +492,15 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
       contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = with(LocalDensity.current) { state.host.bottomInset.toDp() } + 16.dp),
       modifier = Modifier.fillMaxSize()
     ) {
+      if (uploads.isNotEmpty()) {
+        title("uploads", R.string.XgramUploads) { }
+        if (words.isEmpty() && state.isAnySending) item(key = "allUploads", contentType = "all") { UploadsCard(state, moving().padding(bottom = 12.dp)) }
+        items(uploads.size, key = { uploads[it].key }, contentType = { "upload" }) { i ->
+          UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = moving().padding(bottom = 2.dp))
+        }
+      }
       if (active.isNotEmpty()) {
+        if (uploads.isNotEmpty()) title("downloads", R.string.XgramDownloads) { }
         if (words.isEmpty()) item(key = "all", contentType = "all") { DownloadsCard(state, moving().padding(bottom = 12.dp)) }
         rows(active, 0)
       }
@@ -459,37 +516,17 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
 
 private val FLAT: (Float) -> Float = { 0f }
 
-/** Everything on its way together: how far, how fast, and one button to pause or go on with all of it. */
+/** All downloads on their way together: how far, how fast, and one button to pause or go on with all of them. */
 @Composable
 private fun DownloadsCard(state: DownloadsState, modifier: Modifier) {
   val cs = MaterialTheme.colorScheme
-  val type = MaterialTheme.typography
   val active = state.allActive
   val isRunning = state.isAnyRunning
-  val size = active.sumOf { it.size }
-  val loaded = active.sumOf { it.loaded }
-  val progress = if (size > 0L) (loaded.toDouble() / size).toFloat().coerceIn(0f, 1f) else 0f
-  val shown by animateFloatAsState(progress, MaterialTheme.motionScheme.slowEffectsSpec(), label = "allDownloads")
-  Row(
-    modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(cs.primaryContainer).padding(20.dp),
-    verticalAlignment = Alignment.CenterVertically
+  TransfersCard(
+    active.size, active.sumOf { it.loaded }, active.sumOf { it.size }, isRunning,
+    if (isRunning) str(R.string.XgramDownloadsSpeed, Strings.buildSize(state.downSpeed.value)) else str(R.string.XgramDownloadsPaused),
+    cs.primaryContainer, cs.onPrimaryContainer, cs.primary, modifier
   ) {
-    Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
-      CircularWavyProgressIndicator(
-        progress = { shown.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
-        color = cs.primary, trackColor = cs.onPrimaryContainer.copy(alpha = .16f),
-        amplitude = if (isRunning && !XgramMotion.reduce()) WavyProgressIndicatorDefaults.indicatorAmplitude else FLAT
-      )
-      Text(str(R.string.XgramUpdPercent, (progress * 100f).toInt()), style = type.labelLarge, fontWeight = FontWeight.Bold, color = cs.onPrimaryContainer, maxLines = 1)
-    }
-    Column(Modifier.weight(1f).padding(start = 18.dp, end = 12.dp)) {
-      Text(Lang.plural(R.string.xFiles, active.size.toLong()), style = type.titleLarge, color = cs.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(str(R.string.XgramXDriveUploadOf, Strings.buildSize(loaded), Strings.buildSize(size)), style = type.bodyMedium, color = cs.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(
-        if (isRunning) str(R.string.XgramDownloadsSpeed, Strings.buildSize(state.speed)) else str(R.string.XgramDownloadsPaused),
-        style = type.bodyMedium, color = cs.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis
-      )
-    }
     FilledIconButton(onClick = { state.toggleAll() }, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(56.dp)) {
       Icon(
         tgxIcon(if (isRunning) R.drawable.baseline_pause_24 else R.drawable.baseline_file_download_24),
@@ -497,6 +534,123 @@ private fun DownloadsCard(state: DownloadsState, modifier: Modifier) {
       )
     }
   }
+}
+
+/** All uploads on their way together. Telegram can't pause an upload: a row's button stops it. */
+@Composable
+private fun UploadsCard(state: DownloadsState, modifier: Modifier) {
+  val cs = MaterialTheme.colorScheme
+  val running = state.runningUploads
+  val done = state.sending.done
+  val sent = done + running.sumOf { it.sent }
+  TransfersCard(
+    state.sending.doneCount + running.size, sent, done + running.sumOf { maxOf(it.size, it.sent) }, true,
+    if (sent > done) str(R.string.XgramDownloadsSpeed, Strings.buildSize(state.upSpeed.value)) else str(R.string.XgramXDriveUploadWaiting),
+    cs.tertiaryContainer, cs.onTertiaryContainer, cs.tertiary, modifier
+  ) { }
+}
+
+@Composable
+private fun TransfersCard(count: Int, moved: Long, size: Long, isRunning: Boolean, detail: String, container: Color, content: Color, accent: Color, modifier: Modifier, button: @Composable () -> Unit) {
+  val type = MaterialTheme.typography
+  val progress = if (size > 0L) (moved.toDouble() / size).toFloat().coerceIn(0f, 1f) else 0f
+  val shown by animateFloatAsState(progress, MaterialTheme.motionScheme.slowEffectsSpec(), label = "transfers")
+  Row(
+    modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(container).padding(20.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
+      CircularWavyProgressIndicator(
+        progress = { shown.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
+        color = accent, trackColor = content.copy(alpha = .16f),
+        amplitude = if (isRunning && !XgramMotion.reduce()) WavyProgressIndicatorDefaults.indicatorAmplitude else FLAT
+      )
+      Text(str(R.string.XgramUpdPercent, (progress * 100f).toInt()), style = type.labelLarge, fontWeight = FontWeight.Bold, color = content, maxLines = 1)
+    }
+    Column(Modifier.weight(1f).padding(start = 18.dp, end = 12.dp)) {
+      Text(Lang.plural(R.string.xFiles, count.toLong()), style = type.titleLarge, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(str(R.string.XgramXDriveUploadOf, Strings.buildSize(moved), Strings.buildSize(size)), style = type.bodyMedium, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(detail, style = type.bodyMedium, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    button()
+  }
+}
+
+/** Something you are sending: how far it is and the chat it goes to; when it couldn't be sent, why, with Try again. A tap shows it in its chat. */
+@Composable
+private fun UploadRow(state: DownloadsState, upload: XgramUploads.Upload, first: Boolean, last: Boolean, modifier: Modifier) {
+  val cs = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val motion = MaterialTheme.motionScheme
+  val message = upload.message
+  val error = upload.error
+  val name = XDriveItems.shownTitle(message)
+  val top by animateDpAsState(if (first) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "uploadTop")
+  val bottom by animateDpAsState(if (last) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "uploadBottom")
+  var menu by remember { mutableStateOf(false) }
+  var options by remember { mutableStateOf<List<List<RowOption>>>(emptyList()) }
+  val slide = remember { SlideMenuRows() }
+  val keyboard = LocalSoftwareKeyboardController.current
+  val stopLabel = str(if (error != null) R.string.XgramXDriveUploadRemove else R.string.XgramXDriveUploadStop)
+  Box(modifier) {
+    Row(
+      Modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright)
+        .combinedClickable(
+          onClickLabel = str(R.string.XgramXDriveShowInChat),
+          onLongClickLabel = str(R.string.XgramXDriveFolderMenu, name),
+          onLongClick = {
+            options = uploadOptions(state, upload)
+            menu = true
+            slide.onOpened()
+          },
+          onClick = {
+            keyboard?.hide()
+            state.showInChat(upload)
+          }
+        )
+        .semantics(mergeDescendants = true) { role = Role.Button }
+        .heightIn(min = 76.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
+      Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
+        Text(name, style = type.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (error != null) {
+          Text(error, style = type.bodyMedium, color = cs.error, maxLines = 2, overflow = TextOverflow.Ellipsis)
+          Text(state.chatOf(message), style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        } else {
+          val how = if (upload.sent > 0L) str(R.string.XgramXDriveUploadOf, Strings.buildSize(upload.sent), Strings.buildSize(upload.size)) else str(R.string.XgramXDriveUploadWaiting)
+          Text(listOf(how, state.chatOf(message)).filter { it.isNotEmpty() }.joinToString(" · "), style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          val shown by animateFloatAsState(upload.progress, motion.slowEffectsSpec(), label = "upload")
+          LinearWavyProgressIndicator(
+            progress = { shown.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 8.dp), color = cs.tertiary,
+            amplitude = if (upload.sent == 0L || XgramMotion.reduce()) FLAT else WavyProgressIndicatorDefaults.indicatorAmplitude
+          )
+        }
+      }
+      if (error != null && upload.canRetry) {
+        IconButton(onClick = { state.sending.retry(upload) }) { Icon(tgxIcon(R.drawable.baseline_replay_24), contentDescription = str(R.string.XgramXDriveRetry), tint = cs.primary) }
+      }
+      IconButton(onClick = { state.cancel(upload) }) {
+        Icon(tgxIcon(if (error != null) R.drawable.baseline_delete_24 else R.drawable.baseline_close_24), contentDescription = stopLabel, tint = cs.onSurfaceVariant)
+      }
+    }
+    RowMenu(options, menu, slide) {
+      menu = false
+      slide.onClosed()
+    }
+  }
+}
+
+private fun uploadOptions(state: DownloadsState, upload: XgramUploads.Upload): List<List<RowOption>> {
+  val isFailed = upload.error != null
+  val use = ArrayList<RowOption>()
+  use.add(RowOption(R.string.XgramXDriveShowInChat, R.drawable.baseline_chat_bubble_24) { state.showInChat(upload) })
+  if (isFailed && upload.canRetry) use.add(RowOption(R.string.XgramXDriveRetry, R.drawable.baseline_replay_24) { state.sending.retry(upload) })
+  return listOf(
+    use,
+    listOf(RowOption(if (isFailed) R.string.XgramXDriveUploadRemove else R.string.XgramXDriveUploadStop, if (isFailed) R.drawable.baseline_delete_24 else R.drawable.baseline_close_24, destructive = true) { state.cancel(upload) })
+  )
 }
 
 /** A file: its picture and name, how far it is (or its size and when it came) and the chat it is from. */
@@ -590,7 +744,7 @@ private fun detailOf(state: DownloadsState, item: DownloadItem): String {
     item.isPaused -> listOf(str(R.string.XgramDownloadsPaused), str(R.string.XgramXDriveUploadOf, Strings.buildSize(item.loaded), size))
     else -> listOf(str(R.string.XgramXDriveUploadOf, Strings.buildSize(item.loaded), size))
   }
-  return (parts + state.chatOf(item)).filter { it.isNotEmpty() }.joinToString(" · ")
+  return (parts + state.chatOf(item.message)).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 
 /** What a row's menu offers, as it is when it opens. Protected chats: nothing that takes the file out of XGram. */

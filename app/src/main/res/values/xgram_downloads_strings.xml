@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- XGram: Downloads (compose/pages/DownloadsPage.kt) -->
 <resources>
+  <string name="XgramTransfers">Uploads and downloads</string>
+  <string name="XgramUploads">Uploads</string>
+  <string name="XgramUploadsStopAsk">Stop sending %1$s? Its message is removed from the chat.</string>
+  <string name="XgramUploadsRemoveAsk">Remove %1$s? It wasn\'t sent, and its message leaves the chat.</string>
   <string name="XgramDownloads">Downloads</string>
-  <string name="XgramDownloadsHeaderInfo">Shows up while files download, with their progress</string>
-  <string name="XgramDownloadsEmpty">No downloads yet</string>
-  <string name="XgramDownloadsEmptyText">Files, videos and music you tap to download show up here. Pause them, resume later, and find them again.</string>
+  <string name="XgramDownloadsHeaderInfo">Shows up while files upload or download, with their progress</string>
+  <string name="XgramDownloadsEmpty">Nothing here yet</string>
+  <string name="XgramDownloadsEmptyText">What you send shows up here while it uploads. Files, videos and music you tap to download stay here, so you find them again.</string>
   <string name="XgramDownloadsFinished">Finished</string>
   <string name="XgramDownloadsPaused">Paused</string>
   <string name="XgramDownloadsPauseAll">Pause all</string>
@@ -15,5 +19,5 @@
   <string name="XgramDownloadsDelete">Delete from this phone</string>
   <string name="XgramDownloadsDeleteAsk">Delete %1$s from this phone? You can download it again from its chat.</string>
   <string name="XgramDownloadsClearAsk">Clear the finished downloads from the list? The files stay on this phone.</string>
-  <string name="XgramDownloadsText">Files, videos and music you download, from all chats, with their progress. Pause them, resume later, even after closing the app, and find them again</string>
+  <string name="XgramDownloadsText">What you are sending and what you download, from all chats, with progress. Pause a download and resume it later, even after closing the app, and find your files again</string>
 </resources>

@@ -1378,16 +1378,16 @@ XgramDownloads	Elŝutoj
 XgramDownloadsClearAsk	Ĉu forigi la finitajn elŝutojn el la listo? La dosieroj restos en ĉi tiu telefono.
 XgramDownloadsDelete	Forigi de ĉi tiu telefono
 XgramDownloadsDeleteAsk	Ĉu forigi %1$s de ĉi tiu telefono? Vi povas denove elŝuti ĝin el ĝia babilejo.
-XgramDownloadsEmpty	Ankoraŭ neniuj elŝutoj
-XgramDownloadsEmptyText	Ĉi tie aperas dosieroj, videoj kaj muziko, kiujn vi tuŝas por elŝuti. Paŭzigu ilin, daŭrigu poste kaj retrovu ilin.
+XgramDownloadsEmpty	Ankoraŭ nenio ĉi tie
+XgramDownloadsEmptyText	Kion vi sendas, tio aperas ĉi tie dum ĝi alŝutiĝas. Dosieroj, videoj kaj muziko, kiujn vi tuŝas por elŝuti, restas ĉi tie, por ke vi retrovu ilin.
 XgramDownloadsFinished	Finitaj
-XgramDownloadsHeaderInfo	Aperas dum dosieroj elŝutiĝas, kun ilia progreso
+XgramDownloadsHeaderInfo	Aperas dum dosieroj alŝutiĝas aŭ elŝutiĝas, kun ilia progreso
 XgramDownloadsPauseAll	Paŭzigi ĉiujn
 XgramDownloadsPaused	Paŭzigita
 XgramDownloadsRemove	Forigi el la listo
 XgramDownloadsResumeAll	Daŭrigi ĉiujn
 XgramDownloadsStop	Haltigi kaj forigi
-XgramDownloadsText	Dosieroj, videoj kaj muziko, kiujn vi elŝutas, el ĉiuj babilejoj, kun ilia progreso. Paŭzigu ilin, daŭrigu poste, eĉ post fermo de la aplikaĵo, kaj retrovu ilin
+XgramDownloadsText	Kion vi sendas kaj kion vi elŝutas, el ĉiuj babilejoj, kun progreso. Paŭzigu elŝuton kaj daŭrigu ĝin poste, eĉ post fermo de la aplikaĵo, kaj retrovu viajn dosierojn
 XgramDrafts	Malnetoj kaj planitaj
 XgramDraftsAlbum	Albumo de %1$d
 XgramDraftsChangeTime	Ŝanĝi tempon
@@ -4612,6 +4612,7 @@ XgramTranscribe	Transskribi
 XgramTranscribing	Transskribado…
 XgramTranscriptEmpty	Neniu parolo en ĉi tiu voĉmesaĝo
 XgramTranscriptFailed	Ne eblis fari tekston el ĉi tiu voĉmesaĝo
+XgramTransfers	Alŝutoj kaj elŝutoj
 XgramTranslateChat	Traduki babilejon
 XgramTranslateChatOff	Mesaĝoj en ĉi tiu babilejo ne plu estas tradukataj.
 XgramTranslateChatOn	Mesaĝoj en ĉi tiu babilejo estas tradukataj al %1$s.
@@ -4783,6 +4784,9 @@ XgramUploadChannel	Sendado de dosieroj
 XgramUploadFiles	%1$d {1|dosiero|dosieroj} · %2$s
 XgramUploadSizes	%1$s el %2$s
 XgramUploadTitle	Sendado de dosieroj…
+XgramUploads	Alŝutoj
+XgramUploadsRemoveAsk	Ĉu forigi %1$s? Ĝi ne sendiĝis, kaj ĝia mesaĝo malaperos el la babilejo.
+XgramUploadsStopAsk	Ĉu ĉesi sendi %1$s? Ĝia mesaĝo foriĝos el la babilejo.
 XgramUrduHeader	Urdua
 XgramUrduInfo	Ĉio okazas en via telefono, nenio estas sendata ien ajn. Vi povas konverti ankaŭ mesaĝojn, kiujn vi legas: longe premu mesaĝon kaj tuŝu “Per aliaj literoj”.
 XgramUrduNothing	Ĉi tiu teksto ne konverteblas al aliaj literoj

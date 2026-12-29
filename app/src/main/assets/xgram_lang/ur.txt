@@ -6049,16 +6049,16 @@ XgramDownloads	ڈاؤن لوڈز
 XgramDownloadsClearAsk	مکمل ڈاؤن لوڈز کو فہرست سے ہٹائیں؟ فائلیں اس فون پر رہیں گی۔
 XgramDownloadsDelete	اس فون سے حذف کریں
 XgramDownloadsDeleteAsk	‏%1$s کو اس فون سے حذف کریں؟ آپ اسے اس کی چیٹ سے دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔
-XgramDownloadsEmpty	ابھی کوئی ڈاؤن لوڈ نہیں
-XgramDownloadsEmptyText	جن فائلوں، ویڈیوز اور موسیقی کو آپ ڈاؤن لوڈ کرنے کے لیے تھپتھپاتے ہیں وہ یہاں آتی ہیں۔ انہیں روکیں، بعد میں جاری رکھیں اور دوبارہ تلاش کریں۔
+XgramDownloadsEmpty	یہاں ابھی کچھ نہیں
+XgramDownloadsEmptyText	جو آپ بھیجتے ہیں وہ اپ لوڈ ہوتے وقت یہاں نظر آتا ہے۔ جن فائلوں، ویڈیوز اور موسیقی کو آپ ڈاؤن لوڈ کرنے کے لیے تھپتھپاتے ہیں وہ یہیں رہتی ہیں تاکہ آپ انہیں دوبارہ ڈھونڈ سکیں۔
 XgramDownloadsFinished	مکمل
-XgramDownloadsHeaderInfo	فائلیں ڈاؤن لوڈ ہوتے وقت ان کی پیش رفت کے ساتھ ظاہر ہوتا ہے
+XgramDownloadsHeaderInfo	فائلیں اپ لوڈ یا ڈاؤن لوڈ ہوتے وقت ان کی پیش رفت کے ساتھ ظاہر ہوتا ہے
 XgramDownloadsPauseAll	سب روکیں
 XgramDownloadsPaused	رکا ہوا
 XgramDownloadsRemove	فہرست سے ہٹائیں
 XgramDownloadsResumeAll	سب جاری رکھیں
 XgramDownloadsStop	روکیں اور ہٹائیں
-XgramDownloadsText	تمام چیٹس سے ڈاؤن لوڈ کی گئی فائلیں، ویڈیوز اور موسیقی، ان کی پیش رفت کے ساتھ۔ انہیں روکیں، ایپ بند کرنے کے بعد بھی بعد میں جاری رکھیں، اور دوبارہ تلاش کریں
+XgramDownloadsText	تمام چیٹس سے جو آپ بھیج رہے ہیں اور جو ڈاؤن لوڈ کر رہے ہیں، پیش رفت کے ساتھ۔ ڈاؤن لوڈ روکیں اور بعد میں جاری رکھیں، ایپ بند کرنے کے بعد بھی، اور اپنی فائلیں دوبارہ ڈھونڈیں
 XgramDrafts	ڈرافٹس اور شیڈول
 XgramDraftsAlbum	البم (%1$d)
 XgramDraftsChangeTime	وقت بدلیں
@@ -9283,6 +9283,7 @@ XgramTranscribe	ٹیکسٹ میں بدلیں
 XgramTranscribing	ٹیکسٹ میں بدل رہا ہے…
 XgramTranscriptEmpty	اس صوتی پیغام میں کوئی بات نہیں
 XgramTranscriptFailed	یہ صوتی پیغام ٹیکسٹ میں نہیں بدلا جا سکا
+XgramTransfers	اپ لوڈز اور ڈاؤن لوڈز
 XgramTranslateChat	چیٹ کا ترجمہ کریں
 XgramTranslateChatOff	اس چیٹ کے پیغامات کا اب ترجمہ نہیں ہو رہا۔
 XgramTranslateChatOn	اس چیٹ کے پیغامات کا %1$s میں ترجمہ ہو رہا ہے۔
@@ -9454,6 +9455,9 @@ XgramUploadChannel	فائلیں بھیجنا
 XgramUploadFiles	%1$d {1|فائل|فائلیں} · %2$s
 XgramUploadSizes	‏%2$s میں سے %1$s
 XgramUploadTitle	فائلیں جا رہی ہیں…
+XgramUploads	اپ لوڈز
+XgramUploadsRemoveAsk	‏%1$s ہٹائیں؟ یہ نہیں بھیجا گیا، اور اس کا پیغام چیٹ سے ہٹ جائے گا۔
+XgramUploadsStopAsk	‏%1$s بھیجنا روکیں؟ اس کا پیغام چیٹ سے ہٹا دیا جائے گا۔
 XgramUrduHeader	اردو
 XgramUrduInfo	یہ کام آپ کے فون پر ہی ہوتا ہے، کچھ بھی کہیں نہیں بھیجا جاتا۔ جو پیغامات آپ پڑھتے ہیں انہیں بھی بدلا جا سکتا ہے: پیغام کو دبا کر رکھیں اور “دوسرے حروف میں” پر ٹیپ کریں۔
 XgramUrduNothing	یہ ٹیکسٹ دوسرے حروف میں نہیں بدلا جا سکتا
