@@ -534,7 +534,7 @@ public class RecordAudioVideoController implements
       this.xgramFlashIcon.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_flash_off_24));
       this.xgramFlashButton.addView(xgramFlashIcon, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
       this.xgramFlashButton.setOnClickListener(v -> xgramSetFlash(!xgramFlashOn));
-      this.xgramFlashButton.setAlpha(0f);
+      xgramShowFlashButton(0f);
       this.rootLayout.addView(xgramFlashButton);
 
       this.disposableSwitchButton = new RecordDisposableSwitchButton(context);
@@ -1139,6 +1139,7 @@ public class RecordAudioVideoController implements
     lastDuration = 0;
     setTranslations(0f, 0f);
     switchCameraButton.setCameraIconRes(!Settings.instance().startRoundWithRear());
+    xgramFrontFace = !Settings.instance().startRoundWithRear(); // XGram: not the camera the last video ended with
     progressView.reset();
     durationView.reset();
     lockView.setCollapseFactor(0f);
@@ -1163,8 +1164,14 @@ public class RecordAudioVideoController implements
     if (!toFrontFace && xgramFlashOn) {
       xgramSetFlash(false);
     }
-    xgramFlashButton.setAlpha(toFrontFace && recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT ? 1f : 0f);
+    xgramShowFlashButton(toFrontFace && recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT ? 1f : 0f);
     updateLockY();
+  }
+
+  /** XGram: with nothing to see there is nothing to tap: over the rear camera's buttons, a tap turned the screen white. */
+  private void xgramShowFlashButton (float alpha) {
+    xgramFlashButton.setAlpha(alpha);
+    xgramFlashButton.setVisibility(alpha > 0f ? View.VISIBLE : View.INVISIBLE);
   }
 
   /** XGram: the camera in use can show more than it does, or not (then without the button). */
@@ -1786,7 +1793,7 @@ public class RecordAudioVideoController implements
       progressView.setScaleY(videoScale);
     }
     switchCameraButtonWrap.setAlpha(recordingVideo ? editRange : 0);
-    xgramFlashButton.setAlpha(recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT && xgramFrontFace ? editRange : 0); // XGram
+    xgramShowFlashButton(recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT && xgramFrontFace ? editRange : 0); // XGram
     xgramWideButton.setAlpha(xgramHasWide && recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT ? editRange : 0);
     xgramWideButton.setVisibility(xgramWideButton.getAlpha() > 0f ? View.VISIBLE : View.INVISIBLE); // nothing to tap where there is nothing to see
     xgramScreenFlash.setAlpha(xgramFlashOn && recordingVideo && recordMode != RECORD_MODE_VIDEO_EDIT && xgramFrontFace ? .92f * editRange : 0f);
