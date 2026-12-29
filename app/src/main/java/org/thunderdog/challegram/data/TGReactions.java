@@ -477,8 +477,19 @@ public class TGReactions implements Destroyable, ReactionLoadListener {
   }
 
   private int lastDrawX, lastDrawY;
+  private boolean xgramFromRight;
 
   public void drawReactionBubbles (Canvas c, MessageView view, int x, int y) {
+    drawReactionBubbles(c, view, x, y, false);
+  }
+
+  /** XGram: right to left. The first one ends at {@code right}, the next ones go on to its left; touches and positions follow. */
+  public void xgramDrawReactionBubblesFromRight (Canvas c, MessageView view, int right, int y) {
+    drawReactionBubbles(c, view, right, y, true);
+  }
+
+  private void drawReactionBubbles (Canvas c, MessageView view, int x, int y, boolean fromRight) {
+    xgramFromRight = fromRight;
     lastDrawX = x;
     lastDrawY = y;
 /*
@@ -514,7 +525,7 @@ public class TGReactions implements Destroyable, ReactionLoadListener {
         appearFlags |= MessageReactionEntry.TYPE_APPEAR_SCALE_FLAG;
       }
 
-      item.item.drawReactionInBubble(view, c, x + item.getRectF().left, y + item.getRectF().top, item.getVisibility(), appearFlags);
+      item.item.drawReactionInBubble(view, c, x + (fromRight ? -item.getRectF().right : item.getRectF().left), y + item.getRectF().top, item.getVisibility(), appearFlags);
     }
   }
 
@@ -523,7 +534,12 @@ public class TGReactions implements Destroyable, ReactionLoadListener {
     if (entry == null) {
       return 0;
     }
-    return entry.getX();
+    return xgramLeftOf(entry);
+  }
+
+  /** Where it starts, seen from the point the reactions were drawn at last. */
+  int xgramLeftOf (MessageReactionEntry entry) {
+    return xgramFromRight ? -entry.getX() - entry.getBubbleTargetWidth() : entry.getX();
   }
 
   public int getReactionBubbleY (TGReaction reaction) {
@@ -567,10 +583,10 @@ public class TGReactions implements Destroyable, ReactionLoadListener {
     int y = Math.round(e.getY() - lastDrawY);
 
     if (e.getAction() == MotionEvent.ACTION_DOWN) {
-      activeEntry = findBubbleByPosition(x, y);
+      activeEntry = findBubbleByPosition(xgramFromRight ? -x : x, y);
     }
 
-    boolean result = activeEntry != null && activeEntry.onTouchEvent(view, e, Math.round(x - activeEntry.getX()), Math.round(y - activeEntry.getY()));
+    boolean result = activeEntry != null && activeEntry.onTouchEvent(view, e, Math.round(x - xgramLeftOf(activeEntry)), Math.round(y - activeEntry.getY()));
     if (activeEntry != null && (e.getAction() == MotionEvent.ACTION_CANCEL || e.getAction() == MotionEvent.ACTION_UP)) {
       activeEntry = null;
     }

@@ -2358,8 +2358,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           topLeftRadius, topRightRadius, bottomRightRadius, bottomLeftRadius);
       }
       if (commentButton.isVisible() && commentButton.isInline()) {
-        int left = leftContentEdge;
-        int right = rightContentEdge;
+        int left = getActualLeftContentEdge(); // XGram: right to left the bubble is at the other side
+        int right = getActualRightContentEdge();
         int bottom = bottomContentEdge;
         int top = bottom - commentButton.getAnimatedHeight(0, commentButton.getVisibility());
         if (needCommentButtonSeparator()) {
@@ -2666,7 +2666,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           if (commentButton.isVisible() && commentButton.isInline()) {
             y -= commentButton.getAnimatedHeight(0, commentButton.getVisibility());
           }
-          drawReactionsWithBubbles(c, view, x, y);
+          if (xgramReactionsFromRight()) {
+            x = (int) bubblePathRect.right - xReactionBubblePadding - xgramSide();
+            messageReactions.xgramDrawReactionBubblesFromRight(c, view, x, y);
+            setLastDrawReactionsPosition(x, y);
+          } else {
+            drawReactionsWithBubbles(c, view, x, y);
+          }
         }
       }
     }
@@ -4302,6 +4308,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   // XGram: not final: a voice message, a file and a place keep their own left to right row, so the time stays at its end
   protected boolean moveBubbleTimePartToLeft () {
     return Lang.rtl();
+  }
+
+  /** Right to left, reactions that share a row with the time start at the right: the time is at the left, where they began before. */
+  private boolean xgramReactionsFromRight () {
+    return Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && moveBubbleTimePartToLeft() && !useCircleBubble();
   }
 
   protected final boolean needExpandBubble (int bottomLineContentWidth, int bubbleTimePartWidth, int maxLineWidth) {
@@ -11315,7 +11326,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       if (entry == null) {
         return;
       }
-      outRect.set(entry.getX(), entry.getY(), entry.getX() + entry.getBubbleWidth(), entry.getY() + entry.getBubbleHeight());
+      final int left = messageReactions.xgramLeftOf(entry); // XGram: right to left they start at the right
+      outRect.set(left, entry.getY(), left + entry.getBubbleWidth(), entry.getY() + entry.getBubbleHeight());
       outRect.offset(lastDrawReactionsX, lastDrawReactionsY);
     };
   }

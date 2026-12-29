@@ -405,6 +405,7 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
   private void xgramDrawPill (@NonNull MessageView view, @NonNull Canvas c, @NonNull DrawableProvider drawableProvider, int left, int top, int right, int bottom) {
     final boolean inline = isInline();
     final boolean useBubbles = context.useBubbles();
+    final boolean rtl = xgramRtl();
     if (rect.left != left || rect.top != top || rect.right != right || rect.bottom != bottom) {
       rect.set(left, top, right, bottom); // touch area, as before
     }
@@ -436,34 +437,34 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
     iconPaint.setAlpha((int) (255f * alpha));
     if (inline) {
       Drawable icon = drawableProvider.getSparseDrawable(R.drawable.baseline_forum_18, ColorId.inlineIcon);
-      float iconX = useBubbles ? left + Screen.dp(16f) : (TGMessage.getContentLeft() - icon.getMinimumWidth()) / 2f;
+      float iconX = rtl ? right - Screen.dp(16f) - icon.getMinimumWidth() : useBubbles ? left + Screen.dp(16f) : (TGMessage.getContentLeft() - icon.getMinimumWidth()) / 2f;
       Drawables.draw(c, icon, iconX, cy - icon.getMinimumHeight() / 2f, iconPaint);
     } else {
       Drawable icon = drawableProvider.getSparseDrawable(R.drawable.baseline_forum_16, getBubbleIconColorId());
-      Drawables.drawCentered(c, icon, left + Screen.dp(18f), cy, iconPaint);
+      Drawables.drawCentered(c, icon, rtl ? right - Screen.dp(18f) : left + Screen.dp(18f), cy, iconPaint);
     }
     iconPaint.setAlpha(255);
 
-    final float textX = inline ? (useBubbles ? left + Screen.dp(46f) : TGMessage.getContentLeft()) : left + Screen.dp(34f);
+    final float textX = rtl ? right - Screen.dp(inline ? 46f : 34f) - counterAnimator.getWidth() : inline ? (useBubbles ? left + Screen.dp(46f) : TGMessage.getContentLeft()) : left + Screen.dp(34f);
     drawText(c, textX, cy, alpha);
 
     final float arrowVisibility = arrowVisibilityAnimator.getFloatValue();
     if (arrowVisibility > 0f) {
       int arrowColor = com.fahadali.xgram.appearance.XgramExpressive.withAlpha(contentColor, alpha * arrowVisibility * .7f);
-      int arrowX = right - (inline ? (useBubbles ? Screen.dp(22f) : Screen.dp(18f)) : Screen.dp(12f));
+      int arrowX = rtl ? left + Screen.dp(inline ? 22f : 12f) : right - (inline ? (useBubbles ? Screen.dp(22f) : Screen.dp(18f)) : Screen.dp(12f));
       int arrowY = Math.round(cy);
       float arrowScale = 0.75f;
       c.save();
       c.scale(arrowScale, arrowScale, arrowX, arrowY);
-      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, Gravity.RIGHT);
+      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, rtl ? Gravity.LEFT : Gravity.RIGHT);
       c.restore();
     }
 
-    int avatarsX = right - (inline ? (useBubbles ? Screen.dp(16f) : Screen.dp(38f)) : Screen.dp(6f));
+    int avatarsX = rtl ? left + Screen.dp(inline ? 16f : 6f) : right - (inline ? (useBubbles ? Screen.dp(16f) : Screen.dp(38f)) : Screen.dp(6f));
     int avatarsY = Math.round(cy);
-    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, Gravity.RIGHT, alpha);
+    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, rtl ? Gravity.LEFT : Gravity.RIGHT, alpha);
 
-    float badgeX = avatarsX - avatars.getAnimatedWidth() - Screen.dp(8f) - Screen.dp(BADGE_RADIUS);
+    float badgeX = xgramBadgeX(avatarsX, rtl);
     drawBadge(c, badgeX, cy, alpha);
 
     if (saveCount != -1) {
@@ -473,6 +474,7 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
 
   private void drawInline (@NonNull MessageView view, @NonNull Canvas c, @NonNull DrawableProvider drawableProvider, int left, int top, int right, int bottom) {
     boolean useBubbles = context.useBubbles();
+    final boolean rtl = xgramRtl();
 
     if (rect.left != left || rect.top != top || rect.right != right || rect.bottom != bottom) {
       rect.set(left, top, right, bottom);
@@ -508,7 +510,7 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
     long complexIconColor = accentColor != null ? accentColor.getNameComplexColor() : 0;
     int iconColorId = complexIconColor != 0 ? (Theme.isColorId(complexIconColor) ? Theme.extractColorValue(complexIconColor) : ColorId.NONE) : ColorId.inlineIcon;
     Drawable icon = drawableProvider.getSparseDrawable(R.drawable.baseline_forum_18, iconColorId);
-    float iconX = useBubbles ? left + Screen.dp(16f) : (TGMessage.getContentLeft() - icon.getMinimumWidth()) / 2f;
+    float iconX = rtl ? right - Screen.dp(16f) - icon.getMinimumWidth() : useBubbles ? left + Screen.dp(16f) : (TGMessage.getContentLeft() - icon.getMinimumWidth()) / 2f;
     float iconY = rect.centerY() - icon.getMinimumHeight() / 2f;
     Paint iconPaint;
     if (complexIconColor != 0) {
@@ -518,28 +520,28 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
     }
     Drawables.draw(c, icon, iconX, iconY, iconPaint);
 
-    float textX = useBubbles ? left + Screen.dp(46f) : TGMessage.getContentLeft();
+    float textX = rtl ? right - Screen.dp(46f) - counterAnimator.getWidth() : useBubbles ? left + Screen.dp(46f) : TGMessage.getContentLeft();
     float textY = rect.centerY();
     drawText(c, textX, textY, alpha);
 
     float arrowVisibility = arrowVisibilityAnimator.getFloatValue();
     if (arrowVisibility > 0f) {
       int arrowColor = ColorUtils.alphaColor(alpha * arrowVisibility, Theme.getColor(ColorId.iconLight));
-      int arrowX = right - (useBubbles ? Screen.dp(22f) : Screen.dp(18f));
+      int arrowX = rtl ? left + Screen.dp(22f) : right - (useBubbles ? Screen.dp(22f) : Screen.dp(18f));
       int arrowY = rect.centerY();
 
       float arrowScale = 0.75f;
       c.save();
       c.scale(arrowScale, arrowScale, arrowX, arrowY);
-      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, Gravity.RIGHT);
+      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, rtl ? Gravity.LEFT : Gravity.RIGHT);
       c.restore();
     }
 
-    int avatarsX = right - (useBubbles ? Screen.dp(16f) : Screen.dp(38f));
+    int avatarsX = rtl ? left + Screen.dp(16f) : right - (useBubbles ? Screen.dp(16f) : Screen.dp(38f));
     int avatarsY = rect.centerY();
-    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, Gravity.RIGHT, alpha);
+    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, rtl ? Gravity.LEFT : Gravity.RIGHT, alpha);
 
-    int badgeX = avatarsX - Math.round(avatars.getAnimatedWidth()) - Screen.dp(8f) - Screen.dp(BADGE_RADIUS);
+    int badgeX = xgramBadgeX(avatarsX, rtl);
     int badgeY = rect.centerY();
     drawBadge(c, badgeX, badgeY, alpha);
 
@@ -547,6 +549,7 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
   }
 
   private void drawBubble (@NonNull MessageView view, @NonNull Canvas c, @NonNull DrawableProvider drawableProvider, int left, int top, int right, int bottom) {
+    final boolean rtl = xgramRtl();
     float radius = 0.75f * (bottom - top);
     if (rect.left != left || rect.top != top || rect.right != right || rect.bottom != bottom) {
       rect.set(left, top, right, bottom);
@@ -575,36 +578,46 @@ public final class TGCommentButton implements FactorAnimator.Target, TextColorSe
 
     int iconColorId = getBubbleIconColorId();
     Drawable icon = drawableProvider.getSparseDrawable(R.drawable.baseline_forum_16, iconColorId);
-    float iconX = left + Screen.dp(18f);
+    float iconX = rtl ? right - Screen.dp(18f) : left + Screen.dp(18f);
     float iconY = rect.centerY();
     Drawables.drawCentered(c, icon, iconX, iconY, PorterDuffPaint.get(iconColorId, alpha));
 
-    float textX = left + Screen.dp(34f);
+    float textX = rtl ? right - Screen.dp(34f) - counterAnimator.getWidth() : left + Screen.dp(34f);
     float textY = rect.centerY();
     drawText(c, textX, textY, alpha);
 
     float arrowVisibility = arrowVisibilityAnimator.getFloatValue();
     if (arrowVisibility > 0f) {
       int arrowColor = ColorUtils.alphaColor(alpha * arrowVisibility, getBubbleArrowColor());
-      int arrowX = right - Screen.dp(12f);
+      int arrowX = rtl ? left + Screen.dp(12f) : right - Screen.dp(12f);
       int arrowY = rect.centerY();
 
       float arrowScale = 0.75f;
       c.save();
       c.scale(arrowScale, arrowScale, arrowX, arrowY);
-      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, Gravity.RIGHT);
+      DrawAlgorithms.drawDirection(c, arrowX, arrowY, arrowColor, rtl ? Gravity.LEFT : Gravity.RIGHT);
       c.restore();
     }
 
-    int avatarsX = right - Screen.dp(6f);
+    int avatarsX = rtl ? left + Screen.dp(6f) : right - Screen.dp(6f);
     int avatarsY = rect.centerY();
-    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, Gravity.RIGHT, alpha);
+    avatars.draw(c, view.getAvatarsReceiver(), avatarsX, avatarsY, rtl ? Gravity.LEFT : Gravity.RIGHT, alpha);
 
-    float badgeX = avatarsX - avatars.getAnimatedWidth() - Screen.dp(8f) - Screen.dp(BADGE_RADIUS);
+    float badgeX = xgramBadgeX(avatarsX, rtl);
     float badgeY = rect.centerY();
     drawBadge(c, badgeX, badgeY, alpha);
 
     ViewSupport.restoreClipPath(c, saveCount);
+  }
+
+  /** XGram: right to left a bubble's button starts at the right: icon, text, then the arrow or the photos at the left. */
+  private boolean xgramRtl () {
+    return context.useBubbles() && Lang.rtl();
+  }
+
+  private int xgramBadgeX (int avatarsX, boolean rtl) {
+    final int away = Math.round(avatars.getAnimatedWidth()) + Screen.dp(8f) + Screen.dp(BADGE_RADIUS);
+    return rtl ? avatarsX + away : avatarsX - away;
   }
 
   private void drawText (@NonNull Canvas c, float x, float cy, float alpha) {
