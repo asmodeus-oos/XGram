@@ -65,6 +65,7 @@ object XgramFeatureList {
       "@LATER" -> from.navigateTo(XgramLaterController(context, tdlib))
       "@DRAFTS" -> from.navigateTo(XgramDraftsController(context, tdlib))
       "@SAVED" -> from.navigateTo(XgramSavedTopics.page(context, tdlib))
+      "@DOWNLOADS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.DOWNLOADS))
       "@FEED" -> from.navigateTo(XgramFeedController(context, tdlib))
       "@XDRIVE" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.XDRIVE))
       "@NAME_COLORS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.NAME_COLORS))
@@ -108,6 +109,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_edit_24, R.string.XgramAllLost8, R.string.XgramAllLost8Text, "@DRAFTS"),
       Feature(R.drawable.baseline_bookmark_24, R.string.XgramAllLost9, R.string.XgramAllLost9Text, "@SAVED"),
       Feature(R.drawable.deproko_baseline_pin_24, R.string.XgramSavedPin, R.string.XgramSavedPinText, "@SAVED"),
+      Feature(R.drawable.baseline_file_download_24, R.string.XgramDownloads, R.string.XgramDownloadsText, "@DOWNLOADS"),
       Feature(R.drawable.baseline_file_download_24, R.string.XgramAllLost10, R.string.XgramAllLost10Text)
     )),
     Group("write", R.drawable.baseline_edit_24, R.string.XgramAllWrite, XgramShapes.COOKIE_4, listOf(

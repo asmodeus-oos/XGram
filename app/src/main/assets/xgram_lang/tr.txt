@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	En yüksek: Yüksek gibi; ayrıca açtığınız videolar 
 XgramDownloadBoostMedium	Orta: Düşük gibi; ayrıca video, dosya ve müziklerin otomatik indirmesi sohbet fotoğraflarını ve profil fotoğraflarını bekler. Videolar 30 saniye önden yüklenir.
 XgramDownloadBoostOff	Kapalı: indirmeler Telegram X'teki gibi çalışır.
 XgramDownloadBoostSub	Etkin indirmelere öncelik ver
+XgramDownloads	İndirilenler
+XgramDownloadsClearAsk	Tamamlanan indirmeler listeden kaldırılsın mı? Dosyalar bu telefonda kalır.
+XgramDownloadsDelete	Bu telefondan sil
+XgramDownloadsDeleteAsk	%1$s bu telefondan silinsin mi? Sohbetinden yeniden indirebilirsiniz.
+XgramDownloadsEmpty	Henüz indirme yok
+XgramDownloadsEmptyText	İndirmek için dokunduğunuz dosyalar, videolar ve müzikler burada görünür. Duraklatın, sonra devam edin ve yeniden bulun.
+XgramDownloadsFinished	Tamamlananlar
+XgramDownloadsHeaderInfo	Dosyalar indirilirken ilerlemeleriyle birlikte görünür
+XgramDownloadsPauseAll	Tümünü duraklat
+XgramDownloadsPaused	Duraklatıldı
+XgramDownloadsRemove	Listeden kaldır
+XgramDownloadsResumeAll	Tümüne devam et
+XgramDownloadsStop	Durdur ve kaldır
+XgramDownloadsText	Tüm sohbetlerden indirdiğiniz dosyalar, videolar ve müzikler, ilerlemeleriyle birlikte. Duraklatın, uygulamayı kapattıktan sonra bile devam edin ve yeniden bulun
 XgramDrafts	Taslaklar ve zamanlanmışlar
 XgramDraftsAlbum	%1$d öğelik albüm
 XgramDraftsChangeTime	Saati değiştir

@@ -278,6 +278,7 @@ public class HeaderButton extends View {
       }
       progress.forceColor(ColorUtils.alphaColor(progressFactor, getColor(Theme.progressColor())));
       progress.setUseLargerPaint(Screen.dp(2.5f));
+      progress.setXgramWavy(true); // XGram M3E: the wavy ring with its track
       progress.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
       progress.setUseStupidInvalidate();
       progress.setViewProvider(new SingleViewProvider(this));

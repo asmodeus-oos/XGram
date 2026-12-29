@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maximálne: ako Vysoké a otvorené videá sa počas pozer
 XgramDownloadBoostMedium	Stredné: ako Nízke a automatické sťahovanie videí, súborov a hudby počká na fotky a avatary v chatoch. Videá sa načítavajú 30 sekúnd dopredu.
 XgramDownloadBoostOff	Vypnuté: sťahovanie funguje ako v Telegrame X.
 XgramDownloadBoostSub	Uprednostniť aktívne sťahovanie
+XgramDownloads	Sťahovanie
+XgramDownloadsClearAsk	Odstrániť dokončené sťahovania zo zoznamu? Súbory v tomto telefóne zostanú.
+XgramDownloadsDelete	Vymazať z tohto telefónu
+XgramDownloadsDeleteAsk	Vymazať %1$s z tohto telefónu? Z chatu si ho môžete stiahnuť znova.
+XgramDownloadsEmpty	Zatiaľ nič nesťahujete
+XgramDownloadsEmptyText	Tu sa objavia súbory, videá a hudba, ktoré ťuknutím stiahnete. Môžete ich pozastaviť, pokračovať neskôr a znova ich nájsť.
+XgramDownloadsFinished	Dokončené
+XgramDownloadsHeaderInfo	Zobrazí sa počas sťahovania súborov aj s jeho priebehom
+XgramDownloadsPauseAll	Pozastaviť všetko
+XgramDownloadsPaused	Pozastavené
+XgramDownloadsRemove	Odstrániť zo zoznamu
+XgramDownloadsResumeAll	Pokračovať vo všetkom
+XgramDownloadsStop	Zastaviť a odstrániť
+XgramDownloadsText	Súbory, videá a hudba, ktoré sťahujete, zo všetkých chatov a s ich priebehom. Pozastavte ich, pokračujte neskôr aj po zatvorení aplikácie a znova ich nájdite
 XgramDrafts	Koncepty a naplánované
 XgramDraftsAlbum	Album (%1$d)
 XgramDraftsChangeTime	Zmeniť čas

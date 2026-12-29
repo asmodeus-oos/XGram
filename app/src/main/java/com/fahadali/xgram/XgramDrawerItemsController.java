@@ -33,8 +33,8 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   // Telegram X's order. Settings can't be hidden, only moved; Night mode, Expressive design and Ghost mode sit below the line.
   // XGram: public for the Compose Side menu page (xgram-m3e)
   // XGram: Activity first (com.fahadali.xgram.activity); an order saved before it existed keeps it there (no rank)
-  public static final String[] KEYS = {"activity", "story", "contacts", "hub", "calls", "saved", "bookmarks", "later", "drafts", "feed", "saved_by_chat", "settings", "invite", "proxy", "help"};
-  public static final int[] NAMES = {R.string.XgramActivity, R.string.XgramStoryPostItem, R.string.Contacts, R.string.XgramHub, R.string.Calls, R.string.SavedMessages, R.string.XgramBookmarks, R.string.XgramLater, R.string.XgramDrafts, R.string.XgramFeed, R.string.XgramSavedByChat, R.string.Settings, R.string.InviteFriends, R.string.Proxy, R.string.Help};
+  public static final String[] KEYS = {"activity", "story", "contacts", "hub", "calls", "saved", "bookmarks", "later", "drafts", "feed", "saved_by_chat", "downloads", "settings", "invite", "proxy", "help"};
+  public static final int[] NAMES = {R.string.XgramActivity, R.string.XgramStoryPostItem, R.string.Contacts, R.string.XgramHub, R.string.Calls, R.string.SavedMessages, R.string.XgramBookmarks, R.string.XgramLater, R.string.XgramDrafts, R.string.XgramFeed, R.string.XgramSavedByChat, R.string.XgramDownloads, R.string.Settings, R.string.InviteFriends, R.string.Proxy, R.string.Help};
   public static final String[] TOGGLE_KEYS = {"night", "expressive", "frosted", "ghost", "holiday"};
   public static final int[] TOGGLE_NAMES = {R.string.NightMode, R.string.XgramExpressive, R.string.XgramFrostedBars, R.string.XgramGhostMode, R.string.XgramHoliday};
   public static final String KEY_SETTINGS = "settings";
@@ -94,6 +94,8 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       return "feed"; // XGram Feed
     } else if (id == R.id.btn_xgramSavedByChat) {
       return "saved_by_chat";
+    } else if (id == R.id.btn_xgramDownloads) {
+      return "downloads";
     } else if (id == R.id.btn_settings) {
       return KEY_SETTINGS;
     } else if (id == R.id.btn_invite) {
@@ -131,6 +133,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       case "drafts": return R.drawable.baseline_edit_24;
       case "feed": return R.drawable.baseline_article_24;
       case "saved_by_chat": return R.drawable.baseline_forum_24;
+      case "downloads": return R.drawable.baseline_file_download_24;
       case KEY_SETTINGS: return R.drawable.baseline_settings_24;
       case "invite": return R.drawable.baseline_person_add_24;
       case "proxy": return R.drawable.baseline_security_24;

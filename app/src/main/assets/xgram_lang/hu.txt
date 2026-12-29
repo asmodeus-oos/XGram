@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maximális: mint a Magas, és a megnyitott videók nézés
 XgramDownloadBoostMedium	Közepes: mint az Alacsony, és a videók, fájlok és zenék automatikus letöltése megvárja a csevegés fotóit és a profilképeket. A videók 30 másodperccel előre töltődnek.
 XgramDownloadBoostOff	Kikapcsolva: a letöltések úgy működnek, mint a Telegram X-ben.
 XgramDownloadBoostSub	Az aktív letöltések előnyben
+XgramDownloads	Letöltések
+XgramDownloadsClearAsk	Eltávolítod a befejezett letöltéseket a listáról? A fájlok ezen a telefonon maradnak.
+XgramDownloadsDelete	Törlés erről a telefonról
+XgramDownloadsDeleteAsk	Törlöd erről a telefonról: %1$s? A csevegésből újra letöltheted.
+XgramDownloadsEmpty	Még nincsenek letöltések
+XgramDownloadsEmptyText	Itt jelennek meg a letöltött fájlok, videók és zenék. Szüneteltesd, folytasd később, és találd meg őket újra.
+XgramDownloadsFinished	Befejezett
+XgramDownloadsHeaderInfo	Fájlok letöltésekor jelenik meg, a haladásukkal együtt
+XgramDownloadsPauseAll	Összes szüneteltetése
+XgramDownloadsPaused	Szüneteltetve
+XgramDownloadsRemove	Eltávolítás a listáról
+XgramDownloadsResumeAll	Összes folytatása
+XgramDownloadsStop	Leállítás és eltávolítás
+XgramDownloadsText	A letöltött fájlok, videók és zenék az összes csevegésből, a haladásukkal együtt. Szüneteltesd, folytasd később, akár az alkalmazás bezárása után is, és találd meg őket újra
 XgramDrafts	Piszkozatok és időzítettek
 XgramDraftsAlbum	%1$d elemes album
 XgramDraftsChangeTime	Időpont módosítása

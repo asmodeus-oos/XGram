@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Máxima: como Alta, e os vídeos que você abre são baixa
 XgramDownloadBoostMedium	Média: como Baixa, e os downloads automáticos de vídeos, arquivos e músicas esperam pelas fotos dos chats e pelos avatares. Os vídeos carregam 30 segundos à frente.
 XgramDownloadBoostOff	Desativada: os downloads funcionam como no Telegram X.
 XgramDownloadBoostSub	Prioriza os downloads ativos
+XgramDownloads	Downloads
+XgramDownloadsClearAsk	Remover da lista os downloads concluídos? Os arquivos continuam neste celular.
+XgramDownloadsDelete	Apagar deste celular
+XgramDownloadsDeleteAsk	Apagar %1$s deste celular? Você pode baixar de novo no chat.
+XgramDownloadsEmpty	Nenhum download ainda
+XgramDownloadsEmptyText	Os arquivos, vídeos e músicas que você toca para baixar aparecem aqui. Pause, continue depois e encontre-os de novo.
+XgramDownloadsFinished	Concluídos
+XgramDownloadsHeaderInfo	Aparece enquanto arquivos são baixados, com o progresso
+XgramDownloadsPauseAll	Pausar tudo
+XgramDownloadsPaused	Pausado
+XgramDownloadsRemove	Remover da lista
+XgramDownloadsResumeAll	Retomar tudo
+XgramDownloadsStop	Parar e remover
+XgramDownloadsText	Os arquivos, vídeos e músicas que você baixa, de todos os chats, com o progresso. Pause, continue depois, mesmo após fechar o app, e encontre-os de novo
 XgramDrafts	Rascunhos e agendadas
 XgramDraftsAlbum	Álbum de %1$d
 XgramDraftsChangeTime	Mudar horário

@@ -427,7 +427,7 @@ private const val SWIPE_FAR = .07f
  * while laying out and drawing. Changed on the main thread only.
  */
 @Stable
-private class SwipeState(val host: XgramComposeHost, val scope: CoroutineScope, val hapticView: () -> View?) {
+internal class SwipeState(val host: XgramComposeHost, val scope: CoroutineScope, val hapticView: () -> View?) {
   var key by mutableStateOf<String?>(null)
     private set
   /** 0: held, 1: loose (a little more in the bounce). */
@@ -600,6 +600,40 @@ private class SwipeState(val host: XgramComposeHost, val scope: CoroutineScope, 
     val last = job
     job = null
     last?.cancel()
+  }
+}
+
+/** For a list of its own whose rows are swiped out ([swipeAway]); [onSwipeAway] gets the row's key and takes it out. */
+@Composable
+internal fun rememberSwipeState(host: XgramComposeHost, onSwipeAway: (String) -> Unit): SwipeState {
+  val scope = rememberCoroutineScope()
+  val view by rememberUpdatedState(LocalView.current)
+  val density = LocalDensity.current
+  val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+  val fastSpatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+  val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+  val swipe = remember(host) { SwipeState(host, scope) { view } }
+  SideEffect {
+    swipe.density = density
+    swipe.spatial = spatial
+    swipe.fastSpatial = fastSpatial
+    swipe.effects = effects
+    swipe.onSwipeAway = onSwipeAway
+  }
+  DisposableEffect(swipe) {
+    onDispose { swipe.clear() }
+  }
+  return swipe
+}
+
+/** The row itself, inside [swipeAway]: it goes with the finger, and its neighbours lean along ([index]: its place in the list). */
+@Composable
+internal fun Modifier.swipedRow(rowKey: String, swipe: SwipeState, index: Int): Modifier {
+  val side = if (LocalLayoutDirection.current != LayoutDirection.Rtl) -1f else 1f
+  return graphicsLayer {
+    val isSwiped = swipe.key == rowKey
+    translationX = side * (if (isSwiped) swipe.shift() else swipe.lean(index))
+    alpha = if (isSwiped) swipe.alpha() else 1f
   }
 }
 
@@ -934,13 +968,21 @@ private fun ReorderItem(
  * it. A row that comes back (Undo) opens its place again. The row itself moves in its own layer, further in.
  */
 @Composable
-private fun Modifier.swipeAway(rowKey: String, state: ReorderState): Modifier {
-  val swipe = state.swipe
+private fun Modifier.swipeAway(rowKey: String, state: ReorderState): Modifier =
+  swipeAway(rowKey, state.swipe, isNew = state.incoming.isNotEmpty() && !state.incoming.contains(rowKey), indexOf = { if (state.dragged == null) state.incoming.indexOf(rowKey) else -1 })
+
+/**
+ * [isNew]: it opens its place. [indexOf]: its place in the list, below 0 when it can't be swiped now. [onlyFromList]: what the
+ * row stands for stays, so it isn't shown as deleting.
+ */
+@Composable
+internal fun Modifier.swipeAway(rowKey: String, swipe: SwipeState, isNew: Boolean, onlyFromList: Boolean = false, indexOf: () -> Int): Modifier {
+  val place by rememberUpdatedState(indexOf)
   val toLeft = LocalLayoutDirection.current != LayoutDirection.Rtl
   val scheme = MaterialTheme.colorScheme
-  val icon = tgxIcon(R.drawable.baseline_delete_24)
+  val icon = tgxIcon(if (onlyFromList) R.drawable.baseline_close_24 else R.drawable.baseline_delete_24)
   // A row that wasn't in the group a moment ago; not when the page opens
-  val open = remember(rowKey) { mutableFloatStateOf(if (state.incoming.isEmpty() || state.incoming.contains(rowKey)) 1f else 0f) }
+  val open = remember(rowKey) { mutableFloatStateOf(if (isNew) 0f else 1f) }
   LaunchedEffect(rowKey) {
     if (open.floatValue < 1f) {
       animate(open.floatValue, 1f, animationSpec = swipe.effects) { value, _ -> open.floatValue = value.coerceIn(0f, 1f) }
@@ -959,7 +1001,11 @@ private fun Modifier.swipeAway(rowKey: String, state: ReorderState): Modifier {
     }
     .drawBehind {
       if (swipe.key == rowKey) {
-        drawSwipeAction(swipe, toLeft, icon, scheme.errorContainer, scheme.error, scheme.onErrorContainer, scheme.onError)
+        if (onlyFromList) {
+          drawSwipeAction(swipe, toLeft, icon, scheme.secondaryContainer, scheme.secondary, scheme.onSecondaryContainer, scheme.onSecondary)
+        } else {
+          drawSwipeAction(swipe, toLeft, icon, scheme.errorContainer, scheme.error, scheme.onErrorContainer, scheme.onError)
+        }
       }
     }
     .pointerInput(rowKey, toLeft) {
@@ -969,7 +1015,7 @@ private fun Modifier.swipeAway(rowKey: String, state: ReorderState): Modifier {
         var distance = 0f
         val first = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
           val moved = change.position - down.position
-          if (over * side > 0f && abs(moved.x) > abs(moved.y) && state.dragged == null && swipe.start(rowKey, state.incoming.indexOf(rowKey), size.width.toFloat())) {
+          if (over * side > 0f && abs(moved.x) > abs(moved.y) && swipe.start(rowKey, place(), size.width.toFloat())) {
             change.consume()
             distance = over * side
           }

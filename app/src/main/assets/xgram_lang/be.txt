@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Максімальны: як «Высокі», і адкр
 XgramDownloadBoostMedium	Сярэдні: як «Нізкі», і аўтаматычнае спампоўванне відэа, файлаў і музыкі чакае, пакуль загрузяцца фота ў чатах і аватары. Відэа загружаюцца на 30 секунд наперад.
 XgramDownloadBoostOff	Выключана: спампоўванне працуе, як у Telegram X.
 XgramDownloadBoostSub	Перавага актыўным спампоўванням
+XgramDownloads	Спампоўкі
+XgramDownloadsClearAsk	Прыбраць гатовыя спампоўкі са спіса? Файлы застануцца на гэтым тэлефоне.
+XgramDownloadsDelete	Выдаліць з гэтага тэлефона
+XgramDownloadsDeleteAsk	Выдаліць %1$s з гэтага тэлефона? Яго можна зноў спампаваць з чата.
+XgramDownloadsEmpty	Спамповак пакуль няма
+XgramDownloadsEmptyText	Тут з’яўляюцца файлы, відэа і музыка, якія вы спампоўваеце. Прыпыняйце іх, працягвайце пазней і знаходзьце зноў.
+XgramDownloadsFinished	Гатовыя
+XgramDownloadsHeaderInfo	З’яўляецца, пакуль файлы спампоўваюцца, і паказвае іх ход
+XgramDownloadsPauseAll	Прыпыніць усе
+XgramDownloadsPaused	Прыпынена
+XgramDownloadsRemove	Прыбраць са спіса
+XgramDownloadsResumeAll	Працягнуць усе
+XgramDownloadsStop	Спыніць і прыбраць
+XgramDownloadsText	Файлы, відэа і музыка, якія вы спампоўваеце, з усіх чатаў і з іх ходам. Прыпыняйце, працягвайце пазней, нават пасля закрыцця праграмы, і знаходзьце іх зноў
 XgramDrafts	Чарнавікі і запланаванае
 XgramDraftsAlbum	Альбом, файлаў: %1$d
 XgramDraftsChangeTime	Змяніць час

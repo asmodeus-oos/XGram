@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	أقصى: مثل العالي، ويُنزَّل الفي�
 XgramDownloadBoostMedium	متوسط: مثل المنخفض، وينتظر التنزيل التلقائي للفيديو والملفات والموسيقى صور المحادثات والصور الشخصية. ويُحمَّل الفيديو مسبقًا بمقدار 30 ثانية.
 XgramDownloadBoostOff	معطّل: تعمل التنزيلات كما في Telegram X.
 XgramDownloadBoostSub	أولوية للتنزيلات الجارية
+XgramDownloads	التنزيلات
+XgramDownloadsClearAsk	هل تريد إزالة التنزيلات المكتملة من القائمة؟ ستبقى الملفات على هذا الهاتف.
+XgramDownloadsDelete	حذف من هذا الهاتف
+XgramDownloadsDeleteAsk	هل تريد حذف %1$s من هذا الهاتف؟ يمكنك تنزيله مجددًا من محادثته.
+XgramDownloadsEmpty	لا توجد تنزيلات بعد
+XgramDownloadsEmptyText	تظهر هنا الملفات ومقاطع الفيديو والموسيقى التي تضغط لتنزيلها. أوقفها مؤقتًا، وأكملها لاحقًا، واعثر عليها من جديد.
+XgramDownloadsFinished	المكتملة
+XgramDownloadsHeaderInfo	يظهر أثناء تنزيل الملفات مع مقدار تقدمها
+XgramDownloadsPauseAll	إيقاف الكل مؤقتًا
+XgramDownloadsPaused	متوقف مؤقتًا
+XgramDownloadsRemove	إزالة من القائمة
+XgramDownloadsResumeAll	استئناف الكل
+XgramDownloadsStop	إيقاف وإزالة
+XgramDownloadsText	الملفات ومقاطع الفيديو والموسيقى التي تنزّلها من جميع المحادثات مع مقدار تقدمها. أوقفها مؤقتًا، وأكملها لاحقًا حتى بعد إغلاق التطبيق، واعثر عليها من جديد
 XgramDrafts	المسودات والمجدولة
 XgramDraftsAlbum	ألبوم (%1$d)
 XgramDraftsChangeTime	تغيير الوقت

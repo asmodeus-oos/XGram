@@ -6045,6 +6045,20 @@ XgramDownloadBoostMax	سب سے زیادہ: “زیادہ” کی طرح، او�
 XgramDownloadBoostMedium	درمیانی: “کم” کی طرح، اور ویڈیوز، فائلوں اور میوزک کے خودکار ڈاؤن لوڈ چیٹ کی تصویروں اور پروفائل فوٹوز کا انتظار کرتے ہیں۔ ویڈیوز 30 سیکنڈ آگے تک لوڈ ہوتی ہیں۔
 XgramDownloadBoostOff	آف: ڈاؤن لوڈ ویسے ہی چلتے ہیں جیسے Telegram X میں۔
 XgramDownloadBoostSub	جاری ڈاؤن لوڈ پہلے
+XgramDownloads	ڈاؤن لوڈز
+XgramDownloadsClearAsk	مکمل ڈاؤن لوڈز کو فہرست سے ہٹائیں؟ فائلیں اس فون پر رہیں گی۔
+XgramDownloadsDelete	اس فون سے حذف کریں
+XgramDownloadsDeleteAsk	‏%1$s کو اس فون سے حذف کریں؟ آپ اسے اس کی چیٹ سے دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔
+XgramDownloadsEmpty	ابھی کوئی ڈاؤن لوڈ نہیں
+XgramDownloadsEmptyText	جن فائلوں، ویڈیوز اور موسیقی کو آپ ڈاؤن لوڈ کرنے کے لیے تھپتھپاتے ہیں وہ یہاں آتی ہیں۔ انہیں روکیں، بعد میں جاری رکھیں اور دوبارہ تلاش کریں۔
+XgramDownloadsFinished	مکمل
+XgramDownloadsHeaderInfo	فائلیں ڈاؤن لوڈ ہوتے وقت ان کی پیش رفت کے ساتھ ظاہر ہوتا ہے
+XgramDownloadsPauseAll	سب روکیں
+XgramDownloadsPaused	رکا ہوا
+XgramDownloadsRemove	فہرست سے ہٹائیں
+XgramDownloadsResumeAll	سب جاری رکھیں
+XgramDownloadsStop	روکیں اور ہٹائیں
+XgramDownloadsText	تمام چیٹس سے ڈاؤن لوڈ کی گئی فائلیں، ویڈیوز اور موسیقی، ان کی پیش رفت کے ساتھ۔ انہیں روکیں، ایپ بند کرنے کے بعد بھی بعد میں جاری رکھیں، اور دوبارہ تلاش کریں
 XgramDrafts	ڈرافٹس اور شیڈول
 XgramDraftsAlbum	البم (%1$d)
 XgramDraftsChangeTime	وقت بدلیں

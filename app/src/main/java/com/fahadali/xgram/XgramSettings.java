@@ -116,7 +116,7 @@ public final class XgramSettings {
   public static final String KEY_HIDE_LOCK_BUTTON = "xgram_hide_lock_button";
   /** Prefix of the chat list header buttons the user hid (Chat list → Header buttons), followed by a {@code HEADER_BUTTON_*} name. */
   public static final String KEY_HEADER_BUTTON_HIDDEN = "xgram_header_hide_";
-  public static final String HEADER_BUTTON_GHOST = "ghost", HEADER_BUTTON_SEARCH = "search";
+  public static final String HEADER_BUTTON_GHOST = "ghost", HEADER_BUTTON_SEARCH = "search", HEADER_BUTTON_DOWNLOADS = "downloads";
   /** Message menu: a popup next to the message (Telegram) instead of the sheet. */
   public static final String KEY_MESSAGE_POPUP = "xgram_message_popup";
   /** Appearance › Haptic feedback: every haptic of the app, XGram's and Telegram X's (XgramHaptics). On by default. */

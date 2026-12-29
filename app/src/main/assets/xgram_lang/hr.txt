@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Najviše: kao Visoko, a videozapisi koje otvorite preuzima
 XgramDownloadBoostMedium	Srednje: kao Nisko, a automatska preuzimanja videozapisa, datoteka i glazbe čekaju fotografije iz razgovora i avatare. Videozapisi se učitavaju 30 sekundi unaprijed.
 XgramDownloadBoostOff	Isključeno: preuzimanja rade kao u Telegramu X.
 XgramDownloadBoostSub	Daje prednost aktivnim preuzimanjima
+XgramDownloads	Preuzimanja
+XgramDownloadsClearAsk	Ukloniti dovršena preuzimanja s popisa? Datoteke ostaju na ovom telefonu.
+XgramDownloadsDelete	Izbriši s ovog telefona
+XgramDownloadsDeleteAsk	Izbrisati %1$s s ovog telefona? Možeš ponovno preuzeti iz razgovora.
+XgramDownloadsEmpty	Još nema preuzimanja
+XgramDownloadsEmptyText	Ovdje se pojavljuju datoteke, videozapisi i glazba koje dodirneš za preuzimanje. Pauziraj ih, nastavi kasnije i ponovno ih pronađi.
+XgramDownloadsFinished	Dovršeno
+XgramDownloadsHeaderInfo	Pojavi se dok se datoteke preuzimaju, s njihovim napretkom
+XgramDownloadsPauseAll	Pauziraj sve
+XgramDownloadsPaused	Pauzirano
+XgramDownloadsRemove	Ukloni s popisa
+XgramDownloadsResumeAll	Nastavi sve
+XgramDownloadsStop	Zaustavi i ukloni
+XgramDownloadsText	Datoteke, videozapisi i glazba koje preuzimaš, iz svih razgovora, s njihovim napretkom. Pauziraj ih, nastavi kasnije, čak i nakon zatvaranja aplikacije, i ponovno ih pronađi
 XgramDrafts	Skice i zakazano
 XgramDraftsAlbum	Album, stavke: %1$d
 XgramDraftsChangeTime	Promijeni vrijeme

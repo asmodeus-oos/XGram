@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Max: som Hög, och videor du öppnar laddas ned helt medan
 XgramDownloadBoostMedium	Medel: som Låg, och automatiska nedladdningar av videor, filer och musik väntar på foton i chatten och profilbilder. Videor laddas 30 sekunder i förväg.
 XgramDownloadBoostOff	Av: nedladdningar fungerar som i Telegram X.
 XgramDownloadBoostSub	Prioritera aktiva nedladdningar
+XgramDownloads	Nedladdningar
+XgramDownloadsClearAsk	Ta bort klara nedladdningar från listan? Filerna blir kvar på den här telefonen.
+XgramDownloadsDelete	Radera från den här telefonen
+XgramDownloadsDeleteAsk	Radera %1$s från den här telefonen? Du kan ladda ner den igen från chatten.
+XgramDownloadsEmpty	Inga nedladdningar än
+XgramDownloadsEmptyText	Filer, videor och musik som du trycker på för att ladda ner visas här. Pausa dem, fortsätt senare och hitta dem igen.
+XgramDownloadsFinished	Klara
+XgramDownloadsHeaderInfo	Visas medan filer laddas ner, med deras förlopp
+XgramDownloadsPauseAll	Pausa alla
+XgramDownloadsPaused	Pausad
+XgramDownloadsRemove	Ta bort från listan
+XgramDownloadsResumeAll	Fortsätt alla
+XgramDownloadsStop	Stoppa och ta bort
+XgramDownloadsText	Filer, videor och musik som du laddar ner, från alla chattar, med deras förlopp. Pausa dem, fortsätt senare, även efter att appen stängts, och hitta dem igen
 XgramDrafts	Utkast och schemalagda
 XgramDraftsAlbum	Album med %1$d
 XgramDraftsChangeTime	Ändra tiden

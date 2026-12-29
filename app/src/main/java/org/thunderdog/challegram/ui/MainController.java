@@ -260,6 +260,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
     });
     com.fahadali.xgram.activity.XgramActivityBadge.instance().addListener(xgramActivityBadgeListener); // XGram: the bell's dot
+    com.fahadali.xgram.files.XgramDownloads.addListener(xgramDownloadsListener); // XGram: the button while files download
     com.fahadali.xgram.chats.XgramFolderIcons.addListener(xgramFolderIconListener); // XGram: folder icons known later
     if (BuildConfig.DEBUG) {
       Test.execute();
@@ -1649,6 +1650,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       if (xgramActivityButton != null && xgramActivityButton.getVisibility() == View.VISIBLE) {
         menuWidth += Screen.dp(49f); // XGram: Activity's bell
       }
+      if (xgramDownloadsButton != null && xgramDownloadsButton.getVisibility() == View.VISIBLE) {
+        menuWidth += Screen.dp(49f); // XGram: Downloads
+      }
       if (xgramHidesDrawer()) {
         menuWidth += Screen.dp(49f); // XGram M3E: the ⋮ that has the side menu's items
       }
@@ -2140,6 +2144,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     com.fahadali.xgram.appearance.XgramMotion.removeLiftListener(xgramFabLift); // XGram: extended FAB
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramSettingsListener); // XGram
     com.fahadali.xgram.activity.XgramActivityBadge.instance().removeListener(xgramActivityBadgeListener); // XGram
+    com.fahadali.xgram.files.XgramDownloads.removeListener(xgramDownloadsListener); // XGram
     com.fahadali.xgram.chats.XgramFolderIcons.removeListener(xgramFolderIconListener); // XGram
     xgramConnDestroy(); // XGram
     if (xgramNavBar != null) {
@@ -3440,6 +3445,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       // XGram: ghost mode indicator, tap for its settings.
       xgramGhostButton = header.addButton(menu, R.id.menu_btn_xgramGhost, R.drawable.baseline_ghost_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramUpdateGhostButton();
+      // XGram: Downloads, while something is on its way, with how far it is around the arrow
+      xgramDownloadsButton = header.addButton(menu, R.id.menu_btn_xgramDownloads, R.drawable.baseline_file_download_24, getHeaderIconColorId(), this, Screen.dp(49f));
+      xgramDownloadsButton.setContentDescription(Lang.getString(R.string.XgramDownloads));
+      xgramUpdateDownloadsButton(false);
       // XGram: Activity (every mention, reply and reaction), with a dot while it has new items
       xgramActivityButton = header.addButton(menu, R.id.menu_btn_xgramActivity, R.drawable.baseline_notifications_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramUpdateActivityButton();
@@ -3466,6 +3475,53 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   private HeaderButton xgramGhostButton;
+  /** XGram: Downloads (the one made last; a menu the header kept has its own). */
+  @Nullable private HeaderButton xgramDownloadsButton;
+  private boolean xgramDownloadsShown;
+
+  private final com.fahadali.xgram.files.XgramDownloads.Listener xgramDownloadsListener = changed -> {
+    if (changed == tdlib) {
+      xgramUpdateDownloadsButton(true);
+    }
+  };
+
+  /** XGram: comes when a file you tapped is on its way, with its progress, and goes when all are here. */
+  private void xgramUpdateDownloadsButton (boolean moveTabs) {
+    if (isDestroyed()) {
+      return;
+    }
+    final float progress = com.fahadali.xgram.files.XgramDownloads.progress(tdlib);
+    final boolean shown = progress >= 0f && !com.fahadali.xgram.XgramSettings.instance().headerButtonHidden(com.fahadali.xgram.XgramSettings.HEADER_BUTTON_DOWNLOADS);
+    xgramApplyDownloadsButton(xgramDownloadsButton, shown, progress);
+    if (headerView != null) {
+      for (int i = 0; i < headerView.getChildCount(); i++) {
+        View child = headerView.getChildAt(i);
+        if (child instanceof ViewGroup && (child.getId() == R.id.menu_main || child.getId() == R.id.menu_xgramMainNoDrawer)) {
+          View button = child.findViewById(R.id.menu_btn_xgramDownloads);
+          if (button instanceof HeaderButton && button != xgramDownloadsButton) {
+            xgramApplyDownloadsButton((HeaderButton) button, shown, progress);
+          }
+        }
+      }
+    }
+    if (moveTabs && xgramDownloadsShown != shown) {
+      checkHeaderMargins(); // the folder tabs make room for it, or take it back
+    }
+    xgramDownloadsShown = shown;
+  }
+
+  private static void xgramApplyDownloadsButton (@Nullable HeaderButton button, boolean shown, float progress) {
+    if (button == null) {
+      return;
+    }
+    button.setVisibility(shown ? View.VISIBLE : View.GONE);
+    // Out of sight the ring goes back to nothing, so the next download doesn't begin where the last one ended
+    button.setShowProgress(shown, shown ? progress : 0f);
+    if (shown) {
+      button.setCurrentProgress(progress);
+    }
+  }
+
   /** XGram: Activity's bell (the one made last; a menu the header kept has its own). */
   @Nullable private HeaderButton xgramActivityButton;
   /** XGram: Search (the one made last; a menu the header kept has its own). */
@@ -3510,6 +3566,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       return;
     }
     xgramSetMenuButtonVisible(R.id.menu_btn_search, xgramSearchButton, xgramSearchShown());
+    xgramUpdateDownloadsButton(false);
     xgramUpdateGhostButton(); // then checkHeaderMargins
   }
 
@@ -3774,6 +3831,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib)); // XGram: the Ghost mode page
       return;
     }
+    if (id == R.id.menu_btn_xgramDownloads) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
+      return;
+    }
     if (id == R.id.menu_btn_xgramActivity) {
       com.fahadali.xgram.activity.XgramActivity.open(this); // XGram: Activity (the chat list pane with two panes)
       return;
@@ -3903,6 +3964,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           }
           id = R.id.btn_xgramFeed; // XGram Feed
           title = R.string.XgramFeed;
+          break;
+        case "downloads":
+          id = R.id.btn_xgramDownloads;
+          title = R.string.XgramDownloads;
           break;
         case "saved_by_chat":
           id = R.id.btn_xgramSavedByChat;
@@ -4134,6 +4199,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       navigateTo(new com.fahadali.xgram.chats.XgramDraftsController(context, tdlib)); // XGram
     } else if (id == R.id.btn_xgramFeed) {
       navigateTo(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
+    } else if (id == R.id.btn_xgramDownloads) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
     } else if (id == R.id.btn_xgramSavedByChat) {
       navigateTo(com.fahadali.xgram.chats.XgramSavedTopics.page(context, tdlib));
     } else if (id == R.id.btn_settings) {

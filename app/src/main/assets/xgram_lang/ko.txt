@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	최대: ‘높음’에 더해, 연 동영상을 보는 �
 XgramDownloadBoostMedium	보통: ‘낮음’에 더해, 동영상, 파일, 음악의 자동 다운로드가 대화방 사진과 프로필 사진 뒤로 밀립니다. 동영상은 30초 앞까지 미리 불러옵니다.
 XgramDownloadBoostOff	끔: Telegram X와 같은 방식으로 다운로드합니다.
 XgramDownloadBoostSub	진행 중인 다운로드 우선
+XgramDownloads	다운로드
+XgramDownloadsClearAsk	완료된 다운로드를 목록에서 제거할까요? 파일은 이 휴대전화에 남아 있습니다.
+XgramDownloadsDelete	이 휴대전화에서 삭제
+XgramDownloadsDeleteAsk	이 휴대전화에서 %1$s을(를) 삭제할까요? 대화방에서 다시 받을 수 있습니다.
+XgramDownloadsEmpty	아직 다운로드가 없습니다
+XgramDownloadsEmptyText	탭하여 받은 파일, 동영상, 음악이 여기에 표시됩니다. 일시중지했다가 나중에 이어서 받고, 다시 찾아보세요.
+XgramDownloadsFinished	완료됨
+XgramDownloadsHeaderInfo	파일을 받는 동안 진행 상황과 함께 표시됩니다
+XgramDownloadsPauseAll	모두 일시중지
+XgramDownloadsPaused	일시중지됨
+XgramDownloadsRemove	목록에서 제거
+XgramDownloadsResumeAll	모두 계속
+XgramDownloadsStop	중지하고 제거
+XgramDownloadsText	모든 대화방에서 받는 파일, 동영상, 음악을 진행 상황과 함께 볼 수 있습니다. 일시중지하고, 앱을 닫은 뒤에도 나중에 이어서 받고, 다시 찾아보세요
 XgramDrafts	초안 및 예약
 XgramDraftsAlbum	앨범(%1$d개)
 XgramDraftsChangeTime	시간 변경

@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	最高：与“高”相同，并且打开的视频会在�
 XgramDownloadBoostMedium	中：与“低”相同，并且视频、文件和音乐的自动下载会排在聊天照片和头像之后。视频预先加载 30 秒。
 XgramDownloadBoostOff	关闭：下载方式与 Telegram X 相同。
 XgramDownloadBoostSub	优先处理正在进行的下载
+XgramDownloads	下载
+XgramDownloadsClearAsk	要从列表中清除已完成的下载吗？文件会保留在此手机上。
+XgramDownloadsDelete	从此手机删除
+XgramDownloadsDeleteAsk	要从此手机删除 %1$s 吗？您可以在聊天中重新下载。
+XgramDownloadsEmpty	还没有下载
+XgramDownloadsEmptyText	您点按下载的文件、视频和音乐会显示在这里。可以暂停、稍后继续，并随时找回。
+XgramDownloadsFinished	已完成
+XgramDownloadsHeaderInfo	下载文件时显示，并附带进度
+XgramDownloadsPauseAll	全部暂停
+XgramDownloadsPaused	已暂停
+XgramDownloadsRemove	从列表中移除
+XgramDownloadsResumeAll	全部继续
+XgramDownloadsStop	停止并移除
+XgramDownloadsText	您从所有聊天下载的文件、视频和音乐及其进度。可以暂停，关闭应用后也能稍后继续，并随时找回
 XgramDrafts	草稿和定时消息
 XgramDraftsAlbum	相册，%1$d 项
 XgramDraftsChangeTime	更改时间

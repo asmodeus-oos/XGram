@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maks: som Høy, og videoer du åpner, lastes ned i sin hel
 XgramDownloadBoostMedium	Middels: som Lav, og automatisk nedlasting av videoer, filer og musikk venter på bilder i chatten og profilbilder. Videoer lastes 30 sekunder på forhånd.
 XgramDownloadBoostOff	Av: nedlasting virker som i Telegram X.
 XgramDownloadBoostSub	Prioriter aktive nedlastinger
+XgramDownloads	Nedlastinger
+XgramDownloadsClearAsk	Fjerne ferdige nedlastinger fra listen? Filene blir værende på denne telefonen.
+XgramDownloadsDelete	Slett fra denne telefonen
+XgramDownloadsDeleteAsk	Slette %1$s fra denne telefonen? Du kan laste den ned igjen fra chatten.
+XgramDownloadsEmpty	Ingen nedlastinger ennå
+XgramDownloadsEmptyText	Filer, videoer og musikk du trykker på for å laste ned, dukker opp her. Sett dem på pause, fortsett senere og finn dem igjen.
+XgramDownloadsFinished	Ferdige
+XgramDownloadsHeaderInfo	Vises mens filer lastes ned, med fremdriften
+XgramDownloadsPauseAll	Sett alle på pause
+XgramDownloadsPaused	Satt på pause
+XgramDownloadsRemove	Fjern fra listen
+XgramDownloadsResumeAll	Fortsett alle
+XgramDownloadsStop	Stopp og fjern
+XgramDownloadsText	Filer, videoer og musikk du laster ned, fra alle chatter, med fremdriften. Sett dem på pause, fortsett senere, også etter at appen er lukket, og finn dem igjen
 XgramDrafts	Utkast og planlagte
 XgramDraftsAlbum	Album med %1$d
 XgramDraftsChangeTime	Endre tidspunkt

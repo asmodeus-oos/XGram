@@ -28,6 +28,7 @@ import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.files.XgramDownloads
 import com.fahadali.xgram.files.XgramPdf
 import com.fahadali.xgram.layout.XgramDragDrop
 import org.drinkless.tdlib.TdApi
@@ -75,7 +76,7 @@ object XDriveActions {
         }
       }
       is TdApi.MessageDocument -> if (TD.isSupportedMusic(content.document)) playSong(tdlib, message, list) else openDocument(host, message, content.document, list)
-      else -> showInChat(c, message.id)
+      else -> showInChat(c, message)
     }
   }
 
@@ -84,10 +85,13 @@ object XDriveActions {
     host.open(XgramComposeController.about(host.activity, host.tdlib, XgramPage.XDRIVE_NOTE, messageId.toString()))
   }
 
+  /** Ids are a chat's own: in Downloads, two messages of different channels can have the same one. */
+  private fun isSame(a: TdApi.Message, b: TdApi.Message): Boolean = a.id == b.id && a.chatId == b.chatId
+
   /** Plays a song in XGram's player, or pauses it when it is the one playing; the player goes on with the list's others. */
   private fun playSong(tdlib: Tdlib, message: TdApi.Message, list: List<TdApi.Message>) {
     val song = asSong(message) ?: return
-    val songs = list.mapNotNull { if (it.id == message.id) song else asSong(it) }
+    val songs = list.mapNotNull { if (isSame(it, message)) song else asSong(it) }
     tdlib.context().player().playPauseMessage(tdlib, song, TrackList(songs))
   }
 
@@ -112,8 +116,9 @@ object XDriveActions {
   /** The music (or voice messages) of a list, played one after another; nothing else of Saved Messages gets in between. */
   private class TrackList(private val list: List<TdApi.Message>) : TGPlayerController.PlayListBuilder {
     override fun buildPlayList(fromMessage: TdApi.Message): TGPlayerController.PlayList {
-      val tracks = list.sortedBy { it.id } // the player wants older ones first
-      val at = tracks.indexOfFirst { it.id == fromMessage.id }
+      // The player wants older ones first; from several chats (Downloads), the list's own order, which has the newest first
+      val tracks = if (list.all { it.chatId == list[0].chatId }) list.sortedBy { it.id } else list.asReversed()
+      val at = tracks.indexOfFirst { isSame(it, fromMessage) }
       return if (at >= 0) TGPlayerController.PlayList(tracks, at).setReachedEnds(true, true) else TGPlayerController.PlayList(listOf(fromMessage), 0).setReachedEnds(true, true)
     }
 
@@ -132,17 +137,17 @@ object XDriveActions {
   private const val VIEWER_SIDE = 100
 
   private fun openViewer(c: ViewController<*>, message: TdApi.Message, list: List<TdApi.Message>) {
-    val all = list.filter { it.id == message.id || isViewable(it) }
-    val at = all.indexOfFirst { it.id == message.id }
+    val all = list.filter { isSame(it, message) || isViewable(it) }
+    val at = all.indexOfFirst { isSame(it, message) }
     val near = if (at < 0) listOf(message) else all.subList((at - VIEWER_SIDE).coerceAtLeast(0), (at + VIEWER_SIDE + 1).coerceAtMost(all.size))
     val items = ArrayList<MediaItem>(near.size)
     var index = -1
     for (other in near) {
       val item = MediaItem.valueOf(c.context(), c.tdlib(), other) ?: continue
-      if (other.id == message.id) index = items.size
+      if (isSame(other, message)) index = items.size
       items.add(item)
     }
-    if (index >= 0) MediaViewController.xgramOpenList(c, items, index) else showInChat(c, message.id)
+    if (index >= 0) MediaViewController.xgramOpenList(c, items, index) else showInChat(c, message)
   }
 
   /** The file last tapped: only that one opens by itself once it is here. */
@@ -161,6 +166,7 @@ object XDriveActions {
       return
     }
     wanted = file.id
+    XgramDownloads.started(host.tdlib, file, message.chatId, message.id, 32)
     transfers.download(file) { loaded ->
       // Not over another page, or after something else was opened
       if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) openLoaded(c, message, document, loaded)
@@ -173,6 +179,7 @@ object XDriveActions {
     val document = (message.content as? TdApi.MessageDocument)?.document ?: return
     val file = document.document
     wanted = file.id
+    XgramDownloads.started(host.tdlib, file, message.chatId, message.id, 32)
     XDriveTransfers.of(host.tdlib).download(file) { loaded ->
       if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) {
         val copy = File(loaded.local.path)
@@ -371,6 +378,19 @@ object XDriveActions {
       params.highlightMessage(tgx.td.MessageId(chatId, messageId)).ensureHighlightAvailable()
     }
     tdlib.ui().openChat(c, chatId, params)
+  }
+
+  /** The message in the chat it is in: the list may be Downloads, with messages from anywhere. */
+  fun showInChat(c: ViewController<*>, message: TdApi.Message) {
+    val tdlib = c.tdlib()
+    val topic = message.topicId
+    if (message.chatId == tdlib.selfChatId()) {
+      showInChat(c, message.id)
+    } else if (topic is TdApi.MessageTopicForum) {
+      com.fahadali.xgram.topics.XgramForums.openTopicLink(c, message.chatId, topic, message, null)
+    } else {
+      tdlib.ui().openChat(c, message.chatId, TdlibUi.ChatOpenParameters().keepStack().highlightMessage(tgx.td.MessageId(message.chatId, message.id)).ensureHighlightAvailable())
+    }
   }
 
   fun share(c: ViewController<*>, messages: List<TdApi.Message>) {

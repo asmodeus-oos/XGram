@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	מרבית: כמו "גבוהה", וסרטונים שפות
 XgramDownloadBoostMedium	בינונית: כמו "נמוכה", והורדות אוטומטיות של סרטונים, קבצים ומוזיקה מחכות לתמונות בצ'אט ולתמונות פרופיל. סרטונים נטענים 30 שניות קדימה.
 XgramDownloadBoostOff	כבויה: ההורדות פועלות כמו ב-Telegram X.
 XgramDownloadBoostSub	קדימות להורדות פעילות
+XgramDownloads	הורדות
+XgramDownloadsClearAsk	להסיר מהרשימה את ההורדות שהושלמו? הקבצים יישארו בטלפון הזה.
+XgramDownloadsDelete	מחיקה מהטלפון הזה
+XgramDownloadsDeleteAsk	למחוק את %1$s מהטלפון הזה? אפשר להוריד שוב מהצ׳אט.
+XgramDownloadsEmpty	אין עדיין הורדות
+XgramDownloadsEmptyText	כאן מופיעים קבצים, סרטונים ומוזיקה שהקשת עליהם כדי להוריד. אפשר להשהות, להמשיך אחר כך ולמצוא אותם שוב.
+XgramDownloadsFinished	הושלמו
+XgramDownloadsHeaderInfo	מופיע בזמן שקבצים יורדים, עם ההתקדמות שלהם
+XgramDownloadsPauseAll	השהיית הכול
+XgramDownloadsPaused	מושהה
+XgramDownloadsRemove	הסרה מהרשימה
+XgramDownloadsResumeAll	המשך הכול
+XgramDownloadsStop	עצירה והסרה
+XgramDownloadsText	קבצים, סרטונים ומוזיקה שהורדת מכל הצ׳אטים, עם ההתקדמות שלהם. אפשר להשהות, להמשיך אחר כך, גם אחרי סגירת האפליקציה, ולמצוא אותם שוב
 XgramDrafts	טיוטות ומתוזמנות
 XgramDraftsAlbum	אלבום של %1$d
 XgramDraftsChangeTime	שינוי הזמן

@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Tối đa: như Cao, và video bạn mở được tải x
 XgramDownloadBoostMedium	Trung bình: như Thấp, và việc tự động tải video, tệp, nhạc sẽ chờ ảnh trong chat và ảnh đại diện. Video tải trước 30 giây.
 XgramDownloadBoostOff	Tắt: tải xuống như trong Telegram X.
 XgramDownloadBoostSub	Ưu tiên các tệp đang tải xuống
+XgramDownloads	Tải xuống
+XgramDownloadsClearAsk	Gỡ các tệp đã tải xong khỏi danh sách? Các tệp vẫn ở trên điện thoại này.
+XgramDownloadsDelete	Xóa khỏi điện thoại này
+XgramDownloadsDeleteAsk	Xóa %1$s khỏi điện thoại này? Bạn có thể tải lại từ cuộc trò chuyện.
+XgramDownloadsEmpty	Chưa có tệp tải xuống
+XgramDownloadsEmptyText	Tệp, video và nhạc bạn chạm để tải sẽ hiện ở đây. Tạm dừng, tải tiếp sau và tìm lại chúng.
+XgramDownloadsFinished	Đã xong
+XgramDownloadsHeaderInfo	Hiện khi đang tải tệp, kèm tiến trình
+XgramDownloadsPauseAll	Tạm dừng tất cả
+XgramDownloadsPaused	Đã tạm dừng
+XgramDownloadsRemove	Gỡ khỏi danh sách
+XgramDownloadsResumeAll	Tiếp tục tất cả
+XgramDownloadsStop	Dừng và gỡ bỏ
+XgramDownloadsText	Tệp, video và nhạc bạn tải, từ tất cả cuộc trò chuyện, kèm tiến trình. Tạm dừng, tải tiếp sau, kể cả khi đã đóng ứng dụng, và tìm lại chúng
 XgramDrafts	Bản nháp và tin đã lên lịch
 XgramDraftsAlbum	Album %1$d mục
 XgramDraftsChangeTime	Đổi thời gian

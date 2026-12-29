@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maksimuma: same kiel Alta, kaj videoj, kiujn vi malfermas,
 XgramDownloadBoostMedium	Meza: same kiel Malalta, kaj aŭtomataj elŝutoj de videoj, dosieroj kaj muziko atendas la fotojn kaj profilbildojn de babilejoj. Videoj ŝargiĝas 30 sekundojn antaŭe.
 XgramDownloadBoostOff	Malŝaltita: elŝutoj funkcias kiel en Telegram X.
 XgramDownloadBoostSub	Doni prioritaton al aktivaj elŝutoj
+XgramDownloads	Elŝutoj
+XgramDownloadsClearAsk	Ĉu forigi la finitajn elŝutojn el la listo? La dosieroj restos en ĉi tiu telefono.
+XgramDownloadsDelete	Forigi de ĉi tiu telefono
+XgramDownloadsDeleteAsk	Ĉu forigi %1$s de ĉi tiu telefono? Vi povas denove elŝuti ĝin el ĝia babilejo.
+XgramDownloadsEmpty	Ankoraŭ neniuj elŝutoj
+XgramDownloadsEmptyText	Ĉi tie aperas dosieroj, videoj kaj muziko, kiujn vi tuŝas por elŝuti. Paŭzigu ilin, daŭrigu poste kaj retrovu ilin.
+XgramDownloadsFinished	Finitaj
+XgramDownloadsHeaderInfo	Aperas dum dosieroj elŝutiĝas, kun ilia progreso
+XgramDownloadsPauseAll	Paŭzigi ĉiujn
+XgramDownloadsPaused	Paŭzigita
+XgramDownloadsRemove	Forigi el la listo
+XgramDownloadsResumeAll	Daŭrigi ĉiujn
+XgramDownloadsStop	Haltigi kaj forigi
+XgramDownloadsText	Dosieroj, videoj kaj muziko, kiujn vi elŝutas, el ĉiuj babilejoj, kun ilia progreso. Paŭzigu ilin, daŭrigu poste, eĉ post fermo de la aplikaĵo, kaj retrovu ilin
 XgramDrafts	Malnetoj kaj planitaj
 XgramDraftsAlbum	Albumo de %1$d
 XgramDraftsChangeTime	Ŝanĝi tempon

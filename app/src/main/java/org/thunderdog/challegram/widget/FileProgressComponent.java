@@ -837,6 +837,9 @@ public class FileProgressComponent implements TdlibFilesManager.FileListener, Fa
       case TdlibFilesManager.STATE_PAUSED: {
         if (file != null) {
           tdlib.files().downloadFile(file, com.fahadali.xgram.XgramDownloadBoost.tappedPriority(), null); // XGram: download boost
+          if (!isSendingMessage && com.fahadali.xgram.files.XgramDownloads.isListed(fileType)) {
+            com.fahadali.xgram.files.XgramDownloads.started(tdlib, file, chatId, messageId, com.fahadali.xgram.XgramDownloadBoost.tappedPriority()); // XGram: Downloads
+          }
           return true;
         }
         break;

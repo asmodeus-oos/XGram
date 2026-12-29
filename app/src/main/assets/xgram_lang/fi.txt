@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Suurin: kuten Korkea, ja avaamasi videot latautuvat kokona
 XgramDownloadBoostMedium	Keskitaso: kuten Matala, ja videoiden, tiedostojen ja musiikin automaattiset lataukset odottavat keskustelujen kuvia ja profiilikuvia. Videot latautuvat 30 sekuntia eteenpäin.
 XgramDownloadBoostOff	Pois: lataukset toimivat kuten Telegram X -sovelluksessa.
 XgramDownloadBoostSub	Priorisoi käynnissä olevat lataukset
+XgramDownloads	Lataukset
+XgramDownloadsClearAsk	Poistetaanko valmiit lataukset luettelosta? Tiedostot jäävät tähän puhelimeen.
+XgramDownloadsDelete	Poista tästä puhelimesta
+XgramDownloadsDeleteAsk	Poistetaanko %1$s tästä puhelimesta? Voit ladata sen uudelleen keskustelusta.
+XgramDownloadsEmpty	Ei vielä latauksia
+XgramDownloadsEmptyText	Tänne tulevat tiedostot, videot ja musiikki, jotka napautat ladattaviksi. Keskeytä ne, jatka myöhemmin ja löydä ne uudelleen.
+XgramDownloadsFinished	Valmiit
+XgramDownloadsHeaderInfo	Näkyy, kun tiedostoja ladataan, ja kertoo edistymisen
+XgramDownloadsPauseAll	Keskeytä kaikki
+XgramDownloadsPaused	Keskeytetty
+XgramDownloadsRemove	Poista luettelosta
+XgramDownloadsResumeAll	Jatka kaikkia
+XgramDownloadsStop	Lopeta ja poista
+XgramDownloadsText	Lataamasi tiedostot, videot ja musiikki kaikista keskusteluista ja niiden edistyminen. Keskeytä, jatka myöhemmin, vaikka sulkisit sovelluksen, ja löydä ne uudelleen
 XgramDrafts	Luonnokset ja ajastetut
 XgramDraftsAlbum	Albumi (%1$d)
 XgramDraftsChangeTime	Muuta aikaa

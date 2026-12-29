@@ -179,6 +179,7 @@ class XDriveTransfers private constructor(private val tdlib: Tdlib) : MessageLis
     val download = downloads[fileId] ?: return
     download.cancelled = true
     tdlib.send(TdApi.CancelDownloadFile(fileId, false), Tdlib.ResultHandler<TdApi.Ok> { _, _ -> })
+    com.fahadali.xgram.files.XgramDownloads.stopped(tdlib, fileId)
   }
 
   // Updates (TDLib thread)

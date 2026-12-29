@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Максимальная: как «Высокая», а о
 XgramDownloadBoostMedium	Средняя: как «Низкая», а автозагрузка видео, файлов и музыки ждёт фото из чатов и аватары. Видео подгружается на 30 секунд вперёд.
 XgramDownloadBoostOff	Выключено: загрузка работает как в Telegram X.
 XgramDownloadBoostSub	Сначала то, что вы загружаете сами
+XgramDownloads	Загрузки
+XgramDownloadsClearAsk	Убрать завершённые загрузки из списка? Файлы останутся на этом телефоне.
+XgramDownloadsDelete	Удалить с этого телефона
+XgramDownloadsDeleteAsk	Удалить %1$s с этого телефона? Файл можно снова скачать из чата.
+XgramDownloadsEmpty	Загрузок пока нет
+XgramDownloadsEmptyText	Здесь появляются файлы, видео и музыка, которые вы скачиваете. Ставьте их на паузу, продолжайте позже и находите снова.
+XgramDownloadsFinished	Завершённые
+XgramDownloadsHeaderInfo	Появляется, пока файлы скачиваются, и показывает их ход
+XgramDownloadsPauseAll	Приостановить все
+XgramDownloadsPaused	На паузе
+XgramDownloadsRemove	Убрать из списка
+XgramDownloadsResumeAll	Продолжить все
+XgramDownloadsStop	Остановить и убрать
+XgramDownloadsText	Файлы, видео и музыка, которые вы скачиваете, из всех чатов и с их ходом. Ставьте на паузу, продолжайте позже, даже после закрытия приложения, и находите их снова
 XgramDrafts	Черновики и отложенные
 XgramDraftsAlbum	Альбом: %1$d
 XgramDraftsChangeTime	Изменить время

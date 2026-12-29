@@ -9892,6 +9892,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateFileDownloads (TdApi.UpdateFileDownloads update) {
+    com.fahadali.xgram.files.XgramDownloads.onUpdate(this, update); // XGram: the button over the chat list
     listeners.updateFileDownloads(update);
   }
 

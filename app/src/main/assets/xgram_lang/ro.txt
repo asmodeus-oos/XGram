@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maximă: ca la Ridicată, iar videoclipurile deschise se d
 XgramDownloadBoostMedium	Medie: ca la Redusă, iar descărcările automate de videoclipuri, fișiere și muzică așteaptă după fotografiile din conversații și avatare. Videoclipurile se încarcă cu 30 de secunde în avans.
 XgramDownloadBoostOff	Dezactivat: descărcările funcționează ca în Telegram X.
 XgramDownloadBoostSub	Dă prioritate descărcărilor active
+XgramDownloads	Descărcări
+XgramDownloadsClearAsk	Elimini din listă descărcările finalizate? Fișierele rămân pe acest telefon.
+XgramDownloadsDelete	Șterge de pe acest telefon
+XgramDownloadsDeleteAsk	Ștergi %1$s de pe acest telefon? Poți descărca din nou din conversație.
+XgramDownloadsEmpty	Nicio descărcare încă
+XgramDownloadsEmptyText	Fișierele, videoclipurile și muzica pe care le atingi pentru descărcare apar aici. Pune-le în pauză, continuă mai târziu și găsește-le din nou.
+XgramDownloadsFinished	Finalizate
+XgramDownloadsHeaderInfo	Apare cât timp se descarcă fișiere, cu progresul lor
+XgramDownloadsPauseAll	Pune tot în pauză
+XgramDownloadsPaused	În pauză
+XgramDownloadsRemove	Elimină din listă
+XgramDownloadsResumeAll	Reia tot
+XgramDownloadsStop	Oprește și elimină
+XgramDownloadsText	Fișierele, videoclipurile și muzica pe care le descarci, din toate conversațiile, cu progresul lor. Pune-le în pauză, continuă mai târziu, chiar și după închiderea aplicației, și găsește-le din nou
 XgramDrafts	Ciorne și programate
 XgramDraftsAlbum	Album cu %1$d {1|element|elemente|de elemente}
 XgramDraftsChangeTime	Schimbă ora

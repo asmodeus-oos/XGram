@@ -899,6 +899,9 @@ public class TdlibFilesManager implements GlobalConnectionListener {
           xgramRequested.delete(fileId); // XGram: no longer wanted, chat export may delete it again
         }
         cancelDownloadOrUploadFileInternal(fileId, pendingOperation, weak);
+        if (byUserRequest && !weak && pendingOperation == OPERATION_DOWNLOAD) {
+          com.fahadali.xgram.files.XgramDownloads.stopped(tdlib, fileId); // XGram: Downloads would go on loading it
+        }
         tdlib.context().player().stopPlaybackIfPlaying(fileId);
         return true;
       }
@@ -920,6 +923,7 @@ public class TdlibFilesManager implements GlobalConnectionListener {
         if (pendingOperation == OPERATION_DOWNLOAD) {
           int fileId = pendingOperations.keyAt(i);
           cancelDownloadOrUploadFileInternal(fileId, pendingOperation, false);
+          com.fahadali.xgram.files.XgramDownloads.stopped(tdlib, fileId); // XGram: Downloads would go on loading it
         }
       }
     }

@@ -1374,6 +1374,20 @@ XgramDownloadBoostMax	Maksimum: seperti Tinggi, dan video yang anda buka dimuat 
 XgramDownloadBoostMedium	Sederhana: seperti Rendah, dan muat turun automatik video, fail dan muzik menunggu foto sembang dan avatar. Video dimuatkan 30 saat ke hadapan.
 XgramDownloadBoostOff	Mati: muat turun berfungsi seperti dalam Telegram X.
 XgramDownloadBoostSub	Utamakan muat turun aktif
+XgramDownloads	Muat turun
+XgramDownloadsClearAsk	Alih keluar muat turun yang selesai daripada senarai? Fail kekal pada telefon ini.
+XgramDownloadsDelete	Padam daripada telefon ini
+XgramDownloadsDeleteAsk	Padam %1$s daripada telefon ini? Anda boleh memuat turunnya semula daripada sembangnya.
+XgramDownloadsEmpty	Belum ada muat turun
+XgramDownloadsEmptyText	Fail, video dan muzik yang anda ketik untuk dimuat turun muncul di sini. Jeda, sambung kemudian dan cari semula.
+XgramDownloadsFinished	Selesai
+XgramDownloadsHeaderInfo	Muncul semasa fail dimuat turun, dengan kemajuannya
+XgramDownloadsPauseAll	Jeda semua
+XgramDownloadsPaused	Dijeda
+XgramDownloadsRemove	Alih keluar daripada senarai
+XgramDownloadsResumeAll	Sambung semua
+XgramDownloadsStop	Hentikan dan alih keluar
+XgramDownloadsText	Fail, video dan muzik yang anda muat turun, dari semua sembang, dengan kemajuannya. Jeda, sambung kemudian, walaupun selepas menutup aplikasi, dan cari semula
 XgramDrafts	Draf dan berjadual
 XgramDraftsAlbum	Album dengan %1$d
 XgramDraftsChangeTime	Tukar masa

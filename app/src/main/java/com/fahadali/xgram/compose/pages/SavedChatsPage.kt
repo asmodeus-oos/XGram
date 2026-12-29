@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,21 +36,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DropdownMenuGroup
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -59,7 +50,6 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,22 +67,13 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -106,10 +87,8 @@ import com.fahadali.xgram.chats.XgramSavedTopics
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
-import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.SlideMenuRows
-import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.rememberPageSettled
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -117,7 +96,6 @@ import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.export.XgramExport
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveKind
-import kotlin.math.roundToInt
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -125,7 +103,6 @@ import org.thunderdog.challegram.data.ContentPreview
 import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.tool.UI
 
-private val BAR_HEIGHT = 72.dp
 private val COVER_HEIGHT = 104.dp
 
 /** How many of a chat's newest messages are read for its pictures. */
@@ -339,26 +316,8 @@ fun SavedChatsPage() {
   }
   val visit = host.version
   LaunchedEffect(state, visit) { state.peeks.visit() }
-  val searching = state.searching
-  DisposableEffect(searching) {
-    if (searching) {
-      host.setBackConsumer { state.closeSearch() }
-      host.noSwipeBack(state, NO_SWIPE_ANYWHERE)
-    }
-    onDispose {
-      host.setBackConsumer(null)
-      host.noSwipeBack(state, null)
-    }
-  }
-  val keyboard = LocalSoftwareKeyboardController.current
-  val hidesKeyboard = remember(state, keyboard) {
-    object : NestedScrollConnection {
-      override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-        if (state.searching && source == NestedScrollSource.UserInput && available.y != 0f) keyboard?.hide()
-        return Offset.Zero
-      }
-    }
-  }
+  SearchBack(host, state, state.searching) { state.closeSearch() }
+  val hidesKeyboard = rememberHidesKeyboard(state.searching)
   val cs = MaterialTheme.colorScheme
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
@@ -372,60 +331,15 @@ fun SavedChatsPage() {
 /** Back, the page's name and how many chats there are; or the search. */
 @Composable
 private fun SavedTopBar(state: SavedChatsState) {
-  val host = state.host
-  val cs = MaterialTheme.colorScheme
-  val type = MaterialTheme.typography
-  val motion = MaterialTheme.motionScheme
-  val keyboard = LocalSoftwareKeyboardController.current
-  val name = str(R.string.XgramSavedByChat)
-  AnimatedContent(
-    targetState = state.searching,
-    modifier = Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
-      .fillMaxWidth().padding(top = with(LocalDensity.current) { host.topInset.toDp() }).height(BAR_HEIGHT),
-    transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
-    label = "savedTopBar"
-  ) { searching ->
-    Row(Modifier.fillMaxSize().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-      if (searching || host.canGoBack) {
-        IconButton(onClick = { if (searching) state.closeSearch() else host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
-      } else {
-        Spacer(Modifier.width(12.dp))
-      }
-      if (searching) {
-        val focus = remember { FocusRequester() }
-        LaunchedEffect(Unit) {
-          focus.requestFocus()
-          keyboard?.show()
-        }
-        Row(Modifier.weight(1f).height(56.dp).background(cs.surfaceContainerHigh, CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-          Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = cs.onSurfaceVariant)
-          Spacer(Modifier.width(12.dp))
-          Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (state.query.isEmpty()) Text(str(R.string.XgramKeySearchChats), style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            BasicTextField(
-              value = state.query, onValueChange = { state.query = it }, singleLine = true,
-              textStyle = type.bodyLarge.copy(color = cs.onSurface), cursorBrush = SolidColor(cs.primary),
-              keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-              modifier = Modifier.fillMaxWidth().focusRequester(focus)
-            )
-          }
-          if (state.query.isNotEmpty()) {
-            IconButton(onClick = { state.query = "" }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.Clear), tint = cs.onSurfaceVariant) }
-          }
-        }
-        Spacer(Modifier.width(12.dp))
-      } else {
-        Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-          Text(name, style = type.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-          val count = state.topics.size
-          if (count > 0) Text(Lang.plural(R.string.xChats, count.toLong()), style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1)
-        }
-        if (state.topics.isNotEmpty()) {
-          IconButton(onClick = { state.searching = true }) { Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = str(R.string.XgramKeySearchChats)) }
-          IconButton(onClick = { state.grid = !state.grid }) {
-            Icon(tgxIcon(if (state.grid) R.drawable.baseline_view_list_24 else R.drawable.baseline_grid_view_24), contentDescription = str(if (state.grid) R.string.XgramXDriveViewList else R.string.XgramXDriveViewGrid))
-          }
-        }
+  val count = state.topics.size
+  SearchTopBar(
+    state.host, str(R.string.XgramSavedByChat), if (count > 0) Lang.plural(R.string.xChats, count.toLong()) else null, str(R.string.XgramKeySearchChats),
+    state.searching, state.query, { state.query = it }, { state.closeSearch() }
+  ) {
+    if (count > 0) {
+      IconButton(onClick = { state.searching = true }) { Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = str(R.string.XgramKeySearchChats)) }
+      IconButton(onClick = { state.grid = !state.grid }) {
+        Icon(tgxIcon(if (state.grid) R.drawable.baseline_view_list_24 else R.drawable.baseline_grid_view_24), contentDescription = str(if (state.grid) R.string.XgramXDriveViewList else R.string.XgramXDriveViewGrid))
       }
     }
   }
@@ -657,49 +571,21 @@ private fun SavedCover(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, 
   }
 }
 
-private class SavedOption(val title: Int, val icon: Int, val onClick: () -> Unit)
-
 /** Pin or unpin, one place up or down among the pinned ones, export; delete on its own. */
 @Composable
 private fun SavedMenu(state: SavedChatsState, topic: TdApi.SavedMessagesTopic, can: SavedOptions, expanded: Boolean, slide: SlideMenuRows, onDismiss: () -> Unit) {
-  val error = MaterialTheme.colorScheme.error
   val tdlib = state.tdlib
-  DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismiss) {
-    val options = ArrayList<SavedOption>()
-    options.add(
-      SavedOption(if (can.isPinned) R.string.Unpin else R.string.Pin, if (can.isPinned) R.drawable.deproko_baseline_pin_undo_24 else R.drawable.deproko_baseline_pin_24) {
-        XgramSavedTopics.setPinned(tdlib, topic.id, !can.isPinned) { max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, max.toString()), android.widget.Toast.LENGTH_LONG) }
-      }
-    )
-    if (can.canMoveUp) options.add(SavedOption(R.string.XgramComposeMoveUp, R.drawable.baseline_arrow_upward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, true) })
-    if (can.canMoveDown) options.add(SavedOption(R.string.XgramComposeMoveDown, R.drawable.baseline_arrow_downward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, false) })
-    options.add(
-      SavedOption(R.string.XgramExportChat, R.drawable.baseline_file_download_24) { XgramExport.prompt(state.host.controller, tdlib.selfChatId(), TdApi.MessageTopicSavedMessages(topic.id)) }
-    )
-    DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2), containerColor = menuContainerColor) {
-      options.forEachIndexed { i, option ->
-        val row = slide.row {
-          onDismiss()
-          option.onClick()
-        }
-        DropdownMenuItem(
-          onClick = { row.onClick() }, modifier = row.modifier, interactionSource = row.interactions,
-          text = { Text(str(option.title)) }, shape = MenuDefaults.itemShape(i, options.size).shape,
-          leadingIcon = { Icon(tgxIcon(option.icon), null) }
-        )
-      }
+  val options = ArrayList<RowOption>()
+  options.add(
+    RowOption(if (can.isPinned) R.string.Unpin else R.string.Pin, if (can.isPinned) R.drawable.deproko_baseline_pin_undo_24 else R.drawable.deproko_baseline_pin_24) {
+      XgramSavedTopics.setPinned(tdlib, topic.id, !can.isPinned) { max -> UI.showToast(Lang.getString(R.string.XgramSavedPinLimit, max.toString()), android.widget.Toast.LENGTH_LONG) }
     }
-    Spacer(Modifier.height(MenuDefaults.GroupSpacing))
-    DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
-      val delete = slide.row {
-        onDismiss()
-        state.delete(topic)
-      }
-      DropdownMenuItem(
-        onClick = { delete.onClick() }, modifier = delete.modifier, interactionSource = delete.interactions,
-        text = { Text(str(R.string.XgramInboxDelete), color = error) }, shape = MenuDefaults.itemShape(0, 1).shape,
-        leadingIcon = { Icon(tgxIcon(R.drawable.baseline_delete_24), null, tint = error) }
-      )
-    }
-  }
+  )
+  if (can.canMoveUp) options.add(RowOption(R.string.XgramComposeMoveUp, R.drawable.baseline_arrow_upward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, true) })
+  if (can.canMoveDown) options.add(RowOption(R.string.XgramComposeMoveDown, R.drawable.baseline_arrow_downward_24) { XgramSavedTopics.movePinned(tdlib, topic.id, false) })
+  options.add(
+    RowOption(R.string.XgramExportChat, R.drawable.baseline_file_download_24) { XgramExport.prompt(state.host.controller, tdlib.selfChatId(), TdApi.MessageTopicSavedMessages(topic.id)) }
+  )
+  val delete = RowOption(R.string.XgramInboxDelete, R.drawable.baseline_delete_24, destructive = true) { state.delete(topic) }
+  RowMenu(listOf(options, listOf(delete)), expanded, slide, onDismiss)
 }
