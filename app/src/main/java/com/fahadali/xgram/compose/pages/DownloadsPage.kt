@@ -306,7 +306,7 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
     if (deletesFiles && days in 1..<keepDays) askToDelete(days) else keepFor(days, deletesFiles && days > 0)
   }
 
-  fun setDeletesFiles(delete: Boolean) {
+  fun deleteFilesToo(delete: Boolean) {
     if (delete) askToDelete(keepDays) else keepFor(keepDays, false)
   }
 
@@ -574,7 +574,7 @@ private fun KeepButton(state: DownloadsState) {
             checked = state.deletesFiles,
             onCheckedChange = {
               menu = false
-              state.setDeletesFiles(it)
+              state.deleteFilesToo(it)
             },
             text = { Text(str(R.string.XgramTransfersDelete)) }, shapes = MenuDefaults.itemShape(0, 1),
             leadingIcon = { Icon(tgxIcon(R.drawable.baseline_delete_24), null) },
