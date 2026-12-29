@@ -6046,11 +6046,9 @@ XgramDownloadBoostMedium	درمیانی: “کم” کی طرح، اور ویڈ�
 XgramDownloadBoostOff	آف: ڈاؤن لوڈ ویسے ہی چلتے ہیں جیسے Telegram X میں۔
 XgramDownloadBoostSub	جاری ڈاؤن لوڈ پہلے
 XgramDownloads	ڈاؤن لوڈز
-XgramDownloadsClearAsk	مکمل ڈاؤن لوڈز کو فہرست سے ہٹائیں؟ فائلیں اس فون پر رہیں گی۔
 XgramDownloadsDelete	اس فون سے حذف کریں
 XgramDownloadsDeleteAsk	‏%1$s کو اس فون سے حذف کریں؟ آپ اسے اس کی چیٹ سے دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔
 XgramDownloadsEmpty	یہاں ابھی کچھ نہیں
-XgramDownloadsEmptyText	جو آپ بھیجتے ہیں وہ اپ لوڈ ہوتے وقت یہاں نظر آتا ہے۔ جن فائلوں، ویڈیوز اور موسیقی کو آپ ڈاؤن لوڈ کرنے کے لیے تھپتھپاتے ہیں وہ یہیں رہتی ہیں تاکہ آپ انہیں دوبارہ ڈھونڈ سکیں۔
 XgramDownloadsFinished	مکمل
 XgramDownloadsHeaderInfo	فائلیں اپ لوڈ یا ڈاؤن لوڈ ہوتے وقت ان کی پیش رفت کے ساتھ ظاہر ہوتا ہے
 XgramDownloadsPauseAll	سب روکیں
@@ -9284,6 +9282,12 @@ XgramTranscribing	ٹیکسٹ میں بدل رہا ہے…
 XgramTranscriptEmpty	اس صوتی پیغام میں کوئی بات نہیں
 XgramTranscriptFailed	یہ صوتی پیغام ٹیکسٹ میں نہیں بدلا جا سکا
 XgramTransfers	اپ لوڈز اور ڈاؤن لوڈز
+XgramTransfersClearAsk	اس صفحے سے سب مکمل چیزیں ہٹائیں؟ آپ کی فائلیں اور پیغامات اپنی جگہ رہیں گے۔
+XgramTransfersDelete	ڈاؤن لوڈ کی ہوئی فائلیں بھی حذف کریں
+XgramTransfersDeleteAsk	ڈاؤن لوڈ کی ہوئی فائلیں مکمل ہونے کے %1$s بعد اس فون سے حذف ہو جاتی ہیں، اور اس سے پرانی ابھی۔ جب تک ان کے پیغامات موجود ہیں آپ انہیں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔ جو فائلیں آپ نے بھیجی ہیں وہ رہتی ہیں۔
+XgramTransfersEmptyText	جو آپ بھیجتے ہیں اور جسے ڈاؤن لوڈ کرنے کے لیے تھپتھپاتے ہیں وہ اپنی پیش رفت کے ساتھ یہاں نظر آتا ہے، اور یہیں رہتا ہے تاکہ آپ اسے دوبارہ ڈھونڈ سکیں۔
+XgramTransfersKeep	مکمل ہونے کے بعد کب تک رہیں
+XgramTransfersKeepAll	جب تک میں خود نہ ہٹاؤں
 XgramTranslateChat	چیٹ کا ترجمہ کریں
 XgramTranslateChatOff	اس چیٹ کے پیغامات کا اب ترجمہ نہیں ہو رہا۔
 XgramTranslateChatOn	اس چیٹ کے پیغامات کا %1$s میں ترجمہ ہو رہا ہے۔

@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	ഇടത്തരം: “കുറവ്” പോല�
 XgramDownloadBoostOff	ഓഫ്: ഡൗൺലോഡുകൾ Telegram X-ലേതുപോലെ.
 XgramDownloadBoostSub	സജീവമായ ഡൗൺലോഡുകൾക്ക് മുൻഗണന
 XgramDownloads	ഡൗൺലോഡുകൾ
-XgramDownloadsClearAsk	പൂർത്തിയായ ഡൗൺലോഡുകൾ പട്ടികയിൽ നിന്ന് നീക്കണോ? ഫയലുകൾ ഈ ഫോണിൽ തന്നെ ഉണ്ടാകും.
 XgramDownloadsDelete	ഈ ഫോണിൽ നിന്ന് ഇല്ലാതാക്കുക
 XgramDownloadsDeleteAsk	%1$s ഈ ഫോണിൽ നിന്ന് ഇല്ലാതാക്കണോ? ചാറ്റിൽ നിന്ന് വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം.
 XgramDownloadsEmpty	ഇവിടെ ഇതുവരെ ഒന്നുമില്ല
-XgramDownloadsEmptyText	നിങ്ങൾ അയയ്ക്കുന്നത് അപ്‌ലോഡ് ചെയ്യുമ്പോൾ ഇവിടെ കാണാം. ഡൗൺലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുന്ന ഫയലുകളും വീഡിയോകളും സംഗീതവും വീണ്ടും കണ്ടെത്താൻ ഇവിടെ തുടരും.
 XgramDownloadsFinished	പൂർത്തിയായവ
 XgramDownloadsHeaderInfo	ഫയലുകൾ അപ്‌ലോഡ് അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്യുമ്പോൾ അവയുടെ പുരോഗതിയോടെ കാണിക്കുന്നു
 XgramDownloadsPauseAll	എല്ലാം താൽക്കാലികമായി നിർത്തുക
@@ -4613,6 +4611,12 @@ XgramTranscribing	ടെക്സ്റ്റാക്കുന്നു…
 XgramTranscriptEmpty	ഈ വോയ്സ് മെസേജിൽ സംസാരമില്ല
 XgramTranscriptFailed	ഈ വോയ്സ് മെസേജ് ടെക്സ്റ്റാക്കാനായില്ല
 XgramTransfers	അപ്‌ലോഡുകളും ഡൗൺലോഡുകളും
+XgramTransfersClearAsk	ഈ പേജിൽ നിന്ന് പൂർത്തിയായതെല്ലാം മായ്ക്കണോ? നിങ്ങളുടെ ഫയലുകളും സന്ദേശങ്ങളും അവിടെത്തന്നെ ഉണ്ടാകും.
+XgramTransfersDelete	ഡൗൺലോഡ് ചെയ്ത ഫയലുകളും ഇല്ലാതാക്കുക
+XgramTransfersDeleteAsk	ഡൗൺലോഡ് ചെയ്ത ഫയലുകൾ പൂർത്തിയായി %1$s കഴിഞ്ഞാൽ ഈ ഫോണിൽ നിന്ന് ഇല്ലാതാകും, പഴയവ ഉടൻ തന്നെ. അവയുടെ സന്ദേശങ്ങൾ ഉള്ളിടത്തോളം വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം. നിങ്ങൾ അയച്ച ഫയലുകൾ തുടരും.
+XgramTransfersEmptyText	നിങ്ങൾ അയയ്ക്കുന്നതും ഡൗൺലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുന്നതും പുരോഗതിയോടെ ഇവിടെ കാണാം. വീണ്ടും കണ്ടെത്താൻ അത് ഇവിടെ തന്നെ ഉണ്ടാകും.
+XgramTransfersKeep	പൂർത്തിയായവ തുടരുന്ന സമയം
+XgramTransfersKeepAll	ഞാൻ മായ്ക്കുന്നതുവരെ
 XgramTranslateChat	ചാറ്റ് ട്രാൻസ്ലേറ്റ് ചെയ്യുക
 XgramTranslateChatOff	ഈ ചാറ്റിലെ മെസേജുകൾ ഇനി ട്രാൻസ്ലേറ്റ് ചെയ്യില്ല.
 XgramTranslateChatOn	ഈ ചാറ്റിലെ മെസേജുകൾ %1$s ഭാഷയിലേക്ക് ട്രാൻസ്ലേറ്റ് ചെയ്യും.

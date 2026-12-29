@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	متوسط: مثل «کم»، و دانلود خودک�
 XgramDownloadBoostOff	خاموش: دانلودها مثل Telegram X کار می‌کنند.
 XgramDownloadBoostSub	اولویت با دانلودهای فعال
 XgramDownloads	دانلودها
-XgramDownloadsClearAsk	دانلودهای تمام‌شده از فهرست برداشته شوند؟ پرونده‌ها روی این گوشی می‌مانند.
 XgramDownloadsDelete	حذف از این گوشی
 XgramDownloadsDeleteAsk	‏%1$s از این گوشی حذف شود؟ می‌توانید دوباره از گفتگویش دانلود کنید.
 XgramDownloadsEmpty	هنوز چیزی اینجا نیست
-XgramDownloadsEmptyText	آنچه می‌فرستید هنگام آپلود اینجا دیده می‌شود. پرونده‌ها، ویدیوها و آهنگ‌هایی که برای دانلود لمس می‌کنید اینجا می‌مانند تا دوباره پیدایشان کنید.
 XgramDownloadsFinished	تمام‌شده
 XgramDownloadsHeaderInfo	هنگام آپلود یا دانلود پرونده‌ها همراه با میزان پیشرفت نمایش داده می‌شود
 XgramDownloadsPauseAll	توقف همه
@@ -4613,6 +4611,12 @@ XgramTranscribing	در حال تبدیل به متن…
 XgramTranscriptEmpty	گفتاری در این پیام صوتی نیست
 XgramTranscriptFailed	این پیام صوتی به متن تبدیل نشد
 XgramTransfers	آپلودها و دانلودها
+XgramTransfersClearAsk	همه موارد تمام‌شده از این صفحه پاک شوند؟ فایل‌ها و پیام‌هایتان سر جایشان می‌مانند.
+XgramTransfersDelete	فایل‌های دانلودشده هم حذف شوند
+XgramTransfersDeleteAsk	فایل‌های دانلودشده %1$s پس از تمام شدن از این تلفن حذف می‌شوند و قدیمی‌ترها همین حالا. تا وقتی پیام‌هایشان هست می‌توانید دوباره دانلودشان کنید. فایل‌هایی که فرستاده‌اید می‌مانند.
+XgramTransfersEmptyText	آنچه می‌فرستید و آنچه برای دانلود لمس می‌کنید با میزان پیشرفتش اینجا دیده می‌شود و همین‌جا می‌ماند تا دوباره پیدایش کنید.
+XgramTransfersKeep	ماندن موارد تمام‌شده
+XgramTransfersKeepAll	تا وقتی خودم پاک کنم
 XgramTranslateChat	ترجمهٔ گفتگو
 XgramTranslateChatOff	پیام‌های این گفتگو دیگر ترجمه نمی‌شوند.
 XgramTranslateChatOn	پیام‌های این گفتگو به %1$s ترجمه می‌شوند.

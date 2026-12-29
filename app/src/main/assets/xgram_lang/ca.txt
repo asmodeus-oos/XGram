@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Mitjana: com Baixa, i les baixades automàtiques de ví
 XgramDownloadBoostOff	Desactivat: les baixades funcionen com a Telegram X.
 XgramDownloadBoostSub	Dona prioritat a les baixades actives
 XgramDownloads	Baixades
-XgramDownloadsClearAsk	Vols treure de la llista les baixades acabades? Els fitxers es queden en aquest telèfon.
 XgramDownloadsDelete	Elimina d’aquest telèfon
 XgramDownloadsDeleteAsk	Vols eliminar %1$s d’aquest telèfon? El pots tornar a baixar des del seu xat.
 XgramDownloadsEmpty	Encara no hi ha res
-XgramDownloadsEmptyText	El que envies apareix aquí mentre es puja. Els fitxers, vídeos i música que toques per baixar es queden aquí perquè els tornis a trobar.
 XgramDownloadsFinished	Acabades
 XgramDownloadsHeaderInfo	Apareix mentre es pugen o es baixen fitxers, amb el seu progrés
 XgramDownloadsPauseAll	Posa-ho tot en pausa
@@ -4613,6 +4611,12 @@ XgramTranscribing	S'està transcrivint…
 XgramTranscriptEmpty	En aquest missatge de veu no hi parla ningú
 XgramTranscriptFailed	No s'ha pogut convertir aquest missatge de veu en text
 XgramTransfers	Pujades i baixades
+XgramTransfersClearAsk	Vols treure tot el que ha acabat d'aquesta pàgina? Els teus fitxers i missatges es queden on són.
+XgramTransfersDelete	Suprimeix també els fitxers baixats
+XgramTransfersDeleteAsk	Els fitxers baixats s'esborren d'aquest telèfon %1$s després d'acabar, els més antics de seguida. Els pots tornar a baixar mentre existeixin els seus missatges. Els fitxers que has enviat es queden.
+XgramTransfersEmptyText	El que envies i el que toques per baixar surt aquí, amb el seu progrés. Es queda aquí perquè ho tornis a trobar.
+XgramTransfersKeep	Els acabats es queden
+XgramTransfersKeepAll	Fins que els esborri
 XgramTranslateChat	Tradueix el xat
 XgramTranslateChatOff	Els missatges d'aquest xat ja no es tradueixen.
 XgramTranslateChatOn	Els missatges d'aquest xat es tradueixen a: %1$s.

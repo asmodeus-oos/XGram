@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Orta: Düşük gibi; ayrıca video, dosya ve müzikleri
 XgramDownloadBoostOff	Kapalı: indirmeler Telegram X'teki gibi çalışır.
 XgramDownloadBoostSub	Etkin indirmelere öncelik ver
 XgramDownloads	İndirilenler
-XgramDownloadsClearAsk	Tamamlanan indirmeler listeden kaldırılsın mı? Dosyalar bu telefonda kalır.
 XgramDownloadsDelete	Bu telefondan sil
 XgramDownloadsDeleteAsk	%1$s bu telefondan silinsin mi? Sohbetinden yeniden indirebilirsiniz.
 XgramDownloadsEmpty	Burada henüz bir şey yok
-XgramDownloadsEmptyText	Gönderdikleriniz yüklenirken burada görünür. İndirmek için dokunduğunuz dosyalar, videolar ve müzikler yeniden bulabilmeniz için burada kalır.
 XgramDownloadsFinished	Tamamlananlar
 XgramDownloadsHeaderInfo	Dosyalar yüklenirken veya indirilirken ilerlemeleriyle birlikte görünür
 XgramDownloadsPauseAll	Tümünü duraklat
@@ -4613,6 +4611,12 @@ XgramTranscribing	Metne dönüştürülüyor…
 XgramTranscriptEmpty	Bu sesli mesajda konuşma yok
 XgramTranscriptFailed	Bu sesli mesaj metne dönüştürülemedi
 XgramTransfers	Yüklemeler ve indirmeler
+XgramTransfersClearAsk	Biten her şey bu sayfadan kaldırılsın mı? Dosyaların ve mesajların yerinde kalır.
+XgramTransfersDelete	İndirilen dosyaları da sil
+XgramTransfersDeleteAsk	İndirilen dosyalar bittikten %1$s sonra bu telefondan silinir, daha eskiler hemen silinir. Mesajları durduğu sürece onları yeniden indirebilirsin. Gönderdiğin dosyalar kalır.
+XgramTransfersEmptyText	Gönderdiklerin ve indirmek için dokundukların ilerlemesiyle burada görünür. Yeniden bulabilmen için burada kalır.
+XgramTransfersKeep	Bitenler ne kadar kalsın
+XgramTransfersKeepAll	Ben temizleyene kadar
 XgramTranslateChat	Sohbeti çevir
 XgramTranslateChatOff	Bu sohbetteki mesajlar artık çevrilmiyor.
 XgramTranslateChatOn	Bu sohbetteki mesajlar çevriliyor. Hedef dil: %1$s.

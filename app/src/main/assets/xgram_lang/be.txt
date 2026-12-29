@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Сярэдні: як «Нізкі», і аўтамат�
 XgramDownloadBoostOff	Выключана: спампоўванне працуе, як у Telegram X.
 XgramDownloadBoostSub	Перавага актыўным спампоўванням
 XgramDownloads	Спампоўкі
-XgramDownloadsClearAsk	Прыбраць гатовыя спампоўкі са спіса? Файлы застануцца на гэтым тэлефоне.
 XgramDownloadsDelete	Выдаліць з гэтага тэлефона
 XgramDownloadsDeleteAsk	Выдаліць %1$s з гэтага тэлефона? Яго можна зноў спампаваць з чата.
 XgramDownloadsEmpty	Тут пакуль нічога няма
-XgramDownloadsEmptyText	Тое, што вы адпраўляеце, паказваецца тут, пакуль ідзе адпраўка. Файлы, відэа і музыка, якія вы спампоўваеце, застаюцца тут, каб іх было лёгка знайсці.
 XgramDownloadsFinished	Гатовыя
 XgramDownloadsHeaderInfo	З’яўляецца, пакуль файлы адпраўляюцца або спампоўваюцца, і паказвае іх ход
 XgramDownloadsPauseAll	Прыпыніць усе
@@ -4613,6 +4611,12 @@ XgramTranscribing	Расшыфроўка…
 XgramTranscriptEmpty	У гэтым галасавым паведамленні не чуваць слоў
 XgramTranscriptFailed	Не ўдалося ператварыць гэта галасавое паведамленне ў тэкст
 XgramTransfers	Адпраўка і спампоўка
+XgramTransfersClearAsk	Прыбраць усё завершанае з гэтай старонкі? Вашы файлы і паведамленні застануцца на месцы.
+XgramTransfersDelete	Выдаляць і спампаваныя файлы
+XgramTransfersDeleteAsk	Спампаваныя файлы выдаляюцца з гэтага тэлефона, калі пройдзе гэты час: %1$s, старэйшыя адразу. Іх можна зноў спампаваць, пакуль існуюць іх паведамленні. Адпраўленыя вамі файлы застаюцца.
+XgramTransfersEmptyText	Тут відаць тое, што вы адпраўляеце і спампоўваеце, і як ідзе справа. Яно застаецца тут, каб вы маглі знайсці яго зноў.
+XgramTransfersKeep	Завершаныя застаюцца
+XgramTransfersKeepAll	Пакуль я не ачышчу
 XgramTranslateChat	Перакласці чат
 XgramTranslateChatOff	Паведамленні ў гэтым чаце больш не перакладаюцца.
 XgramTranslateChatOn	Паведамленні ў гэтым чаце перакладаюцца на мову: %1$s.

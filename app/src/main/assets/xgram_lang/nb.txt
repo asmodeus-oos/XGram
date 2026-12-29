@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Middels: som Lav, og automatisk nedlasting av videoer, 
 XgramDownloadBoostOff	Av: nedlasting virker som i Telegram X.
 XgramDownloadBoostSub	Prioriter aktive nedlastinger
 XgramDownloads	Nedlastinger
-XgramDownloadsClearAsk	Fjerne ferdige nedlastinger fra listen? Filene blir værende på denne telefonen.
 XgramDownloadsDelete	Slett fra denne telefonen
 XgramDownloadsDeleteAsk	Slette %1$s fra denne telefonen? Du kan laste den ned igjen fra chatten.
 XgramDownloadsEmpty	Ingenting her ennå
-XgramDownloadsEmptyText	Det du sender, vises her mens det lastes opp. Filer, videoer og musikk du trykker på for å laste ned, blir her så du finner dem igjen.
 XgramDownloadsFinished	Ferdige
 XgramDownloadsHeaderInfo	Vises mens filer lastes opp eller ned, med fremdriften
 XgramDownloadsPauseAll	Sett alle på pause
@@ -4613,6 +4611,12 @@ XgramTranscribing	Transkriberer…
 XgramTranscriptEmpty	Ingen tale i denne talemeldingen
 XgramTranscriptFailed	Kunne ikke gjøre denne talemeldingen om til tekst
 XgramTransfers	Opplastinger og nedlastinger
+XgramTransfersClearAsk	Fjerne alt som er ferdig fra denne siden? Filene og meldingene dine blir der de er.
+XgramTransfersDelete	Slett nedlastede filer også
+XgramTransfersDeleteAsk	Nedlastede filer slettes fra denne telefonen %1$s etter at de var ferdige, eldre med en gang. Du kan laste dem ned igjen så lenge meldingene deres finnes. Filer du har sendt, blir.
+XgramTransfersEmptyText	Det du sender og det du trykker for å laste ned, vises her med fremdriften. Det blir her, så du finner det igjen.
+XgramTransfersKeep	Ferdige blir i
+XgramTransfersKeepAll	Til jeg fjerner dem
 XgramTranslateChat	Oversett chatten
 XgramTranslateChatOff	Meldinger i denne chatten oversettes ikke lenger.
 XgramTranslateChatOn	Meldinger i denne chatten oversettes til %1$s.

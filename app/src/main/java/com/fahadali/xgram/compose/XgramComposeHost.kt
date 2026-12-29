@@ -12,6 +12,10 @@
 package com.fahadali.xgram.compose
 
 import android.graphics.Rect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.font.FontFamily
 import org.thunderdog.challegram.BaseActivity
@@ -143,6 +147,12 @@ class ChoiceSpec<T>(
   }
 }
 
+/** Something more a dialog offers, not ticked at first. */
+@Stable
+class ConfirmCheck(val text: String) {
+  var isOn by mutableStateOf(false)
+}
+
 /** Confirmation: [confirm] is the button text; [destructive] colors it as an error. */
 class ConfirmSpec(
   val title: String? = null,
@@ -152,6 +162,8 @@ class ConfirmSpec(
   /** The other button, when it is more than Cancel. */
   val other: String? = null,
   val onOther: () -> Unit = {},
+  /** Ticked, the button warns: it is for things that delete. */
+  val check: ConfirmCheck? = null,
   val onConfirm: () -> Unit
 )
 

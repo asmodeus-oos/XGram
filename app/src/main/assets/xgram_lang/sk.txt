@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Stredné: ako Nízke a automatické sťahovanie videí,
 XgramDownloadBoostOff	Vypnuté: sťahovanie funguje ako v Telegrame X.
 XgramDownloadBoostSub	Uprednostniť aktívne sťahovanie
 XgramDownloads	Sťahovanie
-XgramDownloadsClearAsk	Odstrániť dokončené sťahovania zo zoznamu? Súbory v tomto telefóne zostanú.
 XgramDownloadsDelete	Vymazať z tohto telefónu
 XgramDownloadsDeleteAsk	Vymazať %1$s z tohto telefónu? Z chatu si ho môžete stiahnuť znova.
 XgramDownloadsEmpty	Zatiaľ tu nič nie je
-XgramDownloadsEmptyText	Čo posielate, sa tu zobrazí počas odosielania. Súbory, videá a hudba, ktoré ťuknutím stiahnete, tu zostanú, aby ste ich znova našli.
 XgramDownloadsFinished	Dokončené
 XgramDownloadsHeaderInfo	Zobrazí sa počas odosielania alebo sťahovania súborov aj s priebehom
 XgramDownloadsPauseAll	Pozastaviť všetko
@@ -4613,6 +4611,12 @@ XgramTranscribing	Prepisuje sa…
 XgramTranscriptEmpty	V tejto hlasovej správe nie je žiadna reč
 XgramTranscriptFailed	Túto hlasovú správu sa nepodarilo previesť na text
 XgramTransfers	Odosielanie a sťahovanie
+XgramTransfersClearAsk	Odstrániť z tejto stránky všetko dokončené? Vaše súbory a správy zostanú, kde sú.
+XgramTransfersDelete	Vymazať aj stiahnuté súbory
+XgramTransfersDeleteAsk	Stiahnuté súbory sa z tohto telefónu vymažú, keď uplynie tento čas: %1$s, staršie hneď. Znova si ich môžete stiahnuť, kým existujú ich správy. Súbory, ktoré ste poslali, zostanú.
+XgramTransfersEmptyText	Čo posielate a čo ťuknutím sťahujete, uvidíte tu aj s priebehom. Zostane to tu, aby ste to znova našli.
+XgramTransfersKeep	Dokončené tu zostanú
+XgramTransfersKeepAll	Kým ich nevymažem
 XgramTranslateChat	Preložiť chat
 XgramTranslateChatOff	Správy v tomto chate sa už neprekladajú.
 XgramTranslateChatOn	Správy v tomto chate sa prekladajú do jazyka %1$s.

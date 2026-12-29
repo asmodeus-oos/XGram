@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Közepes: mint az Alacsony, és a videók, fájlok és 
 XgramDownloadBoostOff	Kikapcsolva: a letöltések úgy működnek, mint a Telegram X-ben.
 XgramDownloadBoostSub	Az aktív letöltések előnyben
 XgramDownloads	Letöltések
-XgramDownloadsClearAsk	Eltávolítod a befejezett letöltéseket a listáról? A fájlok ezen a telefonon maradnak.
 XgramDownloadsDelete	Törlés erről a telefonról
 XgramDownloadsDeleteAsk	Törlöd erről a telefonról: %1$s? A csevegésből újra letöltheted.
 XgramDownloadsEmpty	Itt még nincs semmi
-XgramDownloadsEmptyText	Amit küldesz, itt látszik, amíg feltöltődik. A letöltésre megérintett fájlok, videók és zenék itt maradnak, hogy újra megtaláld őket.
 XgramDownloadsFinished	Befejezett
 XgramDownloadsHeaderInfo	Fájlok fel- vagy letöltésekor jelenik meg, a haladásukkal együtt
 XgramDownloadsPauseAll	Összes szüneteltetése
@@ -4613,6 +4611,12 @@ XgramTranscribing	Szöveggé alakítás…
 XgramTranscriptEmpty	Ebben a hangüzenetben nincs beszéd
 XgramTranscriptFailed	Ezt a hangüzenetet nem sikerült szöveggé alakítani
 XgramTransfers	Feltöltések és letöltések
+XgramTransfersClearAsk	Eltávolítasz minden befejezettet erről az oldalról? A fájljaid és az üzeneteid a helyükön maradnak.
+XgramTransfersDelete	A letöltött fájlok törlése is
+XgramTransfersDeleteAsk	A letöltött fájlok ennyi idő után törlődnek erről a telefonról: %1$s, a régebbiek azonnal. Újra letöltheted őket, amíg az üzenetük megvan. Az általad küldött fájlok megmaradnak.
+XgramTransfersEmptyText	Itt látod, amit küldesz és amit koppintással letöltesz, azt is, hogy hol tart. Itt is marad, hogy újra megtaláld.
+XgramTransfersKeep	A befejezettek itt maradnak
+XgramTransfersKeepAll	Amíg nem törlöm őket
 XgramTranslateChat	Csevegés fordítása
 XgramTranslateChatOff	Ennek a csevegésnek az üzenetei már nem fordítódnak le.
 XgramTranslateChatOn	Ennek a csevegésnek az üzenetei lefordítódnak erre: %1$s.

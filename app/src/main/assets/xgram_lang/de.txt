@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Mittel: wie Niedrig, und automatische Downloads von Vid
 XgramDownloadBoostOff	Aus: Downloads laufen wie bei Telegram X.
 XgramDownloadBoostSub	Aktive Downloads bevorzugen
 XgramDownloads	Downloads
-XgramDownloadsClearAsk	Fertige Downloads aus der Liste entfernen? Die Dateien bleiben auf diesem Handy.
 XgramDownloadsDelete	Von diesem Handy löschen
 XgramDownloadsDeleteAsk	%1$s von diesem Handy löschen? Du kannst die Datei im Chat erneut herunterladen.
 XgramDownloadsEmpty	Hier ist noch nichts
-XgramDownloadsEmptyText	Was du sendest, erscheint hier, während es hochgeladen wird. Dateien, Videos und Musik, die du zum Herunterladen antippst, bleiben hier, damit du sie wiederfindest.
 XgramDownloadsFinished	Fertig
 XgramDownloadsHeaderInfo	Erscheint, während Dateien gesendet oder geladen werden, mit ihrem Fortschritt
 XgramDownloadsPauseAll	Alle pausieren
@@ -4613,6 +4611,12 @@ XgramTranscribing	Wird transkribiert…
 XgramTranscriptEmpty	Keine Sprache in dieser Sprachnachricht
 XgramTranscriptFailed	Diese Sprachnachricht konnte nicht in Text umgewandelt werden
 XgramTransfers	Uploads und Downloads
+XgramTransfersClearAsk	Alles Fertige von dieser Seite entfernen? Deine Dateien und Nachrichten bleiben, wo sie sind.
+XgramTransfersDelete	Heruntergeladene Dateien auch löschen
+XgramTransfersDeleteAsk	Heruntergeladene Dateien werden von diesem Handy gelöscht, wenn diese Zeit vorbei ist: %1$s, ältere sofort. Du kannst sie wieder herunterladen, solange es ihre Nachrichten noch gibt. Dateien, die du gesendet hast, bleiben.
+XgramTransfersEmptyText	Was du sendest und was du zum Herunterladen antippst, erscheint hier mit seinem Fortschritt. Es bleibt hier, damit du es wiederfindest.
+XgramTransfersKeep	Fertige bleiben
+XgramTransfersKeepAll	Bis ich sie entferne
 XgramTranslateChat	Chat übersetzen
 XgramTranslateChatOff	Nachrichten in diesem Chat werden nicht mehr übersetzt.
 XgramTranslateChatOn	Nachrichten in diesem Chat werden übersetzt: %1$s.

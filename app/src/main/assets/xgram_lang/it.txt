@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Media: come Bassa, e i download automatici di video, fi
 XgramDownloadBoostOff	Off: i download funzionano come in Telegram X.
 XgramDownloadBoostSub	Dai la precedenza ai download attivi
 XgramDownloads	Download
-XgramDownloadsClearAsk	Rimuovere dalla lista i download completati? I file restano su questo telefono.
 XgramDownloadsDelete	Elimina da questo telefono
 XgramDownloadsDeleteAsk	Eliminare %1$s da questo telefono? Puoi scaricarlo di nuovo dalla sua chat.
 XgramDownloadsEmpty	Ancora niente qui
-XgramDownloadsEmptyText	Quello che invii appare qui durante il caricamento. File, video e musica che tocchi per scaricare restano qui, così li ritrovi.
 XgramDownloadsFinished	Completati
 XgramDownloadsHeaderInfo	Appare mentre i file si caricano o si scaricano, con il loro avanzamento
 XgramDownloadsPauseAll	Metti tutto in pausa
@@ -4613,6 +4611,12 @@ XgramTranscribing	Trascrizione…
 XgramTranscriptEmpty	In questo messaggio vocale non si parla
 XgramTranscriptFailed	Impossibile trascrivere questo messaggio vocale
 XgramTransfers	Caricamenti e download
+XgramTransfersClearAsk	Togliere tutto ciò che è finito da questa pagina? I tuoi file e messaggi restano dove sono.
+XgramTransfersDelete	Elimina anche i file scaricati
+XgramTransfersDeleteAsk	I file scaricati vengono eliminati da questo telefono %1$s dopo la fine, quelli più vecchi subito. Puoi scaricarli di nuovo finché esistono i loro messaggi. I file che hai inviato restano.
+XgramTransfersEmptyText	Quello che invii e quello che tocchi per scaricare compare qui, con il suo avanzamento. Resta qui, così lo ritrovi.
+XgramTransfersKeep	Quelli finiti restano
+XgramTransfersKeepAll	Finché non li tolgo io
 XgramTranslateChat	Traduci chat
 XgramTranslateChatOff	I messaggi di questa chat non vengono più tradotti.
 XgramTranslateChatOn	I messaggi di questa chat vengono tradotti in %1$s.

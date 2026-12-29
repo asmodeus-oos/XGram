@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	متوسط: مثل المنخفض، وينتظر الت
 XgramDownloadBoostOff	معطّل: تعمل التنزيلات كما في Telegram X.
 XgramDownloadBoostSub	أولوية للتنزيلات الجارية
 XgramDownloads	التنزيلات
-XgramDownloadsClearAsk	هل تريد إزالة التنزيلات المكتملة من القائمة؟ ستبقى الملفات على هذا الهاتف.
 XgramDownloadsDelete	حذف من هذا الهاتف
 XgramDownloadsDeleteAsk	هل تريد حذف %1$s من هذا الهاتف؟ يمكنك تنزيله مجددًا من محادثته.
 XgramDownloadsEmpty	لا شيء هنا بعد
-XgramDownloadsEmptyText	ما ترسله يظهر هنا أثناء رفعه. والملفات ومقاطع الفيديو والموسيقى التي تضغط لتنزيلها تبقى هنا لتجدها من جديد.
 XgramDownloadsFinished	المكتملة
 XgramDownloadsHeaderInfo	يظهر أثناء رفع الملفات أو تنزيلها مع مقدار تقدمها
 XgramDownloadsPauseAll	إيقاف الكل مؤقتًا
@@ -4613,6 +4611,12 @@ XgramTranscribing	جارٍ التحويل إلى نص…
 XgramTranscriptEmpty	لا كلام في هذه الرسالة الصوتية
 XgramTranscriptFailed	تعذّر تحويل هذه الرسالة الصوتية إلى نص
 XgramTransfers	الرفع والتنزيل
+XgramTransfersClearAsk	هل تريد إزالة كل المكتمل من هذه الصفحة؟ ستبقى ملفاتك ورسائلك في مكانها.
+XgramTransfersDelete	حذف الملفات المنزّلة أيضًا
+XgramTransfersDeleteAsk	تُحذف الملفات المنزّلة من هذا الهاتف بعد اكتمالها بهذه المدة: %1$s، والأقدم منها فورًا. يمكنك تنزيلها مرة أخرى ما دامت رسائلها موجودة. الملفات التي أرسلتها تبقى.
+XgramTransfersEmptyText	ما ترسله وما تضغط لتنزيله يظهر هنا مع مدى تقدمه، ويبقى هنا لتجده من جديد.
+XgramTransfersKeep	مدة بقاء المكتملة
+XgramTransfersKeepAll	حتى أزيلها بنفسي
 XgramTranslateChat	ترجمة المحادثة
 XgramTranslateChatOff	لم تعد رسائل هذه المحادثة تُترجم.
 XgramTranslateChatOn	تُترجم رسائل هذه المحادثة إلى %1$s.

@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	中：與「低」相同，此外影片、檔案和音�
 XgramDownloadBoostOff	關閉：下載方式與 Telegram X 相同。
 XgramDownloadBoostSub	優先處理進行中的下載
 XgramDownloads	下載
-XgramDownloadsClearAsk	要從清單中清除已完成的下載嗎？檔案會保留在此手機上。
 XgramDownloadsDelete	從此手機刪除
 XgramDownloadsDeleteAsk	要從此手機刪除 %1$s 嗎？您可以在聊天中重新下載。
 XgramDownloadsEmpty	這裡還沒有內容
-XgramDownloadsEmptyText	您傳送的內容在上傳時會顯示在這裡。您點按下載的檔案、影片和音樂會留在這裡，方便再次找到。
 XgramDownloadsFinished	已完成
 XgramDownloadsHeaderInfo	上傳或下載檔案時顯示，並附帶進度
 XgramDownloadsPauseAll	全部暫停
@@ -4613,6 +4611,12 @@ XgramTranscribing	正在轉為文字…
 XgramTranscriptEmpty	這則語音訊息中沒有語音
 XgramTranscriptFailed	無法將這則語音訊息轉為文字
 XgramTransfers	上傳和下載
+XgramTransfersClearAsk	要從此頁面清除所有已完成的項目嗎？你的檔案和訊息會留在原處。
+XgramTransfersDelete	同時刪除已下載的檔案
+XgramTransfersDeleteAsk	已下載的檔案會在完成 %1$s後從這支手機刪除，更早的會立即刪除。只要對應的訊息還在，你就可以重新下載。你傳送的檔案會保留。
+XgramTransfersEmptyText	你傳送的和點按下載的內容會顯示在這裡，並附上進度。它們會留在這裡，方便你再次找到。
+XgramTransfersKeep	已完成項目保留
+XgramTransfersKeepAll	直到我清除
 XgramTranslateChat	翻譯對話
 XgramTranslateChatOff	這個對話中的訊息不再翻譯。
 XgramTranslateChatOn	這個對話中的訊息會翻譯成%1$s。

@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Sederhana: seperti Rendah, dan muat turun automatik vid
 XgramDownloadBoostOff	Mati: muat turun berfungsi seperti dalam Telegram X.
 XgramDownloadBoostSub	Utamakan muat turun aktif
 XgramDownloads	Muat turun
-XgramDownloadsClearAsk	Alih keluar muat turun yang selesai daripada senarai? Fail kekal pada telefon ini.
 XgramDownloadsDelete	Padam daripada telefon ini
 XgramDownloadsDeleteAsk	Padam %1$s daripada telefon ini? Anda boleh memuat turunnya semula daripada sembangnya.
 XgramDownloadsEmpty	Belum ada apa-apa di sini
-XgramDownloadsEmptyText	Apa yang anda hantar muncul di sini semasa dimuat naik. Fail, video dan muzik yang anda ketik untuk dimuat turun kekal di sini supaya mudah dicari semula.
 XgramDownloadsFinished	Selesai
 XgramDownloadsHeaderInfo	Muncul semasa fail dimuat naik atau dimuat turun, dengan kemajuannya
 XgramDownloadsPauseAll	Jeda semua
@@ -4613,6 +4611,12 @@ XgramTranscribing	Mentranskripsikan…
 XgramTranscriptEmpty	Tiada pertuturan dalam mesej suara ini
 XgramTranscriptFailed	Tidak dapat menukar mesej suara ini kepada teks
 XgramTransfers	Muat naik dan muat turun
+XgramTransfersClearAsk	Kosongkan semua yang selesai daripada halaman ini? Fail dan mesej anda kekal di tempatnya.
+XgramTransfersDelete	Padam juga fail yang dimuat turun
+XgramTransfersDeleteAsk	Fail yang dimuat turun dipadamkan daripada telefon ini %1$s selepas selesai, yang lebih lama serta-merta. Anda boleh memuat turunnya semula selagi mesejnya masih ada. Fail yang anda hantar kekal.
+XgramTransfersEmptyText	Apa yang anda hantar dan apa yang anda ketik untuk dimuat turun muncul di sini, bersama kemajuannya. Ia kekal di sini supaya anda dapat mencarinya semula.
+XgramTransfersKeep	Yang selesai kekal selama
+XgramTransfersKeepAll	Sehingga saya kosongkan
 XgramTranslateChat	Terjemah sembang
 XgramTranslateChatOff	Mesej dalam sembang ini tidak lagi diterjemah.
 XgramTranslateChatOn	Mesej dalam sembang ini diterjemah ke %1$s.

@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Medie: ca la Redusă, iar descărcările automate de vi
 XgramDownloadBoostOff	Dezactivat: descărcările funcționează ca în Telegram X.
 XgramDownloadBoostSub	Dă prioritate descărcărilor active
 XgramDownloads	Descărcări
-XgramDownloadsClearAsk	Elimini din listă descărcările finalizate? Fișierele rămân pe acest telefon.
 XgramDownloadsDelete	Șterge de pe acest telefon
 XgramDownloadsDeleteAsk	Ștergi %1$s de pe acest telefon? Poți descărca din nou din conversație.
 XgramDownloadsEmpty	Încă nu e nimic aici
-XgramDownloadsEmptyText	Ce trimiți apare aici cât timp se încarcă. Fișierele, videoclipurile și muzica pe care le atingi pentru descărcare rămân aici, ca să le găsești din nou.
 XgramDownloadsFinished	Finalizate
 XgramDownloadsHeaderInfo	Apare cât timp se încarcă sau se descarcă fișiere, cu progresul lor
 XgramDownloadsPauseAll	Pune tot în pauză
@@ -4613,6 +4611,12 @@ XgramTranscribing	Se transcrie…
 XgramTranscriptEmpty	Nu s-a detectat vorbire în acest mesaj vocal
 XgramTranscriptFailed	Acest mesaj vocal nu a putut fi transformat în text
 XgramTransfers	Încărcări și descărcări
+XgramTransfersClearAsk	Elimini tot ce s-a terminat de pe această pagină? Fișierele și mesajele tale rămân la locul lor.
+XgramTransfersDelete	Șterge și fișierele descărcate
+XgramTransfersDeleteAsk	Fișierele descărcate se șterg de pe acest telefon când trece acest timp: %1$s, cele mai vechi imediat. Le poți descărca din nou cât timp mesajele lor există. Fișierele trimise de tine rămân.
+XgramTransfersEmptyText	Ce trimiți și ce atingi ca să descarci apare aici, cu progresul lui. Rămâne aici, ca să îl găsești din nou.
+XgramTransfersKeep	Cele terminate rămân
+XgramTransfersKeepAll	Până le șterg eu
 XgramTranslateChat	Tradu conversația
 XgramTranslateChatOff	Mesajele din această conversație nu se mai traduc.
 XgramTranslateChatOn	Mesajele din această conversație se traduc în %1$s.

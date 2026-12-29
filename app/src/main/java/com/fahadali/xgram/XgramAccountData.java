@@ -41,6 +41,7 @@ public final class XgramAccountData {
     com.fahadali.xgram.later.XgramLaterRecord.PREFIX, // Later
     com.fahadali.xgram.chats.XgramLocalArchive.PREFIX, // Archive on this phone
     com.fahadali.xgram.chats.XgramShareFavorites.PREFIX, // Favorite chats
+    com.fahadali.xgram.files.XgramSentFiles.PREFIX, // Uploads and downloads: what was sent
     com.fahadali.xgram.chats.XgramHiddenChats.PREFIX, com.fahadali.xgram.chats.XgramHiddenChats.PIN_PREFIX, // Hidden chats
     com.fahadali.xgram.topics.XgramChannelInbox.KEY_MERGED_PREFIX, // Messages to a channel shown in one chat
     com.fahadali.xgram.chats.XgramLocalTime.PREFIX, // Local time set for someone
@@ -71,6 +72,7 @@ public final class XgramAccountData {
       com.fahadali.xgram.chats.XgramLocalArchive.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramHiddenChats.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramShareFavorites.reload();
+      com.fahadali.xgram.files.XgramSentFiles.forgetAccount(accountId);
       XgramDeleted.forgetAccount(accountId);
       XgramLocalRead.forgetAccount(accountId);
       com.fahadali.xgram.topics.XgramForumUnread.forgetAccount(accountId);

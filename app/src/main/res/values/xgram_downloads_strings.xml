@@ -8,7 +8,11 @@
   <string name="XgramDownloads">Downloads</string>
   <string name="XgramDownloadsHeaderInfo">Shows up while files upload or download, with their progress</string>
   <string name="XgramDownloadsEmpty">Nothing here yet</string>
-  <string name="XgramDownloadsEmptyText">What you send shows up here while it uploads. Files, videos and music you tap to download stay here, so you find them again.</string>
+  <string name="XgramTransfersEmptyText">What you send and what you tap to download shows up here, with its progress. It stays here, so you find it again.</string>
+  <string name="XgramTransfersKeep">Finished ones stay for</string>
+  <string name="XgramTransfersDelete">Delete downloaded files too</string>
+  <string name="XgramTransfersDeleteAsk">Downloaded files leave this phone %1$s after they finished, older ones right away. You can download them again as long as their messages are there. Files you sent stay.</string>
+  <string name="XgramTransfersKeepAll">Until I clear them</string>
   <string name="XgramDownloadsFinished">Finished</string>
   <string name="XgramDownloadsPaused">Paused</string>
   <string name="XgramDownloadsPauseAll">Pause all</string>
@@ -18,6 +22,6 @@
   <string name="XgramDownloadsRemove">Remove from the list</string>
   <string name="XgramDownloadsDelete">Delete from this phone</string>
   <string name="XgramDownloadsDeleteAsk">Delete %1$s from this phone? You can download it again from its chat.</string>
-  <string name="XgramDownloadsClearAsk">Clear the finished downloads from the list? The files stay on this phone.</string>
+  <string name="XgramTransfersClearAsk">Clear everything finished from this page? Your files and messages stay where they are.</string>
   <string name="XgramDownloadsText">What you are sending and what you download, from all chats, with progress. Pause a download and resume it later, even after closing the app, and find your files again</string>
 </resources>

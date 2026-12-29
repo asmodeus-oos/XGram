@@ -16,15 +16,19 @@ package com.fahadali.xgram.compose.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
@@ -42,10 +46,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -159,7 +166,7 @@ fun ConfirmDialog(spec: ConfirmSpec, onDismiss: () -> Unit) {
           spec.onConfirm()
           host.changed()
         },
-        colors = if (spec.destructive) ButtonDefaults.textButtonColors(contentColor = cs.error) else ButtonDefaults.textButtonColors()
+        colors = if (spec.destructive || spec.check?.isOn == true) ButtonDefaults.textButtonColors(contentColor = cs.error) else ButtonDefaults.textButtonColors()
       ) {
         Text(spec.confirm)
       }
@@ -173,7 +180,23 @@ fun ConfirmDialog(spec: ConfirmSpec, onDismiss: () -> Unit) {
       }
     },
     title = spec.title?.let { title -> { Text(title) } },
-    text = { Text(spec.text) }
+    text = {
+      val check = spec.check
+      if (check == null) {
+        Text(spec.text)
+      } else {
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+          Text(spec.text)
+          Row(
+            Modifier.fillMaxWidth().padding(top = 12.dp).clip(MaterialTheme.shapes.medium).toggleable(check.isOn, role = Role.Checkbox) { check.isOn = it }.heightIn(min = 56.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Checkbox(checked = check.isOn, onCheckedChange = null, modifier = Modifier.padding(horizontal = 12.dp))
+            Text(check.text, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, modifier = Modifier.weight(1f))
+          }
+        }
+      }
+    }
   )
 }
 

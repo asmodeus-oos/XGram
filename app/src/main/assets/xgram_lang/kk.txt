@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Орташа: «Төмен» сияқты, әрі бе�
 XgramDownloadBoostOff	Өшірулі: жүктеу Telegram X-тегідей жұмыс істейді.
 XgramDownloadBoostSub	Белсенді жүктеулерге басымдық беру
 XgramDownloads	Жүктеулер
-XgramDownloadsClearAsk	Аяқталған жүктеулер тізімнен алынсын ба? Файлдар осы телефонда қалады.
 XgramDownloadsDelete	Осы телефоннан жою
 XgramDownloadsDeleteAsk	%1$s осы телефоннан жойылсын ба? Оны чатынан қайта жүктеуге болады.
 XgramDownloadsEmpty	Мұнда әзірге ештеңе жоқ
-XgramDownloadsEmptyText	Жіберіп жатқаныңыз жүктеліп болғанша осында көрінеді. Жүктеу үшін түрткен файлдар, бейнелер мен музыка қайта табуыңыз үшін осында қалады.
 XgramDownloadsFinished	Аяқталған
 XgramDownloadsHeaderInfo	Файлдар жіберіліп немесе жүктеліп жатқанда олардың барысымен бірге көрінеді
 XgramDownloadsPauseAll	Барлығын кідірту
@@ -4613,6 +4611,12 @@ XgramTranscribing	Мәтінге айналдырылуда…
 XgramTranscriptEmpty	Бұл дауыстық хабарламада сөз жоқ
 XgramTranscriptFailed	Бұл дауыстық хабарламаны мәтінге айналдыру мүмкін болмады
 XgramTransfers	Жіберу және жүктеу
+XgramTransfersClearAsk	Осы беттен аяқталғанның бәрін алып тастау керек пе? Файлдарыңыз бен хабарларыңыз орнында қалады.
+XgramTransfersDelete	Жүктелген файлдарды да жою
+XgramTransfersDeleteAsk	Жүктелген файлдар мына уақыт өткенде осы телефоннан жойылады: %1$s, ескілері бірден. Хабарлары тұрғанда оларды қайта жүктей аласыз. Сіз жіберген файлдар қалады.
+XgramTransfersEmptyText	Жіберіп жатқаныңыз бен жүктеу үшін түрткеніңіз барысымен бірге осында көрінеді. Қайта табуыңыз үшін осында қалады.
+XgramTransfersKeep	Аяқталғандары қалады
+XgramTransfersKeepAll	Өзім тазалағанша
 XgramTranslateChat	Чатты аудару
 XgramTranslateChatOff	Бұл чаттағы хабарламалар енді аударылмайды.
 XgramTranslateChatOn	Бұл чаттағы хабарламалар мына тілге аударылады: %1$s.

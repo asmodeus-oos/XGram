@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Середня: як «Низька», а автоза�
 XgramDownloadBoostOff	Вимкнено: завантаження працюють як у Telegram X.
 XgramDownloadBoostSub	Спершу активні завантаження
 XgramDownloads	Завантаження
-XgramDownloadsClearAsk	Прибрати завершені завантаження зі списку? Файли залишаться на цьому телефоні.
 XgramDownloadsDelete	Видалити з цього телефону
 XgramDownloadsDeleteAsk	Видалити %1$s з цього телефону? Файл можна знову завантажити з чату.
 XgramDownloadsEmpty	Тут поки нічого немає
-XgramDownloadsEmptyText	Те, що ви надсилаєте, видно тут під час надсилання. Файли, відео й музика, які ви завантажуєте, залишаються тут, щоб їх було легко знайти.
 XgramDownloadsFinished	Завершені
 XgramDownloadsHeaderInfo	З’являється, поки файли надсилаються або завантажуються, і показує їхній перебіг
 XgramDownloadsPauseAll	Призупинити всі
@@ -4613,6 +4611,12 @@ XgramTranscribing	Розшифровуємо…
 XgramTranscriptEmpty	У цьому голосовому повідомленні немає мовлення
 XgramTranscriptFailed	Не вдалося перетворити це голосове повідомлення на текст
 XgramTransfers	Надсилання і завантаження
+XgramTransfersClearAsk	Прибрати все завершене з цієї сторінки? Ваші файли й повідомлення залишаться на місці.
+XgramTransfersDelete	Видаляти й завантажені файли
+XgramTransfersDeleteAsk	Завантажені файли видаляються з цього телефону, коли мине цей час: %1$s, старіші одразу. Їх можна знову завантажити, доки існують їхні повідомлення. Надіслані вами файли залишаються.
+XgramTransfersEmptyText	Тут видно те, що ви надсилаєте й завантажуєте, і як іде справа. Усе залишається тут, щоб ви могли знайти це знову.
+XgramTransfersKeep	Завершені залишаються
+XgramTransfersKeepAll	Доки я не приберу
 XgramTranslateChat	Перекласти чат
 XgramTranslateChatOff	Повідомлення в цьому чаті більше не перекладаються.
 XgramTranslateChatOn	Повідомлення в цьому чаті перекладаються. Мова перекладу: %1$s.

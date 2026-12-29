@@ -30,8 +30,8 @@ import org.thunderdog.challegram.telegram.Tdlib
 
 /**
  * What you are sending, from all chats: how far each file is, and those that couldn't be sent, until they are sent again or
- * removed. It is on the page of the downloads (compose/pages/DownloadsPage.kt) and in the ring over the chat list
- * ([XgramDownloads]). TDLib has no list of its own for this: it tells about every message as it is sent, and once more after a
+ * removed. It is on the page of the downloads (compose/pages/DownloadsPage.kt), where files, videos, music and pictures stay after
+ * that ([XgramSentFiles]), and in the ring over the chat list ([XgramDownloads]). TDLib has no list of its own for this: it tells about every message as it is sent, and once more after a
  * restart about those still on their way, so they are kept here while the app runs. One per account. Main thread.
  */
 @Stable
@@ -126,9 +126,13 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
     }
   }
 
-  private fun onSent(chatId: Long, oldMessageId: Long) {
-    val upload = find(chatId, oldMessageId) ?: return
+  private fun onSent(message: TdApi.Message, messageId: Long, oldMessageId: Long) {
+    val upload = find(message.chatId, oldMessageId) ?: return
     remove(upload)
+    if (isKept(message) && message.schedulingState == null) { // a scheduled one goes out later, as another message
+      XgramSentFiles.add(tdlib.id(), message.chatId, messageId)
+      sentListeners.forEach { it.onSent(message) }
+    }
     done += upload.size
     doneCount++
     changed(true)
@@ -144,6 +148,7 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
   }
 
   private fun onDeleted(chatId: Long, messageIds: LongArray) {
+    if (XgramSentFiles.remove(tdlib.id(), chatId, messageIds)) sentListeners.forEach { it.onSentGone(chatId, messageIds) }
     val gone = items.filter { it.chatId == chatId && it.id in messageIds }
     if (gone.isEmpty()) return
     gone.forEach { remove(it) }
@@ -155,6 +160,55 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
     items.toList().forEach { remove(it) }
     changed()
   }
+
+  // What was sent stays on the page
+
+  interface SentListener {
+    fun onSent(message: TdApi.Message)
+    fun onSentGone(chatId: Long, messageIds: LongArray)
+  }
+
+  private val sentListeners = ArrayList<SentListener>()
+
+  fun addSentListener(listener: SentListener) {
+    sentListeners.add(listener)
+  }
+
+  fun removeSentListener(listener: SentListener) {
+    sentListeners.remove(listener)
+  }
+
+  /** What was sent, chat by chat as TDLib finds it; [onDone] once that is all. Those deleted meanwhile leave the list. */
+  fun loadSent(onFound: (TdApi.Message) -> Unit, onDone: () -> Unit) {
+    val ids = XgramSentFiles.ids(tdlib.id())
+    val asks = ids.indices.step(2).groupBy({ ids[it] }, { ids[it + 1] }).flatMap { (chatId, messageIds) -> messageIds.chunked(100).map { chatId to it.toLongArray() } }
+    var left = asks.size
+    if (left == 0) {
+      onDone()
+      return
+    }
+    asks.forEach { (chatId, messageIds) ->
+      tdlib.send(TdApi.GetMessages(chatId, messageIds), Tdlib.ResultHandler<TdApi.Messages> { result, _ ->
+        tdlib.ui().post {
+          val found = result?.messages
+          if (found != null && found.size == messageIds.size) { // else there is no connection, or the chat isn't known now
+            val gone = messageIds.filterIndexed { i, _ -> found[i] == null }
+            if (gone.isNotEmpty()) XgramSentFiles.remove(tdlib.id(), chatId, gone.toLongArray())
+            val still = XgramSentFiles.ids(tdlib.id()).toHashSet() // cleared while it was asked
+            found.forEach { if (it != null && it.id in still && isKept(it)) onFound(it) }
+          }
+          if (--left == 0) onDone()
+        }
+      })
+    }
+  }
+
+  /** Off the page; the message and the file stay where they are. */
+  fun forget(message: TdApi.Message) {
+    XgramSentFiles.remove(tdlib.id(), message.chatId, longArrayOf(message.id))
+  }
+
+  fun forgetAll() = XgramSentFiles.clear(tdlib.id())
 
   /** Sends one that failed again, with the others of its album that failed: sent one by one, they would arrive apart. */
   fun retry(upload: Upload) {
@@ -183,6 +237,9 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
     private fun fileOf(message: TdApi.Message): TdApi.File? =
       if (XgramDownloads.isSecret(message.chatId) || XDriveIndex.isIndexDocument(message)) null else XDriveItems.fileOf(message)
 
+    /** Worth finding again, as with the downloads, and pictures: you look for them where you sent them. Not voice and round messages. */
+    private fun isKept(message: TdApi.Message): Boolean = message.content is TdApi.MessagePhoto || XgramDownloads.isListed(message)
+
     /** A message begins its way. One whose file Telegram has already (forwarded, sent before) has nothing to upload. */
     @JvmStatic
     fun onSending(tdlib: Tdlib, message: TdApi.Message) {
@@ -194,8 +251,9 @@ class XgramUploads private constructor(private val tdlib: Tdlib) : FileUpdateLis
 
     @JvmStatic
     fun onSent(tdlib: Tdlib, update: TdApi.UpdateMessageSendSucceeded) {
-      val chatId = update.message.chatId
-      tdlib.ui().post { of(tdlib).onSent(chatId, update.oldMessageId) }
+      val message = update.message
+      val messageId = message.id
+      tdlib.ui().post { of(tdlib).onSent(message, messageId, update.oldMessageId) }
     }
 
     @JvmStatic

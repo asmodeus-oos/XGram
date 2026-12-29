@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Średnia: jak „Mała”, a automatyczne pobieranie fi
 XgramDownloadBoostOff	Wyłączone: pobieranie działa jak w Telegramie X.
 XgramDownloadBoostSub	Pierwszeństwo dla aktywnych pobrań
 XgramDownloads	Pobrane
-XgramDownloadsClearAsk	Usunąć ukończone pobrania z listy? Pliki zostaną na tym telefonie.
 XgramDownloadsDelete	Usuń z tego telefonu
 XgramDownloadsDeleteAsk	Usunąć %1$s z tego telefonu? Możesz pobrać ten plik ponownie z czatu.
 XgramDownloadsEmpty	Nic tu jeszcze nie ma
-XgramDownloadsEmptyText	To, co wysyłasz, widać tu podczas wysyłania. Pliki, filmy i muzyka, które pobierasz, zostają tutaj, żeby łatwo je odnaleźć.
 XgramDownloadsFinished	Ukończone
 XgramDownloadsHeaderInfo	Pojawia się podczas wysyłania lub pobierania plików i pokazuje postęp
 XgramDownloadsPauseAll	Wstrzymaj wszystkie
@@ -4613,6 +4611,12 @@ XgramTranscribing	Transkrybowanie…
 XgramTranscriptEmpty	W tej wiadomości głosowej nie ma mowy
 XgramTranscriptFailed	Nie udało się zamienić tej wiadomości głosowej na tekst
 XgramTransfers	Wysyłane i pobrane
+XgramTransfersClearAsk	Usunąć wszystko, co ukończone, z tej strony? Twoje pliki i wiadomości zostają na miejscu.
+XgramTransfersDelete	Usuwaj też pobrane pliki
+XgramTransfersDeleteAsk	Pobrane pliki są usuwane z tego telefonu, gdy minie ten czas: %1$s, starsze od razu. Można je znowu pobrać, dopóki istnieją ich wiadomości. Wysłane przez ciebie pliki zostają.
+XgramTransfersEmptyText	To, co wysyłasz i co pobierasz dotknięciem, widać tutaj razem z postępem. Zostaje tutaj, żeby łatwo było to znaleźć.
+XgramTransfersKeep	Ukończone zostają
+XgramTransfersKeepAll	Aż je usunę
 XgramTranslateChat	Przetłumacz czat
 XgramTranslateChatOff	Wiadomości w tym czacie nie są już tłumaczone.
 XgramTranslateChatOn	Wiadomości w tym czacie są tłumaczone na: %1$s.

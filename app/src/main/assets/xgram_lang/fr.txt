@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Moyenne : comme Faible, et les téléchargements autom
 XgramDownloadBoostOff	Désactivé : les téléchargements fonctionnent comme dans Telegram X.
 XgramDownloadBoostSub	Donner la priorité aux téléchargements en cours
 XgramDownloads	Téléchargements
-XgramDownloadsClearAsk	Retirer les téléchargements terminés de la liste ? Les fichiers restent sur ce téléphone.
 XgramDownloadsDelete	Supprimer de ce téléphone
 XgramDownloadsDeleteAsk	Supprimer %1$s de ce téléphone ? Vous pourrez le télécharger à nouveau depuis son chat.
 XgramDownloadsEmpty	Rien ici pour le moment
-XgramDownloadsEmptyText	Ce que vous envoyez apparaît ici pendant l’envoi. Les fichiers, vidéos et musiques que vous touchez pour les télécharger restent ici, pour que vous les retrouviez.
 XgramDownloadsFinished	Terminés
 XgramDownloadsHeaderInfo	Apparaît pendant l’envoi ou le téléchargement de fichiers, avec leur progression
 XgramDownloadsPauseAll	Tout mettre en pause
@@ -4613,6 +4611,12 @@ XgramTranscribing	Transcription…
 XgramTranscriptEmpty	Aucune parole dans ce message vocal
 XgramTranscriptFailed	Impossible de convertir ce message vocal en texte
 XgramTransfers	Envois et téléchargements
+XgramTransfersClearAsk	Retirer tout ce qui est terminé de cette page ? Tes fichiers et tes messages restent où ils sont.
+XgramTransfersDelete	Supprimer aussi les fichiers téléchargés
+XgramTransfersDeleteAsk	Les fichiers téléchargés sont supprimés de ce téléphone %1$s après la fin du téléchargement, les plus anciens tout de suite. Tu peux les retélécharger tant que leurs messages existent. Les fichiers que tu as envoyés restent.
+XgramTransfersEmptyText	Ce que tu envoies et ce que tu touches pour télécharger apparaît ici, avec sa progression. Ça reste ici pour que tu le retrouves.
+XgramTransfersKeep	Les terminés restent
+XgramTransfersKeepAll	Jusqu'à ce que je les retire
 XgramTranslateChat	Traduire l'échange
 XgramTranslateChatOff	Les messages de cet échange ne sont plus traduits.
 XgramTranslateChatOn	Les messages de cet échange sont traduits en %1$s.

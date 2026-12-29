@@ -27,15 +27,22 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.CheckableDropdownMenuItem
+import androidx.compose.material3.SelectableDropdownMenuItem
+import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
@@ -44,6 +51,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -79,15 +87,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramHiddenChats
+import com.fahadali.xgram.compose.ConfirmCheck
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.SlideMenuRows
 import com.fahadali.xgram.compose.ui.SwipeState
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.rememberPageSettled
 import com.fahadali.xgram.compose.ui.rememberSwipeState
 import com.fahadali.xgram.compose.ui.str
@@ -95,6 +106,7 @@ import com.fahadali.xgram.compose.ui.swipeAway
 import com.fahadali.xgram.compose.ui.swipedRow
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.files.XgramDownloads
+import com.fahadali.xgram.files.XgramSentFiles
 import com.fahadali.xgram.files.XgramUploads
 import com.fahadali.xgram.xdrive.XDriveActions
 import com.fahadali.xgram.xdrive.XDriveItems
@@ -110,11 +122,11 @@ import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.telegram.TdlibManager
 import org.thunderdog.challegram.tool.Strings
 
-/** A file on the list. Its numbers change on the main thread, with TDLib's updates. */
+/** A file on the list. Its numbers change on the main thread, with TDLib's updates. [isSent]: you sent it, it isn't a download. */
 @Stable
-private class DownloadItem(entry: TdApi.FileDownload) {
+private class DownloadItem(entry: TdApi.FileDownload, val isSent: Boolean = false) {
   val fileId: Int = entry.fileId
-  val key: String = "f:" + entry.fileId
+  val key: String = if (isSent) keyOfSent(entry.message.chatId, entry.message.id) else "f:" + entry.fileId
   val message: TdApi.Message = entry.message
   val addDate: Int = entry.addDate
 
@@ -137,8 +149,11 @@ private class DownloadItem(entry: TdApi.FileDownload) {
   }
 
   val isFinished: Boolean get() = completeDate != 0 || isHere
-  /** It was finished, and the file was cleared from the phone since. */
-  val isGone: Boolean get() = completeDate != 0 && !isHere
+  val finishDate: Int get() = if (completeDate != 0) completeDate else addDate
+  /** It was finished, and the file was cleared from the phone since. What was sent is in its chat all the same. */
+  val isGone: Boolean get() = completeDate != 0 && !isHere && !isSent
+  /** Its row offers a menu, there is nothing to pause or to go on with. */
+  val hasMenu: Boolean get() = isHere || isSent
   val isRunning: Boolean get() = !isFinished && !isPaused
   val progress: Float get() = if (size > 0L) (loaded.toDouble() / size).toFloat().coerceIn(0f, 1f) else 0f
 
@@ -160,6 +175,13 @@ private class DownloadItem(entry: TdApi.FileDownload) {
     return (loaded - before).coerceAtLeast(0L)
   }
 }
+
+private fun keyOfSent(chatId: Long, messageId: Long): String = "u:$chatId:$messageId"
+
+private const val DAY_SECONDS = 24 * 60 * 60
+
+/** How long something finished can stay on the page, in days; 0: until it is cleared. */
+private val KEEP_DAYS = intArrayOf(1, 7, 30, 0)
 
 /** Bytes a second, evened out; 0 while nothing moves. */
 @Stable
@@ -188,13 +210,24 @@ private class Speed {
 }
 
 @Stable
-private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateListener, FileUpdateListener, XgramHiddenChats.Listener {
+private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateListener, FileUpdateListener, XgramHiddenChats.Listener, XgramUploads.SentListener {
   val tdlib: Tdlib = host.tdlib
   private val items = mutableStateMapOf<Int, DownloadItem>()
+  /** What was sent, by its key. */
+  private val sent = mutableStateMapOf<String, DownloadItem>()
   private var isClosed = false
 
-  var isLoaded by mutableStateOf(false)
+  private var isListLoaded by mutableStateOf(false)
+  private var isSentLoaded by mutableStateOf(false)
+  val isLoaded: Boolean get() = isListLoaded && isSentLoaded
+
+  /** Something finished leaves the page after this many days, 0: it stays until it is cleared. */
+  var keepDays by mutableIntStateOf(XgramSettings.instance().transfersDays())
     private set
+  /** Its downloaded file leaves the phone then too, not only the page. */
+  var deletesFiles by mutableStateOf(XgramSentFiles.deletesAfterDays(tdlib.id()) > 0)
+    private set
+  private var now by mutableLongStateOf(time())
   var searching by mutableStateOf(false)
   var query by mutableStateOf("")
   /** Goes up when chats are hidden or shown again. */
@@ -206,7 +239,10 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
   var received = 0L
     private set
 
-  private fun isShown(chatId: Long): Boolean = !XgramHiddenChats.isHidden(tdlib, chatId) && !tdlib.hasPasscode(chatId)
+  /** The server's, as the dates of the messages and downloads are. */
+  private fun time(): Long = tdlib.currentTimeMillis() / 1000L
+
+  private fun isShown(chatId: Long): Boolean = XgramDownloads.isOnPage(tdlib, chatId)
 
   /** What you are sending. */
   val sending: XgramUploads = XgramUploads.of(tdlib)
@@ -222,7 +258,8 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
   private val all: List<DownloadItem> by derivedStateOf {
     hiddenChanges
     host.version
-    items.values.filter { isShown(it.message.chatId) }
+    val since = if (keepDays > 0) now - keepDays * DAY_SECONDS else 0L
+    (items.values + sent.values).filter { isShown(it.message.chatId) && (!it.isFinished || it.finishDate >= since) }
       .sortedWith(compareByDescending<DownloadItem> { if (it.isFinished && it.completeDate != 0) it.completeDate else it.addDate }.thenByDescending { it.fileId })
   }
   val isEmpty: Boolean by derivedStateOf { all.isEmpty() && allUploads.isEmpty() }
@@ -250,15 +287,60 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
   fun open() {
     tdlib.listeners().subscribeToDownloadsListUpdates(this)
     XgramHiddenChats.addListener(this)
+    sending.addSentListener(this)
     load("")
+    sending.loadSent({ if (!isClosed) onSent(it) }) { isSentLoaded = true }
   }
 
   fun close() {
     isClosed = true
     tdlib.listeners().unsubscribeFromDownloadsListUpdates(this)
     XgramHiddenChats.removeListener(this)
+    sending.removeSentListener(this)
     items.keys.toList().forEach { tdlib.listeners().removeFileListener(it, this) }
   }
+
+  /** Asks first when files would leave the phone sooner than now. Until they are cleared nothing leaves by itself. */
+  fun keepFor(days: Int) {
+    if (days == keepDays) return
+    if (deletesFiles && days in 1..<keepDays) askToDelete(days) else keepFor(days, deletesFiles && days > 0)
+  }
+
+  fun setDeletesFiles(delete: Boolean) {
+    if (delete) askToDelete(keepDays) else keepFor(keepDays, false)
+  }
+
+  private fun askToDelete(days: Int) = host.confirm(
+    ConfirmSpec(
+      title = Lang.getString(R.string.XgramTransfersDelete), text = Lang.getString(R.string.XgramTransfersDeleteAsk, Lang.plural(R.string.xDays, days.toLong())),
+      confirm = Lang.getString(R.string.Delete), destructive = true
+    ) { keepFor(days, true) }
+  )
+
+  private fun keepFor(days: Int, delete: Boolean) {
+    XgramSettings.instance().setTransfersDays(days)
+    XgramSentFiles.setDeletesAfterDays(tdlib.id(), if (delete) days else 0)
+    now = time()
+    keepDays = days
+    deletesFiles = delete
+    XgramDownloads.deleteOldFiles(tdlib)
+  }
+
+  /** While the page is open, its finished ones get older too. */
+  suspend fun watchTime() {
+    while (true) {
+      now = time()
+      delay(60_000L)
+    }
+  }
+
+  override fun onSent(message: TdApi.Message) {
+    val file = XDriveItems.fileOf(message) ?: return
+    val item = DownloadItem(TdApi.FileDownload(file.id, message, message.date, message.date, false), isSent = true)
+    sent[item.key] = item
+  }
+
+  override fun onSentGone(chatId: Long, messageIds: LongArray) = messageIds.forEach { sent.remove(keyOfSent(chatId, it)) }
 
   fun closeSearch() {
     searching = false
@@ -274,7 +356,7 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
       post {
         result?.files?.forEach { if (it != null) put(it) }
         val next = result?.nextOffset
-        if (next.isNullOrEmpty()) isLoaded = true else load(next)
+        if (next.isNullOrEmpty()) isListLoaded = true else load(next)
       }
     })
   }
@@ -350,6 +432,7 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
 
   fun tap(item: DownloadItem) {
     when {
+      item.isSent && !item.isHere -> showInChat(item)
       item.isRunning -> pause(item)
       !item.isHere -> resume(item)
       item.message.content is TdApi.MessageText -> showInChat(item) // a file in a link's preview
@@ -374,29 +457,44 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
 
   /** Off the list; the file stays on the phone. */
   fun remove(item: DownloadItem) {
+    if (item.isSent) {
+      sent.remove(item.key)
+      sending.forget(item.message)
+      return
+    }
     if (!item.isFinished) stopInXDrive(item)
     take(item.fileId) // at once, the update says the same
     XgramDownloads.remove(tdlib, item.fileId, item.file, item.isFinished, false)
   }
 
   fun removeByKey(key: String) {
-    items.values.firstOrNull { it.key == key }?.let { remove(it) }
+    (sent[key] ?: items.values.firstOrNull { it.key == key })?.let { remove(it) }
   }
 
   fun deleteFromPhone(item: DownloadItem) {
     host.confirm(
       ConfirmSpec(text = Lang.getString(R.string.XgramDownloadsDeleteAsk, XDriveItems.shownTitle(item.message)), confirm = Lang.getString(R.string.Delete), destructive = true) {
-        item.file?.let {
-          TdlibManager.instance().player().stopPlaybackIfPlayingAnyOf(arrayOf(it))
-          host.activity.closeFilePip(arrayOf(it))
-        }
-        XgramDownloads.remove(tdlib, item.fileId, item.file, item.isFinished, true)
+        deleteNow(item)
       }
     )
   }
 
+  private fun deleteNow(item: DownloadItem) {
+    item.file?.let {
+      TdlibManager.instance().player().stopPlaybackIfPlayingAnyOf(arrayOf(it))
+      host.activity.closeFilePip(arrayOf(it))
+    }
+    XgramDownloads.remove(tdlib, item.fileId, item.file, item.isFinished, true)
+    take(item.fileId) // at once, the update says the same
+  }
+
   fun clearFinished() {
-    host.confirm(ConfirmSpec(text = Lang.getString(R.string.XgramDownloadsClearAsk), confirm = Lang.getString(R.string.Clear)) {
+    // Only what is seen here can leave the phone, not what is older than it stays or from hidden chats
+    val delete = if (all.any { it.isHere && !it.isSent }) ConfirmCheck(Lang.getString(R.string.XgramTransfersDelete)) else null
+    host.confirm(ConfirmSpec(text = Lang.getString(R.string.XgramTransfersClearAsk), confirm = Lang.getString(R.string.Clear), check = delete) {
+      if (delete?.isOn == true) all.filter { it.isHere && !it.isSent }.forEach { deleteNow(it) }
+      sent.clear()
+      sending.forgetAll()
       XgramDownloads.clearFinished(tdlib)
       // One that was paused here and came another way (its video was watched): for TDLib it isn't finished
       items.values.filter { it.isHere && it.completeDate == 0 }.forEach { remove(it) }
@@ -411,9 +509,9 @@ private class DownloadsState(val host: XgramComposeHost) : DownloadsListUpdateLi
 
 /**
  * Uploads and downloads. On top what you are sending, with how far it is and what couldn't be sent (XgramUploads). Below it the files,
- * videos and music you tapped to download, from all chats: those on their way first, then the finished ones. A tap pauses, goes on or
- * opens; a swipe takes a finished one off the list. TDLib keeps the downloads (XgramDownloads) and goes on after a restart. One page
- * for both designs.
+ * videos and music you tapped to download, from all chats, then what is finished, sent or downloaded, for as long as you like. A tap
+ * pauses, goes on or opens; a swipe takes a finished one off the list. TDLib keeps the downloads (XgramDownloads) and goes on after a
+ * restart. One page for both designs.
  */
 @Composable
 fun DownloadsPage() {
@@ -425,6 +523,7 @@ fun DownloadsPage() {
   }
   LaunchedEffect(state, state.isAnyRunning) { if (state.isAnyRunning) state.downSpeed.measure { state.received } }
   LaunchedEffect(state, state.isAnySending) { if (state.isAnySending) state.upSpeed.measure { state.sending.bytes } }
+  LaunchedEffect(state) { state.watchTime() }
   SearchBack(host, state, state.searching) { state.closeSearch() }
   val hidesKeyboard = rememberHidesKeyboard(state.searching)
   val cs = MaterialTheme.colorScheme
@@ -435,10 +534,62 @@ fun DownloadsPage() {
         state.searching, state.query, { state.query = it }, { state.closeSearch() }
       ) {
         if (!state.isEmpty) IconButton(onClick = { state.searching = true }) { Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = str(R.string.Search)) }
+        KeepButton(state)
       }
       DownloadsList(state, Modifier.weight(1f).fillMaxWidth().nestedScroll(hidesKeyboard))
     }
   }
+}
+
+/** For how long finished ones stay on the page. It is there on an empty page too: nothing finished may be new enough. */
+@Composable
+private fun KeepButton(state: DownloadsState) {
+  var menu by remember { mutableStateOf(false) }
+  val label = str(R.string.XgramTransfersKeep)
+  Box {
+    IconButton(onClick = { menu = true }) { Icon(tgxIcon(R.drawable.baseline_history_24), contentDescription = label) }
+    DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
+      val groups = if (state.keepDays > 0) 2 else 1
+      DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, groups), containerColor = menuContainerColor) {
+        Text(
+          label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.widthIn(max = 260.dp).padding(horizontal = 16.dp, vertical = 10.dp).semantics { heading() }
+        )
+        KEEP_DAYS.forEachIndexed { i, days ->
+          SelectableDropdownMenuItem(
+            selected = state.keepDays == days,
+            onClick = {
+              menu = false
+              state.keepFor(days)
+            },
+            text = { Text(keepName(days)) }, shapes = MenuDefaults.itemShape(i, KEEP_DAYS.size),
+            selectedLeadingIcon = { Icon(tgxIcon(R.drawable.baseline_check_24), null) }
+          )
+        }
+      }
+      if (groups > 1) {
+        Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+        DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, groups), containerColor = menuContainerColor) {
+          CheckableDropdownMenuItem(
+            checked = state.deletesFiles,
+            onCheckedChange = {
+              menu = false
+              state.setDeletesFiles(it)
+            },
+            text = { Text(str(R.string.XgramTransfersDelete)) }, shapes = MenuDefaults.itemShape(0, 1),
+            leadingIcon = { Icon(tgxIcon(R.drawable.baseline_delete_24), null) },
+            checkedLeadingIcon = { Icon(tgxIcon(R.drawable.baseline_check_24), null) }
+          )
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun keepName(days: Int): String {
+  str(R.string.XgramTransfersKeepAll) // a language change draws the number anew as well
+  return if (days == 0) str(R.string.XgramTransfersKeepAll) else Lang.plural(R.string.xDays, days.toLong())
 }
 
 @Composable
@@ -465,7 +616,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
   BoxWithConstraints(modifier) {
     if (state.isEmpty) {
       if (state.isLoaded) {
-        EmptyNote(str(R.string.XgramDownloadsEmptyText), title = str(R.string.XgramDownloadsEmpty), icon = R.drawable.baseline_file_download_24)
+        EmptyNote(str(R.string.XgramTransfersEmptyText), title = str(R.string.XgramDownloadsEmpty), icon = R.drawable.baseline_file_download_24)
       } else {
         Waiting(null)
       }
@@ -477,9 +628,10 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
     }
     val side = ((maxWidth - MaxPageWidth) / 2 + 16.dp).coerceAtLeast(16.dp)
     val moving: LazyItemScope.() -> Modifier = { Modifier.animateItem(fadeIn, move, fadeOut) }
-    fun LazyListScope.title(key: String, text: Int, action: @Composable () -> Unit) = item(key = key, contentType = "title") {
+    fun LazyListScope.title(key: String, text: Int, detail: @Composable () -> String = { "" }, action: @Composable () -> Unit) = item(key = key, contentType = "title") {
       Row(moving().fillMaxWidth().padding(start = 8.dp, top = 12.dp, bottom = 4.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(str(text), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).semantics { heading() })
+        val more = detail()
+        Text(if (more.isEmpty()) str(text) else str(text) + " · " + more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).semantics { heading() })
         action()
       }
     }
@@ -505,7 +657,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
         rows(active, 0)
       }
       if (finished.isNotEmpty()) {
-        title("finished", R.string.XgramDownloadsFinished) {
+        title("finished", R.string.XgramDownloadsFinished, { if (state.keepDays == 0) "" else keepName(state.keepDays) }) {
           if (words.isEmpty()) TextButton(onClick = { state.clearFinished() }) { Text(str(R.string.Clear)) }
         }
         rows(finished, active.size + 5)
@@ -685,7 +837,7 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
     Row(
       Modifier.swipedRow(item.key, swipe, index).fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright)
         .combinedClickable(
-          onClickLabel = str(if (item.isRunning) R.string.XgramBizBotPause else if (!item.isHere) R.string.XgramBizBotResume else R.string.Open),
+          onClickLabel = str(if (item.isHere) R.string.Open else if (item.isSent) R.string.XgramXDriveShowInChat else if (item.isRunning) R.string.XgramBizBotPause else R.string.XgramBizBotResume),
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, name),
           onLongClick = {
             openMenu(false)
@@ -708,7 +860,13 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
       XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
       Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
         Text(name, style = type.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(detailOf(state, item), style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          if (item.isFinished) Icon(
+            tgxIcon(if (item.isSent) R.drawable.baseline_arrow_upward_24 else R.drawable.baseline_arrow_downward_24), tint = if (item.isSent) cs.tertiary else cs.primary,
+            contentDescription = str(if (item.isSent) R.string.XgramUploads else R.string.XgramDownloads), modifier = Modifier.padding(end = 4.dp).size(16.dp)
+          )
+          Text(detailOf(state, item), style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         if (!item.isFinished) {
           val shown by animateFloatAsState(item.progress, motion.slowEffectsSpec(), label = "download")
           LinearWavyProgressIndicator(
@@ -718,7 +876,7 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
           )
         }
       }
-      if (item.isHere) {
+      if (item.hasMenu) {
         Box {
           IconButton(onClick = { openMenu(true) }) { Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = str(R.string.XgramXDriveFolderMenu, name), tint = cs.onSurfaceVariant) }
           RowMenu(options, menu && atDots, slide, closeMenu)
@@ -740,7 +898,7 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
 private fun detailOf(state: DownloadsState, item: DownloadItem): String {
   val size = Strings.buildSize(item.size)
   val parts = when {
-    item.isHere -> listOf(size, XgramR6B5Pages.shortDate((if (item.completeDate != 0) item.completeDate else item.addDate).toLong()))
+    item.hasMenu -> listOf(size, XgramR6B5Pages.shortDate(item.finishDate.toLong()))
     item.isPaused -> listOf(str(R.string.XgramDownloadsPaused), str(R.string.XgramXDriveUploadOf, Strings.buildSize(item.loaded), size))
     else -> listOf(str(R.string.XgramXDriveUploadOf, Strings.buildSize(item.loaded), size))
   }
@@ -766,6 +924,6 @@ private fun optionsOf(state: DownloadsState, item: DownloadItem): List<List<RowO
   }
   val end = ArrayList<RowOption>()
   end.add(RowOption(if (item.isFinished) R.string.XgramDownloadsRemove else R.string.XgramDownloadsStop, R.drawable.baseline_close_24) { state.remove(item) })
-  if (item.isHere) end.add(RowOption(R.string.XgramDownloadsDelete, R.drawable.baseline_delete_24, destructive = true) { state.deleteFromPhone(item) })
+  if (item.isHere && !item.isSent) end.add(RowOption(R.string.XgramDownloadsDelete, R.drawable.baseline_delete_24, destructive = true) { state.deleteFromPhone(item) })
   return listOf(use, end)
 }

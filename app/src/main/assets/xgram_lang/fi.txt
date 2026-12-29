@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Keskitaso: kuten Matala, ja videoiden, tiedostojen ja m
 XgramDownloadBoostOff	Pois: lataukset toimivat kuten Telegram X -sovelluksessa.
 XgramDownloadBoostSub	Priorisoi käynnissä olevat lataukset
 XgramDownloads	Lataukset
-XgramDownloadsClearAsk	Poistetaanko valmiit lataukset luettelosta? Tiedostot jäävät tähän puhelimeen.
 XgramDownloadsDelete	Poista tästä puhelimesta
 XgramDownloadsDeleteAsk	Poistetaanko %1$s tästä puhelimesta? Voit ladata sen uudelleen keskustelusta.
 XgramDownloadsEmpty	Täällä ei ole vielä mitään
-XgramDownloadsEmptyText	Lähettämäsi näkyy täällä lähetyksen ajan. Tiedostot, videot ja musiikki, jotka napautat ladattaviksi, pysyvät täällä, jotta löydät ne uudelleen.
 XgramDownloadsFinished	Valmiit
 XgramDownloadsHeaderInfo	Näkyy, kun tiedostoja lähetetään tai ladataan, ja kertoo edistymisen
 XgramDownloadsPauseAll	Keskeytä kaikki
@@ -4613,6 +4611,12 @@ XgramTranscribing	Litteroidaan…
 XgramTranscriptEmpty	Tässä ääniviestissä ei ole puhetta
 XgramTranscriptFailed	Tätä ääniviestiä ei voitu muuttaa tekstiksi
 XgramTransfers	Lähetykset ja lataukset
+XgramTransfersClearAsk	Poistetaanko kaikki valmiit tältä sivulta? Tiedostosi ja viestisi pysyvät paikoillaan.
+XgramTransfersDelete	Poista myös ladatut tiedostot
+XgramTransfersDeleteAsk	Ladatut tiedostot poistetaan tästä puhelimesta, kun tämä aika on kulunut: %1$s, vanhemmat heti. Voit ladata ne uudelleen niin kauan kuin niiden viestit ovat olemassa. Lähettämäsi tiedostot pysyvät.
+XgramTransfersEmptyText	Lähettämäsi ja napauttamalla lataamasi näkyvät tässä edistymisineen. Ne pysyvät tässä, jotta löydät ne uudelleen.
+XgramTransfersKeep	Valmiit pysyvät
+XgramTransfersKeepAll	Kunnes poistan ne
 XgramTranslateChat	Käännä keskustelu
 XgramTranslateChatOff	Tämän keskustelun viestejä ei enää käännetä.
 XgramTranslateChatOn	Tämän keskustelun viestit käännetään kielelle %1$s.

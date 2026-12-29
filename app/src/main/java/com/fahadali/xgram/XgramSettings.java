@@ -1393,6 +1393,18 @@ public final class XgramSettings {
     pmc().putBoolean(KEY_XDRIVE_GRID, value);
   }
 
+  public static final String KEY_TRANSFERS_DAYS = "xgram_transfers_days";
+
+  /** Uploads and downloads: for how many days something finished stays on the page, 0: until it is cleared. */
+  public int transfersDays () {
+    return Math.max(0, pmc().getInt(KEY_TRANSFERS_DAYS, 0));
+  }
+
+  public void setTransfersDays (int days) {
+    pmc().putInt(KEY_TRANSFERS_DAYS, days);
+  }
+
+
   public static final String KEY_SAVED_CHATS_GRID = "xgram_saved_chats_grid";
 
   /** From chats: every chat as a cover, as the pinned ones are, instead of rows. */

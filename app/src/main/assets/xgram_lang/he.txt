@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	בינונית: כמו "נמוכה", והורדות א�
 XgramDownloadBoostOff	כבויה: ההורדות פועלות כמו ב-Telegram X.
 XgramDownloadBoostSub	קדימות להורדות פעילות
 XgramDownloads	הורדות
-XgramDownloadsClearAsk	להסיר מהרשימה את ההורדות שהושלמו? הקבצים יישארו בטלפון הזה.
 XgramDownloadsDelete	מחיקה מהטלפון הזה
 XgramDownloadsDeleteAsk	למחוק את %1$s מהטלפון הזה? אפשר להוריד שוב מהצ׳אט.
 XgramDownloadsEmpty	אין כאן עדיין כלום
-XgramDownloadsEmptyText	מה ששולחים מופיע כאן בזמן ההעלאה. קבצים, סרטונים ומוזיקה שהקשת עליהם כדי להוריד נשארים כאן, כדי שיהיה קל למצוא אותם שוב.
 XgramDownloadsFinished	הושלמו
 XgramDownloadsHeaderInfo	מופיע בזמן שקבצים עולים או יורדים, עם ההתקדמות שלהם
 XgramDownloadsPauseAll	השהיית הכול
@@ -4613,6 +4611,12 @@ XgramTranscribing	מתבצע תמלול…
 XgramTranscriptEmpty	אין דיבור בהודעה הקולית הזאת
 XgramTranscriptFailed	המרת ההודעה הקולית הזאת לטקסט נכשלה
 XgramTransfers	העלאות והורדות
+XgramTransfersClearAsk	לנקות מהעמוד הזה את כל מה שהסתיים? הקבצים וההודעות שלך נשארים במקומם.
+XgramTransfersDelete	למחוק גם את הקבצים שהורדו
+XgramTransfersDeleteAsk	קבצים שהורדו נמחקים מהטלפון הזה בתום הזמן הזה: %1$s, וישנים יותר מיד. אפשר להוריד אותם שוב כל עוד ההודעות שלהם קיימות. קבצים ששלחת נשארים.
+XgramTransfersEmptyText	מה ששולחים ומה שמקישים עליו להורדה מופיע כאן עם ההתקדמות שלו. הוא נשאר כאן כדי שאפשר יהיה למצוא אותו שוב.
+XgramTransfersKeep	מה שהסתיים נשאר
+XgramTransfersKeepAll	עד שאנקה בעצמי
 XgramTranslateChat	תרגום הצ'אט
 XgramTranslateChatOff	ההודעות בצ'אט הזה כבר לא מתורגמות.
 XgramTranslateChatOn	ההודעות בצ'אט הזה מתורגמות לשפה: %1$s.

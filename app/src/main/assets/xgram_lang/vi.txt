@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Trung bình: như Thấp, và việc tự động tải
 XgramDownloadBoostOff	Tắt: tải xuống như trong Telegram X.
 XgramDownloadBoostSub	Ưu tiên các tệp đang tải xuống
 XgramDownloads	Tải xuống
-XgramDownloadsClearAsk	Gỡ các tệp đã tải xong khỏi danh sách? Các tệp vẫn ở trên điện thoại này.
 XgramDownloadsDelete	Xóa khỏi điện thoại này
 XgramDownloadsDeleteAsk	Xóa %1$s khỏi điện thoại này? Bạn có thể tải lại từ cuộc trò chuyện.
 XgramDownloadsEmpty	Chưa có gì ở đây
-XgramDownloadsEmptyText	Những gì bạn gửi hiện ở đây trong lúc tải lên. Tệp, video và nhạc bạn chạm để tải xuống sẽ ở lại đây để bạn tìm lại.
 XgramDownloadsFinished	Đã xong
 XgramDownloadsHeaderInfo	Hiện khi đang tải tệp lên hoặc xuống, kèm tiến trình
 XgramDownloadsPauseAll	Tạm dừng tất cả
@@ -4613,6 +4611,12 @@ XgramTranscribing	Đang chuyển thành văn bản…
 XgramTranscriptEmpty	Không có lời nói trong tin nhắn thoại này
 XgramTranscriptFailed	Không chuyển được tin nhắn thoại này thành văn bản
 XgramTransfers	Tải lên và tải xuống
+XgramTransfersClearAsk	Xóa mọi mục đã xong khỏi trang này? Tệp và tin nhắn của bạn vẫn ở nguyên chỗ.
+XgramTransfersDelete	Xóa cả tệp đã tải xuống
+XgramTransfersDeleteAsk	Tệp đã tải xuống sẽ bị xóa khỏi điện thoại này %1$s sau khi xong, tệp cũ hơn bị xóa ngay. Bạn có thể tải lại chừng nào tin nhắn của chúng còn đó. Tệp bạn đã gửi vẫn còn.
+XgramTransfersEmptyText	Những gì bạn gửi và chạm để tải xuống sẽ hiện ở đây cùng tiến độ. Chúng ở lại đây để bạn tìm lại được.
+XgramTransfersKeep	Mục đã xong ở lại trong
+XgramTransfersKeepAll	Đến khi tôi xóa
 XgramTranslateChat	Dịch chat
 XgramTranslateChatOff	Tin nhắn trong chat này không còn được dịch.
 XgramTranslateChatOn	Tin nhắn trong chat này được dịch sang %1$s.

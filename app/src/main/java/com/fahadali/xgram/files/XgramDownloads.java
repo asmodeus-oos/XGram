@@ -129,12 +129,68 @@ public final class XgramDownloads {
     tdlib.send(new TdApi.RemoveAllFilesFromDownloads(false, true, false), tdlib.typedOkHandler());
   }
 
+  // Old downloads can leave the phone too: the switch on the page, off by default
+
+  private static final long CLEAN_UP_DELAY_MS = 30_000L, CLEAN_UP_EVERY_MS = 6 * 60 * 60 * 1000L;
+
+  /** The page is silent about hidden chats and those behind a passcode of their own. */
+  public static boolean isOnPage (Tdlib tdlib, long chatId) {
+    return !com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chatId) && !tdlib.hasPasscode(chatId);
+  }
+
+  /** By account slot, main thread: when old files were looked for last. */
+  private static final Map<Integer, Long> cleanedUp = new HashMap<>();
+
+  /** Comes when TDLib starts and with every download: a while after the start, then a few times a day. */
+  private static void cleanUpNowAndThen (Tdlib tdlib) {
+    final long now = android.os.SystemClock.elapsedRealtime();
+    final Long last = cleanedUp.get(tdlib.id());
+    if (last == null || now - last > CLEAN_UP_EVERY_MS) {
+      cleanedUp.put(tdlib.id(), now);
+      tdlib.ui().postDelayed(() -> deleteOldFiles(tdlib), CLEAN_UP_DELAY_MS);
+    }
+  }
+
+  /**
+   * What was downloaded longer ago than it stays on the page leaves the phone, if you said yes to that. Only files that TDLib keeps
+   * in its own folder: it deletes nothing outside of it. What you sent is not on its list, and chats the page doesn't show keep
+   * theirs. The time is the server's, as the dates are.
+   */
+  public static void deleteOldFiles (Tdlib tdlib) {
+    final int days = XgramSentFiles.deletesAfterDays(tdlib.id());
+    if (days > 0) {
+      deleteOldFiles(tdlib, tdlib.currentTimeMillis() / 1000L - days * 24L * 60L * 60L, "");
+    }
+  }
+
+  private static void deleteOldFiles (Tdlib tdlib, long before, String offset) {
+    tdlib.sendOptional(new TdApi.SearchFileDownloads("", false, true, offset, 100), result -> { // it doesn't wake an account that sleeps
+      if (result instanceof TdApi.FoundFileDownloads) {
+        final TdApi.FoundFileDownloads found = (TdApi.FoundFileDownloads) result;
+        tdlib.ui().post(() -> {
+          if (XgramSentFiles.deletesAfterDays(tdlib.id()) == 0) {
+            return; // turned off meanwhile
+          }
+          for (TdApi.FileDownload download : found.files) {
+            if (download.completeDate != 0 && download.completeDate < before && isOnPage(tdlib, download.message.chatId) && !org.thunderdog.challegram.telegram.TdlibManager.instance().player().isPlayingFileId(download.fileId)) {
+              tdlib.sendOptional(new TdApi.RemoveFileFromDownloads(download.fileId, true), ok -> { });
+            }
+          }
+          if (!found.nextOffset.isEmpty()) {
+            deleteOldFiles(tdlib, before, found.nextOffset);
+          }
+        });
+      }
+    });
+  }
+
   /** TDLib thread, {@code updateFileDownloads}: all zero once everything is here, or paused. */
   public static void onUpdate (Tdlib tdlib, TdApi.UpdateFileDownloads update) {
     tdlib.ui().post(() -> update(tdlib, update));
   }
 
   private static void update (Tdlib tdlib, TdApi.UpdateFileDownloads update) {
+    cleanUpNowAndThen(tdlib);
     follow(tdlib, DOWNLOADS, update.totalCount > 0 && (update.totalSize == 0 || update.downloadedSize < update.totalSize),
       update.totalSize, update.downloadedSize, update.totalCount > 0);
   }

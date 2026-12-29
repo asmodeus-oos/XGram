@@ -1375,11 +1375,9 @@ XgramDownloadBoostMedium	Srednje: kao Nisko, a automatska preuzimanja videozapis
 XgramDownloadBoostOff	Isključeno: preuzimanja rade kao u Telegramu X.
 XgramDownloadBoostSub	Daje prednost aktivnim preuzimanjima
 XgramDownloads	Preuzimanja
-XgramDownloadsClearAsk	Ukloniti dovršena preuzimanja s popisa? Datoteke ostaju na ovom telefonu.
 XgramDownloadsDelete	Izbriši s ovog telefona
 XgramDownloadsDeleteAsk	Izbrisati %1$s s ovog telefona? Možeš ponovno preuzeti iz razgovora.
 XgramDownloadsEmpty	Ovdje još nema ničega
-XgramDownloadsEmptyText	Ono što šalješ pojavljuje se ovdje dok se prenosi. Datoteke, videozapisi i glazba koje dodirneš za preuzimanje ostaju ovdje da ih ponovno pronađeš.
 XgramDownloadsFinished	Dovršeno
 XgramDownloadsHeaderInfo	Pojavi se dok se datoteke šalju ili preuzimaju, s njihovim napretkom
 XgramDownloadsPauseAll	Pauziraj sve
@@ -4613,6 +4611,12 @@ XgramTranscribing	Pretvaranje u tekst…
 XgramTranscriptEmpty	U ovoj glasovnoj poruci nema govora
 XgramTranscriptFailed	Pretvaranje ove glasovne poruke u tekst nije uspjelo
 XgramTransfers	Slanja i preuzimanja
+XgramTransfersClearAsk	Ukloniti sve završeno s ove stranice? Tvoje datoteke i poruke ostaju gdje jesu.
+XgramTransfersDelete	Izbriši i preuzete datoteke
+XgramTransfersDeleteAsk	Preuzete datoteke brišu se s ovog telefona kad prođe ovo vrijeme: %1$s, starije odmah. Možeš ih ponovno preuzeti dok postoje njihove poruke. Datoteke koje si poslao ostaju.
+XgramTransfersEmptyText	Ovdje se vidi što šalješ i što dodirneš za preuzimanje, zajedno s napretkom. Ostaje ovdje da to ponovno nađeš.
+XgramTransfersKeep	Završeno ostaje
+XgramTransfersKeepAll	Dok ne očistim
 XgramTranslateChat	Prevedi razgovor
 XgramTranslateChatOff	Poruke u ovom razgovoru više se ne prevode.
 XgramTranslateChatOn	Poruke u ovom razgovoru prevode se na jezik: %1$s.
