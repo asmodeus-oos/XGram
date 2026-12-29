@@ -432,7 +432,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       moreFiltered = null;
       setSearchingTopics(true);
     }
-    tdlib.send(new TdApi.GetForumTopics(chat.id, query, iconId, state == XgramTopicFilterChips.STATE_CLOSED, state == XgramTopicFilterChips.STATE_OPEN,
+    // Closed topics are few, so the server picks them out. Asked for the open ones it leaves most of them out (only General
+    // came back in a group where every topic is open): those come from the plain list, without the closed ones.
+    tdlib.send(new TdApi.GetForumTopics(chat.id, query, iconId, state == XgramTopicFilterChips.STATE_CLOSED, false,
       after != null ? after.nextOffsetDate : 0, after != null ? after.nextOffsetMessageId : 0, after != null ? after.nextOffsetForumTopicId : 0, 100), (topics, error) -> runOnUiThreadOptional(() -> {
       if (!query.equals(searchQuery) || state != filterState || iconId != filterIconId || !inSearchMode()) {
         return;
@@ -450,13 +452,17 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
         }
       }
       List<TdApi.ForumTopic> results = new ArrayList<>();
+      filteredSeen.clear();
       if (topics != null) {
         for (TdApi.ForumTopic topic : topics.topics) {
-          results.add(XgramForums.normalizeUnread(tdlib, topic));
+          filteredSeen.add(topic.info.forumTopicId);
+          if (matchesFilterState(topic)) {
+            results.add(XgramForums.normalizeUnread(tdlib, topic));
+          }
         }
       }
       searchingTopics = false;
-      moreFiltered = hasTopicFilter() && hasMore(topics) ? topics : null;
+      moreFiltered = hasTopicFilter() && hasMore(topics) && filteredSeen.size() < topics.totalCount ? topics : null;
       setSearchResults(results);
     }));
   }
@@ -474,11 +480,21 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   private boolean searchingTopics;
   /** The last page of a filter's topics, when there are more. */
   private @androidx.annotation.Nullable TdApi.ForumTopics moreFiltered;
+  /** Every topic the pages of a filter brought, also those it leaves out: a page with nothing new is the end. */
+  private final java.util.Set<Integer> filteredSeen = new java.util.HashSet<>();
   private static final int FILTER_ICONS = 12;
   private static final long FILTER_DELAY_MS = 150;
 
   private boolean hasTopicFilter () {
     return filterState != XgramTopicFilterChips.STATE_ALL || filterIconId != 0;
+  }
+
+  private boolean matchesFilterState (TdApi.ForumTopic topic) {
+    return switch (filterState) {
+      case XgramTopicFilterChips.STATE_OPEN -> !topic.info.isClosed;
+      case XgramTopicFilterChips.STATE_CLOSED -> topic.info.isClosed;
+      default -> true;
+    };
   }
 
   private static boolean hasMore (@androidx.annotation.Nullable TdApi.ForumTopics topics) {
@@ -591,22 +607,20 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       return;
     }
     final List<TdApi.ForumTopic> results = new ArrayList<>();
-    final java.util.Set<Integer> known = new java.util.HashSet<>();
     if (searchResults != null) {
-      for (TdApi.ForumTopic topic : searchResults) {
-        results.add(topic);
-        known.add(topic.info.forumTopicId);
-      }
+      results.addAll(searchResults);
     }
     boolean added = false;
     for (TdApi.ForumTopic topic : topics.topics) {
-      if (known.add(topic.info.forumTopicId)) {
-        results.add(XgramForums.normalizeUnread(tdlib, topic));
+      if (filteredSeen.add(topic.info.forumTopicId)) {
         added = true;
+        if (matchesFilterState(topic)) {
+          results.add(XgramForums.normalizeUnread(tdlib, topic));
+        }
       }
     }
     searchingTopics = false;
-    moreFiltered = added && hasMore(topics) ? topics : null;
+    moreFiltered = added && hasMore(topics) && filteredSeen.size() < topics.totalCount ? topics : null;
     setSearchResults(results);
   }
 
