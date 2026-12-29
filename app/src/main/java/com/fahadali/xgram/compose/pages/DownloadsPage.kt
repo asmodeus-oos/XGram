@@ -91,6 +91,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramHiddenChats
+import com.fahadali.xgram.chats.XgramMessageActions
 import com.fahadali.xgram.compose.ConfirmCheck
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -108,6 +109,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.files.XgramDownloads
 import com.fahadali.xgram.files.XgramSentFiles
 import com.fahadali.xgram.files.XgramUploads
+import com.fahadali.xgram.xdrive.XDrive
 import com.fahadali.xgram.xdrive.XDriveActions
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveTransfers
@@ -921,6 +923,10 @@ private fun optionsOf(state: DownloadsState, item: DownloadItem): List<List<RowO
     }
     if (saveTo != 0) use.add(RowOption(saveTo, R.drawable.baseline_file_download_24) { state.save(item) })
     use.add(RowOption(R.string.Share, R.drawable.baseline_forward_24) { XDriveActions.share(controller, listOf(message)) })
+  }
+  // Telegram copies it, the file doesn't have to be here for that
+  if (message.canBeSaved && message.chatId != state.tdlib.selfChatId()) {
+    use.add(RowOption(R.string.XgramSaveToSaved, XDrive.icon(R.drawable.baseline_bookmark_24)) { XgramMessageActions.saveToSaved(controller, message, longArrayOf(message.id)) })
   }
   val end = ArrayList<RowOption>()
   end.add(RowOption(if (item.isFinished) R.string.XgramDownloadsRemove else R.string.XgramDownloadsStop, R.drawable.baseline_close_24) { state.remove(item) })

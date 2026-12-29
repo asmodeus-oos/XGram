@@ -221,34 +221,41 @@ public final class XgramMessageActions {
     }
   }
 
+  /** Forwards the messages {@code ids} of one chat to Saved Messages; {@code source} says which XDrive folder fits, where XDrive is on. */
+  public static void saveToSaved (org.thunderdog.challegram.navigation.ViewController<?> c, TdApi.Message source, long[] ids) {
+    final Tdlib tdlib = c.tdlib();
+    final long chatId = source.chatId;
+    if (com.fahadali.xgram.xdrive.XDrive.on()) {
+      // XDrive: the folder in the same step (or straight into the folder of its topic)
+      com.fahadali.xgram.xdrive.XDriveSave.save(c, source, onCopies -> {
+        XgramUndoSend.flushBefore(tdlib, tdlib.selfChatId());
+        tdlib.send(new TdApi.ForwardMessages(tdlib.selfChatId(), null, chatId, ids, new TdApi.MessageSendOptions(), false, false), (result, error) -> {
+          if (error != null) {
+            tdlib.ui().post(() -> UI.showError(error));
+            onCopies.onCopies(null);
+          } else {
+            onCopies.onCopies(result);
+          }
+        });
+      });
+      return;
+    }
+    XgramUndoSend.flushBefore(tdlib, tdlib.selfChatId()); // Undo send: what waits in Saved Messages goes first
+    tdlib.send(new TdApi.ForwardMessages(tdlib.selfChatId(), null, chatId, ids, new TdApi.MessageSendOptions(), false, false), (result, error) -> tdlib.ui().post(() -> {
+      if (error != null) {
+        UI.showError(error);
+      } else {
+        UI.showToast(R.string.XgramSavedToSaved, Toast.LENGTH_SHORT);
+      }
+    }));
+  }
+
   /** Handles a menu item added by {@link #fill}. Returns false for other items. */
   public static boolean handle (MessagesController m, TGMessage msg, int id) {
     Tdlib tdlib = msg.tdlib();
     long chatId = msg.getChatId();
     if (id == R.id.btn_xgramSaveToSaved) {
-      if (com.fahadali.xgram.xdrive.XDrive.on()) {
-        // XDrive: the folder in the same step (or straight into the folder of its topic)
-        com.fahadali.xgram.xdrive.XDriveSave.save(m, msg.getMessage(), onCopies -> {
-          XgramUndoSend.flushBefore(tdlib, tdlib.selfChatId());
-          tdlib.send(new TdApi.ForwardMessages(tdlib.selfChatId(), null, chatId, idsOf(msg), new TdApi.MessageSendOptions(), false, false), (result, error) -> {
-            if (error != null) {
-              tdlib.ui().post(() -> UI.showError(error));
-              onCopies.onCopies(null);
-            } else {
-              onCopies.onCopies(result);
-            }
-          });
-        });
-        return true;
-      }
-      XgramUndoSend.flushBefore(tdlib, tdlib.selfChatId()); // Undo send: what waits in Saved Messages goes first
-      tdlib.send(new TdApi.ForwardMessages(tdlib.selfChatId(), null, chatId, idsOf(msg), new TdApi.MessageSendOptions(), false, false), (result, error) -> tdlib.ui().post(() -> {
-        if (error != null) {
-          UI.showError(error);
-        } else {
-          UI.showToast(R.string.XgramSavedToSaved, Toast.LENGTH_SHORT);
-        }
-      }));
+      saveToSaved(m, msg.getMessage(), idsOf(msg));
       return true;
     }
     if (id == R.id.btn_xgramCopyPhoto) {
