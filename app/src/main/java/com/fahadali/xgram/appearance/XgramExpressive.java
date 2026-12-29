@@ -749,7 +749,7 @@ public final class XgramExpressive {
 
   /**
    * The app font ({@link XgramFonts}: Google Sans Flex or Rounded) at the style's weight and optical size (cached);
-   * with System the app's own font at that weight (Roboto, or the device font when "Use system fonts" is on).
+   * with System the phone's font at that weight, with Roboto that.
    */
   public static Typeface typeface (int ts, boolean emphasized) {
     int weight = weight(ts, emphasized);

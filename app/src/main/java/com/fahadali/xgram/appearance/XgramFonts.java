@@ -16,7 +16,6 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.text.SpannableString;
 import android.text.Spanned;
-import android.text.TextUtils;
 import android.util.SparseArray;
 
 import androidx.annotation.NonNull;
@@ -35,7 +34,6 @@ import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.unsorted.AppContext;
-import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.CustomTypefaceSpan;
 
 import java.io.ByteArrayOutputStream;
@@ -51,9 +49,10 @@ import java.util.Locale;
 
 /**
  * The app font (XGram > Appearance > Font): Google Sans Flex, the default; Google Sans Rounded, the same font with its
- * roundness axis (ROND) at 100; or System, Telegram X's own fonts (Roboto, or the device font with Use system fonts
- * on). Google Sans Flex is assets/fonts/googlesansflex.ttf from Google Fonts (SIL Open Font License 1.1, OFL.txt next to
- * it): one variable font, whose weight (wght) and slant (slnt) axes give every weight and the italics.
+ * roundness axis (ROND) at 100; System, the font set on the phone; or Roboto, the one Telegram X brings along. (Telegram
+ * X's switch between the last two, Use system fonts, is gone: System with it off was Roboto, which nobody expected.)
+ * Google Sans Flex is assets/fonts/googlesansflex.ttf from Google Fonts (SIL Open Font License 1.1, OFL.txt next to it):
+ * one variable font, whose weight (wght) and slant (slnt) axes give every weight and the italics.
  * <p>
  * Telegram X's text gets it through {@link Fonts} (getRobotoRegular, Medium, Bold, Italic), the Material 3 type scale
  * through {@link XgramExpressive#typeface} (with the optical size, opsz) and Compose through XgramM3Theme's typography
@@ -67,7 +66,7 @@ import java.util.Locale;
 public final class XgramFonts {
   private XgramFonts () { }
 
-  public static final int FLEX = 0, ROUNDED = 1, SYSTEM = 2, OWN = 3;
+  public static final int FLEX = 0, ROUNDED = 1, SYSTEM = 2, OWN = 3, ROBOTO = 4; // saved
 
   public static final String ASSET_PATH = "fonts/googlesansflex.ttf";
 
@@ -121,6 +120,8 @@ public final class XgramFonts {
         return Lang.getString(R.string.XgramFontRounded);
       case SYSTEM:
         return Lang.getString(R.string.XgramFontSystem);
+      case ROBOTO:
+        return "Roboto";
       case OWN: {
         final XgramOwnFonts.Family own = own();
         return own != null ? own.name : Lang.getString(R.string.XgramFontFlex);
@@ -132,7 +133,7 @@ public final class XgramFonts {
 
   // Typefaces
 
-  /** The font in use at {@code weight} (400 regular, 500 medium, 700 bold), or null with System: the caller's own then. */
+  /** The font in use at {@code weight} (400 regular, 500 medium, 700 bold), or null with System and Roboto: the caller's own then. */
   @Nullable
   public static Typeface typeface (int weight, boolean italic) {
     return typeface(weight, italic, 0f);
@@ -174,14 +175,14 @@ public final class XgramFonts {
     return typeface;
   }
 
-  /** The regular typeface of {@code font}: Google Sans, or with System the one in use, else the phone's, which it picks. */
+  /** The regular typeface of {@code font}, in use or not. */
   @NonNull
   public static Typeface previewTypeface (int font) {
     Typeface typeface = isOurs(font) ? typeface(font, 400, false, 0f) : null;
-    return typeface != null ? typeface : isOurs(current()) ? Typeface.DEFAULT : Fonts.getSystemRegular();
+    return typeface != null ? typeface : font == ROBOTO ? Fonts.getBuiltinRoboto(400, false) : Typeface.DEFAULT;
   }
 
-  /** With System: the phone's own font, or Telegram X's Roboto (Use system fonts is off, or was when the app started). */
+  /** With System or Roboto: whether the phone's font is drawn (System, or Roboto couldn't be loaded). */
   public static boolean isPhoneFont () {
     Fonts.getSystemRegular(); // decides it, once per process
     return !Boolean.FALSE.equals(Fonts.areUsingSystemFonts());
@@ -362,48 +363,11 @@ public final class XgramFonts {
   /** Saves {@code font} and restarts the app: Telegram X keeps its paints and measured text for the whole process. */
   public static void apply (@NonNull Context context, int font) {
     XgramSettings.instance().setAppFont(font);
-    if (font == SYSTEM) {
-      Settings.instance().setUseSystemFonts(true); // the phone's font is what System says; the switch still has Roboto
-    }
-    UI.post(() -> XgramApp.restart(context), 300); // as Use system fonts below
-  }
-
-  // Use system fonts (Telegram X's, from its Interface options): picks between Telegram X's own Roboto and the phone's
-  // font. Only Font: System draws with them, so both Appearance pages show the switch only then.
-
-  /** Whether Use system fonts changes anything seen: not while Google Sans is in use. */
-  public static boolean systemFontsApply () {
-    return !isOurs(current());
-  }
-
-  /**
-   * The saved choice isn't the one in use (it was changed without the restart, or the built-in font couldn't be loaded):
-   * a tap on the switch puts back the one in use, with nothing to restart. False when there is nothing to put back.
-   */
-  public static boolean restoreSystemFonts () {
-    final Boolean inUse = Fonts.areUsingSystemFonts();
-    if (inUse == null || inUse == Settings.instance().useSystemFonts()) {
-      return false;
-    }
-    Settings.instance().setUseSystemFonts(inUse);
-    return true;
-  }
-
-  /** What to confirm before Use system fonts is turned on (Telegram X's warning) or off: the app restarts. */
-  @NonNull
-  public static CharSequence systemFontsWarning (@NonNull ViewController<?> c, boolean turnOn) {
-    final String restart = Lang.getString(R.string.RestartEffect);
-    return turnOn ? TextUtils.concat(Lang.getMarkdownString(c, R.string.UseSystemFontsHint), "\n\n", restart) : restart;
-  }
-
-  /** Saves Use system fonts and restarts the app: fonts are loaded once at startup. */
-  public static void applySystemFonts (@NonNull Context context, boolean useSystemFonts) {
-    Settings.instance().setUseSystemFonts(useSystemFonts);
     UI.post(() -> XgramApp.restart(context), 300);
   }
 
   /**
-   * Telegram X's look (Expressive design off): the three in a popup, each name drawn in its own font, the restart noted
+   * Telegram X's look (Expressive design off): the fonts in a popup, each name drawn in its own font, the restart noted
    * above them; OK applies a new choice and restarts. Expressive design has the Compose sheet (AppearancePage).
    */
   public static void showPicker (@NonNull ViewController<?> c) {
@@ -414,6 +378,7 @@ public final class XgramFonts {
     items.add(option(R.id.btn_xgramFontFlex, FLEX, saved));
     items.add(option(R.id.btn_xgramFontRounded, ROUNDED, saved));
     items.add(option(R.id.btn_xgramFontSystem, SYSTEM, saved));
+    items.add(option(R.id.btn_xgramFontRoboto, ROBOTO, saved));
     for (int i = 0; i < own.size(); i++) { // your own (XgramOwnFonts)
       final XgramOwnFonts.Family family = own.get(i);
       final SpannableString name = new SpannableString(family.name);
@@ -437,7 +402,7 @@ public final class XgramFonts {
           }
           return;
         }
-        final int font = picked == R.id.btn_xgramFontRounded ? ROUNDED : picked == R.id.btn_xgramFontSystem ? SYSTEM : picked == R.id.btn_xgramFontFlex ? FLEX : saved;
+        final int font = picked == R.id.btn_xgramFontRounded ? ROUNDED : picked == R.id.btn_xgramFontSystem ? SYSTEM : picked == R.id.btn_xgramFontRoboto ? ROBOTO : picked == R.id.btn_xgramFontFlex ? FLEX : saved;
         if (font != saved && !c.isDestroyed()) {
           apply(c.context(), font);
         }

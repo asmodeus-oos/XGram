@@ -30,15 +30,15 @@ import org.thunderdog.challegram.tool.Fonts
 /**
  * Compose's side of the app font ([XgramFonts]): families whose fonts are the views' own cached typefaces (nothing is
  * loaded twice, and both look alike), one per optical size so each style of the type scale gets the opsz of its size,
- * as XgramExpressive.typeface does for the views. System is the phone's font, or Telegram X's Roboto while Use system fonts
- * is off: whichever the views draw with, never one here and the other there.
+ * as XgramExpressive.typeface does for the views. System is the phone's font and Roboto the one Telegram X brings along,
+ * as the views have them.
  */
 object XgramFontFamilies {
   private val families = HashMap<Int, FontFamily>()
 
   /**
    * Google Sans [font] (XgramFonts.FLEX or ROUNDED; OWN: a font of your own, the one in use) at optical size [opsz] (sp; 0 keeps the font's default), every
-   * weight from 100 to 900 upright and italic, so Compose never fakes bold or italic; null for System.
+   * weight from 100 to 900 upright and italic, so Compose never fakes bold or italic; null for System and Roboto.
    */
   @JvmStatic
   @Synchronized
@@ -57,9 +57,9 @@ object XgramFontFamilies {
     }
   }
 
-  /** The family a Font picker previews [font] in: Google Sans, or for System the phone's font or Roboto ([phone] or not). */
+  /** The family a Font picker previews [font] in: Google Sans, the phone's font for System, or Roboto. */
   @JvmStatic
-  fun preview(font: Int, phone: Boolean): FontFamily = family(font, 0f) ?: if (phone) FontFamily.Default else roboto
+  fun preview(font: Int): FontFamily = family(font, 0f) ?: if (font == XgramFonts.ROBOTO) roboto else FontFamily.Default
 
   /** Telegram X's Roboto, as the views have it: no bold italics of its own, so Compose makes them from the italics. */
   private val roboto = FontFamily(

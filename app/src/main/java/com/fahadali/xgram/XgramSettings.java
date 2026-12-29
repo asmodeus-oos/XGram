@@ -2360,12 +2360,12 @@ public final class XgramSettings {
   public static final String KEY_APP_FONT = "xgram_app_font";
 
   /**
-   * XgramFonts.FLEX (also with nothing stored: fresh installs and updates), XgramFonts.ROUNDED or XgramFonts.SYSTEM.
+   * XgramFonts.FLEX (also with nothing stored: fresh installs and updates), ROUNDED, SYSTEM, ROBOTO or OWN.
    * The saved choice; {@link com.fahadali.xgram.appearance.XgramFonts#current} is the one in use.
    */
   public int appFont () {
     int value = pmc().getInt(KEY_APP_FONT, com.fahadali.xgram.appearance.XgramFonts.FLEX);
-    return value == com.fahadali.xgram.appearance.XgramFonts.ROUNDED || value == com.fahadali.xgram.appearance.XgramFonts.SYSTEM || value == com.fahadali.xgram.appearance.XgramFonts.OWN ? value : com.fahadali.xgram.appearance.XgramFonts.FLEX;
+    return value == com.fahadali.xgram.appearance.XgramFonts.ROUNDED || value == com.fahadali.xgram.appearance.XgramFonts.SYSTEM || value == com.fahadali.xgram.appearance.XgramFonts.OWN || value == com.fahadali.xgram.appearance.XgramFonts.ROBOTO ? value : com.fahadali.xgram.appearance.XgramFonts.FLEX;
   }
 
   public void setAppFont (int value) {

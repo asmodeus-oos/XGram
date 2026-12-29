@@ -89,7 +89,6 @@ import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramLoadingShapes
 import com.fahadali.xgram.appearance.XgramPackLook
 import com.fahadali.xgram.appearance.XgramOwnFonts
-import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.appicons.XgramAppIcons
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -111,7 +110,6 @@ import kotlin.math.roundToInt
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.tool.UI
 import org.thunderdog.challegram.ui.SettingsCloudEmojiController
-import org.thunderdog.challegram.unsorted.Settings
 
 /**
  * What the app is drawn with from the next start on: the font, its size and the icon pack are read once per process, so
@@ -124,25 +122,19 @@ private class Picks {
   // One of your own that is gone (a restored backup, another phone): the app draws with Google Sans then
   var font by mutableIntStateOf(settings.appFont().let { if (it == XgramFonts.OWN && XgramOwnFonts.find(settings.appFontOwn()) == null) XgramFonts.FLEX else it })
   var ownFont by mutableStateOf(settings.appFontOwn())
-  var systemFonts by mutableStateOf(Settings.instance().useSystemFonts())
   var size by mutableIntStateOf(settings.appSize())
   var icons by mutableIntStateOf(XgramIconPack.current())
 
   private val hasNewFont: Boolean
-    get() = font != settings.appFont() || font == XgramFonts.OWN && ownFont != settings.appFontOwn() || font == XgramFonts.SYSTEM && systemFonts != Settings.instance().useSystemFonts()
+    get() = font != settings.appFont() || font == XgramFonts.OWN && ownFont != settings.appFontOwn()
 
   val isNew: Boolean
     get() = hasNewFont || size != settings.appSize() || icons != XgramIconPack.current()
-
-  fun pickSystem() {
-    systemFonts = settings.appFont() != XgramFonts.SYSTEM || Settings.instance().useSystemFonts()
-  }
 
   fun apply(host: XgramComposeHost) {
     if (hasNewFont) {
       settings.setAppFontOwn(if (font == XgramFonts.OWN) ownFont else null)
       settings.setAppFont(font)
-      if (font == XgramFonts.SYSTEM) Settings.instance().setUseSystemFonts(systemFonts)
     }
     if (size != settings.appSize()) settings.setAppSize(size)
     if (icons != XgramIconPack.current()) XgramIconPack.set(icons)
@@ -199,10 +191,6 @@ fun TextIconsPage() {
             )
           }
         }
-      }
-      if (picks.font == XgramFonts.SYSTEM) {
-        // Telegram X's own Roboto, or the font set on the phone
-        switch(R.id.btn_systemFonts, XgramR5Lists.label(R.string.UseSystemFonts), checked = picks.systemFonts) { picks.systemFonts = it }
       }
       custom("size", R.id.btn_xgramAppSize) { SizeRow(it, picks) }
     }
@@ -283,11 +271,11 @@ private fun Apply(picks: Picks, host: XgramComposeHost) {
 /** Room for the largest App size: two chats and the bar under them. */
 private const val PREVIEW_HEIGHT = 276f
 
-/** The family a picked font is previewed in; [phone]: with System the phone's font, not Roboto. */
+/** The family a picked font is previewed in. */
 @Composable
-private fun familyOf(font: Int, own: String?, phone: Boolean = true): FontFamily {
+private fun familyOf(font: Int, own: String?): FontFamily {
   val family = if (font == XgramFonts.OWN) XgramOwnFonts.find(own) else null // another one once files were added to it
-  return remember(font, family, phone) { family?.let { XgramFontFamilies.own(it) } ?: XgramFontFamilies.preview(if (font == XgramFonts.OWN) XgramFonts.FLEX else font, phone) }
+  return remember(font, family) { family?.let { XgramFontFamilies.own(it) } ?: XgramFontFamilies.preview(if (font == XgramFonts.OWN) XgramFonts.FLEX else font) }
 }
 
 @Composable
@@ -297,7 +285,7 @@ private fun Preview(picks: Picks, host: XgramComposeHost) {
   val density = LocalDensity.current
   // This page is drawn at the size in use: the piece is as much larger or smaller as the app will be
   val scale by animateFloatAsState(picks.size / 100f / XgramAppSize.scale(), motion.defaultSpatialSpec(), label = "xgramPreviewSize")
-  val family = familyOf(picks.font, picks.ownFont, picks.systemFonts)
+  val family = familyOf(picks.font, picks.ownFont)
   val pack = picks.icons
   host.version // the switch changes at once
   val matches = XgramSettings.instance().matchIconPack()
@@ -388,7 +376,7 @@ private fun PreviewChat(id: Int, corners: Int, family: FontFamily, name: Int, te
 private fun FontRow(shapes: ListItemShapes, picks: Picks, host: XgramComposeHost) {
   var version by remember { mutableIntStateOf(0) } // a font was added
   val own = remember(version, picks.font, picks.ownFont) { XgramOwnFonts.all() }
-  val fonts = listOf(XgramFonts.FLEX, XgramFonts.ROUNDED, XgramFonts.SYSTEM)
+  val fonts = listOf(XgramFonts.FLEX, XgramFonts.ROUNDED, XgramFonts.SYSTEM, XgramFonts.ROBOTO)
   val name = if (picks.font == XgramFonts.OWN) XgramOwnFonts.find(picks.ownFont)?.name ?: "" else XgramFonts.name(picks.font)
   TileRow(R.id.btn_xgramFont, shapes, s(R.string.XgramFont), name) {
     val first = remember { if (picks.font == XgramFonts.OWN) fonts.size + own.indexOfFirst { it.id == picks.ownFont } else fonts.indexOf(picks.font) }
@@ -401,11 +389,9 @@ private fun FontRow(shapes: ListItemShapes, picks: Picks, host: XgramComposeHost
       items(fonts.size, key = { fonts[it] }) { i ->
         val name = if (fonts[i] == XgramFonts.FLEX) s(R.string.XgramFontTileFlex) else if (fonts[i] == XgramFonts.ROUNDED) s(R.string.XgramFontTileRounded) else XgramFonts.name(fonts[i])
         Tile(picks.font == fonts[i], name, onPick = {
-          // System is the phone's font: the switch below it, for Roboto, starts on (or as it was saved)
-          if (fonts[i] == XgramFonts.SYSTEM && picks.font != XgramFonts.SYSTEM) picks.pickSystem()
           picks.font = fonts[i]
           host.changed()
-        }) { Sample(familyOf(fonts[i], null, fonts[i] != picks.font || picks.systemFonts), it) }
+        }) { Sample(familyOf(fonts[i], null), it) }
       }
       items(own.size, key = { own[it].id }) { i ->
         Tile(picks.font == XgramFonts.OWN && picks.ownFont == own[i].id, own[i].name, onPick = {

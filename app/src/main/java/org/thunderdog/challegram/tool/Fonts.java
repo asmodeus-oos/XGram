@@ -54,7 +54,7 @@ public class Fonts {
 
   private static Boolean needSystemFonts;
   private static Typeface robotoRegular, robotoBold, robotoMedium, robotoItalic, robotoMono;
-  private static Typeface systemRegular, systemBold, systemMedium, systemItalic; // XGram: Telegram X's own (Font: System)
+  private static Typeface systemRegular, systemBold, systemMedium, systemItalic; // XGram: Telegram X's own (Font: System or Roboto)
 
   private static Typeface loadBuiltinFont (String path) {
     AssetManager manager = UI.getContext().getResources().getAssets();
@@ -68,7 +68,7 @@ public class Fonts {
 
   /**
    * XGram: Telegram X's Roboto (regular, medium or bold, or regular in italics), whichever font is in use: for Compose,
-   * which draws with it too while Font is System and Use system fonts is off, and for the pickers' previews.
+   * which draws with it too while Font is Roboto, and for the pickers' previews.
    */
   @NonNull
   public static Typeface getBuiltinRoboto (int weight, boolean italic) {
@@ -83,7 +83,10 @@ public class Fonts {
   private static synchronized Typeface loadFont (String path, @NonNull Future<Typeface> fallback) {
     boolean firstFont = false;
     if (needSystemFonts == null) {
-      needSystemFonts = Settings.instance().useSystemFonts();
+      // XGram: the Font picked in Appearance says it, System or Roboto. Telegram X's switch for it isn't shown any more; with
+      // Google Sans or a font of your own what it was still picks the monospace font
+      final int font = com.fahadali.xgram.appearance.XgramFonts.current();
+      needSystemFonts = font == com.fahadali.xgram.appearance.XgramFonts.SYSTEM || font != com.fahadali.xgram.appearance.XgramFonts.ROBOTO && Settings.instance().useSystemFonts();
       firstFont = true;
     }
     if (needSystemFonts) {
@@ -121,7 +124,7 @@ public class Fonts {
   // name ("sans-serif") ignores the font style picked in the device settings (e.g. Samsung's Font style).
 
   // XGram: the app font (XGram > Appearance > Font, com.fahadali.xgram.appearance.XgramFonts): Google Sans Flex or
-  // Rounded at Roboto's weights (regular 400, medium 500, bold 700, italic); with System, Telegram X's own fonts
+  // Rounded at Roboto's weights (regular 400, medium 500, bold 700, italic); with System and Roboto, Telegram X's own
   // (getSystem*). The monospace font stays Roboto Mono or the device's monospace.
 
   public static Typeface getRobotoRegular () {

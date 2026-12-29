@@ -523,8 +523,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(emojiSetName());
         } else if (id == R.id.btn_xgramFont) {
           view.setData(com.fahadali.xgram.appearance.XgramFonts.name(settings.appFont()));
-        } else if (id == R.id.btn_systemFonts) {
-          view.getToggler().setRadioEnabled(Settings.instance().useSystemFonts(), isUpdate);
         } else if (id == R.id.btn_xgramAppSize) {
           view.setData(com.fahadali.xgram.appearance.XgramAppSize.name(settings.appSize()));
         } else if (id == R.id.btn_xgramHistoryRetention) {
@@ -1226,9 +1224,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         }
       }
     }
-    if (com.fahadali.xgram.appearance.XgramFonts.systemFontsApply()) {
-      text.add(tgxToggle(R.id.btn_systemFonts, R.string.UseSystemFonts)); // Telegram X's (it was in Advanced), for Font: System only
-    }
     text.add(link(R.id.btn_xgramAppSize, R.string.XgramAppSize));
     text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
     text.add(toggle(R.id.btn_xgramMatchIconPack, R.string.XgramMatchIconPack, R.string.XgramMatchIconPackSub));
@@ -1861,21 +1856,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }));
   }
 
-  /** Use system fonts: confirmed (Telegram X's warning when turning it on), then the app restarts. */
-  private void toggleSystemFonts () {
-    if (com.fahadali.xgram.appearance.XgramFonts.restoreSystemFonts()) {
-      adapter.updateValuedSettingById(R.id.btn_systemFonts);
-      return;
-    }
-    final boolean turnOn = !Settings.instance().useSystemFonts();
-    showWarning(com.fahadali.xgram.appearance.XgramFonts.systemFontsWarning(this, turnOn), success -> {
-      if (success) {
-        com.fahadali.xgram.appearance.XgramFonts.applySystemFonts(context, turnOn);
-        adapter.updateValuedSettingById(R.id.btn_systemFonts);
-      }
-    });
-  }
-
   /** App size (XgramAppSize): all of XGram smaller or bigger; OK with a new size restarts the app, as Font does. */
   private void showAppSizeOptions () {
     final int[] sizes = com.fahadali.xgram.appearance.XgramAppSize.SIZES;
@@ -2505,9 +2485,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_reduceMotion) {
       Settings.instance().setReduceMotion(adapter.toggleView(v));
       XgramUi.invalidateAll(context); // the chat list's snow next to this page starts or stops
-      return;
-    } else if (id == R.id.btn_systemFonts) {
-      toggleSystemFonts();
       return;
     } else if (id == R.id.btn_xgramAppSize) {
       showAppSizeOptions();
