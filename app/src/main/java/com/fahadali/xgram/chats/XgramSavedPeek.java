@@ -11,9 +11,12 @@
  */
 package com.fahadali.xgram.chats;
 
+import android.graphics.RectF;
 import android.view.View;
 
 import androidx.annotation.Nullable;
+
+import com.fahadali.xgram.appearance.XgramM3Preview;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.BaseActivity;
@@ -22,6 +25,8 @@ import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.widget.BaseView;
@@ -66,14 +71,16 @@ public final class XgramSavedPeek {
   }
 
   /**
-   * Opens it over {@code page}, out of the row whose middle is at {@code sourceY} on the screen. {@code subtitle}: under the
-   * chat's name. {@code onAction} gets the id of the button that was picked. False: it can't open, the page shows its menu.
+   * Opens it over {@code page}, out of {@code source}, or out of {@code row} with corners of {@code corner} where that is no
+   * view of its own. {@code subtitle}: under the chat's name. {@code onOpened}: it is there, or won't come after all.
+   * {@code onAction} gets the id of the button that was picked. False: it can't open, the page shows its menu.
    */
-  public static boolean open (ViewController<?> page, View source, int sourceY, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
+  public static boolean open (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, float corner, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, Runnable onOpened, RunnableInt onAction) {
     if (!isOn()) {
       return false;
     }
     if (pending != null) {
+      onOpened.run();
       return true; // one at a time
     }
     final Tdlib tdlib = page.tdlib();
@@ -90,21 +97,32 @@ public final class XgramSavedPeek {
         return;
       }
       pending = null;
-      if (page.isDestroyed() || !source.isAttachedToWindow() || !show(page, source, sourceY, (MessagesController) c, topic, subtitle, canMove, onAction)) {
+      if (page.isDestroyed() || !source.isAttachedToWindow() || !show(page, source, row, corner, (MessagesController) c, topic, subtitle, canMove, onAction)) {
         c.destroy();
+        onOpened.run();
+      } else {
+        UI.post(onOpened, XgramM3Preview.HOLD_RELEASE_MS); // the card is over the row by then
       }
     }, 600L);
     c.getValue();
     return true;
   }
 
-  private static boolean show (ViewController<?> page, View source, int sourceY, MessagesController c, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
+  private static boolean show (ViewController<?> page, View source, @Nullable ForceTouchView.ForceTouchContext.XgramRow row, float corner, MessagesController c, TdApi.SavedMessagesTopic topic, @Nullable String subtitle, boolean canMove, RunnableInt onAction) {
     final Tdlib tdlib = page.tdlib();
     final BaseActivity activity = page.context();
     final ForceTouchView.ForceTouchContext context = new ForceTouchView.ForceTouchContext(tdlib, source, c.getValue(), c);
     context.setStateListener(c);
     c.onPrepareForceTouchContext(context);
-    context.xgramSetSourceY(sourceY);
+    final RectF at = new RectF();
+    if (row == null || !row.read(at)) {
+      final int[] location = Views.getLocationOnScreen(source);
+      at.set(location[0], location[1], location[0] + source.getWidth(), location[1] + source.getHeight());
+    }
+    context.setAnimationSourcePoint(Math.round(at.centerX()), Math.round(at.centerY()));
+    if (row != null) {
+      context.xgramSetRow(row, corner);
+    }
     // Whose messages they are, not Saved Messages
     final String title = XgramSavedTopics.title(tdlib, topic);
     if (topic.type.getConstructor() == TdApi.SavedMessagesTopicTypeSavedFromChat.CONSTRUCTOR) {

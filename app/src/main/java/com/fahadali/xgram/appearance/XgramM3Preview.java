@@ -109,6 +109,10 @@ public final class XgramM3Preview {
     return XgramMotion.reduce() ? 1f : REVEAL_SCALE;
   }
 
+  /** A held row gives way by this much until its preview is there, and is let go {@link #HOLD_RELEASE_MS} later, under the card. */
+  public static final float HELD_SCALE = .96f;
+  public static final long HOLD_RELEASE_MS = 140L;
+
   /** The scrim behind the card; the color is read on every draw, so theme switches need no listener. */
   public static final class ScrimDrawable extends Drawable {
     @Override

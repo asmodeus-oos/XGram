@@ -15,6 +15,7 @@
 package org.thunderdog.challegram.widget;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -122,6 +123,48 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
   @Override
   public Tdlib tdlib () {
     return tdlib;
+  }
+
+  // XGram M3E: the row gives way a little while the chat it previews is being read. It draws itself smaller and keeps its
+  // size: a view that is scaled moves the finger on it too, and the long press took that for a slide and gave up.
+
+  private float xgramHeld = 1f;
+  private android.animation.ValueAnimator xgramHold;
+
+  /** How large the row is drawn right now, about its middle. */
+  public final float xgramHeldScale () {
+    return xgramHeld;
+  }
+
+  private void xgramHold (boolean held, long delay) {
+    if (held ? !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() || com.fahadali.xgram.appearance.XgramMotion.reduce() : xgramHold == null) {
+      return;
+    }
+    if (xgramHold != null) {
+      xgramHold.cancel();
+    }
+    final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(xgramHeld, held ? com.fahadali.xgram.appearance.XgramM3Preview.HELD_SCALE : 1f);
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.spring(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST));
+    animator.setStartDelay(delay);
+    animator.addUpdateListener(a -> {
+      xgramHeld = (float) a.getAnimatedValue();
+      invalidate();
+    });
+    xgramHold = held ? animator : null;
+    animator.start();
+  }
+
+  @Override
+  public void draw (Canvas c) {
+    if (xgramHeld == 1f) {
+      super.draw(c);
+      return;
+    }
+    final int saveCount = c.save();
+    c.scale(xgramHeld, xgramHeld, getWidth() / 2f, getHeight() / 2f);
+    super.draw(c);
+    c.restoreToCount(saveCount);
   }
 
   public interface TranslationChangeListener {
@@ -572,10 +615,12 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
           pendingController = null;
           pendingTask = null;
           openPreview(controller, x, y);
+          xgramHold(false, currentOpenPreview == controller ? com.fahadali.xgram.appearance.XgramM3Preview.HOLD_RELEASE_MS : 0L); // XGram M3E: under the card, or at once without one
         }
       }
     };
     pendingTask.removeOnCancel(UI.getAppHandler());
+    xgramHold(true, 0L); // XGram M3E: something happens at once, not only when the chat is there
     controller.scheduleAnimation(pendingTask, 600l);
     controller.getValue();
   }
@@ -584,6 +629,7 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
     if (pendingController != null) {
       pendingController.destroy();
       pendingController = null;
+      xgramHold(false, 0L); // XGram M3E
     }
     if (pendingTask != null) {
       pendingTask.cancel();

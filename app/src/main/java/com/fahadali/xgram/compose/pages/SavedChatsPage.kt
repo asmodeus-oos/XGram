@@ -13,11 +13,13 @@
 
 package com.fahadali.xgram.compose.pages
 
+import android.graphics.RectF
 import android.view.View
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -68,6 +70,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -83,8 +86,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.viewinterop.AndroidView
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.appearance.XgramM3Preview
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.chats.XgramFilters
@@ -102,13 +107,13 @@ import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.export.XgramExport
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveKind
-import kotlin.math.roundToInt
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.data.ContentPreview
 import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.tool.UI
+import org.thunderdog.challegram.widget.ForceTouchView
 
 private val COVER_HEIGHT = 104.dp
 
@@ -300,9 +305,9 @@ private class SavedChatsState(val host: XgramComposeHost) : XgramSavedTopics.Lis
     XgramSavedTopics.topicPage(host.activity, tdlib, topic.id)?.let { host.open(it) }
   }
 
-  /** What was saved from it, as a card over the page (XgramSavedPeek). False: previews are off, a menu opens instead. */
-  fun peek(topic: TdApi.SavedMessagesTopic, page: View, middle: Int): Boolean =
-    XgramSavedPeek.open(host.controller, page, middle, topic, countOf(topic) ?: dateOf(topic), isWhole) { id ->
+  /** What was saved from it, as a card that grows out of [row] (XgramSavedPeek). False: previews are off, a menu opens instead. */
+  fun peek(topic: TdApi.SavedMessagesTopic, page: View, row: ForceTouchView.ForceTouchContext.XgramRow, corner: Float, onOpened: () -> Unit): Boolean =
+    XgramSavedPeek.open(host.controller, page, row, corner, topic, countOf(topic) ?: dateOf(topic), isWhole, { onOpened() }) { id ->
       when (id) {
         R.id.btn_xgramSavedPin -> togglePin(topic)
         R.id.btn_xgramSavedUp -> XgramSavedTopics.movePinned(tdlib, topic.id, true)
@@ -495,15 +500,44 @@ private fun SavedPressable(state: SavedChatsState, topic: TdApi.SavedMessagesTop
   val slide = remember { SlideMenuRows() }
   val keyboard = LocalSoftwareKeyboardController.current
   val page = LocalView.current
+  val density = LocalDensity.current
   val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
-  Box(modifier.onGloballyPositioned { place[0] = it }) {
+  // It gives way as long as its preview is being read, as the rows of the chat list do; then the card takes its place
+  var held by remember { mutableStateOf(false) }
+  var hidden by remember { mutableStateOf(false) }
+  val scale = animateFloatAsState(if (held && !XgramMotion.reduce()) XgramM3Preview.HELD_SCALE else 1f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "held")
+  val row = remember(scale) {
+    object : ForceTouchView.ForceTouchContext.XgramRow {
+      override fun read(out: RectF): Boolean {
+        val at = place[0]?.takeIf { it.isAttached } ?: return false
+        val corner = at.positionOnScreen()
+        out.set(corner.x, corner.y, corner.x + at.size.width, corner.y + at.size.height)
+        val given = (1f - scale.value) / 2f
+        out.inset(out.width() * given, out.height() * given)
+        return true
+      }
+
+      override fun hide(hide: Boolean) {
+        hidden = hide
+      }
+    }
+  }
+  Box(modifier.onGloballyPositioned { place[0] = it }.graphicsLayer {
+    scaleX = scale.value
+    scaleY = scale.value
+    alpha = if (hidden) 0f else 1f
+  }) {
     Box(
       Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceBright)
         .combinedClickable(
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, XgramSavedTopics.title(state.tdlib, topic)),
           onLongClick = hold@{
             val at = place[0]?.takeIf { it.isAttached }
-            if (at != null && state.peek(topic, page, (at.positionOnScreen().y + at.size.height / 2f).roundToInt())) return@hold
+            if (at != null) {
+              held = true
+              if (state.peek(topic, page, row, shape.topStart.toPx(at.size.toSize(), density)) { held = false }) return@hold
+              held = false
+            }
             // Moving is among all pinned ones, so not while a chip or the search hides some
             val all = if (topic.isPinned && state.isWhole) state.topics.filter { it.isPinned } else emptyList()
             val index = all.indexOfFirst { it.id == topic.id }
