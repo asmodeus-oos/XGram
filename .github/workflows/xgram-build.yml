@@ -70,7 +70,7 @@ jobs:
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - name: Check out XGram
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           submodules: false
@@ -92,7 +92,7 @@ jobs:
 
       - name: Restore tdlib LFS objects
         id: lfs-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ steps.lfs.outputs.path }}
           key: ${{ steps.lfs.outputs.key }}
@@ -104,13 +104,13 @@ jobs:
 
       - name: Save tdlib LFS objects
         if: steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ steps.lfs.outputs.path }}
           key: ${{ steps.lfs.outputs.key }}
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5.5.0
         with:
           distribution: temurin
           java-version: '25'
@@ -128,7 +128,7 @@ jobs:
 
       - name: Restore the speech library (TinyASR)
         id: speech
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: app/src/main/jniLibs
           key: tinyasr-${{ matrix.flavor }}-${{ hashFiles('app/jni/tinyasr/**', 'scripts/ci/tinyasr/library.sh', 'scripts/ci/tinyasr/build.sh', 'version.properties') }}
@@ -139,7 +139,7 @@ jobs:
 
       - name: Save the speech library
         if: steps.speech.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: app/src/main/jniLibs
           key: ${{ steps.speech.outputs.cache-primary-key }}
@@ -152,7 +152,7 @@ jobs:
 
       - name: Restore ccache
         if: steps.ccache.outputs.dir != ''
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ steps.ccache.outputs.dir }}
           key: ${{ steps.ccache.outputs.key_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
@@ -165,7 +165,7 @@ jobs:
         run: echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
       - name: Set up Gradle (wrapper, dependency and build caches)
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
         with:
           validate-wrappers: false
 
@@ -207,7 +207,7 @@ jobs:
 
       - name: Save ccache
         if: ${{ !cancelled() && steps.ccache.outcome == 'success' && steps.ccache.outputs.dir != '' && steps.build.outcome != 'skipped' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ steps.ccache.outputs.dir }}
           key: ${{ steps.ccache.outputs.key_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
@@ -220,7 +220,7 @@ jobs:
         run: bash scripts/ci/collect-apks.sh --out dist
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-apk-${{ matrix.flavor }}-${{ inputs.build_type }}
           path: dist/
@@ -232,7 +232,7 @@ jobs:
 
       - name: Upload R8 mapping and native symbols
         if: inputs.build_type == 'release'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-symbols-${{ matrix.flavor }}-${{ inputs.build_type }}
           # Only what's needed to read crash stack traces: the R8 mapping and the native symbols. The mapping folder

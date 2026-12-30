@@ -1,0 +1,195 @@
+# XGram CI: runs static checks, JVM unit tests, Android Lint, and debug APK builds on pushes and pull requests.
+#
+# - Static checks (Gradle wrapper SHA-256, version.properties semver, shellcheck, CI python tests) run on every push/PR.
+# - Unit tests & Android Lint run on every push/PR with Gradle dependency caching and upload test/lint reports.
+# - Debug APK build runs on pushes to main/master/gaps/release/* (and manual dispatch) via xgram-build.yml.
+name: XGram CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - gaps
+      - 'release/**'
+  pull_request:
+    branches:
+      - main
+      - master
+      - gaps
+      - 'release/**'
+  workflow_dispatch:
+    inputs:
+      build_apk:
+        description: 'Also build a debug APK artifact (arm64)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: xgram-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  static-checks:
+    name: Static checks & script lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Verify Gradle wrapper jar SHA-256
+        run: echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
+      - name: Validate semantic version in version.properties
+        run: |
+          ver=$(grep '^version\.xgram=' version.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::version.xgram ('$ver') in version.properties is not a valid semantic version (X.Y.Z)."
+            exit 1
+          fi
+          echo "Verified version.xgram=$ver"
+
+      - name: Lint CI shell scripts (shellcheck)
+        run: |
+          shopt -s nullglob
+          scripts=(scripts/ci/*.sh scripts/ci/tinyasr/*.sh)
+          if (( ${#scripts[@]} > 0 )); then
+            shellcheck -x --source-path=scripts/ci "${scripts[@]}"
+          fi
+
+      - name: Syntax-check CI Python scripts
+        run: |
+          python3 -m py_compile scripts/ci/build_info.py scripts/ci/notes_html.py scripts/ci/test_notes.py
+
+  unit-tests-and-lint:
+    name: Unit tests & Lint (${{ matrix.os }}, JDK ${{ matrix.java }})
+    needs: static-checks
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        java: ['25']
+    env:
+      XGRAM_APP_ID: ${{ vars.XGRAM_APP_ID || 'com.fahadali.xgram' }}
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Check out submodules (recursive, shallow)
+        run: bash scripts/ci/checkout-submodules.sh
+
+      - name: Apply XGram patches to submodules
+        run: bash scripts/ci/apply-patches.sh
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5.5.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Install Android SDK packages
+        run: bash scripts/ci/install-android-sdk.sh
+
+      - name: Verify Gradle wrapper jar SHA-256
+        run: echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
+      - name: Set up Gradle (dependency and build cache)
+        uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
+        with:
+          validate-wrappers: false
+
+      - name: Configure Gradle and local.properties for CI
+        env:
+          XGRAM_BUILD_TYPE: debug
+          XGRAM_FLAVOR: arm64
+          GOOGLE_SERVICES_JSON: ''
+        run: |
+          bash scripts/ci/write-gradle-properties.sh
+          bash scripts/ci/write-google-services.sh
+          bash scripts/ci/write-local-properties.sh
+
+      - name: Run JVM unit tests and Android Lint
+        run: |
+          ./gradlew :app:testLatestArm64DebugUnitTest :app:lintLatestArm64Debug --stacktrace --no-daemon
+
+      - name: Clean up generated config
+        if: always()
+        run: bash scripts/ci/cleanup-secrets.sh
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-ci-reports-${{ matrix.os }}-jdk${{ matrix.java }}
+          path: |
+            app/build/reports/tests/
+            app/build/test-results/
+            app/build/reports/lint-results-*.html
+            app/build/reports/lint-results-*.xml
+          if-no-files-found: warn
+          retention-days: 14
+          overwrite: true
+
+  plan-apk:
+    name: Compute debug APK version
+    needs: static-checks
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_apk)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      app_version: ${{ steps.ver.outputs.app_version }}
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Resolve app.version
+        id: ver
+        run: |
+          v=$(bash scripts/ci/version.sh)
+          echo "app_version=$v" >> "$GITHUB_OUTPUT"
+
+  build-debug-apk:
+    name: Build debug APK
+    needs: [static-checks, plan-apk]
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_apk)
+    uses: ./.github/workflows/xgram-build.yml
+    with:
+      flavors: '["arm64"]'
+      build_type: debug
+      app_version: ${{ needs.plan-apk.outputs.app_version }}
+      artifact_retention_days: 7
+    secrets:
+      XGRAM_KEYSTORE_BASE64: ${{ secrets.XGRAM_KEYSTORE_BASE64 }}
+      XGRAM_KEYSTORE_PASSWORD: ${{ secrets.XGRAM_KEYSTORE_PASSWORD }}
+      XGRAM_KEY_ALIAS: ${{ secrets.XGRAM_KEY_ALIAS }}
+      XGRAM_KEY_PASSWORD: ${{ secrets.XGRAM_KEY_PASSWORD }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
