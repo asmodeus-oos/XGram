@@ -183,6 +183,5 @@ summary "### XGram $mode plan" \
   "| Commit | \`$short\` ($ref_type \`$ref_name\`) |" \
   "| Build | $build_text |" \
   "| app.version (N) | $app_version (arm64 versionCode ${app_version}502, arm32 ${app_version}501) |" \
-  "| Publish to Telegram | $publish (announce in Updates: $announce) |" \
   "| Changelog since | $since_text |" \
   ""

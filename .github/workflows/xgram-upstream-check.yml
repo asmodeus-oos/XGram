@@ -1,6 +1,5 @@
-# Weekly: tells the owner (through the XGram bot) what Telegram X and its TDLib builds have that XGram hasn't
-# reviewed yet. It never merges anything; a sync is done by hand (cherry-picks, TDLib upgrade with code changes),
-# then the markers in .github/upstream-sync.txt move forward. Script: scripts/ci/upstream-check.sh
+# Weekly: reports what Telegram X and its TDLib builds have that XGram hasn't reviewed yet.
+# Outputs the summary to the GitHub Actions Step Summary (no Telegram bot notifications).
 name: XGram upstream check
 
 on:
@@ -19,17 +18,17 @@ concurrency:
 jobs:
   check:
     name: Check Telegram X and TDLib
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Check out XGram
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           submodules: false
+          persist-credentials: false
+
       - name: Compare and report
         env:
           GH_TOKEN: ${{ github.token }}
-          XGRAM_BOT_TOKEN: ${{ secrets.XGRAM_BOT_TOKEN }}
-          XGRAM_OWNER_CHAT_ID: ${{ secrets.XGRAM_OWNER_CHAT_ID }}
         run: bash scripts/ci/upstream-check.sh

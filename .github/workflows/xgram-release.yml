@@ -1,19 +1,20 @@
-# XGram release: manual workflow for stable releases.
+# XGram release: automatic GitHub Release on version tags (v*) and manual workflow_dispatch.
 #
-# Builds the release APKs (arm64 + arm32 in parallel by default; arm64 or arm32 alone on request), writes
-# SHA256SUMS.txt and build-info.json, uploads everything as workflow artifacts, and posts the APKs as a Stable
-# release in the Updates topic of the XGram group (never the CI channel, which is for CI builds). Optionally drafts
-# a GitHub Release with the same files (GPLv3: whoever gets the APK must be able to get the source of that build).
-#
-# Start it: Actions -> XGram release -> Run workflow (from main, or from a tag such as v1.0.0).
-# Setup, secrets and limits: docs/xgram/telegram/CI.md
+# - Validates that pushed tags match semantic versioning (vX.Y.Z or vX.Y.Z-{alpha,beta,rc}*) and match
+#   version.xgram in version.properties.
+# - Builds release APKs (arm64 + arm32 in parallel by default), writes SHA256SUMS.txt and build-info.json,
+#   uploads artifacts, and publishes a GitHub Release using GITHUB_TOKEN (marking -alpha/-beta/-rc tags as
+#   pre-releases).
 name: XGram release
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
-      release_name:
-        description: 'Name shown in the posts (empty = version.xgram of version.properties, e.g. 0.30.0)'
+      release_tag:
+        description: 'Version tag to release (empty = v<version.xgram> from version.properties, e.g. v0.31.0)'
         type: string
         required: false
         default: ''
@@ -25,15 +26,6 @@ on:
           - arm64
           - arm32
         default: both
-      publish:
-        description: Post the APKs as a Stable release in the Updates topic of the XGram group (main or a tag only)
-        type: boolean
-        default: true
-      notes_path:
-        description: 'Optional: repo path of hand-written notes in Telegram HTML (empty = generated from git log)'
-        type: string
-        required: false
-        default: ''
       changelog_since:
         description: 'Optional: commit or tag the generated changelog starts from (default: last successful release run)'
         type: string
@@ -44,12 +36,12 @@ on:
         type: string
         required: false
         default: ''
-      github_release:
-        description: Also create a DRAFT GitHub Release with the APKs and checksums
+      draft:
+        description: 'Create the GitHub Release as a draft instead of publishing immediately'
         type: boolean
         default: false
       release_body_path:
-        description: 'Optional: repo path of a Markdown text for the draft GitHub Release (empty = the changelog generated from git log)'
+        description: 'Optional: repo path of a Markdown file for the GitHub Release notes (empty = generated from git log)'
         type: string
         required: false
         default: ''
@@ -67,7 +59,7 @@ defaults:
 
 jobs:
   plan:
-    name: Plan
+    name: Plan & verify semantic version
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -75,18 +67,65 @@ jobs:
       actions: read
     outputs:
       flavors: ${{ steps.plan.outputs.flavors }}
-      publish: ${{ steps.plan.outputs.publish }}
-      announce: ${{ steps.plan.outputs.announce }}
       app_version: ${{ steps.plan.outputs.app_version }}
       head: ${{ steps.plan.outputs.head }}
+      release_tag: ${{ steps.semver.outputs.release_tag }}
+      release_version: ${{ steps.semver.outputs.release_version }}
+      is_prerelease: ${{ steps.semver.outputs.is_prerelease }}
     steps:
       - name: Check out XGram (full history, no file contents of old commits)
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
           filter: blob:none
           submodules: false
           lfs: false
+          persist-credentials: false
+
+      - name: Verify semantic version against version.properties
+        id: semver
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          manifest_ver=$(grep '^version\.xgram=' version.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [[ ! "$manifest_ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version.xgram ('$manifest_ver') in version.properties is not valid X.Y.Z semver."
+            exit 1
+          fi
+
+          if [[ "$EVENT_NAME" == "push" && "$REF_TYPE" == "tag" ]]; then
+            tag="$REF_NAME"
+          elif [[ -n "$INPUT_TAG" ]]; then
+            tag="$INPUT_TAG"
+          else
+            tag="v${manifest_ver}"
+          fi
+
+          if [[ ! "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-(alpha|beta|rc)([.-][0-9A-Za-z.-]+)?)?$ ]]; then
+            echo "::error::Tag '$tag' is not a valid semantic version tag (expected vX.Y.Z or vX.Y.Z-{alpha,beta,rc}[...])."
+            exit 1
+          fi
+
+          tag_core="${BASH_REMATCH[1]}"
+          tag_pre="${BASH_REMATCH[2]:-}"
+
+          if [[ "$tag_core" != "$manifest_ver" ]]; then
+            echo "::error::Tag version '$tag_core' (from '$tag') does not match version.xgram='$manifest_ver' in version.properties."
+            exit 1
+          fi
+
+          is_prerelease="false"
+          if [[ -n "$tag_pre" ]]; then
+            is_prerelease="true"
+          fi
+
+          echo "release_tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release_version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$is_prerelease" >> "$GITHUB_OUTPUT"
+          echo "Verified release tag '$tag' against version.xgram='$manifest_ver' (prerelease=$is_prerelease)."
 
       - name: Decide what to build
         id: plan
@@ -94,48 +133,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           XGRAM_MODE: release
           XGRAM_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          IN_FLAVOR: ${{ inputs.flavor }}
-          IN_PUBLISH: ${{ inputs.publish }}
+          IN_FLAVOR: ${{ inputs.flavor || 'both' }}
+          IN_PUBLISH: 'false'
           IN_CHANGELOG_SINCE: ${{ inputs.changelog_since }}
           IN_APP_VERSION: ${{ inputs.app_version }}
         run: bash scripts/ci/plan.sh
 
-      - name: Release notes
+      - name: Generate release notes
         env:
           SINCE: ${{ steps.plan.outputs.since }}
           LINK_BASE: ${{ steps.plan.outputs.link_base }}
-          NOTES_PATH: ${{ inputs.notes_path }}
           RELEASE_BODY_PATH: ${{ inputs.release_body_path }}
-          RELEASE_NAME: ${{ inputs.release_name }}
         run: |
           bash scripts/ci/changelog.sh --since "$SINCE" --link-base "$LINK_BASE" --out-dir notes
-          check_path() {   # INPUT_NAME PATH: a file inside the repository, in this commit
-            case "$2" in
+          if [[ -n "$RELEASE_BODY_PATH" ]]; then
+            case "$RELEASE_BODY_PATH" in
               /* | *..*)
-                echo "::error::$1 must be a relative path inside the repository: $2"
+                echo "::error::release_body_path must be a relative path inside the repository: $RELEASE_BODY_PATH"
                 exit 1
                 ;;
             esac
-            if [ ! -f "$2" ]; then
-              echo "::error::$1 not found in this commit: $2"
+            if [[ ! -f "$RELEASE_BODY_PATH" ]]; then
+              echo "::error::release_body_path not found in this commit: $RELEASE_BODY_PATH"
               exit 1
             fi
-          }
-          if [ -n "$NOTES_PATH" ]; then
-            check_path notes_path "$NOTES_PATH"
-            mv notes/notes.html notes/generated.html
-            cp -- "$NOTES_PATH" notes/notes.html
-            echo "Using hand-written notes from $NOTES_PATH"
-          fi
-          # The draft GitHub Release uses notes/github-release.md if it exists, else the generated notes/notes.md.
-          if [ -n "$RELEASE_BODY_PATH" ]; then
-            check_path release_body_path "$RELEASE_BODY_PATH"
             cp -- "$RELEASE_BODY_PATH" notes/github-release.md
-            echo "Using $RELEASE_BODY_PATH as the GitHub Release text"
+            echo "Using $RELEASE_BODY_PATH as the GitHub Release notes."
           fi
 
-      - name: Upload notes
-        uses: actions/upload-artifact@v4
+      - name: Upload release notes artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-notes
           path: notes/
@@ -144,14 +171,14 @@ jobs:
           overwrite: true
 
   build:
-    name: Build
+    name: Build APKs
     needs: plan
     uses: ./.github/workflows/xgram-build.yml
     with:
       flavors: ${{ needs.plan.outputs.flavors }}
       build_type: release
       app_version: ${{ needs.plan.outputs.app_version }}
-      artifact_retention_days: 7
+      artifact_retention_days: 14
     secrets:
       XGRAM_KEYSTORE_BASE64: ${{ secrets.XGRAM_KEYSTORE_BASE64 }}
       XGRAM_KEYSTORE_PASSWORD: ${{ secrets.XGRAM_KEYSTORE_PASSWORD }}
@@ -161,91 +188,17 @@ jobs:
       TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
       TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
 
-  publish:
-    name: Publish to Telegram
-    needs: [plan, build]
-    if: needs.plan.outputs.publish == 'true' && needs.build.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - name: Check out XGram (scripts and bot only)
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 1
-          submodules: false
-          lfs: false
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Download APK artifacts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: xgram-apk-*
-          path: artifacts
-
-      - name: Download notes
-        uses: actions/download-artifact@v4
-        with:
-          name: xgram-notes
-          path: notes
-
-      - name: Merge APKs and checksums
-        id: collect
-        run: bash scripts/ci/collect-apks.sh --merge artifacts --out publish
-
-      - name: Post the Stable release in the Updates topic
-        env:
-          XGRAM_BOT_TOKEN: ${{ secrets.XGRAM_BOT_TOKEN }}
-          # Chat and topic ids are variables, not secrets: they show up unmasked in other forms anyway (t.me/c/<N>
-          # links in the log and in the xgram-telegram-state artifact). See CI.md §4.
-          XGRAM_CHANNEL_ID: ${{ vars.XGRAM_CHANNEL_ID }}
-          XGRAM_GROUP_ID: ${{ vars.XGRAM_GROUP_ID }}
-          XGRAM_TOPIC_UPDATES: ${{ vars.XGRAM_TOPIC_UPDATES }}
-          # Optional: fill {{SUPPORT_TOPIC_LINK}} / {{CI_CHANNEL_LINK}} in hand-written notes (notes_path).
-          XGRAM_TOPIC_SUPPORT: ${{ vars.XGRAM_TOPIC_SUPPORT }}
-          XGRAM_CI_CHANNEL_LINK: ${{ secrets.XGRAM_CI_CHANNEL_LINK || vars.XGRAM_CI_CHANNEL_LINK }}
-          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
-          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
-          XGRAM_BOT_API_URL: ${{ vars.XGRAM_BOT_API_URL }}
-          # GPLv3: each APK caption links to the source of its commit.
-          XGRAM_SOURCE_URL: ${{ vars.XGRAM_SOURCE_URL || format('{0}/{1}', github.server_url, github.repository) }}
-          XGRAM_BOT_STATE_FILE: telegram-state/telegram_state.json
-          VERSION: ${{ inputs.release_name || steps.collect.outputs.version_name }}
-          COMMIT: ${{ needs.plan.outputs.head }}
-        run: |
-          mkdir -p telegram-state
-          # Stable releases: the Updates topic only (the CI channel is for CI builds).
-          bash scripts/ci/publish-telegram.sh --dir publish --version "$VERSION" --commit "$COMMIT" \
-            --notes notes/notes.html --kind stable --to updates --send
-
-      # XGram News (@XgramApps) gets the feature posts first and the APKs last (publish-telegram.sh --clean), by hand
-      # after this run.
-
-      - name: Keep the bot's publish record (for /latest)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xgram-telegram-state
-          path: telegram-state/
-          if-no-files-found: ignore
-          retention-days: 90
-          overwrite: true
-
   github-release:
-    name: Draft GitHub Release
+    name: Create GitHub Release
     needs: [plan, build]
-    if: inputs.github_release && needs.build.result == 'success'
+    if: needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - name: Check out XGram (scripts only)
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 1
           submodules: false
@@ -253,49 +206,60 @@ jobs:
           persist-credentials: false
 
       - name: Download APK artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: xgram-apk-*
           path: artifacts
 
-      - name: Download notes
-        uses: actions/download-artifact@v4
+      - name: Download release notes
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: xgram-notes
           path: notes
 
-      - name: Merge APKs and checksums
+      - name: Merge APKs and verify SHA-256 checksums
         id: collect
-        run: bash scripts/ci/collect-apks.sh --merge artifacts --out publish
+        run: |
+          bash scripts/ci/collect-apks.sh --merge artifacts --out publish
+          (cd publish && sha256sum -c SHA256SUMS.txt)
 
-      - name: Create the draft release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          NAME: ${{ inputs.release_name || steps.collect.outputs.version_name }}
+          TAG: ${{ needs.plan.outputs.release_tag }}
+          VERSION: ${{ needs.plan.outputs.release_version }}
+          IS_PRERELEASE: ${{ needs.plan.outputs.is_prerelease }}
           COMMIT: ${{ needs.plan.outputs.head }}
-          NOTES_PATH: ${{ inputs.notes_path }}
+          IS_DRAFT: ${{ inputs.draft || false }}
         run: |
-          tag="v${NAME// /-}"
-          if ! git check-ref-format "refs/tags/$tag"; then
-            echo "::error::'$tag' is not a valid tag name; change release_name."
+          if ! git check-ref-format "refs/tags/$TAG"; then
+            echo "::error::'$TAG' is not a valid git tag name."
             exit 1
           fi
           body=notes/github-release.md
-          if [ ! -f "$body" ]; then
+          if [[ ! -f "$body" ]]; then
             body=notes/notes.md
-            if [ -n "$NOTES_PATH" ]; then
-              msg="The draft's text is the changelog generated from git log, not notes_path (Telegram HTML). Edit the draft, or set release_body_path to a Markdown file next time."
-              echo "::notice::$msg"
-              echo "$msg" >> "$GITHUB_STEP_SUMMARY"
-            fi
           fi
           {
             cat "$body"
-            printf '\n### SHA-256\n\n```\n'
+            printf '\n### SHA-256 Checksums\n\n```\n'
             cat publish/SHA256SUMS.txt
             printf '```\n'
           } > release-body.md
-          gh release create "$tag" --draft --target "$COMMIT" --title "XGram $NAME" \
-            --notes-file release-body.md publish/*.apk publish/SHA256SUMS.txt
-          echo "Draft release $tag created. Review it on GitHub, then publish it (that also creates the tag)." >> "$GITHUB_STEP_SUMMARY"
+
+          args=(
+            "$TAG"
+            --target "$COMMIT"
+            --title "XGram $VERSION"
+            --notes-file release-body.md
+          )
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          if [[ "$IS_DRAFT" == "true" ]]; then
+            args+=(--draft)
+          fi
+
+          gh release create "${args[@]}" publish/*.apk publish/SHA256SUMS.txt publish/build-info.json
+          echo "GitHub Release \`$TAG\` created (prerelease=$IS_PRERELEASE, draft=$IS_DRAFT)." >> "$GITHUB_STEP_SUMMARY"

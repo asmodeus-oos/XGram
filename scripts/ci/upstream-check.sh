@@ -116,13 +116,9 @@ fi
 text+=$'\n\n'"Nothing was merged. Ask Claude to \"sync upstream\" to review and take them in."
 printf '%s\n' "$text"
 
-if [[ -z "${XGRAM_BOT_TOKEN:-}" || -z "${XGRAM_OWNER_CHAT_ID:-}" ]]; then
-  warn "XGRAM_BOT_TOKEN or XGRAM_OWNER_CHAT_ID is not set: not sending the message."
-  exit 0
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+  {
+    printf '### XGram Weekly Upstream Check\n\n'
+    printf '```text\n%s\n```\n' "$text"
+  } >> "$GITHUB_STEP_SUMMARY"
 fi
-# Telegram messages stop at 4096 characters
-curl -fsS -o /dev/null "https://api.telegram.org/bot${XGRAM_BOT_TOKEN}/sendMessage" \
-  --data-urlencode "chat_id=${XGRAM_OWNER_CHAT_ID}" \
-  --data-urlencode "text=${text:0:4000}" \
-  --data-urlencode "disable_web_page_preview=true" || die "The bot could not send the message."
-log "Sent the report to the owner."
