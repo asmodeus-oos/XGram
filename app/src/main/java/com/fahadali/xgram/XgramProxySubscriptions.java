@@ -30,11 +30,15 @@ import org.thunderdog.challegram.unsorted.Settings;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -50,7 +54,13 @@ public final class XgramProxySubscriptions {
   private static final String KEY = "xgram_proxy_subscriptions";
   private static final int MAX_BYTES = 2 * 1024 * 1024;
   private static final int MAX_PROXIES = 500;
+  private static final int MAX_REDIRECTS = 5;
   private static final int REMOVE_ID_BASE = 9300;
+  private static final ExecutorService FETCH_EXECUTOR = Executors.newFixedThreadPool(2, r -> {
+    Thread t = new Thread(r, "XgramProxySub");
+    t.setDaemon(true);
+    return t;
+  });
 
   private static final Pattern LINK = Pattern.compile(
     "(?:tg://(?:proxy|socks)\\?|https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:proxy|socks)\\?)[^\\s\"'<>`]+",
@@ -189,8 +199,36 @@ public final class XgramProxySubscriptions {
 
   // Fetch and import
 
+  static boolean isAllowedSubscriptionUrl (@Nullable String rawUrl) {
+    if (rawUrl == null || rawUrl.isEmpty()) {
+      return false;
+    }
+    try {
+      URI uri = URI.create(rawUrl);
+      String scheme = uri.getScheme();
+      String host = uri.getHost();
+      if (scheme == null || host == null || host.isEmpty()) {
+        return false;
+      }
+      String lower = scheme.toLowerCase(Locale.US);
+      return "https".equals(lower) || "http".equals(lower);
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+  }
+
+  static boolean isAllowedRedirect (@Nullable String fromUrl, @Nullable String toUrl) {
+    if (!isAllowedSubscriptionUrl(fromUrl) || !isAllowedSubscriptionUrl(toUrl)) {
+      return false;
+    }
+    String fromScheme = URI.create(fromUrl).getScheme().toLowerCase(Locale.US);
+    String toScheme = URI.create(toUrl).getScheme().toLowerCase(Locale.US);
+    // Prevent HTTPS -> HTTP protocol downgrade on redirects.
+    return !("https".equals(fromScheme) && "http".equals(toScheme));
+  }
+
   private static void fetch (@NonNull Tdlib tdlib, @NonNull String url, boolean quiet) {
-    Thread thread = new Thread(() -> {
+    FETCH_EXECUTOR.execute(() -> {
       List<String> found;
       try {
         found = findLinks(download(url));
@@ -207,37 +245,63 @@ public final class XgramProxySubscriptions {
         return;
       }
       resolve(tdlib, url, found, quiet);
-    }, "XgramProxySub");
-    thread.setDaemon(true);
-    thread.start();
+    });
   }
 
   private static String download (String url) throws Exception {
-    HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-    connection.setConnectTimeout(15000);
-    connection.setReadTimeout(20000);
-    connection.setInstanceFollowRedirects(true);
-    connection.setRequestProperty("User-Agent", "XGram");
-    try {
-      int code = connection.getResponseCode();
-      if (code < 200 || code >= 300) {
-        throw new IllegalStateException("HTTP " + code);
-      }
-      try (InputStream in = connection.getInputStream()) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int read;
-        while ((read = in.read(buffer)) != -1) {
-          out.write(buffer, 0, read);
-          if (out.size() > MAX_BYTES) {
-            break;
-          }
-        }
-        return new String(out.toByteArray(), StandardCharsets.UTF_8);
-      }
-    } finally {
-      connection.disconnect();
+    if (!isAllowedSubscriptionUrl(url)) {
+      throw new IllegalArgumentException("Unsupported subscription URL");
     }
+    String current = url;
+    for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      HttpURLConnection connection = (HttpURLConnection) new URL(current).openConnection();
+      connection.setConnectTimeout(15000);
+      connection.setReadTimeout(20000);
+      connection.setInstanceFollowRedirects(false);
+      connection.setRequestProperty("User-Agent", "XGram");
+      try {
+        int code = connection.getResponseCode();
+        if (code == HttpURLConnection.HTTP_MOVED_PERM
+          || code == HttpURLConnection.HTTP_MOVED_TEMP
+          || code == HttpURLConnection.HTTP_SEE_OTHER
+          || code == 307
+          || code == 308) {
+          if (hop == MAX_REDIRECTS) {
+            throw new IllegalStateException("Too many redirects");
+          }
+          String location = connection.getHeaderField("Location");
+          if (location == null || location.isEmpty()) {
+            throw new IllegalStateException("Redirect missing Location");
+          }
+          String next = new URL(new URL(current), location).toString();
+          if (!isAllowedRedirect(current, next)) {
+            throw new SecurityException("Blocked redirect target");
+          }
+          current = next;
+          continue;
+        }
+        if (code < 200 || code >= 300) {
+          throw new IllegalStateException("HTTP " + code);
+        }
+        try (InputStream in = connection.getInputStream()) {
+          ByteArrayOutputStream out = new ByteArrayOutputStream();
+          byte[] buffer = new byte[8192];
+          int remaining = MAX_BYTES;
+          while (remaining > 0) {
+            int read = in.read(buffer, 0, Math.min(buffer.length, remaining));
+            if (read == -1) {
+              break;
+            }
+            out.write(buffer, 0, read);
+            remaining -= read;
+          }
+          return new String(out.toByteArray(), StandardCharsets.UTF_8);
+        }
+      } finally {
+        connection.disconnect();
+      }
+    }
+    throw new IllegalStateException("Too many redirects");
   }
 
   /** The proxy links in a subscription's text, as they are or base64 encoded (whole or line by line). */
