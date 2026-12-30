@@ -26,7 +26,8 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
-import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -38,7 +39,29 @@ public final class XgramMessageEffects {
   private XgramMessageEffects () { }
 
   private static final LongSparseArray<TdApi.MessageEffect> effects = new LongSparseArray<>();
-  private static final HashSet<String> played = new HashSet<>();
+  static final int MAX_PLAYED_CACHE = 500;
+  private static final LinkedHashMap<String, Boolean> played = new LinkedHashMap<String, Boolean>(64, 0.75f, true) {
+    @Override
+    protected boolean removeEldestEntry (Map.Entry<String, Boolean> eldest) {
+      return size() > MAX_PLAYED_CACHE;
+    }
+  };
+
+  static boolean wasPlayed (String key) {
+    return played.containsKey(key);
+  }
+
+  static void markPlayed (String key) {
+    played.put(key, Boolean.TRUE);
+  }
+
+  static int playedCacheSize () {
+    return played.size();
+  }
+
+  static void clearPlayedCacheForTest () {
+    played.clear();
+  }
 
   private static String key (TdApi.Message message) {
     return message.chatId + "_" + message.id;
@@ -47,14 +70,14 @@ public final class XgramMessageEffects {
   /** A message just showed: its effect plays once when the message is fresh. */
   public static void onMessageShown (TGMessage msg, MessageView view) {
     final TdApi.Message message = msg.getMessage();
-    if (message == null || message.effectId == 0 || message.id == 0 || played.contains(key(message))) {
+    if (message == null || message.effectId == 0 || message.id == 0 || wasPlayed(key(message))) {
       return;
     }
     final long ageSeconds = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()) - message.date;
     final TdApi.Chat chat = msg.tdlib().chat(message.chatId);
     final boolean unread = !message.isOutgoing && chat != null && message.id > chat.lastReadInboxMessageId;
     if (ageSeconds > 120 && !unread) {
-      played.add(key(message)); // an old message: no surprise animation, the menu can still play it
+      markPlayed(key(message)); // an old message: no surprise animation, the menu can still play it
       return;
     }
     play(msg, view);
@@ -66,7 +89,7 @@ public final class XgramMessageEffects {
     if (message == null || message.effectId == 0 || view == null) {
       return;
     }
-    played.add(key(message));
+    markPlayed(key(message));
     final Tdlib tdlib = msg.tdlib();
     withEffect(tdlib, message.effectId, effect -> {
       final TdApi.Sticker sticker = animationOf(effect);

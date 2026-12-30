@@ -38,7 +38,7 @@ public class NoClipEditText extends EmojiEditText {
     super(context);
     initDefault();
 
-    if (mScrollYField == null && Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN) {
+    if (mScrollYField == null && Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
       try {
         mScrollYField = View.class.getDeclaredField("mScrollY");
         mScrollYField.setAccessible(true);

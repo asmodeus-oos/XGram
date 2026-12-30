@@ -987,8 +987,28 @@ final class XgramActivitySync {
     return v;
   }
 
+  static boolean isAllowedMetaColumn (@Nullable String column) {
+    if (column == null) {
+      return false;
+    }
+    switch (column) {
+      case "flood_until":
+      case "flood_count":
+      case "last_flood":
+      case "day":
+      case "requests_today":
+      case "lookback_done":
+        return true;
+      default:
+        return false;
+    }
+  }
+
   @WorkerThread
   static long readMeta (SQLiteDatabase db, int accountId, String column) {
+    if (!isAllowedMetaColumn(column)) {
+      throw new IllegalArgumentException("Invalid meta column: " + column);
+    }
     try (Cursor c = db.rawQuery("SELECT " + column + " FROM meta WHERE account = ?", new String[] {String.valueOf(accountId)})) {
       return c.moveToFirst() ? c.getLong(0) : 0;
     } catch (Throwable t) {
@@ -998,6 +1018,9 @@ final class XgramActivitySync {
 
   @WorkerThread
   static void writeMeta (SQLiteDatabase db, int accountId, String column, long value) {
+    if (!isAllowedMetaColumn(column)) {
+      throw new IllegalArgumentException("Invalid meta column: " + column);
+    }
     try {
       db.execSQL("INSERT OR IGNORE INTO meta (account) VALUES (?)", new Object[] {accountId});
       db.execSQL("UPDATE meta SET " + column + " = ? WHERE account = ?", new Object[] {value, accountId});

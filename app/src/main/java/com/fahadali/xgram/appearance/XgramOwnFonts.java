@@ -350,25 +350,40 @@ public final class XgramOwnFonts {
     }
   }
 
+  static String extractZipFileName (@Nullable String entryName) {
+    if (entryName == null || entryName.isEmpty()) {
+      return "";
+    }
+    int sep = Math.max(entryName.lastIndexOf('/'), entryName.lastIndexOf('\\'));
+    return entryName.substring(sep + 1).toLowerCase(Locale.US);
+  }
+
   private static void unzip (InputStream in, File temp, List<Found> found) throws IOException {
-    final ZipInputStream zip = new ZipInputStream(in);
-    long total = 0;
-    int count = 0;
-    for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
-      // Its name says only whether to look at it: the file gets one of ours, so no name leads out of the folder
-      final String path = entry.getName(), name = path.substring(path.lastIndexOf('/') + 1).toLowerCase(Locale.US);
-      if (entry.isDirectory() || name.startsWith("._") || !(name.endsWith(".ttf") || name.endsWith(".otf") || name.endsWith(".ttc") || name.endsWith(".otc"))) {
-        continue;
+    try (ZipInputStream zip = new ZipInputStream(in)) {
+      long total = 0;
+      int count = 0;
+      for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
+        // Its name says only whether to look at it: the file gets one of ours, so no name leads out of the folder
+        final String name = extractZipFileName(entry.getName());
+        if (entry.isDirectory() || name.isEmpty() || name.startsWith("._")
+            || !(name.endsWith(".ttf") || name.endsWith(".otf") || name.endsWith(".ttc") || name.endsWith(".otc"))) {
+          continue;
+        }
+        if (++count > MAX_FILES || total >= MAX_ZIP) {
+          break;
+        }
+        long remaining = MAX_ZIP - total;
+        total += take(zip, temp, found, Math.min(MAX_FILE, remaining));
       }
-      if (++count > MAX_FILES || total > MAX_ZIP) {
-        break;
-      }
-      total += take(zip, temp, found);
     }
   }
 
   /** One font file, if it is one. Returns how much was read. */
   private static long take (InputStream in, File temp, List<Found> found) throws IOException {
+    return take(in, temp, found, MAX_FILE);
+  }
+
+  private static long take (InputStream in, File temp, List<Found> found, long maxBytes) throws IOException {
     final File file = new File(temp, found.size() + ".font");
     long size = 0;
     boolean isWhole = true;
@@ -376,7 +391,7 @@ public final class XgramOwnFonts {
       final byte[] chunk = new byte[64 * 1024];
       for (int n; (n = in.read(chunk)) != -1; ) {
         size += n;
-        if (size > MAX_FILE) {
+        if (size > maxBytes) {
           isWhole = false;
           break;
         }
