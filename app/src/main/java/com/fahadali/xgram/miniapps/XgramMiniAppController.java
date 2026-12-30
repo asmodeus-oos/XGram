@@ -58,6 +58,9 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.unsorted.Size;
 
+import java.net.URI;
+import java.util.Locale;
+
 import me.vkryl.android.widget.FrameLayoutFix;
 
 /**
@@ -121,6 +124,9 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
     settings.setJavaScriptEnabled(true);
     settings.setDomStorageEnabled(true);
     settings.setDatabaseEnabled(true);
+    settings.setAllowFileAccess(false);
+    settings.setAllowContentAccess(false);
+    settings.setGeolocationEnabled(false);
     settings.setMediaPlaybackRequiresUserGesture(false);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
       CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
@@ -281,7 +287,15 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
       biometrySignal = null;
     }
     if (webView != null) {
+      webView.stopLoading();
+      webView.removeJavascriptInterface("TelegramWebviewProxy");
+      webView.setWebChromeClient(null);
+      webView.setWebViewClient(new WebViewClient());
+      if (webView.getParent() instanceof ViewGroup) {
+        ((ViewGroup) webView.getParent()).removeView(webView);
+      }
       webView.destroy();
+      webView = null;
     }
   }
 
@@ -289,15 +303,68 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
 
   private boolean handleNavigation (Uri uri) {
     String scheme = uri.getScheme();
-    if ("tg".equals(scheme) || isTelegramLink(uri)) {
+    if (isBlockedScheme(scheme)) {
+      return true;
+    }
+    if ("tg".equalsIgnoreCase(scheme) || isTelegramLink(uri)) {
       tdlib.ui().openUrl(this, uri.toString(), null);
       return true;
     }
-    if (!"http".equals(scheme) && !"https".equals(scheme)) {
+    if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
       Intents.openUri(uri.toString());
       return true;
     }
     return false;
+  }
+
+  static boolean isBlockedScheme (@Nullable String scheme) {
+    if (scheme == null || scheme.isEmpty()) {
+      return true;
+    }
+    String lower = scheme.toLowerCase(Locale.US);
+    return "file".equals(lower) || "content".equals(lower) || "javascript".equals(lower)
+      || "data".equals(lower) || "blob".equals(lower) || "about".equals(lower) || "vbscript".equals(lower);
+  }
+
+  static boolean isSameOrigin (@Nullable String expectedUrl, @Nullable String currentUrl) {
+    if (expectedUrl == null || currentUrl == null) {
+      return false;
+    }
+    try {
+      URI expected = URI.create(expectedUrl);
+      URI current = URI.create(currentUrl);
+      String expectedScheme = expected.getScheme();
+      String currentScheme = current.getScheme();
+      String expectedHost = expected.getHost();
+      String currentHost = current.getHost();
+      if (expectedScheme == null || currentScheme == null || expectedHost == null || currentHost == null) {
+        return false;
+      }
+      expectedScheme = expectedScheme.toLowerCase(Locale.US);
+      currentScheme = currentScheme.toLowerCase(Locale.US);
+      if (!expectedScheme.equals(currentScheme)) {
+        return false;
+      }
+      if (!expectedHost.equalsIgnoreCase(currentHost)) {
+        return false;
+      }
+      return effectivePort(expectedScheme, expected.getPort()) == effectivePort(currentScheme, current.getPort());
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+  }
+
+  private static int effectivePort (String scheme, int port) {
+    if (port != -1) {
+      return port;
+    }
+    if ("https".equals(scheme)) {
+      return 443;
+    }
+    if ("http".equals(scheme)) {
+      return 80;
+    }
+    return -1;
   }
 
   private static boolean isTelegramLink (Uri uri) {
@@ -311,7 +378,7 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
     @JavascriptInterface
     public void postEvent (final String eventType, final String eventData) {
       UI.post(() -> {
-        if (!isDestroyed()) {
+        if (!isDestroyed() && webView != null && isSameOrigin(getArgumentsStrict().url, webView.getUrl())) {
           try {
             onEvent(eventType, TextUtils.isEmpty(eventData) ? new JSONObject() : new JSONObject(eventData));
           } catch (Throwable t) {
