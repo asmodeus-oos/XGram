@@ -363,6 +363,7 @@ annotations-jsr305 = { module = "com.google.code.findbugs:jsr305", version.ref =
 annotations-kotlin = { module = "org.jetbrains.kotlin:kotlin-annotations-jvm", version.ref = "annotations-kotlin" }
 
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidx-profileinstaller" }
+junit = { module = "junit:junit", version.ref = "junit" }
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-junit" }
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-espresso-core" }
 androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidx-uiautomator" }

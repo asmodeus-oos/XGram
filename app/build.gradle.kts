@@ -1371,6 +1371,9 @@ dependencies {
   compileOnly(libs.androidx.room.latest)
   compileOnly(libs.annotations.jsr305)
   compileOnly(libs.annotations.kotlin)
+
+  // Unit tests
+  testImplementation(libs.junit)
 }
 
 if (!config.isExperimentalBuild) {
