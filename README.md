@@ -2,6 +2,12 @@
   <img src=".github/assets/banner.png" alt="XGram">
 </p>
 
+<p align="center">
+  <a href="https://github.com/asmodeus-oos/XGram/actions/workflows/xgram-ci.yml">
+    <img src="https://github.com/asmodeus-oos/XGram/actions/workflows/xgram-ci.yml/badge.svg" alt="XGram CI">
+  </a>
+</p>
+
 XGram is an unofficial Telegram client for Android. It starts from [Telegram X](https://github.com/TGX-Android/Telegram-X)
 and its [TDLib](https://core.telegram.org/tdlib) core, keeps what makes it quick, and adds the things people usually
 move to AyuGram or NagramX for: proper forum topics and communities, ghost mode, a history of deleted and edited
@@ -15,8 +21,8 @@ XGram is not affiliated with Telegram or with the Telegram X team.
 
 ## Download
 
-- **Stable:** the [Updates](https://t.me/XGramTD/3) topic of the [XGram group](https://t.me/XGramTD) on Telegram.
-- **CI builds:** the [XGram CI](https://t.me/XGramci) channel, built from the latest commits every other day.
+- **Releases:** [GitHub Releases](https://github.com/asmodeus-oos/XGram/releases) (automatically built with `SHA256SUMS.txt` on `v*` version tags; `-alpha`, `-beta`, and `-rc` tags publish as pre-releases).
+- **CI artifacts:** [GitHub Actions](https://github.com/asmodeus-oos/XGram/actions) workflow artifacts.
 
 XGram can update itself: pick Stable or CI builds in Settings → XGram → Updates. The group is also the place for
 questions, bug reports and ideas.

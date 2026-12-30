@@ -1,3 +1,23 @@
+## Unreleased
+
+### CI/CD
+- Added `.github/workflows/xgram-ci.yml` for push and pull request checks (Gradle wrapper SHA-256 check, `version.properties` semver validation, `shellcheck`, Python syntax checks, JDK 25 + Gradle caching, JVM unit tests, Android Lint, and debug APK builds).
+- Updated `.github/workflows/xgram-release.yml` to trigger automatically on `v*` tags (and `workflow_dispatch`), enforce semantic version matching against `version.xgram`, verify `SHA256SUMS.txt`, mark `-alpha`/`-beta`/`-rc` tags as pre-releases, and publish GitHub Releases using `GITHUB_TOKEN`.
+- Removed all Telegram bot publishing workflows, secrets, and `scripts/ci/publish-telegram.sh`; migrated `xgram-upstream-check.yml` output to `$GITHUB_STEP_SUMMARY`.
+- Pinned all third-party GitHub Actions to full commit SHAs with minimal per-job permissions and concurrency groups.
+
+### Security & Bug Fixes
+- **Mini Apps (`XgramMiniAppController`):** Enforced same-origin checks on `TelegramWebviewProxy.postEvent()`, disabled WebView file/content/geolocation access, blocked dangerous URI schemes (`file`, `content`, `javascript`, `data`, `blob`, `about`, `vbscript`), and added complete WebView teardown in `destroy()`.
+- **Proxy Subscriptions (`XgramProxySubscriptions`):** Validated manual HTTP redirects (blocking unsafe schemes and HTTPS-to-HTTP downgrades), enforced an exact 2 MB download cap, and replaced unbounded thread creation with a bounded daemon `ExecutorService`.
+- **Activity Sync (`XgramActivitySync`):** Added a strict schema allowlist for `meta` table columns in `readMeta()` and `writeMeta()`.
+- **Custom Fonts (`XgramOwnFonts`):** Closed `ZipInputStream` in `try`-with-resources, handled null/Windows backslash zip entry names, and enforced the remaining `MAX_ZIP` byte budget per entry.
+- **Message Effects (`XgramMessageEffects`):** Replaced unbounded static `played` `HashSet` with a bounded 500-entry LRU cache.
+- **Input Widget (`NoClipEditText`):** Guarded `View.mScrollY` reflection with `Build.VERSION.SDK_INT < Build.VERSION_CODES.P` to prevent denied hidden-API reflection on Android 9+.
+
+### Tests & Documentation
+- Wired JUnit 4 (`testImplementation(libs.junit)`) into `app/build.gradle.kts` and added 5 JVM unit test suites under `app/src/test/java/com/fahadali/xgram/`.
+- Added CI status badge to `README.md` and documented the full audit and CI/CD architecture in `REPORT.md`.
+
 # [Telegram X](https://play.google.com/store/apps/details?id=org.thunderdog.challegram): Change Logs 
 
 ![Telegram X](/images/feature.png)
